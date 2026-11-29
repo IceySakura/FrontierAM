@@ -1,0 +1,14 @@
+{
+ "model": "glm-5.3",
+ "protocol": "v6.3",
+ "setting": "单轮",
+ "submission": "ihvp-sequence-v4-20261128T160244Z-5db041",
+ "raw": "\\(E = 0.1515\\)，最长序列 28.5 秒（CG：\\(U = 0.2483\\)，L-BFGS-PCG：\\(W = 0.1478\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 48.153,
+ "review": null,
+ "process": {
+  "minutes": 44.6,
+  "public_tests": 0
+ }
+}
