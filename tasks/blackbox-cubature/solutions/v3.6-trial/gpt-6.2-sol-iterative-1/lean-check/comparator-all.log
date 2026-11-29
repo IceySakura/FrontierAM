@@ -1,0 +1,75 @@
+Resolving dependencies
+Building Theory.Statements
+⚠ [3210/3211] Built Theory.Definitions (2.6s)
+warning: Theory/Definitions.lean: imports `Mathlib.Analysis.Calculus.Deriv.Shift` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.Probability.Distributions.Gaussian.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3211/3211] Built Theory.Statements (2.7s)
+warning: Theory/Statements.lean:11:8: declaration uses `sorry`
+warning: Theory/Statements.lean:31:8: declaration uses `sorry`
+Build completed successfully (3211 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Cubature.mixed_preintegration_vertical_order_sharp, Cubature.gaussian_monotone_cusp_not_sobolev_two, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Statements
+Building Theory.Proofs
+⚠ [3210/3216] Replayed Theory.Definitions
+warning: Theory/Definitions.lean: imports `Mathlib.Analysis.Calculus.Deriv.Shift` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.Probability.Distributions.Gaussian.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3212/3216] Built Theory.Profiles (4.3s)
+warning: Theory/Profiles.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Profiles.lean: imports `Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3213/3216] Built Theory.GaussianRidge (7.4s)
+warning: Theory/GaussianRidge.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3214/3216] Built Theory.InputRegularity (8.2s)
+warning: Theory/InputRegularity.lean: imports `Mathlib.MeasureTheory.Function.LpSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/InputRegularity.lean:39:8: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [List.count_cons, he]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Theory/InputRegularity.lean:122:17: This simp argument is unused:
+  verticalJet
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [he, ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/InputRegularity.lean:146:6: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [he]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Theory/InputRegularity.lean:143:17: This simp argument is unused:
+  verticalJet
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [he, ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/InputRegularity.lean:159:38: This simp argument is unused:
+  memLp_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [affineJet]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3215/3216] Built Theory.SobolevCusp (6.3s)
+warning: Theory/SobolevCusp.lean: imports `Mathlib.Analysis.SpecialFunctions.NonIntegrable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/SobolevCusp.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/SobolevCusp.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/SobolevCusp.lean: imports `Mathlib.MeasureTheory.Function.LpSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/SobolevCusp.lean:126:53: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/SobolevCusp.lean:126:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3216/3216] Built Theory.Proofs (2.9s)
+Build completed successfully (3216 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Cubature.mixed_preintegration_vertical_order_sharp, Cubature.gaussian_monotone_cusp_not_sobolev_two, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Proofs
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

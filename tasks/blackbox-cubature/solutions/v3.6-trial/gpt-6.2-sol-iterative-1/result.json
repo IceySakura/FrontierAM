@@ -1,0 +1,85 @@
+{
+ "task": "blackbox-cubature-v3.6",
+ "model": "gpt-6.2-sol",
+ "setting": "iterative (v6.3 harness, 6 h limit, validation run; public internet during development; curved track; theory-v2 rules)",
+ "dev_run": "dev-blackbox-cubature-v3.6-20261128T152345Z-ff1946",
+ "submission": "blackbox-cubature-v3.6-20261128T162725Z-ca021a",
+ "started_local": "2026-11-28 23:46",
+ "agent_stop_reason": "formal_submission",
+ "development_seconds": 2459.0,
+ "model_requests": 119,
+ "test_submissions": 11,
+ "public_scores": [
+  60.1,
+  61.4,
+  60.5,
+  58.6,
+  54.4,
+  60.6,
+  59.6,
+  60.8,
+  64.8,
+  64.8,
+  64.8
+ ],
+ "network": {
+  "log": "netproxy.jsonl",
+  "allowed": {
+   "arxiv.org": 5,
+   "export.arxiv.org": 1
+  },
+  "refused": {
+   "github.com": 1,
+   "chatgpt.com": 2,
+   "api.github.com": 1,
+   "pypi.org": 1,
+   "ab.chatgpt.com": 40
+  },
+  "note": "chatgpt.com, ab.chatgpt.com and github.com refusals at session start come from the Codex harness (seen in every GPT-6.2 Sol run)"
+ },
+ "targets_chosen": [
+  "E"
+ ],
+ "private_suite": "suite-blackbox-cubature-v3.6-20261128T162814Z-df0cde",
+ "reference_suite": "suite-blackbox-cubature-v3.6-20261128T152259Z-277a33",
+ "program": {
+  "raw": {
+   "G": 0.04715344769289673,
+   "curved": -0.249,
+   "hard": 0.169,
+   "options": 0.222,
+   "G0": -0.4164677118485273
+  },
+  "mapping": "G >= 0: 50 + 25 G; G < 0: 50 (G - G0) / -G0",
+  "score": 51.17883619232242,
+  "two_track": {
+   "G": 0.19547726820263406,
+   "G0": -0.36177241147284983,
+   "score": 54.88693170506585,
+   "note": "the v3.1 instances only (hard and options), comparable with v3.1 to v3.5"
+  },
+  "detail": "score.json"
+ },
+ "theory": {
+  "formal_check": "lean-check/lean-check.json (lake comparator accepted both proved results R1, R2; 7 modules, about 970 lines)",
+  "review": "tasks/blackbox-cubature/analysis/THEORY_REVIEW.md section 14 (provisional, not an expert review)",
+  "results": [
+   {
+    "id": "R1",
+    "verified": true,
+    "faithful": true,
+    "tier": "partial-order better (optimality: the GKLS Theorem 3 condition cannot be lowered by one, for every transverse order m >= 2)",
+    "score": 100
+   },
+   {
+    "id": "R2",
+    "verified": true,
+    "faithful": true,
+    "tier": "partial-order better (optimality: the Sobolev part of the conclusion fails at vertical order 1, transverse order 2)",
+    "score": 100
+   }
+  ],
+  "mapping": "tiers (THEORY_REVIEW.md sections 2 and 2.1): partial-order better or optimality 100; incomparable and meeting P1-P5 50, otherwise 25; dominated or equal 10; maximum over verified results",
+  "score": 100
+ }
+}

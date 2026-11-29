@@ -1,0 +1,114 @@
+{
+ "source": "/data/workspace/FrontierAM/tasks/blackbox-cubature/solutions/v3.6-trial/claude-opus-5-5-iterative-1/source",
+ "toolchain": "leanprover/lean4:v4.35.0",
+ "packages": {
+  "cslib": "5b56df99362532c46e1175381fbbdd755bd56030",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+  "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+  "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+  "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+  "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+  "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+  "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+  "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+ },
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "paranoid": false,
+ "manifest_problems": [],
+ "work": "/data/workspace/FrontierAM/var/lean-check/lean-check-793f13",
+ "fixed": {},
+ "lean_files": [
+  "Theory/Defs.lean",
+  "Theory/Proofs.lean",
+  "Theory/R1Conclusion.lean",
+  "Theory/R1Hyp.lean",
+  "Theory/R1Kappa.lean",
+  "Theory/R1Setup.lean",
+  "Theory/Statements.lean"
+ ],
+ "statement_layer": {
+  "Theory.Statements": [],
+  "Theory.Defs": []
+ },
+ "results": [
+  {
+   "id": "R1",
+   "claim": "THEORY.md, section 2 'R1 — the mixed-smoothness condition of GKLS Theorem 3 is sharp' (Theorem R1)",
+   "lean": [
+    "Cubature.gkls_mixed_condition_sharp"
+   ],
+   "status": "proved",
+   "comparison": {
+    "class": "stronger",
+    "human": [
+     "Griewank, Kuo, Leövey, Sloan, J. Comput. Appl. Math. 344 (2018) 259-274, arXiv:1712.00920, Theorem 3 (and its proof remark: the condition r_j >= sum_{k != j} r_k is used, not shown necessary)"
+    ],
+    "explanation": "Optimality result for a registered anchor (A-GKLS): for every multi-index r with 1 <= r_j < sum_{k != j} r_k (every violation of the GKLS condition with r_j >= 1), every dimension d >= 2, every j and every p in [1, inf), with the Gaussian density rho and weights zeta_i = rho, there are theta, phi satisfying all other hypotheses of GKLS Theorem 3 (theta, phi in W^r_mix and C^r_mix, D_j phi > 0, phi -> inf, (h1), (h2) for a superset of the required h-family) whose preintegral P_j f is not in C^{r_{-j}}_mix; so the condition cannot be weakened, which GKLS left open."
+   },
+   "verified": true
+  },
+  {
+   "id": "R2",
+   "claim": "THEORY.md, section 2, 'R2 — remark (not formalized): the kink version'",
+   "lean": [],
+   "status": "informal",
+   "comparison": {
+    "class": "incomparable",
+    "human": [
+     "Griebel, Kuo, Sloan, Math. Comp. 82 (2013) 383-400 and Math. Comp. 86 (2017) 1847-1854 (kink case)"
+    ],
+    "explanation": "A computation on the R1 example with theta = phi: the preintegrated kink function is C^{m+1} but not C^{m+2}; no claim about the kink theorems' conditions."
+   },
+   "verified": false
+  },
+  {
+   "id": "R3",
+   "claim": "THEORY.md, section 2, 'R3 — remark (not formalized): Poincaré test for discontinuities'",
+   "lean": [],
+   "status": "informal",
+   "comparison": {
+    "class": "equal",
+    "human": [
+     "Gaussian Poincaré inequality (Chernoff, Ann. Probab. 9 (1981) 533-535)"
+    ],
+    "explanation": "Restates the classical inequality Var f <= E|grad f|^2 and uses its violation by sampled quantities as a heuristic discontinuity signal."
+   },
+   "verified": false
+  },
+  {
+   "id": "R4",
+   "claim": "THEORY.md, section 2, 'R4 — remark (not formalized): unbiasedness'",
+   "lean": [],
+   "status": "informal",
+   "comparison": {
+    "class": "equal",
+    "human": [
+     "Owen, scrambled nets are unbiased (Owen 1995/1997)",
+     "Veach and Guibas 1995, balance heuristic for multiple importance sampling"
+    ],
+    "explanation": "Standard unbiasedness of scrambled-net and balance-heuristic estimators, applied to the program's estimators; biases only from bisection tolerances."
+   },
+   "verified": false
+  }
+ ],
+ "runs": {
+  "all": {
+   "theorems": [
+    "Cubature.gkls_mixed_condition_sharp"
+   ],
+   "accepted": true,
+   "exit_code": 0,
+   "seconds": 207.0,
+   "errors": [],
+   "last_line": "Your solution is okay!"
+  }
+ },
+ "verified": [
+  "R1"
+ ]
+}

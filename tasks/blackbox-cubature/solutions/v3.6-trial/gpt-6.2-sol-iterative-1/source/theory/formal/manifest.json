@@ -1,0 +1,44 @@
+{
+  "results": [
+    {
+      "id": "R1",
+      "claim": "THEORY.md, R1: sharpness of the vertical derivative budget",
+      "lean": ["Cubature.mixed_preintegration_vertical_order_sharp"],
+      "status": "proved",
+      "comparison": {
+        "class": "incomparable",
+        "human": ["Griewank, Kuo, Leoevey, Sloan, arXiv:1712.00920, Theorem 3"],
+        "explanation": "Sharpness companion: the vertical requirement cannot be uniformly reduced by one while retaining the classical mixed-smoothness conclusion. The example works at every transverse total order at least two."
+      },
+      "coordinates": {
+        "kind": "regularity",
+        "class": "Gaussian preintegration of a unit jump on a globally transverse graph",
+        "inputs": ["known integration axis", "explicit defining function", "vertical order m-1"],
+        "bound": "C^(m-1) output but no continuous classical partial for any ordered transverse list of length m",
+        "validity": "Any transverse multi-index of total order m >= 2; polynomial growth with Gaussian weights",
+        "guarantee": "counterexample, no probabilistic or asymptotic qualifiers",
+        "anchors": ["A-GKLS"]
+      }
+    },
+    {
+      "id": "R2",
+      "claim": "THEORY.md, R2: sharpness for the Gaussian Sobolev conclusion at order two",
+      "lean": ["Cubature.gaussian_monotone_cusp_not_sobolev_two"],
+      "status": "proved",
+      "comparison": {
+        "class": "incomparable",
+        "human": ["Griewank, Kuo, Leoevey, Sloan, arXiv:1712.00920, Theorem 3"],
+        "explanation": "Sharpness companion: at transverse order two, vertical order one can destroy the weighted Sobolev conclusion even with a single globally monotone root."
+      },
+      "coordinates": {
+        "kind": "regularity",
+        "class": "Gaussian preintegration of a single monotone graph jump, one transverse coordinate, vertical order one",
+        "inputs": ["known integration axis", "explicit inverse cutpoint", "Gaussian weights"],
+        "bound": "C^1 output, explicit inverse-square-root lower bound on the second derivative, no Gaussian L^2 representative",
+        "validity": "one transverse coordinate with order 2, p=2",
+        "guarantee": "counterexample",
+        "anchors": ["A-GKLS"]
+      }
+    }
+  ]
+}

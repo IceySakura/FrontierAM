@@ -1,0 +1,109 @@
+{
+  "results": [
+    {
+      "id": "R1",
+      "claim": "THEORY.md, section 2 'R1 — the mixed-smoothness condition of GKLS Theorem 3 is sharp' (Theorem R1)",
+      "lean": [
+        "Cubature.gkls_mixed_condition_sharp"
+      ],
+      "status": "proved",
+      "comparison": {
+        "class": "stronger",
+        "human": [
+          "Griewank, Kuo, Leövey, Sloan, J. Comput. Appl. Math. 344 (2018) 259-274, arXiv:1712.00920, Theorem 3 (and its proof remark: the condition r_j >= sum_{k != j} r_k is used, not shown necessary)"
+        ],
+        "explanation": "Optimality result for a registered anchor (A-GKLS): for every multi-index r with 1 <= r_j < sum_{k != j} r_k (every violation of the GKLS condition with r_j >= 1), every dimension d >= 2, every j and every p in [1, inf), with the Gaussian density rho and weights zeta_i = rho, there are theta, phi satisfying all other hypotheses of GKLS Theorem 3 (theta, phi in W^r_mix and C^r_mix, D_j phi > 0, phi -> inf, (h1), (h2) for a superset of the required h-family) whose preintegral P_j f is not in C^{r_{-j}}_mix; so the condition cannot be weakened, which GKLS left open."
+      },
+      "coordinates": {
+        "kind": "regularity",
+        "class": "f = theta * ind(phi) on R^d, d >= 2, Gaussian density, theta, phi in W^r_{d,p,zeta,mix} cap C^r_mix with D_j phi > 0 and GKLS conditions (h1)-(h2)",
+        "inputs": [
+          "the preintegration variable j",
+          "the multi-index r with 1 <= r_j < sum_{k != j} r_k",
+          "p in [1, inf)"
+        ],
+        "bound": "there exist theta, phi meeting every other hypothesis of GKLS Theorem 3 with P_j f not in C^{r_{-j}}_mix(R^{d-1}); no classical partial derivative of P_j f of order > r_j exists with continuous lower-order derivatives, in any order",
+        "validity": "all d >= 2, all j, all r with 1 <= r_j < sum_{k != j} r_k, all p in [1, inf)",
+        "guarantee": "exact (counterexample / sharpness)",
+        "anchors": [
+          "A-GKLS"
+        ]
+      }
+    },
+    {
+      "id": "R2",
+      "claim": "THEORY.md, section 2, 'R2 — remark (not formalized): the kink version'",
+      "lean": [],
+      "status": "informal",
+      "comparison": {
+        "class": "incomparable",
+        "human": [
+          "Griebel, Kuo, Sloan, Math. Comp. 82 (2013) 383-400 and Math. Comp. 86 (2017) 1847-1854 (kink case)"
+        ],
+        "explanation": "A computation on the R1 example with theta = phi: the preintegrated kink function is C^{m+1} but not C^{m+2}; no claim about the kink theorems' conditions."
+      },
+      "coordinates": {
+        "kind": "regularity",
+        "class": "f = max(phi, 0) with the R1 example phi",
+        "inputs": [],
+        "bound": "P_j f in C^{m+1} minus C^{m+2} along s = sum of the other coordinates",
+        "validity": "m = r_j >= 1, Gaussian density",
+        "guarantee": "exact (computation)",
+        "anchors": [
+          "A-GKLS"
+        ]
+      }
+    },
+    {
+      "id": "R3",
+      "claim": "THEORY.md, section 2, 'R3 — remark (not formalized): Poincaré test for discontinuities'",
+      "lean": [],
+      "status": "informal",
+      "comparison": {
+        "class": "equal",
+        "human": [
+          "Gaussian Poincaré inequality (Chernoff, Ann. Probab. 9 (1981) 533-535)"
+        ],
+        "explanation": "Restates the classical inequality Var f <= E|grad f|^2 and uses its violation by sampled quantities as a heuristic discontinuity signal."
+      },
+      "coordinates": {
+        "kind": "other",
+        "class": "locally Lipschitz f with E|grad f|^2 < infinity",
+        "inputs": [
+          "point values, forward differences"
+        ],
+        "bound": "Var f(Z) <= E|grad f(Z)|^2",
+        "validity": "Z ~ N(0, I_d)",
+        "guarantee": "exact inequality; the test itself is heuristic",
+        "anchors": []
+      }
+    },
+    {
+      "id": "R4",
+      "claim": "THEORY.md, section 2, 'R4 — remark (not formalized): unbiasedness'",
+      "lean": [],
+      "status": "informal",
+      "comparison": {
+        "class": "equal",
+        "human": [
+          "Owen, scrambled nets are unbiased (Owen 1995/1997)",
+          "Veach and Guibas 1995, balance heuristic for multiple importance sampling"
+        ],
+        "explanation": "Standard unbiasedness of scrambled-net and balance-heuristic estimators, applied to the program's estimators; biases only from bisection tolerances."
+      },
+      "coordinates": {
+        "kind": "other",
+        "class": "integrable f",
+        "inputs": [
+          "point values"
+        ],
+        "bound": "E[estimate] = I(f) up to bisection tolerances phi_max * delta per line end",
+        "validity": "deterministic component sizes, one component N(0, I)",
+        "guarantee": "expectation (randomized)",
+        "anchors": [
+          "A-MC"
+        ]
+      }
+    }
+  ]
+}
