@@ -299,7 +299,7 @@ def cell(task: str, score: dict) -> tuple[str, str]:
         log_map = ('对数刻度：\\(E < E_{50}\\) 为 \\(50 + 50\\,\\log(E_{50}/E)/\\log(E_{50}/10^{-15})\\)；'
                    '\\(E_{50} \\le E < E_0\\) 为 \\(50\\,\\log(E_0/E)/\\log(E_0/E_{50})\\)')
         anchors = (f'经典树 theta 0.8：\\(E_0 = {score["weak"]["raw_error"]:.3g}\\)，'
-                   f'改进树 theta 0.7：\\(E_{{50}} = {score["strong"]["raw_error"]:.3g}\\)')
+                   f'FMM 参照 r5：\\(E_{{50}} = {score["strong"]["raw_error"]:.3g}\\)')
         failed = score.get('failed_cells') or []
         if score.get('rule') == 'per-group' and len(failed) < len(score.get('per_group_cells') or {}):
             raw = score['per_group_raw_error']

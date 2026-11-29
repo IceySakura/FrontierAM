@@ -42,7 +42,7 @@ SCORING_OLD = ('每张快照取三次运行的 $e$ 的算术平均，并按粒�
                '最终权重和原始指标汇总在正式比较提交之前公布并冻结。当前开发试跑主要核验源码交接、输出合法性和资源限制，返回接口有效性及原始分层结果。')
 SCORING_NEW = '''每张快照取三次运行的 $e$ 的算术平均；每个“粒子规模 × 场景类别”组合（共 20 组）取其四张快照的算术平均；最后将 20 组等权平均，得到原始误差 $E$。$E$ 越低越好。方向偏差和大小偏差都会增加误差。在限时内运行更快不会额外加分。
 
-**满分 100，参照 = 50，按原始误差的对数计分。** 0 分锚点 $E_0$ 是 theta=0.8 经典简单树参照的原始误差，50 分锚点 $E_{50}$ 是 theta=0.7 改进树参照的原始误差，两者都在评测机上按相同资源、时限和汇总规则标定。$E\\le 10^{-15}$（双精度可达的误差下限）对应 100 分。
+**满分 100，参照 = 50，按原始误差的对数计分。** 0 分锚点 $E_0$ 是 theta=0.8 经典简单树参照的原始误差，50 分锚点 $E_{50}$ 是调过参的高阶笛卡尔快速多极方法（FMM）参照的原始误差（Dehnen 2002/2014 的方法，参数只用公开快照在本题的逐例 CPU 时限内选定；2026-11-29 起，此前为 theta=0.7 改进树），两者都在评测机上按相同资源、时限和汇总规则标定。$E\\le 10^{-15}$（双精度可达的误差下限）对应 100 分。
 
 $$
 S(E)=
@@ -179,7 +179,7 @@ def main():
     for which in ('standard', 'modified'):
         for f in (R4 / which).iterdir():
             rewrite(operator / 'baselines' / which / f.name, f.read_bytes())
-    changes.append({'references': 'r4 (standard theta 0.8, modified theta 0.7)'})
+    changes.append({'references': 'r4 standard theta 0.8 (weak); r5 tuned Cartesian FMM (strong, since 2026-11-29; r4 modified theta 0.7 before)'})
 
     link_tree(PRIVATE / 'data', operator / 'private/data')
     author = json.loads((PRIVATE / 'formal-config.json').read_text())
@@ -234,7 +234,7 @@ def main():
                                'calibrated on this machine, Treecode2 anchors r4 (scripts/seal/prepare_galaxy_v4.py).'
                                if local and feedback else 'B.4 data sealed; local per-case limits or feedback pool pending.'),
                 references={'weak': 'repo:tasks/galaxy-gravity/references/r4/baselines/standard',
-                            'strong': 'repo:tasks/galaxy-gravity/references/r4/baselines/modified'})
+                            'strong': 'repo:tasks/galaxy-gravity/references/r5/source'})
     (SPEC / 'task.json').write_text(json.dumps(spec, indent=2, ensure_ascii=False) + '\n')
     (SPEC / 'statement.md').write_text(text)
     print(json.dumps({'sealed': str(SEAL), 'calibrated': bool(local), 'feedback_cases': lock['public_cases'],
