@@ -1,0 +1,61 @@
+{
+ "model": "minimax-m3.1-flash",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "galaxy-gravity-v4-20261129T181436Z-9ccab8",
+ "raw": "\\(E = 0.341\\)，20 组（4 档规模 × 5 类）等权；CPU 用量最多到逐例时限的 63%（经典树 theta 0.8：\\(E_0 = 0.00175\\)，FMM 参照 r5：\\(E_{50} = 3.86e-05\\)）",
+ "mapping": "对数刻度：\\(E < E_{50}\\) 为 \\(50 + 50\\,\\log(E_{50}/E)/\\log(E_{50}/10^{-15})\\)；\\(E_{50} \\le E < E_0\\) 为 \\(50\\,\\log(E_0/E)/\\log(E_0/E_{50})\\)；失败或超限的组按经典树参照该组的误差计",
+ "score": 0.0,
+ "review": null,
+ "process": {
+  "minutes": 165.9,
+  "public_tests": 9,
+  "public_curve": [
+   {
+    "minute": 73.8,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 90.6,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 102.9,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 113.6,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 125.3,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 134.6,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 141.1,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 147.1,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 153.4,
+    "score": 0.0,
+    "status": "ok"
+   }
+  ]
+ }
+}

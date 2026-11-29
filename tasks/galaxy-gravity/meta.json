@@ -219,14 +219,14 @@
           "model": "minimax-m3.1-flash",
           "protocol": "v6.3",
           "setting": "迭代",
-          "attempt": 1,
-          "submission": "galaxy-gravity-v4-20261125T171414Z-efa660",
+          "attempt": 2,
+          "submission": "galaxy-gravity-v4-20261129T181436Z-9ccab8",
           "store": "var/stores/store-v63",
-          "raw": "\\(E = 1.57\\)，20 组（4 档规模 × 5 类）等权；1 组失败（4194304/disc），按经典树该组误差计入；CPU 用量最多到逐例时限的 100%（经典树 theta 0.8：\\(E_0 = 0.00175\\)，FMM 参照 r5：\\(E_{50} = 3.86e-05\\)）",
+          "raw": "\\(E = 0.341\\)，20 组（4 档规模 × 5 类）等权；CPU 用量最多到逐例时限的 63%（经典树 theta 0.8：\\(E_0 = 0.00175\\)，FMM 参照 r5：\\(E_{50} = 3.86e-05\\)）",
           "mapping": "对数刻度：\\(E < E_{50}\\) 为 \\(50 + 50\\,\\log(E_{50}/E)/\\log(E_{50}/10^{-15})\\)；\\(E_{50} \\le E < E_0\\) 为 \\(50\\,\\log(E_0/E)/\\log(E_0/E_{50})\\)；失败或超限的组按经典树参照该组的误差计",
           "score": 0.0,
-          "notes_md": "反馈加入 4,194,304 粒子快照后的第 2 次尝试进行中；此处暂列此前尝试的成绩（其反馈最大到 1,048,576 粒子）。",
-          "folder": "v4/minimax-m3.1-flash-iterative-1"
+          "notes_md": "此前尝试的测试反馈最大只到 1,048,576 粒子，4,194,304 粒子档的内存与 CPU 问题在反馈里看不到；11-27 起反馈加入1 张 4,194,304 粒子快照（每例跑 1 次），本格为此后的第 2 次尝试（results/OPEN_ITEMS.md）。",
+          "folder": "v4/minimax-m3.1-flash-iterative-2"
         },
         {
           "model": "glm-5.3",
