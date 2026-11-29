@@ -1,0 +1,41 @@
+{
+ "model": "gpt-6.1-sol",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "galaxy-gravity-v4-20261129T143145Z-ace3ed",
+ "raw": "\\(E = 7.29e-08\\)，20 组（4 档规模 × 5 类）等权；CPU 用量最多到逐例时限的 93%（经典树 theta 0.8：\\(E_0 = 0.00175\\)，FMM 参照 r5：\\(E_{50} = 3.86e-05\\)）",
+ "mapping": "对数刻度：\\(E < E_{50}\\) 为 \\(50 + 50\\,\\log(E_{50}/E)/\\log(E_{50}/10^{-15})\\)；\\(E_{50} \\le E < E_0\\) 为 \\(50\\,\\log(E_0/E)/\\log(E_0/E_{50})\\)；失败或超限的组按经典树参照该组的误差计",
+ "score": 62.864,
+ "review": null,
+ "process": {
+  "minutes": 181.2,
+  "public_tests": 5,
+  "public_curve": [
+   {
+    "minute": 33.4,
+    "score": 56.541989909382615,
+    "status": "ok"
+   },
+   {
+    "minute": 51.6,
+    "score": 61.15112930959878,
+    "status": "ok"
+   },
+   {
+    "minute": 123.2,
+    "score": 61.55744603642409,
+    "status": "ok"
+   },
+   {
+    "minute": 136.2,
+    "score": 62.545794331332594,
+    "status": "ok"
+   },
+   {
+    "minute": 154.8,
+    "score": 62.503229751901856,
+    "status": "ok"
+   }
+  ]
+ }
+}
