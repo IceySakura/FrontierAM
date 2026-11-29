@@ -174,7 +174,14 @@ def bench(*args: str, runtime: Path | None = None) -> list[dict]:
     env = {**os.environ, 'FRONTIERAM_RUNTIME': str(runtime)} if runtime else None
     done = subprocess.run([str(ROOT / 'bench'), '--store', str(CURVES), *args], cwd=ROOT, capture_output=True, text=True,
                           env=env)
-    return [json.loads(line) for line in done.stdout.splitlines() if line.startswith('{')]
+    rows = []
+    for line in done.stdout.splitlines():
+        if line.startswith('{'):
+            try:
+                rows.append(json.loads(line))
+            except ValueError:   # suite-report prints its report indented over several lines
+                continue
+    return rows
 
 
 def conic_subset() -> Path:
