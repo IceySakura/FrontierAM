@@ -933,6 +933,13 @@ class BlackboxCubatureV36(BlackboxCubatureV35):
         return result
 
 
+class BlackboxCubatureV37(BlackboxCubatureV36):
+    """v3.7: v3.6 (same instances, references and program score) with a harder theory part: target E is replaced by
+    target F (the kink borderline r_j = sum_{k != j} r_k - 1 of Griewank-Kuo-Leovey-Sloan 2018 Theorem 3) and the
+    partial-order-better tier is split into I, II and III (analysis/THEORY_REVIEW.md section 2.2)."""
+    VERSION = ROOT / 'tasks/blackbox-cubature/versions/v3.7'
+
+
 class TheoryOnlyTask(PublicInternetDev, OperatorTask):
     """Theory only (user decision 2026-11-27): one single-setting session with Lean and the public internet, no
     program. Scored only by the Lean check (scripts/grade/lean-comparator.py) and the theory review
@@ -1042,7 +1049,7 @@ CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2
            'blackbox-cubature-v3': BlackboxCubatureV3, 'blackbox-cubature-v3.1': BlackboxCubatureV31,
            'blackbox-cubature-v3.2': BlackboxCubatureV32, 'blackbox-cubature-v3.3': BlackboxCubatureV33,
            'blackbox-cubature-v3.4': BlackboxCubatureV34, 'blackbox-cubature-v3.5': BlackboxCubatureV35,
-           'blackbox-cubature-v3.6': BlackboxCubatureV36,
+           'blackbox-cubature-v3.6': BlackboxCubatureV36, 'blackbox-cubature-v3.7': BlackboxCubatureV37,
            'blackbox-cubature-theory-v1': BlackboxCubatureTheoryV1,
            'decentralized-sum-of-nonconvex-theory-v1': DecentralizedSumOfNonconvexTheoryV1,
            'blackbox-cubature-theory-v2': BlackboxCubatureTheoryV2,

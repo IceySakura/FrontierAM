@@ -56,6 +56,7 @@ HARNESS_IMAGES = {'exponential': 'frontieram-exponential-harness:v6', 'conic': '
                   'blackbox-cubature-v3.4': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'blackbox-cubature-v3.5': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'blackbox-cubature-v3.6': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'blackbox-cubature-v3.7': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'blackbox-cubature-theory-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'decentralized-sum-of-nonconvex-theory-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'blackbox-cubature-theory-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
@@ -475,6 +476,18 @@ SCORING_DISCLOSURE['blackbox-cubature-v3.6'] = (
     'feedback during the attempt. '
     + SCORING_DISCLOSURE['blackbox-cubature-theory-v2'].split('there is no program. ', 1)[1]
 )
+SCORING_DISCLOSURE['blackbox-cubature-v3.7'] = SCORING_DISCLOSURE['blackbox-cubature-v3.6'].replace(
+    'strictly stronger than a registered anchor and dominated by no known human result, or a rigorous proof that a '
+    'registered result cannot be improved or an assumption cannot be weakened, scores 100; incomparable with the known '
+    'human results but answering one of the questions the statement lists from the human papers 50, otherwise 25; '
+    'dominated by or equal to a known human result (a restatement or special case) 10.',
+    "a new positive result (error bound, algorithm guarantee, regularity or sufficiency theorem, lower bound) strictly "
+    "stronger than a registered anchor in the anchor's full generality, and dominated by no known result, scores 100; "
+    'the same on a subclass registered in the statement, for all its parameters, or a rigorous proof that a registered '
+    'result cannot be improved or an assumption cannot be weakened, for all parameters, 85; such a result for only part '
+    'of the parameters or of the conclusion 70; incomparable with the known results but answering one of the questions '
+    'the statement lists from the human papers 50, otherwise 25; dominated by or equal to a known result (a restatement '
+    'or special case, including the known results the statement registers) 10.')
 SCORING_DISCLOSURE['decentralized-sum-of-nonconvex-theory-v2'] = SCORING_DISCLOSURE['blackbox-cubature-theory-v2'].replace(
     ' The score is the best of these among the verified results;',
     ' That best tier is the frontier score. A second, row score grades the submission as a whole on six rows '

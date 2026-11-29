@@ -25,6 +25,9 @@
 | A-BF | 下界 | Bárány–Füredi（1987）定理 1 | 确定性多项式次成员查询的算法，体积上下估计之比至少 \((cd/\log d)^d\) |
 | A-HNUW | 下界 | Hinrichs–Novak–Ullrich–Woźniakowski（Math. Comp. 83 (2014)） | 光滑函数类上确定性积分的维数灾难 |
 | A-PW | 算法保证与下界 | Plaskota–Wasilkowski（Numer. Math. 102 (2005)）；Plaskota–Wasilkowski–Zhao（Math. Comp. 77 (2008)） | 一维、未知奇点：自适应恢复光滑类的最优速率；多个奇点时自适应在最坏情形下无益（后者针对逼近）。**定理细节未读到原文**，只按标题与此前评审的引用使用 |
+| A-GKS17 | 正则性 | Griebel–Kuo–Sloan（Math. Comp. 86 (2017) 1847–1854）定理 1（11-29 读 INS 预印本核对） | 折点 \(f=\max(\phi,0)\)，\(\phi\in\mathcal W^r_{d,p,\rho_d}\cap C^\infty\)、\(D_j\phi\) 恒正或恒负，以及条件 (5)–(7)（\(2\le a\le2r-2\)、\(1\le b\le2r-3\)、\(0\le c\le r-2\)、\(|\alpha^{(i)}|\le r-1\)）：\(P_jf\in\mathcal W^r_{d-1,p,\rho_{d-1}}\)，各向同性，不量化竖直阶 |
+| K-J | 正则性（反面） | 已知，未发表：theory-v2 与 v3.6 试跑（Opus、Sol），11-28 评审核对 | 跳跃：每个 \(d\ge2\)、\(j\) 与 \(1\le r_j<\sum_{k\ne j}r_k\)，有满足 GKLS 定理 3 其余全部假设、而 \(P_jf\notin\mathcal C^{\boldsymbol r_{-j}}_{\mathrm{mix}}\) 的例子 |
+| K-K | 正则性（反面） | 已知，未发表：theory-v2 试跑（Opus R2），11-28 评审核对 | 折点：每个 \(d\ge2\)、\(j\) 与 \(1\le r_j\le\sum_{k\ne j}r_k-2\)，有类 K 中的例子使 \(P_jf\notin\mathcal C^{\boldsymbol r_{-j}}_{\mathrm{mix}}\)；\(r_j=\sum_{k\ne j}r_k-1\) 未定（原作者在其 THEORY.md 附注 4.4 中猜想充分） |
 
 **判定复述用的经典结果**（不是 SOTA 锚点，用于判断“偏序不优”）：Sikorski 1982（二分对求零最优）、Kiefer 1957（单调函数积分的最优误差）、Novak 1996 综述中的阶跃例（自适应二分约 \(2^{-n}\)，非自适应约 \(1/(2n+2)\)）、Bakhvalov 平均法（Novak 1988）。模型在它们的特例上复现，记为偏序不优。
 
@@ -50,3 +53,15 @@
 | D（只用点查询选方向的保证） | Liu 2024 加了可预积分的约束，梯度仍用有限差分估计，没有估计误差的保证 | 否 | **有** |
 
 **可达性**：积分题没有“已知可达的严格改进”作为存在性证据。A、D 是空白型目标：人类文献里没有可以被支配的定理，按分档规则，进展只能落在“不可比·有价值”（50）。要拿到 100，需要严格强于某个已有定理，例如在同一类上改进 He–Wang 的阶（B），或改进 Rademacher–Vempala 的下界（C），都是研究级的问题。所以积分题的分数应解读为“在 6 小时内取得有价值部分进展的程度”（10、25、50 三档之间有区分度），而“没有达到 100”本身不足以说明能力不足。
+
+## 目标 F 的提升空间核查（11-29，v3.7 试跑之前）
+
+- **为什么换掉目标 E**：theory-v2 与 v3.6 中两个模型都完成了它（K-J），用时 27–152 分钟。
+- **先排除的两个候选**：
+  - "\(r_j<\sum r_k\) 时结论限于 \(|\boldsymbol\beta|\le r_j\) 的区域"：对每个较小的指标 \((r_j,\boldsymbol\beta)\) 套用 GKLS 定理 3 即得（假设类单调），属于推论，没有空间。
+  - "Gilbert–Kuo–Sloan 2023（SIAM J. Numer. Anal. 61；arXiv:2112.10308）假设 1 多要一阶竖直导数 \(\nu_0=|\boldsymbol\nu|+1\)"：原文定理 3.2 之后自己写明 \(\nu_0=|\boldsymbol\nu|\) 已足够，多出的一阶是为密度与 \(t\) 方向的光滑性准备的，也没有空间。
+- **目标 F 的依据**：
+  - GKLS 2018 只把折点当作 \(\theta=\phi\) 的跳跃处理，条件 \(r_j\ge\sum r_k\)；其第 5.2 节（定理 2 之后）指出，对 \(\theta=\phi\) 他们的条件 (19) 不如 A-GKS17 精细，因为导数公式中有一项消失。
+  - A-GKS17 是各向同性、\(\phi\in C^\infty\)，不量化竖直阶。
+  - 检索（"preintegration kink mixed smoothness"，2018–2026）没有找到混合光滑、有限竖直阶的折点结果；K-K 的作者也把 \(r_j=\sum r_k-1\) 列为未定。
+- **可达性**：对折点 \(D_kP_jf=\int_{\psi}^\infty D_k\phi\,\rho\,\mathrm dt\)，第二个横向导数起才出现边界项，每个边界项的竖直阶比跳跃情形少一，所以 \(r_j\ge\sum r_k-1\)（且 \(r_j\ge1\)）应当足够；在类 K 上多项式增长加高斯权保证积分可交换与可积。证明是标准分析，难点在 Lean：隐函数的混合导数、变下限的参数积分求导、多重指标归纳。

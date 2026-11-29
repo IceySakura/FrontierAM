@@ -11,7 +11,7 @@ A version whose task.json names data_dir (v3.2: the v3.1 instance sets) takes it
 there and only its workspace from its own directory. A theory-only version (task.json theory_only) has neither
 samples nor instance files.
 
-Usage: seal_cubature_v3.py [--version v3|v3.1|v3.2|v3.3|v3.4|v3.5|v3.6|theory-v1] [--force] [--provisional]
+Usage: seal_cubature_v3.py [--version v3|v3.1|v3.2|v3.3|v3.4|v3.5|v3.6|v3.7|theory-v1] [--force] [--provisional]
 """
 from __future__ import annotations
 
@@ -89,7 +89,7 @@ def workspace_tar(destination: Path, samples: bool = True) -> int:
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--version', default='v3', choices=('v3', 'v3.1', 'v3.2', 'v3.3', 'v3.4', 'v3.5', 'v3.6',
-                                                            'theory-v1'))
+                                                            'v3.7', 'theory-v1'))
     parser.add_argument('--force', action='store_true', help='replace an existing seal')
     parser.add_argument('--provisional', action='store_true',
                         help='no samples.json yet: lets the task image be loaded into the grading daemons early; '
