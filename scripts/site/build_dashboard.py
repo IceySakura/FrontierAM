@@ -408,7 +408,7 @@ def task_page(task: dict) -> str:
 
 
 BOARD_MODELS = ['gpt-6.2-sol', 'gpt-6-astra', 'gpt-6.1-sol', 'claude-opus-5-5', 'hy4', 'qwen4-max', 'qwen3.8-max-0902',
-                'minimax-m3.1-flash', 'glm-5.4', 'glm-5.3', 'intern-s2']
+                'minimax-m3.1-flash', 'glm-5.3', 'intern-s2']
 
 
 def index_page(site: dict, tasks: list[dict]) -> str:
