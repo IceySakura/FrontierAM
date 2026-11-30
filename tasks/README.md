@@ -8,7 +8,7 @@
 | [exponential](exponential/README.md) | 28 |
 | [galaxy-gravity](galaxy-gravity/README.md) | 26 |
 | [polarization-demosaicking](polarization-demosaicking/README.md) | 29 |
-| [trajectory-covariance](trajectory-covariance/README.md) | 21 |
+| [trajectory-covariance](trajectory-covariance/README.md) | 22 |
 | [species-tree](species-tree/README.md) | 23 |
 | [ihvp-sequence](ihvp-sequence/README.md) | 28 |
 | [pdhcg-qp](pdhcg-qp/README.md) | 0 |

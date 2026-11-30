@@ -1,0 +1,56 @@
+{
+ "model": "glm-5.4",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "trajectory-covariance-v2-20261130T134556Z-49d753",
+ "raw": "白化误差 \\(E = 0.2508\\)（\\(U = 0.3493\\)，\\(W = 0.2290\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 40.959,
+ "review": null,
+ "process": {
+  "minutes": 146.3,
+  "public_tests": 8,
+  "public_curve": [
+   {
+    "minute": 68.0,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 80.0,
+    "score": 40.16381537509023,
+    "status": "ok"
+   },
+   {
+    "minute": 93.6,
+    "score": 39.640185930279614,
+    "status": "ok"
+   },
+   {
+    "minute": 100.8,
+    "score": 47.85839359956712,
+    "status": "ok"
+   },
+   {
+    "minute": 118.5,
+    "score": 48.365925918136654,
+    "status": "ok"
+   },
+   {
+    "minute": 127.2,
+    "score": 46.56973425126333,
+    "status": "ok"
+   },
+   {
+    "minute": 131.8,
+    "score": 34.40590777338627,
+    "status": "ok"
+   },
+   {
+    "minute": 135.8,
+    "score": 48.365925918136654,
+    "status": "ok"
+   }
+  ]
+ }
+}
