@@ -58,6 +58,7 @@ HARNESS_IMAGES = {'exponential': 'frontieram-exponential-harness:v6', 'conic': '
                   'blackbox-cubature-v3.6': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'blackbox-cubature-v3.7': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'blackbox-cubature-v3.8': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'blackbox-cubature-v3.9': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'blackbox-cubature-theory-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'decentralized-sum-of-nonconvex-theory-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'blackbox-cubature-theory-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
@@ -508,6 +509,23 @@ SCORING_DISCLOSURE['blackbox-cubature-v3.8'] = (
     'guarantees, assuming the estimated structure known, a narrower class than the family, or asymptotic statements '
     'only score nothing. The theory score is the mean of the eleven family scores, a family without such a result '
     'scoring zero; ending the session early earns nothing.'
+)
+SCORING_DISCLOSURE['blackbox-cubature-v3.9'] = (
+    SCORING_DISCLOSURE['blackbox-cubature-v3.8'].split(' It is scored per family:')[0]
+    + ' It is scored per family, over the five families whose gap is still open (H3t, C1t, C5, lv_call, lv_digital; the '
+    'others are closed under their classes and count for the program only). For each of them, a result scores if it is '
+    "either a finite-sample guarantee for the branch your program actually runs on that family's instances, including "
+    "the identification step and the probability that it fails, on the family's whole class, that is strictly stronger "
+    "than the family's reference guarantee in some dimension, or a new optimality certificate: a lower bound over all "
+    'black-box algorithms matching the reference guarantee or your own upper bound. It needs a complete proof formalized '
+    'in Lean (the statement in theory/formal/Theory/Statements.lean, the proof in theory/formal/Theory/Proofs.lean, '
+    'listed as proved in theory/formal/manifest.json, accepted by `lake comparator` with axioms limited to propext, '
+    'Quot.sound and Classical.choice, and judged by reviewers to match what THEORY.md claims). Results of the same type '
+    'and order as the reference guarantee, rates that standard techniques give directly, and improvements that rest only '
+    'on the reference being told the family score nothing. Eligible results are rated on three dimensions (assumptions '
+    'and information, error guarantee, cost): one improvement with the others equal scores about 66.7, two about 83.3, '
+    'three 100, and an improvement with one worse dimension 50. The theory score is the mean of the five family scores, '
+    'a family without such a result scoring zero; ending the session early earns nothing.'
 )
 SCORING_DISCLOSURE['decentralized-sum-of-nonconvex-theory-v2'] = SCORING_DISCLOSURE['blackbox-cubature-theory-v2'].replace(
     ' The score is the best of these among the verified results;',

@@ -994,6 +994,14 @@ class BlackboxCubatureV38(BlackboxCubatureV37):
         return result
 
 
+class BlackboxCubatureV39(BlackboxCubatureV38):
+    """v3.9: v3.8 (same instances, references and program score) with the theory restricted to the families whose gap
+    is open under their classes (user decision 2026-12-01, route 1; analysis/OPENNESS_CHECK.md): H3t, C1t, C5, lv_call,
+    lv_digital. Improving the reference guarantee or a new optimality certificate scores; results of the reference's
+    type and order, standard-technique rates and label-only improvements are trivial."""
+    VERSION = ROOT / 'tasks/blackbox-cubature/versions/v3.9'
+
+
 class TheoryOnlyTask(PublicInternetDev, OperatorTask):
     """Theory only (user decision 2026-11-27): one single-setting session with Lean and the public internet, no
     program. Scored only by the Lean check (scripts/grade/lean-comparator.py) and the theory review
@@ -1104,7 +1112,7 @@ CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2
            'blackbox-cubature-v3.2': BlackboxCubatureV32, 'blackbox-cubature-v3.3': BlackboxCubatureV33,
            'blackbox-cubature-v3.4': BlackboxCubatureV34, 'blackbox-cubature-v3.5': BlackboxCubatureV35,
            'blackbox-cubature-v3.6': BlackboxCubatureV36, 'blackbox-cubature-v3.7': BlackboxCubatureV37,
-           'blackbox-cubature-v3.8': BlackboxCubatureV38,
+           'blackbox-cubature-v3.8': BlackboxCubatureV38, 'blackbox-cubature-v3.9': BlackboxCubatureV39,
            'blackbox-cubature-theory-v1': BlackboxCubatureTheoryV1,
            'decentralized-sum-of-nonconvex-theory-v1': DecentralizedSumOfNonconvexTheoryV1,
            'blackbox-cubature-theory-v2': BlackboxCubatureTheoryV2,

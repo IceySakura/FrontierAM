@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "id": "R0",
+      "claim": "THEORY.md, example entry (replace)",
+      "lean": ["Cubature.gaussian_integral_example"],
+      "status": "proved",
+      "families": ["C5"],
+      "branch": "the branch your program runs on these families, with its trigger (example: none)",
+      "comparison": {
+        "reference": "B-RAREIS",
+        "route": "improvement",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "example only"},
+          "B": {"rating": "worse", "reason": "example only: no error bound"},
+          "C": {"rating": "equal", "reason": "example only"}
+        },
+        "human": ["The classical Gaussian integral (Mathlib: integral_gaussian)"]
+      },
+      "coordinates": {
+        "class": "the one-dimensional function exp(-x^2)",
+        "inputs": [],
+        "metric": "none (exact identity)",
+        "bound": "integral equals sqrt(pi)",
+        "cost": "no queries",
+        "detection": "not applicable",
+        "validity": "always",
+        "guarantee": "exact"
+      }
+    }
+  ]
+}

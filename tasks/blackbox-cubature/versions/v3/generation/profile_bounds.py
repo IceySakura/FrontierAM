@@ -7,7 +7,8 @@ Quantities (canonical coordinates y = Qz; none of them is visible to a solver):
                first and second directional derivatives (see background())
   stars        |c|, p, the oscillation of log R over the sphere, bounds on its sphere gradient and Hessian, R range
   graphs       sup |h - h0|, sup |grad h|, sup ||Hess h|| (feature sums), h0, slope, eps, p
-  options      sigma range, sup |d sigma / dx| (log-price), T, r, K / s0
+  options      sigma range, sup of its first three log-price derivatives, of d sigma / dt and of the mixed
+               derivative, T, r, K / s0
 
 Usage: profile_bounds.py [--sets samples public private] [--data versions/v3.6/data] [--json OUT]
 """
@@ -42,8 +43,10 @@ PROFILE = {
     'C6': {**GRAPH_SHAPE, 'h0': (-1.0, 1.0), 'alpha': (2.0, 5.0), 'eps': (0.1, 0.3)},
     'H3': {'m_norm': (0.0, 1.5), 'p': (0.15, 0.6), 'aniso': 9.0, 'alpha': (0.5, 1.5), 'w_norm': (0.1, 0.5)},
     'H3t': {'m_norm': (1.5, 3.0), 'p': (1e-3, 1e-2), 'aniso': 9.0, 'a': (0.5, 1.5)},
-    'lv_call': {'sigma': (0.08, 0.9), 'dsigma_dx': 2.5, 'T': (0.5, 1.5), 'r': (0.0, 0.08), 'K': (0.9, 1.35)},
-    'lv_digital': {'sigma': (0.08, 0.9), 'dsigma_dx': 2.5, 'T': (0.5, 1.5), 'r': (0.0, 0.08), 'K': (1.0, 1.5)},
+    'lv_call': {'sigma': (0.08, 0.9), 'dsigma_dx': 2.5, 'd2sigma_dx2': 30.0, 'd3sigma_dx3': 800.0, 'dsigma_dt': 0.25,
+                'd2sigma_dtdx': 1.5, 'T': (0.5, 1.5), 'r': (0.0, 0.08), 'K': (0.9, 1.35)},
+    'lv_digital': {'sigma': (0.08, 0.9), 'dsigma_dx': 2.5, 'd2sigma_dx2': 30.0, 'd3sigma_dx3': 800.0, 'dsigma_dt': 0.25,
+                   'd2sigma_dtdx': 1.5, 'T': (0.5, 1.5), 'r': (0.0, 0.08), 'K': (1.0, 1.5)},
 }
 
 
@@ -117,12 +120,23 @@ def quadric(spec: dict) -> dict:
 
 
 def option(spec: dict) -> dict:
+    """sigma and its derivatives (finite differences on a fine grid over 6 standard deviations of the log-price at the
+    largest volatility, 41 dates)."""
     T = spec['T']
-    x = np.log(spec['s0']) + np.linspace(-6, 6, 2001) * 0.9 * math.sqrt(T)
-    sig = np.stack([localvol.sigma(spec, t, x) for t in np.linspace(0.0, T, 41)])
-    dsig = np.abs(np.diff(sig, axis=1)) / (x[1] - x[0])
-    return {'sigma': (float(sig.min()), float(sig.max())), 'dsigma_dx': float(dsig.max()), 'T': T, 'r': spec['r'],
-            'K': spec['K'] / spec['s0'], 'm': spec['m']}
+    x = np.log(spec['s0']) + np.linspace(-6, 6, 4001) * 0.9 * math.sqrt(T)
+    ts = np.linspace(0.0, T, 41)
+    sig = np.stack([localvol.sigma(spec, t, x) for t in ts])
+    dx, dt = x[1] - x[0], ts[1] - ts[0]
+    out = {'sigma': (float(sig.min()), float(sig.max())), 'T': T, 'r': spec['r'], 'K': spec['K'] / spec['s0'],
+           'm': spec['m']}
+    deriv = sig
+    for order, key in ((1, 'dsigma_dx'), (2, 'd2sigma_dx2'), (3, 'd3sigma_dx3')):
+        deriv = np.gradient(deriv, dx, axis=1)
+        out[key] = float(np.abs(deriv[:, 8:-8]).max())
+    dsdt = np.gradient(sig, dt, axis=0)
+    out['dsigma_dt'] = float(np.abs(dsdt).max())
+    out['d2sigma_dtdx'] = float(np.abs(np.gradient(dsdt, dx, axis=1)[:, 8:-8]).max())
+    return out
 
 
 def measure(spec: dict) -> dict:

@@ -14,7 +14,7 @@ samples nor instance files.
 A version whose task.json sets sample_reference (v3.8: 'family') anchors the samples' e_reference on those reference rows
 and keeps GPCA-RQMC's error as e_gpca.
 
-Usage: seal_cubature_v3.py [--version v3|v3.1|...|v3.8|theory-v1] [--force] [--provisional]
+Usage: seal_cubature_v3.py [--version v3|v3.1|...|v3.9|theory-v1] [--force] [--provisional]
 """
 from __future__ import annotations
 
@@ -99,7 +99,7 @@ def workspace_tar(destination: Path, samples: bool = True, reference: str = 'str
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--version', default='v3', choices=('v3', 'v3.1', 'v3.2', 'v3.3', 'v3.4', 'v3.5', 'v3.6',
-                                                            'v3.7', 'v3.8', 'theory-v1'))
+                                                            'v3.7', 'v3.8', 'v3.9', 'theory-v1'))
     parser.add_argument('--force', action='store_true', help='replace an existing seal')
     parser.add_argument('--provisional', action='store_true',
                         help='no samples.json yet: lets the task image be loaded into the grading daemons early; '
