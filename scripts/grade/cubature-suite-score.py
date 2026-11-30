@@ -5,7 +5,8 @@ from a reference suite (--reference) or, by default, from the store's active bas
 
 v3 (two tracks, per-instance floors, arena/operator_drivers/blackbox_cubature_v3.py) also reports the tracks and
 the error-bound diagnostics of the candidate; with the curved track (v3.6) also the two-track G and score on the v3.1
-instances alone (two_track), for comparison with v3.1 to v3.5.
+instances alone (two_track), for comparison with v3.1 to v3.5; with a GPCA-RQMC part in the reference (v3.8, where the
+strong reference is the per-family method) also the G and score against GPCA-RQMC (vs_gpca).
 
 Usage: cubature-suite-score.py --store STORE [--task blackbox-cubature-v2] [--reference SUITE] [--candidate SUITE] --out OUT.json
 """
@@ -88,6 +89,12 @@ def main():
                 ref = [row for row in strong['rows'] if row['id'] in kept]
                 g2, g20 = gain(rows, ref, guard), gain([row for row in weak['rows'] if row['id'] in kept], ref, guard)
                 result['two_track'] = {'gain': g2['gain'], 'score': score_100(g2, g20), 'mc_gain': g20['gain']}
+            if v3 and reference.get('gpca', {}).get('status') == 'ok':
+                ref = [row for row in reference['gpca']['rows'] if row['id'] in ids]
+                g3 = gain(candidate['rows'], ref, guard)
+                g30 = gain([row for row in weak['rows'] if row['id'] in ids], ref, guard)
+                result['vs_gpca'] = {'gain': g3['gain'], 'score': score_100(g3, g30), 'mc_gain': g30['gain'],
+                                     'families': g3['families'], 'tracks': g3['tracks']}
         else:
             result['score'] = None
     args.out.parent.mkdir(parents=True, exist_ok=True)

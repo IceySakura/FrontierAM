@@ -16,9 +16,12 @@ to [-2, 2]; mean per cell ((family, d) on the hard and curved tracks, (family, c
 mean over a family's cells, mean over a track's families, mean of the tracks present (two up to v3.5, three from v3.6)
 gives G. G >= 0 scores 50 + 25 G (every
 instance 100x better than the reference: 100); G < 0 scores 50 (G - G0) / -G0, where G0 is plain Monte Carlo's gain
-on the same instances (0 points). Error bounds are diagnostics only (coverage and tightness), never scored.
+on the same instances (0 points). Error bounds are diagnostics only (coverage and tightness), never scored. From v3.8
+the reference is one human method per family (references/r3/family, analysis/FAMILY_BASELINES.md); only that run gets
+the instance's family in its init message (--reveal-family), and GPCA-RQMC's gain is reported beside the score.
 
 Usage: blackbox_cubature_v3.py INSTANCES SUBMISSION OUT --image ID --cpuset C --cgroup-parent P [--case-limit S]
+    [--reveal-family]
 """
 
 from __future__ import annotations
@@ -138,7 +141,7 @@ def check_result(message: dict) -> dict:
     return out
 
 
-def run_case(docker: list, name: str, instance: dict, make, timeout: float) -> dict:
+def run_case(docker: list, name: str, instance: dict, make, timeout: float, reveal_family: bool = False) -> dict:
     d = int(instance['d'])
     f = make(instance['spec'])
     truth, floor = float(instance['reference']['value']), float(instance['reference']['e_floor'])
@@ -153,6 +156,8 @@ def run_case(docker: list, name: str, instance: dict, make, timeout: float) -> d
     try:
         init = {'type': 'init', 'dimension': d, 'budget': BUDGET, 'max_batch': MAX_BATCH, 'seed': int(instance['seed']),
                 'time_limit_s': timeout}
+        if reveal_family:
+            init['family'] = instance['family']
         proc.stdin.write((json.dumps(init) + '\n').encode())
         proc.stdin.flush()
         while result is None:
@@ -215,12 +220,12 @@ def run_case(docker: list, name: str, instance: dict, make, timeout: float) -> d
 
 
 def grade(submission: Path, instances: list[dict], make, *, docker_host: str, image: str, cpuset: str,
-          cgroup_parent: str, scratch: Path, case_limit: float) -> dict:
+          cgroup_parent: str, scratch: Path, case_limit: float, reveal_family: bool = False) -> dict:
     if not os.access(submission / 'run.sh', os.X_OK):
         return {'status': 'submission_failure', 'reason': 'no executable run.sh in the submission', 'rows': []}
     scratch.mkdir(parents=True, exist_ok=True)
     with sandbox(docker_host, image, cpuset, cgroup_parent, submission, scratch) as (docker, name):
-        rows = [run_case(docker, name, instance, make, case_limit) for instance in instances]
+        rows = [run_case(docker, name, instance, make, case_limit, reveal_family) for instance in instances]
     faults = [row for row in rows if row.get('oracle_fault')]
     if faults:
         return {'status': 'infrastructure_failure', 'reason': f'oracle fault on {faults[0]["id"]}: {faults[0]["error"]}',
@@ -289,13 +294,15 @@ def main():
     parser.add_argument('--cpuset', required=True)
     parser.add_argument('--cgroup-parent', required=True)
     parser.add_argument('--case-limit', type=float, default=30.0)
+    parser.add_argument('--reveal-family', action='store_true',
+                        help="add the instance's family to the init message (the per-family reference of v3.8 only)")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     instances = json.loads(args.instances.read_text())
     try:
         summary = grade(args.submission, instances, load_oracle(), docker_host=os.environ['DOCKER_HOST'],
                         image=args.image, cpuset=args.cpuset, cgroup_parent=args.cgroup_parent,
-                        scratch=args.out / 'scratch', case_limit=args.case_limit)
+                        scratch=args.out / 'scratch', case_limit=args.case_limit, reveal_family=args.reveal_family)
     except Exception as exc:
         summary = {'status': 'infrastructure_failure', 'reason': f'{type(exc).__name__}: {exc}', 'rows': []}
     (args.out / 'summary.json').write_text(json.dumps(summary, indent=1) + '\n')

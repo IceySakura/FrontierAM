@@ -715,7 +715,7 @@ class BlackboxCubatureV3(BlackboxCubature):
         limit = self.spec.get('case_limit_s', 30)
         return [{'id': c['id'], 'group': c['family'], 'time_limit_seconds': limit} for c in self.cases()]
 
-    def run_grader(self, source, out, placement, case_ids=None):
+    def run_grader(self, source, out, placement, case_ids=None, reveal_family=False):
         out.parent.mkdir(parents=True, exist_ok=True)
         instances = self.cases()
         if case_ids:
@@ -730,7 +730,8 @@ class BlackboxCubatureV3(BlackboxCubature):
         done = subprocess.run([str(GRADER_PYTHON), '-B', str(driver), str(listing), str(source), str(out),
                                '--image', self.lock()['image']['id'], '--cpuset', placement.cpuset,
                                '--cgroup-parent', placement.cgroup_parent,
-                               '--case-limit', str(self.spec.get('case_limit_s', 30))],
+                               '--case-limit', str(self.spec.get('case_limit_s', 30)),
+                               *(['--reveal-family'] if reveal_family else [])],
                               env={**os.environ, 'DOCKER_HOST': placement.docker_host},
                               capture_output=True, text=True, timeout=self.grade_timeout)
         (out.parent / f'{out.name}-grader.log').write_text(done.stdout + done.stderr)
@@ -940,6 +941,59 @@ class BlackboxCubatureV37(BlackboxCubatureV36):
     VERSION = ROOT / 'tasks/blackbox-cubature/versions/v3.7'
 
 
+class BlackboxCubatureV38(BlackboxCubatureV37):
+    """v3.8: one human reference per family, the same method for the program score and the theory (user decision
+    2026-11-30; analysis/FAMILY_BASELINES.md). references/r3/family runs the method chosen for the instance's family,
+    which only that run learns from its init message (--reveal-family). The program score is v3.6's three-track G
+    against it (plain Monte Carlo 0 points, the family references 50); GPCA-RQMC, the reference of v3.1 to v3.7, is
+    graded beside them and the G against it is reported. Theory: the per-family rubric of
+    analysis/THEORY_RUBRIC_V38.md, reported separately."""
+    VERSION = ROOT / 'tasks/blackbox-cubature/versions/v3.8'
+    REFERENCES = ('weak', 'strong', 'gpca')
+
+    def reference_archive(self, runtime: dict, output: Path) -> Path:
+        output.mkdir(parents=True, exist_ok=True)
+        pair = output / 'pair'
+        for which in self.REFERENCES:
+            shutil.copytree(self.reference_dir(which), pair / which)
+            if not (pair / which / 'README.md').exists():
+                (pair / which / 'README.md').write_text(f'{which} reference of {self.name}, graded for the local anchors.\n')
+        (pair / PAIR).write_text(json.dumps({'task': self.name, 'references': self.spec['references']}) + '\n')
+        return tar_directory(pair, output / 'incoming.tar')
+
+    async def grade(self, runtime, placement, output, case_ids=None):
+        source = output / 'source'
+        if (source / PAIR).exists():
+            parts = {which: self.run_grader(source / which, output / which, placement, case_ids,
+                                            reveal_family=which == 'strong') for which in self.REFERENCES}
+            return {'exit_status': 'finished', 'kind': 'reference_pair', 'parts': parts}
+        return {'exit_status': 'finished', 'kind': 'candidate',
+                'parts': {'candidate': self.run_grader(source, output / 'candidate', placement, case_ids)}}
+
+    def baseline_ok(self, metrics):
+        ok, reason = super().baseline_ok(metrics)
+        gpca = metrics['parts'].get('gpca', {})
+        if ok and gpca.get('status') != 'ok':
+            return False, f'GPCA-RQMC reference not valid: {gpca.get("status")}'
+        return ok, reason.replace('over GPCA-RQMC', 'over the family references')
+
+    def score(self, runtime, metrics, baseline):
+        from .operator_drivers.blackbox_cubature_v3 import gain, score_100
+
+        result = super().score(runtime, metrics, baseline)
+        if result.get('status') != 'ok' or result.get('score') is None:
+            return result
+        anchors = baseline['metrics']['parts']
+        rows = metrics['parts']['candidate']['rows']
+        ids = {row['id'] for row in rows}
+        gpca = [row for row in anchors['gpca']['rows'] if row['id'] in ids]
+        candidate = gain(rows, gpca)
+        mc = gain([row for row in anchors['weak']['rows'] if row['id'] in ids], gpca)
+        result['vs_gpca'] = {'raw_error': candidate['gain'], 'score': score_100(candidate, mc),
+                             'families': candidate['families'], 'anchors': {'weak': mc['gain'], 'strong': 0.0}}
+        return result
+
+
 class TheoryOnlyTask(PublicInternetDev, OperatorTask):
     """Theory only (user decision 2026-11-27): one single-setting session with Lean and the public internet, no
     program. Scored only by the Lean check (scripts/grade/lean-comparator.py) and the theory review
@@ -1050,6 +1104,7 @@ CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2
            'blackbox-cubature-v3.2': BlackboxCubatureV32, 'blackbox-cubature-v3.3': BlackboxCubatureV33,
            'blackbox-cubature-v3.4': BlackboxCubatureV34, 'blackbox-cubature-v3.5': BlackboxCubatureV35,
            'blackbox-cubature-v3.6': BlackboxCubatureV36, 'blackbox-cubature-v3.7': BlackboxCubatureV37,
+           'blackbox-cubature-v3.8': BlackboxCubatureV38,
            'blackbox-cubature-theory-v1': BlackboxCubatureTheoryV1,
            'decentralized-sum-of-nonconvex-theory-v1': DecentralizedSumOfNonconvexTheoryV1,
            'blackbox-cubature-theory-v2': BlackboxCubatureTheoryV2,
