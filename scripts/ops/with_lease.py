@@ -23,13 +23,15 @@ def main():
     parser.add_argument('--memory-gib', type=int, default=4)
     parser.add_argument('--timeout', type=int, default=7200, help='seconds to wait for a lease')
     parser.add_argument('--label', default='with_lease')
+    parser.add_argument('--isolation', default='shared', help='broker isolation (dev_idle: wait until no development lease)')
     parser.add_argument('command', nargs=argparse.REMAINDER)
     args = parser.parse_args()
     command = args.command[1:] if args.command[:1] == ['--'] else args.command
     if not command:
         parser.error('no command')
     layout, broker, _ = context()
-    with broker.acquire(args.kind, args.memory_gib * 2**30, args.label, timeout=args.timeout) as lease:
+    with broker.acquire(args.kind, args.memory_gib * 2**30, args.label, timeout=args.timeout,
+                        isolation=args.isolation) as lease:
         placement = placement_for(lease, layout)
         env = {**os.environ, 'LEASE_CPUSET': placement.cpuset, 'LEASE_CGROUP': placement.cgroup_parent}
         if args.pin:
