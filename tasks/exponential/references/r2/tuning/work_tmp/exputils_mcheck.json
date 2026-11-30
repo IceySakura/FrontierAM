@@ -1,0 +1,32 @@
+{
+  "syn_geometric_p4_k16_m180_1e-4": {
+    "valid": false,
+    "reason": "accuracy_failure",
+    "time": 53.455650518648326,
+    "err": 17.829814963874583
+  },
+  "syn_geometric_p7_k16_m180_1e-6": {
+    "valid": true,
+    "reason": "ok",
+    "time": 94.51843197876588,
+    "err": 0.023230392692641513
+  },
+  "syn_geometric_p10_k16_m150_1e-6": {
+    "valid": false,
+    "reason": "wall_timeout",
+    "time": 150.1298365201801,
+    "err": 0.004504215570841345
+  },
+  "syn_geometric_p10_k16_m120_1e-6": {
+    "valid": false,
+    "reason": "wall_timeout",
+    "time": 150.0998332919553,
+    "err": 0.004503487714837439
+  },
+  "syn_diffusion3d_p7_k16_m180_1e-6": {
+    "valid": true,
+    "reason": "ok",
+    "time": 27.39688586210832,
+    "err": 0.0023693715053444823
+  }
+}

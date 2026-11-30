@@ -1,0 +1,3685 @@
+{
+  "protocol": "FAMEXP2",
+  "scope": "public trusted local development only",
+  "calibrated_reference_available": false,
+  "score": null,
+  "repeats": 1,
+  "runs": [
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 8,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 11143,
+      "nnz": 76779,
+      "t": 0.0004166666666666667,
+      "rtol": 0.0001,
+      "atol": 1e-07,
+      "time_seconds": 0.011525025125592947,
+      "cpu_seconds": 0.016988999999999997,
+      "memory_bytes": 37888000,
+      "child_exit_seconds": 0.011525025125592947,
+      "last_output_seconds": 0.01029477221891284,
+      "startup_seconds": 0.01493294583633542,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 3.7379847210149836e-13,
+          "scaled_error": 2.849045667203948e-06,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "standard_DIMACS10_fe_4elt2_p4_k1"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 15,
+      "returncode": 0,
+      "scenario": "reuse",
+      "request_count": 16,
+      "n": 11143,
+      "nnz": 76779,
+      "t": 0.0004166666666666667,
+      "rtol": 0.0001,
+      "atol": 1e-07,
+      "time_seconds": 0.10569992614910007,
+      "cpu_seconds": 0.100654,
+      "memory_bytes": 43573248,
+      "child_exit_seconds": 0.10569992614910007,
+      "last_output_seconds": 0.10395651217550039,
+      "startup_seconds": 0.00785822095349431,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 1.2235550571858267e-12,
+          "scaled_error": 8.63685923049014e-06,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.0922213911079837e-08,
+          "scaled_error": 0.00010911304547993215,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.1255984588842693e-08,
+          "scaled_error": 0.00011244741847785175,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.1302832114701289e-08,
+          "scaled_error": 0.0001129154452985379,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.1254714604724825e-08,
+          "scaled_error": 0.00011243471191837191,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.2130987826065336e-13,
+          "scaled_error": 3.1717701587140715e-06,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.748421351090769e-09,
+          "scaled_error": 3.753944238353926e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.755454391907165e-09,
+          "scaled_error": 3.761082303139601e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.7637765126774525e-09,
+          "scaled_error": 3.7693937666192304e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.096845113681468e-09,
+          "scaled_error": 3.0988534978987334e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 8.903998789413187e-21,
+          "scaled_error": 8.903998789413152e-14,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.139797726843142e-09,
+          "scaled_error": 5.131705273273513e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.024217111793128e-09,
+          "scaled_error": 6.165487641684345e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.9713414506638003e-09,
+          "scaled_error": 5.843205081670459e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.813376671044864e-09,
+          "scaled_error": 3.547887443975754e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.151088230809394e-12,
+          "scaled_error": 8.125328966673405e-06,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "standard_DIMACS10_fe_4elt2_p4_k16"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 22,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 11143,
+      "nnz": 76779,
+      "t": 0.0004166666666666667,
+      "rtol": 1e-07,
+      "atol": 1e-10,
+      "time_seconds": 0.008381260093301535,
+      "cpu_seconds": 0.01441,
+      "memory_bytes": 44634112,
+      "child_exit_seconds": 0.008381260093301535,
+      "last_output_seconds": 0.007526139263063669,
+      "startup_seconds": 0.007276410702615976,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 6.391553952767026e-13,
+          "scaled_error": 6.4011323379443014e-06,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "standard_DIMACS10_fe_4elt2_p7_k1"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 29,
+      "returncode": 0,
+      "scenario": "reuse",
+      "request_count": 16,
+      "n": 11143,
+      "nnz": 76779,
+      "t": 0.0004166666666666667,
+      "rtol": 1e-07,
+      "atol": 1e-10,
+      "time_seconds": 0.09054734883829951,
+      "cpu_seconds": 0.090857,
+      "memory_bytes": 44634112,
+      "child_exit_seconds": 0.0903926589526236,
+      "last_output_seconds": 0.09054734883829951,
+      "startup_seconds": 0.010625051334500313,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 5.363006046199548e-16,
+          "scaled_error": 3.7856513268033513e-06,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.582956402212403e-12,
+          "scaled_error": 6.576381164525799e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 7.015832359513752e-12,
+          "scaled_error": 7.008823537512381e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.3824501239651e-12,
+          "scaled_error": 6.376075155011867e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.793454687681333e-12,
+          "scaled_error": 6.786668024075625e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.3849737289249884e-16,
+          "scaled_error": 1.7591953802558618e-06,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 9.021683275651018e-13,
+          "scaled_error": 9.033371491259046e-06,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.1330936189324348e-12,
+          "scaled_error": 1.135736581810414e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.2640999358382032e-12,
+          "scaled_error": 1.26722072088241e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.815214645262131e-12,
+          "scaled_error": 1.8164452431424984e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 8.893524299860341e-21,
+          "scaled_error": 8.893524299860304e-11,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.1000757516608246e-12,
+          "scaled_error": 3.7177711637999566e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.9542479573763103e-12,
+          "scaled_error": 3.6906630278797465e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.7288392939462938e-12,
+          "scaled_error": 3.409237253140675e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.8297585668847205e-12,
+          "scaled_error": 3.494717977272113e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.321806363645099e-16,
+          "scaled_error": 3.7565693256984555e-06,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "standard_DIMACS10_fe_4elt2_p7_k16"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 36,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 11143,
+      "nnz": 76779,
+      "t": 0.0004166666666666667,
+      "rtol": 1e-10,
+      "atol": 1e-13,
+      "time_seconds": 0.012571213766932487,
+      "cpu_seconds": 0.021442,
+      "memory_bytes": 44634112,
+      "child_exit_seconds": 0.012571213766932487,
+      "last_output_seconds": 0.011466535739600658,
+      "startup_seconds": 0.01102300500497222,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 8.881784197001252e-16,
+          "scaled_error": 1.640569051506992e-05,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "standard_DIMACS10_fe_4elt2_p10_k1"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 43,
+      "returncode": 0,
+      "scenario": "reuse",
+      "request_count": 16,
+      "n": 11143,
+      "nnz": 76779,
+      "t": 0.0004166666666666667,
+      "rtol": 1e-10,
+      "atol": 1e-13,
+      "time_seconds": 0.11175844818353653,
+      "cpu_seconds": 0.111193,
+      "memory_bytes": 44634112,
+      "child_exit_seconds": 0.11175844818353653,
+      "last_output_seconds": 0.11095881089568138,
+      "startup_seconds": 0.008927071932703257,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 3.2526065174565133e-19,
+          "scaled_error": 2.2959575808087187e-06,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.218847493575595e-15,
+          "scaled_error": 4.214633591183872e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.6629367034256575e-15,
+          "scaled_error": 4.658280039945304e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.551914400963142e-15,
+          "scaled_error": 4.5473670352419424e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.6629367034256575e-15,
+          "scaled_error": 4.65828003893746e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.0842021724855044e-19,
+          "scaled_error": 8.246548197112493e-07,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 9.992007221626409e-16,
+          "scaled_error": 1.001305358112884e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 9.992007221626409e-16,
+          "scaled_error": 1.0011146643833855e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.551115123125783e-16,
+          "scaled_error": 5.560128638978562e-06,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.551115123125783e-16,
+          "scaled_error": 5.5545645749177566e-06,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 9.222410672253516e-21,
+          "scaled_error": 9.222410672253478e-08,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.5543122344752192e-15,
+          "scaled_error": 1.8412125495178305e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.6653345369377348e-15,
+          "scaled_error": 1.972056585678844e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 9.43689570931383e-16,
+          "scaled_error": 1.9246648050234476e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 8.881784197001252e-16,
+          "scaled_error": 1.8533854304453053e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.2526065174565133e-19,
+          "scaled_error": 2.295957580817619e-06,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "standard_DIMACS10_fe_4elt2_p10_k16"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 50,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 10974,
+      "nnz": 428650,
+      "t": 5.119247423442036e-10,
+      "rtol": 0.0001,
+      "atol": 1e-07,
+      "time_seconds": 0.06902586901560426,
+      "cpu_seconds": 0.0685,
+      "memory_bytes": 50618368,
+      "child_exit_seconds": 0.06902586901560426,
+      "last_output_seconds": 0.06747719133272767,
+      "startup_seconds": 0.0091588469222188,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 7.389968983897935e-12,
+          "scaled_error": 7.389965210446113e-05,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "standard_HB_bcsstk17_p4_k1"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 57,
+      "returncode": 0,
+      "scenario": "reuse",
+      "request_count": 16,
+      "n": 10974,
+      "nnz": 428650,
+      "t": 5.119247423442036e-10,
+      "rtol": 0.0001,
+      "atol": 1e-07,
+      "time_seconds": 0.5530793140642345,
+      "cpu_seconds": 0.550334,
+      "memory_bytes": 54099968,
+      "child_exit_seconds": 0.5530793140642345,
+      "last_output_seconds": 0.5518053178675473,
+      "startup_seconds": 0.00905177602544427,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 1.5024442266971853e-11,
+          "scaled_error": 0.00015024432392705465,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.6927726876356815e-08,
+          "scaled_error": 0.0002477587250049886,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.724354691314602e-08,
+          "scaled_error": 0.00024744763062391683,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.904080370098484e-08,
+          "scaled_error": 0.00023016656418016417,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.203399339708369e-08,
+          "scaled_error": 0.00028211539693319323,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 7.583665159723126e-12,
+          "scaled_error": 7.583661170546544e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.0149537078840698e-09,
+          "scaled_error": 1.0578687371470204e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 8.017907449087147e-10,
+          "scaled_error": 8.137368903073094e-06,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.3039123941970274e-09,
+          "scaled_error": 2.305688380557595e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.508635743581067e-09,
+          "scaled_error": 2.5063047735120168e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.994030660755392e-24,
+          "scaled_error": 3.994030660755392e-17,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.183433405773428e-09,
+          "scaled_error": 2.9211124253054384e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.538277670855905e-09,
+          "scaled_error": 3.356207244692393e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.096092783873907e-10,
+          "scaled_error": 0.0001331749937203152,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.378285620680212e-11,
+          "scaled_error": 1.4850674784185493e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.362768237246948e-11,
+          "scaled_error": 0.00013627672447772372,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "standard_HB_bcsstk17_p4_k16"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 64,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 10974,
+      "nnz": 428650,
+      "t": 5.119247423442036e-10,
+      "rtol": 1e-07,
+      "atol": 1e-10,
+      "time_seconds": 0.010057829786092043,
+      "cpu_seconds": 0.013855,
+      "memory_bytes": 55672832,
+      "child_exit_seconds": 0.010057829786092043,
+      "last_output_seconds": 0.009988078847527504,
+      "startup_seconds": 0.007095523178577423,
+      "stderr_bytes": 71,
+      "stderr": " happy breakdown: mbrkdwn =           1  h =   0.0000000000000000     \n",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 6.2626570596080455e-12,
+          "scaled_error": 6.256400662187847e-05,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "standard_HB_bcsstk17_p7_k1"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 71,
+      "returncode": 0,
+      "scenario": "reuse",
+      "request_count": 16,
+      "n": 10974,
+      "nnz": 428650,
+      "t": 5.119247423442036e-10,
+      "rtol": 1e-07,
+      "atol": 1e-10,
+      "time_seconds": 0.532219504006207,
+      "cpu_seconds": 0.52151,
+      "memory_bytes": 55672832,
+      "child_exit_seconds": 0.532219504006207,
+      "last_output_seconds": 0.5320247388444841,
+      "startup_seconds": 0.007517222780734301,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 1.1983732734418875e-14,
+          "scaled_error": 0.00011983724547011427,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.791822246133279e-11,
+          "scaled_error": 0.0001165518607381591,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.3743117754927425e-11,
+          "scaled_error": 9.972424159205913e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.4090062450122787e-11,
+          "scaled_error": 8.018931938572811e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.3006706822693559e-11,
+          "scaled_error": 9.019594848478159e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.916774891142744e-15,
+          "scaled_error": 5.916771712449608e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.788771942540647e-12,
+          "scaled_error": 6.867004865671516e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.624611887355968e-12,
+          "scaled_error": 5.627024031766402e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.614530979552001e-12,
+          "scaled_error": 4.6284271008488274e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.000549184360113e-12,
+          "scaled_error": 4.0466508903554376e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.608296819038434e-24,
+          "scaled_error": 3.608296819038434e-14,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.599986809708298e-11,
+          "scaled_error": 0.0001561166680376793,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.649014258475745e-11,
+          "scaled_error": 0.0001661425084824996,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.1463594830340984e-12,
+          "scaled_error": 0.0003105814182562227,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.176167232526005e-13,
+          "scaled_error": 6.328421057680721e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.7785748788005958e-14,
+          "scaled_error": 0.00017785736290871343,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "standard_HB_bcsstk17_p7_k16"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 78,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 10974,
+      "nnz": 428650,
+      "t": 5.119247423442036e-10,
+      "rtol": 1e-10,
+      "atol": 1e-13,
+      "time_seconds": 0.04139987286180258,
+      "cpu_seconds": 0.043996999999999994,
+      "memory_bytes": 55672832,
+      "child_exit_seconds": 0.04139987286180258,
+      "last_output_seconds": 0.04023421090096235,
+      "startup_seconds": 0.006835266016423702,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 4.2674197509029455e-16,
+          "scaled_error": 0.00010582501661547417,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "standard_HB_bcsstk17_p10_k1"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 85,
+      "returncode": 0,
+      "scenario": "reuse",
+      "request_count": 16,
+      "n": 10974,
+      "nnz": 428650,
+      "t": 5.119247423442036e-10,
+      "rtol": 1e-10,
+      "atol": 1e-13,
+      "time_seconds": 0.5222345208749175,
+      "cpu_seconds": 0.5178389999999999,
+      "memory_bytes": 55681024,
+      "child_exit_seconds": 0.5222345208749175,
+      "last_output_seconds": 0.5205118861049414,
+      "startup_seconds": 0.006816750857979059,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 9.647994782440874e-18,
+          "scaled_error": 9.647987946407719e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.5202062658991053e-14,
+          "scaled_error": 0.00017174257656965553,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.7200464103316335e-14,
+          "scaled_error": 0.00017425439871585695,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.275957200481571e-14,
+          "scaled_error": 0.0001340604814640919,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.4091839634365897e-14,
+          "scaled_error": 0.00016879322918017325,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.0388054887662e-18,
+          "scaled_error": 6.038802341610006e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 7.105427357601002e-15,
+          "scaled_error": 7.100308266842671e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 8.992806499463768e-15,
+          "scaled_error": 8.99269049552471e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.661338147750939e-15,
+          "scaled_error": 6.930726719094728e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 8.215650382226158e-15,
+          "scaled_error": 8.227444922961521e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.6015714988638275e-24,
+          "scaled_error": 3.601571498863827e-11,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.9539925233402755e-14,
+          "scaled_error": 0.00019124527626146194,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.8540724511240114e-14,
+          "scaled_error": 0.0001569825762381582,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.117434254131581e-16,
+          "scaled_error": 0.0001823710941764943,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.48172618408671e-16,
+          "scaled_error": 0.0001562180311955263,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.1427754461607604e-17,
+          "scaled_error": 0.0002142773942233045,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "standard_HB_bcsstk17_p10_k16"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 92,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 67600,
+      "nnz": 605284,
+      "t": 0.0009643529024807233,
+      "rtol": 0.0001,
+      "atol": 1e-07,
+      "time_seconds": 0.16504987189546227,
+      "cpu_seconds": 0.164572,
+      "memory_bytes": 58454016,
+      "child_exit_seconds": 0.16504987189546227,
+      "last_output_seconds": 0.16205256013199687,
+      "startup_seconds": 0.00861874595284462,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 4.339155282914037e-11,
+          "scaled_error": 0.00022120416793076727,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_diffusion2d_p4_k1"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 99,
+      "returncode": 0,
+      "scenario": "reuse",
+      "request_count": 16,
+      "n": 67600,
+      "nnz": 605284,
+      "t": 0.0009643529024807233,
+      "rtol": 0.0001,
+      "atol": 1e-07,
+      "time_seconds": 2.4061879930086434,
+      "cpu_seconds": 2.348357,
+      "memory_bytes": 85733376,
+      "child_exit_seconds": 2.4061879930086434,
+      "last_output_seconds": 2.4036001982167363,
+      "startup_seconds": 0.007033256813883781,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 6.906924121183322e-11,
+          "scaled_error": 0.0003516248802213575,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.080920464917149e-08,
+          "scaled_error": 0.000507687230784217,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.577042783144748e-08,
+          "scaled_error": 0.0005572968406853501,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.31760303359996e-08,
+          "scaled_error": 0.0005312812465070775,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.4234150725918084e-08,
+          "scaled_error": 0.0005418467390308789,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.976218879435563e-11,
+          "scaled_error": 0.00020284157691073784,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.0360558860150974e-08,
+          "scaled_error": 0.00031222741539721125,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 9.469511036419576e-09,
+          "scaled_error": 9.640073582690701e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.3893796335651132e-08,
+          "scaled_error": 0.0001401480333728938,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.4957055038955502e-08,
+          "scaled_error": 0.00015767368326433204,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 8.519809663880862e-18,
+          "scaled_error": 8.519809663880853e-11,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.818878126035877e-08,
+          "scaled_error": 0.0006854774564299714,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.678749572830434e-08,
+          "scaled_error": 0.0006710707586952195,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.887488048143594e-10,
+          "scaled_error": 0.00046828021033423674,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.639504707808258e-11,
+          "scaled_error": 6.0666235322348784e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 7.16983342271757e-11,
+          "scaled_error": 0.0003650010343345204,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_diffusion2d_p4_k16"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 106,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 67600,
+      "nnz": 605284,
+      "t": 0.0009643529024807233,
+      "rtol": 1e-07,
+      "atol": 1e-10,
+      "time_seconds": 0.12415810907259583,
+      "cpu_seconds": 0.124911,
+      "memory_bytes": 92512256,
+      "child_exit_seconds": 0.12415810907259583,
+      "last_output_seconds": 0.12121232505887747,
+      "startup_seconds": 0.006441660225391388,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 1.0238476733093194e-11,
+          "scaled_error": 0.00011204146193109032,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_diffusion2d_p7_k1"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 113,
+      "returncode": 0,
+      "scenario": "reuse",
+      "request_count": 16,
+      "n": 67600,
+      "nnz": 605284,
+      "t": 0.0009643529024807233,
+      "rtol": 1e-07,
+      "atol": 1e-10,
+      "time_seconds": 2.396086161956191,
+      "cpu_seconds": 2.3536070000000002,
+      "memory_bytes": 92512256,
+      "child_exit_seconds": 2.396086161956191,
+      "last_output_seconds": 2.392886942718178,
+      "startup_seconds": 0.007240705192089081,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 5.1977953191562065e-14,
+          "scaled_error": 0.00026461331638887877,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.9465763162761505e-11,
+          "scaled_error": 0.00029437393738852515,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.1797342536776796e-11,
+          "scaled_error": 0.00031768737692967794,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.8921164074713346e-11,
+          "scaled_error": 0.0002889972317875084,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.203803888851553e-11,
+          "scaled_error": 0.0003200853048475647,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.990312262130673e-14,
+          "scaled_error": 0.00015245234751074693,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.9926473231873798e-11,
+          "scaled_error": 0.00020368562071971708,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.264322394144983e-12,
+          "scaled_error": 6.357964053746905e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 7.912837052259647e-12,
+          "scaled_error": 8.316135282821105e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.959433029862794e-12,
+          "scaled_error": 7.121448986364158e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 8.519347304904755e-18,
+          "scaled_error": 8.519347304904747e-08,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.707983919909452e-11,
+          "scaled_error": 0.0003725733469635399,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.838596107641479e-11,
+          "scaled_error": 0.00038578058071653097,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.472510043927123e-13,
+          "scaled_error": 0.00040056314858617797,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.1528860062026223e-14,
+          "scaled_error": 5.711406888172927e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.9445365336853175e-14,
+          "scaled_error": 0.0002517232459320843,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_diffusion2d_p7_k16"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 120,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 67600,
+      "nnz": 605284,
+      "t": 0.0009643529024807233,
+      "rtol": 1e-10,
+      "atol": 1e-13,
+      "time_seconds": 0.21513775968924165,
+      "cpu_seconds": 0.21589,
+      "memory_bytes": 101158912,
+      "child_exit_seconds": 0.21513775968924165,
+      "last_output_seconds": 0.21199053805321455,
+      "startup_seconds": 0.007102495990693569,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 1.1901829348459625e-16,
+          "scaled_error": 0.0002124664867796164,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_diffusion2d_p10_k1"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 127,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 80000,
+      "nnz": 718296,
+      "t": 25.25946038499357,
+      "rtol": 0.0001,
+      "atol": 1e-07,
+      "time_seconds": 6.159460099879652,
+      "cpu_seconds": 6.009548,
+      "memory_bytes": 101158912,
+      "child_exit_seconds": 6.159460099879652,
+      "last_output_seconds": 6.15487573761493,
+      "startup_seconds": 0.006977593060582876,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 7.222019764885346e-06,
+          "scaled_error": 0.003219826052977359,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_geometric_p4_k1"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 134,
+      "returncode": 0,
+      "scenario": "reuse",
+      "request_count": 16,
+      "n": 80000,
+      "nnz": 718296,
+      "t": 25.25946038499357,
+      "rtol": 0.0001,
+      "atol": 1e-07,
+      "time_seconds": 93.40824324823916,
+      "cpu_seconds": 91.20440099999999,
+      "memory_bytes": 110247936,
+      "child_exit_seconds": 93.40824324823916,
+      "last_output_seconds": 93.40274266013876,
+      "startup_seconds": 0.008364479057490826,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 1.707510565029935e-05,
+          "scaled_error": 0.006759619785645558,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.6592362007609467e-07,
+          "scaled_error": 0.00465458295670375,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.9438584170890574e-06,
+          "scaled_error": 0.0052239436593811955,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.832468613797693e-07,
+          "scaled_error": 0.004827642360118016,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.060754165424729e-07,
+          "scaled_error": 0.004056698633707977,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.262548982949312e-06,
+          "scaled_error": 0.003017895413612557,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.976117238404299e-06,
+          "scaled_error": 0.002930536009812857,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 8.219560094711832e-11,
+          "scaled_error": 0.000270261229224559,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.350380968411253e-10,
+          "scaled_error": 0.000495517150432064,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.092144071515813e-11,
+          "scaled_error": 0.00012173939196552854,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.578768273061147e-13,
+          "scaled_error": 6.578768273050322e-06,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.573392262699258e-05,
+          "scaled_error": 0.0060980037036174614,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.7582269137506046e-05,
+          "scaled_error": 0.006760070793288198,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.2322262343822388e-05,
+          "scaled_error": 0.004878084504218602,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.7328910420223935e-11,
+          "scaled_error": 0.00027013632683237044,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.5214784094830236e-05,
+          "scaled_error": 0.006023163645838856,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_geometric_p4_k16"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 141,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 80000,
+      "nnz": 718296,
+      "t": 25.25946038499357,
+      "rtol": 1e-07,
+      "atol": 1e-10,
+      "time_seconds": 6.5295511009171605,
+      "cpu_seconds": 6.419487999999999,
+      "memory_bytes": 110903296,
+      "child_exit_seconds": 6.5295511009171605,
+      "last_output_seconds": 6.5247958190739155,
+      "startup_seconds": 0.012012647930532694,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 5.1113410379222124e-14,
+          "scaled_error": 0.00014945984295724546,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_geometric_p7_k1"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 148,
+      "returncode": 0,
+      "scenario": "reuse",
+      "request_count": 16,
+      "n": 80000,
+      "nnz": 718296,
+      "t": 25.25946038499357,
+      "rtol": 1e-07,
+      "atol": 1e-10,
+      "time_seconds": 114.98257879493758,
+      "cpu_seconds": 112.52542100000001,
+      "memory_bytes": 110923776,
+      "child_exit_seconds": 114.98257879493758,
+      "last_output_seconds": 114.97802981873974,
+      "startup_seconds": 0.007944554090499878,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 1.1884397910222333e-08,
+          "scaled_error": 0.004704743196263476,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.260553819468438e-10,
+          "scaled_error": 0.004256297522926886,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.003535923601588e-10,
+          "scaled_error": 0.005997538386597773,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.71940631072043e-10,
+          "scaled_error": 0.0037156906209561635,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.9562432843642803e-10,
+          "scaled_error": 0.003952290994281299,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.103292093939672e-09,
+          "scaled_error": 0.0027529824790315177,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.06440853090362e-09,
+          "scaled_error": 0.0028412457503691744,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 8.68146700361283e-14,
+          "scaled_error": 0.00016151734209222308,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.1218153142533716e-13,
+          "scaled_error": 0.0003125466041459516,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.5913290650482192e-13,
+          "scaled_error": 0.0002167955564179762,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.1543822146343902e-13,
+          "scaled_error": 0.002154382214630845,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.697215479268266e-08,
+          "scaled_error": 0.006665781696692238,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.2948714100957659e-08,
+          "scaled_error": 0.004960271189643299,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.0381120407743083e-08,
+          "scaled_error": 0.004109632307304195,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 9.466966411262763e-15,
+          "scaled_error": 9.34912477550154e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.3304151558202193e-08,
+          "scaled_error": 0.00526678902863653,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_geometric_p7_k16"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 155,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 80000,
+      "nnz": 718296,
+      "t": 25.25946038499357,
+      "rtol": 1e-10,
+      "atol": 1e-13,
+      "time_seconds": 13.643903862219304,
+      "cpu_seconds": 13.494999,
+      "memory_bytes": 120360960,
+      "child_exit_seconds": 13.643903862219304,
+      "last_output_seconds": 13.639553557150066,
+      "startup_seconds": 0.012347877025604248,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 5.935918423460862e-12,
+          "scaled_error": 0.002649795303581131,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_geometric_p10_k1"
+    },
+    {
+      "status": "wall_timeout",
+      "valid": false,
+      "reason": "wall_timeout",
+      "repeat": 1,
+      "pid": 162,
+      "returncode": -9,
+      "scenario": "reuse",
+      "request_count": 16,
+      "n": 80000,
+      "nnz": 718296,
+      "t": 25.25946038499357,
+      "rtol": 1e-10,
+      "atol": 1e-13,
+      "time_seconds": 150.01285270228982,
+      "cpu_seconds": 147.22915,
+      "memory_bytes": 120410112,
+      "child_exit_seconds": 150.01285270228982,
+      "last_output_seconds": 143.34447256289423,
+      "startup_seconds": 0.013321127742528915,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 9.317879801074014e-12,
+          "scaled_error": 0.003688721289739983,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.8115344214162405e-13,
+          "scaled_error": 0.0038077266947223157,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.1035230768926567e-13,
+          "scaled_error": 0.004099423653240275,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.506638118240147e-13,
+          "scaled_error": 0.004502135982258755,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.046346591124461e-13,
+          "scaled_error": 0.004042304286838469,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.6567194544877566e-12,
+          "scaled_error": 0.002247433662390309,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.861200413903589e-12,
+          "scaled_error": 0.002674555799553958,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.0668549377257364e-16,
+          "scaled_error": 0.00027216552847583394,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.713039432527097e-16,
+          "scaled_error": 0.0004332598454927146,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.8778381627448937e-16,
+          "scaled_error": 0.00027576350672402125,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.082012575894497e-16,
+          "scaled_error": 0.004082012575122945,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.3088197192701045e-11,
+          "scaled_error": 0.0052150586879980195,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.2573497798484823e-11,
+          "scaled_error": 0.004811749628395737,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_geometric_p10_k16"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 285,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 80000,
+      "nnz": 719980,
+      "t": 2.9866760075766207e-06,
+      "rtol": 0.0001,
+      "atol": 1e-07,
+      "time_seconds": 0.11519697401672602,
+      "cpu_seconds": 0.11545699999999999,
+      "memory_bytes": 120410112,
+      "child_exit_seconds": 0.11519697401672602,
+      "last_output_seconds": 0.11139901308342814,
+      "startup_seconds": 0.008092630188912153,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 6.182601746795841e-12,
+          "scaled_error": 6.164210598420735e-05,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_heavytail_p4_k1"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 292,
+      "returncode": 0,
+      "scenario": "reuse",
+      "request_count": 16,
+      "n": 80000,
+      "nnz": 719980,
+      "t": 2.9866760075766207e-06,
+      "rtol": 0.0001,
+      "atol": 1e-07,
+      "time_seconds": 1.1631187163293362,
+      "cpu_seconds": 1.131679,
+      "memory_bytes": 120496128,
+      "child_exit_seconds": 1.1631187163293362,
+      "last_output_seconds": 1.15853165788576,
+      "startup_seconds": 0.00840681791305542,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 6.8812526414199955e-12,
+          "scaled_error": 6.860761811280739e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.2512457847613234e-08,
+          "scaled_error": 0.00012499957954866737,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.2559205453399613e-08,
+          "scaled_error": 0.00012546658859972738,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.12297113011806e-09,
+          "scaled_error": 6.116854307673936e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.2486227829455743e-08,
+          "scaled_error": 0.00012473754140107177,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.190446167201241e-12,
+          "scaled_error": 6.172022841671938e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.2195200405074047e-08,
+          "scaled_error": 0.00012183062931471844,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.961114963286661e-09,
+          "scaled_error": 4.95627896287518e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.049503370990749e-09,
+          "scaled_error": 5.04452962274676e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.117629986450822e-09,
+          "scaled_error": 5.112552609231604e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 7.439110715931712e-23,
+          "scaled_error": 7.439110715931713e-16,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.2590141817980793e-08,
+          "scaled_error": 0.0001259755098386123,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.2598456389234514e-08,
+          "scaled_error": 0.00012604076234578346,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.2621459710704386e-09,
+          "scaled_error": 3.394159857772098e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.406913197055104e-09,
+          "scaled_error": 4.341912676453356e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.619345534361159e-12,
+          "scaled_error": 6.599634604898775e-05,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_heavytail_p4_k16"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 299,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 80000,
+      "nnz": 719980,
+      "t": 2.9866760075766207e-06,
+      "rtol": 1e-07,
+      "atol": 1e-10,
+      "time_seconds": 0.09886126173660159,
+      "cpu_seconds": 0.101936,
+      "memory_bytes": 120496128,
+      "child_exit_seconds": 0.09886126173660159,
+      "last_output_seconds": 0.09471764601767063,
+      "startup_seconds": 0.0110997692681849,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 3.0249136528937015e-12,
+          "scaled_error": 3.02195552252385e-05,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_heavytail_p7_k1"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 306,
+      "returncode": 0,
+      "scenario": "reuse",
+      "request_count": 16,
+      "n": 80000,
+      "nnz": 719980,
+      "t": 2.9866760075766207e-06,
+      "rtol": 1e-07,
+      "atol": 1e-10,
+      "time_seconds": 1.4377154111862183,
+      "cpu_seconds": 1.396525,
+      "memory_bytes": 120512512,
+      "child_exit_seconds": 1.4377154111862183,
+      "last_output_seconds": 1.432809267193079,
+      "startup_seconds": 0.009894833900034428,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 4.5583937794931636e-15,
+          "scaled_error": 4.5448198750312977e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 9.175993298526919e-12,
+          "scaled_error": 9.166826472314476e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 9.297895786630761e-12,
+          "scaled_error": 9.288586540948102e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.434563827260263e-12,
+          "scaled_error": 4.43013369367645e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 9.345857421294568e-12,
+          "scaled_error": 9.336493055431826e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.85741684091629e-15,
+          "scaled_error": 3.8459431532801164e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 7.094214105052288e-12,
+          "scaled_error": 7.087271088191964e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.1293856395109287e-12,
+          "scaled_error": 3.126293123384082e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.0897506775318107e-12,
+          "scaled_error": 3.0867111639078835e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.9485303087994907e-12,
+          "scaled_error": 2.945671912271555e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 7.43442689533589e-23,
+          "scaled_error": 7.43442689533589e-13,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 9.404699241599701e-12,
+          "scaled_error": 9.408768713874321e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 9.397038702729787e-12,
+          "scaled_error": 9.40810236513042e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.93500812332104e-13,
+          "scaled_error": 2.323878635028765e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.5257239915911214e-12,
+          "scaled_error": 3.2483373836890366e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.692102588898465e-15,
+          "scaled_error": 4.678130528660906e-05,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_heavytail_p7_k16"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 313,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 80000,
+      "nnz": 719980,
+      "t": 2.9866760075766207e-06,
+      "rtol": 1e-10,
+      "atol": 1e-13,
+      "time_seconds": 0.1346544581465423,
+      "cpu_seconds": 0.134868,
+      "memory_bytes": 122085376,
+      "child_exit_seconds": 0.1346544581465423,
+      "last_output_seconds": 0.13152339681982994,
+      "startup_seconds": 0.011382689233869314,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 3.863012340565852e-15,
+          "scaled_error": 7.783534029471666e-05,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_heavytail_p10_k1"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 320,
+      "returncode": 0,
+      "scenario": "reuse",
+      "request_count": 16,
+      "n": 80000,
+      "nnz": 719980,
+      "t": 2.9866760075766207e-06,
+      "rtol": 1e-10,
+      "atol": 1e-13,
+      "time_seconds": 1.3163807080127299,
+      "cpu_seconds": 1.229644,
+      "memory_bytes": 122085376,
+      "child_exit_seconds": 1.3163807080127299,
+      "last_output_seconds": 1.312303385231644,
+      "startup_seconds": 0.0190828749909997,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 2.6685773003246732e-18,
+          "scaled_error": 2.6606308579761846e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.218048215738236e-15,
+          "scaled_error": 5.2128353805744426e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.329070518200751e-15,
+          "scaled_error": 5.3237467715196494e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.55351295663786e-15,
+          "scaled_error": 2.550961994715839e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.440092820663267e-15,
+          "scaled_error": 5.4346581625718004e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.917259076110109e-18,
+          "scaled_error": 1.911559455228688e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.6629367034256575e-15,
+          "scaled_error": 4.65834788411666e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.5543122344752192e-15,
+          "scaled_error": 1.5527709384499858e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.5543122344752192e-15,
+          "scaled_error": 1.552773565013097e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.5543122344752192e-15,
+          "scaled_error": 1.552770738107627e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 7.441299889377071e-23,
+          "scaled_error": 7.441299889377071e-10,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.551115123125783e-15,
+          "scaled_error": 5.5524983691743396e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.662137425588298e-15,
+          "scaled_error": 5.6636851047732176e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.2735593669694936e-15,
+          "scaled_error": 0.00013407729132342998,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.996003610813204e-16,
+          "scaled_error": 1.4826540614576627e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.843066087459059e-18,
+          "scaled_error": 2.8346000554547167e-05,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_heavytail_p10_k16"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 327,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 100000,
+      "nnz": 200000,
+      "t": 0.8311459187972725,
+      "rtol": 0.0001,
+      "atol": 1e-07,
+      "time_seconds": 0.05017927708104253,
+      "cpu_seconds": 0.05279,
+      "memory_bytes": 122085376,
+      "child_exit_seconds": 0.05017927708104253,
+      "last_output_seconds": 0.04615281894803047,
+      "startup_seconds": 0.007213073782622814,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 1.9468304746084186e-09,
+          "scaled_error": 2.3369815494677123e-05,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_logspectrum_p4_k1"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 334,
+      "returncode": 0,
+      "scenario": "reuse",
+      "request_count": 16,
+      "n": 100000,
+      "nnz": 200000,
+      "t": 0.8311459187972725,
+      "rtol": 0.0001,
+      "atol": 1e-07,
+      "time_seconds": 0.4551186296157539,
+      "cpu_seconds": 0.427457,
+      "memory_bytes": 131063808,
+      "child_exit_seconds": 0.4551186296157539,
+      "last_output_seconds": 0.44822619669139385,
+      "startup_seconds": 0.00661937240511179,
+      "stderr_bytes": 71,
+      "stderr": " happy breakdown: mbrkdwn =          30  h =   5.1169616618909462E-008\n",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 2.3625601475174562e-09,
+          "scaled_error": 2.665255240925012e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.160025402986321e-08,
+          "scaled_error": 0.00011789600831768759,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.1595022658971175e-08,
+          "scaled_error": 0.00011786737423821073,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.721061485137625e-10,
+          "scaled_error": 6.023371486293111e-06,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.1600254251907813e-08,
+          "scaled_error": 0.00011908406402088319,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.9779453630519583e-09,
+          "scaled_error": 2.3740807221664095e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.590793452521666e-08,
+          "scaled_error": 0.00012117831185245145,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.75431582991348e-10,
+          "scaled_error": 4.749566274072794e-06,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.4489360822267372e-09,
+          "scaled_error": 1.4474892016877656e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.376272762421138e-09,
+          "scaled_error": 1.3729063427935411e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.0403671965053755e-15,
+          "scaled_error": 2.0403671964917844e-08,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.9866771783227932e-08,
+          "scaled_error": 0.00010583798217334825,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.969638141474661e-08,
+          "scaled_error": 0.00010535580469028123,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.517540348938695e-08,
+          "scaled_error": 0.00013409075154865942,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.4404945559174394e-10,
+          "scaled_error": 8.28811906944275e-06,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.3625582601383144e-09,
+          "scaled_error": 2.6652531117317435e-05,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_logspectrum_p4_k16"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 341,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 100000,
+      "nnz": 200000,
+      "t": 0.8311459187972725,
+      "rtol": 1e-07,
+      "atol": 1e-10,
+      "time_seconds": 0.0522430706769228,
+      "cpu_seconds": 0.055022999999999996,
+      "memory_bytes": 131063808,
+      "child_exit_seconds": 0.0522430706769228,
+      "last_output_seconds": 0.04786316165700555,
+      "startup_seconds": 0.006769102066755295,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 3.2807090377673376e-13,
+          "scaled_error": 3.2774354589944144e-06,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_logspectrum_p7_k1"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 348,
+      "returncode": 0,
+      "scenario": "reuse",
+      "request_count": 16,
+      "n": 100000,
+      "nnz": 200000,
+      "t": 0.8311459187972725,
+      "rtol": 1e-07,
+      "atol": 1e-10,
+      "time_seconds": 0.44214061507955194,
+      "cpu_seconds": 0.417025,
+      "memory_bytes": 131063808,
+      "child_exit_seconds": 0.44214061507955194,
+      "last_output_seconds": 0.43815344106405973,
+      "startup_seconds": 0.006649327930063009,
+      "stderr_bytes": 71,
+      "stderr": " happy breakdown: mbrkdwn =          23  h =   6.3114126102991039E-008\n",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 1.6140422332000526e-12,
+          "scaled_error": 1.820835975023335e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.8605561535878223e-11,
+          "scaled_error": 0.00010155065614403952,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.860578358048315e-11,
+          "scaled_error": 0.00010155088157322062,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.8604451312853598e-11,
+          "scaled_error": 0.00016654818462964296,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.8604229268248673e-11,
+          "scaled_error": 0.00010151959399969093,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.29440902441047e-12,
+          "scaled_error": 1.5543741057152332e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.3756773498130315e-11,
+          "scaled_error": 8.252562185602617e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.2795988147427124e-13,
+          "scaled_error": 3.2763245160037603e-06,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 9.54458734270247e-13,
+          "scaled_error": 9.496352961133357e-06,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 8.893996650272129e-13,
+          "scaled_error": 8.885111557361744e-06,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.03814966457597e-15,
+          "scaled_error": 2.0381496645623936e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.618083445009688e-11,
+          "scaled_error": 8.768293180328144e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.7042145472601078e-11,
+          "scaled_error": 9.066148893124676e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.1177947456531001e-11,
+          "scaled_error": 9.907681483606816e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.598476989135179e-13,
+          "scaled_error": 6.420344378599582e-06,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.616706768459153e-12,
+          "scaled_error": 1.8228177944821908e-05,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_logspectrum_p7_k16"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 355,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 100000,
+      "nnz": 200000,
+      "t": 0.8311459187972725,
+      "rtol": 1e-10,
+      "atol": 1e-13,
+      "time_seconds": 0.050565009005367756,
+      "cpu_seconds": 0.054106999999999995,
+      "memory_bytes": 131063808,
+      "child_exit_seconds": 0.050565009005367756,
+      "last_output_seconds": 0.04625178501009941,
+      "startup_seconds": 0.0070547680370509624,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 6.217248937900877e-15,
+          "scaled_error": 6.285462293734245e-05,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_logspectrum_p10_k1"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 362,
+      "returncode": 0,
+      "scenario": "reuse",
+      "request_count": 16,
+      "n": 100000,
+      "nnz": 200000,
+      "t": 0.8311459187972725,
+      "rtol": 1e-10,
+      "atol": 1e-13,
+      "time_seconds": 0.47594871604815125,
+      "cpu_seconds": 0.436894,
+      "memory_bytes": 131063808,
+      "child_exit_seconds": 0.47594871604815125,
+      "last_output_seconds": 0.4683135333471,
+      "startup_seconds": 0.00675978371873498,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 1.1102230246251565e-15,
+          "scaled_error": 1.2517014470293035e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.1102230246251565e-14,
+          "scaled_error": 6.0584358397372606e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.0880185641326534e-14,
+          "scaled_error": 5.8871369850352167e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.0880185641326534e-14,
+          "scaled_error": 9.739961709008245e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.1102230246251565e-14,
+          "scaled_error": 6.059241952643446e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 9.992007221626409e-16,
+          "scaled_error": 1.1958537333515076e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 7.549516567451064e-15,
+          "scaled_error": 4.9477687890703764e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 7.549516567451064e-15,
+          "scaled_error": 7.541975186391691e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 7.66053886991358e-15,
+          "scaled_error": 7.468100847989091e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 7.438494264988549e-15,
+          "scaled_error": 7.088983397937406e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.0627495069603953e-17,
+          "scaled_error": 0.00010627495069513102,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 9.325873406851315e-15,
+          "scaled_error": 4.980762980023577e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 9.769962616701378e-15,
+          "scaled_error": 5.346370513786421e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.995204332975845e-15,
+          "scaled_error": 5.173384662122814e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.7755575615628914e-16,
+          "scaled_error": 6.86374098703167e-06,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.884981308350689e-15,
+          "scaled_error": 5.51085313666964e-05,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_logspectrum_p10_k16"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 369,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 60000,
+      "nnz": 659930,
+      "t": 0.009146835422581724,
+      "rtol": 0.0001,
+      "atol": 1e-07,
+      "time_seconds": 0.20204619830474257,
+      "cpu_seconds": 0.20007399999999997,
+      "memory_bytes": 131063808,
+      "child_exit_seconds": 0.20204619830474257,
+      "last_output_seconds": 0.19775016605854034,
+      "startup_seconds": 0.007449825759977102,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 1.1564526072871395e-10,
+          "scaled_error": 0.00011432158761645656,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_signed_p4_k1"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 376,
+      "returncode": 0,
+      "scenario": "reuse",
+      "request_count": 16,
+      "n": 60000,
+      "nnz": 659930,
+      "t": 0.009146835422581724,
+      "rtol": 0.0001,
+      "atol": 1e-07,
+      "time_seconds": 1.8422461487352848,
+      "cpu_seconds": 1.8108549999999999,
+      "memory_bytes": 131063808,
+      "child_exit_seconds": 1.8422461487352848,
+      "last_output_seconds": 1.8370935930870473,
+      "startup_seconds": 0.006916107144206762,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 2.127027876747123e-10,
+          "scaled_error": 0.00020962588524640685,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.635162530521654e-09,
+          "scaled_error": 6.628613194133882e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.575719302404082e-09,
+          "scaled_error": 6.569228640343445e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 7.3077735252002896e-09,
+          "scaled_error": 7.300560278073029e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 7.078601038656984e-09,
+          "scaled_error": 7.07161399965926e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.1343423075849124e-10,
+          "scaled_error": 0.00011281376385606322,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 4.195782960653149e-09,
+          "scaled_error": 4.41074789342446e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.389301312355485e-09,
+          "scaled_error": 2.592563551220647e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 7.1831620781712124e-09,
+          "scaled_error": 7.645833604386865e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.7553931086489172e-09,
+          "scaled_error": 3.180359308374751e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.937193880533698e-17,
+          "scaled_error": 5.93719388053351e-10,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 8.847573285120092e-09,
+          "scaled_error": 8.896927671431637e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.0031952657474363e-08,
+          "scaled_error": 9.997574098308299e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.3940051560995537e-09,
+          "scaled_error": 0.0002851156515484363,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.498482789675376e-10,
+          "scaled_error": 3.1760972945214725e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.1558041116143123e-10,
+          "scaled_error": 0.00021246188179071702,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_signed_p4_k16"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 383,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 60000,
+      "nnz": 659930,
+      "t": 0.009146835422581724,
+      "rtol": 1e-07,
+      "atol": 1e-10,
+      "time_seconds": 0.1846808702684939,
+      "cpu_seconds": 0.185836,
+      "memory_bytes": 131063808,
+      "child_exit_seconds": 0.1846808702684939,
+      "last_output_seconds": 0.17900054715573788,
+      "startup_seconds": 0.007961413823068142,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 4.692579658183149e-12,
+          "scaled_error": 6.161949087783489e-05,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_signed_p7_k1"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 390,
+      "returncode": 0,
+      "scenario": "reuse",
+      "request_count": 16,
+      "n": 60000,
+      "nnz": 659930,
+      "t": 0.009146835422581724,
+      "rtol": 1e-07,
+      "atol": 1e-10,
+      "time_seconds": 1.9241255619563162,
+      "cpu_seconds": 1.8916499999999998,
+      "memory_bytes": 131063808,
+      "child_exit_seconds": 1.9241255619563162,
+      "last_output_seconds": 1.9238313711248338,
+      "startup_seconds": 0.011144682299345732,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 9.975614084778428e-14,
+          "scaled_error": 9.831305167410825e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.9021006991692957e-11,
+          "scaled_error": 0.00019002231974682185,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.8434240245390754e-11,
+          "scaled_error": 0.0001841604003342852,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.889455258918815e-11,
+          "scaled_error": 0.00018875902391202954,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.823785567012237e-11,
+          "scaled_error": 0.00018219853676295438,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.911194285111108e-14,
+          "scaled_error": 3.874483372702354e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.447853114124655e-12,
+          "scaled_error": 5.430852083752058e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.4440449664098196e-12,
+          "scaled_error": 3.860390687710698e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.17060222363186e-12,
+          "scaled_error": 0.0001029611679015354,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.0244767074307815e-12,
+          "scaled_error": 0.00010643757396016509,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.941285772505524e-17,
+          "scaled_error": 5.941285772505335e-07,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.796374326014984e-11,
+          "scaled_error": 0.00038004707920867684,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.4347108490706546e-11,
+          "scaled_error": 0.0003462907165441058,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.647894040812119e-13,
+          "scaled_error": 0.00013197090199854926,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.67619129582053e-13,
+          "scaled_error": 8.682771316586966e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 8.797303163721182e-14,
+          "scaled_error": 8.670043624550644e-05,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_signed_p7_k16"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 397,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 60000,
+      "nnz": 659930,
+      "t": 0.009146835422581724,
+      "rtol": 1e-10,
+      "atol": 1e-13,
+      "time_seconds": 0.29616190725937486,
+      "cpu_seconds": 0.198857,
+      "memory_bytes": 131063808,
+      "child_exit_seconds": 0.29616190725937486,
+      "last_output_seconds": 0.2944032638333738,
+      "startup_seconds": 0.011784120928496122,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 5.793976409762536e-16,
+          "scaled_error": 0.00011577767962479257,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_signed_p10_k1"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 404,
+      "returncode": 0,
+      "scenario": "reuse",
+      "request_count": 16,
+      "n": 60000,
+      "nnz": 659930,
+      "t": 0.009146835422581724,
+      "rtol": 1e-10,
+      "atol": 1e-13,
+      "time_seconds": 2.4413909427821636,
+      "cpu_seconds": 2.402533,
+      "memory_bytes": 131063808,
+      "child_exit_seconds": 2.4413909427821636,
+      "last_output_seconds": 2.436340128071606,
+      "startup_seconds": 0.008120011072605848,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 1.214306433183765e-16,
+          "scaled_error": 0.00011967405866677292,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.275157922644212e-14,
+          "scaled_error": 0.0003271925120820108,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.581268532253489e-14,
+          "scaled_error": 0.0002578720646070085,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.503552920529728e-14,
+          "scaled_error": 0.00025010817448980826,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.55351295663786e-14,
+          "scaled_error": 0.0002550992467080084,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.591949208711867e-17,
+          "scaled_error": 6.530175943418203e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 6.869504964868156e-15,
+          "scaled_error": 8.851118097434367e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 3.0643890203130297e-15,
+          "scaled_error": 3.6294074655768616e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.7306035077213622e-15,
+          "scaled_error": 2.579875007283906e-05,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 8.215650382226158e-15,
+          "scaled_error": 0.00011366012114284534,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.1879942073022092e-17,
+          "scaled_error": 0.00011879942073021126,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.709743457922741e-14,
+          "scaled_error": 0.0001697051586323468,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.7819079545233762e-14,
+          "scaled_error": 0.00018057090482014737,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 1.186550857568136e-15,
+          "scaled_error": 0.00023189292985948895,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 5.030698080332741e-16,
+          "scaled_error": 0.00010735960225764167,
+          "reason": "passed"
+        },
+        {
+          "passed": true,
+          "error_inf": 2.5326962749261384e-16,
+          "scaled_error": 0.0002496058937908962,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "syn_signed_p10_k16"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 411,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 3,
+      "nnz": 0,
+      "t": 2.0,
+      "rtol": 1e-10,
+      "atol": 1e-13,
+      "time_seconds": 0.000626332126557827,
+      "cpu_seconds": 0.009555,
+      "memory_bytes": 131063808,
+      "child_exit_seconds": 0.000626332126557827,
+      "last_output_seconds": 0.000311482697725296,
+      "startup_seconds": 0.009870137088000774,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 0.0,
+          "scaled_error": 0.0,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "control_zero"
+    },
+    {
+      "status": "ok",
+      "valid": true,
+      "reason": "ok",
+      "repeat": 1,
+      "pid": 418,
+      "returncode": 0,
+      "scenario": "one_shot",
+      "request_count": 1,
+      "n": 2,
+      "nnz": 4,
+      "t": 0.0,
+      "rtol": 1e-10,
+      "atol": 1e-13,
+      "time_seconds": 0.00034052692353725433,
+      "cpu_seconds": 0.008341,
+      "memory_bytes": 131063808,
+      "child_exit_seconds": 0.00034052692353725433,
+      "last_output_seconds": 0.00011599715799093246,
+      "startup_seconds": 0.008645354770123959,
+      "stderr_bytes": 0,
+      "stderr": "",
+      "errors": [
+        {
+          "passed": true,
+          "error_inf": 1.1102230246251565e-16,
+          "scaled_error": 1.7487667795918973e-06,
+          "reason": "passed"
+        }
+      ],
+      "measurement_scope": "trusted local single-child wait4; not cgroup or sandbox",
+      "id": "control_time_zero"
+    }
+  ],
+  "aggregates": {
+    "standard_DIMACS10_fe_4elt2_p4_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.011525025125592947,
+      "memory_bytes": 37888000,
+      "max_wall_seconds": 0.011525025125592947,
+      "max_cpu_seconds": 0.016988999999999997,
+      "request_count": 1
+    },
+    "standard_DIMACS10_fe_4elt2_p4_k16": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.10569992614910007,
+      "memory_bytes": 43573248,
+      "max_wall_seconds": 0.10569992614910007,
+      "max_cpu_seconds": 0.100654,
+      "request_count": 16
+    },
+    "standard_DIMACS10_fe_4elt2_p7_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.008381260093301535,
+      "memory_bytes": 44634112,
+      "max_wall_seconds": 0.008381260093301535,
+      "max_cpu_seconds": 0.01441,
+      "request_count": 1
+    },
+    "standard_DIMACS10_fe_4elt2_p7_k16": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.09054734883829951,
+      "memory_bytes": 44634112,
+      "max_wall_seconds": 0.09054734883829951,
+      "max_cpu_seconds": 0.090857,
+      "request_count": 16
+    },
+    "standard_DIMACS10_fe_4elt2_p10_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.012571213766932487,
+      "memory_bytes": 44634112,
+      "max_wall_seconds": 0.012571213766932487,
+      "max_cpu_seconds": 0.021442,
+      "request_count": 1
+    },
+    "standard_DIMACS10_fe_4elt2_p10_k16": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.11175844818353653,
+      "memory_bytes": 44634112,
+      "max_wall_seconds": 0.11175844818353653,
+      "max_cpu_seconds": 0.111193,
+      "request_count": 16
+    },
+    "standard_HB_bcsstk17_p4_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.06902586901560426,
+      "memory_bytes": 50618368,
+      "max_wall_seconds": 0.06902586901560426,
+      "max_cpu_seconds": 0.0685,
+      "request_count": 1
+    },
+    "standard_HB_bcsstk17_p4_k16": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.5530793140642345,
+      "memory_bytes": 54099968,
+      "max_wall_seconds": 0.5530793140642345,
+      "max_cpu_seconds": 0.550334,
+      "request_count": 16
+    },
+    "standard_HB_bcsstk17_p7_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.010057829786092043,
+      "memory_bytes": 55672832,
+      "max_wall_seconds": 0.010057829786092043,
+      "max_cpu_seconds": 0.013855,
+      "request_count": 1
+    },
+    "standard_HB_bcsstk17_p7_k16": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.532219504006207,
+      "memory_bytes": 55672832,
+      "max_wall_seconds": 0.532219504006207,
+      "max_cpu_seconds": 0.52151,
+      "request_count": 16
+    },
+    "standard_HB_bcsstk17_p10_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.04139987286180258,
+      "memory_bytes": 55672832,
+      "max_wall_seconds": 0.04139987286180258,
+      "max_cpu_seconds": 0.043996999999999994,
+      "request_count": 1
+    },
+    "standard_HB_bcsstk17_p10_k16": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.5222345208749175,
+      "memory_bytes": 55681024,
+      "max_wall_seconds": 0.5222345208749175,
+      "max_cpu_seconds": 0.5178389999999999,
+      "request_count": 16
+    },
+    "syn_diffusion2d_p4_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.16504987189546227,
+      "memory_bytes": 58454016,
+      "max_wall_seconds": 0.16504987189546227,
+      "max_cpu_seconds": 0.164572,
+      "request_count": 1
+    },
+    "syn_diffusion2d_p4_k16": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 2.4061879930086434,
+      "memory_bytes": 85733376,
+      "max_wall_seconds": 2.4061879930086434,
+      "max_cpu_seconds": 2.348357,
+      "request_count": 16
+    },
+    "syn_diffusion2d_p7_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.12415810907259583,
+      "memory_bytes": 92512256,
+      "max_wall_seconds": 0.12415810907259583,
+      "max_cpu_seconds": 0.124911,
+      "request_count": 1
+    },
+    "syn_diffusion2d_p7_k16": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 2.396086161956191,
+      "memory_bytes": 92512256,
+      "max_wall_seconds": 2.396086161956191,
+      "max_cpu_seconds": 2.3536070000000002,
+      "request_count": 16
+    },
+    "syn_diffusion2d_p10_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.21513775968924165,
+      "memory_bytes": 101158912,
+      "max_wall_seconds": 0.21513775968924165,
+      "max_cpu_seconds": 0.21589,
+      "request_count": 1
+    },
+    "syn_geometric_p4_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 6.159460099879652,
+      "memory_bytes": 101158912,
+      "max_wall_seconds": 6.159460099879652,
+      "max_cpu_seconds": 6.009548,
+      "request_count": 1
+    },
+    "syn_geometric_p4_k16": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 93.40824324823916,
+      "memory_bytes": 110247936,
+      "max_wall_seconds": 93.40824324823916,
+      "max_cpu_seconds": 91.20440099999999,
+      "request_count": 16
+    },
+    "syn_geometric_p7_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 6.5295511009171605,
+      "memory_bytes": 110903296,
+      "max_wall_seconds": 6.5295511009171605,
+      "max_cpu_seconds": 6.419487999999999,
+      "request_count": 1
+    },
+    "syn_geometric_p7_k16": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 114.98257879493758,
+      "memory_bytes": 110923776,
+      "max_wall_seconds": 114.98257879493758,
+      "max_cpu_seconds": 112.52542100000001,
+      "request_count": 16
+    },
+    "syn_geometric_p10_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 13.643903862219304,
+      "memory_bytes": 120360960,
+      "max_wall_seconds": 13.643903862219304,
+      "max_cpu_seconds": 13.494999,
+      "request_count": 1
+    },
+    "syn_geometric_p10_k16": {
+      "valid": false,
+      "reason": "wall_timeout",
+      "repeat_count": 1,
+      "all_repeats_valid": false,
+      "time_seconds": 150.01285270228982,
+      "memory_bytes": 120410112,
+      "max_wall_seconds": 150.01285270228982,
+      "max_cpu_seconds": 147.22915,
+      "request_count": 16
+    },
+    "syn_heavytail_p4_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.11519697401672602,
+      "memory_bytes": 120410112,
+      "max_wall_seconds": 0.11519697401672602,
+      "max_cpu_seconds": 0.11545699999999999,
+      "request_count": 1
+    },
+    "syn_heavytail_p4_k16": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 1.1631187163293362,
+      "memory_bytes": 120496128,
+      "max_wall_seconds": 1.1631187163293362,
+      "max_cpu_seconds": 1.131679,
+      "request_count": 16
+    },
+    "syn_heavytail_p7_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.09886126173660159,
+      "memory_bytes": 120496128,
+      "max_wall_seconds": 0.09886126173660159,
+      "max_cpu_seconds": 0.101936,
+      "request_count": 1
+    },
+    "syn_heavytail_p7_k16": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 1.4377154111862183,
+      "memory_bytes": 120512512,
+      "max_wall_seconds": 1.4377154111862183,
+      "max_cpu_seconds": 1.396525,
+      "request_count": 16
+    },
+    "syn_heavytail_p10_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.1346544581465423,
+      "memory_bytes": 122085376,
+      "max_wall_seconds": 0.1346544581465423,
+      "max_cpu_seconds": 0.134868,
+      "request_count": 1
+    },
+    "syn_heavytail_p10_k16": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 1.3163807080127299,
+      "memory_bytes": 122085376,
+      "max_wall_seconds": 1.3163807080127299,
+      "max_cpu_seconds": 1.229644,
+      "request_count": 16
+    },
+    "syn_logspectrum_p4_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.05017927708104253,
+      "memory_bytes": 122085376,
+      "max_wall_seconds": 0.05017927708104253,
+      "max_cpu_seconds": 0.05279,
+      "request_count": 1
+    },
+    "syn_logspectrum_p4_k16": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.4551186296157539,
+      "memory_bytes": 131063808,
+      "max_wall_seconds": 0.4551186296157539,
+      "max_cpu_seconds": 0.427457,
+      "request_count": 16
+    },
+    "syn_logspectrum_p7_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.0522430706769228,
+      "memory_bytes": 131063808,
+      "max_wall_seconds": 0.0522430706769228,
+      "max_cpu_seconds": 0.055022999999999996,
+      "request_count": 1
+    },
+    "syn_logspectrum_p7_k16": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.44214061507955194,
+      "memory_bytes": 131063808,
+      "max_wall_seconds": 0.44214061507955194,
+      "max_cpu_seconds": 0.417025,
+      "request_count": 16
+    },
+    "syn_logspectrum_p10_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.050565009005367756,
+      "memory_bytes": 131063808,
+      "max_wall_seconds": 0.050565009005367756,
+      "max_cpu_seconds": 0.054106999999999995,
+      "request_count": 1
+    },
+    "syn_logspectrum_p10_k16": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.47594871604815125,
+      "memory_bytes": 131063808,
+      "max_wall_seconds": 0.47594871604815125,
+      "max_cpu_seconds": 0.436894,
+      "request_count": 16
+    },
+    "syn_signed_p4_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.20204619830474257,
+      "memory_bytes": 131063808,
+      "max_wall_seconds": 0.20204619830474257,
+      "max_cpu_seconds": 0.20007399999999997,
+      "request_count": 1
+    },
+    "syn_signed_p4_k16": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 1.8422461487352848,
+      "memory_bytes": 131063808,
+      "max_wall_seconds": 1.8422461487352848,
+      "max_cpu_seconds": 1.8108549999999999,
+      "request_count": 16
+    },
+    "syn_signed_p7_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.1846808702684939,
+      "memory_bytes": 131063808,
+      "max_wall_seconds": 0.1846808702684939,
+      "max_cpu_seconds": 0.185836,
+      "request_count": 1
+    },
+    "syn_signed_p7_k16": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 1.9241255619563162,
+      "memory_bytes": 131063808,
+      "max_wall_seconds": 1.9241255619563162,
+      "max_cpu_seconds": 1.8916499999999998,
+      "request_count": 16
+    },
+    "syn_signed_p10_k1": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.29616190725937486,
+      "memory_bytes": 131063808,
+      "max_wall_seconds": 0.29616190725937486,
+      "max_cpu_seconds": 0.198857,
+      "request_count": 1
+    },
+    "syn_signed_p10_k16": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 2.4413909427821636,
+      "memory_bytes": 131063808,
+      "max_wall_seconds": 2.4413909427821636,
+      "max_cpu_seconds": 2.402533,
+      "request_count": 16
+    },
+    "control_zero": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.000626332126557827,
+      "memory_bytes": 131063808,
+      "max_wall_seconds": 0.000626332126557827,
+      "max_cpu_seconds": 0.009555,
+      "request_count": 1
+    },
+    "control_time_zero": {
+      "valid": true,
+      "reason": "ok",
+      "repeat_count": 1,
+      "all_repeats_valid": true,
+      "time_seconds": 0.00034052692353725433,
+      "memory_bytes": 131063808,
+      "max_wall_seconds": 0.00034052692353725433,
+      "max_cpu_seconds": 0.008341,
+      "request_count": 1
+    }
+  }
+}

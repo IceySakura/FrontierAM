@@ -1,0 +1,53 @@
+{
+  "10": {
+    "qualifies": true,
+    "max_err": 0.03786282572612867,
+    "worst_c": "syn_diffusion3d_p7_k1",
+    "acc_fail": [],
+    "res_fail": [
+      "syn_geometric_b_p10_k1",
+      "syn_geometric_b_p4_k1",
+      "syn_geometric_b_p7_k1"
+    ],
+    "sum_t": 248.66962428903207
+  },
+  "1": {
+    "qualifies": true,
+    "max_err": 0.0032198352409161706,
+    "worst_c": "syn_geometric_p4_k1",
+    "acc_fail": [],
+    "res_fail": [
+      "syn_geometric_p10_k1",
+      "syn_geometric_b_p10_k1",
+      "syn_geometric_b_p4_k1",
+      "syn_geometric_b_p7_k1"
+    ],
+    "sum_t": 238.49987161206082
+  },
+  "0.1": {
+    "qualifies": true,
+    "max_err": 0.0032198275202836237,
+    "worst_c": "syn_geometric_p4_k1",
+    "acc_fail": [],
+    "res_fail": [
+      "syn_geometric_p10_k1",
+      "syn_geometric_b_p10_k1",
+      "syn_geometric_b_p4_k1",
+      "syn_geometric_b_p7_k1"
+    ],
+    "sum_t": 238.01562995975837
+  },
+  "0.01": {
+    "qualifies": true,
+    "max_err": 0.0032198261060387644,
+    "worst_c": "syn_geometric_p4_k1",
+    "acc_fail": [],
+    "res_fail": [
+      "syn_geometric_p10_k1",
+      "syn_geometric_b_p10_k1",
+      "syn_geometric_b_p4_k1",
+      "syn_geometric_b_p7_k1"
+    ],
+    "sum_t": 233.41616383055225
+  }
+}

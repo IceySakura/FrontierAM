@@ -1,0 +1,32 @@
+{
+  "syn_geometric_p4_k16": {
+    "ok": true,
+    "reason": "ok",
+    "time": 67.01534049073234,
+    "err": 0.1734820960691623
+  },
+  "syn_geometric_p7_k16": {
+    "ok": true,
+    "reason": "ok",
+    "time": 78.28399888100103,
+    "err": 0.023230392692641513
+  },
+  "syn_geometric_p10_k16": {
+    "ok": false,
+    "reason": "wall_timeout",
+    "time": 150.1075953594409,
+    "err": 0.004504215570841345
+  },
+  "syn_diffusion3d_p4_k16": {
+    "ok": true,
+    "reason": "ok",
+    "time": 24.19856958510354,
+    "err": 0.026102606398180406
+  },
+  "syn_diffusion3d_p10_k16": {
+    "ok": true,
+    "reason": "ok",
+    "time": 49.45656283898279,
+    "err": 0.0023957133940848536
+  }
+}

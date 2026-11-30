@@ -1,0 +1,90 @@
+{
+  "syn_geometric_p10_k16": {
+    "45": {
+      "valid": true,
+      "reason": "ok",
+      "time": 109.31212088186294,
+      "err": 0.005253279802160872,
+      "n_done": 16
+    },
+    "60": {
+      "valid": true,
+      "reason": "ok",
+      "time": 97.80419338168576,
+      "err": 0.012204919227224184,
+      "n_done": 16
+    },
+    "80": {
+      "valid": true,
+      "reason": "ok",
+      "time": 100.32579156616703,
+      "err": 0.005249386910903544,
+      "n_done": 16
+    },
+    "100": {
+      "valid": true,
+      "reason": "ok",
+      "time": 112.61320507712662,
+      "err": 0.005258942189444257,
+      "n_done": 16
+    },
+    "120": {
+      "valid": true,
+      "reason": "ok",
+      "time": 116.32376149203628,
+      "err": 0.00528406903301428,
+      "n_done": 16
+    },
+    "150": {
+      "valid": true,
+      "reason": "ok",
+      "time": 121.78449768992141,
+      "err": 0.005152772427880779,
+      "n_done": 16
+    }
+  },
+  "syn_geometric_b_p10_k16": {
+    "45": {
+      "valid": false,
+      "reason": "wall_timeout",
+      "time": 150.00992875359952,
+      "err": 0.006620526221820114,
+      "n_done": 7
+    },
+    "60": {
+      "valid": false,
+      "reason": "wall_timeout",
+      "time": 150.01480933185667,
+      "err": 0.00662040491248613,
+      "n_done": 6
+    },
+    "80": {
+      "valid": false,
+      "reason": "wall_timeout",
+      "time": 150.0185570642352,
+      "err": 0.006620716850773518,
+      "n_done": 6
+    },
+    "100": {
+      "valid": false,
+      "reason": "wall_timeout",
+      "time": 150.01888719480485,
+      "err": 0.006620595541439534,
+      "n_done": 8
+    },
+    "120": {
+      "valid": false,
+      "reason": "wall_timeout",
+      "time": 150.02697635628283,
+      "err": 0.006620422242390985,
+      "n_done": 8
+    },
+    "150": {
+      "valid": false,
+      "reason": "wall_timeout",
+      "time": 150.02682211622596,
+      "err": 0.006619867685435627,
+      "n_done": 11
+    }
+  }
+}

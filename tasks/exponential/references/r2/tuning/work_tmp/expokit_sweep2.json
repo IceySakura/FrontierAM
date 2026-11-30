@@ -1,0 +1,386 @@
+{
+  "high_m": {
+    "syn_diffusion3d_p10_k1": {
+      "ob_m150": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.6058372939005494,
+        "err": 0.0011510458843058142
+      },
+      "ob_m200": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.257929581683129,
+        "err": 0.0011439969721901086
+      },
+      "ob_m250": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.4127230178564787,
+        "err": 0.0011543630194190873
+      },
+      "ob_m300": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.4191637649200857,
+        "err": 0.0011618265734239521
+      },
+      "ref_m200": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.8173270393162966,
+        "err": 0.0011547776613082465
+      }
+    },
+    "syn_geometric_p10_k1": {
+      "ob_m150": {
+        "valid": true,
+        "reason": "ok",
+        "time": 7.926532207988203,
+        "err": 0.0026495970620591482
+      },
+      "ob_m200": {
+        "valid": true,
+        "reason": "ok",
+        "time": 6.2539313598535955,
+        "err": 0.0026492996997761744
+      },
+      "ob_m250": {
+        "valid": true,
+        "reason": "ok",
+        "time": 5.7015257007442415,
+        "err": 0.0026472181637953564
+      },
+      "ob_m300": {
+        "valid": true,
+        "reason": "ok",
+        "time": 5.607950096018612,
+        "err": 0.0026498944243421225
+      },
+      "ref_m200": {
+        "valid": true,
+        "reason": "ok",
+        "time": 6.481559576932341,
+        "err": 0.0026498944243421225
+      }
+    },
+    "syn_geometric_b_p10_k1": {
+      "ob_m150": {
+        "valid": false,
+        "reason": "wall_timeout",
+        "time": 15.019495620857924,
+        "err": 0.0
+      },
+      "ob_m200": {
+        "valid": false,
+        "reason": "wall_timeout",
+        "time": 15.025664589833468,
+        "err": 0.0
+      },
+      "ob_m250": {
+        "valid": false,
+        "reason": "wall_timeout",
+        "time": 15.025789383333176,
+        "err": 0.0
+      },
+      "ob_m300": {
+        "valid": false,
+        "reason": "wall_timeout",
+        "time": 15.036758927162737,
+        "err": 0.0
+      },
+      "ref_m200": {
+        "valid": false,
+        "reason": "wall_timeout",
+        "time": 15.024276118725538,
+        "err": 0.0
+      }
+    },
+    "syn_geometric_b_p7_k1": {
+      "ob_m150": {
+        "valid": true,
+        "reason": "ok",
+        "time": 12.138636310119182,
+        "err": 0.0002688637344632357
+      },
+      "ob_m200": {
+        "valid": true,
+        "reason": "ok",
+        "time": 10.158328566234559,
+        "err": 0.00026892884034545363
+      },
+      "ob_m250": {
+        "valid": true,
+        "reason": "ok",
+        "time": 9.543700724840164,
+        "err": 0.00026935099388981037
+      },
+      "ob_m300": {
+        "valid": true,
+        "reason": "ok",
+        "time": 10.679452264215797,
+        "err": 0.000268861187533858
+      },
+      "ref_m200": {
+        "valid": true,
+        "reason": "ok",
+        "time": 10.321931465063244,
+        "err": 0.00026892804443002307
+      }
+    }
+  },
+  "tol": {
+    "p4": {
+      "10.0": {
+        "qualifies": true,
+        "max_err": 0.00471244007907968,
+        "worst_cid": "syn_geometric_b_p4_k1",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 32.47151002287865
+      },
+      "3.0": {
+        "qualifies": true,
+        "max_err": 0.004712440574548393,
+        "worst_cid": "syn_geometric_b_p4_k1",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 34.31683375593275
+      },
+      "1.0": {
+        "qualifies": true,
+        "max_err": 0.004712440840520863,
+        "worst_cid": "syn_geometric_b_p4_k1",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 33.283765151165426
+      },
+      "0.3": {
+        "qualifies": true,
+        "max_err": 0.004712440493996732,
+        "worst_cid": "syn_geometric_b_p4_k1",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 31.535953381564468
+      },
+      "0.1": {
+        "qualifies": true,
+        "max_err": 0.0047124409940249735,
+        "worst_cid": "syn_geometric_b_p4_k1",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 31.717969101388007
+      },
+      "0.03": {
+        "qualifies": true,
+        "max_err": 0.00471244104873931,
+        "worst_cid": "syn_geometric_b_p4_k1",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 31.194369422271848
+      },
+      "0.01": {
+        "qualifies": true,
+        "max_err": 0.004712441114092545,
+        "worst_cid": "syn_geometric_b_p4_k1",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 34.742634234949946
+      },
+      "0.003": {
+        "qualifies": true,
+        "max_err": 0.004712440842040705,
+        "worst_cid": "syn_geometric_b_p4_k1",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 33.17005483061075
+      },
+      "0.001": {
+        "qualifies": true,
+        "max_err": 0.0047124408997947275,
+        "worst_cid": "syn_geometric_b_p4_k1",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 35.20607255585492
+      },
+      "0.0003": {
+        "qualifies": true,
+        "max_err": 0.004712441089775062,
+        "worst_cid": "syn_geometric_b_p4_k1",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 40.584204986691475
+      }
+    },
+    "p7": {
+      "10.0": {
+        "qualifies": true,
+        "max_err": 0.007005223655335853,
+        "worst_cid": "syn_diffusion3d_p7_k16",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 34.02497257851064
+      },
+      "3.0": {
+        "qualifies": true,
+        "max_err": 0.005900507661802798,
+        "worst_cid": "syn_diffusion3d_p7_k1",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 36.25009514251724
+      },
+      "1.0": {
+        "qualifies": true,
+        "max_err": 0.002368690851471365,
+        "worst_cid": "syn_diffusion3d_p7_k16",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 33.539868376683444
+      },
+      "0.3": {
+        "qualifies": true,
+        "max_err": 0.0023686903213671023,
+        "worst_cid": "syn_diffusion3d_p7_k16",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 42.166923543438315
+      },
+      "0.1": {
+        "qualifies": true,
+        "max_err": 0.0023686924417841526,
+        "worst_cid": "syn_diffusion3d_p7_k16",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 46.053956378716975
+      },
+      "0.03": {
+        "qualifies": true,
+        "max_err": 0.002368690851471365,
+        "worst_cid": "syn_diffusion3d_p7_k16",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 45.03760043391958
+      },
+      "0.01": {
+        "qualifies": true,
+        "max_err": 0.0023686950923054654,
+        "worst_cid": "syn_diffusion3d_p7_k16",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 36.23983818432316
+      },
+      "0.003": {
+        "qualifies": true,
+        "max_err": 0.0023686977428267783,
+        "worst_cid": "syn_diffusion3d_p7_k16",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 34.666861401405185
+      },
+      "0.001": {
+        "qualifies": true,
+        "max_err": 0.0023686940320969403,
+        "worst_cid": "syn_diffusion3d_p7_k16",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 36.0554827270098
+      },
+      "0.0003": {
+        "qualifies": true,
+        "max_err": 0.0023686913815756275,
+        "worst_cid": "syn_diffusion3d_p7_k16",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 37.14303272590041
+      }
+    },
+    "p10": {
+      "10.0": {
+        "qualifies": true,
+        "max_err": 0.0029518685405025454,
+        "worst_cid": "syn_geometric_b_p10_k1",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 32.58072726614773
+      },
+      "3.0": {
+        "qualifies": true,
+        "max_err": 0.002952444739710139,
+        "worst_cid": "syn_geometric_b_p10_k1",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 33.978857941459864
+      },
+      "1.0": {
+        "qualifies": true,
+        "max_err": 0.0030699893780592544,
+        "worst_cid": "syn_geometric_b_p10_k1",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 34.12740725837648
+      },
+      "0.3": {
+        "qualifies": true,
+        "max_err": 0.002951484407697483,
+        "worst_cid": "syn_geometric_b_p10_k1",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 35.09831441985443
+      },
+      "0.1": {
+        "qualifies": true,
+        "max_err": 0.002951292341294952,
+        "worst_cid": "syn_geometric_b_p10_k1",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 34.720283165574074
+      },
+      "0.03": {
+        "qualifies": true,
+        "max_err": 0.002952444739710139,
+        "worst_cid": "syn_geometric_b_p10_k1",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 36.06450821971521
+      },
+      "0.01": {
+        "qualifies": true,
+        "max_err": 0.0029509082084898893,
+        "worst_cid": "syn_geometric_b_p10_k1",
+        "acc_fail": [],
+        "res_fail": [],
+        "tot_time": 37.436888182070106
+      },
+      "0.003": {
+        "qualifies": true,
+        "max_err": 0.0026501917866250963,
+        "worst_cid": "syn_geometric_p10_k1",
+        "acc_fail": [],
+        "res_fail": [
+          "syn_geometric_b_p10_k1"
+        ],
+        "tot_time": 28.871778733097017
+      },
+      "0.001": {
+        "qualifies": true,
+        "max_err": 0.002649795303581131,
+        "worst_cid": "syn_geometric_p10_k1",
+        "acc_fail": [],
+        "res_fail": [
+          "syn_geometric_b_p10_k1"
+        ],
+        "tot_time": 32.99015690013766
+      },
+      "0.0003": {
+        "qualifies": true,
+        "max_err": 0.0026492996997761744,
+        "worst_cid": "syn_geometric_p10_k1",
+        "acc_fail": [],
+        "res_fail": [
+          "syn_geometric_b_p10_k1"
+        ],
+        "tot_time": 37.04412728501484
+      }
+    }
+  }
+}

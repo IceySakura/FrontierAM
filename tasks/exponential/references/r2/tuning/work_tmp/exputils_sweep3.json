@@ -1,0 +1,50 @@
+{
+  "syn_geometric_p4_k16": {
+    "1e-4": {
+      "valid": false,
+      "reason": "wall_timeout",
+      "time": 150.1327008260414,
+      "err": 0.0063976720316167475
+    },
+    "1e-6": {
+      "valid": false,
+      "reason": "wall_timeout",
+      "time": 150.13021074607968,
+      "err": 0.0067592981853800815
+    },
+    "1e-7": {
+      "valid": false,
+      "reason": "wall_timeout",
+      "time": 150.12905868375674,
+      "err": 0.006759596209607597
+    }
+  },
+  "syn_geometric_p7_k16": {
+    "1e-6": {
+      "valid": true,
+      "reason": "ok",
+      "time": 131.51084982790053,
+      "err": 0.06131520833118562
+    },
+    "1e-7": {
+      "valid": true,
+      "reason": "ok",
+      "time": 132.82646892918274,
+      "err": 0.006665680187047411
+    }
+  },
+  "syn_geometric_p10_k16": {
+    "1e-6": {
+      "valid": false,
+      "reason": "wall_timeout",
+      "time": 150.2167986840941,
+      "err": 0.4371255703230391
+    },
+    "1e-7": {
+      "valid": true,
+      "reason": "ok",
+      "time": 148.72157318191603,
+      "err": 0.4284716362032265
+    }
+  }
+}

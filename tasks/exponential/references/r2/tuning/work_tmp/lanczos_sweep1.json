@@ -1,0 +1,606 @@
+{
+  "sf": {
+    "2.0": {
+      "qualifies": false,
+      "max_err": 0.17047407545155582,
+      "worst_cid": "standard_DIMACS10_wing_nodal_p7_k16",
+      "acc_fail": [],
+      "res_fail": [],
+      "tot_time": 51.32011855673045
+    },
+    "4.0": {
+      "qualifies": false,
+      "max_err": 0.15969511405782538,
+      "worst_cid": "syn_logspectrum_p4_k16",
+      "acc_fail": [],
+      "res_fail": [],
+      "tot_time": 56.85904094344005
+    },
+    "6.0": {
+      "qualifies": true,
+      "max_err": 0.0896782259535552,
+      "worst_cid": "standard_DIMACS10_wing_nodal_p4_k16",
+      "acc_fail": [],
+      "res_fail": [],
+      "tot_time": 53.88904376188293
+    },
+    "8.0": {
+      "qualifies": true,
+      "max_err": 0.06967985196346561,
+      "worst_cid": "syn_heavytail_p7_k16",
+      "acc_fail": [],
+      "res_fail": [],
+      "tot_time": 54.75143693946302
+    },
+    "12.0": {
+      "qualifies": true,
+      "max_err": 0.05350224717097518,
+      "worst_cid": "syn_heavytail_p10_k16",
+      "acc_fail": [],
+      "res_fail": [],
+      "tot_time": 62.67286745365709
+    },
+    "16.0": {
+      "qualifies": true,
+      "max_err": 0.03308796770520155,
+      "worst_cid": "syn_heavytail_p10_k16",
+      "acc_fail": [],
+      "res_fail": [],
+      "tot_time": 57.590210256166756
+    }
+  },
+  "cfg": {
+    "cg1e-13_cd12": {
+      "standard_HB_bcsstk17_p10_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.17938716989010572,
+        "err": 0.021016172312659707
+      },
+      "syn_diffusion2d_p4_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.5542058870196342,
+        "err": 0.016418845516972414
+      },
+      "syn_diffusion2d_p7_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.678315341938287,
+        "err": 0.007191834864239935
+      },
+      "syn_diffusion2d_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.1525132399983704,
+        "err": 0.0004698359340993112
+      },
+      "syn_signed_p7_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.4658298580907285,
+        "err": 0.0136145139194816
+      },
+      "syn_signed_p10_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.5950249750167131,
+        "err": 0.024429963151088356
+      },
+      "syn_diffusion3d_p4_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.45724292285740376,
+        "err": 0.0012846725697959385
+      },
+      "syn_diffusion3d_p7_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.7202479136176407,
+        "err": 0.0005789404660006069
+      },
+      "syn_diffusion3d_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.0034251199103892,
+        "err": 0.0013368054506491156
+      },
+      "syn_geometric_p4_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.3500820882618427,
+        "err": 0.0033053433555639195
+      },
+      "syn_geometric_p7_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.4915816360153258,
+        "err": 0.0006361695294592594
+      },
+      "syn_geometric_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 2.801693814340979,
+        "err": 0.0034961874816860678
+      },
+      "syn_geometric_b_p4_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 2.0784510420635343,
+        "err": 0.003105308368726118
+      },
+      "syn_geometric_b_p7_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 3.289700068999082,
+        "err": 0.0002947752388536206
+      },
+      "syn_geometric_b_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 5.163275595288724,
+        "err": 0.005307178834743076
+      }
+    },
+    "cg1e-12_cd12": {
+      "standard_HB_bcsstk17_p10_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.17215947806835175,
+        "err": 0.021016172312659707
+      },
+      "syn_diffusion2d_p4_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.4683093708008528,
+        "err": 0.016418845516972414
+      },
+      "syn_diffusion2d_p7_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.6047804579138756,
+        "err": 0.007191834864239935
+      },
+      "syn_diffusion2d_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.14008650509640574,
+        "err": 0.0004698359340993112
+      },
+      "syn_signed_p7_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.36958968779072165,
+        "err": 0.0136145139194816
+      },
+      "syn_signed_p10_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.5610387679189444,
+        "err": 0.024429963151088356
+      },
+      "syn_diffusion3d_p4_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.5106203900650144,
+        "err": 0.0012846725697959385
+      },
+      "syn_diffusion3d_p7_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.8418373209424317,
+        "err": 0.0005789404660006069
+      },
+      "syn_diffusion3d_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.0467474018223584,
+        "err": 0.0013368054506491156
+      },
+      "syn_geometric_p4_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.4480955293402076,
+        "err": 0.0033053433555639195
+      },
+      "syn_geometric_p7_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.6584797757677734,
+        "err": 0.0006361695294592594
+      },
+      "syn_geometric_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 2.6689450051635504,
+        "err": 0.0034961874816860678
+      },
+      "syn_geometric_b_p4_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 2.2475324999541044,
+        "err": 0.003105308368726118
+      },
+      "syn_geometric_b_p7_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 3.500163456890732,
+        "err": 0.0002947752388536206
+      },
+      "syn_geometric_b_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 6.212716861162335,
+        "err": 0.005307178834743076
+      }
+    },
+    "cg1e-14_cd12": {
+      "standard_HB_bcsstk17_p10_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.14377693412825465,
+        "err": 0.021016172312659707
+      },
+      "syn_diffusion2d_p4_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.5254289149306715,
+        "err": 0.016418845516972414
+      },
+      "syn_diffusion2d_p7_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.8352174470201135,
+        "err": 0.007191834864239935
+      },
+      "syn_diffusion2d_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.20123967994004488,
+        "err": 0.0004698359340993112
+      },
+      "syn_signed_p7_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.3862092806957662,
+        "err": 0.0136145139194816
+      },
+      "syn_signed_p10_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.4561308207921684,
+        "err": 0.024429963151088356
+      },
+      "syn_diffusion3d_p4_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.5007915608584881,
+        "err": 0.0012846725697959385
+      },
+      "syn_diffusion3d_p7_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.7384101450443268,
+        "err": 0.0005789404660006069
+      },
+      "syn_diffusion3d_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.3999056993052363,
+        "err": 0.0013368054506491156
+      },
+      "syn_geometric_p4_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.3714478337205946,
+        "err": 0.0033053433555639195
+      },
+      "syn_geometric_p7_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.8704197769984603,
+        "err": 0.0006361695294592594
+      },
+      "syn_geometric_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 2.4991843258030713,
+        "err": 0.0034961874816860678
+      },
+      "syn_geometric_b_p4_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 2.183755693025887,
+        "err": 0.003105308368726118
+      },
+      "syn_geometric_b_p7_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 3.1844694670289755,
+        "err": 0.0002947752388536206
+      },
+      "syn_geometric_b_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 6.169652430340648,
+        "err": 0.005307178834743076
+      }
+    },
+    "cg1e-13_cd8": {
+      "standard_HB_bcsstk17_p10_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.13868588441982865,
+        "err": 0.021016172312659707
+      },
+      "syn_diffusion2d_p4_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.599159725010395,
+        "err": 0.016418845516972414
+      },
+      "syn_diffusion2d_p7_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.6855283458717167,
+        "err": 0.007191834864239935
+      },
+      "syn_diffusion2d_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.11415768414735794,
+        "err": 0.0007569390767335298
+      },
+      "syn_signed_p7_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.47452074894681573,
+        "err": 0.0136145139194816
+      },
+      "syn_signed_p10_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.6364204701967537,
+        "err": 0.024429963151088356
+      },
+      "syn_diffusion3d_p4_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.6257286150939763,
+        "err": 0.0013496722258620698
+      },
+      "syn_diffusion3d_p7_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.7432381440885365,
+        "err": 0.00042286849036144065
+      },
+      "syn_diffusion3d_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.325461964122951,
+        "err": 0.0011518751680841325
+      },
+      "syn_geometric_p4_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.319961667060852,
+        "err": 0.0032815918910584995
+      },
+      "syn_geometric_p7_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.7578875268809497,
+        "err": 0.0012366846318711793
+      },
+      "syn_geometric_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 2.5552759058773518,
+        "err": 0.006055089047438153
+      },
+      "syn_geometric_b_p4_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 2.1956296819262207,
+        "err": 0.0036991612896057195
+      },
+      "syn_geometric_b_p7_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 3.1244208901189268,
+        "err": 0.00026814279426625544
+      },
+      "syn_geometric_b_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 5.275897673796862,
+        "err": 0.006350483533292742
+      }
+    },
+    "cg1e-13_cd16": {
+      "standard_HB_bcsstk17_p10_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.15068801306188107,
+        "err": 0.021016172312659707
+      },
+      "syn_diffusion2d_p4_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.5280998339876533,
+        "err": 0.016418845516972414
+      },
+      "syn_diffusion2d_p7_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.6348329391330481,
+        "err": 0.007191834864239935
+      },
+      "syn_diffusion2d_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.13649196503683925,
+        "err": 0.0004698359340993112
+      },
+      "syn_signed_p7_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.3781351847574115,
+        "err": 0.0136145139194816
+      },
+      "syn_signed_p10_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.5785778742283583,
+        "err": 0.024429963151088356
+      },
+      "syn_diffusion3d_p4_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.5779747748747468,
+        "err": 0.0016552039901116787
+      },
+      "syn_diffusion3d_p7_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.8027687421999872,
+        "err": 0.0004159013333526332
+      },
+      "syn_diffusion3d_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.2174815232865512,
+        "err": 0.0021420399993961944
+      },
+      "syn_geometric_p4_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.3452462116256356,
+        "err": 0.0030883419568020127
+      },
+      "syn_geometric_p7_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.7332612937316298,
+        "err": 0.00014257871353749775
+      },
+      "syn_geometric_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 2.5074881417676806,
+        "err": 0.0038934634917393044
+      },
+      "syn_geometric_b_p4_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 2.811305968090892,
+        "err": 0.0034780311815887383
+      },
+      "syn_geometric_b_p7_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 3.227587989065796,
+        "err": 0.0003071841971480342
+      },
+      "syn_geometric_b_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 6.56737813167274,
+        "err": 0.0064856982806747315
+      }
+    },
+    "force_sep": {
+      "standard_HB_bcsstk17_p10_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.18328641913831234,
+        "err": 0.010580283051491949
+      },
+      "syn_diffusion2d_p4_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.6513234996236861,
+        "err": 0.014174455686692478
+      },
+      "syn_diffusion2d_p7_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.679821431171149,
+        "err": 0.011687345689687156
+      },
+      "syn_diffusion2d_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.14545278204604983,
+        "err": 0.0004698359340993112
+      },
+      "syn_signed_p7_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.5644147493876517,
+        "err": 0.013688805334446674
+      },
+      "syn_signed_p10_k16": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.6801871061325073,
+        "err": 0.024429963151088356
+      },
+      "syn_diffusion3d_p4_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.5425357390195131,
+        "err": 0.0012846725697959385
+      },
+      "syn_diffusion3d_p7_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 0.7198100248351693,
+        "err": 0.0005789404660006069
+      },
+      "syn_diffusion3d_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.3094657161273062,
+        "err": 0.0013368054506491156
+      },
+      "syn_geometric_p4_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.1792544201016426,
+        "err": 0.0033053433555639195
+      },
+      "syn_geometric_p7_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 1.4969443762674928,
+        "err": 0.0006361695294592594
+      },
+      "syn_geometric_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 2.9353578058071434,
+        "err": 0.0034961874816860678
+      },
+      "syn_geometric_b_p4_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 2.1843166826292872,
+        "err": 0.003105308368726118
+      },
+      "syn_geometric_b_p7_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 3.3264727713540196,
+        "err": 0.0002947752388536206
+      },
+      "syn_geometric_b_p10_k1": {
+        "valid": true,
+        "reason": "ok",
+        "time": 6.1634311634115875,
+        "err": 0.005307178834743076
+      }
+    }
+  }
+}
