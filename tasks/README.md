@@ -6,7 +6,7 @@
 | --- | --- |
 | [conic](conic/README.md) | 31 |
 | [exponential](exponential/README.md) | 28 |
-| [galaxy-gravity](galaxy-gravity/README.md) | 26 |
+| [galaxy-gravity](galaxy-gravity/README.md) | 27 |
 | [polarization-demosaicking](polarization-demosaicking/README.md) | 29 |
 | [trajectory-covariance](trajectory-covariance/README.md) | 22 |
 | [species-tree](species-tree/README.md) | 23 |
