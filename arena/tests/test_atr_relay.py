@@ -52,3 +52,39 @@ def test_suggested_wait_parses_ms_and_seconds():
     assert atr_relay.suggested_wait(b'Please try again in 19ms.') == 0.019
     assert atr_relay.suggested_wait(b'Please try again in 2.5s.') == 2.5
     assert atr_relay.suggested_wait(b'no hint') == 1.0
+
+
+ZHIPU_LIMIT = ('event: response.failed\ndata: {"response":{"created_at":0,"error":{"code":"rate_limit_exceeded","message":'
+               '"\u60a8\u7684\u8d26\u6237\u5df2\u8fbe\u5230\u901f\u7387\u9650\u5236"},"id":"resp_1","output":[],"status":"failed"},'
+               '"type":"response.failed"}\n\nevent: error\ndata: {"code":"rate_limit_exceeded","type":"error"}\n\n').encode()
+
+
+def test_rate_limit_inside_an_empty_200_stream_is_retried():
+    server, calls = upstream([(200, ZHIPU_LIMIT), (200, b'event: response.completed\ndata: {}\n\n')])
+    events = []
+    status, _, _, body = atr_relay.forward(server.server_address[1], 'POST', '/api/v1/responses', [], b'{}', events.append,
+                                           sleep=lambda s: None)
+    assert status == 200 and body.startswith(b'event: response.completed') and len(calls) == 2
+    assert [e['event'] for e in events] == ['rate_limit_retry']
+    server.shutdown()
+
+
+def test_answers_that_only_mention_rate_limits_are_not_retried():
+    text = (b'event: response.output_text.delta\ndata: {"delta":"handle \\"code\\":\\"rate_limit_exceeded\\""}\n\n'
+            b'event: response.completed\ndata: {"response":{"output":[{"type":"message"}]}}\n\n')
+    failed_with_output = ZHIPU_LIMIT.replace(b'"output":[]', b'"output":[{"type":"message"}]')
+    for answer in ((200, text), (200, failed_with_output)):
+        server, calls = upstream([answer])
+        status, _, _, body = atr_relay.forward(server.server_address[1], 'POST', '/api/v1/responses', [], b'{}',
+                                               lambda e: None, sleep=lambda s: None)
+        assert (status, body) == answer and len(calls) == 1
+        server.shutdown()
+
+
+def test_gateway_error_pages_are_retried():
+    page = b'<html>\r\n<head><title>504 Gateway Time-out</title></head></html>'
+    server, calls = upstream([(504, page), (502, page.replace(b'504 Gateway Time-out', b'502 Bad Gateway')), (200, b'{"ok": true}')])
+    status, _, _, body = atr_relay.forward(server.server_address[1], 'POST', '/api/v1/responses', [], b'{}', lambda e: None,
+                                           sleep=lambda s: None)
+    assert (status, body) == (200, b'{"ok": true}') and len(calls) == 3
+    server.shutdown()

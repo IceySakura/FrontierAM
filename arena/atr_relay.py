@@ -2,8 +2,9 @@
 
 The container's ATR client transport sends one non-streaming request per connection (Content-Length body) and waits
 for the whole response. This relay forwards each request to atr serve; when the upstream answers 429 for a transient
-rate limit (organisation-wide tokens or requests per minute) or AI Hub's 1011 (no available upstream account, HTTP
-500), it waits and sends the same request again, with backoff,
+rate limit (organisation-wide tokens or requests per minute), AI Hub's 1011 (no available upstream account), a
+rate limit reported inside an otherwise empty 200 stream, or a gateway's 502/503/504 page, it waits and sends the same
+request again, with backoff,
 for at most RETRY_BUDGET seconds, instead of handing the 429 to the agent's client (whose own retries do not reach the
 upstream through this chain). Any other answer, including quota exhaustion, is returned unchanged. Retries are logged.
 
@@ -28,11 +29,23 @@ TRANSIENT = (b'rate_limit_exceeded', b'Rate limit reached', b'rate limit', b'cre
 # AI Hub 1011 (HTTP 500, PlatformNoAvailableAccount): no upstream account was free for the model at that moment; the
 # gateway's retry policy marks it retryable (list_retry_policies; glm-5.4 failed most requests this way, 2026-11-28).
 NO_ACCOUNT = b'PlatformNoAvailableAccount'
+# zhipu's Responses passthrough on AI Hub reports its account rate limit inside a 200 stream: a lone response.failed
+# with no output and code rate_limit_exceeded (glm-5.4 single attempts of 2026-11-30, up to 53% of the requests);
+# such an answer carries nothing for the agent, so it is retried like a 429
+FAILED_STREAM = b'event: response.failed'
+IN_STREAM = (b'"code":"rate_limit_exceeded"', b'"code":"1011"', NO_ACCOUNT)
+# a gateway's own error page (nginx 502 / 504 in front of the model service, glm-5.4 iterative 2026-11-30)
+GATEWAY = (502, 503, 504)
 HOP = {'connection', 'keep-alive', 'transfer-encoding', 'content-length', 'proxy-connection', 'te', 'trailer', 'upgrade'}
 
 
 def transient(status: int, body: bytes) -> bool:
-    if status == 500 and NO_ACCOUNT in body:
+    if status >= 400 and NO_ACCOUNT in body:
+        return True
+    if (status == 200 and body.startswith(FAILED_STREAM) and b'"output":[]' in body and len(body) < 16384
+            and any(m in body for m in IN_STREAM)):
+        return True
+    if status in GATEWAY and body.lstrip()[:5].lower() == b'<html':
         return True
     return status == 429 and any(m in body for m in TRANSIENT) and b'insufficient_quota' not in body
 
