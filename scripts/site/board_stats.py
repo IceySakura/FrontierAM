@@ -10,8 +10,9 @@ COLORS = {'gpt-6.1-sol': '#10a37f', 'claude-opus-5-5': '#d97757', 'hy4': '#3b6ff
           'minimax-m3.1-flash': '#dc2626', 'glm-5.4': '#ca8a04', 'glm-5.3': '#a16207'}
 # Board column order: the newer version directly before its predecessor (user instruction, 2026-11-19).
 BEFORE = {'gpt-6.2-sol': 'gpt-6.1-sol'}
-# Kept in meta.json, shown on no page (README board, task pages, dashboard) by default (user instruction, 2026-11-26).
-HIDDEN: set[str] = set()  # Intern S2 back on the board (user decision 2026-12-01); hidden since 11-26
+# Models kept in meta.json but shown on no page (README board, task pages, dashboard). Intern S2 was hidden from
+# 11-26 to 12-01 (user instructions).
+HIDDEN: set[str] = set()
 FONT = ("Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, "
         "'PingFang SC', 'Microsoft YaHei', sans-serif")
 
