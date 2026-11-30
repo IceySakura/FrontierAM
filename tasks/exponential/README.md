@@ -100,6 +100,7 @@
 | MiniMax M3.1 Flash | 单轮 | 46/66 个计分例合格；不合格：`accuracy_failure` 20（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 15.7 | 38 分钟 | [`minimax-m3.1-flash-single-1/`](solutions/v6.3/minimax-m3.1-flash-single-1/) |
 | MiniMax M3.1 Flash | 迭代 | 64/66 个计分例合格；不合格：`accuracy_failure` 2（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 43.3 | 9 次提交，164 分钟 | [`minimax-m3.1-flash-iterative-2/`](solutions/v6.3/minimax-m3.1-flash-iterative-2/) |
 | GLM-5.3 | 单轮 | 无效提交（对照例不合格；73 例不合格：`stream_io_failure` 54，`short_output` 15，`short_output;stream_io_failure` 4） | 对照例不合格记 0 | 0.0 | 36 分钟 | [`glm-5.3-single-1/`](solutions/v6.3/glm-5.3-single-1/) |
+| GLM-5.3 | 迭代 | 64/66 个计分例合格；不合格：`accuracy_failure` 2（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 57.0 | 4 次提交，184 分钟 | [`glm-5.3-iterative-1/`](solutions/v6.3/glm-5.3-iterative-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -208,6 +209,12 @@ public 分数随测试提交：27.6（51 分钟） → 42.8（64 分钟） → 4
 ### GLM-5.3（单轮，v6.3）
 
 源码 [`solutions/v6.3/glm-5.3-single-1/source/`](solutions/v6.3/glm-5.3-single-1/source/)（提交 `exponential-v3-20261128T151951Z-f79fc4`）。
+
+### GLM-5.3（迭代，v6.3）
+
+public 分数随测试提交：53.8（115 分钟） → 55.6（129 分钟） → 55.6（141 分钟） → 56.2（163 分钟）
+
+源码 [`solutions/v6.3/glm-5.3-iterative-1/source/`](solutions/v6.3/glm-5.3-iterative-1/source/)（提交 `exponential-v3-20261130T053627Z-409da4`）；未复制的二进制或大文件：fameexp2（58,016 字节）。
 
 <details><summary>旧版本的成绩与解法</summary>
 

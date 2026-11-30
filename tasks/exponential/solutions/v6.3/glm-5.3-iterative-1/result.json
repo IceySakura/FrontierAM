@@ -1,0 +1,36 @@
+{
+ "model": "glm-5.3",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "exponential-v3-20261130T053627Z-409da4",
+ "raw": "64/66 个计分例合格；不合格：`accuracy_failure` 2（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
+ "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
+ "score": 57.027,
+ "review": null,
+ "process": {
+  "minutes": 184.2,
+  "public_tests": 4,
+  "public_curve": [
+   {
+    "minute": 114.9,
+    "score": 53.78512217058661,
+    "status": "ok"
+   },
+   {
+    "minute": 129.1,
+    "score": 55.59832417426842,
+    "status": "ok"
+   },
+   {
+    "minute": 140.9,
+    "score": 55.63190654586034,
+    "status": "ok"
+   },
+   {
+    "minute": 163.3,
+    "score": 56.22153052716559,
+    "status": "ok"
+   }
+  ]
+ }
+}
