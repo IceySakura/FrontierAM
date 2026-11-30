@@ -1,0 +1,76 @@
+{
+ "model": "glm-5.4",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "blackbox-cubature-v2-20261130T122903Z-e5253b",
+ "raw": "增益 \\(G = 0.811\\)（fourier +0.37，折点 ridge +0.06，乘积峰 +2.00），144 例，单例最长 5.7 秒（普通蒙特卡洛 \\(G_0 = -0.713\\)，HumanPortfolio-v1 为 0）",
+ "mapping": "与参照同例配对的 log10 相对误差增益（每例截到 ±2），按族×维度平均：\\(G \\ge 0\\) 为 \\(50 + 25\\,G\\)；\\(G < 0\\) 为 \\(\\max(0,\\,50\\,(G - G_0)/(-G_0))\\)",
+ "score": 70.272,
+ "review": null,
+ "process": {
+  "minutes": 73.2,
+  "public_tests": 12,
+  "public_curve": [
+   {
+    "minute": 1.8,
+    "score": 30.34731419876148,
+    "status": "ok"
+   },
+   {
+    "minute": 17.8,
+    "score": 68.66688107643127,
+    "status": "ok"
+   },
+   {
+    "minute": 28.7,
+    "score": 70.26574318445823,
+    "status": "ok"
+   },
+   {
+    "minute": 34.8,
+    "score": 65.84766334055253,
+    "status": "ok"
+   },
+   {
+    "minute": 39.4,
+    "score": 57.87391035786615,
+    "status": "ok"
+   },
+   {
+    "minute": 46.0,
+    "score": 70.2158173346755,
+    "status": "ok"
+   },
+   {
+    "minute": 48.5,
+    "score": 70.0881797054668,
+    "status": "ok"
+   },
+   {
+    "minute": 56.3,
+    "score": 68.1273068840149,
+    "status": "ok"
+   },
+   {
+    "minute": 63.7,
+    "score": 70.26574318445823,
+    "status": "ok"
+   },
+   {
+    "minute": 65.7,
+    "score": 63.389207604086764,
+    "status": "ok"
+   },
+   {
+    "minute": 68.0,
+    "score": 70.2158173346755,
+    "status": "ok"
+   },
+   {
+    "minute": 71.2,
+    "score": 70.26574318445823,
+    "status": "ok"
+   }
+  ]
+ }
+}
