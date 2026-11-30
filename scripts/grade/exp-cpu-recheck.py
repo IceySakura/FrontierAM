@@ -2,8 +2,8 @@
 
 Per-case CPU caps are inflated by concurrent load on this machine (a case at 10.3 s CPU with load probes 1.03-1.10
 hit the 15 s cap three times beside a probe of 1.20; results/OPEN_ITEMS.md, 11-25). A case that failed on its CPU or
-wall limit is measured again alone (bench suite --cases, same shard and slot rules) until a measurement has both load
-probes at most QUIET, up to TRIES times; that measurement replaces the case (exp2-suite-score.py --recheck). Accuracy
+wall limit is measured again alone (bench suite --cases, one shard, one case at a time) until a measurement has both
+load probes at most QUIET, up to TRIES times; that measurement replaces the case (exp2-suite-score.py --recheck). Accuracy
 failures are never re-measured. Log: OUT/recheck.json.
 
 Usage: exp-cpu-recheck.py --store STORE --candidate SUITE --out OUT [--tries 3]
@@ -69,9 +69,11 @@ def main():
     cases = args.out / 'recheck-cases.json'
     cases.write_text(json.dumps(limited) + '\n')
     for attempt in range(args.tries):
-        suite = bench(store, 'suite', '--task', 'exponential-v3', '--submission', submission, '--shards', '7',
+        # one shard: concurrent shards of the re-measurement load the machine themselves (six of them pushed the
+        # probes to 1.07-1.42 on an otherwise idle machine, 12-01)
+        suite = bench(store, 'suite', '--task', 'exponential-v3', '--submission', submission, '--shards', '1',
                       '--cases', str(cases), '--isolation', 'shared', '--cap-s', '3600')[-1]['id']
-        bench(store, 'grade-worker', '--task', 'exponential-v3', '--workers', '7', '--drain')
+        bench(store, 'grade-worker', '--task', 'exponential-v3', '--workers', '1', '--drain')
         while not finished(store, suite):
             time.sleep(30)
         probe = max_probe(store, suite)

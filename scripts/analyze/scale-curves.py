@@ -9,7 +9,8 @@ score changes. The curve of a cell is the private score of its latest test snaps
 
   inventory          snapshots of the board's iterative cells -> var/raw/scale-curves/inventory.json
   register TASK...   stage every snapshot into the curves store as a submission (re-validated like any archive)
-  grade TASK...      grade the registered snapshots on private (slot broker; polarization only with development idle)
+  grade TASK...      grade the registered snapshots on private (slot broker; polarization only with development idle);
+                     --queue-only queues them for `spare`
   spare TASK...      grade the queued jobs of TASK... only from memory the formal reruns leave over
   collect            private score and raw metric per snapshot -> var/raw/scale-curves/scores.json
   regrade SUB...     grade snapshots again after abnormal load; the new job replaces the old one
@@ -233,7 +234,7 @@ def conic_score(report: dict) -> dict:
     return {'score': score, 'status': 'ok', 'raw_error': p, 'p0': p0, 'p_B': pb, 'cases': len(subset)}
 
 
-def grade(tasks: list[str], workers: int) -> None:
+def grade(tasks: list[str], workers: int, queue_only: bool = False) -> None:
     from arena.store import Store
     store, registry, queued = Store(CURVES), load('registry.json'), load('queued.json')
     rows = [r for r in json.loads((OUT / 'inventory.json').read_text()) if not r.get('final') and r['task'] in tasks]
@@ -254,7 +255,7 @@ def grade(tasks: list[str], workers: int) -> None:
                 queued[submission] = {'job': store.enqueue(submission, kind='candidate', isolation=isolation,
                                                            note='scale-curves')}
             record_queued({submission: queued[submission]})
-        if pending:
+        if pending and not queue_only:
             env = {**os.environ, 'FRONTIERAM_RUNTIME': str(CONIC_RUNTIME)} if task == 'conic' else None
             subprocess.run([str(ROOT / 'bench'), '--store', str(CURVES), 'grade-worker', '--task', task, '--workers',
                             str(workers), '--drain'], cwd=ROOT, check=False, env=env)
@@ -407,9 +408,10 @@ def collect() -> None:
                                 '--panel-store', str(ROOT / EXP_PANEL[0]), '--panel', EXP_PANEL[1], '--candidate', q['suite'],
                                 '--out', str(work), '--per-case'], cwd=ROOT, capture_output=True, check=False)
                 if (work / 'score.json').exists():
-                    subprocess.run([ops, str(ROOT / 'scripts/grade/exp-cpu-recheck.py'), '--store', str(CURVES),
-                                    '--candidate', q['suite'], '--out', str(work)], cwd=ROOT, capture_output=True, check=False)
-                    if (work / 'recheck.json').exists():
+                    done = subprocess.run([ops, str(ROOT / 'scripts/grade/exp-cpu-recheck.py'), '--store', str(CURVES),
+                                           '--candidate', q['suite'], '--out', str(work)], cwd=ROOT, capture_output=True,
+                                          check=False)
+                    if done.returncode == 0:
                         shutil.copy2(work / 'score.json', out)
             elif not out.exists():
                 scorer, extra = {'blackbox-cubature-v2': ('cubature-suite-score.py', ['--task', 'blackbox-cubature-v2']),
@@ -547,6 +549,7 @@ def main() -> None:
     parser.add_argument('command', choices=('inventory', 'register', 'grade', 'spare', 'regrade', 'collect', 'curves'))
     parser.add_argument('tasks', nargs='*')
     parser.add_argument('--workers', type=int, default=3)
+    parser.add_argument('--queue-only', action='store_true', help='grade: only queue the jobs (for spare)')
     args = parser.parse_args()
     tasks = args.tasks or list(TASKS)
     if args.command == 'inventory':
@@ -554,7 +557,7 @@ def main() -> None:
     elif args.command == 'register':
         register(tasks)
     elif args.command == 'grade':
-        grade(tasks, args.workers)
+        grade(tasks, args.workers, args.queue_only)
     elif args.command == 'spare':
         spare(tasks, args.workers)
     elif args.command == 'curves':
