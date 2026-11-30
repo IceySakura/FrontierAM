@@ -178,7 +178,8 @@ def main():
         checks.update(memory_8gib='memory.max=8589934592' in log,
                       lean_check='LEAN-CHECK: 1/1 proved results accepted' in log)
     if setting == 'iterative':
-        report = log.rsplit('REPORT-BEGIN\n', 1)[-1].split('REPORT-END', 1)[0]
+        delivered = re.search(r'^REPORT-BEGIN\n(.*?)^REPORT-END', log, re.M | re.S)  # the output, not the xtrace lines
+        report = delivered.group(1) if delivered else ''
         ids = json.loads((out / 'evaluations/test-01/report/report.json').read_text()) if \
             (out / 'evaluations/test-01/report/report.json').exists() else {}
         checks.update(stop_reason=result.get('agent_stop_reason') == 'formal_submission',
