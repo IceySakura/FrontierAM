@@ -81,6 +81,7 @@
 | MiniMax M3.1 Flash | 单轮 | nMSE \(E = 0.16457\)，96 例，单例最长 0.40 秒（RL20：\(U = 0.21995\)，参照 r2（TV + ℓ1 原始–对偶）：\(W = 0.12826\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 30.2 | 22 分钟 | [`minimax-m3.1-flash-single-1/`](solutions/v6.3/minimax-m3.1-flash-single-1/) |
 | MiniMax M3.1 Flash | 迭代 | nMSE \(E = 0.10660\)，96 例，单例最长 0.36 秒（RL20：\(U = 0.21995\)，参照 r2（TV + ℓ1 原始–对偶）：\(W = 0.12826\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 58.4 | 14 次提交，74 分钟 | [`minimax-m3.1-flash-iterative-1/`](solutions/v6.3/minimax-m3.1-flash-iterative-1/) |
 | GLM-5.4 | 单轮 | nMSE \(E = 0.07825\)，96 例，单例最长 0.33 秒（RL20：\(U = 0.21995\)，参照 r2（TV + ℓ1 原始–对偶）：\(W = 0.12826\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 69.5 | 48 分钟 | [`glm-5.4-single-1/`](solutions/v6.3/glm-5.4-single-1/) |
+| GLM-5.4 | 迭代 | nMSE \(E = 0.12947\)，96 例，单例最长 0.24 秒（RL20：\(U = 0.21995\)，参照 r2（TV + ℓ1 原始–对偶）：\(W = 0.12826\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 49.3 | 15 次提交，151 分钟 | [`glm-5.4-iterative-1/`](solutions/v6.3/glm-5.4-iterative-1/) |
 | GLM-5.3 | 单轮 | nMSE \(E = 0.11756\)，96 例，单例最长 0.42 秒（RL20：\(U = 0.21995\)，参照 r2（TV + ℓ1 原始–对偶）：\(W = 0.12826\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 54.2 | 44 分钟 | [`glm-5.3-single-1/`](solutions/v6.3/glm-5.3-single-1/) |
 | GLM-5.3 | 迭代 | nMSE \(E = 0.08092\)，96 例，单例最长 0.42 秒（RL20：\(U = 0.21995\)，参照 r2（TV + ℓ1 原始–对偶）：\(W = 0.12826\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 68.5 | 8 次提交，129 分钟 | [`glm-5.3-iterative-1/`](solutions/v6.3/glm-5.3-iterative-1/) |
 
@@ -185,6 +186,12 @@ public 分数随测试提交：56.3（19 分钟） → 62.5（24 分钟） → 6
 ### GLM-5.4（单轮，v6.3）
 
 源码 [`solutions/v6.3/glm-5.4-single-1/source/`](solutions/v6.3/glm-5.4-single-1/source/)（提交 `fluorescence-deconvolution-20261130T083700Z-78739e`）。
+
+### GLM-5.4（迭代，v6.3）
+
+public 分数随测试提交：0.0（27 分钟） → 0.0（32 分钟） → 21.6（42 分钟） → 0.0（46 分钟） → 0.0（66 分钟） → 4.9（76 分钟） → 0.0（83 分钟） → 23.4（91 分钟） → 18.3（100 分钟） → 0.0（108 分钟） → 0.0（118 分钟） → 21.6（123 分钟） → 0.0（127 分钟） → 48.3（136 分钟） → 50.8（144 分钟）
+
+源码 [`solutions/v6.3/glm-5.4-iterative-1/source/`](solutions/v6.3/glm-5.4-iterative-1/source/)（提交 `fluorescence-deconvolution-20261130T151432Z-07520c`）。
 
 ### GLM-5.3（单轮，v6.3）
 
