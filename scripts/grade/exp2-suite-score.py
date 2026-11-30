@@ -22,6 +22,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+# panel r2 (2026-11-30): re-tuned members replace their r1 versions and one member is added; each was measured on the
+# private cases as a formal candidate (scripts/grade/exp-panel-r2-private.py)
+PANEL_R2 = ROOT / 'tasks/exponential/references/r2/private-measurement.json'
 sys.path.insert(0, str(ROOT))
 
 import arena.tasks  # noqa: E402,F401  (registers the tasks)
@@ -60,6 +63,7 @@ def main():
     parser.add_argument('--extra-panel', action='append', default=[], metavar='STORE:SUITE[:NAME]',
                         help='another panel measurement (e.g. one added member) joining the virtual best; NAME '
                              'names a member measured as a submission (its candidate part)')
+    parser.add_argument('--panel-r2', action='store_true', help=f'panel r2: the drops and extra members in {PANEL_R2.name}')
     parser.add_argument('--drop-member', action='append', default=[], metavar='NAME',
                         help='a panel member replaced by its re-tuned version (panel r2, 2026-11-30)')
     parser.add_argument('--per-case', action='store_true', help='per-case scores (see above) instead of all-or-nothing')
@@ -67,6 +71,10 @@ def main():
                         help='a quiet re-measurement of some candidate cases (scripts/grade/exp-cpu-recheck.py); '
                              'its aggregates replace those of the same cases')
     args = parser.parse_args()
+    if args.panel_r2:
+        r2 = json.loads(PANEL_R2.read_text())
+        args.drop_member += r2['drop']
+        args.extra_panel += [f"{ROOT / r2['store']}:{suite}:{member}" for member, suite in r2['members'].items()]
     args.out.mkdir(parents=True, exist_ok=True)
     task = TASKS[args.task]
     cases = task.cases()
