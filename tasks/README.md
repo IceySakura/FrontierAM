@@ -14,6 +14,6 @@
 | [pdhcg-qp](pdhcg-qp/README.md) | 0 |
 | [blackbox-cubature](blackbox-cubature/README.md) | 19 |
 | [continuum-estimation](continuum-estimation/README.md) | 18 |
-| [fluorescence-deconvolution](fluorescence-deconvolution/README.md) | 18 |
+| [fluorescence-deconvolution](fluorescence-deconvolution/README.md) | 19 |
 
 本文件由 `scripts/site/build_task_pages.py` 生成。

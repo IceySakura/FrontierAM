@@ -1,0 +1,42 @@
+{
+ "id": "job-20261130T083710Z-f87b9f",
+ "task": "fluorescence-deconvolution",
+ "submission": "fluorescence-deconvolution-20261130T083700Z-78739e",
+ "kind": "candidate",
+ "note": null,
+ "isolation": "shared",
+ "enqueued_utc": "2026-11-30T08:37:10+00:00",
+ "claimed_utc": "2026-11-30T08:37:11+00:00",
+ "worker_pid": 452225,
+ "status": "ok",
+ "score": 69.4951555644707,
+ "finished_utc": "2026-11-30T08:46:12+00:00",
+ "candidate": {
+  "status": "ok",
+  "raw_error": 0.07825326349125496,
+  "reason": "",
+  "package_score": null,
+  "cases": 96,
+  "failures": 0,
+  "scope": "formal",
+  "max_wall_s": 0.33458008617162704,
+  "stratum_means": {
+   "family0_psf0_noise0": 0.022761475621049104,
+   "family0_psf0_noise1": 0.04886527251954337,
+   "family0_psf1_noise0": 0.031249753829100054,
+   "family0_psf1_noise1": 0.06234659447830474,
+   "family1_psf0_noise0": 0.03728441650251154,
+   "family1_psf0_noise1": 0.09682420978048879,
+   "family1_psf1_noise0": 0.08208487800050891,
+   "family1_psf1_noise1": 0.1190335900844392,
+   "family2_psf0_noise0": 0.019168210638506558,
+   "family2_psf0_noise1": 0.054112206863971474,
+   "family2_psf1_noise0": 0.028155404361385677,
+   "family2_psf1_noise1": 0.0620981806753814,
+   "family3_psf0_noise0": 0.07598621830586245,
+   "family3_psf0_noise1": 0.14110913924023447,
+   "family3_psf1_noise0": 0.15231424612652655,
+   "family3_psf1_noise1": 0.2186584188322652
+  }
+ }
+}
