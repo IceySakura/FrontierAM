@@ -10,17 +10,18 @@ LOG=var/stores/store/reruns/polarization-r3.log
 say() { echo "{\"time\": \"$(date +%FT%T)\", $1}" >> $LOG; }
 IMG=$(python3 -c "import json; print(json.load(open('.runtime-ops/polarization-demosaicking-v3/lock.json'))['image']['id'])")
 cp tasks/polarization-demosaicking/references/r3/source/solution.py /tmp/pol-r3/solution.py
-# after the conic r2 grid and the exponential panel r2 measurement, which a quiet lease would otherwise hold back
-until grep -q "grid done" var/stores/store/reruns/conic-r2-sweep.log 2>/dev/null && python3 -c "import json, sys; \
-r = json.load(open('var/stores/store/reruns/exp-panel-r2.json')); sys.exit(0 if len(r) == 5 and all(v.get('done') for v in r.values()) else 1)" \
-    2>/dev/null; do sleep 300; done
-python3 - <<'PY'
+[ -s tasks/polarization-demosaicking/references/r3/data/check-dev-idle-20261130.jsonl ] || python3 - <<'PY'
 import json
 rows = open('/tmp/pol-r3/results.jsonl').read().splitlines()
 first = [l for l in rows if '"tag": "check"' in l]
 open('tasks/polarization-demosaicking/references/r3/data/check-dev-idle-20261130.jsonl', 'w').write(''.join(l + '\n' for l in first))
 open('/tmp/pol-r3/results.jsonl', 'w').write(''.join(l + '\n' for l in rows if l not in first))
 PY
+# a waiting quiet lease holds back every new grading, so first wait (holding nothing back) until no development lease
+# is held, then ask for quiet: only the gradings already running are waited for
+say '"event": "waiting_for_dev_idle"'
+nexus/.venv/bin/python scripts/ops/with_lease.py --kind grade --memory-gib 1 --isolation dev_idle --timeout 172800 \
+    --label "polarization r3 waits for idle development" -- true >> $LOG 2>&1
 say '"event": "waiting_for_quiet"'
 nexus/.venv/bin/python scripts/ops/with_lease.py --kind grade --memory-gib 3 --isolation quiet --timeout 172800 \
     --label "polarization r3 constraint check" -- bash -c "docker run --rm --network none --cpuset-cpus \"\$LEASE_CPUSET\" \
