@@ -1,0 +1,35 @@
+Resolving dependencies
+Building Theory.Statements
+⚠ [3210/3211] Built Theory.Common (7.7s)
+warning: Theory/Common.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Common.lean: imports `Mathlib.MeasureTheory.Integral.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Common.lean: imports `Mathlib.Probability.Moments.Variance` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Common.lean: imports `Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Common.lean: imports `Mathlib.Probability.Distributions.Gaussian.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Common.lean: imports `Mathlib.Topology.EMetricSpace.Lipschitz` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3211/3211] Built Theory.Statements (3.3s)
+warning: Theory/Statements.lean:21:8: declaration uses `sorry`
+warning: Theory/Statements.lean:34:8: declaration uses `sorry`
+warning: Theory/Statements.lean:66:8: declaration uses `sorry`
+warning: Theory/Statements.lean:97:8: declaration uses `sorry`
+warning: Theory/Statements.lean:120:8: declaration uses `sorry`
+warning: Theory/Statements.lean:144:8: declaration uses `sorry`
+warning: Theory/Statements.lean:162:8: declaration uses `sorry`
+warning: Theory/Statements.lean:175:8: declaration uses `sorry`
+warning: Theory/Statements.lean:189:8: declaration uses `sorry`
+Build completed successfully (3211 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Cubature.R1_identification, Cubature.R2_end_to_end, Cubature.R2_rare_split, Cubature.R4_default_robust, Cubature.sq_add3_le, Cubature.R3_open_set_preintegration, Cubature.R5_digital_lines, Cubature.R6_kink_test, Cubature.R6_call_kink, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Statements
+Building Theory.Proofs
+⚠ [3210/3211] Replayed Theory.Common
+warning: Theory/Common.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Common.lean: imports `Mathlib.MeasureTheory.Integral.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Common.lean: imports `Mathlib.Probability.Moments.Variance` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Common.lean: imports `Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Common.lean: imports `Mathlib.Probability.Distributions.Gaussian.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Common.lean: imports `Mathlib.Topology.EMetricSpace.Lipschitz` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3211/3211] Built Theory.Proofs (7.5s)
+Build completed successfully (3211 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Cubature.R1_identification, Cubature.R2_end_to_end, Cubature.R2_rare_split, Cubature.R4_default_robust, Cubature.sq_add3_le, Cubature.R3_open_set_preintegration, Cubature.R5_digital_lines, Cubature.R6_kink_test, Cubature.R6_call_kink, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Proofs
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

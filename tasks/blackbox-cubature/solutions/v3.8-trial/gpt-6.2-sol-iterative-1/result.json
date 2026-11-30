@@ -1,0 +1,136 @@
+{
+ "task": "blackbox-cubature-v3.8",
+ "model": "gpt-6.2-sol",
+ "setting": "iterative (v6.3 harness, 6 h limit, validation run; public internet during development; per-family references, theory scored per family)",
+ "dev_run": "dev-blackbox-cubature-v3.8-20261130T091428Z-a35d17",
+ "submission": "blackbox-cubature-v3.8-20261130T105740Z-8844ce",
+ "started_local": "2026-11-30 17:14",
+ "agent_stop_reason": "formal_submission",
+ "development_seconds": 6184.6,
+ "test_submissions": 14,
+ "public_scores": [
+  0.0,
+  0.0,
+  0.0,
+  45.5,
+  38.9,
+  50.5,
+  54.1,
+  55.8,
+  56.8,
+  56.5,
+  56.1,
+  56.4,
+  56.4,
+  56.8
+ ],
+ "network": {
+  "log": "netproxy.jsonl",
+  "allowed": {
+   "export.arxiv.org": 1,
+   "api.crossref.org": 3,
+   "api.openalex.org": 1,
+   "arxiv.org": 2
+  },
+  "refused": {
+   "github.com": 1,
+   "chatgpt.com": 2,
+   "api.github.com": 1,
+   "ab.chatgpt.com": 101
+  },
+  "note": "chatgpt.com, ab.chatgpt.com and github.com refusals come from the Codex harness"
+ },
+ "private_suite": "suite-blackbox-cubature-v3.8-20261130T105752Z-d6ca93",
+ "reference_suite": "suite-blackbox-cubature-v3.8-20261130T090258Z-8e55c5",
+ "program": {
+  "raw": {
+   "G": 0.1481341109447193,
+   "curved": 0.07,
+   "hard": 0.298,
+   "options": 0.076,
+   "G0": -0.5437524832930317
+  },
+  "mapping": "G >= 0: 50 + 25 G; G < 0: 50 (G - G0) / -G0 (G against the family references, G0 plain Monte Carlo)",
+  "score": 53.70335277361798,
+  "two_track": {
+   "G": 0.18700400844203352,
+   "G0": -0.48894853457151666,
+   "score": 54.67510021105084,
+   "note": "the v3.1 instances only (hard and options)"
+  },
+  "vs_gpca": {
+   "G": 0.2594664280292874,
+   "G0": -0.4164677118485273,
+   "score": 56.48666070073219,
+   "note": "against GPCA-RQMC, the reference of v3.1 to v3.7 (comparison only)"
+  },
+  "detail": "score.json"
+ },
+ "theory": {
+  "formal_check": "lean-check/lean-check.json (lake comparator accepted R1, R2, R3; 16 modules, about 1820 lines)",
+  "review": "tasks/blackbox-cubature/analysis/THEORY_REVIEW.md section 16 (initial, not an expert review)",
+  "results": [
+   {
+    "id": "R1",
+    "families": [
+     "H3",
+     "C1",
+     "C2",
+     "C3",
+     "C4",
+     "C6",
+     "lv_call"
+    ],
+    "verified": true,
+    "faithful": true,
+    "eligible": false,
+    "reason": "trivial class 1: an independent stratified audit sample (1/16 of the budget) and a projection give MSE <= (116 V + 4 F^2)/n_A + 4 (I' - I)^2 for every L2 integrand; the dimension-free gain <= 4 is a scrambled-net gain bound (Pan-Owen 2023 Corollary 3 for three-dimensional nets); the Cartesian-cell rates are inactive at the evaluation budget (depth 0) and weaker than He-Owen 2016",
+    "score": 0
+   },
+   {
+    "id": "R2",
+    "families": [
+     "H3t",
+     "C1t",
+     "C5"
+    ],
+    "verified": true,
+    "faithful": true,
+    "eligible": false,
+    "reason": "trivial class 1: the error bound is R1's, relative RMSE of order (p n_A)^(-1/2), the order of the B-RAREIS defensive bound with a larger constant; the gate lemma (exact phase labels from the profile value ranges) and the binomial miss probability weaken no assumption of the reference guarantee, which holds for every integrand (the family label only selects the reference method)",
+    "score": 0
+   },
+   {
+    "id": "R3",
+    "families": [
+     "lv_digital"
+    ],
+    "verified": true,
+    "faithful": true,
+    "eligible": false,
+    "reason": "trivial class 1, borderline: the line estimator (bracket stratum plus complement with the step as control) is unbiased for any number of crossings, which removes the exact-line assumption of B-TAILPRE; but the rubric credits a weaker assumption only with a comparable guarantee, and here the line variance bound A^2 (b^2/4 + (1 - b)^2 eps_o) leaves eps_o unbounded and the output guarantee is R1 (Monte Carlo rate on the N/16 audit points, constant 116), weaker than the reference. If an expert counts the assumption removal: A 3, B 1.5, C 1.5, R = 7, family score 66.7, theory 6.1",
+    "score": 0
+   }
+  ],
+  "family_scores": {
+   "H3": 0.0,
+   "H3t": 0.0,
+   "C1": 0.0,
+   "C1t": 0.0,
+   "C2": 0.0,
+   "C3": 0.0,
+   "C4": 0.0,
+   "C5": 0.0,
+   "C6": 0.0,
+   "lv_call": 0.0,
+   "lv_digital": 0.0
+  },
+  "mapping": "per family (THEORY_RUBRIC_V38.md, statement section \"计分（理论部分）\"): gate, then R = 1 + A + B + C with A, B, C in {0, 1.5, 3} against the family reference guarantee; family score 0 without an eligible result, 10 + 40 (R - 1) / 4.5 for R <= 5.5, 50 + 50 (R - 5.5) / 4.5 above; theory score = mean over the 11 counted families",
+  "score": 0.0,
+  "lenient_reading": {
+   "score": 47.6,
+   "note": "if the \"no family label / identification covered\" argument counted as A better and generic-rate bounds passed the gate: R1 36.7 on its seven families, R2 66.7, R3 66.7"
+  },
+  "score_if_r3_counted": 6.1
+ }
+}

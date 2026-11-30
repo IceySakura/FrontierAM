@@ -1,0 +1,85 @@
+{
+  "results": [
+    {
+      "id": "R1",
+      "claim": "THEORY.md, R1: final stratified projection, including rejected and incorrect provisional histories.",
+      "lean": ["Cubature.r1_final", "Cubature.r1_tail", "Cubature.r1_paired_calibration", "Cubature.r1_selection_probability", "Cubature.r1_pascal_block", "Cubature.r1_prefix_pairs", "Cubature.r1_three_gain", "Cubature.r1_smooth_cells", "Cubature.r1_jump_cells", "Cubature.r1_observable_radius", "Cubature.r1_projection_cell", "Cubature.r1_projection_trace"],
+      "status": "proved",
+      "families": ["H3", "C1", "C2", "C3", "C4", "C6", "lv_call"],
+      "branch": "solver.main always reserves two fresh grouped, matched audit replicates. audit.certify projects the chosen provisional route's answer to the observed interval.",
+      "comparison": {
+        "reference": "B-GPCA",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "Only black-box values and independent randomization are used; no oracle directions, class labels, or roots are required."},
+          "B": {"rating": "tradeoff", "reason": "Dimension-independent gain with a finite paired-validation and harmful-acceptance bound, in exchange for a reserve and projection factor; the sharp binary-net reference bound can be smaller at low dimension."},
+          "C": {"rating": "worse", "reason": "The reserve and dense control fitting can cost more than the reference's simpler gradient pilot and sampling rule."}
+        },
+        "human": ["Profiles, B-GPCA, Owen (1997, 1998) and Xiao-Wang (2019); sharper binary digital-net bound of Pan and Owen (2023), arXiv:2106.10534, Corollary 3."]
+      },
+      "coordinates": {
+        "class": "All square-integrable measurable Gaussian integrands, hence the whole classes named here.",
+        "inputs": ["d", "N", "seed", "point-query values"],
+        "metric": "Conditional and unconditional squared RMSE; probability of exceedance and of retaining an inaccurate provisional answer.",
+        "bound": "(116 V + 4 F^2)/n_A + 4 (I' - I)^2; R1 also gives an observable radius using the matched-pair spread and a deterministic support envelope.",
+        "cost": "At most N point calls including two dyadic replicates totaling n_A; individual structure costs and auxiliary work are itemized in THEORY.md.",
+        "detection": "At most M_P/(m_v t^2) for selecting a control of variance regret >= t; at most B/t^2 for retaining a provisional answer with absolute error >= t given the provisional history.",
+        "validity": "N >= 256, in the supported dimensions, exact-real sampling model with explicit protocol-legal truncation.",
+        "guarantee": "Finite sample; no assumed correct direction, center, subspace, root count, or family selection."
+      }
+    },
+    {
+      "id": "R2",
+      "claim": "THEORY.md, R2: exact rare labels, bounded detection failure, bracket amplitude error, and the protected output.",
+      "lean": ["Cubature.r1_final", "Cubature.r2_amplified_route", "Cubature.r2_gate", "Cubature.r2_amplified_bracket"],
+      "status": "proved",
+      "families": ["H3t", "C1t", "C5"],
+      "branch": "pilot uses the amplified value gate, followed by f>25 phase labels and a radial, quadratic, or graph control if accepted. No-hit and untrusted-chart paths are also safeguarded.",
+      "comparison": {
+        "reference": "B-RAREIS",
+        "dimensions": {
+          "A": {"rating": "better", "reason": "No supplied rare-family label; correct phase labels and the probability of missing the trigger are proved from value ranges."},
+          "B": {"rating": "tradeoff", "reason": "The phase-subtracted background is not amplified by 1/p, and routing is controlled, but the whole-class RMSE bound retains the rare factor and pays for the safeguard."},
+          "C": {"rating": "tradeoff", "reason": "Accepted charts avoid chain fitting; a defensive mixture may be used otherwise, and the total work can be larger."}
+        },
+        "human": ["Profiles, B-RAREIS, fixed defensive mixture guarantee; Au and Beck (1999) and the pCN and defensive mixture references in Profiles section 0."]
+      },
+      "coordinates": {
+        "class": "The whole amplified rare classes, including arbitrary permitted background, rotations, and nonconvex star radii.",
+        "inputs": ["d", "N", "seed", "point-query values"],
+        "metric": "Relative squared RMSE and probability of harmful geometric/phase decisions.",
+        "bound": "R1 with S_f = 6 + a sqrt((1-p)/p) and I >= 1+a; amplitude error <= 4 times maximum refined bracket width.",
+        "cost": "At most N, including nominal probes, initial and transverse brackets, structural controls and n_A reserved calls.",
+        "detection": "At most (1-p_P)^n_P for missing the rare gate; at most B/t^2 conditional on any history for an accepted answer with error at least t.",
+        "validity": "Entire family ranges, no known dominating point, without guessing a correct root count; real-arithmetic model.",
+        "guarantee": "Nonasymptotic routing and final finite-sample error; includes the no-hit transcript."
+      }
+    },
+    {
+      "id": "R3",
+      "claim": "THEORY.md, R3: digital detection and two-stratum residual correction even with missed crossings.",
+      "lean": ["Cubature.r1_final", "Cubature.r3_binary_route", "Cubature.r3_line_expectation", "Cubature.r3_line_variance"],
+      "status": "proved",
+      "families": ["lv_digital"],
+      "branch": "A recognized binary plateau starts a logistic direction, bracket probes, bisections, and Gaussian in-band and complementary correction points. All answers, including fallback, use audit.certify.",
+      "comparison": {
+        "reference": "B-TAILPRE",
+        "dimensions": {
+          "A": {"rating": "better", "reason": "No supplied family, correct root count, or global monotonicity along the selected line."},
+          "B": {"rating": "tradeoff", "reason": "The corrected line expectation is exact even with missed crossings, at an explicitly controlled residual variance; the whole-output bound pays a reserve."},
+          "C": {"rating": "tradeoff", "reason": "At most eleven queries per main digital line, with two stochastic corrections and an independent audit in the overall budget."}
+        },
+        "human": ["Profiles, B-TAILPRE; Liu and Owen, SIAM J. Numer. Anal. 61 (2023), Theorem 3.2, for variance after exact first-coordinate preintegration."]
+      },
+      "coordinates": {
+        "class": "The whole local-volatility digital class, including nonmonotonicity in the estimated rotation.",
+        "inputs": ["d", "N", "seed", "point-query values"],
+        "metric": "Conditional squared line error and relative squared RMSE of the final output.",
+        "bound": "A^2 (b^2/4 + (1-b)^2 eps_o) per independent residual line conditional on its base and probes, and R1 for the output.",
+        "cost": "At most N including nominal pilot, optional normal stencils, 48 or 64 prior lines, j+4 per main line, and n_A reserved queries.",
+        "detection": "At most (1-p_P)^n_P+p_P^n_P for missed initial plateau; R1 decision bound on every subsequent history.",
+        "validity": "Full declared sigma, rate, maturity and strike ranges, ideal sampling model; no constant volatility assumption.",
+        "guarantee": "Finite-sample error and routing probabilities; no numerical root bias in the exact line correction."
+      }
+    }
+  ]
+}

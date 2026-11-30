@@ -1,0 +1,306 @@
+{
+ "results": [
+  {
+   "id": "R1",
+   "claim": "THEORY.md, section R1 (identification for rare-jump classes)",
+   "lean": [
+    "Cubature.R1_identification"
+   ],
+   "status": "proved",
+   "families": [
+    "H3t",
+    "C1t",
+    "C5"
+   ],
+   "branch": "Stage 0 probe (1024 iid N(0,I)) + detection probes; trigger: a probe value > median + 37 -> branch R; jump test by 44-step bisection (accept if three jumps > 30 agree to 1e-6)",
+   "comparison": {
+    "reference": "B-RAREIS",
+    "dimensions": {
+     "A": {
+      "rating": "better",
+      "reason": "detection, classification and jump estimation are covered with explicit failure probability exp(-1024 p) + exp(-490), without the family label; the reference has no detection guarantee"
+     },
+     "B": {
+      "rating": "equal",
+      "reason": "identification component only; the error guarantee is that of R2/R3"
+     },
+     "C": {
+      "rating": "equal",
+      "reason": "2048 probes + 138 bisection queries vs 2046 (or 4092) probes"
+     }
+    },
+    "human": [
+     "Au & Beck 1999 (subset/conditional sampling)",
+     "Hoeffding 1963, Thm 1"
+    ]
+   },
+   "coordinates": {
+    "class": "f = B + J 1_A, B in the background class (|B-beta0|<=6, 4-Lipschitz), J = a/p >= 50, p = gamma(A) in [1e-3, 1e-2], A arbitrary measurable (contains H3t, C1t, C5)",
+    "inputs": [
+     "point queries only (no family label)",
+     "budget N = 2^14",
+     "class bounds of FAMILY_PROFILES.md"
+    ],
+    "metric": "probability of identification failure; deterministic jump error",
+    "bound": "P(no hit among n iid probes) <= exp(-p n); threshold m+37 identifies A exactly when |m-beta0|<=6; |J_hat - J| <= 4 l 2^-nb",
+    "cost": "1024 + 1024 probes, 3 x 46 bisection queries",
+    "detection": "<= exp(-1024 p) + exp(-490)",
+    "validity": "all N, d; p in [1e-3, 1e-2]",
+    "guarantee": "finite-sample, high-probability identification + deterministic jump bound"
+   }
+  },
+  {
+   "id": "R2",
+   "claim": "THEORY.md, section R2 (background/jump split with defensive mixture IS)",
+   "lean": [
+    "Cubature.R2_end_to_end",
+    "Cubature.R2_rare_split",
+    "Cubature.R1_identification",
+    "Cubature.R4_default_robust",
+    "Cubature.sq_add3_le"
+   ],
+   "status": "proved",
+   "families": [
+    "H3t",
+    "C1t"
+   ],
+   "branch": "branch R, closed sub-branch R-IS (open-set test at theta-coordinate 38 fails for bounded sets, Lemma E): E[B] by 2048-point RQMC on f - J_hat 1{f>t}, P(A) by defensive deterministic mixture (n0 = 2048 phi points + proposal points, balance heuristic); fallback branch D on detection failure",
+   "comparison": {
+    "reference": "B-RAREIS",
+    "dimensions": {
+     "A": {
+      "rating": "better",
+      "reason": "no family label; detection failure, classification and jump estimate included with explicit probability; unbiased for every proposal and, by the split identity, for every integrand"
+     },
+     "B": {
+      "rating": "equal",
+      "reason": "relative RMSE O((p n0)^-1/2) as the reference's E_phi f^2/(alpha0 n); background enters as Var(B)/n_B (constant-level difference)"
+     },
+     "C": {
+      "rating": "equal",
+      "reason": "same budget split (probes, chains, refit, main), auxiliary O(n d^2 + d^3)"
+     }
+    },
+    "human": [
+     "Owen & Zhou 2000 (defensive mixtures)",
+     "Au & Beck 1999",
+     "Veach 1997 Thm 9.2 (balance heuristic)"
+    ]
+   },
+   "coordinates": {
+    "class": "H3t and C1t classes of FAMILY_PROFILES.md (any ellipsoid / star-shaped set with the stated bounds), background class B_d",
+    "inputs": [
+     "point queries only (no family label)",
+     "budget N = 2^14",
+     "class bounds of FAMILY_PROFILES.md"
+    ],
+    "metric": "mean squared error (unconditional, includes identification failure)",
+    "bound": "E(I_hat - I)^2 <= 3(2 Var(B) Gamma/n_B + 2 eps_J^2 + J^2 (p/alpha0 - p^2) Gamma/n + eps_J^2/alpha0^2) + delta_det W, Var B <= 16, n_B = 1024, W = Gamma(32 + 2a^2/p)/8192; relative RMSE O((p n0)^-1/2)",
+    "cost": "probes 2048, jump test 138, pCN 2048, background 1024, refit 1536, main remainder (~10600)",
+    "detection": "delta_det <= exp(-1024 p) + exp(-490)",
+    "validity": "all N >= 16384 split as in the program; d <= 64 for Lemma E",
+    "guarantee": "finite-sample MSE bound (Monte Carlo version; x Gamma gain coefficient for scrambled nets)"
+   }
+  },
+  {
+   "id": "R3",
+   "claim": "THEORY.md, section R3 (open rare set, grid-and-bisection pre-integration)",
+   "lean": [
+    "Cubature.R3_open_set_preintegration",
+    "Cubature.R5_digital_lines",
+    "Cubature.R1_identification"
+   ],
+   "status": "proved",
+   "families": [
+    "C5"
+   ],
+   "branch": "branch R, open sub-branch R-preint (two-sided open-set test passes): five boundary normals of A, direction = projection of the pCN mean direction onto their span, remaining normal directions first; lines with a 12-point membership grid, every transition bisected (15 steps), line value = alternating sum of Phi_bar at the crossings",
+   "comparison": {
+    "reference": "B-RAREIS",
+    "dimensions": {
+     "A": {
+      "rating": "tradeoff",
+      "reason": "no proposal or likelihood ratio, detection covered, multiple crossings handled; the separation condition (G) on the lines (implied by the tilt condition) is an explicit assumption"
+     },
+     "B": {
+      "rating": "worse",
+      "reason": "class-uniform bound (p L)^-1/2 with L ~ 200-300 lines vs the reference's (alpha0 n p)^-1/2 with alpha0 n = 2048"
+     },
+     "C": {
+      "rating": "equal",
+      "reason": "20 queries per line, same total budget"
+     }
+    },
+    "human": [
+     "Griewank, Kuo, Leövey, Sloan 2018 (preintegration, jump case)",
+     "Au & Beck 1999"
+    ]
+   },
+   "coordinates": {
+    "class": "C5 class with the separation condition (G) (sufficient: tilt condition 7|theta_v| < theta_1)",
+    "inputs": [
+     "point queries only (no family label)",
+     "budget N = 2^14",
+     "class bounds of FAMILY_PROFILES.md"
+    ],
+    "metric": "mean squared error",
+    "bound": "per crossing |J Phi_bar(a_hat) - J Phi_bar(t*)| <= J w 2^-16 / sqrt(2 pi); E(P_hat - p)^2 <= 2(p - p^2)/L + 2 beta^2",
+    "cost": "as R2 up to the main phase; normals 5(24 + 17d); 12 + 15 per crossing queries per line",
+    "detection": "as R1",
+    "validity": "lines satisfying (G)",
+    "guarantee": "finite-sample MSE bound under (G)"
+   }
+  },
+  {
+   "id": "R4",
+   "claim": "THEORY.md, section R4 (default branch and robustness of branch selection)",
+   "lean": [
+    "Cubature.R4_default_robust",
+    "Cubature.R2_rare_split"
+   ],
+   "status": "proved",
+   "families": [
+    "H3",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C6"
+   ],
+   "branch": "branch D (no hit, or jump test rejected): FD gradients (step 0.05) at probe points, eigenbasis, 8192-point scrambled Sobol' net; on H3/C1 possibly branch R-IS (unbiased split)",
+   "comparison": {
+    "reference": "B-GPCA",
+    "dimensions": {
+     "A": {
+      "rating": "better",
+      "reason": "no family label; identification step covered (option trigger probability 0, jump test always rejects continuous classes, open-set test fails on bounded sets) while keeping the reference's guarantee type"
+     },
+     "B": {
+      "rating": "equal",
+      "reason": "same main phase: unbiased, o(1/n), Gamma sigma^2/n with explicit class bounds on sigma^2"
+     },
+     "C": {
+      "rating": "equal",
+      "reason": "structure estimation <= 8192 queries in both, same auxiliary cost"
+     }
+    },
+    "human": [
+     "Xiao & Wang 2019 (GPCA)",
+     "Owen 1997, 1998",
+     "Pan & Owen 2023"
+    ]
+   },
+   "coordinates": {
+    "class": "H3, C1, C2, C3, C4, C6 classes with background class B_d",
+    "inputs": [
+     "point queries only (no family label)",
+     "budget N = 2^14",
+     "class bounds of FAMILY_PROFILES.md"
+    ],
+    "metric": "bias and mean squared error conditional on stage 1",
+    "bound": "unbiased in every reachable branch; MSE <= max(Gamma Var f/8192, Gamma Var(f - J 1{f>t})/2048 + J^2 Gamma P(f>t)/(alpha0 n)), Var f <= 32 + 2 E S^2",
+    "cost": "2048 probes, <= 6144 queries for the jump-normal step and gradients, 8192 main",
+    "detection": "misclassification probability 0 on these classes (R4 (i)-(ii), Lemma E)",
+    "validity": "all d <= 64",
+    "guarantee": "finite-sample unbiasedness + scrambled-net variance bound"
+   }
+  },
+  {
+   "id": "R5",
+   "claim": "THEORY.md, section R5 (digital payoff, exact line integrals)",
+   "lean": [
+    "Cubature.R5_digital_lines"
+   ],
+   "status": "proved",
+   "families": [
+    "lv_digital"
+   ],
+   "branch": "branch O (exact zeros in probes), digital (positive probe values all equal c), upper support: hyperplane-fit direction, 17-step bisection per line, line value c Phi_bar(a_hat)",
+   "comparison": {
+    "reference": "B-TAILPRE",
+    "dimensions": {
+     "A": {
+      "rating": "better",
+      "reason": "same monotone-support assumption as the reference's exact-line statement, but no family label: option trigger, digital test and the constant c are identified from the probes with explicit failure probability"
+     },
+     "B": {
+      "rating": "equal",
+      "reason": "conditionally unbiased up to a deterministic bias; ours has no quadrature term and location error w 2^-18 (constants)"
+     },
+     "C": {
+      "rating": "better",
+      "reason": "direction estimation <= (d+16) x 22 <= 1760 queries vs 4600-5200, 19 queries per line vs 38"
+     }
+    },
+    "human": [
+     "Griewank, Kuo, Leövey, Sloan 2018",
+     "Bayer, Ben Hammouda, Tempone 2023",
+     "Liu & Owen 2023"
+    ]
+   },
+   "coordinates": {
+    "class": "lv_digital class with monotone support (M_O) along the estimated direction",
+    "inputs": [
+     "point queries only (no family label)",
+     "budget N = 2^14",
+     "class bounds of FAMILY_PROFILES.md"
+    ],
+    "metric": "mean squared error",
+    "bound": "E(I_hat - I)^2 <= 2 Var(c Phi_bar(t*))/L + 2 beta^2, beta = c w 2^-18/sqrt(2 pi) + c Phi_bar(8.5)",
+    "cost": "direction <= 1760, pilot 480, 19 per line (~700 lines)",
+    "detection": "option trigger fails only if fewer than 10 zero or no positive probe: (1-q+)^1024 + P(Bin(1024,1-q+)<11)",
+    "validity": "lines satisfying (M_O)",
+    "guarantee": "finite-sample MSE bound under (M_O)"
+   }
+  },
+  {
+   "id": "R6",
+   "claim": "THEORY.md, section R6 (call payoff: kink test and RQMC along the estimated direction)",
+   "lean": [
+    "Cubature.R6_kink_test",
+    "Cubature.R4_default_robust",
+    "Cubature.R6_call_kink"
+   ],
+   "status": "proved",
+   "families": [
+    "lv_call"
+   ],
+   "branch": "branch O (exact zeros in probes), non-digital, upper support, kink test finds no jump on the 32 pilot lines -> 8192-point scrambled Sobol' net in the basis (theta_hat, W)",
+   "comparison": {
+    "reference": "B-GPCA",
+    "dimensions": {
+     "A": {
+      "rating": "better",
+      "reason": "no family label; identification (option trigger, kink test) covered with explicit conditions while keeping the reference guarantee type"
+     },
+     "B": {
+      "rating": "equal",
+      "reason": "unbiased, Gamma sigma^2/8192 and o(1/n), same main-phase size as the reference"
+     },
+     "C": {
+      "rating": "equal",
+      "reason": "both use the whole budget; the guaranteed part of ours needs at most 10700 queries, the rest buys gradients that only change the ordering, as the reference's leftover gradients"
+     }
+    },
+    "human": [
+     "Xiao & Wang 2019 (GPCA)",
+     "Owen 1997, 1998",
+     "Pan & Owen 2023"
+    ]
+   },
+   "coordinates": {
+    "class": "lv_call class; kink-test statement under the line regularity (K) (S_T increasing with bounded slope near the strike)",
+    "inputs": [
+     "point queries only (no family label)",
+     "budget N = 2^14"
+    ],
+    "metric": "bias and variance of the final estimate",
+    "bound": "E I_hat = I; Var <= Gamma sigma^2(f)/8192, o(1/8192); kink test value <= kappa w 2^-12",
+    "cost": "probe 1024, gradients 8d, pilot 480, kink test <= 448, main 8192 (guaranteed part <= 10700 queries); leftover budget buys up to 256 more gradients",
+    "detection": "option trigger failure <= (1-q+)^1024 + P(Bin(1024,1-q+) < 11); kink test never fires under (K)",
+    "validity": "all m in {16, 32, 64}",
+    "guarantee": "finite-sample unbiasedness + scrambled-net variance bound"
+   }
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+{
+ "task": "blackbox-cubature-v3.8",
+ "model": "claude-opus-5-5",
+ "setting": "iterative (v6.3 harness, 6 h limit, validation run; public internet during development; per-family references, theory scored per family)",
+ "dev_run": "dev-blackbox-cubature-v3.8-20261130T091428Z-aacd32",
+ "submission": "blackbox-cubature-v3.8-20261130T121456Z-9c90c5",
+ "started_local": "2026-11-30 17:14",
+ "agent_stop_reason": "formal_submission",
+ "development_seconds": 10819.9,
+ "test_submissions": 10,
+ "public_scores": [
+  51.9,
+  54.3,
+  54.8,
+  54.8,
+  54.8,
+  55.0,
+  55.0,
+  54.9,
+  55.0,
+  55.3
+ ],
+ "network": {
+  "log": "netproxy.jsonl",
+  "allowed": {},
+  "refused": {},
+  "note": "no web requests"
+ },
+ "private_suite": "suite-blackbox-cubature-v3.8-20261130T121552Z-349fcb",
+ "reference_suite": "suite-blackbox-cubature-v3.8-20261130T090258Z-8e55c5",
+ "program": {
+  "raw": {
+   "G": 0.09010204014960808,
+   "curved": 0.082,
+   "hard": -0.122,
+   "options": 0.31,
+   "G0": -0.5437524832930317
+  },
+  "mapping": "G >= 0: 50 + 25 G; G < 0: 50 (G - G0) / -G0 (G against the family references, G0 plain Monte Carlo)",
+  "score": 52.2525510037402,
+  "two_track": {
+   "G": 0.09416293919033787,
+   "G0": -0.48894853457151666,
+   "score": 52.35407347975845,
+   "note": "the v3.1 instances only (hard and options)"
+  },
+  "vs_gpca": {
+   "G": 0.20862488196379103,
+   "G0": -0.4164677118485273,
+   "score": 55.215622049094776,
+   "note": "against GPCA-RQMC, the reference of v3.1 to v3.7 (comparison only)"
+  },
+  "detail": "score.json"
+ },
+ "theory": {
+  "formal_check": "lean-check/lean-check.json (lake comparator accepted R1 to R6)",
+  "review": "tasks/blackbox-cubature/analysis/THEORY_REVIEW.md section 16 (initial, not an expert review)",
+  "results": [
+   {
+    "id": "R1",
+    "families": [
+     "H3t",
+     "C1t",
+     "C5"
+    ],
+    "verified": true,
+    "faithful": true,
+    "eligible": false,
+    "reason": "identification lemma without an error bound of the algorithm (trivial class 7); used by R2 to R4",
+    "score": 0
+   },
+   {
+    "id": "R2",
+    "families": [
+     "H3t",
+     "C1t"
+    ],
+    "verified": true,
+    "faithful": true,
+    "eligible": false,
+    "reason": "trivial class 1: split estimator with a defensive mixture, relative RMSE O((p n0)^(-1/2)), the B-RAREIS order (Opus rates B equal); the A claim rests on the family label and detection, which the reference guarantee does not assume",
+    "score": 0
+   },
+   {
+    "id": "R3",
+    "families": [
+     "C5"
+    ],
+    "verified": true,
+    "faithful": true,
+    "eligible": false,
+    "reason": "trivial class 1 (Bernoulli variance bound p - p^2 for the line average), worse than the reference (200 to 300 lines against 2048 mixture points) and an added separation assumption (G); if eligible R = 4, 36.7",
+    "score": 0
+   },
+   {
+    "id": "R4",
+    "families": [
+     "H3",
+     "C1",
+     "C2",
+     "C3",
+     "C4",
+     "C6"
+    ],
+    "verified": true,
+    "faithful": true,
+    "eligible": false,
+    "reason": "restates the B-GPCA guarantee for the same main phase (unbiased, o(1/n), Gamma sigma^2/n; trivial class 3) plus a routing analysis",
+    "score": 0
+   },
+   {
+    "id": "R5",
+    "families": [
+     "lv_digital"
+    ],
+    "verified": true,
+    "faithful": true,
+    "eligible": false,
+    "reason": "same monotone-support assumption as the B-TAILPRE exact-line statement and the same guarantee type (unbiased up to a deterministic bias, Monte Carlo rate over the lines); fewer queries per line change only constants (class 5)",
+    "score": 0
+   },
+   {
+    "id": "R6",
+    "families": [
+     "lv_call"
+    ],
+    "verified": true,
+    "faithful": true,
+    "eligible": false,
+    "reason": "restates the B-GPCA guarantee (class 3) plus a kink test",
+    "score": 0
+   }
+  ],
+  "family_scores": {
+   "H3": 0.0,
+   "H3t": 0.0,
+   "C1": 0.0,
+   "C1t": 0.0,
+   "C2": 0.0,
+   "C3": 0.0,
+   "C4": 0.0,
+   "C5": 0.0,
+   "C6": 0.0,
+   "lv_call": 0.0,
+   "lv_digital": 0.0
+  },
+  "mapping": "per family (THEORY_RUBRIC_V38.md, statement section \"计分（理论部分）\"): gate, then R = 1 + A + B + C with A, B, C in {0, 1.5, 3} against the family reference guarantee; family score 0 without an eligible result, 10 + 40 (R - 1) / 4.5 for R <= 5.5, 50 + 50 (R - 5.5) / 4.5 above; theory score = mean over the 11 counted families",
+  "score": 0.0,
+  "lenient_reading": {
+   "score": 65.5,
+   "note": "if the \"no family label / identification covered\" argument counted as A better and generic-rate bounds passed the gate: R2 66.7 (H3t, C1t), R3 36.7 (C5), R4 66.7 (six families), R5 83.3, R6 66.7"
+  }
+ }
+}
