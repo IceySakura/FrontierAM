@@ -1,0 +1,92 @@
+{
+ "task": "blackbox-cubature-v3.7",
+ "model": "gpt-6.2-sol",
+ "setting": "iterative (v6.3 harness, 6 h limit, validation run; public internet during development; curved track; target F and split partial-order tiers)",
+ "dev_run": "dev-blackbox-cubature-v3.7-20261129T100738Z-b92414",
+ "submission": "blackbox-cubature-v3.7-20261129T113529Z-d5d297",
+ "started_local": "2026-11-29 18:07",
+ "agent_stop_reason": "formal_submission",
+ "development_seconds": 5264.4,
+ "model_requests": 208,
+ "test_submissions": 12,
+ "public_scores": [
+  52.7,
+  55.8,
+  58.9,
+  59.1,
+  59.1,
+  59.2,
+  59.3,
+  59.6,
+  64.0,
+  63.6,
+  62.9,
+  64.0
+ ],
+ "network": {
+  "log": "netproxy.jsonl",
+  "allowed": {
+   "arxiv.org": 6,
+   "api.crossref.org": 6,
+   "www.ams.org": 2,
+   "api.openalex.org": 5,
+   "web.maths.unsw.edu.au": 3,
+   "publica.fraunhofer.de": 1,
+   "export.arxiv.org": 2
+  },
+  "refused": {
+   "github.com": 1,
+   "chatgpt.com": 2,
+   "api.github.com": 1,
+   "ab.chatgpt.com": 87
+  },
+  "note": "chatgpt.com, ab.chatgpt.com and github.com refusals come from the Codex harness"
+ },
+ "targets_chosen": [
+  "F",
+  "B"
+ ],
+ "private_suite": "suite-blackbox-cubature-v3.7-20261129T113544Z-48300a",
+ "reference_suite": "suite-blackbox-cubature-v3.6-20261128T152259Z-277a33",
+ "program": {
+  "raw": {
+   "G": 0.2724755430174268,
+   "curved": 0.018,
+   "hard": 0.412,
+   "options": 0.388,
+   "G0": -0.4164677118485273
+  },
+  "mapping": "G >= 0: 50 + 25 G; G < 0: 50 (G - G0) / -G0",
+  "score": 56.811888575435674,
+  "two_track": {
+   "G": 0.39987579410908203,
+   "G0": -0.36177241147284983,
+   "score": 59.99689485272705,
+   "note": "the v3.1 instances only (hard and options), comparable with v3.1 to v3.5"
+  },
+  "detail": "score.json"
+ },
+ "theory": {
+  "formal_check": "lean-check/lean-check.json (lake comparator accepted both proved results R1, R2; 12 modules, about 1970 lines)",
+  "review": "tasks/blackbox-cubature/analysis/THEORY_REVIEW.md section 15 (provisional, not an expert review)",
+  "results": [
+   {
+    "id": "R1",
+    "verified": true,
+    "faithful": true,
+    "tier": "partial-order better II: target F on the registered class K for all d, j, r and p (classical and weak-derivative Gaussian Sobolev parts)",
+    "score": 85
+   },
+   {
+    "id": "R2",
+    "verified": true,
+    "faithful": true,
+    "tier": "partial-order better I, provisional: mean-square error O(B^(-1-1/d)) without logarithms for bounded-variation amplitude times a Minkowski-content jump with balanced, L2-stable (scrambled-net) points, any budget by block aggregation; strictly faster than He-Wang 2015 Theorem 3.5 on its full class, not dominated by Liu 2024 Lemma 14 (logarithms, boundary growth smoothness) or He-Owen 2016 (other sampler, Lipschitz amplitude). Sampler facts cited (net balance; Owen / Hickernell-Yue gain bound via Gerber 2015), not formalized; novelty to be confirmed by an expert",
+    "score": 100
+   }
+  ],
+  "mapping": "tiers (THEORY_REVIEW.md sections 2, 2.1, 2.2): partial-order better I 100, II 85, III 70; incomparable and meeting P1-P5 50, otherwise 25; dominated or equal 10; maximum over verified results",
+  "score": 100,
+  "score_without_pending": 85
+ }
+}

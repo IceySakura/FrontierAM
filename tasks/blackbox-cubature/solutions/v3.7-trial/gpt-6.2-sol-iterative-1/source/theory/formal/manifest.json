@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "id": "R1",
+      "claim": "THEORY.md § R1, Sharp sufficient vertical order on class K",
+      "lean": ["Cubature.gaussian_kink_mixed_sobolev"],
+      "status": "proved",
+      "comparison": {
+        "class": "stronger",
+        "human": [
+          "Griewank–Kuo–Leövey–Sloan, J. Comput. Appl. Math. 344 (2018), Theorem 3, arXiv:1712.00920",
+          "Griebel–Kuo–Sloan, Math. Comp. 86 (2017), Theorem 1; registered finite-order obstruction K-K"
+        ],
+        "explanation": "On all of registered class K, includes the missing order r_j = sum of transverse orders minus one when that order is positive; retains both classical and weighted Sobolev conclusions. No claim of full general-weight dominance."
+      },
+      "coordinates": {
+        "kind": "regularity",
+        "class": "Registered class K: single Gaussian kink; rectangular continuous jets of polynomial growth; uniform positive vertical derivative",
+        "inputs": ["Known vertical coordinate for exact preintegration; no root or root jet assumed"],
+        "bound": "P_j max(phi,0) is in C_mix^{r_{-j}} and W_mix^{r_{-j}}(L^p of the product standard Gaussian)",
+        "validity": "Every d >= 2, j, mixed order vector, 1 <= p < infinity, and r_j >= max(1,sum_{k != j} r_k - 1)",
+        "guarantee": "Deterministic classical regularity and weighted weak Sobolev membership",
+        "anchors": ["A-GKLS", "A-GKS17", "K-K"]
+      }
+    },
+    {
+      "id": "R2",
+      "claim": "THEORY.md § R2, Cell balance for bounded jumps",
+      "lean": [
+        "Cubature.Grid.jump_grid_meanSquare",
+        "Cubature.Grid.jump_complete_block_rate",
+        "Cubature.Grid.jump_prefix_aggregate"
+      ],
+      "status": "proved",
+      "comparison": {
+        "class": "stronger",
+        "human": [
+          "He–Wang 2015, SIAM J. Numer. Anal. 53, Theorem 3.5, doi:10.1137/15M1007963",
+          "Liu, Randomized quasi-Monte Carlo and Owen's boundary growth condition: A spectral analysis, arXiv:2405.05181, § 4.2, doi:10.1093/imanum/draf020"
+        ],
+        "explanation": "The finite-block transfer and budget bound improve the general-boundary rate to N^(-1-1/d) in the same point-cost and mean-square model. BVHK factors satisfy the stated upper-face conditions via the known Jordan decomposition; net balance and L2 stability are explicit sampler hypotheses. Does not claim dominance over the stronger irregular-dimension bounds on axis-parallel subclasses."
+      },
+      "coordinates": {
+        "kind": "upper",
+        "class": "Bounded g=p-q with increasing coordinate increments dominated by upper-face increments, times an indicator with linear boundary tube volume, on the cube",
+        "inputs": ["Point values only; balanced, L2-stable sample block"],
+        "bound": "Explicit finite-block mean-square bound Gamma/(N m) times the tube and edge-variation constant; O(B^(-1-1/d)) for the largest completed block within budget B, with a geometric norm bound for full-prefix aggregation",
+        "validity": "All finite d >= 1, grid resolutions with the stated tube estimate; completed net block with sufficient base-b depth",
+        "guarantee": "Randomized mean-square error",
+        "anchors": ["A-HW", "A-MC"]
+      }
+    }
+  ]
+}

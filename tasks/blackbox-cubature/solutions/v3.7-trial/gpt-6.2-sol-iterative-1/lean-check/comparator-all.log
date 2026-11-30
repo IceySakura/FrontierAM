@@ -1,0 +1,498 @@
+Resolving dependencies
+Building Theory.Statements
+⚠ [3219/3229] Built Theory.GridPrefix (10s)
+warning: Theory/GridPrefix.lean: imports `Mathlib.Algebra.Field.GeomSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridPrefix.lean: imports `Mathlib.Analysis.Normed.Group.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridPrefix.lean: imports `Mathlib.Analysis.Normed.Module.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridPrefix.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridPrefix.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridPrefix.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridPrefix.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridPrefix.lean:91:6: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/GridPrefix.lean:91:10: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/GridPrefix.lean:91:10: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3220/3229] Built Theory.GridGeometry (10s)
+warning: Theory/GridGeometry.lean: imports `Mathlib.Analysis.Convex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridGeometry.lean: imports `Mathlib.Analysis.Normed.Group.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridGeometry.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridGeometry.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridGeometry.lean: imports `Mathlib.Topology.MetricSpace.Thickening` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridGeometry.lean: imports `Mathlib.Topology.Connected.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridGeometry.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridGeometry.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridGeometry.lean:48:0: automatically included section variable(s) unused in theorem `Cubature.Grid.mem_halfCube`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/GridGeometry.lean:51:0: automatically included section variable(s) unused in theorem `Cubature.Grid.mem_cell`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/GridGeometry.lean:84:0: automatically included section variable(s) unused in theorem `Cubature.Grid.hi_in_closed`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/GridGeometry.lean:153:0: automatically included section variable(s) unused in theorem `Cubature.Grid.grid_crosses_frontier`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3221/3229] Built Theory.MixedBase (11s)
+warning: Theory/MixedBase.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Partial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/MixedBase.lean: imports `Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/MixedBase.lean: imports `Mathlib.Algebra.Order.Monoid.Multiset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/MixedBase.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/MixedBase.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3222/3229] Built Theory.GridVariation (7.5s)
+warning: Theory/GridVariation.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Set` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridVariation.lean: imports `Mathlib.MeasureTheory.Function.L2Space` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridVariation.lean:24:0: automatically included section variable(s) unused in theorem `Cubature.Grid.face_in_closed`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/GridVariation.lean:34:0: automatically included section variable(s) unused in theorem `Cubature.Grid.face_mono`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/GridVariation.lean:41:0: automatically included section variable(s) unused in theorem `Cubature.Grid.face_one`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/GridVariation.lean:76:23: This simp argument is unused:
+  Function.update_of_ne hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [blend, hij, Finset.mem_insert]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/GridVariation.lean:94:0: automatically included section variable(s) unused in theorem `Cubature.Grid.lineBudget_on`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/GridVariation.lean:116:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Theory/GridVariation.lean:114:0: automatically included section variable(s) unused in theorem `Cubature.Grid.lineBudget_integrable`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/GridVariation.lean:122:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Theory/GridVariation.lean:139:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Theory/GridVariation.lean:148:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Theory/GridVariation.lean:160:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3223/3229] Built Theory.Graph (8.4s)
+warning: Theory/Graph.lean: imports `Mathlib.Analysis.Calculus.ImplicitFunction.Bivariate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Graph.lean:91:0: automatically included section variable(s) unused in theorem `Cubature.along_recenter`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3224/3229] Built Theory.GridVariance (9.8s)
+warning: Theory/GridVariance.lean:49:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Theory/GridVariance.lean:85:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Theory/GridVariance.lean:81:8: automatically included section variable(s) unused in theorem `_private.Theory.GridVariance.0.Cubature.Grid.bounded_indicator`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/GridVariance.lean:158:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Theory/GridVariance.lean:215:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3225/3229] Built Theory.GaussianTail (9.9s)
+warning: Theory/GaussianTail.lean: imports `Mathlib.Analysis.Calculus.ParametricIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GaussianTail.lean: imports `Mathlib.Probability.Distributions.Gaussian.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GaussianTail.lean: imports `Mathlib.MeasureTheory.SpecificCodomains.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GaussianTail.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GaussianTail.lean:22:0: automatically included section variable(s) unused in theorem `Cubature.moment_envelope`:
+  [BorelSpace E]
+  [SecondCountableTopology E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace E] [SecondCountableTopology E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/GaussianTail.lean:70:0: automatically included section variable(s) unused in theorem `Cubature.growth_split`:
+  [NormedSpace ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3226/3229] Built Theory.GridScale (7.2s)
+warning: Theory/GridScale.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridScale.lean:77:23: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/GridScale.lean:77:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3227/3229] Built Theory.KinkRegularity (7.3s)
+warning: Theory/KinkRegularity.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/KinkRegularity.lean:19:78: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/KinkRegularity.lean:21:36: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/KinkRegularity.lean:19:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Theory/KinkRegularity.lean:21:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Theory/KinkRegularity.lean:103:8: automatically included section variable(s) unused in theorem `_private.Theory.KinkRegularity.0.Cubature.cpoly_fst`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3228/3229] Built Theory.WeakMixed (3.3s)
+warning: Theory/WeakMixed.lean:37:8: automatically included section variable(s) unused in theorem `_private.Theory.WeakMixed.0.Cubature.partial_eq`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/WeakMixed.lean:41:8: automatically included section variable(s) unused in theorem `_private.Theory.WeakMixed.0.Cubature.mixedPartial_append`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3229/3229] Built Theory.Statements (2.8s)
+warning: Theory/Statements.lean:12:8: declaration uses `sorry`
+warning: Theory/Statements.lean:26:8: declaration uses `sorry`
+warning: Theory/Statements.lean:42:8: declaration uses `sorry`
+warning: Theory/Statements.lean:66:8: declaration uses `sorry`
+Build completed successfully (3229 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Cubature.gaussian_kink_mixed_sobolev, Cubature.Grid.jump_grid_meanSquare, Cubature.Grid.jump_complete_block_rate, Cubature.Grid.jump_prefix_aggregate, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Statements
+Building Theory.Proofs
+⚠ [2837/2965] Replayed Theory.MixedBase
+warning: Theory/MixedBase.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Partial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/MixedBase.lean: imports `Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/MixedBase.lean: imports `Mathlib.Algebra.Order.Monoid.Multiset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/MixedBase.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/MixedBase.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2842/2965] Replayed Theory.Graph
+warning: Theory/Graph.lean: imports `Mathlib.Analysis.Calculus.ImplicitFunction.Bivariate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Graph.lean:91:0: automatically included section variable(s) unused in theorem `Cubature.along_recenter`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3220/3229] Replayed Theory.GaussianTail
+warning: Theory/GaussianTail.lean: imports `Mathlib.Analysis.Calculus.ParametricIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GaussianTail.lean: imports `Mathlib.Probability.Distributions.Gaussian.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GaussianTail.lean: imports `Mathlib.MeasureTheory.SpecificCodomains.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GaussianTail.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GaussianTail.lean:22:0: automatically included section variable(s) unused in theorem `Cubature.moment_envelope`:
+  [BorelSpace E]
+  [SecondCountableTopology E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace E] [SecondCountableTopology E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/GaussianTail.lean:70:0: automatically included section variable(s) unused in theorem `Cubature.growth_split`:
+  [NormedSpace ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3222/3229] Replayed Theory.KinkRegularity
+warning: Theory/KinkRegularity.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/KinkRegularity.lean:19:78: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/KinkRegularity.lean:21:36: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/KinkRegularity.lean:19:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Theory/KinkRegularity.lean:21:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Theory/KinkRegularity.lean:103:8: automatically included section variable(s) unused in theorem `_private.Theory.KinkRegularity.0.Cubature.cpoly_fst`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3223/3229] Replayed Theory.WeakMixed
+warning: Theory/WeakMixed.lean:37:8: automatically included section variable(s) unused in theorem `_private.Theory.WeakMixed.0.Cubature.partial_eq`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/WeakMixed.lean:41:8: automatically included section variable(s) unused in theorem `_private.Theory.WeakMixed.0.Cubature.mixedPartial_append`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3224/3229] Replayed Theory.GridGeometry
+warning: Theory/GridGeometry.lean: imports `Mathlib.Analysis.Convex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridGeometry.lean: imports `Mathlib.Analysis.Normed.Group.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridGeometry.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridGeometry.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridGeometry.lean: imports `Mathlib.Topology.MetricSpace.Thickening` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridGeometry.lean: imports `Mathlib.Topology.Connected.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridGeometry.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridGeometry.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridGeometry.lean:48:0: automatically included section variable(s) unused in theorem `Cubature.Grid.mem_halfCube`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/GridGeometry.lean:51:0: automatically included section variable(s) unused in theorem `Cubature.Grid.mem_cell`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/GridGeometry.lean:84:0: automatically included section variable(s) unused in theorem `Cubature.Grid.hi_in_closed`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/GridGeometry.lean:153:0: automatically included section variable(s) unused in theorem `Cubature.Grid.grid_crosses_frontier`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3225/3229] Replayed Theory.GridVariation
+warning: Theory/GridVariation.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Set` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridVariation.lean: imports `Mathlib.MeasureTheory.Function.L2Space` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridVariation.lean:24:0: automatically included section variable(s) unused in theorem `Cubature.Grid.face_in_closed`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/GridVariation.lean:34:0: automatically included section variable(s) unused in theorem `Cubature.Grid.face_mono`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/GridVariation.lean:41:0: automatically included section variable(s) unused in theorem `Cubature.Grid.face_one`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/GridVariation.lean:76:23: This simp argument is unused:
+  Function.update_of_ne hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [blend, hij, Finset.mem_insert]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/GridVariation.lean:94:0: automatically included section variable(s) unused in theorem `Cubature.Grid.lineBudget_on`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/GridVariation.lean:116:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Theory/GridVariation.lean:114:0: automatically included section variable(s) unused in theorem `Cubature.Grid.lineBudget_integrable`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/GridVariation.lean:122:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Theory/GridVariation.lean:139:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Theory/GridVariation.lean:148:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Theory/GridVariation.lean:160:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3226/3229] Replayed Theory.GridVariance
+warning: Theory/GridVariance.lean:49:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Theory/GridVariance.lean:85:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Theory/GridVariance.lean:81:8: automatically included section variable(s) unused in theorem `_private.Theory.GridVariance.0.Cubature.Grid.bounded_indicator`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Theory/GridVariance.lean:158:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Theory/GridVariance.lean:215:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3227/3229] Replayed Theory.GridScale
+warning: Theory/GridScale.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridScale.lean:77:23: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/GridScale.lean:77:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3228/3229] Replayed Theory.GridPrefix
+warning: Theory/GridPrefix.lean: imports `Mathlib.Algebra.Field.GeomSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridPrefix.lean: imports `Mathlib.Analysis.Normed.Group.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridPrefix.lean: imports `Mathlib.Analysis.Normed.Module.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridPrefix.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridPrefix.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridPrefix.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridPrefix.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GridPrefix.lean:91:6: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/GridPrefix.lean:91:10: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/GridPrefix.lean:91:10: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3229/3229] Built Theory.Proofs (2.7s)
+warning: Theory/Proofs.lean:25:45: Variable name `hN` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hN
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (3229 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Cubature.gaussian_kink_mixed_sobolev, Cubature.Grid.jump_grid_meanSquare, Cubature.Grid.jump_complete_block_rate, Cubature.Grid.jump_prefix_aggregate, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Proofs
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

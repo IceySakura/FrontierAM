@@ -1,0 +1,193 @@
+{
+ "source": "/data/workspace/FrontierAM/tasks/blackbox-cubature/solutions/v3.7-trial/claude-opus-5-5-iterative-1/source",
+ "toolchain": "leanprover/lean4:v4.35.0",
+ "packages": {
+  "cslib": "5b56df99362532c46e1175381fbbdd755bd56030",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+  "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+  "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+  "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+  "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+  "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+  "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+  "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+ },
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "paranoid": false,
+ "manifest_problems": [],
+ "work": "/data/workspace/FrontierAM/var/lean-check/lean-check-19cb95",
+ "fixed": {},
+ "lean_files": [
+  "Theory/Defs.lean",
+  "Theory/Example.lean",
+  "Theory/Gauss.lean",
+  "Theory/GeneralD/Comp.lean",
+  "Theory/GeneralD/Defs.lean",
+  "Theory/GeneralD/Example.lean",
+  "Theory/GeneralD/Jump.lean",
+  "Theory/GeneralD/Main.lean",
+  "Theory/GeneralD/Mix.lean",
+  "Theory/GeneralD/Root.lean",
+  "Theory/GeneralD/Sobolev.lean",
+  "Theory/Jump.lean",
+  "Theory/Kink.lean",
+  "Theory/Main.lean",
+  "Theory/Proofs.lean",
+  "Theory/Root.lean",
+  "Theory/Sobolev.lean",
+  "Theory/Statements.lean",
+  "Theory/Temperate.lean"
+ ],
+ "statement_layer": {
+  "Theory.Statements": [],
+  "Theory.GeneralD.Defs": [],
+  "Theory.Defs": []
+ },
+ "results": [
+  {
+   "id": "R6",
+   "claim": "THEORY.md Section 2, R6 (main result): Target F on class K in every dimension d = m + 1 >= 2, with mixed smoothness, full conclusion. If phi : R x R^m -> R has all classical mixed partials with <= r_t derivatives in t and <= r_k in y_k continuous and polynomially bounded (class K, encoded as GeneralD.MixK r_t r phi), d_t phi >= delta > 0, and r_t >= max(1, sum_k r_k - 1), then P(y) = int max(phi(t,y),0) rho(t) dt has all mixed partials of order gamma <= r existing, continuous and polynomially bounded (P in C^r_mix(R^m)), and every such iterated partial lies in L_p(prod_k rho(y_k) dy) for all p in [1, inf) (P in W^r_{m,p,zeta,mix} with zeta_i = rho). This includes the open boundary case r_t = sum_k r_k - 1.",
+   "lean": [
+    "Cubature.kink_preint_mixed_general"
+   ],
+   "status": "proved",
+   "comparison": {
+    "class": "stronger",
+    "human": [
+     "Griewank, Kuo, Leovey, Sloan, J. Comput. Appl. Math. 344 (2018) 259-274, arXiv:1712.00920, Theorem 3 (mixed smoothness; kink as theta = phi; requires r_j >= sum_{k != j} r_k >= 1; conclusion P_j f in W^{r_{-j}}_{d-1,p,zeta,mix} cap C^{r_{-j}}_mix)",
+     "Registered K-K: kink conclusion fails in class K for 1 <= r_j <= sum_{k != j} r_k - 2; boundary case r_j = sum_{k != j} r_k - 1 open",
+     "Griebel, Kuo, Sloan, Math. Comp. 86 (2017) 1847-1854, Theorem 1 (isotropic, C^infinity phi)"
+    ],
+    "explanation": "On the registered subclass K (Gaussian weights zeta_i = rho, D_j phi >= delta, polynomial growth), for all d >= 2, all j (coordinates relabelled; formalized with the vertical variable first), all multi-indices r and all p in [1, inf), the full GKLS Theorem 3 conclusion for kinks holds under r_j >= max(1, sum_{k != j} r_k - 1) instead of r_j >= sum_{k != j} r_k. This settles the boundary case left open by K-K and, together with K-K, characterizes exactly the kink case on K: for r_j >= 1 the conclusion holds for every phi in K iff r_j >= sum_{k != j} r_k - 1. Strict improvement on the registered subclass covering all its parameters (tier II); GKLS's general weights and conditions (19)-(21) are not covered."
+   },
+   "verified": true
+  },
+  {
+   "id": "R7",
+   "claim": "THEORY.md Section 2, R7: the hypotheses of R6 are satisfiable for all m, r_t, r (phi(t,y) = t + sum_k sin y_k is in class K with d_t phi = 1).",
+   "lean": [
+    "Cubature.kink_hypotheses_example_general"
+   ],
+   "status": "proved",
+   "comparison": {
+    "class": "equal",
+    "human": [
+     "Elementary example; sanity check of class K (Target F)"
+    ],
+    "explanation": "Shows the formal class-K hypotheses of R6 are not contradictory; no novelty claimed."
+   },
+   "verified": true
+  },
+  {
+   "id": "R1",
+   "claim": "THEORY.md Section 2, R1: for d = 2 and the kink f = max(phi, 0) with phi continuous, d1 phi >= delta > 0, d2 phi continuous, phi and d2 phi of polynomial growth, P(y) = int max(phi(t,y),0) rho(t) dt is differentiable and P'(y) = int over {t : phi(t,y) > 0} of d2 phi(t,y) rho(t) dt (no boundary term).",
+   "lean": [
+    "Cubature.kink_preint_hasDerivAt"
+   ],
+   "status": "proved",
+   "comparison": {
+    "class": "equal",
+    "human": [
+     "Griebel, Kuo, Sloan, Math. Comp. 86 (2017) 1847-1854, proof of Theorem 1 (formula D_k P_j f = int_{psi}^inf D_k phi rho)",
+     "Griewank, Kuo, Leovey, Sloan, J. Comput. Appl. Math. 344 (2018), arXiv:1712.00920, Section 5.2"
+    ],
+    "explanation": "Known derivative formula for the preintegrated kink, formalized here as a lemma for R2/R3; no novelty claimed."
+   },
+   "verified": true
+  },
+  {
+   "id": "R2",
+   "claim": "THEORY.md Section 2, R2 (+ Lemma 1.1, Corollary): Target F, classical part, d = 2, including the open boundary case r1 = r2 - 1. If phi in C^{n-1}(R^2), d2 phi in C^{n-1}(R^2), d1 phi >= delta > 0 and |d2^b phi| <= C(1+|t|+|y|)^N for b <= n (all implied by class K with r2 = n, r1 >= max(1, n-1)), then P_1 max(phi,0) is in C^n(R) = C^{r_{-1}}_mix.",
+   "lean": [
+    "Cubature.kink_preint_contDiff_boundary"
+   ],
+   "status": "proved",
+   "comparison": {
+    "class": "stronger",
+    "human": [
+     "Griewank, Kuo, Leovey, Sloan, J. Comput. Appl. Math. 344 (2018) 259-274, arXiv:1712.00920, Theorem 3 (mixed smoothness; kink as theta = phi; requires r_j >= sum_{k != j} r_k >= 1)",
+     "Registered K-K (kink fails for 1 <= r_j <= sum r_k - 2; r_j = sum r_k - 1 open)"
+    ],
+    "explanation": "On the registered subclass K with d = 2 (one transverse variable), the same classical conclusion as GKLS Thm 3 holds under r1 >= max(1, r2 - 1) instead of r1 >= r2, for all r2 >= 1; the formal hypotheses are weaker than K (isotropic C^{n-1} of phi and d2 phi, never using D1^{r1} D2^{r2} phi). The case r1 = r2 - 1 was open; together with K-K this is sharp in d = 2. Only d = 2: tier III."
+   },
+   "verified": true
+  },
+  {
+   "id": "R3",
+   "claim": "THEORY.md Section 2, R3 (+ Lemma 1.1, Corollary): Target F, full conclusion, d = 2. Under the hypotheses of R2 plus polynomial growth of all derivatives of phi of total order <= n - 1 (implied by class K), P_1 max(phi,0) is C^n, every derivative of order <= n grows at most polynomially, and int |P^(k)|^p rho < infinity for all k <= n and all p in [1, infinity), i.e. P_1 f in W^{r2}_{1,p,zeta} (zeta_i = rho) intersected with C^{r2}.",
+   "lean": [
+    "Cubature.kink_preint_weightedSobolev"
+   ],
+   "status": "proved",
+   "comparison": {
+    "class": "stronger",
+    "human": [
+     "Griewank, Kuo, Leovey, Sloan, J. Comput. Appl. Math. 344 (2018) 259-274, arXiv:1712.00920, Theorem 3 (conclusion P_j f in W^{r_{-j}}_{d-1,p,zeta,mix} cap C^{r_{-j}}_mix under r_j >= sum_{k != j} r_k >= 1)",
+     "Registered K-K (necessity side for r_j <= sum r_k - 2)"
+    ],
+    "explanation": "Full GKLS conclusion (classical + Gaussian-weighted Sobolev part, all p in [1, inf)) on class K for d = 2 under r1 >= max(1, r2 - 1), which strictly weakens GKLS's r1 >= r2 and settles the open boundary case r1 = r2 - 1 for one transverse variable; with K-K it characterizes the kink case exactly for d = 2. This is the tier-III case 'd = 2 full conclusion' of Target F; general d is not claimed."
+   },
+   "verified": true
+  },
+  {
+   "id": "R4",
+   "claim": "THEORY.md Section 2, R4: the hypotheses of R2 and R3 are satisfiable for every n (phi(t,y) = t + sin y, delta = 1).",
+   "lean": [
+    "Cubature.kink_hypotheses_example"
+   ],
+   "status": "proved",
+   "comparison": {
+    "class": "equal",
+    "human": [
+     "Elementary example; sanity check of the hypothesis class of GKLS Theorem 3 / class K"
+    ],
+    "explanation": "Shows the formal hypotheses are not contradictory; no novelty claimed."
+   },
+   "verified": true
+  },
+  {
+   "id": "R5",
+   "claim": "THEORY.md Section 2, R5 (informal): exactness/unbiasedness of the program's rare-region split I = E[f 1_{R^c} + c0 1_R] + E[(f - c0) 1_R], of band conditioning along a direction, and boundedness of defensive-mixture importance weights.",
+   "lean": [],
+   "status": "informal",
+   "comparison": {
+    "class": "equal",
+    "human": [
+     "Standard control-variate / conditional Monte Carlo / defensive mixture importance sampling identities (e.g. Owen and Zhou 2000; Glasserman 2004)"
+    ],
+    "explanation": "Elementary identities used by the algorithm; listed for completeness."
+   },
+   "verified": false
+  }
+ ],
+ "runs": {
+  "all": {
+   "theorems": [
+    "Cubature.kink_preint_mixed_general",
+    "Cubature.kink_hypotheses_example_general",
+    "Cubature.kink_preint_hasDerivAt",
+    "Cubature.kink_preint_contDiff_boundary",
+    "Cubature.kink_preint_weightedSobolev",
+    "Cubature.kink_hypotheses_example"
+   ],
+   "accepted": true,
+   "exit_code": 0,
+   "seconds": 235.7,
+   "errors": [],
+   "last_line": "Your solution is okay!"
+  }
+ },
+ "verified": [
+  "R6",
+  "R7",
+  "R1",
+  "R2",
+  "R3",
+  "R4"
+ ]
+}

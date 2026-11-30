@@ -1,0 +1,69 @@
+Resolving dependencies
+Building Theory.Statements
+⚠ [2865/2867] Built Theory.Defs (3.4s)
+warning: Theory/Defs.lean: imports `Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2866/2867] Built Theory.GeneralD.Defs (3.5s)
+⚠ [2867/2867] Built Theory.Statements (3.2s)
+warning: Theory/Statements.lean: imports `Mathlib.Analysis.Calculus.IteratedDeriv.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean:25:8: declaration uses `sorry`
+warning: Theory/Statements.lean:45:8: declaration uses `sorry`
+warning: Theory/Statements.lean:64:8: declaration uses `sorry`
+warning: Theory/Statements.lean:84:8: declaration uses `sorry`
+warning: Theory/Statements.lean:111:8: declaration uses `sorry`
+warning: Theory/Statements.lean:125:8: declaration uses `sorry`
+Build completed successfully (2867 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Cubature.kink_preint_mixed_general, Cubature.kink_hypotheses_example_general, Cubature.kink_preint_hasDerivAt, Cubature.kink_preint_contDiff_boundary, Cubature.kink_preint_weightedSobolev, Cubature.kink_hypotheses_example, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Statements
+Building Theory.Proofs
+⚠ [2864/2881] Replayed Theory.Defs
+warning: Theory/Defs.lean: imports `Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2886/2901] Built Theory.Gauss (17s)
+warning: Theory/Gauss.lean: imports `Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2887/2901] Built Theory.Example (18s)
+warning: Theory/Example.lean: imports `Mathlib.Analysis.Distribution.TemperateGrowth` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Example.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Example.lean: imports `Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2888/2901] Built Theory.Root (20s)
+warning: Theory/Root.lean: imports `Mathlib.Analysis.Calculus.ImplicitFunction.Bivariate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Root.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Root.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Root.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Root.lean: imports `Mathlib.Analysis.Calculus.Deriv.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Root.lean: imports `Mathlib.Topology.Order.IntermediateValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2889/2901] Built Theory.Temperate (21s)
+warning: Theory/Temperate.lean: imports `Mathlib.Analysis.Distribution.TemperateGrowth` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Temperate.lean: imports `Mathlib.Analysis.SpecialFunctions.ExpDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Temperate.lean: imports `Mathlib.Analysis.Calculus.Deriv.ZPow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Temperate.lean: imports `Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Temperate.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2890/2901] Built Theory.Kink (14s)
+warning: Theory/Kink.lean: imports `Mathlib.Analysis.Calculus.ParametricIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Kink.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2891/2901] Built Theory.Jump (15s)
+warning: Theory/Jump.lean: imports `Mathlib.Analysis.Calculus.ParametricIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Jump.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Partial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Jump.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Jump.lean: imports `Mathlib.Analysis.Calculus.IteratedDeriv.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Jump.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2892/2901] Built Theory.GeneralD.Mix (11s)
+warning: Theory/GeneralD/Mix.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GeneralD/Mix.lean: imports `Mathlib.Analysis.Calculus.Deriv.Inv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GeneralD/Mix.lean: imports `Mathlib.Analysis.Calculus.Deriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2893/2901] Built Theory.Main (10s)
+⚠ [2894/2901] Built Theory.GeneralD.Example (10s)
+warning: Theory/GeneralD/Example.lean: imports `Mathlib.Analysis.Calculus.Deriv.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GeneralD/Example.lean: imports `Mathlib.Analysis.Calculus.Deriv.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/GeneralD/Example.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2895/2901] Built Theory.GeneralD.Comp (10s)
+warning: Theory/GeneralD/Comp.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Partial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2896/2901] Built Theory.Sobolev (10s)
+✔ [2897/2901] Built Theory.GeneralD.Root (9.2s)
+✔ [2898/2901] Built Theory.GeneralD.Jump (3.7s)
+✔ [2899/2901] Built Theory.GeneralD.Main (2.7s)
+⚠ [2900/2901] Built Theory.GeneralD.Sobolev (3.3s)
+warning: Theory/GeneralD/Sobolev.lean: imports `Mathlib.MeasureTheory.Integral.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2901/2901] Built Theory.Proofs (2.9s)
+Build completed successfully (2901 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Cubature.kink_preint_mixed_general, Cubature.kink_hypotheses_example_general, Cubature.kink_preint_hasDerivAt, Cubature.kink_preint_contDiff_boundary, Cubature.kink_preint_weightedSobolev, Cubature.kink_hypotheses_example, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Proofs
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
