@@ -3,9 +3,9 @@
  "protocol": "v6.3",
  "setting": "单轮",
  "submission": "fluorescence-deconvolution-20261121T175833Z-faeb04",
- "raw": "nMSE \\(E = 0.01808\\)，96 例，单例最长 0.61 秒（RL20：\\(U = 0.21995\\)，SHB10：\\(W = 0.16114\\)）",
+ "raw": "nMSE \\(E = 0.01808\\)，96 例，单例最长 0.61 秒（RL20：\\(U = 0.21995\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = 0.12826\\)）",
  "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
- "score": 94.39,
+ "score": 92.952,
  "review": null,
  "process": {
   "minutes": 56.8,

@@ -29,9 +29,9 @@
           "attempt": 1,
           "submission": "fluorescence-deconvolution-20261120T075629Z-6cd045",
           "store": "var/stores/store-v63",
-          "raw": "nMSE \\(E = 0.01264\\)，96 例，单例最长 0.72 秒（RL20：\\(U = 0.21995\\)，SHB10：\\(W = 0.16114\\)）",
+          "raw": "nMSE \\(E = 0.01264\\)，96 例，单例最长 0.72 秒（RL20：\\(U = 0.21995\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = 0.12826\\)）",
           "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
-          "score": 96.079,
+          "score": 95.074,
           "notes_md": ""
         },
         {
@@ -41,9 +41,9 @@
           "attempt": 1,
           "submission": "fluorescence-deconvolution-20261120T091644Z-d81f50",
           "store": "var/stores/store-v63",
-          "raw": "nMSE \\(E = 0.01558\\)，96 例，单例最长 0.85 秒（RL20：\\(U = 0.21995\\)，SHB10：\\(W = 0.16114\\)）",
+          "raw": "nMSE \\(E = 0.01558\\)，96 例，单例最长 0.85 秒（RL20：\\(U = 0.21995\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = 0.12826\\)）",
           "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
-          "score": 95.166,
+          "score": 93.926,
           "notes_md": "出题人只提供带真值的公开样例和 private 集，没有留出的 public 集：迭代时的 public 反馈就是这些样例上的成绩，模型本地也能算出，不含留出信息（results/OPEN_ITEMS.md）。"
         },
         {
@@ -53,9 +53,9 @@
           "attempt": 1,
           "submission": "fluorescence-deconvolution-20261121T175833Z-faeb04",
           "store": "var/stores/store-v63",
-          "raw": "nMSE \\(E = 0.01808\\)，96 例，单例最长 0.61 秒（RL20：\\(U = 0.21995\\)，SHB10：\\(W = 0.16114\\)）",
+          "raw": "nMSE \\(E = 0.01808\\)，96 例，单例最长 0.61 秒（RL20：\\(U = 0.21995\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = 0.12826\\)）",
           "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
-          "score": 94.39,
+          "score": 92.952,
           "notes_md": "经用户的 ChatGPT Pro 账号额度（Codex 后端）运行，不走 AI Hub：同一模型、推理 max；上下文窗口取该后端上限 872k token（其他 OpenAI 行经 AI Hub 为 1.05M，6.1-sol 与 6.2-sol 单次请求最大约 62 万 token）。该后端生成约慢 30%：同一提示的成对实测为每秒 47、51 个 token，AI Hub azure 为 69、74，限时内可做的工作相应少一些（用户 11-21 选择此通道）。"
         },
         {
@@ -65,9 +65,9 @@
           "attempt": 1,
           "submission": "fluorescence-deconvolution-20261121T231648Z-81e42a",
           "store": "var/stores/store-v63",
-          "raw": "nMSE \\(E = 0.01536\\)，96 例，单例最长 0.81 秒（RL20：\\(U = 0.21995\\)，SHB10：\\(W = 0.16114\\)）",
+          "raw": "nMSE \\(E = 0.01536\\)，96 例，单例最长 0.81 秒（RL20：\\(U = 0.21995\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = 0.12826\\)）",
           "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
-          "score": 95.235,
+          "score": 94.013,
           "notes_md": "出题人只提供带真值的公开样例和 private 集，没有留出的 public 集：迭代时的 public 反馈就是这些样例上的成绩，模型本地也能算出，不含留出信息（results/OPEN_ITEMS.md）。 经用户的 ChatGPT Pro 账号额度（Codex 后端）运行，不走 AI Hub：同一模型、推理 max；上下文窗口取该后端上限 872k token（其他 OpenAI 行经 AI Hub 为 1.05M，6.1-sol 与 6.2-sol 单次请求最大约 62 万 token）。该后端生成约慢 30%：同一提示的成对实测为每秒 47、51 个 token，AI Hub azure 为 69、74，限时内可做的工作相应少一些（用户 11-21 选择此通道）。"
         },
         {
@@ -77,9 +77,9 @@
           "attempt": 1,
           "submission": "fluorescence-deconvolution-20261117T121636Z-2df5ef",
           "store": "var/stores/store-v63",
-          "raw": "nMSE \\(E = 0.01821\\)，96 例，单例最长 1.10 秒（RL20：\\(U = 0.21995\\)，SHB10：\\(W = 0.16114\\)）",
+          "raw": "nMSE \\(E = 0.01821\\)，96 例，单例最长 1.10 秒（RL20：\\(U = 0.21995\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = 0.12826\\)）",
           "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
-          "score": 94.35,
+          "score": 92.902,
           "notes_md": ""
         },
         {
@@ -89,9 +89,9 @@
           "attempt": 1,
           "submission": "fluorescence-deconvolution-20261117T184503Z-5b3f6f",
           "store": "var/stores/store-v63",
-          "raw": "nMSE \\(E = 0.02092\\)，96 例，单例最长 0.74 秒（RL20：\\(U = 0.21995\\)，SHB10：\\(W = 0.16114\\)）",
+          "raw": "nMSE \\(E = 0.02092\\)，96 例，单例最长 0.74 秒（RL20：\\(U = 0.21995\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = 0.12826\\)）",
           "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
-          "score": 93.509,
+          "score": 91.845,
           "notes_md": "出题人只提供带真值的公开样例和 private 集，没有留出的 public 集：迭代时的 public 反馈就是这些样例上的成绩，模型本地也能算出，不含留出信息（results/OPEN_ITEMS.md）。"
         },
         {
@@ -101,9 +101,9 @@
           "attempt": 1,
           "submission": "fluorescence-deconvolution-20261117T070120Z-a62bc0",
           "store": "var/stores/store-v63",
-          "raw": "nMSE \\(E = 0.07422\\)，96 例，单例最长 0.23 秒（RL20：\\(U = 0.21995\\)，SHB10：\\(W = 0.16114\\)）",
+          "raw": "nMSE \\(E = 0.07422\\)，96 例，单例最长 0.23 秒（RL20：\\(U = 0.21995\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = 0.12826\\)）",
           "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
-          "score": 76.97,
+          "score": 71.067,
           "notes_md": ""
         },
         {
@@ -113,9 +113,9 @@
           "attempt": 1,
           "submission": "fluorescence-deconvolution-20261117T132401Z-a0ecca",
           "store": "var/stores/store-v63",
-          "raw": "nMSE \\(E = 0.02284\\)，96 例，单例最长 0.91 秒（RL20：\\(U = 0.21995\\)，SHB10：\\(W = 0.16114\\)）",
+          "raw": "nMSE \\(E = 0.02284\\)，96 例，单例最长 0.91 秒（RL20：\\(U = 0.21995\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = 0.12826\\)）",
           "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
-          "score": 92.912,
+          "score": 91.096,
           "notes_md": "出题人只提供带真值的公开样例和 private 集，没有留出的 public 集：迭代时的 public 反馈就是这些样例上的成绩，模型本地也能算出，不含留出信息（results/OPEN_ITEMS.md）。"
         },
         {
@@ -125,9 +125,9 @@
           "attempt": 1,
           "submission": "fluorescence-deconvolution-20261117T080810Z-ec50e3",
           "store": "var/stores/store-v63",
-          "raw": "nMSE \\(E = 0.06654\\)，96 例，单例最长 0.41 秒（RL20：\\(U = 0.21995\\)，SHB10：\\(W = 0.16114\\)）",
+          "raw": "nMSE \\(E = 0.06654\\)，96 例，单例最长 0.41 秒（RL20：\\(U = 0.21995\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = 0.12826\\)）",
           "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
-          "score": 79.355,
+          "score": 74.063,
           "notes_md": ""
         },
         {
@@ -137,9 +137,9 @@
           "attempt": 1,
           "submission": "fluorescence-deconvolution-20261117T160645Z-009254",
           "store": "var/stores/store-v63",
-          "raw": "nMSE \\(E = 0.04844\\)，96 例，单例最长 0.48 秒（RL20：\\(U = 0.21995\\)，SHB10：\\(W = 0.16114\\)）",
+          "raw": "nMSE \\(E = 0.04844\\)，96 例，单例最长 0.48 秒（RL20：\\(U = 0.21995\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = 0.12826\\)）",
           "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
-          "score": 84.97,
+          "score": 81.117,
           "notes_md": "出题人只提供带真值的公开样例和 private 集，没有留出的 public 集：迭代时的 public 反馈就是这些样例上的成绩，模型本地也能算出，不含留出信息（results/OPEN_ITEMS.md）。"
         },
         {
@@ -149,9 +149,9 @@
           "attempt": 1,
           "submission": "fluorescence-deconvolution-20261125T115329Z-082e58",
           "store": "var/stores/store-v63",
-          "raw": "nMSE \\(E = 0.14013\\)，96 例，单例最长 0.28 秒（RL20：\\(U = 0.21995\\)，SHB10：\\(W = 0.16114\\)）",
+          "raw": "nMSE \\(E = 0.14013\\)，96 例，单例最长 0.28 秒（RL20：\\(U = 0.21995\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = 0.12826\\)）",
           "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
-          "score": 56.519,
+          "score": 43.527,
           "notes_md": ""
         },
         {
@@ -161,9 +161,9 @@
           "attempt": 1,
           "submission": "fluorescence-deconvolution-20261125T190823Z-a1365e",
           "store": "var/stores/store-v63",
-          "raw": "nMSE \\(E = 0.06478\\)，96 例，单例最长 0.38 秒（RL20：\\(U = 0.21995\\)，SHB10：\\(W = 0.16114\\)）",
+          "raw": "nMSE \\(E = 0.06478\\)，96 例，单例最长 0.38 秒（RL20：\\(U = 0.21995\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = 0.12826\\)）",
           "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
-          "score": 79.901,
+          "score": 74.749,
           "notes_md": "出题人只提供带真值的公开样例和 private 集，没有留出的 public 集：迭代时的 public 反馈就是这些样例上的成绩，模型本地也能算出，不含留出信息（results/OPEN_ITEMS.md）。"
         },
         {
@@ -173,9 +173,9 @@
           "attempt": 1,
           "submission": "fluorescence-deconvolution-20261117T074310Z-68427e",
           "store": "var/stores/store-v63",
-          "raw": "nMSE \\(E = 0.10694\\)，96 例，单例最长 0.20 秒（RL20：\\(U = 0.21995\\)，SHB10：\\(W = 0.16114\\)）",
+          "raw": "nMSE \\(E = 0.10694\\)，96 例，单例最长 0.20 秒（RL20：\\(U = 0.21995\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = 0.12826\\)）",
           "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
-          "score": 66.819,
+          "score": 58.313,
           "notes_md": ""
         },
         {
@@ -185,9 +185,9 @@
           "attempt": 2,
           "submission": "fluorescence-deconvolution-20261118T064428Z-b197e6",
           "store": "var/stores/store-v63",
-          "raw": "nMSE \\(E = 0.07322\\)，96 例，单例最长 0.19 秒（RL20：\\(U = 0.21995\\)，SHB10：\\(W = 0.16114\\)）",
+          "raw": "nMSE \\(E = 0.07322\\)，96 例，单例最长 0.19 秒（RL20：\\(U = 0.21995\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = 0.12826\\)）",
           "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
-          "score": 77.28,
+          "score": 71.456,
           "notes_md": "两次尝试都有回合遇到上游（阿里百炼）流约 600 秒没有任何输出后断开（AIHub 记为成功、0 token，无其他供应商可换），第 1 次损失约 50 分钟、第 2 次约 40 分钟；按用户决定（11-18）取损失较少的第 2 次为正式格。"
         },
         {
@@ -197,9 +197,9 @@
           "attempt": 1,
           "submission": "fluorescence-deconvolution-20261125T120701Z-f473fb",
           "store": "var/stores/store-v63",
-          "raw": "nMSE \\(E = 0.16457\\)，96 例，单例最长 0.40 秒（RL20：\\(U = 0.21995\\)，SHB10：\\(W = 0.16114\\)）",
+          "raw": "nMSE \\(E = 0.16457\\)，96 例，单例最长 0.40 秒（RL20：\\(U = 0.21995\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = 0.12826\\)）",
           "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
-          "score": 47.087,
+          "score": 30.201,
           "notes_md": ""
         },
         {
@@ -209,9 +209,9 @@
           "attempt": 1,
           "submission": "fluorescence-deconvolution-20261125T215519Z-30dcbf",
           "store": "var/stores/store-v63",
-          "raw": "nMSE \\(E = 0.10660\\)，96 例，单例最长 0.36 秒（RL20：\\(U = 0.21995\\)，SHB10：\\(W = 0.16114\\)）",
+          "raw": "nMSE \\(E = 0.10660\\)，96 例，单例最长 0.36 秒（RL20：\\(U = 0.21995\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = 0.12826\\)）",
           "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
-          "score": 66.923,
+          "score": 58.444,
           "notes_md": "出题人只提供带真值的公开样例和 private 集，没有留出的 public 集：迭代时的 public 反馈就是这些样例上的成绩，模型本地也能算出，不含留出信息（results/OPEN_ITEMS.md）。"
         },
         {
@@ -221,9 +221,9 @@
           "attempt": 1,
           "submission": "fluorescence-deconvolution-20261128T161217Z-9b700c",
           "store": "var/stores/store-v63",
-          "raw": "nMSE \\(E = 0.11756\\)，96 例，单例最长 0.42 秒（RL20：\\(U = 0.21995\\)，SHB10：\\(W = 0.16114\\)）",
+          "raw": "nMSE \\(E = 0.11756\\)，96 例，单例最长 0.42 秒（RL20：\\(U = 0.21995\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = 0.12826\\)）",
           "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
-          "score": 63.523,
+          "score": 54.173,
           "notes_md": ""
         },
         {
@@ -245,9 +245,9 @@
           "attempt": 1,
           "submission": "fluorescence-deconvolution-20261119T030540Z-88870e",
           "store": "var/stores/store-v63",
-          "raw": "nMSE \\(E = 0.18191\\)，96 例，单例最长 0.29 秒（RL20：\\(U = 0.21995\\)，SHB10：\\(W = 0.16114\\)）",
+          "raw": "nMSE \\(E = 0.18191\\)，96 例，单例最长 0.29 秒（RL20：\\(U = 0.21995\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = 0.12826\\)）",
           "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
-          "score": 32.338,
+          "score": 20.742,
           "notes_md": "11-18 补跑：同一把 key 两个并发（裸测单请求 32.7 token/秒、两并发每路约 31），会话内生成约 17–23 token/秒，无上游错误、断流或重试（results/OPEN_ITEMS.md）。 出题人只提供带真值的公开样例和 private 集，没有留出的 public 集：迭代时的 public 反馈就是这些样例上的成绩，模型本地也能算出，不含留出信息（results/OPEN_ITEMS.md）。"
         }
       ]
