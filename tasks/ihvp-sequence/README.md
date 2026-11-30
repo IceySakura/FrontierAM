@@ -101,6 +101,7 @@
 | MiniMax M3.1 Flash | 单轮 | \(E = 0.1675\)，最长序列 28.1 秒（CG：\(U = 0.2483\)，L-BFGS-PCG：\(W = 0.1478\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 40.2 | 29 分钟 | [`v4/minimax-m3.1-flash-single-1/`](solutions/v6.3/v4/minimax-m3.1-flash-single-1/) |
 | MiniMax M3.1 Flash | 迭代 | \(E = 0.1375\)，最长序列 28.4 秒（CG：\(U = 0.2483\)，L-BFGS-PCG：\(W = 0.1478\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 53.5 | 6 次提交，162 分钟 | [`v4/minimax-m3.1-flash-iterative-1/`](solutions/v6.3/v4/minimax-m3.1-flash-iterative-1/) |
 | GLM-5.4 | 单轮 | \(E = 0.3837\)，最长序列 28.9 秒（CG：\(U = 0.2483\)，L-BFGS-PCG：\(W = 0.1478\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 0.0 | 60 分钟 | [`v4/glm-5.4-single-1/`](solutions/v6.3/v4/glm-5.4-single-1/) |
+| GLM-5.4 | 迭代 | \(E = 0.116\)，最长序列 28.3 秒（CG：\(U = 0.2483\)，L-BFGS-PCG：\(W = 0.1478\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 60.8 | 8 次提交，88 分钟 | [`v4/glm-5.4-iterative-1/`](solutions/v6.3/v4/glm-5.4-iterative-1/) |
 | GLM-5.3 | 单轮 | \(E = 0.1515\)，最长序列 28.5 秒（CG：\(U = 0.2483\)，L-BFGS-PCG：\(W = 0.1478\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 48.2 | 45 分钟 | [`v4/glm-5.3-single-1/`](solutions/v6.3/v4/glm-5.3-single-1/) |
 | GLM-5.3 | 迭代 | \(E = 0.1438\)，最长序列 28.0 秒（CG：\(U = 0.2483\)，L-BFGS-PCG：\(W = 0.1478\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 51.3 | 8 次提交，184 分钟 | [`v4/glm-5.3-iterative-1/`](solutions/v6.3/v4/glm-5.3-iterative-1/) |
 
@@ -201,6 +202,12 @@ public 分数随测试提交：0.0（22 分钟） → 52.7（67 分钟） → 53
 ### GLM-5.4（单轮，v6.3）
 
 源码 [`solutions/v6.3/v4/glm-5.4-single-1/source/`](solutions/v6.3/v4/glm-5.4-single-1/source/)（提交 `ihvp-sequence-v4-20261130T075747Z-0207b0`）。
+
+### GLM-5.4（迭代，v6.3）
+
+public 分数随测试提交：35.0（3 分钟） → 33.7（14 分钟） → 56.9（26 分钟） → 60.4（38 分钟） → 57.8（46 分钟） → 60.4（55 分钟） → 60.7（67 分钟） → 58.9（77 分钟）
+
+源码 [`solutions/v6.3/v4/glm-5.4-iterative-1/source/`](solutions/v6.3/v4/glm-5.4-iterative-1/source/)（提交 `ihvp-sequence-v4-20261130T124349Z-4d1824`）。
 
 ### GLM-5.3（单轮，v6.3）
 
