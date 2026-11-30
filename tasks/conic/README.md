@@ -86,7 +86,6 @@
 | Qwen3.8 Max | 迭代 | 196 / 650（\(p = 0.302\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 4.5 | 0 次提交，96 分钟 | [`qwen3.8-max-0902-iterative-2/`](solutions/v6.3/qwen3.8-max-0902-iterative-2/) |
 | MiniMax M3.1 Flash | 单轮 | 74 / 650（\(p = 0.114\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 0.0 | 30 分钟 | [`minimax-m3.1-flash-single-1/`](solutions/v6.3/minimax-m3.1-flash-single-1/) |
 | MiniMax M3.1 Flash | 迭代 | 176 / 650（\(p = 0.271\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 1.6 | 13 次提交，190 分钟 | [`minimax-m3.1-flash-iterative-1/`](solutions/v6.3/minimax-m3.1-flash-iterative-1/) |
-| GLM-5.4 | 迭代 | 170 / 650（\(p = 0.262\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 0.7 | 2 次提交，53 分钟 | [`glm-5.4-iterative-1/`](solutions/v6.3/glm-5.4-iterative-1/) |
 | GLM-5.3 | 单轮 | 138 / 650（\(p = 0.212\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 0.0 | 34 分钟 | [`glm-5.3-single-1/`](solutions/v6.3/glm-5.3-single-1/) |
 | GLM-5.3 | 迭代 | 159 / 650（\(p = 0.245\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 0.0 | 6 次提交，172 分钟 | [`glm-5.3-iterative-1/`](solutions/v6.3/glm-5.3-iterative-1/) |
 
@@ -189,12 +188,6 @@ public 分数随测试提交：0.0（26 分钟） → 0.0（38 分钟） → 0.0
 public 分数随测试提交：0.0（20 分钟） → 0.0（33 分钟） → 0.0（44 分钟） → 0.0（60 分钟） → 0.0（88 分钟） → 0.0（98 分钟） → 0.0（112 分钟） → 0.0（124 分钟） → 0.0（135 分钟） → 0.0（146 分钟） → 0.0（156 分钟） → 0.0（166 分钟） → 0.0（179 分钟）
 
 源码 [`solutions/v6.3/minimax-m3.1-flash-iterative-1/source/`](solutions/v6.3/minimax-m3.1-flash-iterative-1/source/)（提交 `conic-20261125T151704Z-f24769`）。
-
-### GLM-5.4（迭代，v6.3）
-
-public 分数随测试提交：0.0（27 分钟） → 0.0（43 分钟）
-
-源码 [`solutions/v6.3/glm-5.4-iterative-1/source/`](solutions/v6.3/glm-5.4-iterative-1/source/)（提交 `conic-20261130T163922Z-4eaa0d`）。
 
 ### GLM-5.3（单轮，v6.3）
 
