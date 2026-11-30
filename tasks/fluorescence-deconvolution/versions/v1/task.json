@@ -54,6 +54,12 @@
       "old": "hard wall-clock limit of 0.500 seconds",
       "new": "hard wall-clock limit of 1.250 seconds",
       "reason": "The author calibrated 0.500 s on Apple M (references at most 0.231 / 0.202 s); on this machine's grading cores (AMD EPYC 7K62) the references take at most 0.579 / 0.565 s, so the limit scales with the rl20 ratio: 0.5 x 0.579 / 0.231 = 1.25 s, the same headroom over the references as the author's."
+    },
+    {
+      "file": "problem.md",
+      "old": "A fixed basic reference defines U and a fixed independently implemented accelerated reference defines W, with U>W>0.",
+      "new": "A fixed basic reference defines U and a fixed stronger reference defines W, with U>W>0. Since 2026-11-30 the W reference is Poisson deconvolution with total-variation and l1 regularisation, solved by a primal-dual method and tuned on the public examples only (before, an accelerated Richardson-Lucy reference).",
+      "reason": "results/BASELINE_POLICY.md (11-27): the 50-point reference is the strongest tuned human implementation; r2 (tasks/fluorescence-deconvolution/references/r2) replaced SHB10, private W 0.161141 -> 0.128264."
     }
   ],
   "portability_edits": [
@@ -88,7 +94,7 @@
   },
   "references": {
     "weak": "runtime/references/rl20",
-    "strong": "runtime/references/shb10"
+    "strong": "repo:tasks/fluorescence-deconvolution/references/r2/source"
   },
   "feedback": {
     "task": "fluorescence-deconvolution",

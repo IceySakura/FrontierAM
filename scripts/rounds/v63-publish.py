@@ -338,7 +338,7 @@ def cell(task: str, score: dict) -> tuple[str, str]:
         if raw is None:
             return f'无效提交（{candidate.get("reason") or "有用例失败"}）', '任一用例失败或超时记 0'
         return (f'nMSE \\(E = {raw:.5f}\\)，{candidate.get("cases")} 例，单例最长 {candidate.get("max_wall_s") or 0:.2f} 秒'
-                f'（RL20：\\(U = {anchors["weak"]:.5f}\\)，SHB10：\\(W = {anchors["strong"]:.5f}\\)）', LINEAR)
+                f'（RL20：\\(U = {anchors["weak"]:.5f}\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = {anchors["strong"]:.5f}\\)）', LINEAR)
     if family == 'polarization-demosaicking':
         anchors = baseline_anchors(task)
         if raw is None:
