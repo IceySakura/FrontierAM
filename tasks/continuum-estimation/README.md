@@ -82,6 +82,8 @@
 | MiniMax M3.1 Flash | 迭代 | 损失 \(E = 0.0078232\)，45 例，单例最长 0.6 秒（一阶 Richardson：\(U = 0.0176266\)，GRE 参照 r2（只保留两个光滑核）：\(W = 0.00151877\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 30.4 | 14 次提交，157 分钟 | [`minimax-m3.1-flash-iterative-2/`](solutions/v6.3/minimax-m3.1-flash-iterative-2/) |
 | GLM-5.3 | 单轮 | 损失 \(E = 0.00382412\)，45 例，单例最长 2.3 秒（一阶 Richardson：\(U = 0.0176266\)，GRE 参照 r2（只保留两个光滑核）：\(W = 0.00151877\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 42.8 | 39 分钟 | [`glm-5.3-single-1/`](solutions/v6.3/glm-5.3-single-1/) |
 | GLM-5.3 | 迭代 | 损失 \(E = 0.00470498\)，45 例，单例最长 4.4 秒（一阶 Richardson：\(U = 0.0176266\)，GRE 参照 r2（只保留两个光滑核）：\(W = 0.00151877\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 40.1 | 13 次提交，162 分钟 | [`glm-5.3-iterative-1/`](solutions/v6.3/glm-5.3-iterative-1/) |
+| Intern S2 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`intern-s2-single-1/`](solutions/v6.3/intern-s2-single-1/) |
+| Intern S2 | 迭代 | 损失 \(E = 0.0112537\)，45 例，单例最长 0.2 秒（一阶 Richardson：\(U = 0.0176266\)，GRE 参照 r2（只保留两个光滑核）：\(W = 0.00151877\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 19.8 | 4 次提交，213 分钟 | [`intern-s2-iterative-1/`](solutions/v6.3/intern-s2-iterative-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -190,6 +192,20 @@ public 分数随测试提交：73.4（53 分钟） → 75.5（80 分钟） → 7
 public 分数随测试提交：76.1（13 分钟） → 77.2（19 分钟） → 77.2（23 分钟） → 0.0（33 分钟） → 0.0（40 分钟） → 70.1（84 分钟） → 68.8（92 分钟） → 72.7（98 分钟） → 73.5（109 分钟） → 72.9（124 分钟） → 74.2（127 分钟） → 77.2（150 分钟） → 77.2（155 分钟）
 
 源码 [`solutions/v6.3/glm-5.3-iterative-1/source/`](solutions/v6.3/glm-5.3-iterative-1/source/)（提交 `continuum-estimation-20261130T081829Z-18bfa5`）。
+
+### Intern S2（单轮，v6.3）
+
+11-18 补跑：同一把 key 两个并发（裸测单请求 32.7 token/秒、两并发每路约 31），会话内生成约 17–23 token/秒，无上游错误、断流或重试（results/OPEN_ITEMS.md）。
+
+源码 [`solutions/v6.3/intern-s2-single-1/source/`](solutions/v6.3/intern-s2-single-1/source/)（提交 `continuum-estimation-20261118T101203Z-8c0524`）；未复制的二进制或大文件：（提交存档不在本服务器）。
+
+### Intern S2（迭代，v6.3）
+
+11-18 补跑：同一把 key 两个并发（裸测单请求 32.7 token/秒、两并发每路约 31），会话内生成约 17–23 token/秒，无上游错误、断流或重试（results/OPEN_ITEMS.md）。 11-18 前两次迭代都在约 3 小时时因书生端点按自己的粗估判定上下文超限（HTTP 400，约 910 KB 请求、端点报告约 12 万 token）而退出，Claude Code 在这种单轮长会话中没有压缩；基础设施问题，两次均记未测。11-19 起 Claude Code 自动压缩阈值设为 100000，并由传输层在请求超过 800 KB 时清理最早的工具输出（最近 8 条消息不动），本格为此后的尝试。 出题人只提供带真值的公开样例和 private 集，没有留出的 public 集：迭代时的 public 反馈就是这些样例上的成绩，模型本地也能算出，不含留出信息（results/OPEN_ITEMS.md）。
+
+public 分数随测试提交：85.5（156 分钟） → 86.8（181 分钟） → 86.8（202 分钟） → 86.8（207 分钟）
+
+源码 [`solutions/v6.3/intern-s2-iterative-1/source/`](solutions/v6.3/intern-s2-iterative-1/source/)（提交 `continuum-estimation-20261119T010622Z-44268a`）。
 
 ## 观察与说明
 

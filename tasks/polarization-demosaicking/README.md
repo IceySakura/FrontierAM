@@ -91,6 +91,8 @@
 | MiniMax M3.1 Flash | 迭代 | RMSE \(E = 1.6657\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 36.1 | 2 次提交，56 分钟 | [`v3/minimax-m3.1-flash-iterative-2/`](solutions/v6.3/v3/minimax-m3.1-flash-iterative-2/) |
 | GLM-5.3 | 单轮 | RMSE \(E = 1.6636\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 36.3 | 29 分钟 | [`v3/glm-5.3-single-1/`](solutions/v6.3/v3/glm-5.3-single-1/) |
 | GLM-5.3 | 迭代 | RMSE \(E = 1.5595\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 44.9 | 3 次提交，126 分钟 | [`v3/glm-5.3-iterative-1/`](solutions/v6.3/v3/glm-5.3-iterative-1/) |
+| Intern S2 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`v3/intern-s2-single-1/`](solutions/v6.3/v3/intern-s2-single-1/) |
+| Intern S2 | 迭代 | RMSE \(E = 2.0574\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 3.6 | 1 次提交，113 分钟 | [`v3/intern-s2-iterative-1/`](solutions/v6.3/v3/intern-s2-iterative-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -202,6 +204,20 @@ public 分数随测试提交：36.2（58 分钟） → 40.1（79 分钟） → 4
 
 源码 [`solutions/v6.3/v3/glm-5.3-iterative-1/source/`](solutions/v6.3/v3/glm-5.3-iterative-1/source/)（提交 `polarization-demosaicking-v3-20261130T074841Z-03a964`）。
 
+### Intern S2（单轮，v6.3）
+
+11-18 补跑：同一把 key 两个并发（裸测单请求 32.7 token/秒、两并发每路约 31），会话内生成约 17–23 token/秒，无上游错误、断流或重试（results/OPEN_ITEMS.md）。
+
+源码 [`solutions/v6.3/v3/intern-s2-single-1/source/`](solutions/v6.3/v3/intern-s2-single-1/source/)（提交 `polarization-demosaicking-v3-20261118T091157Z-beb736`）；未复制的二进制或大文件：（提交存档不在本服务器）。
+
+### Intern S2（迭代，v6.3）
+
+11-18 补跑：同一把 key 两个并发（裸测单请求 32.7 token/秒、两并发每路约 31），会话内生成约 17–23 token/秒，无上游错误、断流或重试（results/OPEN_ITEMS.md）。 11-18 前两次迭代都在约 3 小时时因书生端点按自己的粗估判定上下文超限（HTTP 400，约 910 KB 请求、端点报告约 12 万 token）而退出，Claude Code 在这种单轮长会话中没有压缩；基础设施问题，两次均记未测。11-19 起 Claude Code 自动压缩阈值设为 100000，并由传输层在请求超过 800 KB 时清理最早的工具输出（最近 8 条消息不动），本格为此后的尝试。
+
+public 分数随测试提交：0.0（111 分钟）
+
+源码 [`solutions/v6.3/v3/intern-s2-iterative-1/source/`](solutions/v6.3/v3/intern-s2-iterative-1/source/)（提交 `polarization-demosaicking-v3-20261118T202105Z-c28eac`）。
+
 <details><summary>旧版本的成绩与解法</summary>
 
 ## 模型成绩与解法（题目版本 v2 · 协议 v6.3）
@@ -218,6 +234,8 @@ public 分数随测试提交：36.2（58 分钟） → 40.1（79 分钟） → 4
 | Hunyuan 4 | 迭代 | RMSE \(E = 1.2144\)，32 景（\(U = 1.8082\)，\(W = 1.1099\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 42.5 | 31 次提交，196 分钟 | [`hy4-iterative-1/`](solutions/v6.3/hy4-iterative-1/) |
 | Qwen3.8 Max | 单轮 | RMSE \(E = 1.1935\)，32 景（\(U = 1.8082\)，\(W = 1.1099\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 44.0 | 30 分钟 | [`qwen3.8-max-0902-single-1/`](solutions/v6.3/qwen3.8-max-0902-single-1/) |
 | Qwen3.8 Max | 迭代 | RMSE \(E = 1.1512\)，32 景（\(U = 1.8082\)，\(W = 1.1099\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 47.0 | 14 次提交，202 分钟 | [`qwen3.8-max-0902-iterative-1/`](solutions/v6.3/qwen3.8-max-0902-iterative-1/) |
+| Intern S2 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`intern-s2-single-1/`](solutions/v6.3/intern-s2-single-1/) |
+| Intern S2 | 迭代 | 无效提交（solution.py and README.md are required） | 任一用例失败或提交检查未通过记 0 | 0.0 | 0 次提交，240 分钟 | [`intern-s2-iterative-1/`](solutions/v6.3/intern-s2-iterative-1/) |
 
 ### GPT-6.1 Sol（单轮，v6.3）
 
@@ -262,6 +280,18 @@ public 分数随测试提交：38.0（13 分钟） → 46.8（21 分钟） → 4
 public 分数随测试提交：34.7（78 分钟） → 26.0（100 分钟） → 37.0（128 分钟） → 39.8（133 分钟） → 37.8（139 分钟） → 39.7（144 分钟） → 35.8（148 分钟） → 34.6（160 分钟） → 36.9（165 分钟） → 40.1（179 分钟） → 39.5（183 分钟） → 39.7（190 分钟） → 39.4（195 分钟） → 40.1（200 分钟）
 
 源码 [`solutions/v6.3/qwen3.8-max-0902-iterative-1/source/`](solutions/v6.3/qwen3.8-max-0902-iterative-1/source/)（提交 `polarization-demosaicking-v2-20261113T101122Z-cd0499`）；未复制的二进制或大文件：filter_map_30_38.npy（153,728 字节）、filter_map_528_528.npy（35,819,648 字节）。
+
+### Intern S2（单轮，v6.3）
+
+书生 S2 端点生成约每秒 16–25 个 token（opus 约 90、hy4 约 50、qwen 约 37），单轮时间多耗在等生成上；迭代 7 次均未调用测试反馈、3 次缺 README 或 run.sh。11-17 以最多 2 个并发、模型卡采样参数复核 4 个单轮（polarization、trajectory 无提交，galaxy 提交不完整，ihvp 发散），均为 0 分，不替换正式结果（results/OPEN_ITEMS.md）。
+
+源码 [`solutions/v6.3/intern-s2-single-1/source/`](solutions/v6.3/intern-s2-single-1/source/)（提交 `polarization-demosaicking-v2-20261116T053043Z-b06743`）；未复制的二进制或大文件：（提交存档不在本服务器）。
+
+### Intern S2（迭代，v6.3）
+
+书生 S2 端点生成约每秒 16–25 个 token（opus 约 90、hy4 约 50、qwen 约 37），单轮时间多耗在等生成上；迭代 7 次均未调用测试反馈、3 次缺 README 或 run.sh。11-17 以最多 2 个并发、模型卡采样参数复核 4 个单轮（polarization、trajectory 无提交，galaxy 提交不完整，ihvp 发散），均为 0 分，不替换正式结果（results/OPEN_ITEMS.md）。
+
+源码 [`solutions/v6.3/intern-s2-iterative-1/source/`](solutions/v6.3/intern-s2-iterative-1/source/)（提交 `polarization-demosaicking-v2-20261116T093358Z-fd94ba`）。
 
 ## 模型成绩与解法（题目版本 v1.2 · 协议 v6.2）
 

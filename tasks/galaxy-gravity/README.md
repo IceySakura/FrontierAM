@@ -98,6 +98,8 @@ N 体引力计算是天体物理模拟的核心：每一步都要算出每个粒
 | MiniMax M3.1 Flash | 迭代 | \(E = 0.341\)，20 组（4 档规模 × 5 类）等权；CPU 用量最多到逐例时限的 63%（经典树 theta 0.8：\(E_0 = 0.00175\)，FMM 参照 r5：\(E_{50} = 3.86e-05\)） | 对数刻度：\(E < E_{50}\) 为 \(50 + 50\,\log(E_{50}/E)/\log(E_{50}/10^{-15})\)；\(E_{50} \le E < E_0\) 为 \(50\,\log(E_0/E)/\log(E_0/E_{50})\)；失败或超限的组按经典树参照该组的误差计 | 0.0 | 9 次提交，166 分钟 | [`v4/minimax-m3.1-flash-iterative-2/`](solutions/v6.3/v4/minimax-m3.1-flash-iterative-2/) |
 | GLM-5.3 | 单轮 | \(E = 0.27\)，20 组（4 档规模 × 5 类）等权；CPU 用量最多到逐例时限的 19%（经典树 theta 0.8：\(E_0 = 0.00175\)，FMM 参照 r5：\(E_{50} = 3.86e-05\)） | 对数刻度：\(E < E_{50}\) 为 \(50 + 50\,\log(E_{50}/E)/\log(E_{50}/10^{-15})\)；\(E_{50} \le E < E_0\) 为 \(50\,\log(E_0/E)/\log(E_0/E_{50})\)；失败或超限的组按经典树参照该组的误差计 | 0.0 | 44 分钟 | [`v4/glm-5.3-single-1/`](solutions/v6.3/v4/glm-5.3-single-1/) |
 | GLM-5.3 | 迭代 | \(E = 0.0041\)，20 组（4 档规模 × 5 类）等权；CPU 用量最多到逐例时限的 89%（经典树 theta 0.8：\(E_0 = 0.00175\)，FMM 参照 r5：\(E_{50} = 3.86e-05\)） | 对数刻度：\(E < E_{50}\) 为 \(50 + 50\,\log(E_{50}/E)/\log(E_{50}/10^{-15})\)；\(E_{50} \le E < E_0\) 为 \(50\,\log(E_0/E)/\log(E_0/E_{50})\)；失败或超限的组按经典树参照该组的误差计 | 0.0 | 7 次提交，148 分钟 | [`v4/glm-5.3-iterative-1/`](solutions/v6.3/v4/glm-5.3-iterative-1/) |
+| Intern S2 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`v4/intern-s2-single-1/`](solutions/v6.3/v4/intern-s2-single-1/) |
+| Intern S2 | 迭代 | 无效提交（20 组全部失败） | 构建失败或全部组失败记 0 | 0.0 | 0 次提交，240 分钟 | [`v4/intern-s2-iterative-1/`](solutions/v6.3/v4/intern-s2-iterative-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -214,6 +216,18 @@ public 分数随测试提交：0.0（74 分钟） → 0.0（91 分钟） → 0.0
 public 分数随测试提交：0.0（98 分钟） → 0.0（115 分钟） → 0.0（121 分钟） → 0.0（130 分钟） → 0.0（135 分钟） → 0.0（142 分钟） → 0.0（147 分钟）
 
 源码 [`solutions/v6.3/v4/glm-5.3-iterative-1/source/`](solutions/v6.3/v4/glm-5.3-iterative-1/source/)（提交 `galaxy-gravity-v4-20261130T050400Z-e81050`）；未复制的二进制或大文件：solve（69,712 字节）。
+
+### Intern S2（单轮，v6.3）
+
+书生 S2 端点生成约每秒 16–25 个 token（opus 约 90、hy4 约 50、qwen 约 37），单轮时间多耗在等生成上；迭代 7 次均未调用测试反馈、3 次缺 README 或 run.sh。11-17 以最多 2 个并发、模型卡采样参数复核 4 个单轮（polarization、trajectory 无提交，galaxy 提交不完整，ihvp 发散），均为 0 分，不替换正式结果（results/OPEN_ITEMS.md）。
+
+源码 [`solutions/v6.3/v4/intern-s2-single-1/source/`](solutions/v6.3/v4/intern-s2-single-1/source/)（提交 `galaxy-gravity-v4-20261116T053043Z-68e401`）；未复制的二进制或大文件：（提交存档不在本服务器）。
+
+### Intern S2（迭代，v6.3）
+
+书生 S2 端点生成约每秒 16–25 个 token（opus 约 90、hy4 约 50、qwen 约 37），单轮时间多耗在等生成上；迭代 7 次均未调用测试反馈、3 次缺 README 或 run.sh。11-17 以最多 2 个并发、模型卡采样参数复核 4 个单轮（polarization、trajectory 无提交，galaxy 提交不完整，ihvp 发散），均为 0 分，不替换正式结果（results/OPEN_ITEMS.md）。
+
+源码 [`solutions/v6.3/v4/intern-s2-iterative-1/source/`](solutions/v6.3/v4/intern-s2-iterative-1/source/)（提交 `galaxy-gravity-v4-20261116T093358Z-6b3879`）；未复制的二进制或大文件：out-disc.bin（1,572,864 字节）、out-einasto.bin（1,572,864 字节）、out-group.bin（1,572,864 字节）、out-hernquist.bin（1,572,864 字节）、out-jaffe.bin（1,572,864 字节）、out.bin（768 字节）、s1（22,712 字节）、s2（22,712 字节）、smoke.out（768 字节）、solve（22,664 字节）、solve_d（22,712 字节）、solve_dbg（40,008 字节）、solve_dbg2（39,240 字节）、solve_dbg3（39,568 字节）、solve_dbg4（39,816 字节）、solve_dbg5（39,648 字节）、solve_g（34,256 字节）、validate（22,712 字节）。
 
 <details><summary>旧版本的成绩与解法</summary>
 
