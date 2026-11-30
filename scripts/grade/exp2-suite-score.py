@@ -63,7 +63,9 @@ def main():
     parser.add_argument('--extra-panel', action='append', default=[], metavar='STORE:SUITE[:NAME]',
                         help='another panel measurement (e.g. one added member) joining the virtual best; NAME '
                              'names a member measured as a submission (its candidate part)')
-    parser.add_argument('--panel-r2', action='store_true', help=f'panel r2: the drops and extra members in {PANEL_R2.name}')
+    parser.add_argument('--panel-r2', action='store_true', help=f'panel r2: the drops and extra members in {PANEL_R2.name} '
+                        '(the default for exponential-v3 once that file exists)')
+    parser.add_argument('--panel-r1', action='store_true', help='exponential-v3 with the r1 panel only')
     parser.add_argument('--drop-member', action='append', default=[], metavar='NAME',
                         help='a panel member replaced by its re-tuned version (panel r2, 2026-11-30)')
     parser.add_argument('--per-case', action='store_true', help='per-case scores (see above) instead of all-or-nothing')
@@ -71,7 +73,7 @@ def main():
                         help='a quiet re-measurement of some candidate cases (scripts/grade/exp-cpu-recheck.py); '
                              'its aggregates replace those of the same cases')
     args = parser.parse_args()
-    if args.panel_r2:
+    if args.panel_r2 or (args.task == 'exponential-v3' and PANEL_R2.exists() and not args.panel_r1):
         r2 = json.loads(PANEL_R2.read_text())
         args.drop_member += r2['drop']
         args.extra_panel += [f"{ROOT / r2['store']}:{suite}:{member}" for member, suite in r2['members'].items()]
