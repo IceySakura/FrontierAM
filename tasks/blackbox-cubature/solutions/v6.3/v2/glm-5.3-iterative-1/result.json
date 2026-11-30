@@ -1,0 +1,56 @@
+{
+ "model": "glm-5.3",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "blackbox-cubature-v2-20261130T083340Z-2e16fd",
+ "raw": "增益 \\(G = 0.091\\)（fourier -0.71，折点 ridge -0.94，乘积峰 +1.92），144 例，单例最长 15.1 秒（普通蒙特卡洛 \\(G_0 = -0.713\\)，HumanPortfolio-v1 为 0）",
+ "mapping": "与参照同例配对的 log10 相对误差增益（每例截到 ±2），按族×维度平均：\\(G \\ge 0\\) 为 \\(50 + 25\\,G\\)；\\(G < 0\\) 为 \\(\\max(0,\\,50\\,(G - G_0)/(-G_0))\\)",
+ "score": 52.285,
+ "review": null,
+ "process": {
+  "minutes": 180.9,
+  "public_tests": 8,
+  "public_curve": [
+   {
+    "minute": 46.0,
+    "score": 52.757960775632604,
+    "status": "ok"
+   },
+   {
+    "minute": 93.8,
+    "score": 42.51299391075374,
+    "status": "ok"
+   },
+   {
+    "minute": 102.1,
+    "score": 41.94619141749743,
+    "status": "ok"
+   },
+   {
+    "minute": 110.8,
+    "score": 56.26151408821958,
+    "status": "ok"
+   },
+   {
+    "minute": 129.2,
+    "score": 50.8849074442948,
+    "status": "ok"
+   },
+   {
+    "minute": 148.5,
+    "score": 54.71653084213183,
+    "status": "ok"
+   },
+   {
+    "minute": 165.3,
+    "score": 56.44619439691838,
+    "status": "ok"
+   },
+   {
+    "minute": 174.0,
+    "score": 54.347936158817255,
+    "status": "ok"
+   }
+  ]
+ }
+}

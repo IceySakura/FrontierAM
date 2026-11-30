@@ -257,6 +257,19 @@
           "folder": "v2/glm-5.3-single-1"
         },
         {
+          "model": "glm-5.3",
+          "protocol": "v6.3",
+          "setting": "迭代",
+          "attempt": 1,
+          "submission": "blackbox-cubature-v2-20261130T083340Z-2e16fd",
+          "store": "var/stores/store-v63",
+          "raw": "增益 \\(G = 0.091\\)（fourier -0.71，折点 ridge -0.94，乘积峰 +1.92），144 例，单例最长 15.1 秒（普通蒙特卡洛 \\(G_0 = -0.713\\)，HumanPortfolio-v1 为 0）",
+          "mapping": "与参照同例配对的 log10 相对误差增益（每例截到 ±2），按族×维度平均：\\(G \\ge 0\\) 为 \\(50 + 25\\,G\\)；\\(G < 0\\) 为 \\(\\max(0,\\,50\\,(G - G_0)/(-G_0))\\)",
+          "score": 52.285,
+          "notes_md": "",
+          "folder": "v2/glm-5.3-iterative-1"
+        },
+        {
           "model": "intern-s2",
           "protocol": "v6.3",
           "setting": "单轮",
