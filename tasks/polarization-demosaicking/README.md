@@ -90,6 +90,7 @@
 | MiniMax M3.1 Flash | 单轮 | RMSE \(E = 1.7097\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 32.9 | 23 分钟 | [`v3/minimax-m3.1-flash-single-1/`](solutions/v6.3/v3/minimax-m3.1-flash-single-1/) |
 | MiniMax M3.1 Flash | 迭代 | RMSE \(E = 1.6657\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 36.6 | 2 次提交，56 分钟 | [`v3/minimax-m3.1-flash-iterative-2/`](solutions/v6.3/v3/minimax-m3.1-flash-iterative-2/) |
 | GLM-5.4 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`v3/glm-5.4-single-1/`](solutions/v6.3/v3/glm-5.4-single-1/) |
+| GLM-5.4 | 迭代 | RMSE \(E = 1.5154\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 49.3 | 17 次提交，178 分钟 | [`v3/glm-5.4-iterative-1/`](solutions/v6.3/v3/glm-5.4-iterative-1/) |
 | GLM-5.3 | 单轮 | RMSE \(E = 1.6636\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 36.8 | 29 分钟 | [`v3/glm-5.3-single-1/`](solutions/v6.3/v3/glm-5.3-single-1/) |
 | GLM-5.3 | 迭代 | RMSE \(E = 1.5595\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 45.6 | 3 次提交，126 分钟 | [`v3/glm-5.3-iterative-1/`](solutions/v6.3/v3/glm-5.3-iterative-1/) |
 
@@ -196,6 +197,12 @@ public 分数随测试提交：34.6（32 分钟） → 34.6（50 分钟）
 ### GLM-5.4（单轮，v6.3）
 
 源码 [`solutions/v6.3/v3/glm-5.4-single-1/source/`](solutions/v6.3/v3/glm-5.4-single-1/source/)（提交 `polarization-demosaicking-v3-20261130T065741Z-1c23a0`）；未复制的二进制或大文件：（提交存档不在本服务器）。
+
+### GLM-5.4（迭代，v6.3）
+
+public 分数随测试提交：—（35 分钟） → 41.2（37 分钟） → 33.4（58 分钟） → 41.3（63 分钟） → 41.7（68 分钟） → 41.9（76 分钟） → 42.0（84 分钟） → 41.8（95 分钟） → 47.4（104 分钟） → 43.5（114 分钟） → 47.2（121 分钟） → 47.4（129 分钟） → 48.5（139 分钟） → 48.6（148 分钟） → 46.6（156 分钟） → 48.3（166 分钟） → 48.6（172 分钟）（—：没有拿到报告）
+
+源码 [`solutions/v6.3/v3/glm-5.4-iterative-1/source/`](solutions/v6.3/v3/glm-5.4-iterative-1/source/)（提交 `polarization-demosaicking-v3-20261130T164410Z-1b3311`）。
 
 ### GLM-5.3（单轮，v6.3）
 

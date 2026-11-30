@@ -1,0 +1,101 @@
+{
+ "model": "glm-5.4",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "polarization-demosaicking-v3-20261130T164410Z-1b3311",
+ "raw": "RMSE \\(E = 1.5154\\)，116 景（\\(U = 2.1006\\)，\\(W = 1.5070\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 49.29,
+ "review": null,
+ "process": {
+  "minutes": 178.1,
+  "public_tests": 17,
+  "public_curve": [
+   {
+    "minute": 34.9,
+    "score": null,
+    "status": "unmeasured"
+   },
+   {
+    "minute": 36.6,
+    "score": 41.236560443243945,
+    "status": "ok"
+   },
+   {
+    "minute": 58.2,
+    "score": 33.42126567103887,
+    "status": "ok"
+   },
+   {
+    "minute": 63.0,
+    "score": 41.33113933526361,
+    "status": "ok"
+   },
+   {
+    "minute": 68.5,
+    "score": 41.69405021823939,
+    "status": "ok"
+   },
+   {
+    "minute": 76.2,
+    "score": 41.906701418423495,
+    "status": "ok"
+   },
+   {
+    "minute": 83.8,
+    "score": 41.96292863678179,
+    "status": "ok"
+   },
+   {
+    "minute": 94.6,
+    "score": 41.8263891373028,
+    "status": "ok"
+   },
+   {
+    "minute": 104.3,
+    "score": 47.39691960786716,
+    "status": "ok"
+   },
+   {
+    "minute": 114.1,
+    "score": 43.52198370282235,
+    "status": "ok"
+   },
+   {
+    "minute": 121.0,
+    "score": 47.20831531980963,
+    "status": "ok"
+   },
+   {
+    "minute": 129.0,
+    "score": 47.3878428452954,
+    "status": "ok"
+   },
+   {
+    "minute": 139.0,
+    "score": 48.53549743723477,
+    "status": "ok"
+   },
+   {
+    "minute": 148.1,
+    "score": 48.56368203130522,
+    "status": "ok"
+   },
+   {
+    "minute": 155.7,
+    "score": 46.570949650074795,
+    "status": "ok"
+   },
+   {
+    "minute": 165.6,
+    "score": 48.30233074181481,
+    "status": "ok"
+   },
+   {
+    "minute": 172.4,
+    "score": 48.56368203130522,
+    "status": "ok"
+   }
+  ]
+ }
+}
