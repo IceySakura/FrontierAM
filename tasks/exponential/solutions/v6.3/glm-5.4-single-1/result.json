@@ -1,0 +1,14 @@
+{
+ "model": "glm-5.4",
+ "protocol": "v6.3",
+ "setting": "单轮",
+ "submission": "exponential-v3-20261130T052425Z-8ed10a",
+ "raw": "66/66 个计分例合格，总体 \\(R = 1.202\\)（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
+ "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
+ "score": 50.431,
+ "review": null,
+ "process": {
+  "minutes": 20.3,
+  "public_tests": 0
+ }
+}

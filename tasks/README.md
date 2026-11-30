@@ -5,7 +5,7 @@
 | task | 已评提交 |
 | --- | --- |
 | [conic](conic/README.md) | 29 |
-| [exponential](exponential/README.md) | 27 |
+| [exponential](exponential/README.md) | 28 |
 | [galaxy-gravity](galaxy-gravity/README.md) | 26 |
 | [polarization-demosaicking](polarization-demosaicking/README.md) | 27 |
 | [trajectory-covariance](trajectory-covariance/README.md) | 21 |
