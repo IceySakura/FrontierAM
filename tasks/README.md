@@ -9,7 +9,7 @@
 | [galaxy-gravity](galaxy-gravity/README.md) | 26 |
 | [polarization-demosaicking](polarization-demosaicking/README.md) | 27 |
 | [trajectory-covariance](trajectory-covariance/README.md) | 21 |
-| [species-tree](species-tree/README.md) | 20 |
+| [species-tree](species-tree/README.md) | 21 |
 | [ihvp-sequence](ihvp-sequence/README.md) | 25 |
 | [pdhcg-qp](pdhcg-qp/README.md) | 0 |
 | [blackbox-cubature](blackbox-cubature/README.md) | 18 |
