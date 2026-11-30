@@ -91,6 +91,7 @@
 | MiniMax M3.1 Flash | 迭代 | RMSE \(E = 1.6657\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 36.6 | 2 次提交，56 分钟 | [`v3/minimax-m3.1-flash-iterative-2/`](solutions/v6.3/v3/minimax-m3.1-flash-iterative-2/) |
 | GLM-5.4 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`v3/glm-5.4-single-1/`](solutions/v6.3/v3/glm-5.4-single-1/) |
 | GLM-5.3 | 单轮 | RMSE \(E = 1.6636\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 36.8 | 29 分钟 | [`v3/glm-5.3-single-1/`](solutions/v6.3/v3/glm-5.3-single-1/) |
+| GLM-5.3 | 迭代 | RMSE \(E = 1.5595\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 45.6 | 3 次提交，126 分钟 | [`v3/glm-5.3-iterative-1/`](solutions/v6.3/v3/glm-5.3-iterative-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -199,6 +200,12 @@ public 分数随测试提交：34.6（32 分钟） → 34.6（50 分钟）
 ### GLM-5.3（单轮，v6.3）
 
 源码 [`solutions/v6.3/v3/glm-5.3-single-1/source/`](solutions/v6.3/v3/glm-5.3-single-1/source/)（提交 `polarization-demosaicking-v3-20261128T154844Z-2e03b9`）。
+
+### GLM-5.3（迭代，v6.3）
+
+public 分数随测试提交：36.2（58 分钟） → 40.1（79 分钟） → 41.5（106 分钟）
+
+源码 [`solutions/v6.3/v3/glm-5.3-iterative-1/source/`](solutions/v6.3/v3/glm-5.3-iterative-1/source/)（提交 `polarization-demosaicking-v3-20261130T074841Z-03a964`）。
 
 <details><summary>旧版本的成绩与解法</summary>
 

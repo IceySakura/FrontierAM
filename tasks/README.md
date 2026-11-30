@@ -7,7 +7,7 @@
 | [conic](conic/README.md) | 31 |
 | [exponential](exponential/README.md) | 28 |
 | [galaxy-gravity](galaxy-gravity/README.md) | 26 |
-| [polarization-demosaicking](polarization-demosaicking/README.md) | 28 |
+| [polarization-demosaicking](polarization-demosaicking/README.md) | 29 |
 | [trajectory-covariance](trajectory-covariance/README.md) | 21 |
 | [species-tree](species-tree/README.md) | 22 |
 | [ihvp-sequence](ihvp-sequence/README.md) | 26 |
