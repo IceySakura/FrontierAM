@@ -99,6 +99,7 @@
 | MiniMax M3.1 Flash | 迭代 | nRF \(E = 0.1971\)（\(U = 0.1476\)，\(W = 0.1320\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 0.0 | 5 次提交，72 分钟 | [`minimax-m3.1-flash-iterative-2/`](solutions/v6.3/minimax-m3.1-flash-iterative-2/) |
 | GLM-5.4 | 单轮 | nRF \(E = 0.1995\)（\(U = 0.1476\)，\(W = 0.1320\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 0.0 | 18 分钟 | [`glm-5.4-single-1/`](solutions/v6.3/glm-5.4-single-1/) |
 | GLM-5.3 | 单轮 | nRF \(E = 0.1712\)（\(U = 0.1476\)，\(W = 0.1320\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 0.0 | 37 分钟 | [`glm-5.3-single-1/`](solutions/v6.3/glm-5.3-single-1/) |
+| GLM-5.3 | 迭代 | nRF \(E = 0.1471\)（\(U = 0.1476\)，\(W = 0.1320\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 1.8 | 9 次提交，180 分钟 | [`glm-5.3-iterative-1/`](solutions/v6.3/glm-5.3-iterative-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -209,6 +210,12 @@ public 分数随测试提交：0.0（23 分钟） → 0.0（36 分钟） → 0.0
 ### GLM-5.3（单轮，v6.3）
 
 源码 [`solutions/v6.3/glm-5.3-single-1/source/`](solutions/v6.3/glm-5.3-single-1/source/)（提交 `species-tree-v3-20261128T152026Z-de95fe`）。
+
+### GLM-5.3（迭代，v6.3）
+
+public 分数随测试提交：0.0（28 分钟） → 5.5（63 分钟） → 8.7（95 分钟） → 7.8（120 分钟） → 8.7（127 分钟） → 8.7（133 分钟） → 8.3（143 分钟） → 8.7（151 分钟） → 8.7（158 分钟）
+
+源码 [`solutions/v6.3/glm-5.3-iterative-1/source/`](solutions/v6.3/glm-5.3-iterative-1/source/)（提交 `species-tree-v3-20261130T053208Z-57f75c`）；未复制的二进制或大文件：species_tree（114,576 字节）。
 
 <details><summary>旧版本的成绩与解法</summary>
 
