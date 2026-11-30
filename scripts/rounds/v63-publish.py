@@ -92,18 +92,6 @@ QWEN_STALL = ('两次尝试都有回合遇到上游（阿里百炼）流约 600 
 RERUN.update({('continuum-estimation', 'iterative', 'qwen3.8-max-0902'): (2, QWEN_STALL.format(70, 30, 2)),
               ('fluorescence-deconvolution', 'iterative', 'qwen3.8-max-0902'): (2, QWEN_STALL.format(50, 40, 2))})
 NOTES[('blackbox-cubature-v2', 'iterative', 'qwen3.8-max-0902')] = QWEN_STALL.format(23, 49, 1)
-# glm-5.4 (2026-12-01): zhipu's Responses passthrough reported its account rate limit inside a 200 stream, which the relay
-# did not retry, so the failed answers reached the harness; gateway 502/504 pages likewise. Infrastructure: unmeasured,
-# rerun after the relay fix (attempt 2); the affected attempts are kept as *-1.ratelimit.
-GLM54_LIMIT = ('第 1 次尝试中有 {0} 的请求被上游（AIHub 上的智谱账户）限流：限流写在 HTTP 200 的流里，当时的中继不重试，'
-               '直接交给了 harness（基础设施问题，记未测）；12-01 修复中继后重跑，本格为第 2 次尝试（results/OPEN_ITEMS.md）。')
-GLM54_GATEWAY = ('第 1 次尝试中有 32 个请求遇到网关 502/504 错误页，当时的中继不重试，直接交给了 harness（基础设施问题，记未测）；'
-                 '12-01 修复中继后重跑，本格为第 2 次尝试（results/OPEN_ITEMS.md）。')
-for _task, _share in (('conic', '18%'), ('continuum-estimation', '13%'), ('fluorescence-deconvolution', '12%'),
-                      ('galaxy-gravity-v4', '20%'), ('ihvp-sequence-v4', '53%'), ('polarization-demosaicking-v3', '13%')):
-    RERUN[(_task, 'single', 'glm-5.4')] = (2, GLM54_LIMIT.format(_share))
-RERUN[('trajectory-covariance-v2', 'iterative', 'glm-5.4')] = (2, GLM54_LIMIT.format('4%（12 个）'))
-RERUN[('polarization-demosaicking-v3', 'iterative', 'glm-5.4')] = (2, GLM54_GATEWAY)
 # Intern S2: its first round stands as the formal result (user decision 2026-11-17); the 11-17 second singles are noted only.
 INTERN_NOTE = ('书生 S2 端点生成约每秒 16–25 个 token（opus 约 90、hy4 约 50、qwen 约 37），单轮时间多耗在等生成上；迭代 7 次均未调用'
                '测试反馈、3 次缺 README 或 run.sh。11-17 以最多 2 个并发、模型卡采样参数复核 4 个单轮（polarization、trajectory 无提交，'
@@ -247,7 +235,7 @@ LINEAR = '\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)�
 
 # (model, attempt-log tag), roughly in board order (task-page rows follow it); NOTES keys add the model for opus
 MODELS = [('gpt-6.2-sol', 'sol62'), ('gpt-6-astra', 'astra'), ('gpt-6.1-sol', 'sol'), ('claude-opus-5-5', 'opus'), ('hy4', 'hy4'),
-          ('qwen4-max', 'qwen4'), ('qwen3.8-max-0902', 'qwen'), ('minimax-m3.1-flash', 'minimax'), ('glm-5.4', 'glm'), ('glm-5.3', 'glm53'),
+          ('qwen4-max', 'qwen4'), ('qwen3.8-max-0902', 'qwen'), ('minimax-m3.1-flash', 'minimax'), ('glm-5.3', 'glm53'),
           ('intern-s2', 'intern')]
 
 
