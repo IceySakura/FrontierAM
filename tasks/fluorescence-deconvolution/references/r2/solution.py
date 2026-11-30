@@ -1,6 +1,8 @@
 """fluorescence-deconvolution reference r2: Richardson-Lucy (Richardson 1972; Lucy 1974) with the sensitivity correction
 A^T 1 and zero-boundary linear convolution (as the maintainer references), optional heavy-ball momentum or Biggs-Andrews
-(1997) vector extrapolation, and optional total-variation regularisation (Dey et al. 2006) and l1 sparsity
+(1997) vector extrapolation, and optional total-variation regularisation (Dey et al. 2006) and l1 sparsity; or the same
+TV + l1 model solved by the Chambolle-Pock (2011) primal-dual algorithm with a Poisson KL or least-squares data term,
+and l1 sparsity
 (the Poisson sparse-reconstruction family of Harmany, Marcia and Willett 2012), numpy only, a fixed number
 of iterations. Parameters: the FD_* environment variables during the selection sweep (SELECTION.md); the defaults are
 the frozen configuration (CALIBRATION.md).
@@ -18,6 +20,8 @@ BETA = float(os.environ.get('FD_BETA', '0.4'))             # momentum coefficien
 TV = float(os.environ.get('FD_TV', '0'))                   # fixed TV weight
 TV_C = float(os.environ.get('FD_TV_C', '0'))               # TV weight = TV_C x noise estimate (used when > 0)
 L1_C = float(os.environ.get('FD_L1_C', '0'))               # l1 weight = L1_C x noise estimate (sparsity, SPIRAL-type)
+METHOD = os.environ.get('FD_METHOD', 'rl')                 # rl (multiplicative updates) | pd (Chambolle-Pock)
+DATA = os.environ.get('FD_DATA', 'kl')                     # pd data term: kl (Poisson) | ls (least squares)
 EPS = 1e-7
 
 
@@ -40,6 +44,50 @@ def tv_divergence(x: np.ndarray) -> np.ndarray:
     return (gz - np.roll(gz, 1, axis=0) * (np.arange(x.shape[0]) > 0)[:, None, None]
             + gy - np.roll(gy, 1, axis=1) * (np.arange(x.shape[1]) > 0)[None, :, None]
             + gx - np.roll(gx, 1, axis=2) * (np.arange(x.shape[2]) > 0)[None, None, :])
+
+
+def gradient(x: np.ndarray) -> np.ndarray:
+    """Forward differences with a zero last difference (Neumann), stacked on a leading axis."""
+    g = np.zeros((3,) + x.shape)
+    g[0, :-1] = x[1:] - x[:-1]
+    g[1, :, :-1] = x[:, 1:] - x[:, :-1]
+    g[2, :, :, :-1] = x[:, :, 1:] - x[:, :, :-1]
+    return g
+
+
+def divergence(g: np.ndarray) -> np.ndarray:
+    """Negative adjoint of gradient()."""
+    d = np.zeros(g.shape[1:])
+    d[:-1] += g[0, :-1]
+    d[1:] -= g[0, :-1]
+    d[:, :-1] += g[1, :, :-1]
+    d[:, 1:] -= g[1, :, :-1]
+    d[:, :, :-1] += g[2, :, :, :-1]
+    d[:, :, 1:] -= g[2, :, :, :-1]
+    return d
+
+
+def primal_dual(observed, forward, adjoint, iterations, tv, l1, data):
+    """Chambolle-Pock (2011) for min_{x>=0} D(b, Ax) + tv TV(x) + l1 |x|_1 with D the Poisson KL or least squares."""
+    step = 0.99 / np.sqrt(1.0 + 12.0)          # |A| <= 1 (nonnegative PSF of unit sum), |grad|^2 <= 12 in 3-D
+    x = np.full(observed.shape, max(float(observed.mean()), 1e-6))
+    bar = x.copy()
+    y1 = np.zeros(observed.shape)
+    y2 = np.zeros((3,) + observed.shape)
+    for _ in range(iterations):
+        v = y1 + step * forward(bar)
+        if data == 'kl':                          # prox of the conjugate of z - b log z
+            y1 = 0.5 * (v + 1.0 - np.sqrt((v - 1.0) ** 2 + 4.0 * step * observed))
+        else:                                     # prox of the conjugate of 0.5 |z - b|^2
+            y1 = (v - step * observed) / (1.0 + step)
+        if tv > 0:
+            y2 = y2 + step * gradient(bar)
+            norm = np.sqrt(np.sum(y2 * y2, axis=0))
+            y2 = y2 / np.maximum(1.0, norm / tv)
+        previous = x
+        x = np.maximum(x - step * (adjoint(y1) - (divergence(y2) if tv > 0 else 0.0) + l1), 0.0)
+        bar = 2.0 * x - previous
+    return x
 
 
 def main(input_path: str, output_path: str) -> None:
@@ -66,6 +114,10 @@ def main(input_path: str, output_path: str) -> None:
     sigma = noise_level(observed)
     weight = TV_C * sigma if TV_C > 0 else TV
     l1 = L1_C * sigma
+    if METHOD == 'pd':
+        estimate = primal_dual(observed, forward, adjoint, K, weight, l1, DATA)
+        np.save(output_path, np.nan_to_num(estimate, nan=0.0, posinf=0.0).astype(np.float32))
+        return
     estimate = np.full(shape, max(float(observed.mean()), 1e-6))
     previous, last_step = estimate.copy(), None
     for iteration in range(K):
