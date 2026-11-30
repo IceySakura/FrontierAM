@@ -4,6 +4,7 @@ leases (by default a dev slot, whose daemon holds the task image), outside the j
 for checks before the evaluation system is involved.
 
 Usage: PYTHONPATH=. FRONTIERAM_RUNTIME=... cubature-v3-run.py INSTANCES SUBMISSION OUT [--only SUBSTRING ...]
+    [--kind dev|grade] [--reveal-family]
 """
 from __future__ import annotations
 
@@ -30,6 +31,8 @@ def main():
     parser.add_argument('--only', nargs='*')
     parser.add_argument('--kind', choices=('dev', 'grade'), default='dev',
                         help='grade: a grading slot and its daemon (the image must be loaded there)')
+    parser.add_argument('--reveal-family', action='store_true',
+                        help='tell the program each instance family (the per-family reference of v3.8 only)')
     args = parser.parse_args()
     data = json.loads(args.instances.read_text())
     instances = data['instances'] if isinstance(data, dict) else data
@@ -45,7 +48,8 @@ def main():
         placement = placement_for(lease, layout)
         done = subprocess.run([str(GRADER_PYTHON), '-B', str(DRIVER), str(listing), str(args.submission.resolve()),
                                str(args.out), '--image', image, '--cpuset', placement.cpuset,
-                               '--cgroup-parent', placement.cgroup_parent],
+                               '--cgroup-parent', placement.cgroup_parent,
+                               *(['--reveal-family'] if args.reveal_family else [])],
                               env={**os.environ, 'DOCKER_HOST': placement.docker_host}, capture_output=True, text=True)
     (args.out / 'grader.log').write_text(done.stdout + done.stderr)
     summary = json.loads((args.out / 'summary.json').read_text())

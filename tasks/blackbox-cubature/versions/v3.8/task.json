@@ -1,0 +1,53 @@
+{
+  "name": "blackbox-cubature-v3.8",
+  "title": "高斯测度下分段光滑函数的黑盒积分（理论 + 实验，v3.8：每族一个人类参照，实验与理论共用，理论按族计分）",
+  "status": "candidate",
+  "status_reason": "One human reference per family, the same method for the program score and for the theory (user decisions 2026-11-30; analysis/FAMILY_BASELINES.md, THEORY_RUBRIC_V38.md). references/r3/family runs, per instance family (told only to this reference, --reveal-family), the method chosen on the samples and feedback instances: Au-Beck adaptive importance sampling for H3t, C1t and C5, tail preintegration for lv_digital, GPCA-RQMC elsewhere. The program score is v3.6's three-track G against it (plain Monte Carlo 0, the family references 50); GPCA-RQMC, the reference of v3.1 to v3.7, is graded beside it and its G is reported. Theory: per family (workspace/FAMILY_PROFILES.md: class, reference, reference guarantee, ceiling), a gate, three dimensions against the family's reference guarantee and the mean over eleven families; Lean required. Same instances as v3.6. Trial runs only; not on the board.",
+  "derived_from": "blackbox-cubature-v3.7",
+  "case_limit_s": 30,
+  "images": {
+    "task": {
+      "tag": "frontieram-blackbox-cubature:amd64-v3",
+      "dockerfile": "../v3/Dockerfile.amd64",
+      "replaces": []
+    }
+  },
+  "references": {
+    "weak": "repo:tasks/blackbox-cubature/references/r2/mc",
+    "strong": "repo:tasks/blackbox-cubature/references/r3/family",
+    "gpca": "repo:tasks/blackbox-cubature/references/r2/gpca_rqmc"
+  },
+  "data_dir": "versions/v3.6/data",
+  "data": {
+    "samples": "versions/v3.6/data/samples/instances.json (the 12 v3.1 samples and 10 curved-track samples)",
+    "public": "versions/v3.6/data/public/instances.json (feedback set: the 20 v3.1 instances and 14 curved; internal repository only)",
+    "private": "versions/v3.6/data/private/instances.json (formal set: the 108 v3.1 instances and 40 curved; internal repository only)",
+    "generator": "versions/v3/generation/generate.py --variant v3.6 --set samples|public|private (curved track, v3.1 namespaces), then merge_v36.py SET PART"
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.35.0 (/data/workspace/frontieram-theory-pilot/.elan, mounted at /opt/lean)",
+    "packages": "mathlib v4.35.0 and cslib v4.35.0 with their dependencies, prebuilt (/data/workspace/frontieram-theory-pilot/lean/.lake/packages, mounted at /opt/lean-packages)",
+    "check": "scripts/grade/lean-comparator.py: lake comparator, Theory.Statements (challenge) against Theory.Proofs (solution), axioms propext, Quot.sound, Classical.choice"
+  },
+  "scoring": {
+    "raw": "G: three-track mean (hard, curved, options) of family means of cell means of per-instance gains g = clip(e_B_F - e, -2, 2) against the instance family's reference B_F (references/r3/family), e = log10 relative error clipped to [e_floor, 0]; also reported: the two-track G on the v3.1 instances and the G against GPCA-RQMC (vs_gpca)",
+    "mapping": "G >= 0: 50 + 25 G; G < 0: 50 (G - G0) / -G0, G0 = plain Monte Carlo's G on the same instances; any failed instance scores 0",
+    "theory": "reported separately; per family (analysis/THEORY_RUBRIC_V38.md): a gate (correct, complete, about the submitted branch, Lean-checked, not a restatement), then R = 1 + A + B + C with A (assumptions and information), B (error guarantee), C (cost) each 0, 1.5 or 3 against the family's reference guarantee; family score 0 without an eligible result, 10 + 40 (R - 1) / 4.5 for R <= 5.5, 50 + 50 (R - 5.5) / 4.5 above; theory score = mean over H3, H3t, C1, C1t, C2, C3, C4, C5, C6, lv_call, lv_digital"
+  },
+  "submission_note": "Put an executable run.sh and the complete source in /workspace/submission, the theory document in /workspace/submission/theory/THEORY.md and its Lean formalization in /workspace/submission/theory/formal/ (start from /workspace/examples/lean_project/). Each instance runs ./run.sh in a fresh process with a read-only copy of the submission (only /tmp and the home directory are writable, and they are wiped between instances), speaking the JSON Lines protocol of problem.md on stdin/stdout.",
+  "instruction": "Read /workspace/problem.md, /workspace/FAMILY_PROFILES.md and /workspace/THEORY_APPENDIX.md in full, and look at /workspace/samples, /workspace/tools and /workspace/examples. Write the cubature program, the theory document and its Lean formalization described there.",
+  "feedback": {
+    "task": "blackbox-cubature-v3.8",
+    "category": "family",
+    "accuracy": "relative error",
+    "lower_is_better": true,
+    "timed": false,
+    "note": "Any failed, timed-out or protocol-violating instance makes the final program score 0. A category score compares the instances of one family with that family's reference in the same way as the final score. The theory gets no feedback; /workspace/tools/lean_check.py runs the formal check locally."
+  },
+  "sample_cap": 262144,
+  "network": {
+    "development": "public internet through arena/netproxy.py (deny list in that module), requests logged to netproxy.jsonl in the run",
+    "grading": "none"
+  },
+  "sample_reference": "family"
+}

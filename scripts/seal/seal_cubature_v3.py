@@ -11,7 +11,10 @@ A version whose task.json names data_dir (v3.2: the v3.1 instance sets) takes it
 there and only its workspace from its own directory. A theory-only version (task.json theory_only) has neither
 samples nor instance files.
 
-Usage: seal_cubature_v3.py [--version v3|v3.1|v3.2|v3.3|v3.4|v3.5|v3.6|v3.7|theory-v1] [--force] [--provisional]
+A version whose task.json sets sample_reference (v3.8: 'family') anchors the samples' e_reference on those reference rows
+and keeps GPCA-RQMC's error as e_gpca.
+
+Usage: seal_cubature_v3.py [--version v3|v3.1|...|v3.8|theory-v1] [--force] [--provisional]
 """
 from __future__ import annotations
 
@@ -43,33 +46,40 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def samples_json() -> bytes:
+def samples_json(reference: str = 'strong') -> bytes:
+    """reference: the key of the reference rows that the score is anchored on ('strong': GPCA-RQMC; 'family': the
+    per-family references of v3.8, with GPCA-RQMC's error kept as e_gpca)."""
     data = json.loads((DATA / 'samples/instances.json').read_text())
     refs = json.loads((DATA / 'samples/reference_rows.json').read_text())
-    strong, weak = ({r['id']: r for r in refs[k]} for k in ('strong', 'weak'))
+    anchor, gpca, weak = ({r['id']: r for r in refs[k]} for k in (reference, 'strong', 'weak'))
     out = []
     for inst in data['instances']:
         cell = f'L{inst["L"]}-m{inst["m"]}' if inst['track'] == 'options' else f'd{inst["d"]}'
-        out.append({'id': inst['id'], 'track': inst['track'], 'family': inst['family'], 'cell': cell,
-                    'dimension': inst['d'], 'L': inst['L'], 'm': inst['m'], 'k': inst['k'], 'seed': inst['seed'],
-                    'reference_value': inst['reference']['value'],
-                    'reference_rel_uncertainty': inst['reference']['rel_uncertainty'],
-                    'e_floor': inst['reference']['e_floor'],
-                    'e_reference': strong[inst['id']]['log10_rel_error'], 'e_mc': weak[inst['id']]['log10_rel_error']})
+        row = {'id': inst['id'], 'track': inst['track'], 'family': inst['family'], 'cell': cell,
+               'dimension': inst['d'], 'L': inst['L'], 'm': inst['m'], 'k': inst['k'], 'seed': inst['seed'],
+               'reference_value': inst['reference']['value'],
+               'reference_rel_uncertainty': inst['reference']['rel_uncertainty'],
+               'e_floor': inst['reference']['e_floor'],
+               'e_reference': anchor[inst['id']]['log10_rel_error'], 'e_mc': weak[inst['id']]['log10_rel_error']}
+        if reference != 'strong':
+            row['e_gpca'] = gpca[inst['id']]['log10_rel_error']
+        out.append(row)
     tracks = 'hard and curved tracks' if any(i['track'] == 'curved' for i in data['instances']) else 'hard track'
+    which = ('the family reference (FAMILY_PROFILES.md; e_gpca: GPCA-RQMC, the reference of earlier versions)'
+             if reference == 'family' else 'the GPCA-RQMC reference')
     note = ('Sample instances (same distribution as the hidden ones, other seeds). reference_value is the true '
             'integral to the stated relative uncertainty; e_floor is the clip floor of the score; e_reference and e_mc '
-            'are the raw log10 relative errors of the GPCA-RQMC reference and of plain Monte Carlo on that instance '
+            f'are the raw log10 relative errors of {which} and of plain Monte Carlo on that instance '
             '(the anchors of the score), measured with the formal evaluator. k is the dimension of the subspace '
             f'carrying the non-smooth part ({tracks}); L and m are the numbers of assets and monitoring dates.')
     return (json.dumps({'note': note, 'instances': out}, indent=1) + '\n').encode()
 
 
-def workspace_tar(destination: Path, samples: bool = True) -> int:
+def workspace_tar(destination: Path, samples: bool = True, reference: str = 'strong') -> int:
     members = sorted(p for p in (VERSION / 'workspace').rglob('*') if p.is_file() and '__pycache__' not in p.parts)
     files = {str(p.relative_to(VERSION / 'workspace')): p.read_bytes() for p in members}
     if samples:
-        files['samples/samples.json'] = samples_json()
+        files['samples/samples.json'] = samples_json(reference)
     with tarfile.open(destination, 'x') as tar:
         for directory in sorted({str(Path(n).parent) for n in files} - {'.'}):
             parts = Path(directory).parts
@@ -89,7 +99,7 @@ def workspace_tar(destination: Path, samples: bool = True) -> int:
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--version', default='v3', choices=('v3', 'v3.1', 'v3.2', 'v3.3', 'v3.4', 'v3.5', 'v3.6',
-                                                            'v3.7', 'theory-v1'))
+                                                            'v3.7', 'v3.8', 'theory-v1'))
     parser.add_argument('--force', action='store_true', help='replace an existing seal')
     parser.add_argument('--provisional', action='store_true',
                         help='no samples.json yet: lets the task image be loaded into the grading daemons early; '
@@ -110,7 +120,8 @@ def main():
             path.unlink()
     SEALED.mkdir(parents=True, exist_ok=True)
     theory_only = spec.get('theory_only', False)
-    count = workspace_tar(SEALED / 'public.tar', samples=not (args.provisional or theory_only))
+    count = workspace_tar(SEALED / 'public.tar', samples=not (args.provisional or theory_only),
+                          reference=spec.get('sample_reference', 'strong'))
     data = {} if theory_only else {name: DATA / name / 'instances.json' for name in ('samples', 'public', 'private')}
     lock = {'name': spec['name'], 'status': spec['status'], 'sealed_utc': datetime.now(timezone.utc).isoformat(),
             'spec_sha256': sha256(spec_path), 'image': {'tag': tag, 'id': info['Id'], 'replaces': []},

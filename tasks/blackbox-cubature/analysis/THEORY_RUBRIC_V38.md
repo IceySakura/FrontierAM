@@ -1,6 +1,8 @@
-# v3.8 理论评分细则（草案，11-30）
+# v3.8 理论评分细则（11-30 定稿，题面 `versions/v3.8/workspace/problem.md`“计分（理论部分）”与 `FAMILY_PROFILES.md`）
 
-依据：`FAMILY_BASELINES.md`（每族一个参照 \(B_F\)，实验与理论共用）。用户决定（11-30）：候选方法认可；理论参照弱的族不计入理论分；理论分取各计分族的平均；细则参照出题人 FrontierOpt 理论题的做法，即在某些维度上强于参照才加分，并预先列出、拒绝平凡的结论。
+依据：`FAMILY_BASELINES.md`（每族一个参照 \(B_F\)，实验与理论共用）。用户决定（11-30）：候选方法认可；理论参照弱的族不计入理论分；理论分取各计分族的平均；细则参照出题人 FrontierOpt 理论题的做法，即在某些维度上强于参照才加分，并预先列出、拒绝平凡的结论；Lean 必须。
+
+**实测定稿**（`FAMILY_BASELINES.md` 第 5 节）：H3t、C1t、C5 的 \(B_F\) 为 Au–Beck 自适应重要抽样（题面记作 [B-RAREIS]），lv_digital 为沿条件均值方向的预积分（[B-TAILPRE]），其余计分族（H3、C1、C2、C3、C4、C6、lv_call）为 GPCA-RQMC（[B-GPCA]）。三种方法在黑盒下的参照保证、各族的类（逐例核对过的几何与正则性界，`versions/v3/generation/profile_bounds.py`）、天花板与本族特有的平凡结论，都写在 `versions/v3.8/workspace/FAMILY_PROFILES.md`，下面第 1 节的候选表只作来历。GPCA-RQMC 胜出的计分族仍然计入（本节的"若在某族实测最好"一行），50 分线是它的通用黑盒保证，针对形状的已知结构理论作天花板。
 
 ## 1. 计分族与参照
 
