@@ -1,0 +1,58 @@
+{
+ "drop": [
+  "chebyshev",
+  "expokit",
+  "slepc"
+ ],
+ "store": "var/stores/store-v63",
+ "members": {
+  "lanczos-phi": "suite-exponential-v3-20261130T104200Z-66e615",
+  "chebyshev-r2": "suite-exponential-v3-20261130T105223Z-9b8650",
+  "expokit-r2": "suite-exponential-v3-20261130T110353Z-0dea3a",
+  "slepc-r2": "suite-exponential-v3-20261130T112032Z-cb2b2f"
+ },
+ "measured": {
+  "lanczos-phi": {
+   "suite": "suite-exponential-v3-20261130T104200Z-66e615",
+   "submission": "exponential-v3-20261130T104158Z-641c92",
+   "status": "ok",
+   "cases": 74,
+   "valid_cases": 74,
+   "missing_shards": []
+  },
+  "chebyshev-r2": {
+   "suite": "suite-exponential-v3-20261130T105223Z-9b8650",
+   "submission": "exponential-v3-20261130T105223Z-fe3306",
+   "status": "ok",
+   "cases": 74,
+   "valid_cases": 74,
+   "missing_shards": []
+  },
+  "expokit-r2": {
+   "suite": "suite-exponential-v3-20261130T110353Z-0dea3a",
+   "submission": "exponential-v3-20261130T110352Z-efc8b8",
+   "status": "ok",
+   "cases": 74,
+   "valid_cases": 71,
+   "missing_shards": []
+  },
+  "slepc-r2": {
+   "suite": "suite-exponential-v3-20261130T112032Z-cb2b2f",
+   "submission": "exponential-v3-20261130T112032Z-2c56e1",
+   "status": "ok",
+   "cases": 74,
+   "valid_cases": 64,
+   "missing_shards": []
+  },
+  "exputils-r2": {
+   "suite": "suite-exponential-v3-20261130T114935Z-fb2419",
+   "submission": "exponential-v3-20261130T114927Z-46df0b",
+   "status": "infrastructure_failure",
+   "cases": 66,
+   "valid_cases": 20,
+   "missing_shards": [],
+   "excluded": "private measurement failed for infrastructure reasons (38 docker teardown timeouts, one shard evaluator exit 1); the r1 measurement of exputils is kept"
+  }
+ },
+ "note": "kiops, expmv, scipy and exputils keep their r1 measurement (suite-exponential-v2-20261109T032227Z-c09381)"
+}

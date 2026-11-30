@@ -9,7 +9,7 @@
 | `chebyshev-r2` | 重调 | Tal-Ezer & Kosloff 1984；Bergamaschi & Vianello 2000；Higham 2008。两项级数分别定阶数、安全系数 8 → 12（r1 在 `control_diagonal` 上误差为容差的 0.1021 倍，超出 0.1 余量）、去掉每个请求开头一次多余的 SpMV |
 | `expokit-r2` | 重调 | Sidje 1998。上游 `expokit.f` 不变；改链接系统 OpenBLAS/LAPACK（作者 README 记载的构建方式），Krylov 维数 m 按刚性 \(t\|L\|_\infty\) 与精度档取值，容差倍数按精度档放宽 |
 | `slepc-r2` | 重调 | Hernandez, Roman & Vidal 2005；SLEPc 3.26 MFN。只把容差倍数 0.001 → 10 |
-| `exputils-r2` | 重调 | Niesen & Wright 2012；ExponentialUtilities.jl 1.37.1。Krylov 维数按规模、刚性与精度档取值；容差倍数不变 |
+| `exputils-r2` | 重调（未入组） | Niesen & Wright 2012；ExponentialUtilities.jl 1.37.1。Krylov 维数按规模、刚性与精度档取值；容差倍数不变。私有实测因基础设施故障作废，参照组沿用 r1 的 ExponentialUtilities.jl 测量 |
 | `lanczos-phi` | **新成员** | 自适应对称 Lanczos（Saad 1992；Druskin & Knizhnerman 1995；Hochbruck & Lubich 1997），Wang & Ye 2017 积分型后验误差控制，Higham 2008 的 \(\varphi_1\) 无相消计算；维数到内存上限时按半群性质分段推进。C99 从零编写 |
 | `kiops`、`expmv`、`scipy` | 不变（r1） | 见 `NOT_RETUNED.md` |
 
@@ -39,4 +39,4 @@ agent 只在隔离目录 `/data/workspace/exp-r2-agent/` 工作：其中只有�
 
 ## 私有集标定
 
-（实测后补记：重调与新增的 5 个成员在私有 74 例上按正式评分各测 3 次；`kiops`、`expmv`、`scipy` 沿用 r1 的 11-09 实测。每例参考时间取 8 个成员中 3 次都合格的最快者，各格按已存的逐例用时重算。）
+重调与新增的成员在私有 74 例上按正式候选评分各测 3 次（`private-measurement.json`；`scripts/grade/exp-panel-r2-private.py`）。`exputils-r2` 的测量因基础设施故障作废（74 例中 38 例容器清理超时、一个分片评测器异常退出），ExponentialUtilities.jl 与 KIOPS、expmv、SciPy 一样沿用 r1 的 11-09 实测。每例参考时间取 8 个成员中 3 次都合格的最快者；逐例最快：{'kiops': 0, 'expmv': 0, 'scipy': 0, 'exputils': 0, 'lanczos-phi': 55, 'chebyshev-r2': 17, 'expokit-r2': 2, 'slepc-r2': 0}。30 个 v6.3 格按已存的逐例用时重算（`scripts/rounds/exp-panel-r2-rescore.py`，记录 `var/stores/store/reruns/exp-panel-r2-rescore.jsonl`），旧分数留档 `score.panel-r1.json`。此后 `exp2-suite-score.py` 对 exponential-v3 默认使用 r2；迭代测试的公开反馈仍按 r1 参照组（与此前所有尝试一致）。
