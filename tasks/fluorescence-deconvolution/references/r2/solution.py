@@ -1,8 +1,8 @@
 """fluorescence-deconvolution reference r2: Richardson-Lucy (Richardson 1972; Lucy 1974) with the sensitivity correction
 A^T 1 and zero-boundary linear convolution (as the maintainer references), optional heavy-ball momentum or Biggs-Andrews
 (1997) vector extrapolation, and optional total-variation regularisation (Dey et al. 2006) and l1 sparsity; or the same
-TV + l1 model solved by the Chambolle-Pock (2011) primal-dual algorithm with a Poisson KL or least-squares data term,
-and l1 sparsity
+TV + l1 model solved by the Chambolle-Pock (2011) primal-dual algorithm with a Poisson KL or least-squares data term;
+or DeconvolutionLab2's classics (Sage et al. 2017): regularised inverse filter, ICTM, projected Landweber
 (the Poisson sparse-reconstruction family of Harmany, Marcia and Willett 2012), numpy only, a fixed number
 of iterations. Parameters: the FD_* environment variables during the selection sweep (SELECTION.md); the defaults are
 the frozen configuration (CALIBRATION.md).
@@ -20,7 +20,8 @@ BETA = float(os.environ.get('FD_BETA', '0.4'))             # momentum coefficien
 TV = float(os.environ.get('FD_TV', '0'))                   # fixed TV weight
 TV_C = float(os.environ.get('FD_TV_C', '0'))               # TV weight = TV_C x noise estimate (used when > 0)
 L1_C = float(os.environ.get('FD_L1_C', '0'))               # l1 weight = L1_C x noise estimate (sparsity, SPIRAL-type)
-METHOD = os.environ.get('FD_METHOD', 'rl')                 # rl (multiplicative updates) | pd (Chambolle-Pock)
+METHOD = os.environ.get('FD_METHOD', 'rl')                 # rl | pd (Chambolle-Pock) | rif | ictm | landweber
+LAMBDA = float(os.environ.get('FD_LAMBDA', '0'))           # rif / ictm regularisation weight
 DATA = os.environ.get('FD_DATA', 'kl')                     # pd data term: kl (Poisson) | ls (least squares)
 EPS = 1e-7
 
@@ -90,6 +91,37 @@ def primal_dual(observed, forward, adjoint, iterations, tv, l1, data):
     return x
 
 
+def regularised_inverse(observed: np.ndarray, psf: np.ndarray, weight: float) -> np.ndarray:
+    """Regularised inverse filter (Tikhonov with a Laplacian, periodic FFT on the image grid; DeconvolutionLab2's RIF)."""
+    kernel = np.zeros(observed.shape)
+    kernel[tuple(slice(0, k) for k in psf.shape)] = psf
+    kernel = np.roll(kernel, tuple(-(k // 2) for k in psf.shape), axis=(0, 1, 2))
+    lap = np.zeros(observed.shape)
+    lap[0, 0, 0] = 6.0
+    for axis in range(3):
+        for sign in (1, -1):
+            idx = [0, 0, 0]
+            idx[axis] = sign % observed.shape[axis]
+            lap[tuple(idx)] = -1.0
+    H = np.fft.rfftn(kernel, axes=(0, 1, 2))
+    L = np.fft.rfftn(lap, axes=(0, 1, 2))
+    B = np.fft.rfftn(observed, axes=(0, 1, 2))
+    x = np.fft.irfftn(np.conj(H) * B / (np.abs(H) ** 2 + weight * np.abs(L) ** 2 + 1e-12), observed.shape, axes=(0, 1, 2))
+    return np.maximum(x, 0.0)
+
+
+def tikhonov_miller(observed, forward, adjoint, iterations, weight):
+    """Iterative constrained Tikhonov-Miller (projected gradient on 0.5|Ax-b|^2 + 0.5 weight |grad x|^2, x >= 0)."""
+    step = 1.0 / (1.0 + 12.0 * weight)
+    x = np.maximum(observed.copy(), 0.0)
+    for _ in range(iterations):
+        g = adjoint(forward(x) - observed)
+        if weight > 0:
+            g = g - weight * divergence(gradient(x))
+        x = np.maximum(x - step * g, 0.0)
+    return x
+
+
 def main(input_path: str, output_path: str) -> None:
     with np.load(input_path, allow_pickle=False) as data:
         observed = np.asarray(data['observed'], dtype=np.float64)
@@ -114,6 +146,13 @@ def main(input_path: str, output_path: str) -> None:
     sigma = noise_level(observed)
     weight = TV_C * sigma if TV_C > 0 else TV
     l1 = L1_C * sigma
+    if METHOD in ('rif', 'ictm', 'landweber'):
+        if METHOD == 'rif':
+            estimate = regularised_inverse(observed, psf, LAMBDA)
+        else:
+            estimate = tikhonov_miller(observed, forward, adjoint, K, LAMBDA if METHOD == 'ictm' else 0.0)
+        np.save(output_path, np.nan_to_num(estimate, nan=0.0, posinf=0.0).astype(np.float32))
+        return
     if METHOD == 'pd':
         estimate = primal_dual(observed, forward, adjoint, K, weight, l1, DATA)
         np.save(output_path, np.nan_to_num(estimate, nan=0.0, posinf=0.0).astype(np.float32))
