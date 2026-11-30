@@ -57,8 +57,11 @@ def main():
     parser.add_argument('--candidate', required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--task', default='exponential-v2', help='exponential-v3 validates with the v6.3 limits')
-    parser.add_argument('--extra-panel', action='append', default=[], metavar='STORE:SUITE',
-                        help='another panel measurement (e.g. one added member) joining the virtual best')
+    parser.add_argument('--extra-panel', action='append', default=[], metavar='STORE:SUITE[:NAME]',
+                        help='another panel measurement (e.g. one added member) joining the virtual best; NAME '
+                             'names a member measured as a submission (its candidate part)')
+    parser.add_argument('--drop-member', action='append', default=[], metavar='NAME',
+                        help='a panel member replaced by its re-tuned version (panel r2, 2026-11-30)')
     parser.add_argument('--per-case', action='store_true', help='per-case scores (see above) instead of all-or-nothing')
     parser.add_argument('--recheck', action='append', default=[], metavar='SUITE',
                         help='a quiet re-measurement of some candidate cases (scripts/grade/exp-cpu-recheck.py); '
@@ -68,9 +71,12 @@ def main():
     task = TASKS[args.task]
     cases = task.cases()
     panel = {'kind': 'panel', 'parts': merged_parts(args.panel_store or args.store, args.panel, args.out)}
+    for member in args.drop_member:
+        panel['parts'].pop(member)
     for extra in args.extra_panel:
-        store, suite = extra.split(':', 1)
-        panel['parts'].update(merged_parts(Path(store), suite, args.out))
+        store, suite, *name = extra.split(':')
+        parts = merged_parts(Path(store), suite, args.out)
+        panel['parts'].update({name[0]: parts['candidate']} if name else parts)
     candidate = merged_parts(args.store, args.candidate, args.out)['candidate']
     rechecked = {}
     for suite in args.recheck:
@@ -79,6 +85,8 @@ def main():
     ok, reason = task.baseline_ok(panel)
     reference, winners, uncovered = task.virtual_best(panel)
     result = {'panel_suite': args.panel, 'candidate_suite': args.candidate, 'panel_ok': ok, 'panel_reason': reason,
+              **({'panel_extra': args.extra_panel, 'panel_dropped': args.drop_member}
+                 if args.extra_panel or args.drop_member else {}),
               'uncovered_cases': uncovered,
               'member_valid_cases': {m: sum(a['valid'] for a in p['aggregates'].values())
                                      for m, p in panel['parts'].items()},

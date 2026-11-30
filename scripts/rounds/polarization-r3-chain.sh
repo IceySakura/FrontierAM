@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# polarization-demosaicking r3 (references/r3): once no development lease is held, the public constraint check (21 scenes
-# x 3, wall <= 0.8 s), then the private calibration against bilinear (dev_idle), rescoring and the feedback anchors.
+# polarization-demosaicking r3 (references/r3): the public constraint check (21 scenes x 3, wall <= 0.8 s) and the
+# private calibration against bilinear, both with no other grading or development running (quiet; rule revision of
+# 11-30: the dev_idle check ran beside a saturated grade pool), then rescoring and the feedback anchors.
 # Stops, and leaves the r2 reference active, on any failed check. Log: var/stores/store/reruns/polarization-r3.log
 set -uo pipefail
 cd "$(dirname "$0")/../.."
@@ -9,8 +10,19 @@ LOG=var/stores/store/reruns/polarization-r3.log
 say() { echo "{\"time\": \"$(date +%FT%T)\", $1}" >> $LOG; }
 IMG=$(python3 -c "import json; print(json.load(open('.runtime-ops/polarization-demosaicking-v3/lock.json'))['image']['id'])")
 cp tasks/polarization-demosaicking/references/r3/source/solution.py /tmp/pol-r3/solution.py
-say '"event": "waiting_for_dev_idle"'
-nexus/.venv/bin/python scripts/ops/with_lease.py --kind grade --memory-gib 3 --isolation dev_idle --timeout 172800 \
+# after the conic r2 grid and the exponential panel r2 measurement, which a quiet lease would otherwise hold back
+until grep -q "grid done" var/stores/store/reruns/conic-r2-sweep.log 2>/dev/null && python3 -c "import json, sys; \
+r = json.load(open('var/stores/store/reruns/exp-panel-r2.json')); sys.exit(0 if len(r) == 5 and all(v.get('done') for v in r.values()) else 1)" \
+    2>/dev/null; do sleep 300; done
+python3 - <<'PY'
+import json
+rows = open('/tmp/pol-r3/results.jsonl').read().splitlines()
+first = [l for l in rows if '"tag": "check"' in l]
+open('tasks/polarization-demosaicking/references/r3/data/check-dev-idle-20261130.jsonl', 'w').write(''.join(l + '\n' for l in first))
+open('/tmp/pol-r3/results.jsonl', 'w').write(''.join(l + '\n' for l in rows if l not in first))
+PY
+say '"event": "waiting_for_quiet"'
+nexus/.venv/bin/python scripts/ops/with_lease.py --kind grade --memory-gib 3 --isolation quiet --timeout 172800 \
     --label "polarization r3 constraint check" -- bash -c "docker run --rm --network none --cpuset-cpus \"\$LEASE_CPUSET\" \
     -v /tmp/pol-r3:/work --entrypoint python3 $IMG /work/descent.py check '{}'" >> $LOG 2>&1
 python3 - <<'PY' || { say '"event": "constraint_check_failed"'; exit 1; }
@@ -28,7 +40,7 @@ p = 'tasks/polarization-demosaicking/versions/v3/task.json'
 t = json.load(open(p)); t['references']['strong'] = 'repo:tasks/polarization-demosaicking/references/r3/source'
 open(p, 'w').write(json.dumps(t, indent=2, ensure_ascii=False) + '\n')
 PY
-nexus/.venv/bin/python scripts/grade/baseline-dev-idle.py --store var/stores/store-v63 polarization-demosaicking-v3 >> $LOG 2>&1
+nexus/.venv/bin/python scripts/grade/baseline-dev-idle.py --store var/stores/store-v63 --isolation quiet polarization-demosaicking-v3 >> $LOG 2>&1
 NEW=$(cat var/stores/store-v63/baselines/polarization-demosaicking-v3/ACTIVE)
 python3 - "$NEW" <<'PY' || { say '"event": "calibration_failed"'; echo "$OLD" > var/stores/store-v63/baselines/polarization-demosaicking-v3/ACTIVE; git checkout tasks/polarization-demosaicking/versions/v3/task.json; exit 1; }
 import json, sys
