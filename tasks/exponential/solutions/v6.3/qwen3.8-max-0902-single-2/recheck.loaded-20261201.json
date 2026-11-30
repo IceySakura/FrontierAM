@@ -1,0 +1,30 @@
+{
+ "candidate": "suite-exponential-v3-20261115T191404Z-7daa8d",
+ "cases": [
+  "syn_diffusion3d_p10_k1",
+  "syn_diffusion3d_p10_k16",
+  "syn_diffusion3d_p4_k1",
+  "syn_diffusion3d_p4_k16",
+  "syn_diffusion3d_p7_k16",
+  "syn_geometric_p10_k1",
+  "syn_geometric_p10_k16",
+  "syn_geometric_p4_k1",
+  "syn_geometric_p4_k16",
+  "syn_geometric_p7_k16"
+ ],
+ "quiet_probe": 1.1,
+ "tries": [
+  {
+   "suite": "suite-exponential-v3-20261130T170230Z-578d0e",
+   "max_probe": 1.56
+  },
+  {
+   "suite": "suite-exponential-v3-20261130T172903Z-bab978",
+   "max_probe": 1.521
+  },
+  {
+   "suite": "suite-exponential-v3-20261130T175520Z-b48c0d",
+   "max_probe": 1.381
+  }
+ ]
+}
