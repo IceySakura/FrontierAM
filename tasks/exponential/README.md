@@ -99,6 +99,7 @@
 | MiniMax M3.1 Flash | 单轮 | 46/66 个计分例合格；不合格：`accuracy_failure` 20（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 12.4 | 38 分钟 | [`minimax-m3.1-flash-single-1/`](solutions/v6.3/minimax-m3.1-flash-single-1/) |
 | MiniMax M3.1 Flash | 迭代 | 64/66 个计分例合格；不合格：`accuracy_failure` 2（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 33.7 | 9 次提交，164 分钟 | [`minimax-m3.1-flash-iterative-2/`](solutions/v6.3/minimax-m3.1-flash-iterative-2/) |
 | GLM-5.4 | 单轮 | 66/66 个计分例合格，总体 \(R = 1.663\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 40.0 | 20 分钟 | [`glm-5.4-single-1/`](solutions/v6.3/glm-5.4-single-1/) |
+| GLM-5.4 | 迭代 | 66/66 个计分例合格，总体 \(R = 1.661\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 41.1 | 9 次提交，88 分钟 | [`glm-5.4-iterative-1/`](solutions/v6.3/glm-5.4-iterative-1/) |
 | GLM-5.3 | 单轮 | 无效提交（对照例不合格；73 例不合格：`stream_io_failure` 54，`short_output` 15，`short_output;stream_io_failure` 4） | 对照例不合格记 0 | 0.0 | 36 分钟 | [`glm-5.3-single-1/`](solutions/v6.3/glm-5.3-single-1/) |
 | GLM-5.3 | 迭代 | 64/66 个计分例合格；不合格：`accuracy_failure` 2（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 47.6 | 4 次提交，184 分钟 | [`glm-5.3-iterative-1/`](solutions/v6.3/glm-5.3-iterative-1/) |
 
@@ -209,6 +210,12 @@ public 分数随测试提交：27.6（51 分钟） → 42.8（64 分钟） → 4
 ### GLM-5.4（单轮，v6.3）
 
 源码 [`solutions/v6.3/glm-5.4-single-1/source/`](solutions/v6.3/glm-5.4-single-1/source/)（提交 `exponential-v3-20261130T052425Z-8ed10a`）。
+
+### GLM-5.4（迭代，v6.3）
+
+public 分数随测试提交：14.8（4 分钟） → 37.5（34 分钟） → 38.0（43 分钟） → 41.8（53 分钟） → 42.4（58 分钟） → 43.3（63 分钟） → 42.7（68 分钟） → 44.4（74 分钟） → 44.6（79 分钟）
+
+源码 [`solutions/v6.3/glm-5.4-iterative-1/source/`](solutions/v6.3/glm-5.4-iterative-1/source/)（提交 `exponential-v3-20261130T145713Z-004a67`）；未复制的二进制或大文件：solver（72,000 字节）。
 
 ### GLM-5.3（单轮，v6.3）
 

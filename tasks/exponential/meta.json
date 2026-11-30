@@ -226,6 +226,18 @@
           "notes_md": ""
         },
         {
+          "model": "glm-5.4",
+          "protocol": "v6.3",
+          "setting": "迭代",
+          "attempt": 1,
+          "submission": "exponential-v3-20261130T145713Z-004a67",
+          "store": "var/stores/store-v63",
+          "raw": "66/66 个计分例合格，总体 \\(R = 1.661\\)（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
+          "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
+          "score": 41.081,
+          "notes_md": ""
+        },
+        {
           "model": "glm-5.3",
           "protocol": "v6.3",
           "setting": "单轮",
