@@ -332,7 +332,7 @@ def cell(task: str, score: dict) -> tuple[str, str]:
         if candidate.get('status') == 'submission_failure':
             return f'无效提交（{candidate.get("reason") or "有用例失败"}）', '任一用例无效、缺失、超时或失败记 0'
         return (f'损失 \\(E = {raw:.6g}\\)，{candidate.get("cases")} 例，单例最长 {candidate.get("max_wall_s") or 0:.1f} 秒'
-                f'（一阶 Richardson：\\(U = {anchors["weak"]:.6g}\\)，GRE：\\(W = {anchors["strong"]:.6g}\\)）', LINEAR)
+                f'（一阶 Richardson：\\(U = {anchors["weak"]:.6g}\\)，GRE 参照 r2（只保留两个光滑核）：\\(W = {anchors["strong"]:.6g}\\)）', LINEAR)
     if family == 'fluorescence-deconvolution':
         anchors = baseline_anchors(task)
         if raw is None:
