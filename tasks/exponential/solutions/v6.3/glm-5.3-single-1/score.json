@@ -2,16 +2,28 @@
   "panel_suite": "suite-exponential-v2-20261109T032227Z-c09381",
   "candidate_suite": "suite-exponential-v3-20261128T152015Z-6f4417",
   "panel_ok": true,
-  "panel_reason": "virtual best covers all 74 cases; wins per member {'expokit': 9, 'kiops': 0, 'expmv': 0, 'scipy': 0, 'chebyshev': 60, 'slepc': 4, 'exputils': 1}",
+  "panel_reason": "virtual best covers all 74 cases; wins per member {'kiops': 0, 'expmv': 0, 'scipy': 0, 'exputils': 0, 'lanczos-phi': 55, 'chebyshev-r2': 17, 'expokit-r2': 2, 'slepc-r2': 0}",
+  "panel_extra": [
+    "/data/workspace/FrontierAM/var/stores/store-v63:suite-exponential-v3-20261130T104200Z-66e615:lanczos-phi",
+    "/data/workspace/FrontierAM/var/stores/store-v63:suite-exponential-v3-20261130T105223Z-9b8650:chebyshev-r2",
+    "/data/workspace/FrontierAM/var/stores/store-v63:suite-exponential-v3-20261130T110353Z-0dea3a:expokit-r2",
+    "/data/workspace/FrontierAM/var/stores/store-v63:suite-exponential-v3-20261130T112032Z-cb2b2f:slepc-r2"
+  ],
+  "panel_dropped": [
+    "chebyshev",
+    "expokit",
+    "slepc"
+  ],
   "uncovered_cases": [],
   "member_valid_cases": {
-    "expokit": 71,
     "kiops": 71,
     "expmv": 57,
     "scipy": 63,
-    "chebyshev": 72,
-    "slepc": 68,
-    "exputils": 58
+    "exputils": 58,
+    "lanczos-phi": 74,
+    "chebyshev-r2": 74,
+    "expokit-r2": 71,
+    "slepc-r2": 64
   },
   "status": "invalid_submission",
   "score": 0.0,
@@ -92,80 +104,80 @@
     "control_b1_zero": "short_output"
   },
   "winners": {
-    "standard_DIMACS10_fe_ocean_p4_k1": "chebyshev",
-    "standard_DIMACS10_fe_ocean_p4_k16": "chebyshev",
-    "standard_DIMACS10_fe_ocean_p7_k1": "chebyshev",
-    "standard_DIMACS10_fe_ocean_p7_k16": "chebyshev",
-    "standard_DIMACS10_fe_ocean_p10_k1": "chebyshev",
-    "standard_DIMACS10_fe_ocean_p10_k16": "chebyshev",
-    "standard_DIMACS10_road_usa_p4_k1": "chebyshev",
-    "standard_DIMACS10_road_usa_p4_k16": "chebyshev",
-    "standard_DIMACS10_road_usa_p7_k1": "chebyshev",
-    "standard_DIMACS10_road_usa_p7_k16": "chebyshev",
-    "standard_DIMACS10_road_usa_p10_k1": "chebyshev",
-    "standard_DIMACS10_road_usa_p10_k16": "chebyshev",
-    "standard_SNAP_cit-HepPh_p4_k1": "chebyshev",
-    "standard_SNAP_cit-HepPh_p4_k16": "expokit",
-    "standard_SNAP_cit-HepPh_p7_k1": "chebyshev",
-    "standard_SNAP_cit-HepPh_p7_k16": "chebyshev",
-    "standard_SNAP_cit-HepPh_p10_k1": "expokit",
-    "standard_SNAP_cit-HepPh_p10_k16": "chebyshev",
-    "standard_SNAP_email-Enron_p4_k1": "chebyshev",
-    "standard_SNAP_email-Enron_p4_k16": "chebyshev",
-    "standard_SNAP_email-Enron_p7_k1": "chebyshev",
-    "standard_SNAP_email-Enron_p7_k16": "exputils",
-    "standard_SNAP_email-Enron_p10_k1": "expokit",
-    "standard_SNAP_email-Enron_p10_k16": "chebyshev",
-    "standard_Schmid_thermal1_p4_k1": "chebyshev",
-    "standard_Schmid_thermal1_p4_k16": "expokit",
-    "standard_Schmid_thermal1_p7_k1": "expokit",
-    "standard_Schmid_thermal1_p7_k16": "expokit",
-    "standard_Schmid_thermal1_p10_k1": "chebyshev",
-    "standard_Schmid_thermal1_p10_k16": "chebyshev",
-    "syn_diffusion2d_p4_k1": "chebyshev",
-    "syn_diffusion2d_p4_k16": "chebyshev",
-    "syn_diffusion2d_p7_k1": "chebyshev",
-    "syn_diffusion2d_p7_k16": "chebyshev",
-    "syn_diffusion2d_p10_k1": "chebyshev",
-    "syn_diffusion2d_p10_k16": "chebyshev",
-    "syn_diffusion3d_p4_k1": "expokit",
-    "syn_diffusion3d_p4_k16": "chebyshev",
-    "syn_diffusion3d_p7_k1": "chebyshev",
-    "syn_diffusion3d_p7_k16": "chebyshev",
-    "syn_diffusion3d_p10_k1": "chebyshev",
-    "syn_diffusion3d_p10_k16": "chebyshev",
-    "syn_geometric_p4_k1": "chebyshev",
-    "syn_geometric_p4_k16": "chebyshev",
-    "syn_geometric_p7_k1": "chebyshev",
-    "syn_geometric_p7_k16": "chebyshev",
-    "syn_geometric_p10_k1": "chebyshev",
-    "syn_geometric_p10_k16": "chebyshev",
-    "syn_heavytail_p4_k1": "chebyshev",
-    "syn_heavytail_p4_k16": "chebyshev",
-    "syn_heavytail_p7_k1": "chebyshev",
-    "syn_heavytail_p7_k16": "chebyshev",
-    "syn_heavytail_p10_k1": "chebyshev",
-    "syn_heavytail_p10_k16": "chebyshev",
-    "syn_logspectrum_p4_k1": "chebyshev",
-    "syn_logspectrum_p4_k16": "chebyshev",
-    "syn_logspectrum_p7_k1": "chebyshev",
-    "syn_logspectrum_p7_k16": "chebyshev",
-    "syn_logspectrum_p10_k1": "chebyshev",
-    "syn_logspectrum_p10_k16": "chebyshev",
-    "syn_signed_p4_k1": "chebyshev",
-    "syn_signed_p4_k16": "chebyshev",
-    "syn_signed_p7_k1": "chebyshev",
-    "syn_signed_p7_k16": "chebyshev",
-    "syn_signed_p10_k1": "expokit",
-    "syn_signed_p10_k16": "chebyshev",
-    "control_zero": "chebyshev",
-    "control_time_zero": "slepc",
-    "control_diagonal": "expokit",
-    "control_positive_offdiag": "slepc",
-    "control_reuse": "chebyshev",
-    "control_scalar_stiff": "chebyshev",
-    "control_b0_zero": "slepc",
-    "control_b1_zero": "slepc"
+    "standard_DIMACS10_fe_ocean_p4_k1": "chebyshev-r2",
+    "standard_DIMACS10_fe_ocean_p4_k16": "chebyshev-r2",
+    "standard_DIMACS10_fe_ocean_p7_k1": "lanczos-phi",
+    "standard_DIMACS10_fe_ocean_p7_k16": "lanczos-phi",
+    "standard_DIMACS10_fe_ocean_p10_k1": "lanczos-phi",
+    "standard_DIMACS10_fe_ocean_p10_k16": "chebyshev-r2",
+    "standard_DIMACS10_road_usa_p4_k1": "lanczos-phi",
+    "standard_DIMACS10_road_usa_p4_k16": "lanczos-phi",
+    "standard_DIMACS10_road_usa_p7_k1": "chebyshev-r2",
+    "standard_DIMACS10_road_usa_p7_k16": "lanczos-phi",
+    "standard_DIMACS10_road_usa_p10_k1": "lanczos-phi",
+    "standard_DIMACS10_road_usa_p10_k16": "lanczos-phi",
+    "standard_SNAP_cit-HepPh_p4_k1": "chebyshev-r2",
+    "standard_SNAP_cit-HepPh_p4_k16": "lanczos-phi",
+    "standard_SNAP_cit-HepPh_p7_k1": "lanczos-phi",
+    "standard_SNAP_cit-HepPh_p7_k16": "lanczos-phi",
+    "standard_SNAP_cit-HepPh_p10_k1": "lanczos-phi",
+    "standard_SNAP_cit-HepPh_p10_k16": "lanczos-phi",
+    "standard_SNAP_email-Enron_p4_k1": "chebyshev-r2",
+    "standard_SNAP_email-Enron_p4_k16": "lanczos-phi",
+    "standard_SNAP_email-Enron_p7_k1": "lanczos-phi",
+    "standard_SNAP_email-Enron_p7_k16": "lanczos-phi",
+    "standard_SNAP_email-Enron_p10_k1": "lanczos-phi",
+    "standard_SNAP_email-Enron_p10_k16": "lanczos-phi",
+    "standard_Schmid_thermal1_p4_k1": "lanczos-phi",
+    "standard_Schmid_thermal1_p4_k16": "lanczos-phi",
+    "standard_Schmid_thermal1_p7_k1": "lanczos-phi",
+    "standard_Schmid_thermal1_p7_k16": "lanczos-phi",
+    "standard_Schmid_thermal1_p10_k1": "expokit-r2",
+    "standard_Schmid_thermal1_p10_k16": "lanczos-phi",
+    "syn_diffusion2d_p4_k1": "lanczos-phi",
+    "syn_diffusion2d_p4_k16": "lanczos-phi",
+    "syn_diffusion2d_p7_k1": "lanczos-phi",
+    "syn_diffusion2d_p7_k16": "lanczos-phi",
+    "syn_diffusion2d_p10_k1": "lanczos-phi",
+    "syn_diffusion2d_p10_k16": "lanczos-phi",
+    "syn_diffusion3d_p4_k1": "chebyshev-r2",
+    "syn_diffusion3d_p4_k16": "lanczos-phi",
+    "syn_diffusion3d_p7_k1": "chebyshev-r2",
+    "syn_diffusion3d_p7_k16": "lanczos-phi",
+    "syn_diffusion3d_p10_k1": "lanczos-phi",
+    "syn_diffusion3d_p10_k16": "lanczos-phi",
+    "syn_geometric_p4_k1": "lanczos-phi",
+    "syn_geometric_p4_k16": "lanczos-phi",
+    "syn_geometric_p7_k1": "lanczos-phi",
+    "syn_geometric_p7_k16": "lanczos-phi",
+    "syn_geometric_p10_k1": "lanczos-phi",
+    "syn_geometric_p10_k16": "lanczos-phi",
+    "syn_heavytail_p4_k1": "chebyshev-r2",
+    "syn_heavytail_p4_k16": "chebyshev-r2",
+    "syn_heavytail_p7_k1": "lanczos-phi",
+    "syn_heavytail_p7_k16": "lanczos-phi",
+    "syn_heavytail_p10_k1": "lanczos-phi",
+    "syn_heavytail_p10_k16": "lanczos-phi",
+    "syn_logspectrum_p4_k1": "chebyshev-r2",
+    "syn_logspectrum_p4_k16": "lanczos-phi",
+    "syn_logspectrum_p7_k1": "chebyshev-r2",
+    "syn_logspectrum_p7_k16": "chebyshev-r2",
+    "syn_logspectrum_p10_k1": "chebyshev-r2",
+    "syn_logspectrum_p10_k16": "chebyshev-r2",
+    "syn_signed_p4_k1": "chebyshev-r2",
+    "syn_signed_p4_k16": "lanczos-phi",
+    "syn_signed_p7_k1": "chebyshev-r2",
+    "syn_signed_p7_k16": "lanczos-phi",
+    "syn_signed_p10_k1": "lanczos-phi",
+    "syn_signed_p10_k16": "lanczos-phi",
+    "control_zero": "lanczos-phi",
+    "control_time_zero": "lanczos-phi",
+    "control_diagonal": "lanczos-phi",
+    "control_positive_offdiag": "lanczos-phi",
+    "control_reuse": "lanczos-phi",
+    "control_scalar_stiff": "lanczos-phi",
+    "control_b0_zero": "expokit-r2",
+    "control_b1_zero": "lanczos-phi"
   },
   "speed_ratio": null,
   "case_results": {
@@ -177,8 +189,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.04947699495824054,
-      "reference_memory_bytes": 29126656.0
+      "reference_time_seconds": 0.04256710736081004,
+      "reference_memory_bytes": 31141888.0
     },
     "standard_DIMACS10_fe_ocean_p4_k16": {
       "valid": false,
@@ -188,8 +200,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.2418786589987576,
-      "reference_memory_bytes": 29777920.0
+      "reference_time_seconds": 0.21290150983259082,
+      "reference_memory_bytes": 31059968.0
     },
     "standard_DIMACS10_fe_ocean_p7_k1": {
       "valid": false,
@@ -199,8 +211,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.05063373898155987,
-      "reference_memory_bytes": 29241344.0
+      "reference_time_seconds": 0.047018470242619514,
+      "reference_memory_bytes": 34095104.0
     },
     "standard_DIMACS10_fe_ocean_p7_k16": {
       "valid": false,
@@ -210,8 +222,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.25863234198186547,
-      "reference_memory_bytes": 29372416.0
+      "reference_time_seconds": 0.2240749942138791,
+      "reference_memory_bytes": 37281792.0
     },
     "standard_DIMACS10_fe_ocean_p10_k1": {
       "valid": false,
@@ -221,8 +233,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.050238328985869884,
-      "reference_memory_bytes": 29724672.0
+      "reference_time_seconds": 0.04839334497228265,
+      "reference_memory_bytes": 36052992.0
     },
     "standard_DIMACS10_fe_ocean_p10_k16": {
       "valid": false,
@@ -232,8 +244,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.26958997902693227,
-      "reference_memory_bytes": 29462528.0
+      "reference_time_seconds": 0.23440455878153443,
+      "reference_memory_bytes": 30748672.0
     },
     "standard_DIMACS10_road_usa_p4_k1": {
       "valid": false,
@@ -243,8 +255,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.05021252098958939,
-      "reference_memory_bytes": 27402240.0
+      "reference_time_seconds": 0.0396705437451601,
+      "reference_memory_bytes": 34271232.0
     },
     "standard_DIMACS10_road_usa_p4_k16": {
       "valid": false,
@@ -254,8 +266,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.3869162210030481,
-      "reference_memory_bytes": 27291648.0
+      "reference_time_seconds": 0.29386744322255254,
+      "reference_memory_bytes": 40935424.0
     },
     "standard_DIMACS10_road_usa_p7_k1": {
       "valid": false,
@@ -265,8 +277,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.05012312502367422,
-      "reference_memory_bytes": 27336704.0
+      "reference_time_seconds": 0.04073931509628892,
+      "reference_memory_bytes": 28549120.0
     },
     "standard_DIMACS10_road_usa_p7_k16": {
       "valid": false,
@@ -276,8 +288,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.4371982039883733,
-      "reference_memory_bytes": 27770880.0
+      "reference_time_seconds": 0.3365225330926478,
+      "reference_memory_bytes": 46223360.0
     },
     "standard_DIMACS10_road_usa_p10_k1": {
       "valid": false,
@@ -287,8 +299,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.05249770701630041,
-      "reference_memory_bytes": 27299840.0
+      "reference_time_seconds": 0.04916226305067539,
+      "reference_memory_bytes": 39051264.0
     },
     "standard_DIMACS10_road_usa_p10_k16": {
       "valid": false,
@@ -298,8 +310,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.4889377719955519,
-      "reference_memory_bytes": 27660288.0
+      "reference_time_seconds": 0.378309428691864,
+      "reference_memory_bytes": 37777408.0
     },
     "standard_SNAP_cit-HepPh_p4_k1": {
       "valid": false,
@@ -309,8 +321,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.07073707901872694,
-      "reference_memory_bytes": 27381760.0
+      "reference_time_seconds": 0.05203900998458266,
+      "reference_memory_bytes": 27770880.0
     },
     "standard_SNAP_cit-HepPh_p4_k16": {
       "valid": false,
@@ -320,8 +332,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 1.1696108489995822,
-      "reference_memory_bytes": 34996224.0
+      "reference_time_seconds": 0.2768842061050236,
+      "reference_memory_bytes": 34766848.0
     },
     "standard_SNAP_cit-HepPh_p7_k1": {
       "valid": false,
@@ -331,8 +343,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.08035424299305305,
-      "reference_memory_bytes": 27566080.0
+      "reference_time_seconds": 0.05836192797869444,
+      "reference_memory_bytes": 30130176.0
     },
     "standard_SNAP_cit-HepPh_p7_k16": {
       "valid": false,
@@ -342,8 +354,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.8007320910110138,
-      "reference_memory_bytes": 27983872.0
+      "reference_time_seconds": 0.3255203552544117,
+      "reference_memory_bytes": 35815424.0
     },
     "standard_SNAP_cit-HepPh_p10_k1": {
       "valid": false,
@@ -353,8 +365,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.11612017301376909,
-      "reference_memory_bytes": 36200448.0
+      "reference_time_seconds": 0.10380065906792879,
+      "reference_memory_bytes": 37089280.0
     },
     "standard_SNAP_cit-HepPh_p10_k16": {
       "valid": false,
@@ -364,8 +376,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.9042085949913599,
-      "reference_memory_bytes": 27697152.0
+      "reference_time_seconds": 0.4323723786510527,
+      "reference_memory_bytes": 37253120.0
     },
     "standard_SNAP_email-Enron_p4_k1": {
       "valid": false,
@@ -375,8 +387,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.07204743899637833,
-      "reference_memory_bytes": 22380544.0
+      "reference_time_seconds": 0.04282117309048772,
+      "reference_memory_bytes": 22159360.0
     },
     "standard_SNAP_email-Enron_p4_k16": {
       "valid": false,
@@ -386,8 +398,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.867388999031391,
-      "reference_memory_bytes": 22183936.0
+      "reference_time_seconds": 0.3578908909112215,
+      "reference_memory_bytes": 39432192.0
     },
     "standard_SNAP_email-Enron_p7_k1": {
       "valid": false,
@@ -397,8 +409,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.08185943501302972,
-      "reference_memory_bytes": 21835776.0
+      "reference_time_seconds": 0.05169473588466644,
+      "reference_memory_bytes": 30216192.0
     },
     "standard_SNAP_email-Enron_p7_k16": {
       "valid": false,
@@ -408,8 +420,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 1.060031769971829,
-      "reference_memory_bytes": 239968256.0
+      "reference_time_seconds": 0.435645726043731,
+      "reference_memory_bytes": 43048960.0
     },
     "standard_SNAP_email-Enron_p10_k1": {
       "valid": false,
@@ -419,8 +431,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.11430042999563739,
-      "reference_memory_bytes": 30556160.0
+      "reference_time_seconds": 0.06959289498627186,
+      "reference_memory_bytes": 44023808.0
     },
     "standard_SNAP_email-Enron_p10_k16": {
       "valid": false,
@@ -430,8 +442,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 1.2331540209706873,
-      "reference_memory_bytes": 22208512.0
+      "reference_time_seconds": 0.5104116671718657,
+      "reference_memory_bytes": 45690880.0
     },
     "standard_Schmid_thermal1_p4_k1": {
       "valid": false,
@@ -441,8 +453,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.3517143130302429,
-      "reference_memory_bytes": 26923008.0
+      "reference_time_seconds": 0.1879602991975844,
+      "reference_memory_bytes": 98762752.0
     },
     "standard_Schmid_thermal1_p4_k16": {
       "valid": false,
@@ -452,8 +464,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 4.939538838982116,
-      "reference_memory_bytes": 45662208.0
+      "reference_time_seconds": 1.894965454004705,
+      "reference_memory_bytes": 179240960.0
     },
     "standard_Schmid_thermal1_p7_k1": {
       "valid": false,
@@ -463,8 +475,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.3693242479930632,
-      "reference_memory_bytes": 46231552.0
+      "reference_time_seconds": 0.23563817329704762,
+      "reference_memory_bytes": 117293056.0
     },
     "standard_Schmid_thermal1_p7_k16": {
       "valid": false,
@@ -474,8 +486,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 6.061657365004066,
-      "reference_memory_bytes": 47181824.0
+      "reference_time_seconds": 2.271260763052851,
+      "reference_memory_bytes": 211464192.0
     },
     "standard_Schmid_thermal1_p10_k1": {
       "valid": false,
@@ -485,8 +497,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.5007380879833363,
-      "reference_memory_bytes": 27402240.0
+      "reference_time_seconds": 0.514127932023257,
+      "reference_memory_bytes": 66936832.0
     },
     "standard_Schmid_thermal1_p10_k16": {
       "valid": false,
@@ -496,8 +508,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 7.459489210974425,
-      "reference_memory_bytes": 27717632.0
+      "reference_time_seconds": 4.165535123087466,
+      "reference_memory_bytes": 242991104.0
     },
     "syn_diffusion2d_p4_k1": {
       "valid": false,
@@ -507,8 +519,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.9260955459903926,
-      "reference_memory_bytes": 30113792.0
+      "reference_time_seconds": 0.47651058714836836,
+      "reference_memory_bytes": 246411264.0
     },
     "syn_diffusion2d_p4_k16": {
       "valid": false,
@@ -518,8 +530,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 12.721729061042424,
-      "reference_memory_bytes": 31539200.0
+      "reference_time_seconds": 5.003347554709762,
+      "reference_memory_bytes": 482316288.0
     },
     "syn_diffusion2d_p7_k1": {
       "valid": false,
@@ -529,8 +541,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 1.0847162010031752,
-      "reference_memory_bytes": 29937664.0
+      "reference_time_seconds": 0.46569837210699916,
+      "reference_memory_bytes": 229507072.0
     },
     "syn_diffusion2d_p7_k16": {
       "valid": false,
@@ -540,8 +552,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 16.53460959898075,
-      "reference_memory_bytes": 33624064.0
+      "reference_time_seconds": 7.077368476893753,
+      "reference_memory_bytes": 581619712.0
     },
     "syn_diffusion2d_p10_k1": {
       "valid": false,
@@ -551,8 +563,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 1.305845883965958,
-      "reference_memory_bytes": 30507008.0
+      "reference_time_seconds": 1.1291524032130837,
+      "reference_memory_bytes": 626659328.0
     },
     "syn_diffusion2d_p10_k16": {
       "valid": false,
@@ -562,8 +574,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 17.8837554170168,
-      "reference_memory_bytes": 30916608.0
+      "reference_time_seconds": 9.075939135160297,
+      "reference_memory_bytes": 652505088.0
     },
     "syn_diffusion3d_p4_k1": {
       "valid": false,
@@ -573,8 +585,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 2.7610045640030876,
-      "reference_memory_bytes": 52105216.0
+      "reference_time_seconds": 0.8750112508423626,
+      "reference_memory_bytes": 29544448.0
     },
     "syn_diffusion3d_p4_k16": {
       "valid": false,
@@ -584,8 +596,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 21.76043031003792,
-      "reference_memory_bytes": 35569664.0
+      "reference_time_seconds": 9.9212880381383,
+      "reference_memory_bytes": 1025167360.0
     },
     "syn_diffusion3d_p7_k1": {
       "valid": false,
@@ -595,8 +607,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 1.7310388420009986,
-      "reference_memory_bytes": 29216768.0
+      "reference_time_seconds": 1.1279223491437733,
+      "reference_memory_bytes": 30466048.0
     },
     "syn_diffusion3d_p7_k16": {
       "valid": false,
@@ -606,8 +618,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 27.388311629008967,
-      "reference_memory_bytes": 29564928.0
+      "reference_time_seconds": 24.19449697714299,
+      "reference_memory_bytes": 1199149056.0
     },
     "syn_diffusion3d_p10_k1": {
       "valid": false,
@@ -617,8 +629,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 2.0140614560223185,
-      "reference_memory_bytes": 29179904.0
+      "reference_time_seconds": 2.3506560209207237,
+      "reference_memory_bytes": 1250021376.0
     },
     "syn_diffusion3d_p10_k16": {
       "valid": false,
@@ -628,8 +640,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 30.043594856979325,
-      "reference_memory_bytes": 29364224.0
+      "reference_time_seconds": 22.102689795196056,
+      "reference_memory_bytes": 1346936832.0
     },
     "syn_geometric_p4_k1": {
       "valid": false,
@@ -639,8 +651,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 6.289365208009258,
-      "reference_memory_bytes": 33013760.0
+      "reference_time_seconds": 2.4195949202403426,
+      "reference_memory_bytes": 711995392.0
     },
     "syn_geometric_p4_k16": {
       "valid": false,
@@ -650,8 +662,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 80.85297865298344,
-      "reference_memory_bytes": 34500608.0
+      "reference_time_seconds": 33.919667705427855,
+      "reference_memory_bytes": 1567019008.0
     },
     "syn_geometric_p7_k1": {
       "valid": false,
@@ -661,8 +673,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 8.675238412048202,
-      "reference_memory_bytes": 32985088.0
+      "reference_time_seconds": 3.4671017420478165,
+      "reference_memory_bytes": 974495744.0
     },
     "syn_geometric_p7_k16": {
       "valid": false,
@@ -672,8 +684,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 108.23093702702317,
-      "reference_memory_bytes": 32165888.0
+      "reference_time_seconds": 57.23068632185459,
+      "reference_memory_bytes": 1901559808.0
     },
     "syn_geometric_p10_k1": {
       "valid": false,
@@ -683,8 +695,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 10.31167705997359,
-      "reference_memory_bytes": 32493568.0
+      "reference_time_seconds": 5.172851818613708,
+      "reference_memory_bytes": 1850617856.0
     },
     "syn_geometric_p10_k16": {
       "valid": false,
@@ -694,8 +706,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 115.02601137803867,
-      "reference_memory_bytes": 32542720.0
+      "reference_time_seconds": 57.70193213829771,
+      "reference_memory_bytes": 2699689984.0
     },
     "syn_heavytail_p4_k1": {
       "valid": false,
@@ -705,8 +717,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.06014399498235434,
-      "reference_memory_bytes": 32231424.0
+      "reference_time_seconds": 0.052287525963038206,
+      "reference_memory_bytes": 32845824.0
     },
     "syn_heavytail_p4_k16": {
       "valid": false,
@@ -716,8 +728,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.33566294197225943,
-      "reference_memory_bytes": 32497664.0
+      "reference_time_seconds": 0.23714430816471577,
+      "reference_memory_bytes": 32989184.0
     },
     "syn_heavytail_p7_k1": {
       "valid": false,
@@ -727,8 +739,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.061635355988983065,
-      "reference_memory_bytes": 32149504.0
+      "reference_time_seconds": 0.05850402405485511,
+      "reference_memory_bytes": 31981568.0
     },
     "syn_heavytail_p7_k16": {
       "valid": false,
@@ -738,8 +750,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.3734765439876355,
-      "reference_memory_bytes": 32227328.0
+      "reference_time_seconds": 0.26977712009102106,
+      "reference_memory_bytes": 38236160.0
     },
     "syn_heavytail_p10_k1": {
       "valid": false,
@@ -749,8 +761,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.07044795696856454,
-      "reference_memory_bytes": 32391168.0
+      "reference_time_seconds": 0.05991702992469072,
+      "reference_memory_bytes": 33734656.0
     },
     "syn_heavytail_p10_k16": {
       "valid": false,
@@ -760,8 +772,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.43326166103361174,
-      "reference_memory_bytes": 32460800.0
+      "reference_time_seconds": 0.2839891780167818,
+      "reference_memory_bytes": 33746944.0
     },
     "syn_logspectrum_p4_k1": {
       "valid": false,
@@ -771,8 +783,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.03138241299893707,
-      "reference_memory_bytes": 25919488.0
+      "reference_time_seconds": 0.029060578905045986,
+      "reference_memory_bytes": 26480640.0
     },
     "syn_logspectrum_p4_k16": {
       "valid": false,
@@ -782,8 +794,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.23683514696313068,
-      "reference_memory_bytes": 25526272.0
+      "reference_time_seconds": 0.23585159331560135,
+      "reference_memory_bytes": 39686144.0
     },
     "syn_logspectrum_p7_k1": {
       "valid": false,
@@ -793,8 +805,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.030515610007569194,
-      "reference_memory_bytes": 25325568.0
+      "reference_time_seconds": 0.031033925246447325,
+      "reference_memory_bytes": 26144768.0
     },
     "syn_logspectrum_p7_k16": {
       "valid": false,
@@ -804,8 +816,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.2556757479906082,
-      "reference_memory_bytes": 25600000.0
+      "reference_time_seconds": 0.23684479808434844,
+      "reference_memory_bytes": 26513408.0
     },
     "syn_logspectrum_p10_k1": {
       "valid": false,
@@ -815,8 +827,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.03122184204403311,
-      "reference_memory_bytes": 25530368.0
+      "reference_time_seconds": 0.038500904105603695,
+      "reference_memory_bytes": 26517504.0
     },
     "syn_logspectrum_p10_k16": {
       "valid": false,
@@ -826,8 +838,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.2679496690398082,
-      "reference_memory_bytes": 25382912.0
+      "reference_time_seconds": 0.24567016074433923,
+      "reference_memory_bytes": 25726976.0
     },
     "syn_signed_p4_k1": {
       "valid": false,
@@ -837,8 +849,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.08228741399943829,
-      "reference_memory_bytes": 30691328.0
+      "reference_time_seconds": 0.07193436101078987,
+      "reference_memory_bytes": 31571968.0
     },
     "syn_signed_p4_k16": {
       "valid": false,
@@ -848,8 +860,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.8100647510145791,
-      "reference_memory_bytes": 30539776.0
+      "reference_time_seconds": 0.450006864964962,
+      "reference_memory_bytes": 47448064.0
     },
     "syn_signed_p7_k1": {
       "valid": false,
@@ -859,8 +871,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.09282035595970228,
-      "reference_memory_bytes": 30601216.0
+      "reference_time_seconds": 0.07199082616716623,
+      "reference_memory_bytes": 31358976.0
     },
     "syn_signed_p7_k16": {
       "valid": false,
@@ -870,8 +882,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 1.111414237995632,
-      "reference_memory_bytes": 30732288.0
+      "reference_time_seconds": 0.46388914715498686,
+      "reference_memory_bytes": 50946048.0
     },
     "syn_signed_p10_k1": {
       "valid": false,
@@ -881,8 +893,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.16800603701267391,
-      "reference_memory_bytes": 49188864.0
+      "reference_time_seconds": 0.1417268868535757,
+      "reference_memory_bytes": 66879488.0
     },
     "syn_signed_p10_k16": {
       "valid": false,
@@ -892,19 +904,19 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 1.06101933500031,
-      "reference_memory_bytes": 30736384.0
+      "reference_time_seconds": 0.6411641370505095,
+      "reference_memory_bytes": 54898688.0
     },
     "control_zero": {
       "valid": true,
       "reason": "passed",
       "role": "control",
-      "relative_time": 3.4246078157429296,
+      "relative_time": 5.414214246919107,
       "relative_time_overflow": false,
       "time_seconds": 0.025140761863440275,
       "memory_bytes": 46153728.0,
-      "reference_time_seconds": 0.007341209042351693,
-      "reference_memory_bytes": 15761408.0
+      "reference_time_seconds": 0.004643473774194717,
+      "reference_memory_bytes": 19722240.0
     },
     "control_time_zero": {
       "valid": false,
@@ -914,8 +926,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.005579949996899813,
-      "reference_memory_bytes": 15306752.0
+      "reference_time_seconds": 0.006168968975543976,
+      "reference_memory_bytes": 15351808.0
     },
     "control_diagonal": {
       "valid": false,
@@ -925,8 +937,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.007477172999642789,
-      "reference_memory_bytes": 15290368.0
+      "reference_time_seconds": 0.004907487891614437,
+      "reference_memory_bytes": 15118336.0
     },
     "control_positive_offdiag": {
       "valid": false,
@@ -936,8 +948,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.0062980459770187736,
-      "reference_memory_bytes": 15388672.0
+      "reference_time_seconds": 0.0049618910998106,
+      "reference_memory_bytes": 15572992.0
     },
     "control_reuse": {
       "valid": false,
@@ -947,8 +959,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.007283721002750099,
-      "reference_memory_bytes": 15269888.0
+      "reference_time_seconds": 0.006180159747600555,
+      "reference_memory_bytes": 14893056.0
     },
     "control_scalar_stiff": {
       "valid": false,
@@ -958,8 +970,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.007367548008915037,
-      "reference_memory_bytes": 15626240.0
+      "reference_time_seconds": 0.00501590222120285,
+      "reference_memory_bytes": 15048704.0
     },
     "control_b0_zero": {
       "valid": false,
@@ -969,8 +981,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.0064327470026910305,
-      "reference_memory_bytes": 15187968.0
+      "reference_time_seconds": 0.005187793169170618,
+      "reference_memory_bytes": 15273984.0
     },
     "control_b1_zero": {
       "valid": false,
@@ -980,8 +992,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 0.006367304013110697,
-      "reference_memory_bytes": 15290368.0
+      "reference_time_seconds": 0.005098897032439709,
+      "reference_memory_bytes": 15540224.0
     }
   },
   "rule": "per-case",

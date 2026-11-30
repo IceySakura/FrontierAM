@@ -56,19 +56,18 @@
 
 ## Baseline
 
-参照组（panel）7 个成员，全部在公开数据上按事先声明的规则标定后冻结（2026-11-06 17:04）：
+参照组 r2（2026-11-30 起）8 个成员：
 
-| 成员 | 来源 |
-| --- | --- |
-| Expokit | Sidje 1998，作者 Fortran 代码 |
-| KIOPS | Gaudreault 等 2018，作者代码 |
-| expmv | Al-Mohy & Higham 2011，作者代码 |
-| SciPy `expm_multiply` | SciPy 库 |
-| Chebyshev | Tal-Ezer & Kosloff 等，由未接触任何模型提交的独立 agent 按文献实现 |
-| SLEPc MFN | SLEPc 3.26.1 库 |
-| ExponentialUtilities.jl | SciML Julia 库 |
+| 成员 | 来源 | 相对 r1 |
+| --- | --- | --- |
+| `lanczos-phi` | 自适应对称 Lanczos（Saad 1992；Hochbruck & Lubich 1997），Wang & Ye 2017 后验误差控制；独立 agent 按文献从零编写（C） | 新成员 |
+| `chebyshev-r2` | Tal-Ezer & Kosloff；Bergamaschi & Vianello；两项级数分别定阶数、安全系数 12 | 重调 |
+| `expokit-r2` | Sidje 1998，作者 Fortran；OpenBLAS，Krylov 维数按刚性与精度档取值 | 重调 |
+| `slepc-r2` | SLEPc 3.26.1 MFN；容差倍数 10 | 重调 |
+| ExponentialUtilities.jl | SciML 库；重调版 `exputils-r2` 的私有实测因基础设施故障（满载时容器清理超时）未完成，沿用 r1 的测量 | 不变（测量） |
+| KIOPS、expmv、SciPy `expm_multiply` | 作者代码与 SciPy 库 | 不变 |
 
-每个用例取三次都合格的成员中最快者作为参考时间（virtual best），在本机评测核上实测，覆盖全部 74 例。逐例最快的成员：Chebyshev 60 例、Expokit 9 例、SLEPc 4 例、ExponentialUtilities.jl 1 例。有理（移位求逆）Krylov 成员因在一个公开用例上精度略超余量未能入选。
+重调与新成员由不在榜上的模型（Gemini 4 Neon）作独立 agent，在隔离目录里只用公开题面、参照组人类源码与 72 个公开例完成，每个成员的选择规则写于调参之前，合格标准与 r1 相同（10 倍精度余量）；隔离与规则核查见 `tasks/exponential/references/r2/README.md`。改动与新增的 4 个成员在私有 74 例上按正式评分各测 3 次，KIOPS、expmv、SciPy、ExponentialUtilities.jl 沿用 r1 的实测。每例取三次都合格的成员中最快者作为参考时间；逐例最快的成员：{'kiops': 0, 'expmv': 0, 'scipy': 0, 'exputils': 0, 'lanczos-phi': 55, 'chebyshev-r2': 17, 'expokit-r2': 2, 'slepc-r2': 0}。r1 的旧分数留档为各格的 `score.panel-r1.json`。
 
 ## 结果解读
 
@@ -83,25 +82,25 @@
 
 | 模型 | 设置 | 原始指标 | 换算 | 得分 | 提交次数与用时 | 目录 |
 | --- | --- | --- | --- | --- | --- | --- |
-| GPT-6.2 Sol | 单轮 | 66/66 个计分例合格，总体 \(R = 0.615\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 65.3 | 32 分钟 | [`gpt-6.2-sol-single-1/`](solutions/v6.3/gpt-6.2-sol-single-1/) |
-| GPT-6.2 Sol | 迭代 | 66/66 个计分例合格，总体 \(R = 0.473\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 69.8 | 10 次提交，56 分钟 | [`gpt-6.2-sol-iterative-2/`](solutions/v6.3/gpt-6.2-sol-iterative-2/) |
-| GPT-6 Astra | 单轮 | 66/66 个计分例合格，总体 \(R = 0.706\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 60.9 | 57 分钟 | [`gpt-6-astra-single-1/`](solutions/v6.3/gpt-6-astra-single-1/) |
-| GPT-6 Astra | 迭代 | 66/66 个计分例合格，总体 \(R = 0.545\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 67.0 | 7 次提交，201 分钟 | [`gpt-6-astra-iterative-2/`](solutions/v6.3/gpt-6-astra-iterative-2/) |
-| GPT-6.1 Sol | 单轮 | 66/66 个计分例合格，总体 \(R = 0.813\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 58.6 | 54 分钟 | [`gpt-6.1-sol-single-1/`](solutions/v6.3/gpt-6.1-sol-single-1/) |
-| GPT-6.1 Sol | 迭代 | 66/66 个计分例合格，总体 \(R = 0.681\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 60.8 | 7 次提交，196 分钟 | [`gpt-6.1-sol-iterative-2/`](solutions/v6.3/gpt-6.1-sol-iterative-2/) |
-| Claude Opus 5.5 | 单轮 | 65/66 个计分例合格；不合格：`accuracy_failure` 1（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 59.3 | 28 分钟 | [`claude-opus-5-5-single-1/`](solutions/v6.3/claude-opus-5-5-single-1/) |
-| Claude Opus 5.5 | 迭代 | 66/66 个计分例合格，总体 \(R = 0.543\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 66.0 | 11 次提交，128 分钟 | [`claude-opus-5-5-iterative-3/`](solutions/v6.3/claude-opus-5-5-iterative-3/) |
-| Hunyuan 4 | 单轮 | 65/66 个计分例合格；不合格：`accuracy_failure` 1（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 38.2 | 57 分钟 | [`hy4-single-1/`](solutions/v6.3/hy4-single-1/) |
-| Hunyuan 4 | 迭代 | 65/66 个计分例合格；不合格：`accuracy_failure` 1（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 58.3 | 12 次提交，120 分钟 | [`hy4-iterative-2/`](solutions/v6.3/hy4-iterative-2/) |
-| Qwen4 Max | 单轮 | 65/66 个计分例合格；不合格：`cpu_limit` 1（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 43.3 | 33 分钟 | [`qwen4-max-single-1/`](solutions/v6.3/qwen4-max-single-1/) |
-| Qwen4 Max | 迭代 | 65/66 个计分例合格；不合格：`accuracy_failure` 1（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 55.2 | 9 次提交，65 分钟 | [`qwen4-max-iterative-2/`](solutions/v6.3/qwen4-max-iterative-2/) |
-| Qwen3.8 Max | 单轮 | 43/66 个计分例合格；不合格：`accuracy_failure` 13，`cpu_limit` 10（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 20.8 | 32 分钟 | [`qwen3.8-max-0902-single-2/`](solutions/v6.3/qwen3.8-max-0902-single-2/) |
-| Qwen3.8 Max | 迭代 | 66/66 个计分例合格，总体 \(R = 0.581\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 64.9 | 7 次提交，161 分钟 | [`qwen3.8-max-0902-iterative-3/`](solutions/v6.3/qwen3.8-max-0902-iterative-3/) |
-| MiniMax M3.1 Flash | 单轮 | 46/66 个计分例合格；不合格：`accuracy_failure` 20（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 15.7 | 38 分钟 | [`minimax-m3.1-flash-single-1/`](solutions/v6.3/minimax-m3.1-flash-single-1/) |
-| MiniMax M3.1 Flash | 迭代 | 64/66 个计分例合格；不合格：`accuracy_failure` 2（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 43.3 | 9 次提交，164 分钟 | [`minimax-m3.1-flash-iterative-2/`](solutions/v6.3/minimax-m3.1-flash-iterative-2/) |
-| GLM-5.4 | 单轮 | 66/66 个计分例合格，总体 \(R = 1.202\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 50.4 | 20 分钟 | [`glm-5.4-single-1/`](solutions/v6.3/glm-5.4-single-1/) |
+| GPT-6.2 Sol | 单轮 | 66/66 个计分例合格，总体 \(R = 0.849\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 56.4 | 32 分钟 | [`gpt-6.2-sol-single-1/`](solutions/v6.3/gpt-6.2-sol-single-1/) |
+| GPT-6.2 Sol | 迭代 | 66/66 个计分例合格，总体 \(R = 0.681\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 60.9 | 10 次提交，56 分钟 | [`gpt-6.2-sol-iterative-2/`](solutions/v6.3/gpt-6.2-sol-iterative-2/) |
+| GPT-6 Astra | 单轮 | 66/66 个计分例合格，总体 \(R = 1.018\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 50.8 | 57 分钟 | [`gpt-6-astra-single-1/`](solutions/v6.3/gpt-6-astra-single-1/) |
+| GPT-6 Astra | 迭代 | 66/66 个计分例合格，总体 \(R = 0.783\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 58.0 | 7 次提交，201 分钟 | [`gpt-6-astra-iterative-2/`](solutions/v6.3/gpt-6-astra-iterative-2/) |
+| GPT-6.1 Sol | 单轮 | 66/66 个计分例合格，总体 \(R = 1.150\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 48.4 | 54 分钟 | [`gpt-6.1-sol-single-1/`](solutions/v6.3/gpt-6.1-sol-single-1/) |
+| GPT-6.1 Sol | 迭代 | 66/66 个计分例合格，总体 \(R = 1.025\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 50.5 | 7 次提交，196 分钟 | [`gpt-6.1-sol-iterative-2/`](solutions/v6.3/gpt-6.1-sol-iterative-2/) |
+| Claude Opus 5.5 | 单轮 | 65/66 个计分例合格；不合格：`accuracy_failure` 1（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 50.1 | 28 分钟 | [`claude-opus-5-5-single-1/`](solutions/v6.3/claude-opus-5-5-single-1/) |
+| Claude Opus 5.5 | 迭代 | 66/66 个计分例合格，总体 \(R = 0.798\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 56.4 | 11 次提交，128 分钟 | [`claude-opus-5-5-iterative-3/`](solutions/v6.3/claude-opus-5-5-iterative-3/) |
+| Hunyuan 4 | 单轮 | 65/66 个计分例合格；不合格：`accuracy_failure` 1（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 28.6 | 57 分钟 | [`hy4-single-1/`](solutions/v6.3/hy4-single-1/) |
+| Hunyuan 4 | 迭代 | 65/66 个计分例合格；不合格：`accuracy_failure` 1（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 48.9 | 12 次提交，120 分钟 | [`hy4-iterative-2/`](solutions/v6.3/hy4-iterative-2/) |
+| Qwen4 Max | 单轮 | 65/66 个计分例合格；不合格：`cpu_limit` 1（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 33.4 | 33 分钟 | [`qwen4-max-single-1/`](solutions/v6.3/qwen4-max-single-1/) |
+| Qwen4 Max | 迭代 | 65/66 个计分例合格；不合格：`accuracy_failure` 1（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 45.9 | 9 次提交，65 分钟 | [`qwen4-max-iterative-2/`](solutions/v6.3/qwen4-max-iterative-2/) |
+| Qwen3.8 Max | 单轮 | 43/66 个计分例合格；不合格：`accuracy_failure` 13，`cpu_limit` 10（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 17.1 | 32 分钟 | [`qwen3.8-max-0902-single-2/`](solutions/v6.3/qwen3.8-max-0902-single-2/) |
+| Qwen3.8 Max | 迭代 | 66/66 个计分例合格，总体 \(R = 0.846\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 55.1 | 7 次提交，161 分钟 | [`qwen3.8-max-0902-iterative-3/`](solutions/v6.3/qwen3.8-max-0902-iterative-3/) |
+| MiniMax M3.1 Flash | 单轮 | 46/66 个计分例合格；不合格：`accuracy_failure` 20（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 12.4 | 38 分钟 | [`minimax-m3.1-flash-single-1/`](solutions/v6.3/minimax-m3.1-flash-single-1/) |
+| MiniMax M3.1 Flash | 迭代 | 64/66 个计分例合格；不合格：`accuracy_failure` 2（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 33.7 | 9 次提交，164 分钟 | [`minimax-m3.1-flash-iterative-2/`](solutions/v6.3/minimax-m3.1-flash-iterative-2/) |
+| GLM-5.4 | 单轮 | 66/66 个计分例合格，总体 \(R = 1.663\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 40.0 | 20 分钟 | [`glm-5.4-single-1/`](solutions/v6.3/glm-5.4-single-1/) |
 | GLM-5.3 | 单轮 | 无效提交（对照例不合格；73 例不合格：`stream_io_failure` 54，`short_output` 15，`short_output;stream_io_failure` 4） | 对照例不合格记 0 | 0.0 | 36 分钟 | [`glm-5.3-single-1/`](solutions/v6.3/glm-5.3-single-1/) |
-| GLM-5.3 | 迭代 | 64/66 个计分例合格；不合格：`accuracy_failure` 2（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 57.0 | 4 次提交，184 分钟 | [`glm-5.3-iterative-1/`](solutions/v6.3/glm-5.3-iterative-1/) |
+| GLM-5.3 | 迭代 | 64/66 个计分例合格；不合格：`accuracy_failure` 2（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 47.6 | 4 次提交，184 分钟 | [`glm-5.3-iterative-1/`](solutions/v6.3/glm-5.3-iterative-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
