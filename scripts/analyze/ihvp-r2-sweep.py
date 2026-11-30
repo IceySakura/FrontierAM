@@ -1,6 +1,6 @@
 """ihvp-sequence v4 r2 tuning on the public pool (tasks/ihvp-sequence/references/r2/SELECTION.md).
 
-  run     timing at 50 and 100 iterations per step, the largest ladder budget predicted within 21.6 s (stepping down
+  run     (rule v2: n is the mean iterations per step of a per-sequence budget) timing at 50 and 100, the largest ladder budget predicted within 21.6 s (stepping down
           while the longest sequence exceeds 24 s), selection on public E, three repeats of the winner and one r1 run
   report  one line per run
 
@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-OUT = ROOT / 'var/stores/store-v63/ihvp-v4/r2-tuning'
+OUT = ROOT / 'var/stores/store-v63/ihvp-v4/r2-tuning/v2'
 SOURCE = ROOT / 'tasks/ihvp-sequence/references/r2/source'
 R1 = ROOT / 'tasks/ihvp-sequence/references/r1'
 LADDER = [25, 50, 75, 100, 150, 200, 300, 400, 600, 800, 1200]
@@ -69,7 +69,7 @@ def source(cfg: dict, n: int, rep: int = 0) -> tuple[str, Path]:
     target = OUT / 'sources' / label
     if not target.exists():
         shutil.copytree(SOURCE, target, ignore=shutil.ignore_patterns('__pycache__'))
-        (target / 'config.json').write_text(json.dumps({**cfg, 'step_iterations': n}) + '\n')
+        (target / 'config.json').write_text(json.dumps({**cfg, 'mean_iterations': n}) + '\n')
     return label, target
 
 
