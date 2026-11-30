@@ -1,0 +1,51 @@
+{
+ "model": "glm-5.4",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "species-tree-v3-20261130T132347Z-31ba7d",
+ "raw": "nRF \\(E = 0.1469\\)（\\(U = 0.1476\\)，\\(W = 0.1320\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 2.432,
+ "review": null,
+ "process": {
+  "minutes": 127.9,
+  "public_tests": 7,
+  "public_curve": [
+   {
+    "minute": 40.9,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 80.4,
+    "score": 0.9174311926605343,
+    "status": "ok"
+   },
+   {
+    "minute": 95.1,
+    "score": 21.100917431192602,
+    "status": "ok"
+   },
+   {
+    "minute": 103.7,
+    "score": 15.137614678899068,
+    "status": "ok"
+   },
+   {
+    "minute": 106.1,
+    "score": 11.467889908256867,
+    "status": "ok"
+   },
+   {
+    "minute": 111.7,
+    "score": 21.100917431192602,
+    "status": "ok"
+   },
+   {
+    "minute": 120.0,
+    "score": 21.100917431192602,
+    "status": "ok"
+   }
+  ]
+ }
+}
