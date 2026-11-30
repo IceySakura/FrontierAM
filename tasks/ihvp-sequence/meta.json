@@ -242,6 +242,19 @@
           "folder": "v4/glm-5.3-single-1"
         },
         {
+          "model": "glm-5.3",
+          "protocol": "v6.3",
+          "setting": "迭代",
+          "attempt": 1,
+          "submission": "ihvp-sequence-v4-20261130T081811Z-b559a5",
+          "store": "var/stores/store-v63",
+          "raw": "\\(E = 0.1438\\)，最长序列 28.0 秒（CG：\\(U = 0.2483\\)，L-BFGS-PCG：\\(W = 0.1478\\)）",
+          "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+          "score": 51.341,
+          "notes_md": "",
+          "folder": "v4/glm-5.3-iterative-1"
+        },
+        {
           "model": "intern-s2",
           "protocol": "v6.3",
           "setting": "单轮",

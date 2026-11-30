@@ -10,7 +10,7 @@
 | [polarization-demosaicking](polarization-demosaicking/README.md) | 28 |
 | [trajectory-covariance](trajectory-covariance/README.md) | 21 |
 | [species-tree](species-tree/README.md) | 22 |
-| [ihvp-sequence](ihvp-sequence/README.md) | 25 |
+| [ihvp-sequence](ihvp-sequence/README.md) | 26 |
 | [pdhcg-qp](pdhcg-qp/README.md) | 0 |
 | [blackbox-cubature](blackbox-cubature/README.md) | 18 |
 | [continuum-estimation](continuum-estimation/README.md) | 18 |
