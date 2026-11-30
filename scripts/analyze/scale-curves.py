@@ -37,13 +37,23 @@ FORMAL = ROOT / 'var/stores/store-v63'
 CURVES = ROOT / 'var/stores/store-curves'
 OUT = ROOT / 'var/raw/scale-curves'
 TAGS = {'gpt-6.2-sol': 'sol62', 'gpt-6-astra': 'astra', 'gpt-6.1-sol': 'sol', 'claude-opus-5-5': 'opus', 'hy4': 'hy4',
-        'qwen4-max': 'qwen4', 'qwen3.8-max-0902': 'qwen', 'minimax-m3.1-flash': 'minimax'}
+        'qwen4-max': 'qwen4', 'qwen3.8-max-0902': 'qwen', 'glm-5.3': 'glm53', 'minimax-m3.1-flash': 'minimax',
+        'intern-s2': 'intern'}
 # task -> (family, v6.3 result-group version)
 TASKS = {'continuum-estimation': ('continuum-estimation', 'v1'), 'fluorescence-deconvolution': ('fluorescence-deconvolution', 'v1'),
          'blackbox-cubature-v2': ('blackbox-cubature', 'v2'), 'ihvp-sequence-v4': ('ihvp-sequence', 'v4'),
          'polarization-demosaicking-v3': ('polarization-demosaicking', 'v3'), 'conic': ('conic', 'v3'),
-         'trajectory-covariance-v2': ('trajectory-covariance', 'v2')}
-SUITE_TASKS = {'blackbox-cubature-v2', 'conic', 'trajectory-covariance-v2'}
+         'trajectory-covariance-v2': ('trajectory-covariance', 'v2'), 'species-tree-v3': ('species-tree', 'v3'),
+         'exponential-v3': ('exponential', 'v3'), 'galaxy-gravity-v4': ('galaxy-gravity', 'v4')}
+SUITE_TASKS = {'blackbox-cubature-v2', 'conic', 'trajectory-covariance-v2', 'species-tree-v3', 'exponential-v3',
+               'galaxy-gravity-v4'}
+# scored against a reference suite, which their scorers read from the candidate's store (scripts/rounds/v63-grade.sh)
+REFERENCE_TASKS = {'trajectory-covariance-v2', 'species-tree-v3', 'galaxy-gravity-v4'}
+EXP_PANEL = ('var/stores/store', 'suite-exponential-v2-20261109T032227Z-c09381')   # as scripts/rounds/v63-grade.sh
+# Linear-anchor tasks whose reference changed after their snapshots were graded (fluorescence r2, continuum r2,
+# polarization r3): every snapshot is scored from its raw error on the formal store's active anchors, as the formal
+# rescoring did (scripts/rounds/*-rescore.py).
+LINEAR_TASKS = {'continuum-estimation', 'fluorescence-deconvolution', 'polarization-demosaicking-v3'}
 # Costly tasks (results/OPEN_ITEMS.md, 11-27 plan): only the latest snapshot at each checkpoint is graded, so their curves
 # are exact at the checkpoints; conic on a fixed stratified third of its instances, scored against the reference's and
 # the weak anchor's rates on the same instances.
@@ -52,7 +62,6 @@ CHECKPOINT_TASKS = {'conic', 'trajectory-covariance-v2', 'species-tree-v3', 'exp
 CONIC_RUNTIME = ROOT / '.runtime-conic-v3'
 CONIC_MANIFEST = CONIC_RUNTIME / 'tasks/conic/original/tests/private/data/manifest.json'
 CONIC_WEAK = FORMAL / 'suites/suite-conic-20261126T100025Z-507120.report.json'   # HiGHS weak anchor, 165 of 650
-TRAJECTORY_REFERENCE = 'suite-trajectory-covariance-v2-20261110T120744Z-41b11a'
 DIRECT_TASKS = {'ihvp-sequence-v4'}            # graded by the operator driver on private, outside the job queue
 DEV_IDLE_TASKS = {'polarization-demosaicking-v3'}
 
@@ -113,14 +122,27 @@ def record_queued(entries: dict) -> None:
         save('queued.json', {**load('queued.json'), **entries})
 
 
+def anchor_suite(task: str) -> str:
+    """The reference suite the formal grading scores TASK against: its latest anchor event in the v6.3 grading log."""
+    log = (ROOT / 'var/stores/store/reruns/v63-grade.log').read_text().splitlines()
+    return [json.loads(line) for line in log if f'"event": "anchor", "label": "{task}"' in line][-1]['suite']
+
+
+def active_anchors(task: str) -> tuple[float, float]:
+    """(weak, strong) raw errors of the formal store's active baseline."""
+    active = (FORMAL / 'baselines' / task / 'ACTIVE').read_text().strip()
+    parts = json.loads((FORMAL / 'baselines' / task / active / 'baseline.json').read_text())['metrics']['parts']
+    return parts['weak']['raw_error'], parts['strong']['raw_error']
+
+
 def prepare_store(task: str) -> None:
     """The curves store grades with the formal store's active baseline (anchors, paired reference)."""
     from arena.store import Store
     Store(CURVES)
-    if task in DIRECT_TASKS or task == 'conic':   # conic is scored from its manifest and the weak-anchor report
+    if task in DIRECT_TASKS or task in ('conic', 'exponential-v3'):   # scored from the formal records directly
         return
-    if task == 'trajectory-covariance-v2':        # its scorer reads the reference suite from the candidate's store
-        record = FORMAL / 'suites' / f'{TRAJECTORY_REFERENCE}.json'
+    if task in REFERENCE_TASKS:
+        record = FORMAL / 'suites' / f'{anchor_suite(task)}.json'
         if not (CURVES / 'suites' / record.name).exists():
             (CURVES / 'suites').mkdir(parents=True, exist_ok=True)
             shutil.copy2(record, CURVES / 'suites' / record.name)
@@ -238,9 +260,9 @@ def grade(tasks: list[str], workers: int) -> None:
                             str(workers), '--drain'], cwd=ROOT, check=False, env=env)
 
 
-RERUN_LANE = 'feedback-fix-queue.txt'   # the formal rerun lane (scripts/rounds/feedback-fix-reruns.sh)
-RERUN_ATTEMPTS = 2                       # its concurrency
-TEST_GIB, DEV_GIB = 6.0, 8.5             # largest test lease of the rerun tasks (species), largest development lease
+RERUN_LANE = 'conic-feedback-queue.txt'   # the formal rerun lane (scripts/rounds/conic-feedback-reruns.sh)
+RERUN_ATTEMPTS = 3                         # its concurrency
+TEST_GIB, DEV_GIB = 8.5, 8.5               # test lease of the rerun task (conic), largest development lease
 
 
 def spare(tasks: list[str], most: int) -> None:
@@ -361,8 +383,13 @@ def collect() -> None:
             path = CURVES / 'results' / q['job'] / 'score.json'
             if path.exists():
                 s = json.loads(path.read_text())
+                raw = (s.get('candidate') or {}).get('raw_error', s.get('raw_error'))
                 scores[snapshot] = {'submission': submission, 'score': s.get('score'), 'status': s.get('status'),
-                                    'raw_error': (s.get('candidate') or {}).get('raw_error', s.get('raw_error'))}
+                                    'raw_error': raw}
+                if meta['task'] in LINEAR_TASKS and s.get('status') == 'ok' and raw is not None:
+                    from arena.operator_tasks import score_100
+                    weak, strong = active_anchors(meta['task'])
+                    scores[snapshot].update(score=score_100(raw, weak, strong), anchors={'weak': weak, 'strong': strong})
         elif 'suite' in q:
             task = json.loads((CURVES / 'suites' / f'{q["suite"]}.json').read_text())['task']
             out = OUT / 'suite-scores' / f'{q["suite"]}.json'
@@ -373,14 +400,30 @@ def collect() -> None:
                 result = conic_score(json.loads(report.read_text())) if report.exists() else {'status': 'incomplete'}
                 if result['status'] == 'ok':
                     out.write_text(json.dumps(result) + '\n')
+            elif not out.exists() and task == 'exponential-v3':
+                # the formal per-case rule, then its quiet re-measurement of CPU-limited cases (v63-grade.sh)
+                work, ops = OUT / 'suite-scores' / q['suite'], str(ROOT / '.venv-ops/bin/python')
+                subprocess.run([ops, str(ROOT / 'scripts/grade/exp2-suite-score.py'), '--task', task, '--store', str(CURVES),
+                                '--panel-store', str(ROOT / EXP_PANEL[0]), '--panel', EXP_PANEL[1], '--candidate', q['suite'],
+                                '--out', str(work), '--per-case'], cwd=ROOT, capture_output=True, check=False)
+                if (work / 'score.json').exists():
+                    subprocess.run([ops, str(ROOT / 'scripts/grade/exp-cpu-recheck.py'), '--store', str(CURVES),
+                                    '--candidate', q['suite'], '--out', str(work)], cwd=ROOT, capture_output=True, check=False)
+                    if (work / 'recheck.json').exists():
+                        shutil.copy2(work / 'score.json', out)
             elif not out.exists():
                 scorer, extra = {'blackbox-cubature-v2': ('cubature-suite-score.py', ['--task', 'blackbox-cubature-v2']),
-                                 'trajectory-covariance-v2': ('trajectory-suite-score.py', ['--reference', TRAJECTORY_REFERENCE])}[task]
+                                 'trajectory-covariance-v2': ('trajectory-suite-score.py', ['--reference', anchor_suite(task)]),
+                                 'species-tree-v3': ('species-v2-suite-score.py', ['--reference', anchor_suite(task)]),
+                                 'galaxy-gravity-v4': ('galaxy-v4-suite-score.py', ['--reference', anchor_suite(task),
+                                                                                     '--per-group'])}[task]
                 subprocess.run([str(ROOT / '.venv-ops/bin/python'), str(ROOT / 'scripts/grade' / scorer), '--store', str(CURVES),
                                 *extra, '--candidate', q['suite'], '--out', str(out)], cwd=ROOT, capture_output=True, check=False)
             if out.exists():
                 s = json.loads(out.read_text())
-                raw = s.get('gain') if task == 'blackbox-cubature-v2' else s.get('raw_error', (s.get('candidate') or {}).get('raw_error'))
+                raw = {'blackbox-cubature-v2': s.get('gain'), 'exponential-v3': s.get('relative_time'),
+                       'galaxy-gravity-v4': s.get('per_group_raw_error')}.get(
+                           task, s.get('raw_error', (s.get('candidate') or {}).get('raw_error')))
                 scores[snapshot] = {'submission': submission, 'score': s.get('score'), 'status': s.get('status'), 'raw_error': raw}
         elif 'direct' in q:
             summary = CURVES / q['direct'] / 'summary.json'

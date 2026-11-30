@@ -4,6 +4,7 @@ import arena.tasks  # noqa: F401  (operator_tasks is imported through arena.task
 
 from arena import feedback
 from arena.operator_tasks import score_100
+from arena.public_eval import conic_score
 from arena.public_v63 import galaxy_score, mapped, raw_error
 
 
@@ -52,6 +53,16 @@ def test_galaxy_log_mapping_anchors():
     assert math.isclose(galaxy_score(1e-5, 1e-3, 1e-7), 25.0)
     assert math.isclose(galaxy_score(1e-15, 1e-3, 1e-7), 100.0)
     assert math.isclose(galaxy_score(1e-11, 1e-3, 1e-7), 75.0)
+
+
+def test_conic_feedback_follows_the_formal_rule():
+    p_b = 111 / 145                                   # the reference on the 145 public feedback cases
+    assert math.isclose(conic_score(49 / 145, p_b), 0.0, abs_tol=1e-9)   # the weak HiGHS anchor's rate on these cases
+    assert conic_score(40 / 145, p_b) == 0.0
+    assert math.isclose(conic_score(80 / 145, p_b), 50 * 31 / 62)
+    assert math.isclose(conic_score(p_b, p_b), 50.0)
+    assert math.isclose(conic_score(1.0, p_b), 100.0)
+    assert conic_score(0.69, p_b) > 40                # 0 under the old 0.9 x reference zero point
 
 
 def test_raw_error_aggregates_like_the_tasks():

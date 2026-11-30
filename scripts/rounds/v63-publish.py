@@ -192,6 +192,24 @@ for _task, _attempts in FEEDBACK_FIX_ATTEMPT.items():
             _note = SOL62_WEB + '；第 2 次尝试关闭了联网工具；' + _note
         RERUN[(_task, 'iterative', _model)] = (_n, _note)
         PENDING[(_task, 'iterative', _model)] = FEEDBACK_FIX[_task][1].format(_n)
+# conic iteratives (user decision 2026-12-01): the test feedback kept the old zero point (0.9 x the reference's solve
+# rate) after the formal rule moved it to the weak HiGHS anchor on 11-26; it follows the formal rule since 12-01
+# (arena/public_eval.py conic_score). Every cell whose tests showed a total or category score the formal rule would not
+# is rerun (scripts/rounds/conic-feedback-reruns.sh); Qwen3.8 and Intern S2 never requested a test.
+CONIC_FEEDBACK = ('此前尝试的测试反馈仍按旧规则换算（解出率不到参照的 0.9 倍即记 0 分），而正式计分 11-26 起已改为 HiGHS 弱参照的'
+                  '解出率记 0 分，公开解出率在 0.34–0.69 之间的测试总分与分组分数都显示 0 分；12-01 起反馈与正式规则一致，'
+                  '本格为此后的第 {0} 次尝试（results/OPEN_ITEMS.md）。',
+                  '反馈换算改为正式规则后的第 {0} 次尝试进行中；此处暂列此前尝试的成绩（其测试反馈按旧规则换算）。')
+CONIC_FEEDBACK_ATTEMPT = {'gpt-6.2-sol': 3, 'gpt-6-astra': 2, 'gpt-6.1-sol': 3, 'claude-opus-5-5': 3, 'hy4': 3,
+                          'qwen4-max': 2, 'glm-5.3': 2, 'minimax-m3.1-flash': 2}
+CONIC_HISTORY = {
+    'gpt-6.2-sol': SOL62_FEEDBACK + '，第 2 次尝试修复了反馈分类；',
+    'gpt-6.1-sol': '第 1 次尝试中有回合被 ATR 本地代理当时默认的 600 秒连接空闲超时切断（基础设施问题，记未测），第 2 次尝试改走 AI Hub azure 通道；',
+    'claude-opus-5-5': '第 1 次尝试中有回合因客户端约 300 秒等不到响应头而重发、原请求作废（基础设施故障，记未测），第 2 次尝试为修复后重跑；',
+    'hy4': f'第 1 次尝试中有回合因{RESEND}（基础设施故障，记未测），第 2 次尝试为修复后重跑；'}
+for _model, _n in CONIC_FEEDBACK_ATTEMPT.items():
+    RERUN[('conic', 'iterative', _model)] = (_n, CONIC_HISTORY.get(_model, '') + CONIC_FEEDBACK[0].format(_n))
+    PENDING[('conic', 'iterative', _model)] = CONIC_FEEDBACK[1].format(_n)
 # gpt-6.2-sol polarization v3: the first gradings ran beside 6 development attempts and other gradings, and scenes
 # timed out at the 1 s limit. As in the 11-14 and 11-17 cases: unmeasured, regraded once no development slot is leased
 # (scripts/rounds/regrade-dev-idle.sh keeps the first result as score.first.json); the regrade stands once it exists.

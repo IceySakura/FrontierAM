@@ -169,14 +169,22 @@ def exp2_parts(store: Store, record: dict) -> tuple[dict, list[str]]:
     return parts, missing
 
 
+# Zero point of the formal rule (2026-11-26): the weak HiGHS anchor (tasks/conic/references/weak-highs/) solves 49 of the
+# 145 v3 public feedback cases, where the reference solves 111 (var/stores/store-public-conic/r2-tuning/
+# weak-highs-public-rep1.json, 12-01). Callers pass only the two rates, so the zero point is this ratio times the
+# reference rate of the evaluated cases: exactly 49/145 on the whole feedback set.
+CONIC_P0_RATIO = 49 / 111
+
+
 def conic_score(p: float, p_b: float) -> float:
-    """The conic mapping (reference 50, 0.9 x reference 0, all solved 100) anchored to the public reference rate."""
+    """The formal conic mapping (weak anchor 0, reference 50, all solved 100) anchored to the public reference rate."""
     if p_b <= 0:
         return 100.0 if p > 0 else 50.0
-    if p <= 0.9 * p_b:
+    p_0 = CONIC_P0_RATIO * p_b
+    if p <= p_0:
         return 0.0
     if p <= p_b:
-        return 50 * (p - 0.9 * p_b) / (0.1 * p_b)
+        return 50 * (p - p_0) / (p_b - p_0)
     return 100.0 if p_b >= 1 else 50 + 50 * (p - p_b) / (1 - p_b)
 
 

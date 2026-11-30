@@ -8,6 +8,7 @@ measurement, one run per case -- grading only its own job. Outputs: var/stores/s
   one LABEL REP  one run of one config
   repeat LABEL   runs 2 and 3 of a config
   report         one line per run
+  source DIR LABEL  one run of any submission directory
 
 Usage: PYTHONPATH=. conic-r2-sweep.py grid|one|repeat|report"""
 import json
@@ -37,7 +38,7 @@ def source(label: str) -> Path:
     return target
 
 
-def one(label: str, rep: int) -> None:
+def one(label: str, rep: int, src: Path | None = None) -> None:
     import arena.tasks  # noqa: F401
     from arena.cli import cmd_suite, run_workers
     from arena.public_eval import conic_rows
@@ -51,7 +52,7 @@ def one(label: str, rep: int) -> None:
         return
     task, store, runtime = TASKS['conic'], Store(STORE), load_runtime()
     submission, directory = store.new_submission('conic', {'origin': 'conic r2 tuning', 'label': f'{label} rep{rep}'})
-    tar_directory(source(label).resolve(), directory / 'incoming.tar')
+    tar_directory((src or source(label)).resolve(), directory / 'incoming.tar')
     stage = directory / 'stage'
     task.stage(runtime, directory / 'incoming.tar', stage)
     shutil.move(stage / 'source.tar', directory / 'source.tar')
@@ -64,7 +65,7 @@ def one(label: str, rep: int) -> None:
     run_workers(Namespace(store=STORE, drain=True, task=['conic'], workers=1), job_ids=[s['job'] for s in record['shards']])
     report = report_from(task, store, record, {}, [])
     rows, missing = conic_rows(store, record)
-    write_json(out, {'label': label, 'rep': rep, 'config': CONFIGS[label], 'suite': record['id'], 'submission': submission,
+    write_json(out, {'label': label, 'rep': rep, 'config': CONFIGS.get(label), 'suite': record['id'], 'submission': submission,
                      'total': report.get('total'), 'categories': report.get('categories'), 'missing_shards': missing,
                      'cases': rows})
     print(json.dumps({'event': 'graded', 'label': label, 'rep': rep, 'total': report.get('total')}), flush=True)
@@ -86,6 +87,8 @@ if __name__ == '__main__':
     mode = sys.argv[1]
     if mode == 'one':
         one(sys.argv[2], int(sys.argv[3]))
+    elif mode == 'source':  # any submission directory, e.g. the weak HiGHS anchor on the public cases
+        one(sys.argv[3], 1, Path(sys.argv[2]))
     elif mode == 'repeat':
         with ThreadPoolExecutor(2) as pool:
             list(pool.map(lambda rep: spawn(sys.argv[2], rep), (2, 3)))
