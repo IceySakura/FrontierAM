@@ -249,7 +249,7 @@ def readme(meta: dict, solutions: list[tuple[dict, str, list[str]]], listed: lis
 COLUMNS = [('gpt-6.2-sol', '单轮'), ('gpt-6.2-sol', '迭代'), ('gpt-6-astra', '单轮'), ('gpt-6-astra', '迭代'), ('gpt-6.1-sol', '单轮'), ('gpt-6.1-sol', '迭代'),
            ('claude-opus-5-5', '单轮'), ('claude-opus-5-5', '迭代'), ('hy4', '单轮'), ('hy4', '迭代'), ('qwen4-max', '单轮'), ('qwen4-max', '迭代'),
            ('qwen3.8-max-0902', '单轮'), ('qwen3.8-max-0902', '迭代'), ('minimax-m3.1-flash', '单轮'), ('minimax-m3.1-flash', '迭代'),
-           ('glm-5.3', '单轮'), ('intern-s2', '单轮'), ('intern-s2', '迭代')]
+           ('glm-5.3', '单轮'), ('glm-5.3', '迭代'), ('intern-s2', '单轮'), ('intern-s2', '迭代')]
 PROTOCOLS = ('v6.3', 'v6.2', 'v6.1', 'v6')  # newest first; the board shows the newest one that has results
 
 
@@ -259,7 +259,7 @@ def write_board(metas: list[dict], names: list[str]) -> None:
     newest = [next((g for g in meta['result_groups'] if g.get('protocol') == protocol), None) for meta in metas]  # newest task version
     groups = [g for g in newest if g]
     # every (model, setting) of this round always (cells stay empty without a result), ordered by the iterative average;
-    # a model run in one setting only (GLM-5.3, single) has one column
+    # a model run in one setting only has one column
     models = rank_models(groups, [m for m in dict.fromkeys(m for m, _ in COLUMNS) if m not in HIDDEN])
     columns = [(m, s) for m in models for s in SETTINGS if (m, s) in COLUMNS]
     head = '| task | ' + ' | '.join(f'{MODEL[m]} {s}' for m, s in columns) + ' |'
