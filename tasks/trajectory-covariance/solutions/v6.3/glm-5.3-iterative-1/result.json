@@ -1,0 +1,31 @@
+{
+ "model": "glm-5.3",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "trajectory-covariance-v2-20261130T050941Z-5ee390",
+ "raw": "白化误差 \\(E = 0.2537\\)（\\(U = 0.3493\\)，\\(W = 0.2290\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 39.76,
+ "review": null,
+ "process": {
+  "minutes": 157.4,
+  "public_tests": 3,
+  "public_curve": [
+   {
+    "minute": 85.2,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 92.5,
+    "score": 48.64656634853925,
+    "status": "ok"
+   },
+   {
+    "minute": 116.4,
+    "score": 49.58664594033183,
+    "status": "ok"
+   }
+  ]
+ }
+}
