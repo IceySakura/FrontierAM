@@ -15,4 +15,4 @@
 
 ## 约束检查与私有集标定
 
-（链路完成后补记。）
+基线 `polarization-demosaicking-v3-20261130T164512Z-36848e`（quiet 隔离）：\(B = 2.10061\)，\(H_5 = 1.49841\)（旧参照 1.50699），116 景全部有效，强参照每景最长 0.438 秒。约束检查（21 景 × 3 次，quiet）见 `data/selection.jsonl` 中标记为 check 的记录；第一次（dev_idle）检查见 `data/check-dev-idle-20261130.jsonl`。
