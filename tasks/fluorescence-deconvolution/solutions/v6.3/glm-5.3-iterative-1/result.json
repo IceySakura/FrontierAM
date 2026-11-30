@@ -1,0 +1,56 @@
+{
+ "model": "glm-5.3",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "fluorescence-deconvolution-20261130T075845Z-ef6d67",
+ "raw": "nMSE \\(E = 0.08092\\)，96 例，单例最长 0.42 秒（RL20：\\(U = 0.21995\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = 0.12826\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 68.457,
+ "review": null,
+ "process": {
+  "minutes": 128.7,
+  "public_tests": 8,
+  "public_curve": [
+   {
+    "minute": 50.3,
+    "score": 54.3517800112223,
+    "status": "ok"
+   },
+   {
+    "minute": 58.1,
+    "score": 59.3719311511109,
+    "status": "ok"
+   },
+   {
+    "minute": 75.0,
+    "score": 64.69352595624004,
+    "status": "ok"
+   },
+   {
+    "minute": 86.2,
+    "score": 67.01434146052597,
+    "status": "ok"
+   },
+   {
+    "minute": 100.0,
+    "score": 68.22852099135966,
+    "status": "ok"
+   },
+   {
+    "minute": 105.0,
+    "score": 68.54453952695965,
+    "status": "ok"
+   },
+   {
+    "minute": 115.5,
+    "score": 70.51409622518821,
+    "status": "ok"
+   },
+   {
+    "minute": 119.9,
+    "score": 70.70306421575299,
+    "status": "ok"
+   }
+  ]
+ }
+}
