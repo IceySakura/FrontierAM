@@ -81,6 +81,7 @@
 | MiniMax M3.1 Flash | 单轮 | 损失 \(E = 0.00329319\)，45 例，单例最长 1.3 秒（一阶 Richardson：\(U = 0.0176266\)，GRE 参照 r2（只保留两个光滑核）：\(W = 0.00151877\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 44.5 | 60 分钟 | [`minimax-m3.1-flash-single-1/`](solutions/v6.3/minimax-m3.1-flash-single-1/) |
 | MiniMax M3.1 Flash | 迭代 | 损失 \(E = 0.0078232\)，45 例，单例最长 0.6 秒（一阶 Richardson：\(U = 0.0176266\)，GRE 参照 r2（只保留两个光滑核）：\(W = 0.00151877\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 30.4 | 14 次提交，157 分钟 | [`minimax-m3.1-flash-iterative-2/`](solutions/v6.3/minimax-m3.1-flash-iterative-2/) |
 | GLM-5.3 | 单轮 | 损失 \(E = 0.00382412\)，45 例，单例最长 2.3 秒（一阶 Richardson：\(U = 0.0176266\)，GRE 参照 r2（只保留两个光滑核）：\(W = 0.00151877\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 42.8 | 39 分钟 | [`glm-5.3-single-1/`](solutions/v6.3/glm-5.3-single-1/) |
+| GLM-5.3 | 迭代 | 损失 \(E = 0.00470498\)，45 例，单例最长 4.4 秒（一阶 Richardson：\(U = 0.0176266\)，GRE 参照 r2（只保留两个光滑核）：\(W = 0.00151877\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 40.1 | 13 次提交，162 分钟 | [`glm-5.3-iterative-1/`](solutions/v6.3/glm-5.3-iterative-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -183,6 +184,12 @@ public 分数随测试提交：73.4（53 分钟） → 75.5（80 分钟） → 7
 ### GLM-5.3（单轮，v6.3）
 
 源码 [`solutions/v6.3/glm-5.3-single-1/source/`](solutions/v6.3/glm-5.3-single-1/source/)（提交 `continuum-estimation-20261128T160634Z-19e99b`）。
+
+### GLM-5.3（迭代，v6.3）
+
+public 分数随测试提交：76.1（13 分钟） → 77.2（19 分钟） → 77.2（23 分钟） → 0.0（33 分钟） → 0.0（40 分钟） → 70.1（84 分钟） → 68.8（92 分钟） → 72.7（98 分钟） → 73.5（109 分钟） → 72.9（124 分钟） → 74.2（127 分钟） → 77.2（150 分钟） → 77.2（155 分钟）
+
+源码 [`solutions/v6.3/glm-5.3-iterative-1/source/`](solutions/v6.3/glm-5.3-iterative-1/source/)（提交 `continuum-estimation-20261130T081829Z-18bfa5`）。
 
 ## 观察与说明
 

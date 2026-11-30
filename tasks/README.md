@@ -13,7 +13,7 @@
 | [ihvp-sequence](ihvp-sequence/README.md) | 25 |
 | [pdhcg-qp](pdhcg-qp/README.md) | 0 |
 | [blackbox-cubature](blackbox-cubature/README.md) | 18 |
-| [continuum-estimation](continuum-estimation/README.md) | 17 |
+| [continuum-estimation](continuum-estimation/README.md) | 18 |
 | [fluorescence-deconvolution](fluorescence-deconvolution/README.md) | 18 |
 
 本文件由 `scripts/site/build_task_pages.py` 生成。
