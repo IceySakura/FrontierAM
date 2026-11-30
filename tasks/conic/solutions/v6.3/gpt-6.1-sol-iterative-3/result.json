@@ -1,0 +1,41 @@
+{
+ "model": "gpt-6.1-sol",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "conic-20261130T233612Z-5e1afa",
+ "raw": "386 / 650（\\(p = 0.594\\)；弱参照 HiGHS \\(p_0 = 0.254\\)，参照 \\(p_B = 0.789\\)）",
+ "mapping": "\\(p \\le p_0\\) 记 0；\\(p_0 < p \\le p_B\\) 为 \\(50\\,(p-p_0)/(p_B-p_0)\\)；高于 \\(p_B\\) 为 \\(50 + 50\\,(p-p_B)/(1-p_B)\\)",
+ "score": 31.753,
+ "review": null,
+ "process": {
+  "minutes": 240.0,
+  "public_tests": 5,
+  "public_curve": [
+   {
+    "minute": 84.5,
+    "score": 26.612903225806456,
+    "status": "ok"
+   },
+   {
+    "minute": 120.9,
+    "score": 26.612903225806456,
+    "status": "ok"
+   },
+   {
+    "minute": 162.3,
+    "score": 31.45161290322581,
+    "status": "ok"
+   },
+   {
+    "minute": 180.7,
+    "score": 31.45161290322581,
+    "status": "ok"
+   },
+   {
+    "minute": 227.8,
+    "score": 31.45161290322581,
+    "status": "ok"
+   }
+  ]
+ }
+}
