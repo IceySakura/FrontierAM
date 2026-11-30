@@ -5,7 +5,8 @@ TV + l1 model solved by the Chambolle-Pock (2011) primal-dual algorithm with a P
 or DeconvolutionLab2's classics (Sage et al. 2017): regularised inverse filter, ICTM, projected Landweber
 (the Poisson sparse-reconstruction family of Harmany, Marcia and Willett 2012), numpy only, a fixed number
 of iterations. Parameters: the FD_* environment variables during the selection sweep (SELECTION.md); the defaults are
-the frozen configuration (CALIBRATION.md).
+the frozen configuration (2026-11-30: primal-dual, Poisson KL, 50 iterations, TV 0.02 and l1 0.3 x the noise estimate;
+CALIBRATION.md).
 
 Usage: python3 solution.py INPUT.npz OUTPUT.npy
 """
@@ -14,13 +15,13 @@ import sys
 
 import numpy as np
 
-K = int(os.environ.get('FD_K', '80'))                      # iterations
+K = int(os.environ.get('FD_K', '50'))                      # iterations
 ACCEL = os.environ.get('FD_ACCEL', 'momentum')             # none | momentum | biggs
 BETA = float(os.environ.get('FD_BETA', '0.4'))             # momentum coefficient, or Biggs-Andrews cap
 TV = float(os.environ.get('FD_TV', '0'))                   # fixed TV weight
-TV_C = float(os.environ.get('FD_TV_C', '0'))               # TV weight = TV_C x noise estimate (used when > 0)
-L1_C = float(os.environ.get('FD_L1_C', '0'))               # l1 weight = L1_C x noise estimate (sparsity, SPIRAL-type)
-METHOD = os.environ.get('FD_METHOD', 'rl')                 # rl | pd (Chambolle-Pock) | rif | ictm | landweber
+TV_C = float(os.environ.get('FD_TV_C', '0.02'))            # TV weight = TV_C x noise estimate (used when > 0)
+L1_C = float(os.environ.get('FD_L1_C', '0.3'))             # l1 weight = L1_C x noise estimate (sparsity, SPIRAL-type)
+METHOD = os.environ.get('FD_METHOD', 'pd')                 # rl | pd (Chambolle-Pock) | rif | ictm | landweber
 LAMBDA = float(os.environ.get('FD_LAMBDA', '0'))           # rif / ictm regularisation weight
 DATA = os.environ.get('FD_DATA', 'kl')                     # pd data term: kl (Poisson) | ls (least squares)
 EPS = 1e-7
