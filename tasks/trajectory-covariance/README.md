@@ -88,7 +88,6 @@ MCMC 的输出是相关的样本，不能用独立样本的公式算均值的标
 | MiniMax M3.1 Flash | 单轮 | 白化误差 \(E = 0.2255\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 50.8 | 47 分钟 | [`minimax-m3.1-flash-single-1/`](solutions/v6.3/minimax-m3.1-flash-single-1/) |
 | MiniMax M3.1 Flash | 迭代 | 白化误差 \(E = 0.2294\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 49.8 | 6 次提交，117 分钟 | [`minimax-m3.1-flash-iterative-1/`](solutions/v6.3/minimax-m3.1-flash-iterative-1/) |
 | GLM-5.4 | 单轮 | 白化误差 \(E = 0.2244\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 51.0 | 20 分钟 | [`glm-5.4-single-1/`](solutions/v6.3/glm-5.4-single-1/) |
-| GLM-5.4 | 迭代 | 白化误差 \(E = 0.2508\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 41.0 | 8 次提交，146 分钟 | [`glm-5.4-iterative-1/`](solutions/v6.3/glm-5.4-iterative-1/) |
 | GLM-5.3 | 单轮 | 白化误差 \(E = 0.3237\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 10.7 | 24 分钟 | [`glm-5.3-single-1/`](solutions/v6.3/glm-5.3-single-1/) |
 | GLM-5.3 | 迭代 | 白化误差 \(E = 0.2537\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 39.8 | 3 次提交，157 分钟 | [`glm-5.3-iterative-1/`](solutions/v6.3/glm-5.3-iterative-1/) |
 
@@ -183,12 +182,6 @@ public 分数随测试提交：0.0（30 分钟） → 0.0（58 分钟） → 33.
 ### GLM-5.4（单轮，v6.3）
 
 源码 [`solutions/v6.3/glm-5.4-single-1/source/`](solutions/v6.3/glm-5.4-single-1/source/)（提交 `trajectory-covariance-v2-20261130T055736Z-7e54ef`）。
-
-### GLM-5.4（迭代，v6.3）
-
-public 分数随测试提交：0.0（68 分钟） → 40.2（80 分钟） → 39.6（94 分钟） → 47.9（101 分钟） → 48.4（118 分钟） → 46.6（127 分钟） → 34.4（132 分钟） → 48.4（136 分钟）
-
-源码 [`solutions/v6.3/glm-5.4-iterative-1/source/`](solutions/v6.3/glm-5.4-iterative-1/source/)（提交 `trajectory-covariance-v2-20261130T134556Z-49d753`）。
 
 ### GLM-5.3（单轮，v6.3）
 

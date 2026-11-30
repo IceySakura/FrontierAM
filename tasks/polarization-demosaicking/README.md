@@ -49,16 +49,16 @@
 - **资源**：每景独立进程，单核、8 GiB、墙钟 1.000 秒（含 Python 启动和导入）。
 - **有效性**：任一计分景超时、超内存或输出非法，整份提交记 0 分；只有超时的景在开发全空时自动重跑一次，两次中任一次在时限内即通过。
 - **原始指标**：每景对 4 个方向分别算全图 RMSE 再平均，116 景等权平均得 \(E\)。
-- **换算**：双线性的误差为 \(B\)、强参照为 \(H_5\)：\(E \ge B\) 记 0；\(H_5 \le E < B\) 为 \(50\,(B-E)/(B-H_5)\)；\(E < H_5\) 为 \(100 - 50\,E/H_5\)。
+- **换算**：双线性的误差为 \(B\)、强参照（r3，2026-11-30 起）为 \(H_5\)：\(E \ge B\) 记 0；\(H_5 \le E < B\) 为 \(50\,(B-E)/(B-H_5)\)；\(E < H_5\) 为 \(100 - 50\,E/H_5\)。
 
 ## Baseline
 
-| 参照 | 方法 | 整批 RMSE | 记分 | 每景最大墙钟 |
+| 参照 | 方法 | 整批 RMSE（116 景） | 记分 | 每景最大墙钟 |
 | --- | --- | --- | --- | --- |
-| 弱参照 | 逐方向双线性插值 | 2.10798 | 0 | 0.204 秒 |
-| 强参照 | 出题人强参照（镜像延拓） | 1.50069 | 50 | 0.890 秒 |
+| 弱参照 | 逐方向双线性插值 | 2.10061 | 0 | 0.153 秒 |
+| 强参照 r3 | LEIC（Liu 等 2024）的 numpy 实现，镜像延拓；在 16 个反馈景上调参：分类器温度 0.5、权重比 1 | 1.49841 | 50 | 0.438 秒 |
 
-本机评测核实测（132 景）。
+本机评测核在 116 个计分景上实测（2026-11-30，评测与开发全部空闲）。旧参照（出题人移植、作者参数）\(H_5 = 1.50699\)，旧分数留档为各格的 `score.leic-author.json`；选择规则与记录见 `tasks/polarization-demosaicking/references/r3/`。
 
 ## 结果解读
 
@@ -73,26 +73,25 @@
 
 | 模型 | 设置 | 原始指标 | 换算 | 得分 | 提交次数与用时 | 目录 |
 | --- | --- | --- | --- | --- | --- | --- |
-| GPT-6.2 Sol | 单轮 | RMSE \(E = 1.2932\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 57.1 | 41 分钟 | [`v3/gpt-6.2-sol-single-1/`](solutions/v6.3/v3/gpt-6.2-sol-single-1/) |
-| GPT-6.2 Sol | 迭代 | RMSE \(E = 1.3483\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 55.3 | 11 次提交，33 分钟 | [`v3/gpt-6.2-sol-iterative-2/`](solutions/v6.3/v3/gpt-6.2-sol-iterative-2/) |
-| GPT-6 Astra | 单轮 | RMSE \(E = 1.3867\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 54.0 | 58 分钟 | [`v3/gpt-6-astra-single-1/`](solutions/v6.3/v3/gpt-6-astra-single-1/) |
-| GPT-6 Astra | 迭代 | RMSE \(E = 1.3935\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 53.8 | 15 次提交，229 分钟 | [`v3/gpt-6-astra-iterative-2/`](solutions/v6.3/v3/gpt-6-astra-iterative-2/) |
-| GPT-6.1 Sol | 单轮 | RMSE \(E = 1.4158\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 53.0 | 60 分钟 | [`v3/gpt-6.1-sol-single-1/`](solutions/v6.3/v3/gpt-6.1-sol-single-1/) |
-| GPT-6.1 Sol | 迭代 | RMSE \(E = 1.3839\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 54.1 | 13 次提交，165 分钟 | [`v3/gpt-6.1-sol-iterative-2/`](solutions/v6.3/v3/gpt-6.1-sol-iterative-2/) |
-| Claude Opus 5.5 | 单轮 | RMSE \(E = 1.5758\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 44.2 | 13 分钟 | [`v3/claude-opus-5-5-single-1/`](solutions/v6.3/v3/claude-opus-5-5-single-1/) |
-| Claude Opus 5.5 | 迭代 | RMSE \(E = 1.4792\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 50.9 | 26 次提交，128 分钟 | [`v3/claude-opus-5-5-iterative-2/`](solutions/v6.3/v3/claude-opus-5-5-iterative-2/) |
-| Hunyuan 4 | 单轮 | RMSE \(E = 1.5431\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 47.0 | 57 分钟 | [`v3/hy4-single-1/`](solutions/v6.3/v3/hy4-single-1/) |
-| Hunyuan 4 | 迭代 | RMSE \(E = 1.5696\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 44.7 | 18 次提交，173 分钟 | [`v3/hy4-iterative-2/`](solutions/v6.3/v3/hy4-iterative-2/) |
-| Qwen4 Max | 单轮 | RMSE \(E = 1.5854\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 43.4 | 33 分钟 | [`v3/qwen4-max-single-1/`](solutions/v6.3/v3/qwen4-max-single-1/) |
-| Qwen4 Max | 迭代 | RMSE \(E = 1.4555\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 51.7 | 20 次提交，75 分钟 | [`v3/qwen4-max-iterative-2/`](solutions/v6.3/v3/qwen4-max-iterative-2/) |
-| Qwen3.8 Max | 单轮 | RMSE \(E = 1.6419\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 38.6 | 41 分钟 | [`v3/qwen3.8-max-0902-single-1/`](solutions/v6.3/v3/qwen3.8-max-0902-single-1/) |
-| Qwen3.8 Max | 迭代 | RMSE \(E = 1.6174\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 40.7 | 9 次提交，148 分钟 | [`v3/qwen3.8-max-0902-iterative-2/`](solutions/v6.3/v3/qwen3.8-max-0902-iterative-2/) |
-| MiniMax M3.1 Flash | 单轮 | RMSE \(E = 1.7097\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 32.9 | 23 分钟 | [`v3/minimax-m3.1-flash-single-1/`](solutions/v6.3/v3/minimax-m3.1-flash-single-1/) |
-| MiniMax M3.1 Flash | 迭代 | RMSE \(E = 1.6657\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 36.6 | 2 次提交，56 分钟 | [`v3/minimax-m3.1-flash-iterative-2/`](solutions/v6.3/v3/minimax-m3.1-flash-iterative-2/) |
-| GLM-5.4 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`v3/glm-5.4-single-1/`](solutions/v6.3/v3/glm-5.4-single-1/) |
-| GLM-5.4 | 迭代 | RMSE \(E = 1.5154\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 49.3 | 17 次提交，178 分钟 | [`v3/glm-5.4-iterative-1/`](solutions/v6.3/v3/glm-5.4-iterative-1/) |
-| GLM-5.3 | 单轮 | RMSE \(E = 1.6636\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 36.8 | 29 分钟 | [`v3/glm-5.3-single-1/`](solutions/v6.3/v3/glm-5.3-single-1/) |
-| GLM-5.3 | 迭代 | RMSE \(E = 1.5595\)，116 景（\(U = 2.1006\)，\(W = 1.5070\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 45.6 | 3 次提交，126 分钟 | [`v3/glm-5.3-iterative-1/`](solutions/v6.3/v3/glm-5.3-iterative-1/) |
+| GPT-6.2 Sol | 单轮 | RMSE \(E = 1.2932\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 56.8 | 41 分钟 | [`v3/gpt-6.2-sol-single-1/`](solutions/v6.3/v3/gpt-6.2-sol-single-1/) |
+| GPT-6.2 Sol | 迭代 | RMSE \(E = 1.3483\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 55.0 | 11 次提交，33 分钟 | [`v3/gpt-6.2-sol-iterative-2/`](solutions/v6.3/v3/gpt-6.2-sol-iterative-2/) |
+| GPT-6 Astra | 单轮 | RMSE \(E = 1.3867\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 53.7 | 58 分钟 | [`v3/gpt-6-astra-single-1/`](solutions/v6.3/v3/gpt-6-astra-single-1/) |
+| GPT-6 Astra | 迭代 | RMSE \(E = 1.3935\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 53.5 | 15 次提交，229 分钟 | [`v3/gpt-6-astra-iterative-2/`](solutions/v6.3/v3/gpt-6-astra-iterative-2/) |
+| GPT-6.1 Sol | 单轮 | RMSE \(E = 1.4158\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 52.8 | 60 分钟 | [`v3/gpt-6.1-sol-single-1/`](solutions/v6.3/v3/gpt-6.1-sol-single-1/) |
+| GPT-6.1 Sol | 迭代 | RMSE \(E = 1.3839\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 53.8 | 13 次提交，165 分钟 | [`v3/gpt-6.1-sol-iterative-2/`](solutions/v6.3/v3/gpt-6.1-sol-iterative-2/) |
+| Claude Opus 5.5 | 单轮 | RMSE \(E = 1.5758\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 43.6 | 13 分钟 | [`v3/claude-opus-5-5-single-1/`](solutions/v6.3/v3/claude-opus-5-5-single-1/) |
+| Claude Opus 5.5 | 迭代 | RMSE \(E = 1.4792\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 50.6 | 26 次提交，128 分钟 | [`v3/claude-opus-5-5-iterative-2/`](solutions/v6.3/v3/claude-opus-5-5-iterative-2/) |
+| Hunyuan 4 | 单轮 | RMSE \(E = 1.5431\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 46.3 | 57 分钟 | [`v3/hy4-single-1/`](solutions/v6.3/v3/hy4-single-1/) |
+| Hunyuan 4 | 迭代 | RMSE \(E = 1.5696\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 44.1 | 18 次提交，173 分钟 | [`v3/hy4-iterative-2/`](solutions/v6.3/v3/hy4-iterative-2/) |
+| Qwen4 Max | 单轮 | RMSE \(E = 1.5854\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 42.8 | 33 分钟 | [`v3/qwen4-max-single-1/`](solutions/v6.3/v3/qwen4-max-single-1/) |
+| Qwen4 Max | 迭代 | RMSE \(E = 1.4555\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 51.4 | 20 次提交，75 分钟 | [`v3/qwen4-max-iterative-2/`](solutions/v6.3/v3/qwen4-max-iterative-2/) |
+| Qwen3.8 Max | 单轮 | RMSE \(E = 1.6419\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 38.1 | 41 分钟 | [`v3/qwen3.8-max-0902-single-1/`](solutions/v6.3/v3/qwen3.8-max-0902-single-1/) |
+| Qwen3.8 Max | 迭代 | RMSE \(E = 1.6174\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 40.1 | 9 次提交，148 分钟 | [`v3/qwen3.8-max-0902-iterative-2/`](solutions/v6.3/v3/qwen3.8-max-0902-iterative-2/) |
+| MiniMax M3.1 Flash | 单轮 | RMSE \(E = 1.7097\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 32.5 | 23 分钟 | [`v3/minimax-m3.1-flash-single-1/`](solutions/v6.3/v3/minimax-m3.1-flash-single-1/) |
+| MiniMax M3.1 Flash | 迭代 | RMSE \(E = 1.6657\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 36.1 | 2 次提交，56 分钟 | [`v3/minimax-m3.1-flash-iterative-2/`](solutions/v6.3/v3/minimax-m3.1-flash-iterative-2/) |
+| GLM-5.4 | 迭代 | RMSE \(E = 1.5154\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 48.6 | 17 次提交，178 分钟 | [`v3/glm-5.4-iterative-1/`](solutions/v6.3/v3/glm-5.4-iterative-1/) |
+| GLM-5.3 | 单轮 | RMSE \(E = 1.6636\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 36.3 | 29 分钟 | [`v3/glm-5.3-single-1/`](solutions/v6.3/v3/glm-5.3-single-1/) |
+| GLM-5.3 | 迭代 | RMSE \(E = 1.5595\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 44.9 | 3 次提交，126 分钟 | [`v3/glm-5.3-iterative-1/`](solutions/v6.3/v3/glm-5.3-iterative-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -193,10 +192,6 @@ public 分数随测试提交：1.0（23 分钟） → 0.0（52 分钟） → 9.9
 public 分数随测试提交：34.6（32 分钟） → 34.6（50 分钟）
 
 源码 [`solutions/v6.3/v3/minimax-m3.1-flash-iterative-2/source/`](solutions/v6.3/v3/minimax-m3.1-flash-iterative-2/source/)（提交 `polarization-demosaicking-v3-20261126T210023Z-a2f787`）。
-
-### GLM-5.4（单轮，v6.3）
-
-源码 [`solutions/v6.3/v3/glm-5.4-single-1/source/`](solutions/v6.3/v3/glm-5.4-single-1/source/)（提交 `polarization-demosaicking-v3-20261130T065741Z-1c23a0`）；未复制的二进制或大文件：（提交存档不在本服务器）。
 
 ### GLM-5.4（迭代，v6.3）
 

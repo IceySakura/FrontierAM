@@ -4,16 +4,16 @@
 
 | task | 已评提交 |
 | --- | --- |
-| [conic](conic/README.md) | 32 |
+| [conic](conic/README.md) | 31 |
 | [exponential](exponential/README.md) | 29 |
-| [galaxy-gravity](galaxy-gravity/README.md) | 27 |
-| [polarization-demosaicking](polarization-demosaicking/README.md) | 30 |
-| [trajectory-covariance](trajectory-covariance/README.md) | 22 |
+| [galaxy-gravity](galaxy-gravity/README.md) | 26 |
+| [polarization-demosaicking](polarization-demosaicking/README.md) | 29 |
+| [trajectory-covariance](trajectory-covariance/README.md) | 21 |
 | [species-tree](species-tree/README.md) | 23 |
-| [ihvp-sequence](ihvp-sequence/README.md) | 28 |
+| [ihvp-sequence](ihvp-sequence/README.md) | 27 |
 | [pdhcg-qp](pdhcg-qp/README.md) | 0 |
 | [blackbox-cubature](blackbox-cubature/README.md) | 20 |
-| [continuum-estimation](continuum-estimation/README.md) | 20 |
-| [fluorescence-deconvolution](fluorescence-deconvolution/README.md) | 20 |
+| [continuum-estimation](continuum-estimation/README.md) | 19 |
+| [fluorescence-deconvolution](fluorescence-deconvolution/README.md) | 19 |
 
 本文件由 `scripts/site/build_task_pages.py` 生成。
