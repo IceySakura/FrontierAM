@@ -264,9 +264,10 @@ def grade(tasks: list[str], workers: int, queue_only: bool = False) -> None:
                             str(workers), '--drain'], cwd=ROOT, check=False, env=env)
 
 
-RERUN_LANE = 'conic-feedback-queue.txt'   # the formal rerun lane (scripts/rounds/conic-feedback-reruns.sh)
-RERUN_ATTEMPTS = 3                         # its concurrency
-TEST_GIB, DEV_GIB = 8.5, 8.5               # test lease of the rerun task (conic), largest development lease
+# Formal attempt lanes the spare leaves room for, by their queue file, with their concurrency: the conic rerun lane
+# (scripts/rounds/conic-feedback-reruns.sh) and the GLM-5.4 lane on the apihy channel (scripts/rounds/glm54-apihy.sh)
+RERUN_LANES = {'conic-feedback-queue.txt': 3, 'glm54-apihy-queue.txt': 3}
+TEST_GIB, DEV_GIB = 8.5, 8.5               # test lease of an iterative attempt, largest development lease
 
 
 def spare(tasks: list[str], most: int) -> None:
@@ -301,9 +302,10 @@ def spare(tasks: list[str], most: int) -> None:
         if pending and len(threads) < most:
             with open(OUT / 'spare.lock', 'w') as lock:
                 fcntl.flock(lock, fcntl.LOCK_EX)
-                lane = subprocess.run(['pgrep', '-f', RERUN_LANE], capture_output=True).returncode == 0
+                attempts = sum(n for queue, n in RERUN_LANES.items()
+                               if subprocess.run(['pgrep', '-f', queue], capture_output=True).returncode == 0)
                 live = broker._live('attempt')
-                reserve = (live * TEST_GIB + max(0, RERUN_ATTEMPTS - live) * DEV_GIB) * gib if lane else 0
+                reserve = (live * TEST_GIB + max(0, attempts - live) * DEV_GIB) * gib if attempts else 0
                 used = sum(int(r.get('memory_bytes', 0)) for r in broker.leases())
                 need = ARENA_TASKS[pending[0]['task']].grade_memory
                 if broker._live('priority') == 0 and used + need + reserve <= layout['memory_budget_bytes']:

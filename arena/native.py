@@ -83,7 +83,7 @@ HARNESS = {
     'qwen3.8-max': 'claude',
     'qwen3.8-max-0902': 'claude',
     'qwen4-max': 'codex',  # AI Hub offers only the Responses passthrough (2026-11-25)
-    'glm-5.4': 'codex',  # AI Hub offers the zhipu Responses passthrough and Chat Completions, no Messages (2026-11-28)
+    'glm-5.4': 'claude',  # the user's apihy channel serves Messages (2026-12-01); on AI Hub (Responses only) it ran Codex
     'glm-5.3': 'claude',  # /standard/v1/messages answers with signed thinking and tool use (ATR's entry; 2026-11-28)
     'intern-s2': 'claude',
 }
@@ -91,6 +91,7 @@ CREDENTIALS = {
     'hy4': ('HY4_TAIJI_MESSAGE_API_TOKEN', Path('/root/.frontieram/hy4-taiji.token')),
     'qwen3.8-max': ('QWEN_TOKEN_PLAN_KEY', Path('/root/.frontieram/qwen-maas.key')),  # Qwen token-plan Anthropic endpoint
     'intern-s2': ('INKSTONE_API_KEY', Path('/root/.frontieram/inkstone.key')),  # Intern token-plan Messages endpoint
+    'glm-5.4': ('APIHY_API_KEY', Path('/root/.frontieram/apihy.key')),  # the user's apihy channel, for GLM-5.4 only
 }
 # FRONTIERAM_AIHUB_KEY_FILE points one attempt at another AI Hub project's key (2026-12-01: project 429 out of budget).
 DEFAULT_CREDENTIAL = ('AIHUB_API_KEY', Path(os.environ.get('FRONTIERAM_AIHUB_KEY_FILE', '/root/.frontieram/aihub.key')))
@@ -105,6 +106,8 @@ UPSTREAM_STREAM = {'claude-opus-5-5', 'gpt-6-astra', 'gpt-6.1-sol', 'gpt-6.2-sol
 # window, no output cap field). Until 2026-12-01 gpt-6.1-sol and gpt-6.2-sol ran on AI Hub's azure provider.
 ATR_MODEL = {'gpt-6-astra': 'gpt-6-astra-account', 'gpt-6.1-sol': 'gpt-6.1-sol-account', 'gpt-6.2-sol': 'gpt-6.2-sol-account'}
 ATR_ENV = {model: {'ATR_OPENAI_CREDENTIAL_FILE': '/root/.config/atr/openai.json'} for model in ATR_MODEL}
+# GLM-5.4 on the user's apihy channel (2026-12-01; ATR models.yaml glm-5.4-apihy: Messages, effort max, 1M window)
+ATR_MODEL['glm-5.4'] = 'glm-5.4-apihy'
 # AI Hub provider per model where it is not ATR's default.
 MODEL_PROVIDER: dict[str, str] = {}
 # Extra request fields per model: Intern S2's documented sampling (model card: temperature 0.8, top_p 0.95, top_k 50);
