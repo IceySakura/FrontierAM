@@ -11,6 +11,7 @@ MODEL=${1:-gpt-6.2-sol}
 N=${2:-1}
 case $MODEL in gpt-6.2-sol) TAG=sol62;; gpt-6.1-sol) TAG=sol;; claude-opus-5-5) TAG=opus;; deepseek-flash) TAG=dsflash;;
   qwen3.8-max-0902) TAG=qwen;;
+  qwen3.8-max-0902) TAG=qwen;;
   *) echo "unknown model $MODEL" >&2; exit 2;; esac
 TASK=${TASK:-blackbox-cubature-v3}
 case $TASK in blackbox-cubature-v3) PFX=v3trial;; blackbox-cubature-v3.1) PFX=v31trial;; blackbox-cubature-v3.2) PFX=v32trial;;
