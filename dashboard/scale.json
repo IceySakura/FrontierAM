@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02 06:19",
+ "generated": "2026-12-02 06:49",
  "marks": [
   60,
   120,
@@ -2268,11 +2268,11 @@
    "task": "galaxy-gravity-v4",
    "version": "v4",
    "svg": "assets/scale/galaxy-gravity.svg",
-   "graded": 10,
+   "graded": 13,
    "gradable": 26,
    "notes": [
     "只评每个检查点（15、30、60、90、120、180、240 分钟）时最新的快照，曲线在检查点上是准确的。",
-    "评分进行中：已评 10 / 26 个快照；未评的快照沿用此前最后一个已评快照的分数。"
+    "评分进行中：已评 13 / 26 个快照；未评的快照沿用此前最后一个已评快照的分数。"
    ],
    "rows": [
     {
@@ -2400,13 +2400,21 @@
      "attempt": 2,
      "tests": 7,
      "gradable": 2,
-     "graded": 0,
+     "graded": 2,
      "first_test_minute": 30.5,
      "end_minute": 89.0,
      "formal": 14.449,
-     "first": null,
-     "last": null,
-     "at_60": 0.0,
+     "first": {
+      "minute": 45.7,
+      "public": 0.0,
+      "private": 4.167568771781193
+     },
+     "last": {
+      "minute": 86.5,
+      "public": 0.0,
+      "private": 14.449009722025172
+     },
+     "at_60": 4.167568771781193,
      "at_120": 14.449,
      "at_180": 14.449,
      "at_240": 14.449
@@ -2416,12 +2424,20 @@
      "attempt": 5,
      "tests": 1,
      "gradable": 1,
-     "graded": 0,
+     "graded": 1,
      "first_test_minute": 182.6,
      "end_minute": 200.5,
      "formal": 0.0,
-     "first": null,
-     "last": null,
+     "first": {
+      "minute": 182.6,
+      "public": 0.0,
+      "private": 0.0
+     },
+     "last": {
+      "minute": 182.6,
+      "public": 0.0,
+      "private": 0.0
+     },
      "at_60": 0.0,
      "at_120": 0.0,
      "at_180": 0.0,
