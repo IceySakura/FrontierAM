@@ -1,0 +1,51 @@
+{
+ "model": "claude-opus-5-5",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "conic-20261201T023509Z-bf2ac5",
+ "raw": "473 / 650（\\(p = 0.728\\)；弱参照 HiGHS \\(p_0 = 0.254\\)，参照 \\(p_B = 0.789\\)）",
+ "mapping": "\\(p \\le p_0\\) 记 0；\\(p_0 < p \\le p_B\\) 为 \\(50\\,(p-p_0)/(p_B-p_0)\\)；高于 \\(p_B\\) 为 \\(50 + 50\\,(p-p_B)/(1-p_B)\\)",
+ "score": 44.253,
+ "review": null,
+ "process": {
+  "minutes": 194.9,
+  "public_tests": 7,
+  "public_curve": [
+   {
+    "minute": 46.9,
+    "score": 51.47058823529412,
+    "status": "ok"
+   },
+   {
+    "minute": 101.5,
+    "score": 36.29032258064516,
+    "status": "ok"
+   },
+   {
+    "minute": 115.4,
+    "score": 41.93548387096774,
+    "status": "ok"
+   },
+   {
+    "minute": 128.7,
+    "score": 49.193548387096776,
+    "status": "ok"
+   },
+   {
+    "minute": 144.5,
+    "score": 41.93548387096774,
+    "status": "ok"
+   },
+   {
+    "minute": 158.9,
+    "score": 44.35483870967742,
+    "status": "ok"
+   },
+   {
+    "minute": 179.2,
+    "score": 49.193548387096776,
+    "status": "ok"
+   }
+  ]
+ }
+}
