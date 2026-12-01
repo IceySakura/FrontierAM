@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | exponential | Lanczos 计算 \(e^{-tA}b\) 的近似实例最优（DGK 1998 式 (45)） | 已选 |
 | conic | Dahl–Andersen 双割线 BFGS 缩放的有界性猜想；带三阶校正时的复杂度 | 中弱（12-01 下午复查：主问题 2026-08 已解决，剩下的子问题窄，且只涉及约 6% 的实例） |
-| continuum-estimation | GRE 高阶加速定理推广到非多项式（分数阶）误差界与小设计 | 强（12-01 下午复查确认） |
+| continuum-estimation | GRE 高阶加速定理推广到非多项式（分数阶）误差界与小设计 | 弱（12-01 傍晚复查：底层问题经典已解，空白只属于 GRE 的证明工具，很可能用标准技巧补上，重要性有限） |
 | species-tree | 带基因树估计误差时加权四元组方法的一致性条件 | 中强 |
 | trajectory-covariance | 可逆链多元初始序列估计的一致性与速率 | 中（参照付费，空白待逐条核实） |
 | ihvp-sequence | 跨序列学习求解器参数 | 弱（主线已闭合） |
@@ -51,6 +51,12 @@
   - 2026 年的后续工作 C. J. Oates, R. Howey, T. Karvonen, *Sparse Probabilistic Richardson Extrapolation*（arXiv:2604.02072 v2）沿用同一定理，仍假设误差界为总次数 \(r\) 的多项式、设计满足箱填充距离条件，并写道 "it is possible that the data requirement in Theorem 2 could be reduced using a sharper argument"。没有找到推广到非多项式误差界的工作。
   - 一维时取得加速至少要 \(s\ge1\)，箱填充距离 \(\rho\le1/(2(r+2s))\le1/6\)；4–5 个点（尤其是几何网格，最大空隙约为区间一半）不满足，定理对实验的设计给不出保证。
   - 题目设计上应同时要求分数阶误差界、分数光滑度（归一化误差 \(x^{-r}(f(x)-f(0))\) 只有有限的分数阶光滑性）与小设计下的显式常数；未知阶部分（原文命题 12 的单侧一致性）作者认为已是最强，不再出题。
+- **12-01 傍晚复查**（用户指出：定理没覆盖实验情形，不等于这一情形重要、没人做过或真的困难；还要考虑怎样评价结果），结论降为弱：
+  - 已有结论：收敛阶已知时，任意实数指数的 Richardson 外推（\(A(y)\sim A+\sum\alpha_ky^{\sigma_k}\)）在几何网格上有完整的收敛与稳定性理论（实数指数 Bulirsch–Stoer；复数指数与对数项 Sidi；A. Sidi, *Practical Extrapolation Methods*, CUP 2003，第 1 章；GREP 的完整理论见 Sidi, SIAM J. Numer. Anal. 1995）。分数阶本身不是空白。
+  - 收敛阶未知时，计分族有 6 个未知数而只有 4–5 个观测，不限制参数时最坏误差无界（二点论证；Delahaye–Germain-Bonne 1980、1982），没有可出的开放定理。
+  - 难度：GRE 的证明基于局部多项式再现与范数集。*Generalized local polynomial reproductions*（Found. Comput. Math. 2026；arXiv:2410.12973）把范数集推广到任意满足倍增条件与 Markov 型不等式的有限维空间；Müntz 多项式有经典的 Newman 不等式。分数阶版本很可能是这些工具的组合。
+  - 重要性：GRE 作者把多项式前提当作一个可用多项式上界规避的缺点；2026 年的后续工作把主要局限定位在维数依赖，而不是分数阶。
+  - 评价：按参考题的细则，“分数阶版本的 GRE 定理”会算作范围推广且保证可比（约 66.7 分），但它可能只是标准工具的组合，容易高估。
 
 ### species-tree
 
@@ -93,4 +99,4 @@
 
 ## 建议
 
-先出 continuum-estimation，其次 species-tree；conic 降为备选（剩下的子问题窄、只涉及少数实例，并有低价闭合的风险）；trajectory-covariance 等拿到 2026 年那篇的定理再定；其余暂不出。每道题出题前照 exponential 的流程：写出参照的准确陈述、复查开放性、登记平凡清单、试评。
+按“开放、与题面一致、实验情形重要、没有已有结论覆盖、确实困难、结果能公正评价”六条重新筛选：目前只有 exponential 全部满足（DGK 1998 的问题由该方向一线研究者在 2024–2026 年反复列为开放，参照组含 Lanczos，评价有明确的闭合定义）。continuum 降为弱；conic 降为备选（剩下的子问题窄、只涉及少数实例，并有低价闭合的风险）；species-tree 需按同样六条复查后再定；trajectory-covariance 等拿到 2026 年那篇的定理再定；其余暂不出。每道题出题前照 exponential 的流程：写出参照的准确陈述、复查开放性、登记平凡清单、试评。
