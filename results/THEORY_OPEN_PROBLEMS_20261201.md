@@ -14,8 +14,8 @@
 | 题目 | 候选问题 | 判断 |
 | --- | --- | --- |
 | exponential | Lanczos 计算 \(e^{-tA}b\) 的近似实例最优（DGK 1998 式 (45)） | 已选 |
-| conic | MOSEK/Clarabel 型非对称锥内点法的复杂度：三阶校正项、二次目标下的中心路径 | 强（出题前要排除 2025-09 一篇新工作的覆盖范围） |
-| continuum-estimation | GRE 高阶加速定理推广到非多项式（分数阶）误差界 | 强 |
+| conic | Dahl–Andersen 双割线 BFGS 缩放的有界性猜想；带三阶校正时的复杂度 | 中弱（12-01 下午复查：主问题 2026-08 已解决，剩下的子问题窄，且只涉及约 6% 的实例） |
+| continuum-estimation | GRE 高阶加速定理推广到非多项式（分数阶）误差界与小设计 | 强（12-01 下午复查确认） |
 | species-tree | 带基因树估计误差时加权四元组方法的一致性条件 | 中强 |
 | trajectory-covariance | 可逆链多元初始序列估计的一致性与速率 | 中（参照付费，空白待逐条核实） |
 | ihvp-sequence | 跨序列学习求解器参数 | 弱（主线已闭合） |
@@ -35,14 +35,22 @@
   - Badenbroek, Dahl："MOSEK uses a higher-order corrector that depends on the third derivative of the primal barrier, where we have used (21a)–(21c)"，即三阶校正项不在分析之内。
   - Clarabel（Goulart, Chen, Math. Program. Comput. 2026）："When \(P\ne0\) and the cone \(\mathcal K\) is nonsymmetric, we are not aware of any literature establishing a theoretical guarantee for the existence of a central path."
 - **与题面一致**：题目包含指数锥与二次目标；参照 Clarabel 对非对称锥用的正是 Dahl–Andersen 的 BFGS 原始-对偶缩放与三阶校正（Clarabel 论文 3.1 节）。
-- **待查**：Dahl, Tunçel, Vandenberghe, arXiv:2509.10263（2025-09）对负曲率障碍给出复杂度量的渐近紧上界 4/3，得到对称与“一些非对称”原始-对偶算法的 \(O(\sqrt\vartheta\ln(1/\epsilon))\)，并以指数锥为例。缩放有界性这一层可能已部分解决；出题前必须逐条核对，剩下的应是三阶校正项与二次目标两部分。
+- **12-01 下午复查**（结论降为中弱）：
+  - arXiv:2608.09206（2026-08，*A primal–dual interior-point method for nonsymmetric conic optimization with conjugate-free scaling*）用单割线 BFGS 缩放，在齐次自对偶预测-校正框架下证明了一般非对称锥（含指数锥）的 \(O(\sqrt\nu\log(1/\varepsilon))\)，原文写明改进了 Badenbroek–Dahl 的 \(O(\nu\log(1/\varepsilon))\)。“实用非对称锥内点法能否达到 \(\sqrt\nu\)”这一主问题已经解决。
+  - Dahl, Tunçel, Vandenberghe, arXiv:2509.10263（2025-09）只对负曲率障碍证明 \(\xi_F\le4/3\)；标准指数锥障碍不具有负曲率（Dahl–Andersen 2022 给出反例 \(\hat x=(1,e^{-2},0)\)、\(\hat u=(1,0,0)\)），所以指数锥不在其覆盖内，原文结论节把“每个锥是否有负曲率障碍或 \(\xi_F\le4/3\) 的障碍”列为开放问题。
+  - 仍开放的只剩：Clarabel、MOSEK 实际用的双割线 BFGS 缩放全局有界（Dahl–Andersen 的猜想，观察到的最大值 1.72，最优缩放猜想为 1.2532）；带三阶校正时的复杂度。Badenbroek–Dahl 已在邻域内把该缩放夹在原始、对偶障碍的 Hessian 之间，与 2026-08 的分析拼接很可能就得到双割线版本的 \(\sqrt\nu\)，有低价闭合的风险。
+  - 与题面的一致性只是部分：公开反馈集 145 例中指数锥只有 9 例（约 6%），全部是线性目标（\(P=0\)），所以 Clarabel 原文“二次目标加非对称锥时中心路径是否存在”的空白在实验里不出现；占主体的线性、二次规划（113 例）用对称锥，没有对应的开放问题。理论改进对成功率的实际影响也很小（实际迭代数与 \(\sqrt\nu\) 或 \(\nu\) 的界无关）。
 
 ### continuum-estimation
 
 - **问题**：GRE（Gauss–Richardson 外推）的高阶收敛保证推广到非多项式误差界。
 - **参照**：C. J. Oates 等, *Probabilistic Richardson extrapolation*, J. R. Stat. Soc. B（2025），定理 2（有限光滑）：\(|f(0)-m_n^h[f](0)|\le C_{r,s}\rho^s|f|_{H_k}h^s\|b\|_{L^\infty}\)，要求 \(b\in\pi_r\)（多项式误差界），且箱填充距离 \(\rho\le1/(\gamma_d(r+2s))\)。
 - **开放的证据**：原文 "these results require the error bound \(b\) to be a polynomial; this is an intrinsic part of our proof strategy, which is based on local polynomial reproduction, and cannot easily be relaxed"；结论节把“回归模型错设时的理论”列为待做。未知阶时，原文的命题 12 只有单侧一致性，作者认为这已是能期待的最强结论，这一部分不再出题。
-- **与题面一致**：计分族 \(y=t+ax^p+bx^q+cx^{q+3/2}\)，\(p,q\) 非整数，正是非多项式误差界；实验的强参照就是 GRE。定理还要求设计足够密，题目只有 4–5 个点，小样本版本也是自然的改进方向。
+- **与题面一致**：题面写明“收敛阶未知且为正”，每例 4–5 个可能不均匀的层级。实验强参照 r2（`references/r2/source/gre_reference.py`）的模型是 \(y(x)=\mu+x^rg(x)\)，收敛阶 \(r\) 取自网格 \(\{0.5,0.75,1,1.25,1.5,1.75,2,2.5,3\}\)，大半非整数：参照算法实际运行的设置正是定理没有覆盖的部分。
+- **12-01 下午复查**（确认为强）：
+  - 2026 年的后续工作 C. J. Oates, R. Howey, T. Karvonen, *Sparse Probabilistic Richardson Extrapolation*（arXiv:2604.02072 v2）沿用同一定理，仍假设误差界为总次数 \(r\) 的多项式、设计满足箱填充距离条件，并写道 "it is possible that the data requirement in Theorem 2 could be reduced using a sharper argument"。没有找到推广到非多项式误差界的工作。
+  - 一维时取得加速至少要 \(s\ge1\)，箱填充距离 \(\rho\le1/(2(r+2s))\le1/6\)；4–5 个点（尤其是几何网格，最大空隙约为区间一半）不满足，定理对实验的设计给不出保证。
+  - 题目设计上应同时要求分数阶误差界、分数光滑度（归一化误差 \(x^{-r}(f(x)-f(0))\) 只有有限的分数阶光滑性）与小设计下的显式常数；未知阶部分（原文命题 12 的单侧一致性）作者认为已是最强，不再出题。
 
 ### species-tree
 
@@ -85,4 +93,4 @@
 
 ## 建议
 
-先出 conic（排除 2025-09 那篇的覆盖后）与 continuum-estimation，其次 species-tree；trajectory-covariance 等拿到 2026 年那篇的定理再定；其余暂不出。每道题出题前照 exponential 的流程：写出参照的准确陈述、复查开放性、登记平凡清单、试评。
+先出 continuum-estimation，其次 species-tree；conic 降为备选（剩下的子问题窄、只涉及少数实例，并有低价闭合的风险）；trajectory-covariance 等拿到 2026 年那篇的定理再定；其余暂不出。每道题出题前照 exponential 的流程：写出参照的准确陈述、复查开放性、登记平凡清单、试评。
