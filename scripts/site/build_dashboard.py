@@ -463,6 +463,8 @@ BOARD_MODELS = ['gpt-6.2-sol', 'gpt-6-astra', 'gpt-6.1-sol', 'claude-opus-5-5', 
 
 
 def index_page(site: dict, tasks: list[dict]) -> str:
+    tasks = [t for t in tasks if t.get('board', True)]   # "board": false keeps a task off the main page (pdhcg-qp)
+
     def models_of(groups) -> list[str]:
         found = []
         for group in groups:

@@ -278,7 +278,10 @@ PROTOCOLS = ('v6.3', 'v6.2', 'v6.1', 'v6')  # newest first; the board shows the 
 
 
 def write_board(metas: list[dict], names: list[str]) -> None:
-    """Scoreboard of the newest protocol with results into README.md between the board markers."""
+    """Scoreboard of the newest protocol with results into README.md between the board markers; a task whose meta.json
+    has "board": false gets no row (pdhcg-qp, user request 2026-12-01)."""
+    names = [n for m, n in zip(metas, names) if m.get('board', True)]
+    metas = [m for m in metas if m.get('board', True)]
     protocol = next(p for p in PROTOCOLS if any(g.get('protocol') == p and g['results'] for m in metas for g in m['result_groups']))
     newest = [next((g for g in meta['result_groups'] if g.get('protocol') == protocol), None) for meta in metas]  # newest task version
     groups = [g for g in newest if g]

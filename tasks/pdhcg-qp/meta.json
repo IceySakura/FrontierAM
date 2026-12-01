@@ -1,6 +1,7 @@
 {
   "id": "pdhcg-qp-v1",
   "order": 8,
+  "board": false,
   "title": "稀疏凸二次规划",
   "category": "数值优化",
   "summary": "在固定 CPU 资源下求解稀疏凸二次规划，输出原始解和不等式乘子，由独立 KKT 检查器验证；在同机重测参照后比较正确率与耗时。",
