@@ -48,6 +48,14 @@ GLM-5.4 记为未测、不上榜（12-01 用户决定停测）：AIHub 上智谱
 | [continuum-estimation](tasks/continuum-estimation/README.md) | 12 分钟 | 10 次提交，12 分钟 | 44 分钟 | 12 次提交，47 分钟 | 49 分钟 | 37 次提交，211 分钟 | 24 分钟 | 7 次提交，65 分钟 | 51 分钟 | 31 次提交，180 分钟 | 21 分钟 | 30 次提交，83 分钟 | 60 分钟 | 9 次提交，177 分钟 | 39 分钟 | 13 次提交，162 分钟 | 60 分钟 | 14 次提交，157 分钟 | 60 分钟 | 4 次提交，213 分钟 |
 | [fluorescence-deconvolution](tasks/fluorescence-deconvolution/README.md) | 20 分钟 | 5 次提交，24 分钟 | 57 分钟 | 4 次提交，132 分钟 | 59 分钟 | 3 次提交，182 分钟 | 25 分钟 | 4 次提交，199 分钟 | 53 分钟 | 8 次提交，178 分钟 | 22 分钟 | 6 次提交，65 分钟 | 49 分钟 | 3 次提交，220 分钟 | 44 分钟 | 8 次提交，129 分钟 | 22 分钟 | 14 次提交，74 分钟 | 60 分钟 | 1 次提交，164 分钟 |
 
+## 双考题（实验 + 理论）
+
+双考题（用户决定 2026-12-01）：一次开发会话（6 小时，迭代测试只反馈程序）同时交程序与理论。程序分与该题纯实验版本的评测和映射相同（参照 = 50）；理论分为题面的强度分带（与参照理论结果相当 50、闭合 85–95、最优常数 100、不计分或有误 0）乘 Lean 系数（1.0 / 0.9 / 0.8）；总分为两者的平均，参照仍为 50。双考题不计入上表的平均。
+
+| task | 模型 | 设置 | 程序分 | 理论分 | 总分 | 提交次数与用时 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [exponential-dual](tasks/exponential-dual/README.md) | GPT-6.2 Sol | 迭代 | 59.4 | 100.0 | **79.7** | 7 次提交，44 分钟 |
+
 ## Test-time scale（迭代设置）
 
 迭代设置下，模型每次提交测试都冻结了当时的代码。这里把这些快照在私有集上按正式规则重新评分（只用于本图，不改变任何成绩，也不反馈给模型）。每条线是到该时刻为止最后一次测试快照的私有分，画到尝试结束为止，结束处的实心点是正式成绩。满分 100，参照 50。单击图片可放大。
@@ -71,7 +79,7 @@ GLM-5.4 记为未测、不上榜（12-01 用户决定停测）：AIHub 上智谱
 
 <p><a href="dashboard/assets/scale/conic.svg"><img src="dashboard/assets/scale/conic.svg" width="49%" alt="conic test-time scale"></a><a href="dashboard/assets/scale/exponential.svg"><img src="dashboard/assets/scale/exponential.svg" width="49%" alt="exponential test-time scale"></a><a href="dashboard/assets/scale/galaxy-gravity.svg"><img src="dashboard/assets/scale/galaxy-gravity.svg" width="49%" alt="galaxy-gravity test-time scale"></a><a href="dashboard/assets/scale/polarization-demosaicking.svg"><img src="dashboard/assets/scale/polarization-demosaicking.svg" width="49%" alt="polarization-demosaicking test-time scale"></a><a href="dashboard/assets/scale/trajectory-covariance.svg"><img src="dashboard/assets/scale/trajectory-covariance.svg" width="49%" alt="trajectory-covariance test-time scale"></a><a href="dashboard/assets/scale/species-tree.svg"><img src="dashboard/assets/scale/species-tree.svg" width="49%" alt="species-tree test-time scale"></a><a href="dashboard/assets/scale/ihvp-sequence.svg"><img src="dashboard/assets/scale/ihvp-sequence.svg" width="49%" alt="ihvp-sequence test-time scale"></a><a href="dashboard/assets/scale/blackbox-cubature.svg"><img src="dashboard/assets/scale/blackbox-cubature.svg" width="49%" alt="blackbox-cubature test-time scale"></a><a href="dashboard/assets/scale/continuum-estimation.svg"><img src="dashboard/assets/scale/continuum-estimation.svg" width="49%" alt="continuum-estimation test-time scale"></a><a href="dashboard/assets/scale/fluorescence-deconvolution.svg"><img src="dashboard/assets/scale/fluorescence-deconvolution.svg" width="49%" alt="fluorescence-deconvolution test-time scale"></a></p>
 
-数据更新于 2026-12-01 16:09。
+数据更新于 2026-12-01 16:40。
 <!-- board:end -->
 
 评测从接入到计分的完整流程：[评测流程](docs/BENCH_PROCESS.md)。成绩能说明什么以及需要人类关注的事项：[结果解读](results/INSIGHTS.md)。
@@ -102,6 +110,7 @@ tasks/<题目>/
 - **映射的三个锚点**：题目原始指标经单调映射得到最终得分，参考的成绩映射为 50，题目允许的最好成绩映射为 100，无效提交为 0。
 - **已有映射的题目**：题目自带以参考为锚点的分数时（例如 0–10 分、参考 5 分），直接线性换算到 100 分。
 - **没有映射的新题**：出题时定好映射公式，并写进结果报告。
+- **双考题**（实验加理论，2026-12-01 起，首道为 exponential-dual）：程序分沿用该题纯实验版本的映射；理论分为题面的强度分带（与参照理论结果相当 50、闭合 85–95、最优常数 100、不计分或有误 0）乘 Lean 系数（1.0 / 0.9 / 0.8）；总分为两者的平均，参照为 50、满分 100、两部分都无效为 0。双考题单列一表，不计入主表平均。
 - **报告内容**：每份结果同时给出原始指标、映射公式和最终得分；基础设施失败记为未测，不记 0 分。
 
 **参照是固定锚点**：参照由出题人提供或深度参与，不声称是 SOTA，不因被模型超过而升级；超过 50 分照常记分，只记做法。任一格子 ≥ 80 分或高分段分不开时请出题人修改，见 [`results/BASELINE_POLICY.md`](results/BASELINE_POLICY.md) 与各题的“结果解读”。

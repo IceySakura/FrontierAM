@@ -313,7 +313,8 @@ class ExponentialV31(_theory_dev()[0], ExponentialV3):
     Lanczos-FA for exp(-tA)b against Druskin-Greenbaum-Knizhnerman 1998 (45), scored separately by review with a Lean
     factor. One development session holds both parts; the workspace is v3's plus task/DUAL.md, task/THEORY_PROBLEM.md,
     the Lean template and tools/lean_check.py (scripts/seal/prepare_exp_v31.py), with Lean, an 8 GiB container and the
-    logged public internet (PublicInternetDev). Trial runs only; not on the board."""
+    logged public internet (PublicInternetDev). On the board as the dual task exponential-dual (tasks/exponential-dual/,
+    user decision 2026-12-01), apart from the experiment-only exponential."""
 
     name = 'exponential-v3.1'
     VERSION = ROOT / 'tasks/exponential/versions/v3.1'

@@ -462,8 +462,26 @@ BOARD_MODELS = ['gpt-6.2-sol', 'gpt-6-astra', 'gpt-6.1-sol', 'claude-opus-5-5', 
                 'minimax-m3.1-flash', 'glm-5.3', 'intern-s2']
 
 
+def dual_html(tasks: list[dict]) -> str:
+    """Dual (experiment plus theory) tasks: one row per attempt of the newest group, outside the main averages."""
+    from build_task_pages import DUAL_NOTE
+    rows = ''.join(
+        f'<tr><td><a href="tasks/{t["id"]}.html">{html.escape(t.get("name", t["title"]))}</a></td>'
+        f'<td>{html.escape(model_name(r["model"]))}</td><td>{html.escape(r.get("setting", ""))}</td>'
+        f'<td>{fmt_score(r.get("program_score"))}</td><td>{fmt_score(r.get("theory_score"))}</td>'
+        f'<td><span class="score {score_class(r.get("score"))}">{fmt_score(r.get("score"))}</span></td></tr>'
+        for t in tasks for r in (t['result_groups'][0]['results'] if t['result_groups'] else []))
+    if not rows:
+        return ''
+    return (f'<h2>双考题（实验 + 理论）</h2><p>{html.escape(DUAL_NOTE)}</p><table class="matrix"><tr><th>题目</th><th>模型</th>'
+            f'<th>设置</th><th>程序分</th><th>理论分</th><th>总分</th></tr>{rows}</table>')
+
+
 def index_page(site: dict, tasks: list[dict]) -> str:
     tasks = [t for t in tasks if t.get('board', True)]   # "board": false keeps a task off the main page (pdhcg-qp)
+    dual = [t for t in tasks if t.get('kind') == 'dual']  # dual tasks get their own table, outside the averages
+    cards_of = tasks
+    tasks = [t for t in tasks if t.get('kind') != 'dual']
 
     def models_of(groups) -> list[str]:
         found = []
@@ -519,7 +537,8 @@ def index_page(site: dict, tasks: list[dict]) -> str:
     cards = ''.join(
         f'<div class="card"><h3><a href="tasks/{t["id"]}.html">{html.escape(t.get("name", t["title"]))}</a></h3>'
         f'<p>{html.escape(t["category"])}</p><p>{md(t["summary"])[3:-4]}</p>'
-        + ('<p><span class="tag stop">评测暂停</span></p>' if t.get('status') == 'paused' else '') + '</div>' for t in tasks)
+        + ('<p><span class="tag stop">评测暂停</span></p>' if t.get('status') == 'paused' else '')
+        + ('<p><span class="tag">双考题</span></p>' if t.get('kind') == 'dual' else '') + '</div>' for t in cards_of)
     body = (f'<h1>{html.escape(site["title"])}</h1><p class="lead">{html.escape(site["subtitle"])}</p>{md(site["intro_md"])}'
             f'<h2>题目</h2><div class="cards">{cards}</div>'
             '<h2>总榜（满分 100，本机参照实现 = 50）</h2>'
@@ -529,6 +548,7 @@ def index_page(site: dict, tasks: list[dict]) -> str:
             f'<table class="matrix"><tr><th>题目 / 版本</th>{head}</tr>{"".join(rows)}</table>'
             + (f'<details><summary>旧版本的成绩（{len(history)} 组）</summary>'
                f'<table class="matrix"><tr><th>题目 / 版本</th>{old_head}</tr>{"".join(history)}</table></details>' if history else '')
+            + dual_html(dual)
             + scale_index_html(tasks))
     return page(site['title'], body)
 

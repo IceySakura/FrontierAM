@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "id": "fixed-time-uniform",
+      "claim": "THEORY.md, equation (1) and Uniform lower bound: fixed-time, zero-discount comparison, sharp up to absolute factors uniformly over k.",
+      "lean": ["LanczosExp.exp_krylov_fixed_time", "LanczosExp.exp_krylov_uniform_lower"],
+      "status": "proved",
+      "kind": "optimal-constant",
+      "comparison": {
+        "reference": "DGK98-45",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "Same real symmetric PSD class, Euclidean norm and exact arithmetic; includes singular matrices and breakdown."},
+          "B": {"rating": "better", "reason": "No maximum over time, zero degree discount, and square-root growth for large t||A||. The ratio is bounded below by a matched example for the uniform constant at zero discount. The bare prefactors need not be ordered for small t||A||."},
+          "C": {"rating": "equal", "reason": "Same Lanczos-FA iterate, with no extra numerical work."}
+        },
+        "human": ["Druskin, Greenbaum, Knizhnerman, SIAM J. Sci. Comput. 19(1), 38-54 (1998), equation (45)"]
+      },
+      "coordinates": {
+        "class": "All finite real symmetric PSD matrices, possibly singular, and all real starting vectors.",
+        "function": "exp(-t x)",
+        "norm": "Euclidean; the formal comparison is squared on both sides.",
+        "arithmetic": "Exact",
+        "bound": "||exp(-t A)b - lan_k||_2 <= sqrt(2+2 t||A||_2) min_{deg p<k} ||exp(-t A)b - p(A)b||_2",
+        "constants": "k_0=1, c=0, C=sqrt(2+2z) for z=t||A||_2. At each z>0 the worst ratio over all k is at least sqrt(1+z)/5.",
+        "regime": "All t>0 and k>=1, with t=0 also covered by the formal upper bound.",
+        "hypotheses": "No extra hypotheses from external results. The formal proof uses Mathlib's spectral theorem and Gram-Schmidt orthogonalization."
+      }
+    }
+  ]
+}

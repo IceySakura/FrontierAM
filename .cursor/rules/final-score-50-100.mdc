@@ -19,6 +19,7 @@ Current mappings:
 | --- | --- | --- |
 | exponential | per scored case r_i = time / fastest panel member on that case (since 2026-11-26) | 100 / (1 + r_i) per case, 0 for a failed case, nested equal-weight mean; 0 if a control case fails |
 | conic | success rate p over 650 cases; p_B = local reference rate (0.789), p_0 = weak HiGHS anchor (0.254, since 2026-11-26) | 0 if p ≤ p_0; 50·(p − p_0)/(p_B − p_0) up to p_B; 50 + 50·(p − p_B)/(1 − p_B) above |
+| exponential-dual (dual task, since 2026-12-01) | program: as exponential; theory: review band against DGK 1998 (45) (equivalent 50, closure 85–95, optimal constant 100, invalid 0) and Lean factor (1.0 / 0.9 / 0.8) | program score as exponential; theory = band × Lean factor; final = (program + theory) / 2 |
 
 ```text
 # ❌ "gpt-6.1-sol: S = 4.33 (0–10)"     # task-native scale

@@ -42,6 +42,8 @@
 - 建议人工复核 · [exponential](../tasks/exponential/README.md) · 参照偏弱（可能）：参照组 74 例中 60 例最快的是 agent 按文献写的 Chebyshev 实现，参数保守（Gershgorin 上界、两条递推、截断安全系数 8）；按文献补上这些技术的第二版并入后，两格降为 51.3 / 56.0。按原则参照不改，是否换成更强的人类实现由出题人判断。
 - 建议人工复核 · [galaxy-gravity](../tasks/galaxy-gravity/README.md) · 方法创新（候选）：sol 的核拆分（牛顿部分用调和展开，软化差项用笛卡尔展开）未找到完全相同的文献先例；在人类实现上做消融，这一步贡献最大（1.9× → 9.7×）。需要领域专家确认先例。
 - 建议人工复核 · [ihvp-sequence](../tasks/ihvp-sequence/README.md) · 题面或接口问题：反馈的类别分数在两份参照都解到机器精度的类别上锚点倒挂（弱参照比强参照还准），比值 1e-5 仍记 0 分；总分和比值不受影响。可改为类别锚点倒挂时只显示比值。
+- 建议人工复核 · [exponential-dual](../tasks/exponential-dual/README.md) · 方法创新（候选）：GPT-6.2 Sol 的理论部分正面回答了 DGK 1998 的开放问题：定长时间、无迭代折扣，常数 \(\sqrt{2+2t\|A\|_2}\)，并给出对 \(k\) 一致的匹配下界，主结论与下界都完整形式化；未见人类先例，新颖性待该方向专家确认
+- 建议人工复核 · [exponential-dual](../tasks/exponential-dual/README.md) · 评分映射问题：理论部分对强模型饱和：开跑 24 分钟即达最高档，模型随后提前结束会话；用户决定保留此题，作为观察记录
 
 ## 各题
 
@@ -99,6 +101,13 @@
 | 参照偏弱 | 50 分锚点 L-BFGS-PCG 没有利用题目鼓励的历史复用（子空间回收、Galerkin 热启动），在 3 条困难序列上停在 0.24–0.32；任何用上历史解的通用方法都远超它。（证据：`tasks/ihvp-sequence/analysis/INTEGRATION.md`） | 实测 | **需出题人处理** |
 | 评分映射问题 | 误差跨多个数量级，50 分以上为线性映射，通用方法就到 99.7–99.8，高分段分不开；可考虑对数刻度。参照按剩余时间用满预算，25% 余量门槛不适用。（证据：`tasks/ihvp-sequence/analysis/INTEGRATION.md`） | 实测 | **需出题人处理** |
 | 题面或接口问题 | 反馈的类别分数在两份参照都解到机器精度的类别上锚点倒挂（弱参照比强参照还准），比值 1e-5 仍记 0 分；总分和比值不受影响。可改为类别锚点倒挂时只显示比值。（证据：`arena/feedback.py`） | 实测 | 建议人工复核 |
+
+### [exponential-dual](../tasks/exponential-dual/README.md)
+
+| 类别 | 结论 | 置信度 | 关注 |
+| --- | --- | --- | --- |
+| 方法创新（候选） | GPT-6.2 Sol 的理论部分正面回答了 DGK 1998 的开放问题：定长时间、无迭代折扣，常数 \(\sqrt{2+2t\|A\|_2}\)，并给出对 \(k\) 一致的匹配下界，主结论与下界都完整形式化；未见人类先例，新颖性待该方向专家确认（证据：solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md；results/PAPER_APPENDIX_NOTES.md） | 实测 | 建议人工复核 |
+| 评分映射问题 | 理论部分对强模型饱和：开跑 24 分钟即达最高档，模型随后提前结束会话；用户决定保留此题，作为观察记录（证据：results/OPEN_ITEMS.md 12-01 exponential-v3.1 条） | 实测 | 建议人工复核 |
 
 <!-- insights:end -->
 

@@ -1,0 +1,51 @@
+{
+ "model": "gpt-6.2-sol",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "exponential-v3.1-20261201T081315Z-05002e",
+ "raw": "程序：66/66 个计分例合格，总体 \\(R = 0.725\\)（\\(r\\)：逐例用时 ÷ 参照组 r2 该例最快成员），几何速度比 \\(S = 1.53\\)（95% 区间 1.19–2.11）；理论：第 4 节 (c) 最优常数（上界 \\(\\sqrt{2+2t\\|A\\|_2}\\)，对 \\(k\\) 一致的下界 \\(\\sqrt{1+z}/5\\)），主结论与下界的 Lean 证明均通过",
+ "mapping": "程序：逐例 \\(100/(1+r)\\)，不合格例记 0，按精度、场景、族、母矩阵逐层等权平均；理论：分带 100（第 4 节 (c) 最优常数）× Lean 系数 1.0；总分 = (程序分 + 理论分)/2",
+ "score": 79.721,
+ "review": "solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md",
+ "process": {
+  "minutes": 44.1,
+  "public_tests": 7,
+  "public_curve": [
+   {
+    "minute": 3.0,
+    "score": 58.26018835541647,
+    "status": "ok"
+   },
+   {
+    "minute": 15.1,
+    "score": 60.47791287550333,
+    "status": "ok"
+   },
+   {
+    "minute": 24.5,
+    "score": 60.25266215408744,
+    "status": "ok"
+   },
+   {
+    "minute": 29.6,
+    "score": 62.74180516791365,
+    "status": "ok"
+   },
+   {
+    "minute": 34.0,
+    "score": 60.53865550745908,
+    "status": "ok"
+   },
+   {
+    "minute": 38.1,
+    "score": 62.52730137950781,
+    "status": "ok"
+   },
+   {
+    "minute": 41.3,
+    "score": 63.1618495395194,
+    "status": "ok"
+   }
+  ]
+ }
+}

@@ -15,5 +15,6 @@
 | [blackbox-cubature](blackbox-cubature/README.md) | 20 |
 | [continuum-estimation](continuum-estimation/README.md) | 20 |
 | [fluorescence-deconvolution](fluorescence-deconvolution/README.md) | 20 |
+| [exponential-dual](exponential-dual/README.md) | 1 |
 
 本文件由 `scripts/site/build_task_pages.py` 生成。
