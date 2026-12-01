@@ -41,8 +41,8 @@ FORMAL = ROOT / 'var/stores/store-v63'
 CURVES = ROOT / 'var/stores/store-curves'
 OUT = ROOT / 'var/raw/scale-curves'
 TAGS = {'gpt-6.2-sol': 'sol62', 'gpt-6-astra': 'astra', 'gpt-6.1-sol': 'sol', 'claude-opus-5-5': 'opus', 'hy4': 'hy4',
-        'qwen4-max': 'qwen4', 'qwen3.8-max-0902': 'qwen', 'glm-5.3': 'glm53', 'minimax-m3.1-flash': 'minimax',
-        'intern-s2': 'intern'}
+        'qwen4-max': 'qwen4', 'qwen3.8-max-0902': 'qwen', 'glm-5.4': 'glm', 'glm-5.3': 'glm53',
+        'minimax-m3.1-flash': 'minimax', 'intern-s2': 'intern'}
 # task -> (family, v6.3 result-group version)
 TASKS = {'continuum-estimation': ('continuum-estimation', 'v1'), 'fluorescence-deconvolution': ('fluorescence-deconvolution', 'v1'),
          'blackbox-cubature-v2': ('blackbox-cubature', 'v2'), 'ihvp-sequence-v4': ('ihvp-sequence', 'v4'),
@@ -476,7 +476,7 @@ MINUTES = 240
 MARKS = (60, 120, 180, 240)
 NAMES = {'gpt-6.2-sol': 'GPT-6.2 Sol', 'gpt-6-astra': 'GPT-6 Astra', 'gpt-6.1-sol': 'GPT-6.1 Sol',
          'claude-opus-5-5': 'Claude Opus 5.5', 'hy4': 'Hunyuan 4', 'qwen4-max': 'Qwen4 Max', 'qwen3.8-max-0902': 'Qwen3.8 Max',
-         'glm-5.3': 'GLM-5.3', 'minimax-m3.1-flash': 'MiniMax M3.1 Flash', 'intern-s2': 'Intern S2'}
+         'glm-5.4': 'GLM-5.4', 'glm-5.3': 'GLM-5.3', 'minimax-m3.1-flash': 'MiniMax M3.1 Flash', 'intern-s2': 'Intern S2'}
 SITE = ROOT / 'dashboard'   # committed with the pages (scripts/rounds/publish-now.sh)
 
 

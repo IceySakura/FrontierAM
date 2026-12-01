@@ -210,6 +210,18 @@ CONIC_HISTORY = {
 for _model, _n in CONIC_FEEDBACK_ATTEMPT.items():
     RERUN[('conic', 'iterative', _model)] = (_n, CONIC_HISTORY.get(_model, '') + CONIC_FEEDBACK[0].format(_n))
     PENDING[('conic', 'iterative', _model)] = CONIC_FEEDBACK[1].format(_n)
+# glm-5.4 (user decisions 2026-12-01): the AI Hub attempts 1 and 2 are unmeasured (upstream rate limits and gateway
+# errors); every cell is attempt 3 on the user's apihy channel. Until attempt 3 has a result, a cell shows unmeasured.
+GLM54_ROUTE = ('经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，'
+               '单次输出上限 131,072；与 GLM-5.3 同一客户端）。此前在 AI Hub 上的第 1、2 次尝试（Codex + Responses）因上游限流与'
+               '网关错误记未测（用户 12-01 决定），本格为新渠道的第 3 次尝试。')
+for _task in TASKS:
+    for _setting in ('single', 'iterative'):
+        RERUN[(_task, _setting, 'glm-5.4')] = (3, GLM54_ROUTE)
+        UNMEASURED[(_task, _setting, 'glm-5.4')] = ('AI Hub 上的第 1 次尝试因上游限流与网关错误记未测（用户 12-01 决定）；'
+                                                    '新渠道的第 3 次尝试进行中。')
+RERUN[('species-tree-v3', 'iterative', 'glm-5.4')] = (3, GLM54_ROUTE + '第 18 分钟模型把约 15 万字符的推理写成正文后结束了回合，'
+                                                      '提交目录为空（协议写明结束回合即冻结提交）。')
 # gpt-6.2-sol polarization v3: the first gradings ran beside 6 development attempts and other gradings, and scenes
 # timed out at the 1 s limit. As in the 11-14 and 11-17 cases: unmeasured, regraded once no development slot is leased
 # (scripts/rounds/regrade-dev-idle.sh keeps the first result as score.first.json); the regrade stands once it exists.
@@ -253,8 +265,8 @@ LINEAR = '\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)�
 
 # (model, attempt-log tag), roughly in board order (task-page rows follow it); NOTES keys add the model for opus
 MODELS = [('gpt-6.2-sol', 'sol62'), ('gpt-6-astra', 'astra'), ('gpt-6.1-sol', 'sol'), ('claude-opus-5-5', 'opus'), ('hy4', 'hy4'),
-          ('qwen4-max', 'qwen4'), ('qwen3.8-max-0902', 'qwen'), ('minimax-m3.1-flash', 'minimax'), ('glm-5.3', 'glm53'),
-          ('intern-s2', 'intern')]
+          ('qwen4-max', 'qwen4'), ('qwen3.8-max-0902', 'qwen'), ('minimax-m3.1-flash', 'minimax'), ('glm-5.4', 'glm'),
+          ('glm-5.3', 'glm53'), ('intern-s2', 'intern')]
 
 
 def submission_of(task: str, setting: str, n: int, tag: str = 'sol') -> str | None:
