@@ -48,6 +48,7 @@ HARNESS_IMAGES = {'exponential': 'frontieram-exponential-harness:v6', 'conic': '
                   'ihvp-sequence-v3': 'frontieram-ihvp-sequence-v3-harness:v6',
                   'ihvp-sequence-v4': 'frontieram-ihvp-sequence-v4-harness:v6',
                   'polarization-demosaicking-v3': 'frontieram-polarization-demosaicking-v3-harness:v6',
+                  'polarization-demosaicking-v4': 'frontieram-polarization-demosaicking-v3-harness:v6',
                   'blackbox-cubature-v2': 'frontieram-blackbox-cubature-v2-harness:v6',
                   'blackbox-cubature-v3': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'blackbox-cubature-v3.1': 'frontieram-blackbox-cubature-v3-harness:v6',
@@ -391,6 +392,15 @@ SCORING_DISCLOSURE['polarization-demosaicking'] = (
     'depends only on the mean RMSE over all scenes and the four angles, compared with two reference methods measured on '
     'the same scenes and limits: matching the weaker one scores zero, matching the stronger one is the midpoint of the '
     'scale and zero error is the maximum. Speed within the limit earns nothing extra, so keep a safety margin under it.'
+)
+SCORING_DISCLOSURE['polarization-demosaicking-v4'] = (
+    'Every held-out scene must be reconstructed within its CPU-time limit, memory limit and output contract; a single '
+    'failed scene makes the whole submission score zero. For each scene the grader knows a lower bound on the error: '
+    'that of the exact posterior mean given the mosaic and the scene\'s hidden structure (partition and all region '
+    'parameters), which no method that sees only the mosaic beats on average. A scene contributes R = max(0, '
+    'ln(MSE / bound)) and the raw score is the mean of R over the scenes, compared with two reference methods measured '
+    'on the same scenes: matching the weaker one scores zero, matching the stronger one is the midpoint of the scale and '
+    'reaching the bound on every scene is the maximum. Speed within the limit earns nothing extra.'
 )
 SCORING_DISCLOSURE['exponential-v3'] = (
     'Every control case must return results within its limits and accuracy tolerance, or the submission scores zero. '

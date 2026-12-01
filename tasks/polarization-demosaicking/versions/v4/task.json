@@ -1,0 +1,39 @@
+{
+  "name": "polarization-demosaicking-v4",
+  "title": "按给定场景模型从偏振马赛克重建四幅强度图（v4：模型化场景，100 分为误差下界）",
+  "status": "candidate",
+  "status_reason": "Redesign of v3 (user decision 2026-12-01: less engineering). Scenes are drawn from a fully specified model (workspace/generator.py): periodic Voronoi materials with Gaussian textures and polarization, the v3 micro-polarizer pattern and Gaussian noise of known level. The raw value of a scene is R = max(0, ln(MSE / bound)), bound = the posterior mean's error given the latent structure (grader/bound.py), a lower bound for every estimator; the raw error is the mean of R. Anchors: pixel replication (weak, 0) and LEIC r3 (strong, 50); R = 0 is 100. Generous CPU limit, no timing in the score.",
+  "derived_from": "polarization-demosaicking-v3",
+  "case_limit_s": 60,
+  "images": {
+    "task": {
+      "tag": "frontieram-polarization-demosaicking:amd64-vnext-1.3.0-dev",
+      "dockerfile": "../v3/Dockerfile.amd64",
+      "replaces": []
+    }
+  },
+  "references": {
+    "weak": "repo:tasks/polarization-demosaicking/references/v4/nearest",
+    "strong": "repo:tasks/polarization-demosaicking/references/v4/leic"
+  },
+  "data": {
+    "samples": "versions/v4/workspace/samples.json (10 public seeds with their lower bounds)",
+    "public": "versions/v4/data/public/scenes.json (30 held-out feedback scenes; internal repository only)",
+    "private": "versions/v4/data/private/scenes.json (150 scored scenes; internal repository only)"
+  },
+  "scoring": {
+    "raw": "mean over the scenes of R = max(0, ln(MSE / bound_mse)), MSE of the four noise-free intensity images",
+    "mapping": "R >= R_weak: 0; R_strong <= R < R_weak: 50 (R_weak - R) / (R_weak - R_strong); R < R_strong: 100 - 50 R / R_strong",
+    "validity": "any failed scene (error, invalid output, CPU limit) makes the submission score 0"
+  },
+  "submission_note": "Put solution.py (with reconstruct(mosaic, sigma_n) -> array of shape (4, N, N)) and a README.md in /workspace/submission. Each scene runs in a fresh process: one CPU, 60 s of CPU time, 4 GiB of memory, no network, Python 3.11 with NumPy 1.26 and SciPy 1.12.",
+  "instruction": "Read /workspace/problem.md and /workspace/generator.py in full and look at /workspace/samples.json and /workspace/check.py. Write the reconstruction described there.",
+  "feedback": {
+    "task": "polarization-demosaicking-v4",
+    "category": "scene type (single region or several)",
+    "accuracy": "R = ln(MSE / lower bound) per scene",
+    "lower_is_better": true,
+    "timed": false,
+    "note": "Any failed scene makes the final score 0. Scores use the final mapping with the references measured on the same held-out scenes."
+  }
+}

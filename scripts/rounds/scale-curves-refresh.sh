@@ -14,7 +14,9 @@ P=nexus/.venv/bin/python
 SC=scripts/analyze/scale-curves.py
 RECAL=$PWD/.runtime-recal
 CONIC=$PWD/.runtime-conic-v3
-SPARE="continuum-estimation fluorescence-deconvolution blackbox-cubature-v2 trajectory-covariance-v2 species-tree-v3 exponential-v3 galaxy-gravity-v4"
+# grading order: species and exponential first (user 12-01), galaxy (the costliest) last
+SPARE="species-tree-v3 exponential-v3 continuum-estimation fluorescence-deconvolution blackbox-cubature-v2 trajectory-covariance-v2 galaxy-gravity-v4"
+PAUSE_CONIC=var/raw/scale-curves/pause-conic   # while present, the conic snapshots wait (memory for the tasks above)
 export PYTHONPATH=$PWD
 say() { echo "{\"time\": \"$(date +%FT%T)\", $1}" >> $LOG; }
 pending() { ls var/stores/store-curves/jobs/pending/ 2>/dev/null | xargs -r -I{} grep -l "\"task\": \"$1\"" var/stores/store-curves/jobs/pending/{} | head -1; }
@@ -27,10 +29,10 @@ while :; do
     FRONTIERAM_RUNTIME=$RECAL $P $SC grade --queue-only $SPARE conic polarization-demosaicking-v3 >> $LOG 2>&1
     FRONTIERAM_RUNTIME=$RECAL $P $SC grade ihvp-sequence-v4 --workers 1 >> $LOG 2>&1
     FRONTIERAM_RUNTIME=$RECAL $P $SC release >> $LOG 2>&1
-    if ! pgrep -f "$SC spare continuum-estimation" > /dev/null; then
+    if ! pgrep -f "$SC spare species-tree-v3" > /dev/null; then
         FRONTIERAM_RUNTIME=$RECAL setsid nohup $P $SC spare $SPARE --workers 6 >> var/raw/scale-curves/spare.log 2>&1 < /dev/null &
     fi
-    if [ -n "$(pending conic)" ] && ! pgrep -f "$SC spare conic" > /dev/null; then
+    if [ ! -e $PAUSE_CONIC ] && [ -n "$(pending conic)" ] && ! pgrep -f "$SC spare conic" > /dev/null; then
         FRONTIERAM_RUNTIME=$CONIC setsid nohup $P $SC spare conic --workers 2 >> var/raw/scale-curves/spare-conic.log 2>&1 < /dev/null &
     fi
     if [ -n "$(pending polarization-demosaicking-v3)" ] && ! pgrep -f "store-curves grade-worker --task polarization" > /dev/null; then

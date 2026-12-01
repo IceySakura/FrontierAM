@@ -390,6 +390,11 @@ from .exponential_v2 import ExponentialV2, ExponentialV3  # noqa: E402
 TASKS[ExponentialV2.name] = ExponentialV2()
 TASKS[ExponentialV3.name] = ExponentialV3()
 
+from .operator_drivers.polarization_v4 import PolarizationDemosaickingV4  # noqa: E402
+
+if 'polarization-demosaicking-v4' in TASKS:   # its task.json, read by operator_tasks()
+    TASKS['polarization-demosaicking-v4'] = PolarizationDemosaickingV4(TASKS['polarization-demosaicking-v4'].spec)
+
 
 def placement_record(placement: Placement) -> dict[str, Any]:
     return asdict(placement)

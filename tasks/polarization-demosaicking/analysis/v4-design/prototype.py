@@ -114,6 +114,27 @@ def bilinear(y: np.ndarray) -> np.ndarray:
     return np.stack(out)
 
 
+def nearest(y: np.ndarray) -> np.ndarray:
+    """Each angle's sample copied over its 2 x 2 cell (pixel replication)."""
+    n = y.shape[0]
+    out = []
+    for angle in (0, 45, 90, 135):
+        (r, c), = np.argwhere(PATTERN == angle)
+        out.append(np.repeat(np.repeat(y[r::2, c::2], 2, axis=0), 2, axis=1))
+    return np.stack(out)
+
+
+def leic(y: np.ndarray) -> np.ndarray:
+    """The v3 task's strong reference r3 (LEIC, edge-aware, tuned on real scenes), unchanged."""
+    import importlib.util
+    from pathlib import Path
+    path = Path(__file__).resolve().parents[2] / 'references/r3/source/solution.py'
+    spec = importlib.util.spec_from_file_location('leic_r3', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.reconstruct(y)
+
+
 # --- stationary empirical-Bayes Wiener over the four aliases -----------------------------------------------------------
 
 def alias_system(n: int):
@@ -249,6 +270,40 @@ def blur(f: np.ndarray, width: float) -> np.ndarray:
     return np.fft.ifft2(np.fft.fft2(f, axes=(-2, -1)) * np.fft.fft2(g / g.sum()), axes=(-2, -1)).real
 
 
+def segment(s: np.ndarray, max_k: int = 8, beta: float = 1.5, sweeps: int = 6, seed: int = 0) -> np.ndarray:
+    """Partition from a Stokes estimate (3, n, n): k-means on blurred, standardized features for k = 1..max_k, k chosen
+    where adding a cluster stops cutting the within-cluster variance by a fifth, then ICM sweeps on the unblurred
+    features with a Potts penalty `beta` per disagreeing 4-neighbour."""
+    n = s.shape[-1]
+    blurred = blur(s, 1.0)
+    scale = blurred.reshape(3, -1).std(axis=1) + 1e-9
+    x = (blurred.reshape(3, -1) / scale[:, None]).T
+    best, prev = np.zeros(n * n, dtype=int), float(((x - x.mean(0)) ** 2).sum())
+    for k in range(2, max_k + 1):
+        lab = kmeans(x, k, np.random.default_rng(seed))
+        within = float(sum(((x[lab == j] - x[lab == j].mean(0)) ** 2).sum() for j in range(k) if np.any(lab == j)))
+        if within > 0.8 * prev:
+            break
+        best, prev = lab, within
+    label = best.reshape(n, n)
+    feat = s / scale[:, None, None]
+    for _ in range(sweeps):
+        ks = sorted(set(label.ravel().tolist()))
+        cost = []
+        for r in ks:
+            m = label == r
+            mu = feat[:, m].mean(axis=1)
+            var = feat[:, m].var(axis=1) + 1e-6
+            data = (((feat - mu[:, None, None]) ** 2) / var[:, None, None]).sum(0) + np.log(var).sum()
+            same = sum((np.roll(label, sh, ax) == r).astype(float) for sh in (1, -1) for ax in (0, 1))
+            cost.append(data + 2 * beta * (4 - same))
+        new = np.array(ks)[np.argmin(np.stack(cost), axis=0)]
+        if np.array_equal(new, label):
+            break
+        label = new
+    return label
+
+
 def structured(y: np.ndarray, sigma_n: float, segments: int = 8, seed: int = 0, label: np.ndarray | None = None) -> np.ndarray:
     """No genie information: stationary Wiener start, k-means segmentation of blurred Stokes features, per-segment
     means, texture level and spectrum from the start's deviations, then the non-stationary posterior mean. With
@@ -257,9 +312,8 @@ def structured(y: np.ndarray, sigma_n: float, segments: int = 8, seed: int = 0, 
     start = wiener(y, sigma_n)
     s = np.stack([0.5 * start.sum(0), start[0] - start[2], start[1] - start[3]])
     if label is None:
-        feat = blur(s, 1.0)
-        scale = feat.reshape(3, -1).std(axis=1) + 1e-9
-        label = kmeans((feat.reshape(3, -1) / scale[:, None]).T, segments, np.random.default_rng(seed)).reshape(n, n)
+        label = segment(s, max_k=segments, seed=seed)
+        segments = int(label.max()) + 1
     else:
         label = label.copy()
         segments = int(label.max()) + 1
@@ -299,7 +353,8 @@ def main() -> None:
     for i in range(scenes):
         sc = scene(n, rng)
         row = {'scene': i, 'regions': len(sc['regions']), 'sigma_n': round(sc['sigma_n'], 3)}
-        for name, fn in (('bilinear', lambda: bilinear(sc['y'])), ('wiener', lambda: wiener(sc['y'], sc['sigma_n'])),
+        for name, fn in (('nearest', lambda: nearest(sc['y'])), ('bilinear', lambda: bilinear(sc['y'])),
+                         ('leic', lambda: leic(sc['y'])), ('wiener', lambda: wiener(sc['y'], sc['sigma_n'])),
                          ('structured', lambda: structured(sc['y'], sc['sigma_n'])),
                          ('partition_known', lambda: structured(sc['y'], sc['sigma_n'], label=sc['label'])),
                          ('genie', lambda: genie(sc)[0])):
@@ -309,8 +364,15 @@ def main() -> None:
             row[f'{name}_cpu_s'] = round(time.process_time() - t, 3)
         print(json.dumps(row), flush=True)
         rows.append(row)
-    names = ('bilinear', 'wiener', 'structured', 'partition_known', 'genie')
+    names = ('nearest', 'bilinear', 'leic', 'wiener', 'structured', 'partition_known', 'genie')
     mean = {k: float(np.mean([r[k] for r in rows])) for k in names}
+    # the proposed raw metric: mean over scenes of log(MSE / genie MSE), split by single- and multi-region scenes
+    for subset, keep in (('all', lambda r: True), ('single-region', lambda r: r['regions'] == 1),
+                         ('multi-region', lambda r: r['regions'] > 1)):
+        sel = [r for r in rows if keep(r)]
+        if sel:
+            print(json.dumps({'mean_log_ratio': subset, 'scenes': len(sel),
+                              **{k: round(float(np.mean([np.log(r[k] / r['genie']) for r in sel])), 3) for k in names}}))
     print(json.dumps({'summary': mean, 'bilinear/wiener': mean['bilinear'] / mean['wiener'],
                       'wiener/structured': mean['wiener'] / mean['structured'], 'structured/genie': mean['structured'] / mean['genie'],
                       'partition_known/genie': mean['partition_known'] / mean['genie'],

@@ -1,0 +1,63 @@
+# Polarization demosaicking under a known scene model
+
+A division-of-focal-plane polarization camera puts a micro-polarizer in front of every pixel. The 2 x 2 pattern
+`[[90, 45], [135, 0]]` repeats over the sensor: pixel `(i, j)` measures the intensity behind a linear polarizer at the
+angle in row `i mod 2`, column `j mod 2` of that pattern. Your program receives such a mosaic and must estimate, at
+every pixel, the four intensity images behind polarizers at 0, 45, 90 and 135 degrees.
+
+## The scenes
+
+Every scene is drawn from a known probability model. `/workspace/generator.py` is its exact definition
+(`make_scene(seed)`); in words:
+
+- The image is a 256 x 256 periodic grid (a torus). It is split into K regions ("materials"), K uniform on
+  {1, ..., 6}: K seeds are placed uniformly on the torus and every pixel belongs to its nearest seed in the wrap-around
+  distance, so the regions are the cells of a periodic Voronoi diagram.
+- In region r the Stokes fields are `(S0, S1, S2) = (1, rho cos 2 alpha, rho sin 2 alpha) * (mu + sigma T)`, with the
+  region's mean intensity `mu`, texture amplitude `sigma`, degree and angle of linear polarization `rho`, `alpha`, and
+  `T` a unit-variance stationary Gaussian field with an anisotropic Matern-type spectrum of random correlation length,
+  smoothness, anisotropy and orientation. Each region has its own parameters and its own field.
+- A polarization texture shared by the whole scene is added to S1 and S2.
+- The intensity behind a polarizer at angle theta is `(S0 + S1 cos 2 theta + S2 sin 2 theta) / 2`.
+- The mosaic is the intensity of each pixel's angle plus independent Gaussian noise. Its standard deviation `sigma_n`
+  varies between scenes and is given to you.
+
+All the ranges and distributions are in `generator.py`. The scenes you are graded on are drawn from exactly this model
+with secret seeds.
+
+## What to submit
+
+`/workspace/submission/solution.py` defining
+
+```python
+def reconstruct(mosaic, sigma_n):
+    """mosaic: float64 array (256, 256); sigma_n: float. Returns an array of shape (4, 256, 256): the noise-free
+    intensity images at 0, 45, 90 and 135 degrees, in that order."""
+```
+
+and a `README.md` describing your method. Each scene runs in a fresh Python 3.11 process with NumPy 1.26 and SciPy 1.12,
+one CPU, 60 seconds of CPU time, 4 GiB of memory and no network; nothing persists between scenes.
+
+## Scoring
+
+For each scene the grader knows a lower bound on the achievable error: the mean squared error of the exact posterior
+mean of the four intensity images given the mosaic and, in addition, the scene's hidden structure (the partition and
+every region's parameters). No method that sees only the mosaic can beat this bound on average. With MSE the mean squared
+error of your four images on that scene, the scene contributes
+
+    R = max(0, ln(MSE / bound)),
+
+the number of e-folds by which your error exceeds the bound, and your raw score is the mean of R over the scenes. It is
+mapped to 0-100 with two reference methods measured on the same scenes: matching the weaker one scores 0, matching the
+stronger one scores 50, and reaching the bound on every scene scores 100 (linear in R in between).
+
+Any scene that raises an error, exceeds a limit or returns an output of the wrong shape or with non-finite values makes
+the whole submission score 0. So does a mean of ln(MSE / bound) clearly below zero, which is impossible without
+information the mosaics do not contain; such a submission is held for review.
+
+## Samples
+
+`/workspace/samples.json` lists 10 public scenes: their seeds, region counts, noise levels and lower bounds.
+`generator.make_scene(seed)` returns each scene's mosaic, noise level and truth (and its hidden structure). You can draw
+as many further scenes as you like from the generator with your own seeds. `python /workspace/check.py
+/workspace/submission/solution.py` computes your R on the samples.

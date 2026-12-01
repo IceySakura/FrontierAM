@@ -49,6 +49,9 @@ PUBLIC = {
     # v3: the author's Wen5 development scenes (grade_vnext.py --mode dev); Wen100 is in the formal set.
     'polarization-demosaicking-v3': {'family': 'polarization-demosaicking', 'store': STORE,
                                      'env': {'FRONTIERAM_POLAR_DATA': 'wen'}},
+    # v4: the 30 held-out scenes of the model-based task (arena/operator_drivers/polarization_v4.py)
+    'polarization-demosaicking-v4': {'family': 'polarization-demosaicking', 'store': STORE,
+                                     'env': {'FRONTIERAM_POLAR_V4_DATA': 'feedback'}},
     'blackbox-cubature-v2': {'family': 'blackbox-cubature', 'store': STORE, 'env': {'FRONTIERAM_CUBATURE_DATA': 'public'}},
     'blackbox-cubature-v3': {'family': 'blackbox-cubature', 'store': STORE, 'env': {'FRONTIERAM_CUBATURE_DATA': 'public'}},
     'blackbox-cubature-v3.1': {'family': 'blackbox-cubature', 'store': STORE, 'env': {'FRONTIERAM_CUBATURE_DATA': 'public'}},

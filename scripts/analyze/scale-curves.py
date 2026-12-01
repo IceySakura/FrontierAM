@@ -294,7 +294,8 @@ def spare(tasks: list[str], most: int) -> None:
 
     while True:
         threads = [t for t in threads if t.is_alive()]
-        pending = [j for j in store.jobs('pending') if j['task'] in tasks]
+        # the tasks in the order given: their queues drain one after another
+        pending = sorted((j for j in store.jobs('pending') if j['task'] in tasks), key=lambda j: (tasks.index(j['task']), j['id']))
         if not pending and not threads:
             return
         if pending and len(threads) < most:
