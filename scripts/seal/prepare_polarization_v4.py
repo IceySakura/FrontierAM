@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Prepare and seal a model-based version of polarization-demosaicking (v4, v5: tasks/polarization-demosaicking/versions/<v>/).
+"""Prepare and seal a model-based version of polarization-demosaicking (v4-v6: tasks/polarization-demosaicking/versions/<v>/).
 
   draw     secret seeds of the private (150) and held-out feedback (30) scenes and public seeds of the 10 samples
            -> data/private/seeds.json
   bounds   each scene's lower bound (grader/bound.py) inside the task image, which is the NumPy the grader regenerates
            scenes with, on WORKERS development leases in parallel -> var/raw/polarization-<v>/bounds-*.json
-  merge    scene files named by their region (v4) or material (v5) count (single__ / multi__, v5: few__ / many__ with
-           at most / more than 4 materials): data/private/scenes.json (scored),
+  merge    scene files named by their region (v4) or material (v5, v6) count (single__ / multi__; few__ / many__ with
+           at most / more than 4 materials in v5, 6 in v6): data/private/scenes.json (scored),
            data/public/scenes.json (held-out feedback; both internal only), workspace/samples.json (public)
   seal     .runtime-ops/polarization-demosaicking-<v>/: lock.json (image, workspace and data hashes) and public.tar
            (workspace/, the model-visible files)
 
-Usage: prepare_polarization_v4.py draw|bounds|merge|seal [--version v4|v5] [--workers W] [--memory-gib M] [--force]
+Usage: prepare_polarization_v4.py draw|bounds|merge|seal [--version v4|v5|v6] [--workers W] [--memory-gib M] [--kind dev|grade]
+       [--force]
 """
 from __future__ import annotations
 
@@ -75,7 +76,7 @@ def draw(force: bool) -> None:
     print(json.dumps({part: len(v) for part, v in seeds.items()}))
 
 
-def bounds(workers: int, memory_gib: int) -> None:
+def bounds(workers: int, memory_gib: int, kind: str) -> None:
     """Every part split into `workers` chunks; each chunk in its own container on its own development lease."""
     seeds = json.loads(SEEDS.read_text())
     image = spec()['images']['task']['tag']
@@ -99,7 +100,7 @@ def bounds(workers: int, memory_gib: int) -> None:
                    '--user', f'{os.getuid()}:{os.getgid()}', '-e', 'OMP_NUM_THREADS=1', '-e', 'OPENBLAS_NUM_THREADS=1',
                    image, 'python3', '/v4/compute_bounds.py', f'/out/in-{job}.json', f'/out/bounds-{job}.json']
         shell = ' '.join(c if c.startswith('$') else f"'{c}'" for c in command)
-        done = subprocess.run([str(ROOT / 'nexus/.venv/bin/python'), str(ROOT / 'scripts/ops/with_lease.py'), '--kind', 'dev',
+        done = subprocess.run([str(ROOT / 'nexus/.venv/bin/python'), str(ROOT / 'scripts/ops/with_lease.py'), '--kind', kind,
                                '--pin', '--memory-gib', str(memory_gib), '--isolation', 'shared', '--', 'bash', '-c', shell],
                               cwd=ROOT, env={**os.environ, 'PYTHONPATH': str(ROOT)}, capture_output=True, text=True)
         (WORK / f'bounds-{job}.log').write_text(done.stdout + done.stderr)
@@ -113,7 +114,7 @@ def bounds(workers: int, memory_gib: int) -> None:
 def category(count: int) -> str:
     if VERSION.name == 'v4':
         return 'single' if count == 1 else 'multi'
-    return 'few' if count <= 4 else 'many'
+    return 'few' if count <= (4 if VERSION.name == 'v5' else 6) else 'many'
 
 
 def merge() -> None:
@@ -168,13 +169,14 @@ def seal(force: bool) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('command', choices=('draw', 'bounds', 'merge', 'seal'))
-    parser.add_argument('--version', default='v4', choices=('v4', 'v5'))
+    parser.add_argument('--version', default='v4', choices=('v4', 'v5', 'v6'))
     parser.add_argument('--workers', type=int, default=3)
     parser.add_argument('--memory-gib', type=int, default=5, help='lease reservation of each bounds worker')
+    parser.add_argument('--kind', default='dev', choices=('dev', 'grade'), help='slot kind the bounds workers lease')
     parser.add_argument('--force', action='store_true')
     args = parser.parse_args()
     use(args.version)
-    {'draw': lambda: draw(args.force), 'bounds': lambda: bounds(args.workers, args.memory_gib), 'merge': merge,
+    {'draw': lambda: draw(args.force), 'bounds': lambda: bounds(args.workers, args.memory_gib, args.kind), 'merge': merge,
      'seal': lambda: seal(args.force)}[args.command]()
 
 

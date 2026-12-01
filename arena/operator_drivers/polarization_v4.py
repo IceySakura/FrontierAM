@@ -1,6 +1,7 @@
 """polarization-demosaicking model-based versions (repository-native): scenes drawn from a known model, graded against
 per-scene lower bounds. v4 (tasks/polarization-demosaicking/versions/v4/): periodic Voronoi regions; v5 (versions/v5/):
-materials on curved random partitions. The version directory is the task name's last dash-separated part.
+materials on curved random partitions; v6 (versions/v6/): denser partitions with sub-pixel material shares and
+polarization twins. The version directory is the task name's last dash-separated part.
 
 One container per grading from the task image, started as arena/operator_drivers/continuum.py starts its verifier: the
 slot's CPU and cgroup, no network, no new privileges. The grader bundle (versions/<v>/grader/*.py with the public

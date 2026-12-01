@@ -418,6 +418,9 @@ SCORING_DISCLOSURE['polarization-demosaicking-v5'] = (
     'zero, matching the stronger one is the midpoint of the scale and reaching the bound on every scene would be the '
     'maximum. Speed within the limit earns nothing extra.'
 )
+HARNESS_IMAGES['polarization-demosaicking-v6'] = HARNESS_IMAGES['polarization-demosaicking-v4']
+SCORING_DISCLOSURE['polarization-demosaicking-v6'] = SCORING_DISCLOSURE['polarization-demosaicking-v5'].replace(
+    "(partition into materials and all material parameters)", "(every pixel's material shares and all material parameters)")
 SCORING_DISCLOSURE['exponential-v3'] = (
     'Every control case must return results within its limits and accuracy tolerance, or the submission scores zero. '
     'Each scored case counts on its own: within its limits and accuracy tolerance it scores 100 / (1 + r), where r is '

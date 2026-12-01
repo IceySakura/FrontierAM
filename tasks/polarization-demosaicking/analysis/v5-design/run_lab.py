@@ -29,6 +29,7 @@ def main() -> None:
     parser.add_argument('--seeds', required=True)
     parser.add_argument('--workers', type=int, default=1)
     parser.add_argument('--memory-gib', type=int, default=4, help='lease reservation; the container gets 0.5 GiB less')
+    parser.add_argument('--kind', default='dev', choices=('dev', 'grade'), help='slot kind to lease')
     parser.add_argument('--solution', action='append', default=[])
     args = parser.parse_args()
     low, high = (int(x) for x in args.seeds.split('-'))
@@ -58,7 +59,7 @@ def main() -> None:
                    *chunk, *names]
         shell = ' '.join(c if c.startswith('$') else f"'{c}'" for c in command)
         done = subprocess.run([str(ROOT / 'nexus/.venv/bin/python'), str(ROOT / 'scripts/ops/with_lease.py'), '--kind',
-                               'dev', '--pin', '--memory-gib', str(args.memory_gib), '--isolation', 'shared', '--',
+                               args.kind, '--pin', '--memory-gib', str(args.memory_gib), '--isolation', 'shared', '--',
                                'bash', '-c', shell],
                               cwd=ROOT, env={**os.environ, 'PYTHONPATH': str(ROOT)}, capture_output=True, text=True)
         (OUT / f'{args.tag}-{k}.log').write_text(done.stdout + done.stderr)

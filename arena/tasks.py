@@ -394,7 +394,7 @@ TASKS[ExponentialDualV2.name] = ExponentialDualV2()
 
 from .operator_drivers.polarization_v4 import PolarizationDemosaickingModel  # noqa: E402
 
-for _polar in ('polarization-demosaicking-v4', 'polarization-demosaicking-v5'):
+for _polar in ('polarization-demosaicking-v4', 'polarization-demosaicking-v5', 'polarization-demosaicking-v6'):
     if _polar in TASKS:   # its task.json, read by operator_tasks()
         TASKS[_polar] = PolarizationDemosaickingModel(TASKS[_polar].spec)
 
