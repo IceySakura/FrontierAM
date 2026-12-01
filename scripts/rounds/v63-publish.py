@@ -219,7 +219,8 @@ for _task in TASKS:
     for _setting in ('single', 'iterative'):
         RERUN[(_task, _setting, 'glm-5.4')] = (3, GLM54_ROUTE)
         UNMEASURED[(_task, _setting, 'glm-5.4')] = ('AI Hub 上的第 1 次尝试因上游限流与网关错误记未测（用户 12-01 决定）；'
-                                                    '新渠道的第 3 次尝试进行中。')
+                                                    '新渠道余额 12-02 02:27 耗尽，第 3 次尝试暂停，充值后继续'
+                                                    '（results/OPEN_ITEMS.md）。')
 RERUN[('species-tree-v3', 'iterative', 'glm-5.4')] = (3, GLM54_ROUTE + '第 18 分钟模型把约 15 万字符的推理写成正文后结束了回合，'
                                                       '提交目录为空（协议写明结束回合即冻结提交）。')
 # gpt-6.2-sol polarization v3: the first gradings ran beside 6 development attempts and other gradings, and scenes
