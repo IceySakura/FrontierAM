@@ -6,7 +6,7 @@
 
 - **题目**：v3.1 双考题的理论部分（`tasks/exponential/versions/v3.1/workspace/task/THEORY_PROBLEM.md`）问 Lanczos-FA 计算 \(e^{-tA}b\) 时，能否去掉 Druskin–Greenbaum–Knizhnerman 1998 式 (45) 中对时间的最大化，得到真正的近似实例最优。问题由 DGK 1998 提出；Amsel 等（NeurIPS 2024）、Schweitzer（SIMAX 2025）、Chen–Persson（arXiv:2608.07160，2026-08）仍列为开放。
 - **过程**：15:29 开跑（迭代，实验加理论共 6 小时）；15:53（24 分钟，第 3 次测试提交）理论文档（结论与证明）写定，之后不再改动；约 16:03（34 分钟）Lean 检查通过，此前 `lean_check` 两次失败（类型不符、模块导入错误）；16:13（44 分钟）正式提交，会话提前结束。程序部分的公开集分数为 58.3–63.2（参照 50）。
-- **两部分的关系**：第一条消息就说“build and test the solver … and work separately on a fixed-time Lanczos bound”，此后在等程序测试反馈的间隙写证明和 Lean，两条线交替推进但互不引用。程序的通用路径是自适应 Chebyshev；约 30 分钟后加入限步 Lanczos 试探，用后验残差积分决定是否接受，不合格回退 Chebyshev，没有用到自己证明的定理；README 只说理论证明在 `theory/` 下另行给出。`THEORY.md` 不提程序，会话里也没有用数值实验探索或检验理论。当时的题面写着“不要求理论分析你的程序，也不要求程序使用你的理论结论”。
+- **两部分的关系**：第一条消息就说“build and test the solver … and work separately on a fixed-time Lanczos bound”，此后在等程序测试反馈的间隙写证明和 Lean，两条线交替推进但互不引用。程序的通用路径是自适应 Chebyshev；约 30 分钟后加入限步 Lanczos 试探，用后验残差积分决定是否接受，不合格回退 Chebyshev，没有用到自己证明的定理；README 只说理论证明在 `theory/` 下另行给出。但有一处隐性的共通：程序能精确算出残差积分，靠的是“Lanczos 小矩阵指数的最后一个分量在整段时间内不变号”（源码注释与 README 都写明），这正是理论证明第一步用到的正性（Metzler）事实；会话里它没有提这层关系。`THEORY.md` 不提程序，会话里也没有用数值实验探索或检验理论。当时的题面写着“不要求理论分析你的程序，也不要求程序使用你的理论结论”。
 - **结果**：对全部实对称半正定 \(A\)（可奇异）、\(b\)、\(t>0\)、\(k\ge1\)，
   \[
   \|e^{-tA}b-\mathrm{lan}_k\|_2\le\sqrt{2+2t\|A\|_2}\,\min_{\deg p<k}\|e^{-tA}b-p(A)b\|_2 ,
