@@ -413,6 +413,17 @@ SCORING_DISCLOSURE['exponential-v3'] = (
     'delivered and ends when all results are out and the process has exited; imports and input-independent '
     'initialisation before READY are not timed.'
 )
+SCORING_DISCLOSURE['exponential-v3.1'] = (
+    'Program part, exactly as in exponential-v3: ' + SCORING_DISCLOSURE['exponential-v3'] + ' Theory part, scored '
+    'separately on the same 0 to 100 scale and reported beside the program score (/workspace/task/THEORY_PROBLEM.md '
+    'section 7): after a gate (a substantive error, an essential proof gap, missing mandatory content, a restatement or '
+    'a listed trivial result scores zero), the strongest result falls in a band against the single reference '
+    '(Druskin, Greenbaum and Knizhnerman 1998, (45)): the optimal constant 100, a closure of the open question 85 to '
+    '95, a substantive improvement without closure 55 to 80, an equivalent guarantee by a different proof 50, valid but '
+    'weaker 10 to 45; the band score is multiplied by 1.0 if the main result is fully formalized in Lean and accepted '
+    'by the comparator, 0.9 if only stated with key lemmas proved, 0.8 without a valid formalization. The test '
+    'feedback covers the program part only.'
+)
 SCORING_DISCLOSURE['blackbox-cubature-v2'] = (
     'Every held-out instance runs once in a fresh process within 30 wall-clock seconds and the 2048-point query budget; '
     'a single failed, timed-out or protocol-violating instance makes the whole submission score zero. Given that, each '
@@ -591,7 +602,8 @@ SCORING_DISCLOSURE['trajectory-covariance'] = (
 # Protocol v6.3 task versions inherit the harness image and the scoring disclosure of the version they derive from,
 # unless they define their own (galaxy-gravity-v3).
 V63_VERSIONS = {'polarization-demosaicking-v3': 'polarization-demosaicking', 'ihvp-sequence-v2': 'ihvp-sequence', 'ihvp-sequence-v3': 'ihvp-sequence', 'ihvp-sequence-v4': 'ihvp-sequence', 'ihvp-sequence-v5': 'ihvp-sequence-v4', 'polarization-demosaicking-v2': 'polarization-demosaicking', 'species-tree-v3': 'species-tree-v2',
-                'trajectory-covariance-v2': 'trajectory-covariance', 'exponential-v3': 'exponential-v2', 'conic-v3': 'conic'}
+                'trajectory-covariance-v2': 'trajectory-covariance', 'exponential-v3': 'exponential-v2', 'conic-v3': 'conic',
+                'exponential-v3.1': 'exponential-v2'}
 for _new, _old in V63_VERSIONS.items():
     HARNESS_IMAGES.setdefault(_new, HARNESS_IMAGES[_old])
     if _old in SCORING_DISCLOSURE:

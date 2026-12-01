@@ -59,7 +59,10 @@ SUBMISSIONS = {
                              "os.makedirs(os.path.dirname(o), exist_ok=True); json.dump({'estimate': float(d['y'][k])}, open(o, 'w'))\" \"$@\"\n"
                              "EOF\nchmod +x run.sh"),
 }
-FAMILY = {'conic': 'conic', 'exponential-v3': 'exponential', 'galaxy-gravity-v3': 'galaxy-gravity',
+SUBMISSIONS['exponential-dual'] = (SUBMISSIONS['exponential']
+                                   + " && mkdir -p theory && echo '# smoke theory document' > theory/THEORY.md")
+FAMILY = {'conic': 'conic', 'exponential-v3': 'exponential', 'exponential-v3.1': 'exponential-dual',
+          'galaxy-gravity-v3': 'galaxy-gravity',
           'polarization-demosaicking-v2': 'polarization-demosaicking', 'species-tree-v3': 'species-tree',
           'trajectory-covariance-v2': 'trajectory-covariance', 'ihvp-sequence': 'ihvp-sequence',
           'ihvp-sequence-v2': 'ihvp-sequence', 'ihvp-sequence-v3': 'ihvp-sequence', 'ihvp-sequence-v4': 'ihvp-sequence', 'ihvp-sequence-v5': 'ihvp-sequence',
@@ -100,13 +103,16 @@ AUTHOR_LAYOUT['decentralized-sum-of-nonconvex-theory-v1'] = [
     '/workspace/examples/lean_project/lakefile.toml', '/workspace/tools/lean_check.py']
 AUTHOR_LAYOUT['blackbox-cubature-theory-v2'] = AUTHOR_LAYOUT['blackbox-cubature-theory-v1']
 AUTHOR_LAYOUT['decentralized-sum-of-nonconvex-theory-v2'] = AUTHOR_LAYOUT['decentralized-sum-of-nonconvex-theory-v1']
+AUTHOR_LAYOUT['exponential-v3.1'] = ['/workspace/task/V2.md', '/workspace/task/DUAL.md', '/workspace/task/THEORY_PROBLEM.md',
+                                     '/workspace/task/samples/manifest.json',
+                                     '/workspace/examples/lean_project/lakefile.toml', '/workspace/tools/lean_check.py']
 THEORY_ONLY = ('blackbox-cubature-theory-v1', 'decentralized-sum-of-nonconvex-theory-v1', 'blackbox-cubature-theory-v2',
                'decentralized-sum-of-nonconvex-theory-v2')
 LEAN_TASKS = ('blackbox-cubature-v3.2', 'blackbox-cubature-v3.3', 'blackbox-cubature-v3.4', 'blackbox-cubature-v3.5',
               'blackbox-cubature-v3.6', 'blackbox-cubature-v3.7', 'blackbox-cubature-v3.8', 'blackbox-cubature-v3.9',
-              *THEORY_ONLY)
+              'exponential-v3.1', *THEORY_ONLY)
 NETWORK_TASKS = ('blackbox-cubature-v3.4', 'blackbox-cubature-v3.5', 'blackbox-cubature-v3.6', 'blackbox-cubature-v3.7',
-                 'blackbox-cubature-v3.8', 'blackbox-cubature-v3.9',
+                 'blackbox-cubature-v3.8', 'blackbox-cubature-v3.9', 'exponential-v3.1',
                  *THEORY_ONLY)
 NETWORK_PROBES = {'arxiv': 'https://export.arxiv.org/api/query?search_query=all:cubature&max_results=1',
                   'github': 'https://github.com/', 'pypi': 'https://pypi.org/simple/numpy/',
@@ -169,7 +175,7 @@ def main():
               'limit_in_prompt': f'{int(seconds // 60) if seconds >= 60 else 0} minutes' in prompt or 'minutes' in prompt}
     if task_name.startswith('blackbox-cubature-v3'):  # the local evaluator reached the sample service and scored
         checks.update(sample_service=' e=' in log and 'FAILED' not in log.split('WORKSPACE-END', 1)[-1])
-    if task.spec.get('theory_only'):  # no samples and no sample service
+    if getattr(task, 'spec', {}).get('theory_only'):  # no samples and no sample service
         checks.update(no_samples='/workspace/samples' not in workspace and not (out / 'sample-service.log').exists())
     if task_name in NETWORK_TASKS:
         checks.update(network_literature='NET-arxiv=200' in log,

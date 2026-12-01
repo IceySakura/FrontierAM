@@ -299,3 +299,47 @@ class ExponentialV3(ExponentialV2):
     name = 'exponential-v3'
     instruction = ExponentialV2.instruction
     seal_env, default_seal = 'FRONTIERAM_EXP3_SEAL', ROOT / '.runtime-exp3'
+
+
+def _theory_dev():
+    from .operator_tasks import PublicInternetDev, lean_mounts, proxy_service
+
+    return PublicInternetDev, lean_mounts, proxy_service
+
+
+class ExponentialV31(_theory_dev()[0], ExponentialV3):
+    """v3.1: v3's program part unchanged (same seals, panel, evaluator and score) plus a theory part
+    (tasks/exponential/analysis/THEORY_PROBLEM_LANCZOS.md; user decisions 2026-12-01): the near-instance optimality of
+    Lanczos-FA for exp(-tA)b against Druskin-Greenbaum-Knizhnerman 1998 (45), scored separately by review with a Lean
+    factor. One development session holds both parts; the workspace is v3's plus task/DUAL.md, task/THEORY_PROBLEM.md,
+    the Lean template and tools/lean_check.py (scripts/seal/prepare_exp_v31.py), with Lean, an 8 GiB container and the
+    logged public internet (PublicInternetDev). Trial runs only; not on the board."""
+
+    name = 'exponential-v3.1'
+    VERSION = ROOT / 'tasks/exponential/versions/v3.1'
+    dev_seal = ROOT / '.runtime-exp31'
+    instruction = ('Read /workspace/task/DUAL.md first, then V2.md, PILOT.md, INSTRUCTION.md and API.md in /workspace/task '
+                   'in full, and /workspace/task/THEORY_PROBLEM.md in full. V2.md overrides the reference, data and timing '
+                   'clauses of the other files; DUAL.md overrides V2.md on the development budget. Implement the '
+                   'exponential propagation task and do the theory part; both are delivered in /workspace/submission.')
+    submission_note = ('Put the complete source, an executable run.sh and README.md in /workspace/submission; the '
+                       'evaluator runs ./run.sh from that directory in a clean copy of this environment without the agent '
+                       'tools. Put the theory document in /workspace/submission/theory/THEORY.md and its Lean '
+                       'formalization in /workspace/submission/theory/formal/ (start from /workspace/examples/lean_project/; '
+                       'check it with python3 /workspace/tools/lean_check.py); the program build ignores theory/.')
+    dev_memory = 8 * GIB + GIB // 2
+    dev_container_memory = 8 * GIB
+
+    def assets(self, runtime: dict):
+        base = super().assets(runtime)
+        lock = json.loads((self.dev_seal / 'lock.json').read_text())
+        public = self.dev_seal / 'public.tar'
+        if _sha(public) != lock['public_tar_sha256'] or _sha(ROOT / lock['base_public_tar']) != lock['base_public_tar_sha256']:
+            raise RuntimeError('exponential-v3.1: development package changed or v3 package changed since sealing '
+                               '(scripts/seal/prepare_exp_v31.py)')
+        return SimpleNamespace(controller=base.controller, public_tar=public, lock=base.lock)
+
+    def dev_service(self, output: Path):
+        _, lean_mounts, proxy_service = _theory_dev()
+        proxy, stop = proxy_service(output)
+        return [*lean_mounts(self.VERSION), *proxy], stop
