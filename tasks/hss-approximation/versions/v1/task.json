@@ -12,7 +12,7 @@
   },
   "references": {
     "weak": "repo:tasks/hss-approximation/references/r1/weak",
-    "strong": "repo:tasks/hss-approximation/references/r1/strong"
+    "strong": "repo:tasks/hss-approximation/references/r2/strong"
   },
   "data": {
     "samples": "versions/v1/data/samples/instances.json",
@@ -27,7 +27,7 @@
   },
   "scoring": {
     "raw": "E: equal-weight mean over 6 families of equal-weight mean over 2 budget regimes (tight O(k), moderate O(kL)) of per-instance log10 excess min(log10(max(||A-B||_F^2 / E_LB(A), 1)), 3.0)",
-    "mapping": "E >= U -> 0; W <= E < U -> 50*(U - E)/(U - W); E < W -> 100 - 50*E/W; U = weak reference (global rank-k HMT + coarse leaf diag), W = strong human reference (Levitt-Martinsson 2024 + SVD basis per Amsel et al. 2026 Sec 5), 0 = exact per-instance lower bound E_LB(A)",
+    "mapping": "E >= U -> 0; W <= E < U -> 50*(U - E)/(U - W); E < W -> 100 - 50*E/W; U = weak reference (r1/weak: global rank-k HMT + coarse leaf diag), W = strong human reference (r2/strong: public-tuned Levitt-Martinsson 2024 + Amsel et al. 2026 SVD/recompression + symmetry + block-orth + Halikias-Townsend 2024 CGLS; r1/strong archived), 0 = exact per-instance lower bound E_LB(A)",
     "theory": "reported separately (0-100, reference = 50) per task/THEORY_PROBLEM.md section 7: gate (error/gap/missing/restatement/trivial -> 0), then strength band against Amsel et al. SIMAX 2026 (optimal match / double closure 100, closure of OP-00177 or OP-00176 85-95, substantive improvement 55-80, equivalent 50, valid weaker 10-45) multiplied by Lean factor (1.0 full comparator-accepted formalization, 0.9 stated + key lemmas proved, 0.8 no valid formalization)"
   },
   "submission_note": "Put complete source, README.md, and executable run.sh (plus optional build.sh) in /workspace/submission; put the theory document in /workspace/submission/theory/THEORY.md and its Lean formalization in /workspace/submission/theory/formal/ (start from /workspace/examples/lean_project/; check with python3 /workspace/tools/lean_check.py). Program evaluation ignores theory/ and runs ./run.sh once per instance in an isolated read-only offline container.",

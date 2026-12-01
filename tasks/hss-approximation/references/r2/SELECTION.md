@@ -37,3 +37,21 @@
 ## 冻结与重算
 
 选定后冻结为 `tasks/hss-approximation/references/r2/strong/{solve.py,run.sh,README.md}`（单一固定确定性种子公式，不针对输入自适应调参），更新 `versions/v1/task.json` 与 `scripts/seal/prepare_hss.py` 指向 `r2/strong`，在正式评测器上重新标定本机 `public` 与 `private` 基准（`bench public-baseline-v63 --replace` 与 `bench baseline --replace`），用新锚点重算所有已测 `v1` 提交的程序分与总分（原始 \(E\) 不变，旧 `r1` 锚点与分数留档）。
+
+## 扫描结果（2026-12-02，36 个公开例 × 3 种子，耗时 3500 s，`sweep_results_public.json`）
+
+全部 96 个配置有效完成，无失败、无超时。
+
+- **胜出配置（第 1 名，冻结为 `r2/strong`）**：`sym = on`，`sketch = block_orth`，`oversamp = p_half`，`core = ht_ls(40, 0.0)`。
+  - 36 公开例 3 种子均值：\(E_{36} = \mathbf{0.3850}\)（`public` 24 例 0.3999；紧预算 0.5195，中预算 0.2505；最长单例 1.49 s \(\ll 24.0\) s），较 `r1/strong`（\(E_{36} = 0.6525\)，`public` 24 例 0.6708）严格下降 0.2675（41.0%），且在全部 6 族 × 2 预算档一致改进。
+- **逐步消融（36 公开例 3 种子均值）**：
+
+| 阶段（逐项叠加上文已发表人类方法） | \(E_{36}\) | `public` 24 例 | 紧预算 | 中预算 |
+| --- | --- | --- | --- | --- |
+| `r1/strong`（LM + SVD，无对称/无过采样/逐层伪逆） | 0.6525 | 0.6708 | 0.9169 | 0.3882 |
+| + `sym = on`（Martinsson 2011 单侧素描） | 0.5345 | 0.5491 | 0.7079 | 0.3611 |
+| + `sketch = block_orth`（Martinsson–Tropp 2020） | 0.5071 | 0.5228 | 0.6598 | 0.3545 |
+| + `sym` + `oversamp = p_half`（LM 2024 §4 过采样 + 重压缩，仍 `gaussian` + `lm_seq`） | 0.4521 | 0.4757 | 0.6425 | 0.2618 |
+| + `sym` + `block_orth` + `p_half`（仍 `lm_seq`） | 0.4310 | 0.4531 | 0.6020 | 0.2601 |
+| **+ `ht_ls(40, 0)`（Halikias–Townsend 2024 CGLS）= `r2/strong`** | **0.3850** | **0.3999** | **0.5195** | **0.2505** |
+

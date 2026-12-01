@@ -32,7 +32,7 @@ def measure_samples(image_id: str) -> Path:
     """Measure weak & strong references on the 12 sample instances via the formal grader driver."""
     out_file = DATA / 'samples/reference_rows.json'
     refs = {'weak': ROOT / 'tasks/hss-approximation/references/r1/weak',
-            'strong': ROOT / 'tasks/hss-approximation/references/r1/strong'}
+            'strong': ROOT / 'tasks/hss-approximation/references/r2/strong'}
     rows = {}
     import tempfile
     with tempfile.TemporaryDirectory(prefix='hss-sample-ref-') as tmp:

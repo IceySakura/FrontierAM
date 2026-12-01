@@ -20,8 +20,9 @@ grade_one() {
   local tag=${1%%:*} n=1 model log out line sub run status job
   [[ $1 == *:* ]] && n=${1##*:}
   case $tag in
-    sol62) model=gpt-6.2-sol;;
-    opus)  model=claude-opus-5-5;;
+    sol62)   model=gpt-6.2-sol;;
+    opus)    model=claude-opus-5-5;;
+    dsflash) model=deepseek-flash;;
     *) echo "unknown tag $tag" >&2; return 1;;
   esac
   log=var/stores/store/reruns/hssv1trial-$tag-iterative-$n.log
