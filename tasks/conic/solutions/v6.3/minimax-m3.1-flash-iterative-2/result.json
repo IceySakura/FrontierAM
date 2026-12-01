@@ -1,0 +1,76 @@
+{
+ "model": "minimax-m3.1-flash",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "conic-20261201T061607Z-a693cd",
+ "raw": "129 / 650（\\(p = 0.198\\)；弱参照 HiGHS \\(p_0 = 0.254\\)，参照 \\(p_B = 0.789\\)）",
+ "mapping": "\\(p \\le p_0\\) 记 0；\\(p_0 < p \\le p_B\\) 为 \\(50\\,(p-p_0)/(p_B-p_0)\\)；高于 \\(p_B\\) 为 \\(50 + 50\\,(p-p_B)/(1-p_B)\\)",
+ "score": 0.0,
+ "review": null,
+ "process": {
+  "minutes": 122.9,
+  "public_tests": 12,
+  "public_curve": [
+   {
+    "minute": 40.0,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 52.8,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 57.1,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 63.5,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 76.8,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 82.3,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 91.9,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 95.2,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 101.0,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 106.5,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 109.5,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 114.3,
+    "score": 0.0,
+    "status": "ok"
+   }
+  ]
+ }
+}
