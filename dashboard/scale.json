@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01 14:08",
+ "generated": "2026-12-01 14:39",
  "marks": [
   60,
   120,
@@ -1334,12 +1334,11 @@
    "task": "conic",
    "version": "v3",
    "svg": "assets/scale/conic.svg",
-   "graded": 8,
-   "gradable": 34,
+   "graded": 0,
+   "gradable": 33,
    "notes": [
     "只评每个检查点（15、30、60、90、120、180、240 分钟）时最新的快照，曲线在检查点上是准确的；在固定的三分之一实例（按锥族与参照是否解出分层）上评，0 分点与参照解出率取同一批实例上的值。",
-    "本题的迭代格正在重跑（12-01 修复了测试反馈的换算）；重跑出结果后，曲线换成新的尝试。",
-    "评分进行中：已评 8 / 34 个快照；未评的快照沿用此前最后一个已评快照的分数。"
+    "评分进行中：已评 0 / 33 个快照；未评的快照沿用此前最后一个已评快照的分数。"
    ],
    "rows": [
     {
@@ -1456,23 +1455,15 @@
     },
     {
      "model": "glm-5.3",
-     "attempt": 1,
-     "tests": 6,
-     "gradable": 3,
-     "graded": 3,
-     "first_test_minute": 81.0,
-     "end_minute": 172.1,
+     "attempt": 2,
+     "tests": 9,
+     "gradable": 4,
+     "graded": 0,
+     "first_test_minute": 79.8,
+     "end_minute": 217.7,
      "formal": 0.0,
-     "first": {
-      "minute": 81.0,
-      "public": 0.0,
-      "private": 0.0
-     },
-     "last": {
-      "minute": 154.7,
-      "public": 0.0,
-      "private": 0.0
-     },
+     "first": null,
+     "last": null,
      "at_60": 0.0,
      "at_120": 0.0,
      "at_180": 0.0,
@@ -1480,27 +1471,19 @@
     },
     {
      "model": "minimax-m3.1-flash",
-     "attempt": 1,
-     "tests": 13,
-     "gradable": 5,
-     "graded": 5,
-     "first_test_minute": 20.0,
-     "end_minute": 189.9,
-     "formal": 1.58,
-     "first": {
-      "minute": 20.0,
-      "public": 0.0,
-      "private": 0.0
-     },
-     "last": {
-      "minute": 179.3,
-      "public": 0.0,
-      "private": 1.25
-     },
+     "attempt": 2,
+     "tests": 12,
+     "gradable": 3,
+     "graded": 0,
+     "first_test_minute": 40.0,
+     "end_minute": 122.9,
+     "formal": 0.0,
+     "first": null,
+     "last": null,
      "at_60": 0.0,
-     "at_120": 1.6666666666666667,
-     "at_180": 1.25,
-     "at_240": 1.58
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
     },
     {
      "model": "intern-s2",
