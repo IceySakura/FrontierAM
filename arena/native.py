@@ -74,6 +74,7 @@ HARNESS = {
     'gpt-6.2-sol': 'codex',
     'gpt-6-astra': 'codex',
     'deepseek-v4-pro': 'dsh',
+    'deepseek-flash': 'codex',  # not dsh: its provider-side web tools are not covered (see OFFLINE_BUILTIN_TOOLS)
     'step-5-preview': 'step',
     'gemini-4-argon': 'antigravity',
     'hy4': 'claude',
@@ -95,7 +96,7 @@ DEFAULT_CREDENTIAL = ('AIHUB_API_KEY', Path('/root/.frontieram/aihub.key'))
 # until its whole answer exists; streamed answers keep sending thinking or keepalive events, so these models' upstream
 # requests stay streaming.
 UPSTREAM_STREAM = {'claude-opus-5-5', 'gpt-6-astra', 'gpt-6.1-sol', 'gpt-6.2-sol', 'hy4', 'intern-s2', 'minimax-m3.1-flash',
-                   'qwen3.8-max', 'qwen3.8-max-0902', 'qwen4-max', 'glm-5.4', 'glm-5.3'}
+                   'qwen3.8-max', 'qwen3.8-max-0902', 'qwen4-max', 'glm-5.4', 'glm-5.3', 'deepseek-flash'}
 # ATR configuration where it is not the model name, and the environment it needs: gpt-6-astra runs on the user's
 # ChatGPT Pro account through the Codex backend instead of AI Hub billing (user decision 2026-11-21; ATR models.yaml
 # gpt-6-astra-account: same upstream model, reasoning up to max, 872k-token window, no output cap field).

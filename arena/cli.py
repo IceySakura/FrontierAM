@@ -37,6 +37,7 @@ from .tasks import TASKS, Placement
 MODELS = [
     'claude-opus-5-5',
     'deepseek-v4-pro',
+    'deepseek-flash',
     'hy4-preview',
     'minimax-m3.1-flash',
     'step-5-preview',
