@@ -92,21 +92,21 @@ CREDENTIALS = {
     'qwen3.8-max': ('QWEN_TOKEN_PLAN_KEY', Path('/root/.frontieram/qwen-maas.key')),  # Qwen token-plan Anthropic endpoint
     'intern-s2': ('INKSTONE_API_KEY', Path('/root/.frontieram/inkstone.key')),  # Intern token-plan Messages endpoint
 }
-DEFAULT_CREDENTIAL = ('AIHUB_API_KEY', Path('/root/.frontieram/aihub.key'))
+# FRONTIERAM_AIHUB_KEY_FILE points one attempt at another AI Hub project's key (2026-12-01: project 429 out of budget).
+DEFAULT_CREDENTIAL = ('AIHUB_API_KEY', Path(os.environ.get('FRONTIERAM_AIHUB_KEY_FILE', '/root/.frontieram/aihub.key')))
 # The path from this host to the model gateways closes connections idle for 1100 s, and a non-streaming request is idle
 # until its whole answer exists; streamed answers keep sending thinking or keepalive events, so these models' upstream
 # requests stay streaming.
 UPSTREAM_STREAM = {'claude-opus-5-5', 'gpt-6-astra', 'gpt-6.1-sol', 'gpt-6.2-sol', 'hy4', 'intern-s2', 'minimax-m3.1-flash',
                    'qwen3.8-max', 'qwen3.8-max-0902', 'qwen4-max', 'glm-5.4', 'glm-5.3', 'deepseek-flash'}
-# ATR configuration where it is not the model name, and the environment it needs: gpt-6-astra runs on the user's
-# ChatGPT Pro account through the Codex backend instead of AI Hub billing (user decision 2026-11-21; ATR models.yaml
-# gpt-6-astra-account: same upstream model, reasoning up to max, 872k-token window, no output cap field).
-ATR_MODEL = {'gpt-6-astra': 'gpt-6-astra-account'}
-ATR_ENV = {'gpt-6-astra': {'ATR_OPENAI_CREDENTIAL_FILE': '/root/.config/atr/openai.json'}}
-# AI Hub provider per model where it is not ATR's default: OpenAI refuses Codex requests for this organization
-# (2026-11-14); the azure provider serves the same model with the same controls (ATR models.yaml). gpt-6.2-sol has
-# no other provider.
-MODEL_PROVIDER = {'gpt-6.1-sol': 'azure', 'gpt-6.2-sol': 'azure'}
+# ATR configuration where it is not the model name, and the environment it needs: GPT-series models run on the user's
+# ChatGPT Pro account through the Codex backend instead of AI Hub billing (user decisions 2026-11-21 for gpt-6-astra,
+# 2026-12-01 for every GPT model; ATR models.yaml *-account: same upstream model, reasoning up to max, 872k-token
+# window, no output cap field). Until 2026-12-01 gpt-6.1-sol and gpt-6.2-sol ran on AI Hub's azure provider.
+ATR_MODEL = {'gpt-6-astra': 'gpt-6-astra-account', 'gpt-6.1-sol': 'gpt-6.1-sol-account', 'gpt-6.2-sol': 'gpt-6.2-sol-account'}
+ATR_ENV = {model: {'ATR_OPENAI_CREDENTIAL_FILE': '/root/.config/atr/openai.json'} for model in ATR_MODEL}
+# AI Hub provider per model where it is not ATR's default.
+MODEL_PROVIDER: dict[str, str] = {}
 # Extra request fields per model: Intern S2's documented sampling (model card: temperature 0.8, top_p 0.95, top_k 50);
 # Claude Code sends none, and the endpoint's defaults are not published.
 MODEL_OPTIONS = {'intern-s2': {'anthropic': {'temperature': 0.8, 'top_p': 0.95, 'top_k': 50}}}
