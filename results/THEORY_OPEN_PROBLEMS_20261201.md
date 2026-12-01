@@ -17,7 +17,7 @@
 | conic | Dahl–Andersen 双割线 BFGS 缩放的有界性猜想；带三阶校正时的复杂度 | 中弱（12-01 下午复查：主问题 2026-08 已解决，剩下的子问题窄，且只涉及约 6% 的实例） |
 | continuum-estimation | GRE 高阶加速定理推广到非多项式（分数阶）误差界与小设计 | 弱（12-01 傍晚复查：底层问题经典已解，空白只属于 GRE 的证明工具，很可能用标准技巧补上，重要性有限） |
 | species-tree | 带基因树估计误差时加权四元组方法的一致性（更宽松的支持度条件、混合加权猜想）；TREE-QMC 框架的一致性 | 弱（12-01 傍晚复查：抽象误差模型下可低价闭合且评价主观；TREE-QMC 一致性有低价反例；对应实验的机理问题没有可加强的参照定理） |
-| trajectory-covariance | 可逆链多元初始序列估计的一致性与速率 | 中（参照付费，空白待逐条核实） |
+| trajectory-covariance | 可逆链多元初始序列估计的一致性与速率 | 弱（12-01 复查：Song–Berg–Wu 2026-11 已拿下近参数速率 $(\log n)/n^{1/2}$，固定维多元可由极化恒等式低价闭合；非可逆链偏离实验且无强参照） |
 | ihvp-sequence | 跨序列学习求解器参数 | 弱（主线已闭合） |
 | galaxy-gravity | Plummer 软化核下 FMM 的严格误差界 | 弱（可能用标准技巧补上） |
 | fluorescence-deconvolution | 加速 Richardson–Lucy 的收敛理论 | 弱（空白分散，实验分数已近饱和） |
@@ -73,10 +73,11 @@
 ### trajectory-covariance
 
 - **问题**：可逆链上多元初始序列估计的强一致性与收敛速率，以及匹配下界。
-- **参照候选**：A. Banerjee, D. Vats, arXiv:2406.15874（v3，2025-07）的多元初始序列估计（渐近保守性）；单变量初始序列估计的一致性与速率已由 H. Song, S. Berg, W. B. Wu, J. Econometrics（2026-11）给出，该文付费，内容未核实。
-- **开放的证据**：Banerjee–Vats："the strong consistency of the ISE has not been shown yet and remains an open question"（指单变量，已被 2026 年的工作推进）；多元情形、仿射不变损失下的速率与下界未见。
-- **与题面一致**：题目是多元长期协方差、仿射不变 Frobenius 损失；六种采样器中 RWM、NUTS、数据增广 Gibbs 与有限状态链可逆，VAR 型线性动态不一定可逆。
-- **需要**：拿到 2026 年那篇的定理，确认多元情形仍开放。
+- **参照候选**：A. Banerjee, D. Vats, arXiv:2406.15874（v3，2025-07；JCGS 2025）的多元初始序列估计（渐近保守性）；单变量初始序列估计的一致性与速率已由 H. Song, S. Berg, W. B. Wu, *Consistency and convergence rate bounds of initial sequence type variance estimators for reversible Markov chains*, J. Econometrics（2026-11-01，doi:10.1016/j.jeconom.2026.106352）给出。
+- **12-01 复查**（结论降为弱）：
+  - Song–Berg–Wu（2026-11）已对几何遍历可逆链上的 Geyer 初始正序列估计器（IPS）及改进截断规则证明了一致性与收敛速率界，两者均达到近参数速率 \((\log n)/n^{1/2}\)，与参数下界 \(\Omega(n^{-1/2})\) 只差单个对数因子，一维主问题基本闭合。
+  - 本题维数固定且很小（\(d=4\text{--}6\)）：任意方向 \(v^\top X_t\) 仍是同一条 \(\pi\)-可逆几何遍历链的一维泛函，按极化恒等式 \(\Sigma_{ij}=\tfrac12(\sigma^2_{e_i+e_j}-\sigma^2_{e_i}-\sigma^2_{e_j})\) 对 \(d(d+1)/2\) 个方向套用一维结果加并集界，即可低价推出固定维多元的 \((\log n)/n^{1/2}\) 速率（固定正定 \(S\) 下仿射不变损失与 Frobenius 损失等价）。
+  - 真正未解的“非可逆链上的初始序列估计”与“任意非平稳初分布渐近理论”均缺乏可加强的强参照定理，且与本题实验脱节（实验强参照是 VAR(1) 而非 ISE，6 类采样器中 VAR 型线性动态不可逆）。
 
 ### ihvp-sequence
 
@@ -104,4 +105,4 @@
 
 ## 建议
 
-按“开放、与题面一致、实验情形重要、没有已有结论覆盖、确实困难、结果能公正评价”六条重新筛选：目前只有 exponential 全部满足（DGK 1998 的问题由该方向一线研究者在 2024–2026 年反复列为开放，参照组含 Lanczos，评价有明确的闭合定义）。continuum 降为弱；conic 降为备选（剩下的子问题窄、只涉及少数实例，并有低价闭合的风险）；species-tree 傍晚复查后降为弱（抽象误差模型下可低价闭合且评价主观，TREE-QMC 一致性有低价反例，对应实验的机理问题没有可加强的参照定理）；trajectory-covariance 等拿到 2026 年那篇的定理再定；其余暂不出。每道题出题前照 exponential 的流程：写出参照的准确陈述、复查开放性、登记平凡清单、试评。
+按“开放、与题面一致、实验情形重要、没有已有结论覆盖、确实困难、结果能公正评价”六条重新筛选：最初十道题中只有 exponential 全部满足（DGK 1998 的问题由该方向一线研究者在 2024–2026 年反复列为开放，参照组含 Lanczos，评价有明确的闭合定义）。其余九题经复查均不适合出理论题：continuum 降为弱；conic 降为中弱（主问题 2026-08 已解，剩下的子问题窄、只涉及少数实例，并有低价闭合风险）；species-tree 降为弱；trajectory-covariance 经核实 Song–Berg–Wu（J. Econometrics 2026-11）已拿下近参数速率 \((\log n)/n^{1/2}\)，固定维多元可由极化恒等式低价闭合，亦降为弱；ihvp、galaxy、fluorescence、blackbox 为弱，polarization 不出。每道新题出题前照 exponential 的流程：写出参照的准确陈述、复查开放性、登记平凡清单、试评。

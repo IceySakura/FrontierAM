@@ -64,6 +64,7 @@ HARNESS_IMAGES = {'exponential': 'frontieram-exponential-harness:v6', 'conic': '
                   'decentralized-sum-of-nonconvex-theory-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'blackbox-cubature-theory-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'decentralized-sum-of-nonconvex-theory-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'hss-approximation-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'continuum-estimation': 'frontieram-continuum-estimation-harness:v6',
                   'fluorescence-deconvolution': 'frontieram-fluorescence-deconvolution-harness:v6',
                   'pdhcg-qp-v1': 'frontieram-pdhcg-qp-v1-harness:v6'}
@@ -564,6 +565,23 @@ SCORING_DISCLOSURE['decentralized-sum-of-nonconvex-theory-v2'] = SCORING_DISCLOS
     'equivalent result or an established tradeoff, nothing if worse, absent or unresolved; upper-bound and resource rows '
     'must come from one algorithm and tuning. If every verified result restates known human results, both scores are '
     '10. The task score is the larger of the two;')
+SCORING_DISCLOSURE['hss-approximation-v1'] = (
+    'This task has two parts, scored independently on the 0 to 100 scale (reference = 50) and reported side by side. '
+    'Program part (/workspace/task/problem.md): every held-out matrix runs in a fresh offline process within 30 '
+    'wall-clock seconds and its exact matvec query budget Q (counting every column of matvec and rmatvec). Per-instance '
+    'error is e_i = min(log10(max(||A - B||_F^2 / E_LB(A), 1)), 3.0), where E_LB(A) <= min_{C in HSS(L, k)} ||A - C||_F^2 '
+    'is a mathematically guaranteed per-instance lower bound; a failed instance scores 3.0 (failing over half makes the '
+    'submission invalid, 0). Errors are averaged with equal weight over (family x budget regime) cells and then over '
+    'the 6 families to give E: the local weak reference (global rank-k randomized SVD) scores 0, the strong human '
+    'reference (Levitt-Martinsson 2024 sketch reuse with SVD basis per Amsel et al. 2026) scores 50, and E = 0 '
+    '(achieving E_LB everywhere) scores 100, piecewise linearly. Theory part (/workspace/task/THEORY_PROBLEM.md section '
+    '7): after a gate (a substantive error, an essential proof gap, missing mandatory content, a restatement or a '
+    'listed trivial result scores zero), the strongest result falls in a band against Amsel et al. (SIMAX 2026, '
+    'Theorem 13 / Theorem 6 / Theorem 12): optimal match or double closure 100, closure of OP-00177 or OP-00176 85 to '
+    '95, a substantive improvement without closure 55 to 80, an equivalent guarantee by a different proof 50, valid but '
+    'weaker 10 to 45; multiplied by 1.0 if fully formalized in Lean and accepted by lake comparator, 0.9 if stated with '
+    'key lemmas proved, 0.8 without a valid formalization. Test feedback covers the program part only.'
+)
 SCORING_DISCLOSURE['continuum-estimation'] = (
     'Every held-out case runs once in a fresh restricted process within 60 wall-clock seconds (startup included); an '
     'invalid, missing, late or unsuccessful output on any case makes the whole submission score zero. Given that, the '

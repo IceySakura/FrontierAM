@@ -83,6 +83,7 @@ PUBLIC = {
     'ihvp-sequence-v3': {'family': 'ihvp-sequence', 'store': STORE, 'env': {'FRONTIERAM_IHVP_DATA': 'public'}},
     'ihvp-sequence-v4': {'family': 'ihvp-sequence', 'store': STORE, 'env': {'FRONTIERAM_IHVP_DATA': 'public'}},
     'ihvp-sequence-v5': {'family': 'ihvp-sequence', 'store': STORE, 'env': {'FRONTIERAM_IHVP_DATA': 'public'}},
+    'hss-approximation-v1': {'family': 'hss-approximation', 'store': STORE, 'env': {'FRONTIERAM_HSS_DATA': 'public'}},
 }
 SUITE_FAMILIES = ('conic', 'exponential')
 
@@ -322,6 +323,17 @@ def pdhcg_score(rows: list[dict], strong: list[dict]) -> float | None:
     return 100 * sum(r['status'] == 'passed' for r in rows) / len(rows) / (1 + g / g_ref)
 
 
+def _hss(out: Path) -> list[dict]:
+    rows = []
+    for r in read_json(out / 'summary.json').get('rows', []):
+        reason = str(r.get('reason') or '')
+        status = ('passed' if r.get('ok') else 'timeout' if 'wall limit' in reason else
+                  'crash' if 'exited' in reason or 'protocol' in reason else 'wrong')
+        rows.append({'id': r['id'], 'category': r['family'], 'regime': r['regime'], 'status': status,
+                     'accuracy': float(r.get('log10_excess', 3.0)), 'seconds': r.get('wall_s')})
+    return rows
+
+
 def _rows(task, store: Store, record: dict, partial: dict, which: str = 'candidate') -> list[dict]:
     if family(task.name) == 'conic':
         return _conic(store, record, partial)
@@ -329,7 +341,7 @@ def _rows(task, store: Store, record: dict, partial: dict, which: str = 'candida
     if not (out / 'summary.json').exists():
         return []
     return {'galaxy-gravity': _galaxy, 'polarization-demosaicking': _polarization, 'species-tree': _species,
-            'ihvp-sequence': _ihvp, 'blackbox-cubature': _cubature,
+            'ihvp-sequence': _ihvp, 'blackbox-cubature': _cubature, 'hss-approximation': _hss,
             'continuum-estimation': _continuum, 'fluorescence-deconvolution': _fluorescence, 'pdhcg-qp': _pdhcg,
             }.get(family(task.name), lambda o: _trajectory(task, o))(out)
 
@@ -337,6 +349,14 @@ def _rows(task, store: Store, record: dict, partial: dict, which: str = 'candida
 # Raw metrics and the final mapping -----------------------------------------------------------------------------
 def raw_error(task: str, rows: list[dict]) -> float | None:
     """The task's own aggregate over the given rows; None if a failure makes the formal submission invalid."""
+    if task.startswith('hss-approximation'):
+        if sum(1 for r in rows if r['status'] != 'passed') > len(rows) // 2:
+            return None
+        by_fr: dict[str, dict[str, list[float]]] = {}
+        for r in rows:
+            by_fr.setdefault(r['category'], {}).setdefault(r['regime'], []).append(r['accuracy'])
+        fam_means = [sum(sum(vs) / len(vs) for vs in regs.values()) / len(regs) for regs in by_fr.values()]
+        return sum(fam_means) / len(fam_means) if fam_means else None
     if task.startswith(('galaxy-gravity', 'polarization-demosaicking', 'ihvp-sequence', 'continuum-estimation',
                         'fluorescence-deconvolution')) and any(r['status'] != 'passed' for r in rows):
         return None
@@ -498,7 +518,7 @@ def public_scope(task, store: Store, job: str) -> bool:
     if fam == 'continuum-estimation':  # feedback: the 15 held-out cases (since 2026-11-26); public: the 8 examples
         summary = grade / 'candidate/summary.json'
         return read_json(summary).get('partition') in ('feedback', 'public') if summary.exists() else True
-    if fam == 'blackbox-cubature':
+    if fam in ('blackbox-cubature', 'hss-approximation'):
         part = read_json(grade / 'metrics.json')['parts'].get('candidate', {}) if (grade / 'metrics.json').exists() else {}
         return part.get('data', 'public') == 'public'
     if fam == 'galaxy-gravity':

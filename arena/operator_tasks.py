@@ -1101,6 +1101,129 @@ def _finite(value) -> bool:
     return isinstance(value, (int, float)) and math.isfinite(value)
 
 
+class HssApproximationV1(PublicInternetDev, OperatorTask):
+    """Black-box matvec HSS approximation (experiment + theory, tasks/hss-approximation/analysis/DESIGN.md).
+    Driver arena/operator_drivers/hss_approximation.py; instances in versions/v1/data/{samples,public,private}/instances.json
+    (FRONTIERAM_HSS_DATA=public selects the 24-case feedback set; default is the 72-case private set). During
+    development the 12 samples are answered by a host-side Unix-socket oracle (/run/hss-samples/oracle.sock), Lean 4.35
+    with prebuilt Mathlib/CSLib is mounted read-only, and public internet goes through arena/netproxy.py."""
+    VERSION = ROOT / 'tasks/hss-approximation/versions/v1'
+    dev_memory = 8 * GIB + GIB // 2
+    dev_container_memory = 8 * GIB
+    grade_memory = 4 * GIB + GIB // 2
+    grade_timeout = 3 * 3600
+
+    def data_set(self) -> str:
+        return 'public' if os.environ.get('FRONTIERAM_HSS_DATA') == 'public' else 'private'
+
+    def cases(self) -> list[dict]:
+        return json.loads((self.VERSION / 'data' / self.data_set() / 'instances.json').read_text())['instances']
+
+    def suite(self, runtime=None) -> list[dict]:
+        limit = self.spec.get('case_limit_s', 30)
+        return [{'id': c['id'], 'group': c['family'], 'time_limit_seconds': limit} for c in self.cases()]
+
+    def dev_service(self, output: Path):
+        directory = Path('/run/frontieram/hss-samples') / output.name
+        directory.mkdir(parents=True)
+        directory.chmod(0o755)
+        cap_mult = str(self.spec.get('sample_cap_mult', 40))
+        env_1t = {**os.environ, 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1'}
+        process = subprocess.Popen(
+            [str(GRADER_PYTHON), '-B', str(ROOT / 'arena/operator_drivers/hss_samples.py'),
+             str(directory), str(self.VERSION / 'data/samples/instances.json'), cap_mult],
+            cwd=ROOT, env=env_1t, stdout=subprocess.PIPE, stderr=(output / 'sample-service.log').open('wb'), text=True)
+        if process.stdout.readline().strip() != 'ready':
+            process.kill()
+            raise RuntimeError(f'hss sample service did not start ({output / "sample-service.log"})')
+
+        def stop_samples():
+            process.terminate()
+            try:
+                process.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                process.kill()
+
+        try:
+            proxy, stop_proxy = proxy_service(output)
+        except Exception:
+            stop_samples()
+            raise
+
+        def stop():
+            stop_samples()
+            stop_proxy()
+
+        return ['--mount', f'type=bind,src={directory},dst=/run/hss-samples',
+                *lean_mounts(self.VERSION), *proxy], stop
+
+    async def grade(self, runtime, placement, output, case_ids=None):
+        source = output / 'source'
+        if (source / PAIR).exists():
+            parts = {which: self.run_grader(source / which, output / which, placement, case_ids)
+                     for which in ('weak', 'strong')}
+            return {'exit_status': 'finished', 'kind': 'reference_pair', 'parts': parts}
+        return {'exit_status': 'finished', 'kind': 'candidate',
+                'parts': {'candidate': self.run_grader(source, output / 'candidate', placement, case_ids)}}
+
+    def run_grader(self, source, out, placement, case_ids=None):
+        out.parent.mkdir(parents=True, exist_ok=True)
+        instances = self.cases()
+        if case_ids:
+            wanted = set(case_ids)
+            instances = [c for c in instances if c['id'] in wanted]
+            if len(instances) != len(wanted):
+                raise ValueError('case_ids name instances outside the data set')
+        listing = out.parent / f'{out.name}-cases.json'
+        listing.write_text(json.dumps(instances) + '\n')
+        listing.chmod(0o600)
+        driver = ROOT / 'arena/operator_drivers/hss_approximation.py'
+        done = subprocess.run(
+            [str(GRADER_PYTHON), '-B', str(driver), str(listing), str(source), str(out),
+             '--image', self.lock()['image']['id'], '--cpuset', placement.cpuset,
+             '--cgroup-parent', placement.cgroup_parent,
+             '--case-limit', str(self.spec.get('case_limit_s', 30))],
+            env={**os.environ, 'DOCKER_HOST': placement.docker_host,
+                 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1'},
+            capture_output=True, text=True, timeout=self.grade_timeout)
+        (out.parent / f'{out.name}-grader.log').write_text(done.stdout + done.stderr)
+        summary = json.loads((out / 'summary.json').read_text()) if (out / 'summary.json').exists() else {}
+        reason = summary.get('reason') or (done.stderr.strip().splitlines()[-1] if done.returncode and done.stderr.strip() else None)
+        return {'status': summary.get('status', 'infrastructure_failure'), 'raw_error': summary.get('raw_error'),
+                'reason': reason, 'package_score': None, 'cases': summary.get('cases'),
+                'failures': summary.get('failures'), 'max_wall_s': summary.get('max_wall_s'),
+                'families': summary.get('families'), 'rows': summary.get('rows', []), 'data': self.data_set()}
+
+    def baseline_ok(self, metrics):
+        parts = metrics['parts']
+        weak, strong = parts.get('weak', {}), parts.get('strong', {})
+        if not weak.get('status') == strong.get('status') == 'ok':
+            return False, f'reference pair not valid: weak={weak.get("status")} strong={strong.get("status")}'
+        u, w = weak.get('raw_error'), strong.get('raw_error')
+        ok = _finite(u) and _finite(w) and 0 < w < u
+        return ok, f'weak U={u:.4f}, strong W={w:.4f} (require 0 < W < U)' if _finite(u) and _finite(w) else 'non-finite anchors'
+
+    def score(self, runtime, metrics, baseline):
+        from .operator_drivers.hss_approximation import aggregate, score_100 as hss_score
+
+        part = metrics['parts'].get('candidate') or {}
+        status = part.get('status')
+        if status == 'infrastructure_failure' or status is None:
+            return {'status': 'unmeasured', 'score': None, 'reason': part.get('reason')}
+        if status != 'ok':
+            return {'status': 'submission_failure', 'score': 0.0, 'reason': part.get('reason')}
+        if baseline is None:
+            return {'status': 'ok', 'raw_error': part.get('raw_error'), 'score': None}
+        anchors = baseline['metrics']['parts']
+        ids = {row['id'] for row in part['rows']}
+        weak_agg = aggregate([r for r in anchors['weak']['rows'] if r['id'] in ids])
+        strong_agg = aggregate([r for r in anchors['strong']['rows'] if r['id'] in ids])
+        cand_agg = aggregate(part['rows'])
+        u, w, e = weak_agg['raw_error'], strong_agg['raw_error'], cand_agg['raw_error']
+        return {'status': 'ok', 'raw_error': e, 'score': hss_score(e, u, w),
+                'families': cand_agg['families'], 'anchors': {'weak': u, 'strong': w}}
+
+
 CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2, 'galaxy-gravity-v3': GalaxyGravityV3,
            'galaxy-gravity-v4': GalaxyGravityV4,
            'polarization-demosaicking': PolarizationDemosaicking, 'polarization-demosaicking-v2': PolarizationDemosaicking,
@@ -1117,6 +1240,7 @@ CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2
            'decentralized-sum-of-nonconvex-theory-v1': DecentralizedSumOfNonconvexTheoryV1,
            'blackbox-cubature-theory-v2': BlackboxCubatureTheoryV2,
            'decentralized-sum-of-nonconvex-theory-v2': DecentralizedSumOfNonconvexTheoryV2,
+           'hss-approximation-v1': HssApproximationV1,
            'continuum-estimation': ContinuumEstimation, 'fluorescence-deconvolution': FluorescenceDeconvolution}
 
 
