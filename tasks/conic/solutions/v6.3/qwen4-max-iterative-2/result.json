@@ -1,0 +1,41 @@
+{
+ "model": "qwen4-max",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "conic-20261201T041310Z-4436df",
+ "raw": "239 / 567（\\(p = 0.422\\)；弱参照 HiGHS \\(p_0 = 0.254\\)，参照 \\(p_B = 0.789\\)）",
+ "mapping": "\\(p \\le p_0\\) 记 0；\\(p_0 < p \\le p_B\\) 为 \\(50\\,(p-p_0)/(p_B-p_0)\\)；高于 \\(p_B\\) 为 \\(50 + 50\\,(p-p_B)/(1-p_B)\\)",
+ "score": null,
+ "review": null,
+ "process": {
+  "minutes": 115.7,
+  "public_tests": 5,
+  "public_curve": [
+   {
+    "minute": 42.4,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 57.3,
+    "score": 4.838709677419358,
+    "status": "ok"
+   },
+   {
+    "minute": 79.6,
+    "score": 3.2258064516129097,
+    "status": "ok"
+   },
+   {
+    "minute": 91.7,
+    "score": 8.064516129032262,
+    "status": "ok"
+   },
+   {
+    "minute": 102.9,
+    "score": 17.741935483870968,
+    "status": "ok"
+   }
+  ]
+ }
+}

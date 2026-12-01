@@ -81,7 +81,7 @@
 | Hunyuan 4 | 单轮 | 253 / 650（\(p = 0.389\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 12.6 | 57 分钟 | [`hy4-single-2/`](solutions/v6.3/hy4-single-2/) |
 | Hunyuan 4 | 迭代 | 242 / 650（\(p = 0.372\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 11.1 | 9 次提交，161 分钟 | [`hy4-iterative-3/`](solutions/v6.3/hy4-iterative-3/) |
 | Qwen4 Max | 单轮 | 166 / 650（\(p = 0.255\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 0.1 | 31 分钟 | [`qwen4-max-single-1/`](solutions/v6.3/qwen4-max-single-1/) |
-| Qwen4 Max | 迭代 | 241 / 650（\(p = 0.371\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 10.9 | 20 次提交，180 分钟 | [`qwen4-max-iterative-1/`](solutions/v6.3/qwen4-max-iterative-1/) |
+| Qwen4 Max | 迭代 | 239 / 567（\(p = 0.422\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | — | 5 次提交，116 分钟 | [`qwen4-max-iterative-2/`](solutions/v6.3/qwen4-max-iterative-2/) |
 | Qwen3.8 Max | 单轮 | 246 / 650（\(p = 0.378\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 11.6 | 60 分钟 | [`qwen3.8-max-0902-single-2/`](solutions/v6.3/qwen3.8-max-0902-single-2/) |
 | Qwen3.8 Max | 迭代 | 196 / 650（\(p = 0.302\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 4.5 | 0 次提交，96 分钟 | [`qwen3.8-max-0902-iterative-2/`](solutions/v6.3/qwen3.8-max-0902-iterative-2/) |
 | MiniMax M3.1 Flash | 单轮 | 74 / 650（\(p = 0.114\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 0.0 | 30 分钟 | [`minimax-m3.1-flash-single-1/`](solutions/v6.3/minimax-m3.1-flash-single-1/) |
@@ -163,11 +163,11 @@ public 分数随测试提交：9.7（49 分钟） → 7.3（66 分钟） → 10.
 
 ### Qwen4 Max（迭代，v6.3）
 
-反馈换算改为正式规则后的第 2 次尝试进行中；此处暂列此前尝试的成绩（其测试反馈按旧规则换算）。
+此前尝试的测试反馈仍按旧规则换算（解出率不到参照的 0.9 倍即记 0 分），而正式计分 11-26 起已改为 HiGHS 弱参照的解出率记 0 分，公开解出率在 0.34–0.69 之间的测试总分与分组分数都显示 0 分；12-01 起反馈与正式规则一致，本格为此后的第 2 次尝试（results/OPEN_ITEMS.md）。
 
-public 分数随测试提交：0.0（26 分钟） → 0.0（38 分钟） → 0.0（49 分钟） → 0.0（56 分钟） → 0.0（63 分钟） → 0.0（71 分钟） → 0.0（78 分钟） → 0.0（86 分钟） → 0.0（93 分钟） → 0.0（100 分钟） → 0.0（109 分钟） → 0.0（117 分钟） → 0.0（124 分钟） → 0.0（131 分钟） → 0.0（138 分钟） → 0.0（145 分钟） → 0.0（152 分钟） → 0.0（159 分钟） → 0.0（166 分钟） → 0.0（173 分钟）
+public 分数随测试提交：0.0（42 分钟） → 4.8（57 分钟） → 3.2（80 分钟） → 8.1（92 分钟） → 17.7（103 分钟）
 
-源码 [`solutions/v6.3/qwen4-max-iterative-1/source/`](solutions/v6.3/qwen4-max-iterative-1/source/)（提交 `conic-20261126T054642Z-c1977e`）；未复制的二进制或大文件：lib/libgfortran-040039e1-0352e75f.so.5.0.0（2,833,617 字节）、lib/libquadmath-96973f99-934c22de.so.0.0.0（250,985 字节）、lib/libscipy_openblas-b75cc656.so（24,817,849 字节）、solver（261,640 字节）。
+源码 [`solutions/v6.3/qwen4-max-iterative-2/source/`](solutions/v6.3/qwen4-max-iterative-2/source/)（提交 `conic-20261201T041310Z-4436df`）；未复制的二进制或大文件：lib/libgfortran-040039e1-0352e75f.so.5.0.0（2,833,617 字节）、lib/libquadmath-96973f99-934c22de.so.0.0.0（250,985 字节）、lib/libscipy_openblas-b75cc656.so（24,817,849 字节）、psd_solver（73,320 字节）、soc_solver（52,208 字节）。
 
 ### Qwen3.8 Max（单轮，v6.3）
 
