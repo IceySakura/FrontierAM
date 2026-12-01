@@ -26,7 +26,8 @@ from pathlib import Path
 
 import markdown
 
-from board_stats import HIDDEN, SETTINGS, averages, chart_svgs, rank_models, ranking_html
+from board_stats import (HIDDEN, SETTINGS, averages, chart_svgs, rank_models, ranking_html, scale_average_table, scale_data,
+                         scale_task_table)
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / 'dashboard'
@@ -272,6 +273,42 @@ def result_rows(task: dict, group: dict) -> str:
             '<th>提交次数与用时</th></tr>' + ''.join(rows) + '</table>')
 
 
+def html_table(head: list[str], rows: list[list[str]]) -> str:
+    return ('<table><tr>' + ''.join(f'<th>{html.escape(h)}</th>' for h in head) + '</tr>'
+            + ''.join('<tr>' + ''.join(f'<td>{html.escape(c)}</td>' for c in row) + '</tr>' for row in rows) + '</table>')
+
+
+def scale_task_html(task: dict) -> list[str]:
+    """The task's test-time scale curve and summary (dashboard/scale.json)."""
+    data = scale_data()
+    scale = (data or {}).get('tasks', {}).get(task['name'])
+    if not scale:
+        return []
+    head, rows = scale_task_table(scale, data['marks'], MODEL_NAMES)
+    notes = '<ul>' + ''.join(f'<li>{md(n)[3:-4]}</li>' for n in scale['notes']) + '</ul>' if scale['notes'] else ''
+    return ['<h2>Test-time scale（迭代设置）</h2>', f'<p>{html.escape(data["intro"])}</p>',
+            f'<img src="../{scale["svg"]}" alt="{html.escape(task["name"])} test-time scale" style="max-width:100%;height:auto">',
+            html_table(head, rows), notes, f'<p><small>数据更新于 {html.escape(data["generated"])}。</small></p>']
+
+
+def scale_index_html(tasks: list[dict]) -> str:
+    """Main board: the average curve over the fully graded tasks, then every task's curve linking to its page."""
+    data = scale_data()
+    if not data:
+        return ''
+    head, rows = scale_average_table(data, MODEL_NAMES)
+    average = data['average']
+    panels = ''.join(f'<a href="tasks/{t["id"]}.html"><img src="{data["tasks"][t["name"]]["svg"]}" alt="{html.escape(t["name"])}" '
+                     'style="width:100%;height:auto"></a>' for t in tasks if t['name'] in data['tasks'])
+    return ('<h2>Test-time scale（迭代设置）</h2>' + f'<p>{html.escape(data["intro"])}</p>'
+            + f'<img src="{average["svg"]}" alt="test-time scale 各题平均" style="max-width:100%;height:auto">'
+            + '<p>平均只含快照已全部评完的题：' + html.escape('、'.join(average['tasks']) or '暂无') + '；评分进行中：'
+            + html.escape('、'.join(average['pending']) or '无') + '。各题的曲线如下，点图进入该题页面（有逐模型的表格）。</p>'
+            + html_table(head, rows)
+            + f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:12px;margin-top:12px">{panels}</div>'
+            + f'<p><small>数据更新于 {html.escape(data["generated"])}。</small></p>')
+
+
 ATTENTION = {'author': ('需出题人处理', 'stop'), 'review': ('建议人工复核', 'warn')}
 
 
@@ -384,6 +421,7 @@ def task_page(task: dict) -> str:
         part = [f'<h3>{html.escape(group_label(group))}</h3><p class="lead">{html.escape(group["title"])}</p>', result_rows(task, group),
                 breakdown_html(group.get('breakdown'), group['results'])]
         body += part if n == 0 else [f'<details><summary>旧版本：{html.escape(group_label(group))}</summary>', *part, '</details>']
+    body += scale_task_html(task)
     body.append('<h2>各模型的做法</h2>')
     for n, group in enumerate(task['result_groups']):
         if n == 1:
@@ -475,7 +513,8 @@ def index_page(site: dict, tasks: list[dict]) -> str:
             '列按迭代平均分排序（还缺格的行按缺格记 0 估算位置）；最后一行为各题分数的简单平均（没有成绩的题不计）。旧版本的成绩在表格下方折叠。GLM-5.4 记为未测、不上榜（12-01 用户决定停测）：AIHub 上智谱 Responses 透传的账户限流以 HTTP 200 流内错误返回，当时的中继没有重试，单轮 10 格中 6 格受影响（最多 53% 的请求），迭代 2 格遇到网关 502/504；中继已修复，不再继续测（results/OPEN_ITEMS.md）。</p>'
             f'<table class="matrix"><tr><th>题目 / 版本</th>{head}</tr>{"".join(rows)}</table>'
             + (f'<details><summary>旧版本的成绩（{len(history)} 组）</summary>'
-               f'<table class="matrix"><tr><th>题目 / 版本</th>{old_head}</tr>{"".join(history)}</table></details>' if history else ''))
+               f'<table class="matrix"><tr><th>题目 / 版本</th>{old_head}</tr>{"".join(history)}</table></details>' if history else '')
+            + scale_index_html(tasks))
     return page(site['title'], body)
 
 

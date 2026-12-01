@@ -183,7 +183,13 @@ class Store:
         return requeued
 
     def jobs(self, state: str) -> list[dict]:
-        return [read_json(p) for p in sorted((self.root / 'jobs' / state).glob('*.json'))]
+        rows = []
+        for path in sorted((self.root / 'jobs' / state).glob('*.json')):
+            try:
+                rows.append(read_json(path))
+            except FileNotFoundError:   # claimed or finished by another worker while listing
+                continue
+        return rows
 
     def result_dir(self, job_id: str) -> Path:
         return self.root / 'results' / job_id

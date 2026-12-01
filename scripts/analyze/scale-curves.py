@@ -12,10 +12,12 @@ score changes. The curve of a cell is the private score of its latest test snaps
   grade TASK...      grade the registered snapshots on private (slot broker; polarization only with development idle);
                      --queue-only queues them for `spare`
   spare TASK...      grade the queued jobs of TASK... only from memory the formal reruns leave over
+  release            put a task's held shards back in the queue once none of its shards is pending or running
   collect            private score and raw metric per snapshot -> var/raw/scale-curves/scores.json
   regrade SUB...     grade snapshots again after abnormal load; the new job replaces the old one
-  curves             per-cell step curves, the per-model average over the tasks, summary rows and SVG panels
-                     -> var/raw/scale-curves/{curves.json,svg/}
+  curves             per-cell step curves, the per-model average over the fully graded tasks, summary rows, grading
+                     progress and SVG panels -> var/raw/scale-curves/{curves.json,svg/}
+  export             the curves for the README and dashboard pages -> dashboard/assets/scale/, dashboard/scale.json
 
 Usage: FRONTIERAM_RUNTIME=$PWD/.runtime-recal scale-curves.py inventory|register|grade|collect|curves [TASK ...] [--workers N]
 """
@@ -23,6 +25,7 @@ Usage: FRONTIERAM_RUNTIME=$PWD/.runtime-recal scale-curves.py inventory|register
 import argparse
 import fcntl
 import hashlib
+import html
 import json
 import os
 import shutil
@@ -351,6 +354,20 @@ def grade_direct(task: str, submissions: list[str], workers: int) -> None:
     record_queued({submission: {'direct': f'ihvp-v4/{submission}-private'} for submission in submissions})
 
 
+def release() -> None:
+    """Put a task's held shards (the intermediate checkpoints set aside so the first and last snapshots of each cell were
+    graded first) back in the queue once none of its shards is pending or running."""
+    from arena.store import Store
+    store, held = Store(CURVES), CURVES / 'jobs/held'
+    busy = {j['task'] for state in ('pending', 'running') for j in store.jobs(state)}
+    moved = {}
+    for job in store.jobs('held'):
+        if job['task'] not in busy:
+            os.rename(held / f'{job["id"]}.json', CURVES / 'jobs/pending' / f'{job["id"]}.json')
+            moved[job['task']] = moved.get(job['task'], 0) + 1
+    print(json.dumps({'released': moved}))
+
+
 def regrade(submissions: list[str]) -> None:
     """Grade snapshots once more (their first grading met abnormal machine load, results/OPEN_ITEMS.md 11-26); the new job
     replaces the old one, which is kept as superseded."""
@@ -388,13 +405,17 @@ def collect() -> None:
                 scores[snapshot] = {'submission': submission, 'score': s.get('score'), 'status': s.get('status'),
                                     'raw_error': raw}
                 if meta['task'] in LINEAR_TASKS and s.get('status') == 'ok' and raw is not None:
+                    import arena.tasks  # noqa: F401  (operator_tasks is imported through arena.tasks)
                     from arena.operator_tasks import score_100
                     weak, strong = active_anchors(meta['task'])
                     scores[snapshot].update(score=score_100(raw, weak, strong), anchors={'weak': weak, 'strong': strong})
         elif 'suite' in q:
-            task = json.loads((CURVES / 'suites' / f'{q["suite"]}.json').read_text())['task']
+            record = json.loads((CURVES / 'suites' / f'{q["suite"]}.json').read_text())
+            task = record['task']
             out = OUT / 'suite-scores' / f'{q["suite"]}.json'
             out.parent.mkdir(parents=True, exist_ok=True)
+            if not out.exists() and not all((CURVES / 'jobs/done' / f'{s["job"]}.json').exists() for s in record['shards']):
+                continue                                   # shards still queued, held or running
             if not out.exists() and task == 'conic':
                 bench('suite-report', '--suite', q['suite'], runtime=CONIC_RUNTIME)
                 report = CURVES / 'suites' / f'{q["suite"]}.report.json'
@@ -402,17 +423,15 @@ def collect() -> None:
                 if result['status'] == 'ok':
                     out.write_text(json.dumps(result) + '\n')
             elif not out.exists() and task == 'exponential-v3':
-                # the formal per-case rule, then its quiet re-measurement of CPU-limited cases (v63-grade.sh)
-                work, ops = OUT / 'suite-scores' / q['suite'], str(ROOT / '.venv-ops/bin/python')
-                subprocess.run([ops, str(ROOT / 'scripts/grade/exp2-suite-score.py'), '--task', task, '--store', str(CURVES),
-                                '--panel-store', str(ROOT / EXP_PANEL[0]), '--panel', EXP_PANEL[1], '--candidate', q['suite'],
-                                '--out', str(work), '--per-case'], cwd=ROOT, capture_output=True, check=False)
+                # the formal per-case rule; the snapshots skip the formal grading's quiet re-measurement of CPU-limited
+                # cases (scripts/grade/exp-cpu-recheck.py), which needs an idle machine for hours
+                work = OUT / 'suite-scores' / q['suite']
+                subprocess.run([str(ROOT / '.venv-ops/bin/python'), str(ROOT / 'scripts/grade/exp2-suite-score.py'), '--task', task,
+                                '--store', str(CURVES), '--panel-store', str(ROOT / EXP_PANEL[0]), '--panel', EXP_PANEL[1],
+                                '--candidate', q['suite'], '--out', str(work), '--per-case'], cwd=ROOT, capture_output=True,
+                               check=False)
                 if (work / 'score.json').exists():
-                    done = subprocess.run([ops, str(ROOT / 'scripts/grade/exp-cpu-recheck.py'), '--store', str(CURVES),
-                                           '--candidate', q['suite'], '--out', str(work)], cwd=ROOT, capture_output=True,
-                                          check=False)
-                    if done.returncode == 0:
-                        shutil.copy2(work / 'score.json', out)
+                    shutil.copy2(work / 'score.json', out)
             elif not out.exists():
                 scorer, extra = {'blackbox-cubature-v2': ('cubature-suite-score.py', ['--task', 'blackbox-cubature-v2']),
                                  'trajectory-covariance-v2': ('trajectory-suite-score.py', ['--reference', anchor_suite(task)]),
@@ -452,11 +471,39 @@ def ihvp_score(summary: Path) -> dict:
 
 MINUTES = 240
 MARKS = (60, 120, 180, 240)
+NAMES = {'gpt-6.2-sol': 'GPT-6.2 Sol', 'gpt-6-astra': 'GPT-6 Astra', 'gpt-6.1-sol': 'GPT-6.1 Sol',
+         'claude-opus-5-5': 'Claude Opus 5.5', 'hy4': 'Hunyuan 4', 'qwen4-max': 'Qwen4 Max', 'qwen3.8-max-0902': 'Qwen3.8 Max',
+         'glm-5.3': 'GLM-5.3', 'minimax-m3.1-flash': 'MiniMax M3.1 Flash', 'intern-s2': 'Intern S2'}
+SITE = ROOT / 'dashboard'   # committed with the pages (scripts/rounds/publish-now.sh)
+
+
+PUBLIC = ROOT / 'var/stores/store-public-v63'
+
+
+def public_now(row: dict, anchors: dict) -> float | None:
+    """A LINEAR_TASKS test's public score on the current feedback anchors, from the raw error of its public grading (the
+    model saw it on the anchors of the time); None if the test did not grade cleanly."""
+    import re
+    import arena.tasks  # noqa: F401  (operator_tasks is imported through arena.tasks)
+    from arena.operator_tasks import score_100
+    log = FORMAL / 'dev-runs' / row['run'] / 'evaluations' / f'test-{row["test"]:02d}' / 'public-eval.log'
+    found = re.search(r'"job": "([^"]+)"', log.read_text()) if log.exists() else None
+    metrics = PUBLIC / 'results' / found.group(1) / 'grade/metrics.json' if found else None
+    if not metrics or not metrics.exists():
+        return None
+    part = json.loads(metrics.read_text())['parts']['candidate']
+    if part.get('status') != 'ok' or part.get('raw_error') is None:
+        return None
+    if row['task'] not in anchors:
+        base = json.loads((PUBLIC / 'public-baselines' / f'{row["task"]}.json').read_text())
+        anchors[row['task']] = (base['weak_raw'], base['strong_raw'])
+    return score_100(part['raw_error'], *anchors[row['task']])
 
 
 def cells() -> dict:
-    """(task, model) -> attempt, its tests in time order (public and private score) and its end (formal score)."""
-    scores, out = load('scores.json'), {}
+    """(task, model) -> attempt, its tests in time order (public and private score; gradable: this pipeline grades it)
+    and its end (formal score). Public scores of LINEAR_TASKS are on the current feedback anchors."""
+    scores, out, anchors = load('scores.json'), {}, {}
     for row in json.loads((OUT / 'inventory.json').read_text()):
         cell = out.setdefault((row['task'], row['model']), {'task': row['task'], 'model': row['model'],
                                                              'attempt': row['attempt'], 'run': row['run'], 'tests': []})
@@ -464,8 +511,14 @@ def cells() -> dict:
             cell.update(end=(row['t_s'] or MINUTES * 60) / 60, formal=row.get('formal_score'), stop=row.get('stop'))
         else:
             s = scores.get(key(row)) or {}
-            cell['tests'].append({'test': row['test'], 'minute': (row['t_s'] or 0) / 60, 'public': row.get('public_score'),
-                                  'private': s.get('score'), 'status': s.get('status')})
+            gradable = row['archive_present'] and (row['task'] not in CHECKPOINT_TASKS or bool(row.get('checkpoint')))
+            public = row.get('public_score')
+            if row['task'] in LINEAR_TASKS and public is not None:
+                now = public_now(row, anchors)
+                public = public if now is None else now
+            cell['tests'].append({'test': row['test'], 'minute': (row['t_s'] or 0) / 60, 'public': public,
+                                  'public_seen': row.get('public_score'), 'private': s.get('score'), 'status': s.get('status'),
+                                  'gradable': gradable})
     for cell in out.values():
         cell['tests'].sort(key=lambda t: t['minute'])
     return out
@@ -483,70 +536,160 @@ def at(cell: dict, minute: float, which: str = 'private') -> float | None:
     return value
 
 
-def curves_svg(title: str, lines: dict[str, list[tuple[float, float]]], dots: dict[str, list[tuple[float, float]]],
-               names: dict[str, str]) -> str:
-    """Step curves (x = minutes, y = 0-100, reference 50 dashed), one colour per model; dots: public scores."""
+def curves_svg(title: str, subtitle: str, lines: dict[str, list[tuple[float, float]]],
+               dots: dict[str, list[tuple[float, float]]], ends: dict[str, tuple[float, float]], note: str = '') -> str:
+    """Step curves (x = minutes, y = 0-100, reference 50 dashed), one colour per model, with a legend; hollow dots are
+    the public scores the model saw, filled dots the formal score at the end of the attempt."""
     sys.path.insert(0, str(ROOT / 'scripts/site'))
     from board_stats import COLORS
-    width, height, left, pad = 560, 240, 34, 22
-    x = lambda m: left + (width - left - pad) * m / MINUTES
-    y = lambda s: height - pad - (height - 2 * pad) * max(0.0, min(100.0, s)) / 100
-    parts = [f'<text x="{left}" y="14" font-size="12" font-weight="600">{title}</text>',
-             f'<line x1="{left}" y1="{y(0)}" x2="{width - pad}" y2="{y(0)}" stroke="#bbb"/>',
-             f'<line x1="{left}" y1="{y(50)}" x2="{width - pad}" y2="{y(50)}" stroke="#bbb" stroke-dasharray="4 3"/>']
+    models = [m for m in TAGS if m in lines or m in ends]
+    width, left, right, top, plot, per_row = 680, 36, 16, 46, 220, 4
+    legend_top = top + plot + 30
+    height = legend_top + 16 * ((len(models) + per_row - 1) // per_row) + 34
+    x = lambda m: left + (width - left - right) * min(m, MINUTES) / MINUTES
+    y = lambda s: top + plot - plot * max(0.0, min(100.0, s)) / 100
+    parts = [f'<rect width="{width}" height="{height}" fill="#fff"/>',
+             f'<text x="{left}" y="17" font-size="13" font-weight="600">{html.escape(title)}</text>',
+             f'<text x="{left}" y="34" font-size="11" fill="#666">{html.escape(subtitle)}</text>',
+             f'<line x1="{left}" y1="{y(0)}" x2="{width - right}" y2="{y(0)}" stroke="#bbb"/>',
+             f'<line x1="{left}" y1="{y(50)}" x2="{width - right}" y2="{y(50)}" stroke="#999" stroke-dasharray="4 3"/>',
+             f'<line x1="{left}" y1="{y(100)}" x2="{width - right}" y2="{y(100)}" stroke="#eee"/>']
     for s in (0, 50, 100):
-        parts.append(f'<text x="{left - 4}" y="{y(s) + 4}" text-anchor="end" font-size="10" fill="#888">{s}</text>')
+        parts.append(f'<text x="{left - 5}" y="{y(s) + 4}" text-anchor="end" font-size="10" fill="#888">{s}</text>')
     for m in (0, 60, 120, 180, 240):
-        parts.append(f'<text x="{x(m)}" y="{height - 6}" text-anchor="middle" font-size="10" fill="#888">{m}</text>')
-    for model, points in lines.items():
-        colour = COLORS.get(model, '#6b7280')
-        path = ' '.join(f'{x(m):.1f},{y(s):.1f}' for m, s in points)
-        parts.append(f'<polyline points="{path}" fill="none" stroke="{colour}" stroke-width="1.6">'
-                     f'<title>{names.get(model, model)}</title></polyline>')
+        parts.append(f'<text x="{x(m)}" y="{top + plot + 15}" text-anchor="{"end" if m == MINUTES else "middle"}" '
+                     f'font-size="10" fill="#888">{m}{" 分钟" if m == MINUTES else ""}</text>')
+    if note:
+        parts.append(f'<text x="{(left + width - right) / 2}" y="{y(60)}" text-anchor="middle" font-size="13" fill="#999">'
+                     f'{html.escape(note)}</text>')
+    for model in models:
+        colour, name = COLORS.get(model, '#6b7280'), html.escape(NAMES.get(model, model))
+        if model in lines:
+            path = ' '.join(f'{x(m):.1f},{y(s):.1f}' for m, s in lines[model])
+            parts.append(f'<polyline points="{path}" fill="none" stroke="{colour}" stroke-width="1.6" opacity="0.9">'
+                         f'<title>{name}</title></polyline>')
         for m, s in dots.get(model, []):
-            parts.append(f'<circle cx="{x(m):.1f}" cy="{y(s):.1f}" r="2.2" fill="none" stroke="{colour}">'
-                         f'<title>{names.get(model, model)} public {s:.1f}（{m:.0f} 分钟）</title></circle>')
+            parts.append(f'<circle cx="{x(m):.1f}" cy="{y(s):.1f}" r="2.3" fill="#fff" stroke="{colour}">'
+                         f'<title>{name}：{m:.0f} 分钟的测试，公开反馈 {s:.1f}</title></circle>')
+        if model in ends:
+            m, s = ends[model]
+            parts.append(f'<circle cx="{x(m):.1f}" cy="{y(s):.1f}" r="3.4" fill="{colour}">'
+                         f'<title>{name}：正式成绩 {s:.1f}（{m:.0f} 分钟结束）</title></circle>')
+    for i, model in enumerate(models):
+        lx, ly = left + (i % per_row) * (width - left - right) / per_row, legend_top + 16 * (i // per_row)
+        parts.append(f'<line x1="{lx}" y1="{ly - 4}" x2="{lx + 18}" y2="{ly - 4}" stroke="{COLORS.get(model, "#6b7280")}" '
+                     f'stroke-width="2.5"/><text x="{lx + 23}" y="{ly}" font-size="11">{html.escape(NAMES.get(model, model))}</text>')
+    parts.append(f'<text x="{left}" y="{height - 20}" font-size="10" fill="#888">实线：到该时刻为止最后一次测试快照的私有分，'
+                 '尝试结束后为正式成绩</text>'
+                 f'<text x="{left}" y="{height - 6}" font-size="10" fill="#888">空心点：当时的公开反馈分；实心点：正式成绩；'
+                 '虚线：参照 50 分</text>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
             f'font-family="sans-serif">{"".join(parts)}</svg>\n')
 
 
 def build_curves() -> None:
-    """Curves of the latest test snapshot's private score per cell, their average over the tasks per model, summary rows."""
-    names = {m: m for m in TAGS}
+    """Curves of the latest test snapshot's private score per cell, their average over the fully graded tasks per
+    model, summary rows and grading progress -> curves.json and svg/."""
     grid = [m / 2 for m in range(0, 2 * MINUTES + 1)]
     data = cells()
-    steps = {k: [(m, at(c, m)) for m in grid] for k, c in data.items()}
-    summary = []
-    for (task, model), cell in sorted(data.items()):
-        graded = [t for t in cell['tests'] if t['private'] is not None]
+    summary, progress = [], {}
+    for (task, model), cell in sorted(data.items(), key=lambda kv: (list(TASKS).index(kv[0][0]), list(TAGS).index(kv[0][1]))):
+        gradable = [t for t in cell['tests'] if t['gradable']]
+        graded = [t for t in gradable if t['private'] is not None]
         gaps = [t['public'] - t['private'] for t in graded if t['public'] is not None]
+        point = lambda t: {'minute': round(t['minute'], 1), 'public': t['public'], 'private': t['private']}
         summary.append({'task': task, 'model': model, 'attempt': cell['attempt'], 'tests': len(cell['tests']),
-                        'graded': len(graded), 'end_minute': round(cell['end'], 1), 'formal': cell.get('formal'),
-                        'best_snapshot': max((t['private'] for t in graded), default=None),
+                        'gradable': len(gradable), 'graded': len(graded), 'end_minute': round(cell['end'], 1),
+                        'formal': cell.get('formal'), 'best_snapshot': max((t['private'] for t in graded), default=None),
                         'first_test_minute': round(cell['tests'][0]['minute'], 1) if cell['tests'] else None,
                         **{f'at_{m}': at(cell, m) for m in MARKS},
+                        'first': point(graded[0]) if graded else None, 'last': point(graded[-1]) if graded else None,
                         'mean_public_minus_private': sum(gaps) / len(gaps) if gaps else None})
-    models = sorted({m for _, m in data}, key=list(TAGS).index)
+        done = progress.setdefault(task, [0, 0])
+        done[0] += len(graded)
+        done[1] += len(gradable)
+    models = [m for m in TAGS if any(k[1] == m for k in data)]
     tasks = [t for t in TASKS if any(k[0] == t for k in data)]
-    average = {m: [(g, sum(at(data[(t, m)], g) for t in tasks) / len(tasks)) for g in grid]
-               for m in models if all((t, m) in data for t in tasks)}
+    complete = [t for t in tasks if progress[t][0] == progress[t][1]]
+    average = {m: [(g, sum(at(data[(t, m)], g) for t in complete) / len(complete)) for g in grid]
+               for m in models if complete and all((t, m) in data for t in complete)}
     svg = OUT / 'svg'
     svg.mkdir(parents=True, exist_ok=True)
     for task in tasks:
-        lines = {m: steps[(task, m)] for m in models if (task, m) in steps}
-        dots = {m: [(t['minute'], t['public']) for t in data[(task, m)]['tests'] if t['public'] is not None]
-                for m in models if (task, m) in data}
-        (svg / f'{task}.svg').write_text(curves_svg(task, lines, dots, names))
-    (svg / 'average.svg').write_text(curves_svg(f'{len(tasks)} 题平均', average, {}, names))
-    save('curves.json', {'tasks': tasks, 'models': models, 'marks': list(MARKS), 'summary': summary,
+        family, version = TASKS[task]
+        here = [m for m in models if (task, m) in data]
+        started = progress[task][0] > 0
+        lines = {m: [(g, at(data[(task, m)], g)) for g in grid] for m in here} if started else {}
+        dots = {m: [(t['minute'], t['public']) for t in data[(task, m)]['tests'] if t['public'] is not None] for m in here}
+        ends = {m: (data[(task, m)]['end'], data[(task, m)]['formal']) for m in here if data[(task, m)].get('formal') is not None}
+        graded, gradable = progress[task]
+        subtitle = (f'题目版本 {version} · 协议 v6.3 · 迭代设置 · 已评 {graded} / {gradable} 个测试快照'
+                    + ('' if graded == gradable else '（评分进行中）'))
+        (svg / f'{task}.svg').write_text(curves_svg(f'{family} · test-time scale', subtitle, lines, dots, ends,
+                                                    '' if started else '快照评分进行中，尚无已评快照'))
+    (svg / 'average.svg').write_text(curves_svg(
+        f'test-time scale · {len(complete)} 题平均', f'协议 v6.3 · 迭代设置 · 只含快照已全部评完的题（{len(complete)} / {len(tasks)}）',
+        average, {}, {}, '' if average else '尚无评完的题'))
+    save('curves.json', {'tasks': tasks, 'complete': complete, 'progress': progress, 'models': models, 'marks': list(MARKS),
+                         'summary': summary,
                          'average_at': {m: {str(g): s for g, s in pts if g in MARKS} for m, pts in average.items()},
                          'cells': {f'{t}/{m}': c for (t, m), c in data.items()}})
-    print(json.dumps({'cells': len(data), 'tasks': tasks, 'average_models': len(average)}))
+    print(json.dumps({'cells': len(data), 'tasks': len(tasks), 'complete': complete, 'average_models': len(average)}))
+
+
+def export() -> None:
+    """The curves for the pages: dashboard/assets/scale/<family>.svg and average.svg, and dashboard/scale.json, which
+    scripts/site/build_task_pages.py and build_dashboard.py read."""
+    curves = load('curves.json')
+    target = SITE / 'assets/scale'
+    target.mkdir(parents=True, exist_ok=True)
+    pending_reruns = {family for family in ('conic',)
+                      if any('进行中' in (r.get('notes_md') or '') for g in json.loads((ROOT / 'tasks' / family / 'meta.json').read_text())
+                             ['result_groups'][:1] for r in g['results'] if r.get('setting') == '迭代')}
+    tasks = {}
+    for task in curves['tasks']:
+        family, version = TASKS[task]
+        shutil.copy2(OUT / 'svg' / f'{task}.svg', target / f'{family}.svg')
+        graded, gradable = curves['progress'][task]
+        notes = []
+        if task in CHECKPOINT_TASKS:
+            notes.append('只评每个检查点（' + '、'.join(map(str, CHECKPOINTS)) + ' 分钟）时最新的快照，曲线在检查点上是准确的'
+                         + ('；在固定的三分之一实例（按锥族与参照是否解出分层）上评，0 分点与参照解出率取同一批实例上的值'
+                            if task == 'conic' else '') + '。')
+        if task in LINEAR_TASKS:
+            notes.append('本题此后换了参照：私有分按现行参照的锚点由原始误差重算（与正式成绩一致），公开反馈分也按现行反馈锚点'
+                         '重算（模型当时看到的是旧参照下的分数），两者可以直接比较。')
+        if task == 'exponential-v3':
+            notes.append('快照不做正式评分中的 CPU 复查（需要长时间空闲的机器）。')
+        if family in pending_reruns:
+            notes.append('本题的迭代格正在重跑（12-01 修复了测试反馈的换算）；重跑出结果后，曲线换成新的尝试。')
+        if graded < gradable:
+            notes.append(f'评分进行中：已评 {graded} / {gradable} 个快照；未评的快照沿用此前最后一个已评快照的分数。')
+        tasks[family] = {'task': task, 'version': version, 'svg': f'assets/scale/{family}.svg', 'graded': graded,
+                         'gradable': gradable, 'notes': notes,
+                         'rows': [{k: r[k] for k in ('model', 'attempt', 'tests', 'gradable', 'graded', 'first_test_minute',
+                                                     'end_minute', 'formal', 'first', 'last', *(f'at_{m}' for m in MARKS))}
+                                  for r in curves['summary'] if r['task'] == task]}
+    shutil.copy2(OUT / 'svg/average.svg', target / 'average.svg')
+    families = {t: TASKS[t][0] for t in curves['tasks']}
+    data = {'generated': subprocess.run(['date', '+%Y-%m-%d %H:%M'], capture_output=True, text=True).stdout.strip(),
+            'marks': list(MARKS), 'names': NAMES,
+            'intro': ('迭代设置下，模型每次提交测试都冻结了当时的代码。这里把这些快照在私有集上按正式规则重新评分'
+                      '（只用于本图，不改变任何成绩，也不反馈给模型）。曲线是到该时刻为止最后一次测试快照的私有分，'
+                      '尝试结束后为正式成绩；空心点是模型当时看到的公开反馈分。满分 100，参照 50。'),
+            'average': {'svg': 'assets/scale/average.svg', 'tasks': [families[t] for t in curves['complete']],
+                        'pending': [families[t] for t in curves['tasks'] if t not in curves['complete']],
+                        'rows': [{'model': m, **{f'at_{int(float(k))}': v for k, v in pts.items()}}
+                                 for m, pts in curves['average_at'].items()]},
+            'tasks': tasks}
+    (SITE / 'scale.json').write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n')
+    print(json.dumps({'exported': len(tasks), 'average_tasks': data['average']['tasks']}))
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('command', choices=('inventory', 'register', 'grade', 'spare', 'regrade', 'collect', 'curves'))
+    parser.add_argument('command', choices=('inventory', 'register', 'grade', 'spare', 'release', 'regrade', 'collect',
+                                            'curves', 'export'))
     parser.add_argument('tasks', nargs='*')
     parser.add_argument('--workers', type=int, default=3)
     parser.add_argument('--queue-only', action='store_true', help='grade: only queue the jobs (for spare)')
@@ -560,8 +703,12 @@ def main() -> None:
         grade(tasks, args.workers, args.queue_only)
     elif args.command == 'spare':
         spare(tasks, args.workers)
+    elif args.command == 'release':
+        release()
     elif args.command == 'curves':
         build_curves()
+    elif args.command == 'export':
+        export()
     elif args.command == 'regrade':   # TASK... are submission ids here
         regrade(args.tasks)
     else:

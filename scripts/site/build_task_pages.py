@@ -19,7 +19,8 @@ import tarfile
 
 from pathlib import Path
 
-from board_stats import CHART_FILES, HIDDEN, SETTINGS, averages, chart_svgs, rank_models
+from board_stats import (CHART_FILES, HIDDEN, SETTINGS, averages, chart_svgs, rank_models, scale_average_table, scale_data,
+                         scale_task_table)
 
 ROOT = Path(__file__).resolve().parents[2]
 TASKS = ROOT / 'tasks'
@@ -185,6 +186,23 @@ def write_insights(metas: list[dict]) -> None:
     path.write_text(head + '\n'.join(lines) + '\n')
 
 
+def md_table(head: list[str], rows: list[list[str]]) -> list[str]:
+    return ['| ' + ' | '.join(head) + ' |', '|' + ' --- |' * len(head), *('| ' + ' | '.join(r) + ' |' for r in rows)]
+
+
+def scale_section(meta: dict) -> list[str]:
+    """The task's test-time scale curve and summary (dashboard/scale.json), after its newest results."""
+    data = scale_data()
+    task = (data or {}).get('tasks', {}).get(meta['name'])
+    if not task:
+        return []
+    head, rows = scale_task_table(task, data['marks'], MODEL)
+    return ['## Test-time scale（迭代设置）', '', data['intro'], '',
+            f'![{meta["name"]} test-time scale](../../dashboard/{task["svg"]})', '', *md_table(head, rows), '',
+            *(f'- {note}' for note in task['notes']), *([''] if task['notes'] else []),
+            f'数据更新于 {data["generated"]}；各题平均与全部曲线见[总榜](../../README.md)。', '']
+
+
 def readme(meta: dict, solutions: list[tuple[dict, str, list[str]]], listed: list[str]) -> str:
     loc, cur = meta['locations'], meta['current_version']
     lines = [f'# {meta["name"]}', '', meta['summary'], '',
@@ -211,7 +229,7 @@ def readme(meta: dict, solutions: list[tuple[dict, str, list[str]]], listed: lis
     lines += ['## 评测依据', '', meta['judge_md'], '', '## Baseline', '', meta['baseline_md'], '']
     if meta.get('insights'):
         lines += ['## 结果解读', '', *insight_table(meta), '']
-    folded = False
+    folded = scaled = False
     for group in meta['result_groups']:
         protocol = group.get('protocol')
         rows = [(r, folder, omitted) for r, folder, omitted in solutions if r.get('_group') is group]
@@ -219,6 +237,9 @@ def readme(meta: dict, solutions: list[tuple[dict, str, list[str]]], listed: lis
             continue
         newest = group is meta['result_groups'][0]
         if not newest and not folded:
+            if not scaled:
+                lines += scale_section(meta)
+                scaled = True
             lines += ['<details><summary>旧版本的成绩与解法</summary>', '']
             folded = True
         lines += [f'## 模型成绩与解法（题目版本 {group.get("version")} · 协议 {protocol}）', '', group['title'], '',
@@ -240,6 +261,8 @@ def readme(meta: dict, solutions: list[tuple[dict, str, list[str]]], listed: lis
                 lines += [note + ('；未复制的二进制或大文件：' + '、'.join(omitted) if omitted else '') + '。', '']
     if folded:
         lines += ['</details>', '']
+    if not scaled:
+        lines += scale_section(meta)
     if meta.get('notes_md'):
         lines += ['## 观察与说明', '', meta['notes_md'], '']
     lines += ['---', '', '本文件由 `scripts/site/build_task_pages.py` 从 `meta.json` 生成。', '']
@@ -289,6 +312,17 @@ def write_board(metas: list[dict], names: list[str]) -> None:
     board = (f'协议 {protocol}；更早协议与题目版本的成绩见各题 README。' + '\n\n' + charts + '\n\n'
              + '\n'.join(scores) + '\n\n满分 100，参照 = 50；列按迭代平均分排序（还缺格的行按缺格记 0 估算位置）；平均为各题分数的简单平均，没有成绩的题不计。\n\n' + UNMEASURED_NOTE + '\n\n**提交次数与用时**\n\n'
              + '\n'.join(process))
+    data = scale_data()
+    if data:
+        head, rows = scale_average_table(data, MODEL)
+        average = data['average']
+        panels = ''.join(f'<a href="tasks/{name}/README.md"><img src="dashboard/{data["tasks"][name]["svg"]}" width="49%" '
+                         f'alt="{name} test-time scale"></a>' for name in names if name in data['tasks'])
+        board += ('\n\n## Test-time scale（迭代设置）\n\n' + data['intro'] + '\n\n'
+                  + f'![test-time scale 各题平均](dashboard/{average["svg"]})\n\n'
+                  + '平均只含快照已全部评完的题：' + ('、'.join(average['tasks']) or '暂无') + '；评分进行中：'
+                  + ('、'.join(average['pending']) or '无') + '。各题的曲线如下（点图进入该题 README，那里有逐模型的表格）。\n\n'
+                  + '\n'.join(md_table(head, rows)) + f'\n\n<p>{panels}</p>\n\n数据更新于 {data["generated"]}。')
     readme = ROOT / 'README.md'
     text = readme.read_text()
     start, end = '<!-- board:start -->', '<!-- board:end -->'

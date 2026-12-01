@@ -1,6 +1,10 @@
-"""Board summary shared by the README board and the dashboard: per-model averages and the two ranking charts."""
+"""Board summary shared by the README board and the dashboard: per-model averages, the two ranking charts and the
+test-time scale tables."""
 from __future__ import annotations
 import html
+import json
+
+from pathlib import Path
 
 SETTINGS = ('单轮', '迭代')
 CHART_FILES = {'单轮': 'board-single.svg', '迭代': 'board-iterative.svg'}
@@ -116,3 +120,36 @@ def ranking_html(groups: list[dict], models: list[str], names: dict[str, str], d
             'function(b){b.addEventListener("click",function(){card.querySelectorAll(".seg button").forEach(function(x){'
             'x.classList.toggle("on",x===b)});card.querySelectorAll(".rank-body").forEach(function(p){p.hidden=p.dataset.k!==b.dataset.k})})})})'
             '</script>')
+
+
+# Test-time scale (scripts/analyze/scale-curves.py export writes dashboard/scale.json and dashboard/assets/scale/) ------
+
+SCALE = Path(__file__).resolve().parents[2] / 'dashboard/scale.json'
+
+
+def scale_data() -> dict | None:
+    return json.loads(SCALE.read_text()) if SCALE.exists() else None
+
+
+def _fmt(value) -> str:
+    return '—' if value is None else f'{value:.1f}'
+
+
+def scale_task_table(task: dict, marks: list[int], names: dict[str, str]) -> tuple[list[str], list[list[str]]]:
+    """One task's curve summary per model: tests, private score at the marks, formal score, and the first and last graded
+    snapshot as public feedback / private score."""
+    pair = lambda p: '—' if not p else f'{_fmt(p["public"])} / {_fmt(p["private"])}'  # noqa: E731
+    head = ['模型', '测试次数（已评 / 应评）', '首次测试（分钟）', *(f'{m} 分钟' for m in marks), '正式成绩',
+            '首个已评快照：公开 / 私有', '最后一个已评快照：公开 / 私有']
+    rows = [[names.get(r['model'], r['model']), f'{r["tests"]}（{r["graded"]} / {r["gradable"]}）',
+             '—' if r['first_test_minute'] is None else f'{r["first_test_minute"]:.0f}',
+             *(_fmt(r[f'at_{m}']) for m in marks), _fmt(r['formal']), pair(r['first']), pair(r['last'])]
+            for r in task['rows']]
+    return head, rows
+
+
+def scale_average_table(data: dict, names: dict[str, str]) -> tuple[list[str], list[list[str]]]:
+    head = ['模型', *(f'{m} 分钟' for m in data['marks'])]
+    rows = [[names.get(r['model'], r['model']), *(_fmt(r.get(f'at_{m}')) for m in data['marks'])]
+            for r in data['average']['rows']]
+    return head, rows
