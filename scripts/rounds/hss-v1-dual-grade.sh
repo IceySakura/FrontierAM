@@ -4,7 +4,8 @@
 # Extracts source + netproxy.jsonl into tasks/hss-approximation/solutions/v1-trial/<model>-iterative-<n>/,
 # runs Lean check (scripts/grade/lean-comparator.py) on a pinned grade lease, and grades all 72 private
 # instances against the active private baseline in var/stores/store-v63, writing score.json.
-# Usage: bash scripts/rounds/hss-v1-dual-grade.sh [TAG ...]   (default: sol62 opus)
+# An attempt that ends without frozen source (status unmeasured) is recorded in frozen.json and not graded.
+# Usage: bash scripts/rounds/hss-v1-dual-grade.sh [TAG[:ATTEMPT] ...]   (default: sol62 opus; attempt 1)
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 R=$PWD
@@ -13,28 +14,35 @@ STORE=var/stores/store-v63
 TASK=hss-approximation-v1
 RT=$R/.runtime-recal
 
-field() { python3 -c "import json,sys; print(json.loads(sys.stdin.read())['$1'])"; }
+field() { python3 -c "import json,sys; print(json.loads(sys.stdin.read()).get('$1') or '')"; }
 
 grade_one() {
-  local tag=$1 model log out line sub run job
+  local tag=${1%%:*} n=1 model log out line sub run status job
+  [[ $1 == *:* ]] && n=${1##*:}
   case $tag in
     sol62) model=gpt-6.2-sol;;
     opus)  model=claude-opus-5-5;;
     *) echo "unknown tag $tag" >&2; return 1;;
   esac
-  log=var/stores/store/reruns/hssv1trial-$tag-iterative-1.log
-  out=tasks/hss-approximation/solutions/v1-trial/$model-iterative-1
+  log=var/stores/store/reruns/hssv1trial-$tag-iterative-$n.log
+  out=tasks/hss-approximation/solutions/v1-trial/$model-iterative-$n
   until grep -q '"event": "develop_finished"' "$log" 2>/dev/null; do sleep 30; done
   line=$(grep '"event": "develop_finished"' "$log" | tail -1)
   sub=$(echo "$line" | field submission)
   run=$(echo "$line" | field run)
+  status=$(echo "$line" | field status)
   mkdir -p "$out"
+  if [ -f "$STORE/dev-runs/$run/netproxy.jsonl" ]; then cp "$STORE/dev-runs/$run/netproxy.jsonl" "$out/"; fi
+  if [ ! -f "$STORE/submissions/$sub/source.tar" ]; then
+    echo "{\"submission\": \"$sub\", \"run\": \"$run\", \"status\": \"$status\", \"job\": \"\"}" > "$out/frozen.json"
+    echo "[hss-v1-dual-grade] $tag ($model) attempt $n: status=$status, no frozen source; not graded"
+    return 0
+  fi
   python3 - "$STORE/submissions/$sub/source.tar" "$out/source" <<'PY'
 import sys, tarfile
 with tarfile.open(sys.argv[1]) as tar:
     tar.extractall(sys.argv[2], filter='data')
 PY
-  if [ -f "$STORE/dev-runs/$run/netproxy.jsonl" ]; then cp "$STORE/dev-runs/$run/netproxy.jsonl" "$out/"; fi
 
   # 1. Lean formalization check (in background on pinned grade lease)
   PYTHONPATH=$R python3 scripts/ops/with_lease.py --kind grade --pin --label "lean check hss-v1 $tag" --timeout 14400 -- \
@@ -44,14 +52,15 @@ PY
   # 2. Private 72-instance program grading via bench grade (enqueues & runs to completion)
   FRONTIERAM_RUNTIME=$RT ./bench --store $STORE grade --task "$TASK" --submission "$sub" --isolation shared \
       > "$out/grade-worker.log" 2>&1
-  job=$(grep '"event": "grade_finished"' "$out/grade-worker.log" | tail -1 | field job)
-  echo "{\"submission\": \"$sub\", \"run\": \"$run\", \"job\": \"$job\"}" > "$out/frozen.json"
-  if [ -n "$job" ] && [ -f "$STORE/results/$job/grade/score.json" ]; then
-    cp "$STORE/results/$job/grade/score.json" "$out/score.json"
-    cp "$STORE/results/$job/grade/metrics.json" "$out/metrics.json"
+  job=$(grep -E '"event": "(graded|grade_failed)"' "$out/grade-worker.log" | tail -1 | field job)
+  echo "{\"submission\": \"$sub\", \"run\": \"$run\", \"status\": \"$status\", \"job\": \"$job\"}" > "$out/frozen.json"
+  if [ -n "$job" ]; then
+    for f in score.json grade/metrics.json; do
+      [ -f "$STORE/results/$job/$f" ] && cp "$STORE/results/$job/$f" "$out/"
+    done
   fi
   wait "$lean_pid" || true
-  echo "[hss-v1-dual-grade] finished $tag ($model): sub=$sub job=$job"
+  echo "[hss-v1-dual-grade] finished $tag ($model) attempt $n: sub=$sub job=$job"
 }
 
 for tag in $TAGS; do grade_one "$tag" & done

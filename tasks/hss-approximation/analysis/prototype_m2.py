@@ -2,7 +2,7 @@
 
 Benchmarks weak, human-reference (Levitt-Martinsson QR/SVD, Amsel Alg 2), and higher-order black-box probes
 across 6 matrix families and two matvec-budget regimes (tight O(k) and moderate O(kL)), comparing against
-the exact mathematically guaranteed lower bound LB <= E_{L,k}(A) and explicit-access Alg 1 / ALS.
+the exact mathematically guaranteed lower bound LB <= E_{L,k}(A) and explicit-access Alg 1.
 """
 from __future__ import annotations
 
@@ -18,7 +18,6 @@ from hss_core import (  # noqa: E402
     HSSFactors,
     exact_hss_lower_bound,
     expand_hss,
-    explicit_als_refine_hss,
     explicit_greedy_hss,
     hss_matvec,
     make_matrix,
@@ -710,7 +709,6 @@ def main():
         for reg in ('tight', 'moderate'):
             results[(fam, reg)] = {m[0]: [] for m in methods}
             results[(fam, reg)]['exp_greedy'] = []
-            results[(fam, reg)]['exp_als'] = []
 
     for ci, cfg in enumerate(configs):
         L, k, reg, Q = cfg['L'], cfg['k'], cfg['regime'], cfg['Q']
@@ -721,10 +719,7 @@ def main():
             lb = exact_hss_lower_bound(A, L, k)['lb_frob2']
             f_g = explicit_greedy_hss(A, L, k)
             e_g = float(np.sum((A - expand_hss(f_g)) ** 2))
-            f_a = explicit_als_refine_hss(A, f_g, sweeps=2)
-            e_a = float(np.sum((A - expand_hss(f_a)) ** 2))
             results[(fam, reg)]['exp_greedy'].append(math.log10(max(e_g / lb, 1.0)))
-            results[(fam, reg)]['exp_als'].append(math.log10(max(e_a / lb, 1.0)))
 
             for mname, mfn in methods:
                 # Average over 3 random seeds per instance for prototype stability
@@ -737,7 +732,7 @@ def main():
                     errs.append(math.log10(max(e2 / lb, 1.0)))
                 results[(fam, reg)][mname].append(float(np.mean(errs)))
 
-    all_cols = [m[0] for m in methods] + ['exp_greedy', 'exp_als']
+    all_cols = [m[0] for m in methods] + ['exp_greedy']
     header = f'{"family / regime":28s} | ' + ' | '.join(f'{c:>9s}' for c in all_cols)
     print(header)
     print('-' * len(header))

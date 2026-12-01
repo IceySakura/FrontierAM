@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "id": "greedy-depth",
+      "claim": "Theorem 1: for every k,L >= 1 and 0 < t < 1, an explicit sparse witness gives every greedy SVD output squared loss (2L-1) k t^2, with optimum in [k t^2,k]. The ratio approaches at least 2L-1 without ties.",
+      "lean": ["HSSApprox.greedy_depth_obstruction"],
+      "status": "proved",
+      "kind": "improvement",
+      "comparison": {
+        "reference": "AMSEL26-T12",
+        "dimensions": {
+          "A": {"rating": "better", "reason": "Same explicit-access algorithm; parameterwise witnesses for every positive k and L, with no dependence on tie choices."},
+          "B": {"rating": "better", "reason": "Replaces 2-epsilon by 2L-1-eta and shows linear dependence in the worst case. No change in query model."},
+          "C": {"rating": "equal", "reason": "Same greedy algorithm, explicit entries, L sequential stages, parallel node decompositions. Witness has 2Lk nonzero entries."}
+        },
+        "human": ["Amsel et al., SIAM J. Matrix Anal. Appl. 47(2) (2026), Theorem 12; arXiv:2505.16937v2"]
+      },
+      "coordinates": {
+        "class": "All real N x N inputs, N = 2^(L+1) k; witnesses are weighted partial matchings.",
+        "query_model": "Explicit access, no oracle.",
+        "arithmetic": "Exact real arithmetic with exact SVD; ambient Greedy uses the equivalent captured-energy criterion on the lifted states.",
+        "queries": "0",
+        "error_factor": "Lower bound (2L-1)t^2 on the squared-Frobenius approximation ratio for 0<t<1, independently of ties.",
+        "extra_ops": "Same greedy SVD algorithm; <= 20(1+c_svd) N^2 k in the primitive cost model; L sequential stages.",
+        "regime": "All k,L>=1, L=m+1 in Lean.",
+        "hypotheses": "No external theorem hypotheses; the reference supplies the algorithm specification and comparison only."
+      }
+    }
+  ]
+}

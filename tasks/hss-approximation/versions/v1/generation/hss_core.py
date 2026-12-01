@@ -14,9 +14,6 @@ import math
 from dataclasses import dataclass
 
 import numpy as np
-from scipy import sparse
-from scipy.linalg import cho_solve_banded, cholesky_banded
-from scipy.sparse.linalg import splu
 
 ERROR_CAP = 3.0  # log10(E / LB) clip ceiling (1000x worse than theoretical lower bound)
 
@@ -257,6 +254,10 @@ def make_matrix(spec: dict) -> np.ndarray:
     rng = np.random.default_rng(int(spec['seed']))
 
     if family == 'banded_inv':
+        # SciPy is imported here, not at module level: the scoring code imports this module in an environment without it.
+        from scipy import sparse
+        from scipy.sparse.linalg import splu
+
         bw = int(spec.get('bandwidth', 2 * k + 2))
         nonsym = float(spec.get('nonsym', 0.25))
         diag = np.zeros(N, dtype=np.float64)
@@ -286,6 +287,8 @@ def make_matrix(spec: dict) -> np.ndarray:
         # Exact nested-dissection Schur complement S = L33 - L31 L11^{-1} L13 - L32 L22^{-1} L23
         # on an N x (2*width + 1) heterogeneous weighted 2D grid graph (Levitt-Martinsson 2024 & Amsel 2026 Sec 5).
         # Row-major node ordering gives exact bandwidth = width for fast exact banded Cholesky!
+        from scipy.linalg import cho_solve_banded, cholesky_banded
+
         width = int(spec.get('grid_width', 10))
         het = float(spec.get('heterogeneity', 1.2))
         n_side = N * width
