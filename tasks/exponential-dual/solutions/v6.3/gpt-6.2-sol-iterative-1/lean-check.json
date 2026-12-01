@@ -1,5 +1,4 @@
 {
- "source": "/tmp/exp31-final",
  "toolchain": "leanprover/lean4:v4.35.0",
  "packages": {
   "cslib": "5b56df99362532c46e1175381fbbdd755bd56030",
@@ -18,10 +17,7 @@
   "Quot.sound",
   "Classical.choice"
  ],
- "paranoid": false,
  "manifest_problems": [],
- "work": "/data/workspace/FrontierAM/var/lean-check/lean-ebb89d",
- "fixed": {},
  "lean_files": [
   "Theory/Basic.lean",
   "Theory/Chain.lean",

@@ -46,6 +46,8 @@ def is_binary(data: bytes) -> bool:
 def statement(spec: dict) -> str:
     if spec['kind'] == 'file':
         return (ROOT / spec['path']).read_text()
+    if spec['kind'] == 'files':
+        return '\n\n---\n\n'.join((ROOT / path).read_text() for path in spec['paths'])
     with tarfile.open(ROOT / spec['path']) as archive:
         return '\n\n---\n\n'.join(archive.extractfile(m).read().decode() for m in spec['members'])
 
@@ -275,9 +277,7 @@ COLUMNS = [('gpt-6.2-sol', '单轮'), ('gpt-6.2-sol', '迭代'), ('gpt-6-astra',
            ('glm-5.3', '单轮'), ('glm-5.3', '迭代'), ('intern-s2', '单轮'), ('intern-s2', '迭代')]
 UNMEASURED_NOTE = 'GLM-5.4 记为未测、不上榜（12-01 用户决定停测）：AIHub 上智谱 Responses 透传的账户限流以 HTTP 200 流内错误返回，当时的中继没有重试，单轮 10 格中 6 格受影响（最多 53% 的请求），迭代 2 格遇到网关 502/504；中继已修复，不再继续测（results/OPEN_ITEMS.md）。'
 PROTOCOLS = ('v6.3', 'v6.2', 'v6.1', 'v6')  # newest first; the board shows the newest one that has results
-DUAL_NOTE = ('双考题（用户决定 2026-12-01）：一次开发会话（6 小时，迭代测试只反馈程序）同时交程序与理论。程序分与该题纯实验版本的评测和映射相同'
-             '（参照 = 50）；理论分为题面的强度分带（与参照理论结果相当 50、闭合 85–95、最优常数 100、不计分或有误 0）乘 Lean 系数（1.0 / 0.9 / 0.8）；'
-             '总分为两者的平均，参照仍为 50。双考题不计入上表的平均。')
+DUAL_NOTE = '程序与理论在同一次会话中完成；总分 = (程序分 + 理论分) / 2，参照 50。不计入上表平均。'
 
 
 def dual_table(metas: list[dict], names: list[str]) -> list[str]:
@@ -287,10 +287,9 @@ def dual_table(metas: list[dict], names: list[str]) -> list[str]:
     rows = []
     for meta, name in zip(metas, names):
         for r in (meta['result_groups'][0]['results'] if meta['result_groups'] else []):
-            rows.append([f'[{name}](tasks/{name}/README.md)', MODEL.get(r['model'], r['model']), r.get('setting', ''),
-                         fmt(r.get('program_score')), fmt(r.get('theory_score')), f'**{fmt(r.get("score"))}**',
-                         process_text(r.get('_process'), r.get('setting') == '迭代') or '—'])
-    return md_table(['task', '模型', '设置', '程序分', '理论分', '总分', '提交次数与用时'], rows)
+            rows.append([f'[{name}](tasks/{name}/README.md)', MODEL.get(r['model'], r['model']),
+                         fmt(r.get('program_score')), fmt(r.get('theory_score')), f'**{fmt(r.get("score"))}**'])
+    return md_table(['task', '模型', '程序分', '理论分', '总分'], rows)
 
 
 def write_board(metas: list[dict], names: list[str]) -> None:

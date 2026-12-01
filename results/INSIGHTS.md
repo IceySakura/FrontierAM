@@ -42,8 +42,8 @@
 - 建议人工复核 · [exponential](../tasks/exponential/README.md) · 参照偏弱（可能）：参照组 74 例中 60 例最快的是 agent 按文献写的 Chebyshev 实现，参数保守（Gershgorin 上界、两条递推、截断安全系数 8）；按文献补上这些技术的第二版并入后，两格降为 51.3 / 56.0。按原则参照不改，是否换成更强的人类实现由出题人判断。
 - 建议人工复核 · [galaxy-gravity](../tasks/galaxy-gravity/README.md) · 方法创新（候选）：sol 的核拆分（牛顿部分用调和展开，软化差项用笛卡尔展开）未找到完全相同的文献先例；在人类实现上做消融，这一步贡献最大（1.9× → 9.7×）。需要领域专家确认先例。
 - 建议人工复核 · [ihvp-sequence](../tasks/ihvp-sequence/README.md) · 题面或接口问题：反馈的类别分数在两份参照都解到机器精度的类别上锚点倒挂（弱参照比强参照还准），比值 1e-5 仍记 0 分；总分和比值不受影响。可改为类别锚点倒挂时只显示比值。
-- 建议人工复核 · [exponential-dual](../tasks/exponential-dual/README.md) · 方法创新（候选）：GPT-6.2 Sol 的理论部分正面回答了 DGK 1998 的开放问题：定长时间、无迭代折扣，常数 \(\sqrt{2+2t\|A\|_2}\)，并给出对 \(k\) 一致的匹配下界，主结论与下界都完整形式化；未见人类先例，新颖性待该方向专家确认
-- 建议人工复核 · [exponential-dual](../tasks/exponential-dual/README.md) · 评分映射问题：理论部分对强模型饱和：开跑 24 分钟即达最高档，模型随后提前结束会话；用户决定保留此题，作为观察记录
+- 建议人工复核 · [exponential-dual](../tasks/exponential-dual/README.md) · 方法创新（候选）：GPT-6.2 Sol 正面回答了 DGK 1998 的开放问题，给出匹配下界和完整的 Lean 证明；未见人类先例，新颖性待专家确认
+- 建议人工复核 · [exponential-dual](../tasks/exponential-dual/README.md) · 评分映射问题：理论部分对强模型已饱和：GPT-6.2 Sol 达到最高档
 
 ## 各题
 
@@ -106,8 +106,8 @@
 
 | 类别 | 结论 | 置信度 | 关注 |
 | --- | --- | --- | --- |
-| 方法创新（候选） | GPT-6.2 Sol 的理论部分正面回答了 DGK 1998 的开放问题：定长时间、无迭代折扣，常数 \(\sqrt{2+2t\|A\|_2}\)，并给出对 \(k\) 一致的匹配下界，主结论与下界都完整形式化；未见人类先例，新颖性待该方向专家确认（证据：solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md；results/PAPER_APPENDIX_NOTES.md） | 实测 | 建议人工复核 |
-| 评分映射问题 | 理论部分对强模型饱和：开跑 24 分钟即达最高档，模型随后提前结束会话；用户决定保留此题，作为观察记录（证据：results/OPEN_ITEMS.md 12-01 exponential-v3.1 条） | 实测 | 建议人工复核 |
+| 方法创新（候选） | GPT-6.2 Sol 正面回答了 DGK 1998 的开放问题，给出匹配下界和完整的 Lean 证明；未见人类先例，新颖性待专家确认（证据：solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md） | 实测 | 建议人工复核 |
+| 评分映射问题 | 理论部分对强模型已饱和：GPT-6.2 Sol 达到最高档（证据：solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md） | 实测 | 建议人工复核 |
 
 <!-- insights:end -->
 

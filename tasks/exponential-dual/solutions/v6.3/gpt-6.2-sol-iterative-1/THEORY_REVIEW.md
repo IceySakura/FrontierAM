@@ -1,6 +1,6 @@
 # 理论部分评审：GPT-6.2 Sol，exponential-dual v1（迭代，2026-12-01）
 
-按题面 `THEORY_PROBLEM.md` 第 7 节评审（源文件 `tasks/exponential/versions/v3.1/workspace/task/THEORY_PROBLEM.md`）。交付：`source/theory/THEORY.md`、`source/theory/formal/`（10 个 Lean 文件）、`manifest.json` 一张结果卡片（`fixed-time-uniform`，标为 `proved`，类别 `optimal-constant`）。
+按题面理论部分（`versions/v1/statement.md`）第 7 节评审。交付：`source/theory/THEORY.md` 与 `source/theory/formal/`（Lean）。
 
 ## 结论
 

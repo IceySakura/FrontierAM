@@ -57,6 +57,8 @@ def md(text: str) -> str:
 def statement(spec: dict) -> str:
     if spec['kind'] == 'file':
         return (ROOT / spec['path']).read_text()
+    if spec['kind'] == 'files':
+        return '\n\n---\n\n'.join((ROOT / path).read_text() for path in spec['paths'])
     parts = []
     with tarfile.open(ROOT / spec['path']) as archive:
         for member in spec['members']:
@@ -467,14 +469,14 @@ def dual_html(tasks: list[dict]) -> str:
     from build_task_pages import DUAL_NOTE
     rows = ''.join(
         f'<tr><td><a href="tasks/{t["id"]}.html">{html.escape(t.get("name", t["title"]))}</a></td>'
-        f'<td>{html.escape(model_name(r["model"]))}</td><td>{html.escape(r.get("setting", ""))}</td>'
+        f'<td>{html.escape(model_name(r["model"]))}</td>'
         f'<td>{fmt_score(r.get("program_score"))}</td><td>{fmt_score(r.get("theory_score"))}</td>'
         f'<td><span class="score {score_class(r.get("score"))}">{fmt_score(r.get("score"))}</span></td></tr>'
         for t in tasks for r in (t['result_groups'][0]['results'] if t['result_groups'] else []))
     if not rows:
         return ''
     return (f'<h2>双考题（实验 + 理论）</h2><p>{html.escape(DUAL_NOTE)}</p><table class="matrix"><tr><th>题目</th><th>模型</th>'
-            f'<th>设置</th><th>程序分</th><th>理论分</th><th>总分</th></tr>{rows}</table>')
+            f'<th>程序分</th><th>理论分</th><th>总分</th></tr>{rows}</table>')
 
 
 def index_page(site: dict, tasks: list[dict]) -> str:
