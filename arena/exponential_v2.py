@@ -313,8 +313,8 @@ class ExponentialV31(_theory_dev()[0], ExponentialV3):
     Lanczos-FA for exp(-tA)b against Druskin-Greenbaum-Knizhnerman 1998 (45), scored separately by review with a Lean
     factor. One development session holds both parts; the workspace is v3's plus task/DUAL.md, task/THEORY_PROBLEM.md,
     the Lean template and tools/lean_check.py (scripts/seal/prepare_exp_v31.py), with Lean, an 8 GiB container and the
-    logged public internet (PublicInternetDev). On the board as the dual task exponential-dual (tasks/exponential-dual/,
-    user decision 2026-12-01), apart from the experiment-only exponential."""
+    logged public internet (PublicInternetDev). Version v1 of the dual task exponential-dual (tasks/exponential-dual/),
+    on the board apart from the experiment-only exponential (user decision 2026-12-01)."""
 
     name = 'exponential-v3.1'
     VERSION = ROOT / 'tasks/exponential/versions/v3.1'
@@ -336,11 +336,32 @@ class ExponentialV31(_theory_dev()[0], ExponentialV3):
         lock = json.loads((self.dev_seal / 'lock.json').read_text())
         public = self.dev_seal / 'public.tar'
         if _sha(public) != lock['public_tar_sha256'] or _sha(ROOT / lock['base_public_tar']) != lock['base_public_tar_sha256']:
-            raise RuntimeError('exponential-v3.1: development package changed or v3 package changed since sealing '
-                               '(scripts/seal/prepare_exp_v31.py)')
+            raise RuntimeError(f'{self.name}: development package changed or v3 package changed since sealing '
+                               f'({self.seal_script})')
         return SimpleNamespace(controller=base.controller, public_tar=public, lock=base.lock)
+
+    seal_script = 'scripts/seal/prepare_exp_v31.py'
 
     def dev_service(self, output: Path):
         _, lean_mounts, proxy_service = _theory_dev()
         proxy, stop = proxy_service(output)
         return [*lean_mounts(self.VERSION), *proxy], stop
+
+
+class ExponentialDualV2(ExponentialV31):
+    """exponential-dual v2 (tasks/exponential-dual/versions/v2): v1's task with one statement for both parts,
+    task/PROBLEM.md, in place of v3's layered documents (scripts/seal/prepare_exp_dual_v2.py); program grading, theory
+    problem, Lean, memory and network as v1. The statement names the platform directly, so the prompt carries no
+    architecture override."""
+
+    name = 'exponential-dual-v2'
+    VERSION = ROOT / 'tasks/exponential-dual/versions/v2'
+    dev_seal = ROOT / '.runtime-expdual2'
+    seal_script = 'scripts/seal/prepare_exp_dual_v2.py'
+    architecture_note = False
+    instruction = ('The task is specified in /workspace/task/PROBLEM.md; read it in full. It has two parts, a program '
+                   'and a theory result, both delivered in /workspace/submission.')
+    submission_note = ('Put the program (complete source, an executable run.sh, build.sh if needed, and README.md) in '
+                       '/workspace/submission and the theory in /workspace/submission/theory/ as PROBLEM.md describes; '
+                       'the evaluator runs ./run.sh from that directory in a clean copy of this environment without the '
+                       'agent tools.')

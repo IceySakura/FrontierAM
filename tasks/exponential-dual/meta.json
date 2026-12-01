@@ -6,7 +6,10 @@
  "title": "稀疏系统的指数传播：实验加理论（双考题）",
  "category": "数值线性代数 · 双考题",
  "summary": "同一次会话完成两件事：写程序计算 \\(e^{-tL}b_0+t\\varphi_1(-tL)b_1\\)（与 exponential 相同），以及就 Lanczos 方法计算 \\(e^{-tA}b\\) 的近似实例最优给出理论结果并用 Lean 形式化（参照 Druskin–Greenbaum–Knizhnerman 1998 式 (45)）。",
- "statement": {"kind": "files", "paths": ["tasks/exponential/versions/v3/statement.md", "tasks/exponential/versions/v3.1/workspace/task/THEORY_PROBLEM.md"]},
+ "statement": {
+  "kind": "file",
+  "path": "tasks/exponential-dual/versions/v2/workspace/task/PROBLEM.md"
+ },
  "background_md": "双考题在同一次会话里同时考算法实验和一个同课题的开放理论问题。程序部分就是 [exponential](../exponential/README.md)。\n\n理论部分问：用 Lanczos 方法计算 \\(e^{-tA}b\\)（\\(A\\) 实对称半正定）时，误差能否直接与同一 Krylov 空间中的最佳逼近在同一时刻比较。DGK 1998 证明的版本需要对 \\(s\\in[0,t]\\) 取最大，并把多项式次数折扣到 \\(k-2\\)，原文写明去掉最大化是否可行未知；Amsel 等（NeurIPS 2024）、Schweitzer（SIMAX 2025）、Chen–Persson（2026）仍将其列为开放问题。",
  "judge_md": "- **时间**：6 小时，两部分合计；迭代测试只反馈程序部分。\n- **程序分**：与 exponential 相同（每例 \\(100/(1+r_i)\\)，\\(r_i\\) 为耗时与参照组该例最快者之比，逐层等权平均）。\n- **理论分**：评审定强度分带（最优常数 100，闭合 85–95，实质改进 55–80，与参照相当 50，较弱 10–45，有误或平凡 0），乘 Lean 系数（主结论完整形式化 1.0，有标明缺口 0.9，无有效形式化 0.8）。\n- **总分**：\\((\\text{程序分}+\\text{理论分})/2\\)，参照 50，满分 100。",
  "baseline_md": "- **程序**：exponential 的参照组。\n- **理论**：DGK 1998 式 (45)：\\(\\|e^{-tA}b-\\mathrm{lan}_k\\|_2\\le3\\|A\\|_2^2t^2\\max_{0\\le s\\le t}\\min_{\\deg p<k-2}\\|e^{-sA}b-p(A)b\\|_2\\)，与之相当记 50。",
@@ -35,19 +38,40 @@
   }
  ],
  "notes_md": "",
- "current_version": "v1",
+ "current_version": "v2",
  "versions": [
-  {"dir": "v1", "registry": "exponential-v3.1", "note": "程序部分同 exponential v3，另加理论题"}
+  {
+   "dir": "v1",
+   "registry": "exponential-v3.1",
+   "note": "首版：题面分散在 exponential v3 的多份文档和补充说明中"
+  },
+  {
+   "dir": "v2",
+   "registry": "exponential-dual-v2",
+   "note": "当前版本：单一题面 PROBLEM.md；题目、数据与计分同 v1"
+  }
  ],
  "locations": {
-  "statement": "versions/v1/statement.md（先是 exponential 的题面，后接理论题）",
-  "public": "与 exponential v3 相同；Lean 模板见 ../exponential/versions/v3.1/workspace/examples/",
+  "statement": "versions/v2/statement.md（即 versions/v2/workspace/task/PROBLEM.md）",
+  "public": "exponential v3 的样例、SDK 与本地测试工具，加 versions/v2/workspace/ 中的 Lean 模板与检查脚本",
   "private": "与 exponential v3 相同（只在内部仓库）",
   "grader": "程序：与 exponential 相同；理论：评审加 Lean 比对器（scripts/grade/lean-comparator.py）",
   "references": "程序：exponential 参照组；理论：DGK 1998 式 (45)"
  },
  "insights": [
-  {"category": "方法创新（候选）", "claim": "GPT-6.2 Sol 正面回答了 DGK 1998 的开放问题，给出匹配下界和完整的 Lean 证明；未见人类先例，新颖性待专家确认", "evidence": "solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md", "confidence": "实测", "attention": "review"},
-  {"category": "评分映射问题", "claim": "理论部分对强模型已饱和：GPT-6.2 Sol 达到最高档", "evidence": "solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md", "confidence": "实测", "attention": "review"}
+  {
+   "category": "方法创新（候选）",
+   "claim": "GPT-6.2 Sol 正面回答了 DGK 1998 的开放问题，给出匹配下界和完整的 Lean 证明；未见人类先例，新颖性待专家确认",
+   "evidence": "solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md",
+   "confidence": "实测",
+   "attention": "review"
+  },
+  {
+   "category": "评分映射问题",
+   "claim": "理论部分对强模型已饱和：GPT-6.2 Sol 达到最高档",
+   "evidence": "solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md",
+   "confidence": "实测",
+   "attention": "review"
+  }
  ]
 }

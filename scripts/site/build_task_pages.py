@@ -275,7 +275,6 @@ COLUMNS = [('gpt-6.2-sol', '单轮'), ('gpt-6.2-sol', '迭代'), ('gpt-6-astra',
            ('claude-opus-5-5', '单轮'), ('claude-opus-5-5', '迭代'), ('hy4', '单轮'), ('hy4', '迭代'), ('qwen4-max', '单轮'), ('qwen4-max', '迭代'),
            ('qwen3.8-max-0902', '单轮'), ('qwen3.8-max-0902', '迭代'), ('minimax-m3.1-flash', '单轮'), ('minimax-m3.1-flash', '迭代'),
            ('glm-5.3', '单轮'), ('glm-5.3', '迭代'), ('intern-s2', '单轮'), ('intern-s2', '迭代')]
-UNMEASURED_NOTE = 'GLM-5.4 记为未测、不上榜（12-01 用户决定停测）：AIHub 上智谱 Responses 透传的账户限流以 HTTP 200 流内错误返回，当时的中继没有重试，单轮 10 格中 6 格受影响（最多 53% 的请求），迭代 2 格遇到网关 502/504；中继已修复，不再继续测（results/OPEN_ITEMS.md）。'
 PROTOCOLS = ('v6.3', 'v6.2', 'v6.1', 'v6')  # newest first; the board shows the newest one that has results
 DUAL_NOTE = '程序与理论在同一次会话中完成；总分 = (程序分 + 理论分) / 2，参照 50。不计入上表平均。'
 
@@ -330,7 +329,7 @@ def write_board(metas: list[dict], names: list[str]) -> None:
     charts = (f'![平均分 · compared by 迭代](dashboard/assets/{CHART_FILES["迭代"]})\n\n'
               f'<details><summary>Compared by 单轮</summary>\n\n![平均分 · compared by 单轮](dashboard/assets/{CHART_FILES["单轮"]})\n\n</details>')
     board = (f'协议 {protocol}；更早协议与题目版本的成绩见各题 README。' + '\n\n' + charts + '\n\n'
-             + '\n'.join(scores) + '\n\n满分 100，参照 = 50；列按迭代平均分排序（还缺格的行按缺格记 0 估算位置）；平均为各题分数的简单平均，没有成绩的题不计。\n\n' + UNMEASURED_NOTE + '\n\n**提交次数与用时**\n\n'
+             + '\n'.join(scores) + '\n\n满分 100，参照 = 50；列按迭代平均分排序（还缺格的行按缺格记 0 估算位置）；平均为各题分数的简单平均，没有成绩的题不计。\n\n**提交次数与用时**\n\n'
              + '\n'.join(process))
     if dual:
         board += ('\n\n## 双考题（实验 + 理论）\n\n' + DUAL_NOTE + '\n\n'

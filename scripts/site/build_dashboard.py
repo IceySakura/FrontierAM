@@ -546,7 +546,7 @@ def index_page(site: dict, tasks: list[dict]) -> str:
             '<h2>总榜（满分 100，本机参照实现 = 50）</h2>'
             f'{charts}'
             '<p>每道题只列最新版本（题目版本 · 协议）的成绩；同一格多次尝试按次数依次列出。空格表示该模型没有在这道题上尝试；“—”表示尚未评测。'
-            '列按迭代平均分排序（还缺格的行按缺格记 0 估算位置）；最后一行为各题分数的简单平均（没有成绩的题不计）。旧版本的成绩在表格下方折叠。GLM-5.4 记为未测、不上榜（12-01 用户决定停测）：AIHub 上智谱 Responses 透传的账户限流以 HTTP 200 流内错误返回，当时的中继没有重试，单轮 10 格中 6 格受影响（最多 53% 的请求），迭代 2 格遇到网关 502/504；中继已修复，不再继续测（results/OPEN_ITEMS.md）。</p>'
+            '列按迭代平均分排序（还缺格的行按缺格记 0 估算位置）；最后一行为各题分数的简单平均（没有成绩的题不计）。旧版本的成绩在表格下方折叠。</p>'
             f'<table class="matrix"><tr><th>题目 / 版本</th>{head}</tr>{"".join(rows)}</table>'
             + (f'<details><summary>旧版本的成绩（{len(history)} 组）</summary>'
                f'<table class="matrix"><tr><th>题目 / 版本</th>{old_head}</tr>{"".join(history)}</table></details>' if history else '')

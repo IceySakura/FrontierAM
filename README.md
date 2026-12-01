@@ -31,8 +31,6 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 
 满分 100，参照 = 50；列按迭代平均分排序（还缺格的行按缺格记 0 估算位置）；平均为各题分数的简单平均，没有成绩的题不计。
 
-GLM-5.4 记为未测、不上榜（12-01 用户决定停测）：AIHub 上智谱 Responses 透传的账户限流以 HTTP 200 流内错误返回，当时的中继没有重试，单轮 10 格中 6 格受影响（最多 53% 的请求），迭代 2 格遇到网关 502/504；中继已修复，不再继续测（results/OPEN_ITEMS.md）。
-
 **提交次数与用时**
 
 | task | GPT-6.2 Sol 单轮 | GPT-6.2 Sol 迭代 | GPT-6 Astra 单轮 | GPT-6 Astra 迭代 | GPT-6.1 Sol 单轮 | GPT-6.1 Sol 迭代 | Claude Opus 5.5 单轮 | Claude Opus 5.5 迭代 | Hunyuan 4 单轮 | Hunyuan 4 迭代 | Qwen4 Max 单轮 | Qwen4 Max 迭代 | Qwen3.8 Max 单轮 | Qwen3.8 Max 迭代 | GLM-5.3 单轮 | GLM-5.3 迭代 | MiniMax M3.1 Flash 单轮 | MiniMax M3.1 Flash 迭代 | Intern S2 单轮 | Intern S2 迭代 |

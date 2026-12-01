@@ -425,6 +425,12 @@ SCORING_DISCLOSURE['exponential-v3.1'] = (
     'by the comparator, 0.9 if only stated with key lemmas proved, 0.8 without a valid formalization. The test '
     'feedback covers the program part only.'
 )
+SCORING_DISCLOSURE['exponential-dual-v2'] = (
+    'The program score and the theory score are each on a 0 to 100 scale with the reference at 50, as PROBLEM.md '
+    'defines them (part 1: per case 100 / (1 + r) against the per-case fastest of a panel of published methods, a '
+    'failed control case zeroing the program score; part 2: a review band times the Lean factor); the final score is '
+    'their mean. The test feedback covers the program part only.'
+)
 SCORING_DISCLOSURE['blackbox-cubature-v2'] = (
     'Every held-out instance runs once in a fresh process within 30 wall-clock seconds and the 2048-point query budget; '
     'a single failed, timed-out or protocol-violating instance makes the whole submission score zero. Given that, each '
@@ -604,7 +610,7 @@ SCORING_DISCLOSURE['trajectory-covariance'] = (
 # unless they define their own (galaxy-gravity-v3).
 V63_VERSIONS = {'polarization-demosaicking-v3': 'polarization-demosaicking', 'ihvp-sequence-v2': 'ihvp-sequence', 'ihvp-sequence-v3': 'ihvp-sequence', 'ihvp-sequence-v4': 'ihvp-sequence', 'ihvp-sequence-v5': 'ihvp-sequence-v4', 'polarization-demosaicking-v2': 'polarization-demosaicking', 'species-tree-v3': 'species-tree-v2',
                 'trajectory-covariance-v2': 'trajectory-covariance', 'exponential-v3': 'exponential-v2', 'conic-v3': 'conic',
-                'exponential-v3.1': 'exponential-v2'}
+                'exponential-v3.1': 'exponential-v2', 'exponential-dual-v2': 'exponential-v2'}
 for _new, _old in V63_VERSIONS.items():
     HARNESS_IMAGES.setdefault(_new, HARNESS_IMAGES[_old])
     if _old in SCORING_DISCLOSURE:
@@ -759,7 +765,7 @@ def prompt(task_name: str, runtime: dict, protocol: str = 'v6', setting: str = '
         + getattr(task, 'network_note', ' The machine is offline: no network access and no package downloads; use what is installed. ')
         + getattr(task, 'submission_note', SUBMISSION_NOTE) + ' '
         + budget
-        + runtime['architecture_override_prompt']
+        + (runtime['architecture_override_prompt'] if getattr(task, 'architecture_note', True) else '')
         + ((TIMING_NOTE_SESSION if task_name.startswith('exponential') and protocol in ('v6.2', 'v6.3')
             else getattr(task, 'timing_note', TIMING_NOTE))
            if protocol in ('v6.1', 'v6.2', 'v6.3') else '')

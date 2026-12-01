@@ -6,7 +6,7 @@
 
 | 目录 | 内容 |
 | --- | --- |
-| `versions/` | 题目的各个版本；当前版本 `v1/`，题面 `versions/v1/statement.md` |
+| `versions/` | 题目的各个版本；当前版本 `v2/`，题面 `versions/v2/statement.md` |
 | `references/` | 参照实现（`r1/` 为现行参照；`candidates/` 为复核中的候选） |
 | `solutions/<协议>/<模型>-<设置>-<序号>/` | 模型冻结提交的源码（`source/`）与成绩（`result.json`、`score.json`） |
 | `analysis/` | 这道题的专题分析与复核记录 |
@@ -16,7 +16,8 @@
 
 | 版本 | 评测系统中的名字 | 说明 |
 | --- | --- | --- |
-| `v1` | `exponential-v3.1` | 程序部分同 exponential v3，另加理论题 |
+| `v1` | `exponential-v3.1` | 首版：题面分散在 exponential v3 的多份文档和补充说明中 |
+| `v2` | `exponential-dual-v2` | 当前版本：单一题面 PROBLEM.md；题目、数据与计分同 v1 |
 
 ## 题目背景
 
@@ -28,8 +29,8 @@
 
 | 内容 | 位置 |
 | --- | --- |
-| 题面 | versions/v1/statement.md（先是 exponential 的题面，后接理论题） |
-| 公开开发材料 | 与 exponential v3 相同；Lean 模板见 ../exponential/versions/v3.1/workspace/examples/ |
+| 题面 | versions/v2/statement.md（即 versions/v2/workspace/task/PROBLEM.md） |
+| 公开开发材料 | exponential v3 的样例、SDK 与本地测试工具，加 versions/v2/workspace/ 中的 Lean 模板与检查脚本 |
 | 私有测试集 | 与 exponential v3 相同（只在内部仓库） |
 | 评测器 | 程序：与 exponential 相同；理论：评审加 Lean 比对器（scripts/grade/lean-comparator.py） |
 | 参照实现 | 程序：exponential 参照组；理论：DGK 1998 式 (45) |

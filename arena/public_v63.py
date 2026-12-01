@@ -42,6 +42,8 @@ PUBLIC = {
     # v3.1 = v3's program part plus a theory part; the test feedback grades the program exactly as v3.
     'exponential-v3.1': {'family': 'exponential', 'store': ROOT / 'var/stores/store-public-exp2', 'baseline_task': 'exponential-v2',
                          'env': {'FRONTIERAM_EXP3_SEAL': str(ROOT / '.runtime-exp3-public')}},
+    'exponential-dual-v2': {'family': 'exponential', 'store': ROOT / 'var/stores/store-public-exp2', 'baseline_task': 'exponential-v2',
+                            'env': {'FRONTIERAM_EXP3_SEAL': str(ROOT / '.runtime-exp3-public')}},
     'galaxy-gravity-v2': {'family': 'galaxy-gravity', 'store': STORE, 'env': {'FRONTIERAM_GALAXY_DATA': 'public'}},
     'galaxy-gravity-v3': {'family': 'galaxy-gravity', 'store': STORE, 'env': {'FRONTIERAM_GALAXY_DATA': 'public'}},
     'galaxy-gravity-v4': {'family': 'galaxy-gravity', 'store': STORE, 'env': {'FRONTIERAM_GALAXY_DATA': 'public'}},
