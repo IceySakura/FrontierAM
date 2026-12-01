@@ -1,0 +1,2297 @@
+{
+ "generated": "2026-12-01 10:56",
+ "marks": [
+  60,
+  120,
+  180,
+  240
+ ],
+ "names": {
+  "gpt-6.2-sol": "GPT-6.2 Sol",
+  "gpt-6-astra": "GPT-6 Astra",
+  "gpt-6.1-sol": "GPT-6.1 Sol",
+  "claude-opus-5-5": "Claude Opus 5.5",
+  "hy4": "Hunyuan 4",
+  "qwen4-max": "Qwen4 Max",
+  "qwen3.8-max-0902": "Qwen3.8 Max",
+  "glm-5.3": "GLM-5.3",
+  "minimax-m3.1-flash": "MiniMax M3.1 Flash",
+  "intern-s2": "Intern S2"
+ },
+ "intro": "迭代设置下，模型每次提交测试都冻结了当时的代码。这里把这些快照在私有集上按正式规则重新评分（只用于本图，不改变任何成绩，也不反馈给模型）。曲线是到该时刻为止最后一次测试快照的私有分，尝试结束后为正式成绩；空心点是模型当时看到的公开反馈分。满分 100，参照 50。",
+ "average": {
+  "svg": "assets/scale/average.svg",
+  "tasks": [
+   "ihvp-sequence"
+  ],
+  "pending": [
+   "continuum-estimation",
+   "fluorescence-deconvolution",
+   "blackbox-cubature",
+   "polarization-demosaicking",
+   "conic",
+   "trajectory-covariance",
+   "species-tree",
+   "exponential",
+   "galaxy-gravity"
+  ],
+  "rows": [
+   {
+    "model": "gpt-6.2-sol",
+    "at_60": 61.32,
+    "at_120": 61.32,
+    "at_180": 61.32,
+    "at_240": 61.32
+   },
+   {
+    "model": "gpt-6-astra",
+    "at_60": 60.455392731698126,
+    "at_120": 63.155,
+    "at_180": 63.155,
+    "at_240": 63.155
+   },
+   {
+    "model": "gpt-6.1-sol",
+    "at_60": 58.59442696947397,
+    "at_120": 61.12063998582766,
+    "at_180": 63.014,
+    "at_240": 63.014
+   },
+   {
+    "model": "claude-opus-5-5",
+    "at_60": 48.11451336793069,
+    "at_120": 58.98627740794797,
+    "at_180": 60.195,
+    "at_240": 60.195
+   },
+   {
+    "model": "hy4",
+    "at_60": 46.16983145324802,
+    "at_120": 53.418213496634316,
+    "at_180": 53.97926371296323,
+    "at_240": 56.137
+   },
+   {
+    "model": "qwen4-max",
+    "at_60": 60.214,
+    "at_120": 60.214,
+    "at_180": 60.214,
+    "at_240": 60.214
+   },
+   {
+    "model": "qwen3.8-max-0902",
+    "at_60": 0.0,
+    "at_120": 48.149021765506696,
+    "at_180": 51.821,
+    "at_240": 51.821
+   },
+   {
+    "model": "glm-5.3",
+    "at_60": 49.05063411972914,
+    "at_120": 50.11263467575239,
+    "at_180": 51.16646511097149,
+    "at_240": 51.341
+   },
+   {
+    "model": "minimax-m3.1-flash",
+    "at_60": 49.80918794400749,
+    "at_120": 51.748392509852145,
+    "at_180": 53.46,
+    "at_240": 53.46
+   },
+   {
+    "model": "intern-s2",
+    "at_60": 0.0,
+    "at_120": 0.0,
+    "at_180": 0.0,
+    "at_240": 0.0
+   }
+  ]
+ },
+ "tasks": {
+  "continuum-estimation": {
+   "task": "continuum-estimation",
+   "version": "v1",
+   "svg": "assets/scale/continuum-estimation.svg",
+   "graded": 162,
+   "gradable": 167,
+   "notes": [
+    "本题此后换了参照：私有分按现行参照的锚点由原始误差重算（与正式成绩一致），公开反馈分也按现行反馈锚点重算（模型当时看到的是旧参照下的分数），两者可以直接比较。",
+    "评分进行中：已评 162 / 167 个快照；未评的快照沿用此前最后一个已评快照的分数。"
+   ],
+   "rows": [
+    {
+     "model": "gpt-6.2-sol",
+     "attempt": 2,
+     "tests": 10,
+     "gradable": 10,
+     "graded": 10,
+     "first_test_minute": 2.7,
+     "end_minute": 12.4,
+     "formal": 70.914,
+     "first": {
+      "minute": 2.7,
+      "public": 68.63045968758095,
+      "private": 70.24511932710827
+     },
+     "last": {
+      "minute": 11.6,
+      "public": 70.6911882074274,
+      "private": 70.91378676204408
+     },
+     "at_60": 70.914,
+     "at_120": 70.914,
+     "at_180": 70.914,
+     "at_240": 70.914
+    },
+    {
+     "model": "gpt-6-astra",
+     "attempt": 2,
+     "tests": 12,
+     "gradable": 12,
+     "graded": 12,
+     "first_test_minute": 7.5,
+     "end_minute": 46.6,
+     "formal": 66.991,
+     "first": {
+      "minute": 7.5,
+      "public": 67.4112921870759,
+      "private": 72.13578647244438
+     },
+     "last": {
+      "minute": 44.8,
+      "public": 67.80752845996264,
+      "private": 66.99055388097366
+     },
+     "at_60": 66.991,
+     "at_120": 66.991,
+     "at_180": 66.991,
+     "at_240": 66.991
+    },
+    {
+     "model": "gpt-6.1-sol",
+     "attempt": 2,
+     "tests": 37,
+     "gradable": 37,
+     "graded": 37,
+     "first_test_minute": 4.0,
+     "end_minute": 210.7,
+     "formal": 66.8,
+     "first": {
+      "minute": 4.0,
+      "public": 79.41108471204194,
+      "private": 53.82954650131203
+     },
+     "last": {
+      "minute": 199.6,
+      "public": 85.13985615645406,
+      "private": 66.80014322607556
+     },
+     "at_60": 67.40387729697088,
+     "at_120": 66.47983371398549,
+     "at_180": 68.57112132088636,
+     "at_240": 66.8
+    },
+    {
+     "model": "claude-opus-5-5",
+     "attempt": 2,
+     "tests": 7,
+     "gradable": 7,
+     "graded": 7,
+     "first_test_minute": 9.6,
+     "end_minute": 65.2,
+     "formal": 43.569,
+     "first": {
+      "minute": 9.6,
+      "public": 68.13815156647105,
+      "private": 43.56866411500922
+     },
+     "last": {
+      "minute": 62.5,
+      "public": 68.13815156647105,
+      "private": 43.56866411500922
+     },
+     "at_60": 43.56866411500922,
+     "at_120": 43.569,
+     "at_180": 43.569,
+     "at_240": 43.569
+    },
+    {
+     "model": "hy4",
+     "attempt": 2,
+     "tests": 31,
+     "gradable": 31,
+     "graded": 31,
+     "first_test_minute": 54.4,
+     "end_minute": 179.6,
+     "formal": 49.751,
+     "first": {
+      "minute": 54.4,
+      "public": 66.64627860512348,
+      "private": 63.988556088663394
+     },
+     "last": {
+      "minute": 174.1,
+      "public": 85.01460945688581,
+      "private": 49.80743272592348
+     },
+     "at_60": 63.988556088663394,
+     "at_120": 55.806884492994406,
+     "at_180": 49.751,
+     "at_240": 49.751
+    },
+    {
+     "model": "qwen4-max",
+     "attempt": 2,
+     "tests": 30,
+     "gradable": 30,
+     "graded": 30,
+     "first_test_minute": 16.0,
+     "end_minute": 83.3,
+     "formal": 46.019,
+     "first": {
+      "minute": 16.0,
+      "public": 44.83593580157894,
+      "private": 48.45332672564589
+     },
+     "last": {
+      "minute": 81.7,
+      "public": 47.99023990092386,
+      "private": 46.01597644035687
+     },
+     "at_60": 46.430456336708076,
+     "at_120": 46.019,
+     "at_180": 46.019,
+     "at_240": 46.019
+    },
+    {
+     "model": "qwen3.8-max-0902",
+     "attempt": 3,
+     "tests": 9,
+     "gradable": 9,
+     "graded": 9,
+     "first_test_minute": 93.0,
+     "end_minute": 177.2,
+     "formal": 45.194,
+     "first": {
+      "minute": 93.0,
+      "public": 61.236408456266794,
+      "private": 30.607741677097145
+     },
+     "last": {
+      "minute": 175.3,
+      "public": 71.69625049305097,
+      "private": 45.194345992438826
+     },
+     "at_60": 0.0,
+     "at_120": 44.42324929281727,
+     "at_180": 45.194,
+     "at_240": 45.194
+    },
+    {
+     "model": "glm-5.3",
+     "attempt": 1,
+     "tests": 13,
+     "gradable": 13,
+     "graded": 8,
+     "first_test_minute": 12.7,
+     "end_minute": 161.9,
+     "formal": 40.11,
+     "first": {
+      "minute": 12.7,
+      "public": 65.81519579621987,
+      "private": 35.47622499928247
+     },
+     "last": {
+      "minute": 154.7,
+      "public": 67.42395299524004,
+      "private": 40.1097534987304
+     },
+     "at_60": 0.0,
+     "at_120": 49.41009440037834,
+     "at_180": 40.11,
+     "at_240": 40.11
+    },
+    {
+     "model": "minimax-m3.1-flash",
+     "attempt": 2,
+     "tests": 14,
+     "gradable": 14,
+     "graded": 14,
+     "first_test_minute": 52.7,
+     "end_minute": 156.7,
+     "formal": 30.431,
+     "first": {
+      "minute": 52.7,
+      "public": 61.99614130519263,
+      "private": 33.3653238553462
+     },
+     "last": {
+      "minute": 147.6,
+      "public": 67.81724119767372,
+      "private": 30.03062891876649
+     },
+     "at_60": 33.3653238553462,
+     "at_120": 32.98238893294702,
+     "at_180": 30.431,
+     "at_240": 30.431
+    },
+    {
+     "model": "intern-s2",
+     "attempt": 1,
+     "tests": 4,
+     "gradable": 4,
+     "graded": 4,
+     "first_test_minute": 155.7,
+     "end_minute": 212.7,
+     "formal": 19.782,
+     "first": {
+      "minute": 155.7,
+      "public": 78.28913529499863,
+      "private": 0.0
+     },
+     "last": {
+      "minute": 207.4,
+      "public": 80.33570607798883,
+      "private": 19.781841809506698
+     },
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 19.782
+    }
+   ]
+  },
+  "fluorescence-deconvolution": {
+   "task": "fluorescence-deconvolution",
+   "version": "v1",
+   "svg": "assets/scale/fluorescence-deconvolution.svg",
+   "graded": 53,
+   "gradable": 56,
+   "notes": [
+    "本题此后换了参照：私有分按现行参照的锚点由原始误差重算（与正式成绩一致），公开反馈分也按现行反馈锚点重算（模型当时看到的是旧参照下的分数），两者可以直接比较。",
+    "评分进行中：已评 53 / 56 个快照；未评的快照沿用此前最后一个已评快照的分数。"
+   ],
+   "rows": [
+    {
+     "model": "gpt-6.2-sol",
+     "attempt": 1,
+     "tests": 5,
+     "gradable": 5,
+     "graded": 5,
+     "first_test_minute": 1.8,
+     "end_minute": 24.3,
+     "formal": 93.926,
+     "first": {
+      "minute": 1.8,
+      "public": 19.208330745647643,
+      "private": 22.20180061177259
+     },
+     "last": {
+      "minute": 23.6,
+      "public": 95.59254833761206,
+      "private": 93.92629369102173
+     },
+     "at_60": 93.926,
+     "at_120": 93.926,
+     "at_180": 93.926,
+     "at_240": 93.926
+    },
+    {
+     "model": "gpt-6-astra",
+     "attempt": 1,
+     "tests": 4,
+     "gradable": 4,
+     "graded": 4,
+     "first_test_minute": 7.0,
+     "end_minute": 132.3,
+     "formal": 94.013,
+     "first": {
+      "minute": 7.0,
+      "public": 67.83721368057763,
+      "private": 63.64035605847629
+     },
+     "last": {
+      "minute": 107.3,
+      "public": 93.0573142501097,
+      "private": 94.01339163431376
+     },
+     "at_60": 87.02948868609323,
+     "at_120": 94.01339163431376,
+     "at_180": 94.013,
+     "at_240": 94.013
+    },
+    {
+     "model": "gpt-6.1-sol",
+     "attempt": 1,
+     "tests": 3,
+     "gradable": 3,
+     "graded": 3,
+     "first_test_minute": 8.9,
+     "end_minute": 181.7,
+     "formal": 91.845,
+     "first": {
+      "minute": 8.9,
+      "public": 56.354933451795844,
+      "private": 56.56697038140711
+     },
+     "last": {
+      "minute": 171.2,
+      "public": 94.1857161238958,
+      "private": 91.84465161964877
+     },
+     "at_60": 92.63451424778309,
+     "at_120": 92.63451424778309,
+     "at_180": 91.84465161964877,
+     "at_240": 91.845
+    },
+    {
+     "model": "claude-opus-5-5",
+     "attempt": 1,
+     "tests": 4,
+     "gradable": 4,
+     "graded": 4,
+     "first_test_minute": 21.4,
+     "end_minute": 198.6,
+     "formal": 91.096,
+     "first": {
+      "minute": 21.4,
+      "public": 72.74869172507721,
+      "private": 69.46777803872159
+     },
+     "last": {
+      "minute": 196.9,
+      "public": 91.58652191104063,
+      "private": 91.09555588792499
+     },
+     "at_60": 84.2560542077809,
+     "at_120": 84.2560542077809,
+     "at_180": 84.2560542077809,
+     "at_240": 91.096
+    },
+    {
+     "model": "hy4",
+     "attempt": 1,
+     "tests": 8,
+     "gradable": 8,
+     "graded": 8,
+     "first_test_minute": 17.5,
+     "end_minute": 177.7,
+     "formal": 81.117,
+     "first": {
+      "minute": 17.5,
+      "public": 60.17638392849972,
+      "private": 60.14975995157222
+     },
+     "last": {
+      "minute": 174.3,
+      "public": 83.287879361409,
+      "private": 81.08121517630943
+     },
+     "at_60": 79.98129617039464,
+     "at_120": 80.75624901698035,
+     "at_180": 81.117,
+     "at_240": 81.117
+    },
+    {
+     "model": "qwen4-max",
+     "attempt": 1,
+     "tests": 6,
+     "gradable": 6,
+     "graded": 6,
+     "first_test_minute": 10.0,
+     "end_minute": 65.2,
+     "formal": 74.749,
+     "first": {
+      "minute": 10.0,
+      "public": 31.961398092608142,
+      "private": 41.55175417084079
+     },
+     "last": {
+      "minute": 55.7,
+      "public": 77.19374255772304,
+      "private": 74.7487076366488
+     },
+     "at_60": 74.7487076366488,
+     "at_120": 74.749,
+     "at_180": 74.749,
+     "at_240": 74.749
+    },
+    {
+     "model": "qwen3.8-max-0902",
+     "attempt": 2,
+     "tests": 3,
+     "gradable": 3,
+     "graded": 3,
+     "first_test_minute": 100.1,
+     "end_minute": 219.6,
+     "formal": 71.456,
+     "first": {
+      "minute": 100.1,
+      "public": 67.91207763343097,
+      "private": 67.03955134115917
+     },
+     "last": {
+      "minute": 217.5,
+      "public": 72.64728438609743,
+      "private": 71.45615215673496
+     },
+     "at_60": 0.0,
+     "at_120": 71.21025654261163,
+     "at_180": 71.21025654261163,
+     "at_240": 71.456
+    },
+    {
+     "model": "glm-5.3",
+     "attempt": 1,
+     "tests": 8,
+     "gradable": 8,
+     "graded": 5,
+     "first_test_minute": 50.3,
+     "end_minute": 128.7,
+     "formal": 68.457,
+     "first": {
+      "minute": 50.3,
+      "public": 54.3517800112223,
+      "private": 53.21920858665747
+     },
+     "last": {
+      "minute": 119.9,
+      "public": 70.70306421575299,
+      "private": 68.45823446747866
+     },
+     "at_60": 58.24727970914686,
+     "at_120": 68.45823446747866,
+     "at_180": 68.457,
+     "at_240": 68.457
+    },
+    {
+     "model": "minimax-m3.1-flash",
+     "attempt": 1,
+     "tests": 14,
+     "gradable": 14,
+     "graded": 14,
+     "first_test_minute": 19.3,
+     "end_minute": 73.7,
+     "formal": 58.444,
+     "first": {
+      "minute": 19.3,
+      "public": 38.64593107356164,
+      "private": 39.050660543877704
+     },
+     "last": {
+      "minute": 69.4,
+      "public": 62.980011317126724,
+      "private": 58.4439847841758
+     },
+     "at_60": 56.59991198057912,
+     "at_120": 58.444,
+     "at_180": 58.444,
+     "at_240": 58.444
+    },
+    {
+     "model": "intern-s2",
+     "attempt": 1,
+     "tests": 1,
+     "gradable": 1,
+     "graded": 1,
+     "first_test_minute": 116.3,
+     "end_minute": 164.4,
+     "formal": 20.742,
+     "first": {
+      "minute": 116.3,
+      "public": 2.1163542858104125,
+      "private": 20.741651316741244
+     },
+     "last": {
+      "minute": 116.3,
+      "public": 2.1163542858104125,
+      "private": 20.741651316741244
+     },
+     "at_60": 0.0,
+     "at_120": 20.741651316741244,
+     "at_180": 20.742,
+     "at_240": 20.742
+    }
+   ]
+  },
+  "blackbox-cubature": {
+   "task": "blackbox-cubature-v2",
+   "version": "v2",
+   "svg": "assets/scale/blackbox-cubature.svg",
+   "graded": 93,
+   "gradable": 101,
+   "notes": [
+    "评分进行中：已评 93 / 101 个快照；未评的快照沿用此前最后一个已评快照的分数。"
+   ],
+   "rows": [
+    {
+     "model": "gpt-6.2-sol",
+     "attempt": 1,
+     "tests": 9,
+     "gradable": 9,
+     "graded": 9,
+     "first_test_minute": 5.8,
+     "end_minute": 24.1,
+     "formal": 93.36,
+     "first": {
+      "minute": 5.8,
+      "public": 74.1946545851394,
+      "private": 74.56581690434227
+     },
+     "last": {
+      "minute": 22.9,
+      "public": 90.09342281074575,
+      "private": 93.3600731350343
+     },
+     "at_60": 93.36,
+     "at_120": 93.36,
+     "at_180": 93.36,
+     "at_240": 93.36
+    },
+    {
+     "model": "gpt-6-astra",
+     "attempt": 1,
+     "tests": 18,
+     "gradable": 18,
+     "graded": 18,
+     "first_test_minute": 7.5,
+     "end_minute": 232.0,
+     "formal": 83.926,
+     "first": {
+      "minute": 7.5,
+      "public": 60.9646604875435,
+      "private": 63.282381528091506
+     },
+     "last": {
+      "minute": 215.7,
+      "public": 83.85391359323677,
+      "private": 83.46337849440206
+     },
+     "at_60": 71.7553468680267,
+     "at_120": 70.26515768359313,
+     "at_180": 83.91930425163457,
+     "at_240": 83.926
+    },
+    {
+     "model": "gpt-6.1-sol",
+     "attempt": 1,
+     "tests": 15,
+     "gradable": 15,
+     "graded": 15,
+     "first_test_minute": 4.2,
+     "end_minute": 221.4,
+     "formal": 87.393,
+     "first": {
+      "minute": 4.2,
+      "public": 54.48994620330965,
+      "private": 57.40480778467881
+     },
+     "last": {
+      "minute": 214.1,
+      "public": 93.0310457499703,
+      "private": 87.39293721167314
+     },
+     "at_60": 69.66984523429583,
+     "at_120": 72.99619114907262,
+     "at_180": 72.99619114907262,
+     "at_240": 87.393
+    },
+    {
+     "model": "claude-opus-5-5",
+     "attempt": 1,
+     "tests": 16,
+     "gradable": 16,
+     "graded": 16,
+     "first_test_minute": 3.7,
+     "end_minute": 96.8,
+     "formal": 83.896,
+     "first": {
+      "minute": 3.7,
+      "public": 39.698809482566574,
+      "private": 48.75295433834167
+     },
+     "last": {
+      "minute": 93.7,
+      "public": 83.03795494002111,
+      "private": 83.89553494811256
+     },
+     "at_60": 76.81312295481017,
+     "at_120": 83.896,
+     "at_180": 83.896,
+     "at_240": 83.896
+    },
+    {
+     "model": "hy4",
+     "attempt": 1,
+     "tests": 12,
+     "gradable": 12,
+     "graded": 12,
+     "first_test_minute": 13.3,
+     "end_minute": 179.4,
+     "formal": 65.997,
+     "first": {
+      "minute": 13.3,
+      "public": 29.50234952478555,
+      "private": 32.60029104319869
+     },
+     "last": {
+      "minute": 172.9,
+      "public": 63.113270320313816,
+      "private": 66.05692155604433
+     },
+     "at_60": 56.24634936934535,
+     "at_120": 65.02815218567498,
+     "at_180": 65.997,
+     "at_240": 65.997
+    },
+    {
+     "model": "qwen4-max",
+     "attempt": 1,
+     "tests": 13,
+     "gradable": 13,
+     "graded": 13,
+     "first_test_minute": 19.4,
+     "end_minute": 121.1,
+     "formal": 58.829,
+     "first": {
+      "minute": 19.4,
+      "public": 52.529932382436414,
+      "private": 58.8289655243043
+     },
+     "last": {
+      "minute": 116.8,
+      "public": 52.529932382436414,
+      "private": 58.8289655243043
+     },
+     "at_60": 32.993170166030694,
+     "at_120": 58.8289655243043,
+     "at_180": 58.829,
+     "at_240": 58.829
+    },
+    {
+     "model": "qwen3.8-max-0902",
+     "attempt": 1,
+     "tests": 1,
+     "gradable": 1,
+     "graded": 1,
+     "first_test_minute": 114.3,
+     "end_minute": 240.0,
+     "formal": 55.186,
+     "first": {
+      "minute": 114.3,
+      "public": 44.07374103089158,
+      "private": 50.44795840772708
+     },
+     "last": {
+      "minute": 114.3,
+      "public": 44.07374103089158,
+      "private": 50.44795840772708
+     },
+     "at_60": 0.0,
+     "at_120": 50.44795840772708,
+     "at_180": 50.44795840772708,
+     "at_240": 50.44795840772708
+    },
+    {
+     "model": "glm-5.3",
+     "attempt": 1,
+     "tests": 8,
+     "gradable": 8,
+     "graded": 0,
+     "first_test_minute": 46.0,
+     "end_minute": 180.9,
+     "formal": 52.285,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 52.285
+    },
+    {
+     "model": "minimax-m3.1-flash",
+     "attempt": 1,
+     "tests": 9,
+     "gradable": 9,
+     "graded": 9,
+     "first_test_minute": 19.0,
+     "end_minute": 90.0,
+     "formal": 53.644,
+     "first": {
+      "minute": 19.0,
+      "public": 52.24079502925944,
+      "private": 56.03632809055115
+     },
+     "last": {
+      "minute": 84.5,
+      "public": 51.64874711573453,
+      "private": 53.64370431552273
+     },
+     "at_60": 55.6176197594062,
+     "at_120": 53.644,
+     "at_180": 53.644,
+     "at_240": 53.644
+    },
+    {
+     "model": "intern-s2",
+     "attempt": 1,
+     "tests": 0,
+     "gradable": 0,
+     "graded": 0,
+     "first_test_minute": null,
+     "end_minute": 240.0,
+     "formal": 32.978,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
+    }
+   ]
+  },
+  "ihvp-sequence": {
+   "task": "ihvp-sequence-v4",
+   "version": "v4",
+   "svg": "assets/scale/ihvp-sequence.svg",
+   "graded": 58,
+   "gradable": 58,
+   "notes": [],
+   "rows": [
+    {
+     "model": "gpt-6.2-sol",
+     "attempt": 1,
+     "tests": 5,
+     "gradable": 5,
+     "graded": 5,
+     "first_test_minute": 0.9,
+     "end_minute": 45.1,
+     "formal": 61.32,
+     "first": {
+      "minute": 0.9,
+      "public": 49.78016775817761,
+      "private": 50.74135311659586
+     },
+     "last": {
+      "minute": 37.5,
+      "public": 61.67472370976272,
+      "private": 60.83271674107062
+     },
+     "at_60": 61.32,
+     "at_120": 61.32,
+     "at_180": 61.32,
+     "at_240": 61.32
+    },
+    {
+     "model": "gpt-6-astra",
+     "attempt": 1,
+     "tests": 9,
+     "gradable": 9,
+     "graded": 9,
+     "first_test_minute": 1.4,
+     "end_minute": 101.6,
+     "formal": 63.155,
+     "first": {
+      "minute": 1.4,
+      "public": 51.557117197607596,
+      "private": 51.2809873026069
+     },
+     "last": {
+      "minute": 89.9,
+      "public": 63.44047967097578,
+      "private": 60.91404139797164
+     },
+     "at_60": 60.455392731698126,
+     "at_120": 63.155,
+     "at_180": 63.155,
+     "at_240": 63.155
+    },
+    {
+     "model": "gpt-6.1-sol",
+     "attempt": 1,
+     "tests": 8,
+     "gradable": 8,
+     "graded": 8,
+     "first_test_minute": 2.6,
+     "end_minute": 121.8,
+     "formal": 63.014,
+     "first": {
+      "minute": 2.6,
+      "public": 50.89611267239407,
+      "private": 47.70139576926276
+     },
+     "last": {
+      "minute": 110.9,
+      "public": 63.15052809770944,
+      "private": 61.12063998582766
+     },
+     "at_60": 58.59442696947397,
+     "at_120": 61.12063998582766,
+     "at_180": 63.014,
+     "at_240": 63.014
+    },
+    {
+     "model": "claude-opus-5-5",
+     "attempt": 2,
+     "tests": 8,
+     "gradable": 8,
+     "graded": 8,
+     "first_test_minute": 23.4,
+     "end_minute": 158.9,
+     "formal": 60.195,
+     "first": {
+      "minute": 23.4,
+      "public": 49.67031227483696,
+      "private": 48.11451336793069
+     },
+     "last": {
+      "minute": 148.2,
+      "public": 59.05097872025325,
+      "private": 58.8769794718881
+     },
+     "at_60": 48.11451336793069,
+     "at_120": 58.98627740794797,
+     "at_180": 60.195,
+     "at_240": 60.195
+    },
+    {
+     "model": "hy4",
+     "attempt": 1,
+     "tests": 4,
+     "gradable": 4,
+     "graded": 4,
+     "first_test_minute": 33.1,
+     "end_minute": 183.1,
+     "formal": 56.137,
+     "first": {
+      "minute": 33.1,
+      "public": 46.64980170017276,
+      "private": 46.16983145324802
+     },
+     "last": {
+      "minute": 161.4,
+      "public": 55.6509570996128,
+      "private": 53.97926371296323
+     },
+     "at_60": 46.16983145324802,
+     "at_120": 53.418213496634316,
+     "at_180": 53.97926371296323,
+     "at_240": 56.137
+    },
+    {
+     "model": "qwen4-max",
+     "attempt": 1,
+     "tests": 6,
+     "gradable": 6,
+     "graded": 6,
+     "first_test_minute": 6.3,
+     "end_minute": 56.2,
+     "formal": 60.214,
+     "first": {
+      "minute": 6.3,
+      "public": 48.7353645696563,
+      "private": 49.4319248625755
+     },
+     "last": {
+      "minute": 47.8,
+      "public": 60.7047922172505,
+      "private": 58.78563780305828
+     },
+     "at_60": 60.214,
+     "at_120": 60.214,
+     "at_180": 60.214,
+     "at_240": 60.214
+    },
+    {
+     "model": "qwen3.8-max-0902",
+     "attempt": 2,
+     "tests": 4,
+     "gradable": 4,
+     "graded": 4,
+     "first_test_minute": 75.0,
+     "end_minute": 179.0,
+     "formal": 51.821,
+     "first": {
+      "minute": 75.0,
+      "public": 51.64115911836702,
+      "private": 48.149021765506696
+     },
+     "last": {
+      "minute": 167.8,
+      "public": 51.89948401636383,
+      "private": 50.457750854795094
+     },
+     "at_60": 0.0,
+     "at_120": 48.149021765506696,
+     "at_180": 51.821,
+     "at_240": 51.821
+    },
+    {
+     "model": "glm-5.3",
+     "attempt": 1,
+     "tests": 8,
+     "gradable": 8,
+     "graded": 8,
+     "first_test_minute": 48.1,
+     "end_minute": 184.1,
+     "formal": 51.341,
+     "first": {
+      "minute": 48.1,
+      "public": 43.819901104518856,
+      "private": 49.05063411972914
+     },
+     "last": {
+      "minute": 169.7,
+      "public": 51.70767428879239,
+      "private": 51.16646511097149
+     },
+     "at_60": 49.05063411972914,
+     "at_120": 50.11263467575239,
+     "at_180": 51.16646511097149,
+     "at_240": 51.341
+    },
+    {
+     "model": "minimax-m3.1-flash",
+     "attempt": 1,
+     "tests": 6,
+     "gradable": 6,
+     "graded": 6,
+     "first_test_minute": 21.8,
+     "end_minute": 162.1,
+     "formal": 53.46,
+     "first": {
+      "minute": 21.8,
+      "public": 0.0,
+      "private": 49.80918794400749
+     },
+     "last": {
+      "minute": 151.3,
+      "public": 54.32906851424774,
+      "private": 53.41316655277853
+     },
+     "at_60": 49.80918794400749,
+     "at_120": 51.748392509852145,
+     "at_180": 53.46,
+     "at_240": 53.46
+    },
+    {
+     "model": "intern-s2",
+     "attempt": 1,
+     "tests": 0,
+     "gradable": 0,
+     "graded": 0,
+     "first_test_minute": null,
+     "end_minute": 240.0,
+     "formal": 0.0,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
+    }
+   ]
+  },
+  "polarization-demosaicking": {
+   "task": "polarization-demosaicking-v3",
+   "version": "v3",
+   "svg": "assets/scale/polarization-demosaicking.svg",
+   "graded": 114,
+   "gradable": 118,
+   "notes": [
+    "本题此后换了参照：私有分按现行参照的锚点由原始误差重算（与正式成绩一致），公开反馈分也按现行反馈锚点重算（模型当时看到的是旧参照下的分数），两者可以直接比较。",
+    "评分进行中：已评 114 / 118 个快照；未评的快照沿用此前最后一个已评快照的分数。"
+   ],
+   "rows": [
+    {
+     "model": "gpt-6.2-sol",
+     "attempt": 2,
+     "tests": 11,
+     "gradable": 11,
+     "graded": 11,
+     "first_test_minute": 0.8,
+     "end_minute": 32.7,
+     "formal": 55.009,
+     "first": {
+      "minute": 0.8,
+      "public": 20.76731908840029,
+      "private": 21.984112071282677
+     },
+     "last": {
+      "minute": 30.8,
+      "public": 54.84245576327952,
+      "private": 55.00861497602878
+     },
+     "at_60": 55.009,
+     "at_120": 55.009,
+     "at_180": 55.009,
+     "at_240": 55.009
+    },
+    {
+     "model": "gpt-6-astra",
+     "attempt": 2,
+     "tests": 15,
+     "gradable": 15,
+     "graded": 15,
+     "first_test_minute": 9.9,
+     "end_minute": 229.1,
+     "formal": 53.501,
+     "first": {
+      "minute": 9.9,
+      "public": 45.05884400873042,
+      "private": 48.48775231033457
+     },
+     "last": {
+      "minute": 224.9,
+      "public": 53.820656837432644,
+      "private": 53.50095586206581
+     },
+     "at_60": 50.898526521454734,
+     "at_120": 53.50095586206581,
+     "at_180": 53.68410856730695,
+     "at_240": 53.501
+    },
+    {
+     "model": "gpt-6.1-sol",
+     "attempt": 2,
+     "tests": 13,
+     "gradable": 13,
+     "graded": 13,
+     "first_test_minute": 2.6,
+     "end_minute": 164.6,
+     "formal": 53.822,
+     "first": {
+      "minute": 2.6,
+      "public": 0.0,
+      "private": 0.0
+     },
+     "last": {
+      "minute": 161.0,
+      "public": 53.584379390112666,
+      "private": 53.82213186141644
+     },
+     "at_60": 52.393564713119986,
+     "at_120": 0.0,
+     "at_180": 53.822,
+     "at_240": 53.822
+    },
+    {
+     "model": "claude-opus-5-5",
+     "attempt": 2,
+     "tests": 26,
+     "gradable": 26,
+     "graded": 26,
+     "first_test_minute": 20.9,
+     "end_minute": 128.1,
+     "formal": 50.643,
+     "first": {
+      "minute": 20.9,
+      "public": 33.35648701921844,
+      "private": 47.268286412310836
+     },
+     "last": {
+      "minute": 125.9,
+      "public": 48.139196201639116,
+      "private": 50.642504822491546
+     },
+     "at_60": 28.961590118435353,
+     "at_120": 50.46875015861361,
+     "at_180": 50.643,
+     "at_240": 50.643
+    },
+    {
+     "model": "hy4",
+     "attempt": 2,
+     "tests": 18,
+     "gradable": 18,
+     "graded": 18,
+     "first_test_minute": 46.4,
+     "end_minute": 172.9,
+     "formal": 44.09,
+     "first": {
+      "minute": 46.4,
+      "public": 40.06836359838024,
+      "private": 43.37768058089058
+     },
+     "last": {
+      "minute": 169.5,
+      "public": 40.95908955846991,
+      "private": 44.0901194185457
+     },
+     "at_60": 43.37768058089058,
+     "at_120": 42.64648306565379,
+     "at_180": 44.09,
+     "at_240": 44.09
+    },
+    {
+     "model": "qwen4-max",
+     "attempt": 2,
+     "tests": 20,
+     "gradable": 20,
+     "graded": 20,
+     "first_test_minute": 10.3,
+     "end_minute": 74.8,
+     "formal": 51.431,
+     "first": {
+      "minute": 10.3,
+      "public": 35.60785461639146,
+      "private": 37.310360811746506
+     },
+     "last": {
+      "minute": 74.0,
+      "public": 52.196658147563454,
+      "private": 51.43125881087489
+     },
+     "at_60": 51.10199637760828,
+     "at_120": 51.431,
+     "at_180": 51.431,
+     "at_240": 51.431
+    },
+    {
+     "model": "qwen3.8-max-0902",
+     "attempt": 2,
+     "tests": 9,
+     "gradable": 9,
+     "graded": 9,
+     "first_test_minute": 22.7,
+     "end_minute": 147.5,
+     "formal": 40.121,
+     "first": {
+      "minute": 22.7,
+      "public": 1.0040093839909792,
+      "private": 1.4026494144042037
+     },
+     "last": {
+      "minute": 143.3,
+      "public": 36.450633881858515,
+      "private": 40.136996106968134
+     },
+     "at_60": 0.0,
+     "at_120": 10.578601535837965,
+     "at_180": 40.121,
+     "at_240": 40.121
+    },
+    {
+     "model": "glm-5.3",
+     "attempt": 1,
+     "tests": 3,
+     "gradable": 3,
+     "graded": 0,
+     "first_test_minute": 58.1,
+     "end_minute": 126.3,
+     "formal": 44.927,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 44.927,
+     "at_240": 44.927
+    },
+    {
+     "model": "minimax-m3.1-flash",
+     "attempt": 2,
+     "tests": 2,
+     "gradable": 2,
+     "graded": 2,
+     "first_test_minute": 32.0,
+     "end_minute": 55.5,
+     "formal": 36.113,
+     "first": {
+      "minute": 32.0,
+      "public": 34.25190245907496,
+      "private": 36.11278925387007
+     },
+     "last": {
+      "minute": 49.7,
+      "public": 34.25190245907496,
+      "private": 36.11278925387007
+     },
+     "at_60": 36.113,
+     "at_120": 36.113,
+     "at_180": 36.113,
+     "at_240": 36.113
+    },
+    {
+     "model": "intern-s2",
+     "attempt": 1,
+     "tests": 1,
+     "gradable": 1,
+     "graded": 0,
+     "first_test_minute": 110.6,
+     "end_minute": 113.4,
+     "formal": 3.59,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 3.59,
+     "at_180": 3.59,
+     "at_240": 3.59
+    }
+   ]
+  },
+  "conic": {
+   "task": "conic",
+   "version": "v3",
+   "svg": "assets/scale/conic.svg",
+   "graded": 17,
+   "gradable": 37,
+   "notes": [
+    "只评每个检查点（15、30、60、90、120、180、240 分钟）时最新的快照，曲线在检查点上是准确的；在固定的三分之一实例（按锥族与参照是否解出分层）上评，0 分点与参照解出率取同一批实例上的值。",
+    "本题的迭代格正在重跑（12-01 修复了测试反馈的换算）；重跑出结果后，曲线换成新的尝试。",
+    "评分进行中：已评 17 / 37 个快照；未评的快照沿用此前最后一个已评快照的分数。"
+   ],
+   "rows": [
+    {
+     "model": "gpt-6.2-sol",
+     "attempt": 3,
+     "tests": 15,
+     "gradable": 6,
+     "graded": 0,
+     "first_test_minute": 22.5,
+     "end_minute": 224.0,
+     "formal": 49.569,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 49.569
+    },
+    {
+     "model": "gpt-6-astra",
+     "attempt": 2,
+     "tests": 10,
+     "gradable": 7,
+     "graded": 0,
+     "first_test_minute": 11.5,
+     "end_minute": 221.2,
+     "formal": 41.667,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 41.667
+    },
+    {
+     "model": "gpt-6.1-sol",
+     "attempt": 3,
+     "tests": 5,
+     "gradable": 3,
+     "graded": 0,
+     "first_test_minute": 84.5,
+     "end_minute": 240.0,
+     "formal": 31.753,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
+    },
+    {
+     "model": "claude-opus-5-5",
+     "attempt": 2,
+     "tests": 10,
+     "gradable": 4,
+     "graded": 4,
+     "first_test_minute": 31.1,
+     "end_minute": 155.5,
+     "formal": 73.723,
+     "first": {
+      "minute": 43.3,
+      "public": 58.823529411764696,
+      "private": 67.02127659574468
+     },
+     "last": {
+      "minute": 146.2,
+      "public": 80.88235294117648,
+      "private": 76.59574468085107
+     },
+     "at_60": 67.02127659574468,
+     "at_120": 77.6595744680851,
+     "at_180": 73.723,
+     "at_240": 73.723
+    },
+    {
+     "model": "hy4",
+     "attempt": 3,
+     "tests": 9,
+     "gradable": 4,
+     "graded": 0,
+     "first_test_minute": 48.6,
+     "end_minute": 161.1,
+     "formal": 11.063,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 11.063,
+     "at_240": 11.063
+    },
+    {
+     "model": "qwen4-max",
+     "attempt": 1,
+     "tests": 20,
+     "gradable": 5,
+     "graded": 5,
+     "first_test_minute": 26.4,
+     "end_minute": 179.5,
+     "formal": 10.92,
+     "first": {
+      "minute": 26.4,
+      "public": 0.0,
+      "private": 0.0
+     },
+     "last": {
+      "minute": 172.9,
+      "public": 0.0,
+      "private": 10.416666666666668
+     },
+     "at_60": 0.0,
+     "at_120": 10.833333333333332,
+     "at_180": 10.92,
+     "at_240": 10.92
+    },
+    {
+     "model": "qwen3.8-max-0902",
+     "attempt": 2,
+     "tests": 0,
+     "gradable": 0,
+     "graded": 0,
+     "first_test_minute": null,
+     "end_minute": 96.1,
+     "formal": 4.454,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 4.454,
+     "at_180": 4.454,
+     "at_240": 4.454
+    },
+    {
+     "model": "glm-5.3",
+     "attempt": 1,
+     "tests": 6,
+     "gradable": 3,
+     "graded": 3,
+     "first_test_minute": 81.0,
+     "end_minute": 172.1,
+     "formal": 0.0,
+     "first": {
+      "minute": 81.0,
+      "public": 0.0,
+      "private": 0.0
+     },
+     "last": {
+      "minute": 154.7,
+      "public": 0.0,
+      "private": 0.0
+     },
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
+    },
+    {
+     "model": "minimax-m3.1-flash",
+     "attempt": 1,
+     "tests": 13,
+     "gradable": 5,
+     "graded": 5,
+     "first_test_minute": 20.0,
+     "end_minute": 189.9,
+     "formal": 1.58,
+     "first": {
+      "minute": 20.0,
+      "public": 0.0,
+      "private": 0.0
+     },
+     "last": {
+      "minute": 179.3,
+      "public": 0.0,
+      "private": 1.25
+     },
+     "at_60": 0.0,
+     "at_120": 1.6666666666666667,
+     "at_180": 1.25,
+     "at_240": 1.58
+    },
+    {
+     "model": "intern-s2",
+     "attempt": 1,
+     "tests": 0,
+     "gradable": 0,
+     "graded": 0,
+     "first_test_minute": null,
+     "end_minute": 240.0,
+     "formal": 0.0,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
+    }
+   ]
+  },
+  "trajectory-covariance": {
+   "task": "trajectory-covariance-v2",
+   "version": "v2",
+   "svg": "assets/scale/trajectory-covariance.svg",
+   "graded": 32,
+   "gradable": 34,
+   "notes": [
+    "只评每个检查点（15、30、60、90、120、180、240 分钟）时最新的快照，曲线在检查点上是准确的。",
+    "评分进行中：已评 32 / 34 个快照；未评的快照沿用此前最后一个已评快照的分数。"
+   ],
+   "rows": [
+    {
+     "model": "gpt-6.2-sol",
+     "attempt": 1,
+     "tests": 11,
+     "gradable": 2,
+     "graded": 2,
+     "first_test_minute": 1.4,
+     "end_minute": 27.5,
+     "formal": 64.037,
+     "first": {
+      "minute": 14.5,
+      "public": 62.48442807188748,
+      "private": 63.168035364168475
+     },
+     "last": {
+      "minute": 26.0,
+      "public": 63.55531437523568,
+      "private": 64.03656866027266
+     },
+     "at_60": 64.037,
+     "at_120": 64.037,
+     "at_180": 64.037,
+     "at_240": 64.037
+    },
+    {
+     "model": "gpt-6-astra",
+     "attempt": 1,
+     "tests": 17,
+     "gradable": 7,
+     "graded": 7,
+     "first_test_minute": 3.5,
+     "end_minute": 185.7,
+     "formal": 63.742,
+     "first": {
+      "minute": 14.9,
+      "public": 52.401921197928964,
+      "private": 52.76355218509012
+     },
+     "last": {
+      "minute": 181.8,
+      "public": 63.996009193316375,
+      "private": 63.74214341026355
+     },
+     "at_60": 61.669084884077634,
+     "at_120": 63.28534681307527,
+     "at_180": 63.739527779968846,
+     "at_240": 63.742
+    },
+    {
+     "model": "gpt-6.1-sol",
+     "attempt": 1,
+     "tests": 28,
+     "gradable": 5,
+     "graded": 5,
+     "first_test_minute": 2.4,
+     "end_minute": 116.1,
+     "formal": 62.276,
+     "first": {
+      "minute": 14.8,
+      "public": 52.87230649265237,
+      "private": 53.05540698240392
+     },
+     "last": {
+      "minute": 114.7,
+      "public": 62.16803078203183,
+      "private": 62.27578673391793
+     },
+     "at_60": 57.614881509919634,
+     "at_120": 62.276,
+     "at_180": 62.276,
+     "at_240": 62.276
+    },
+    {
+     "model": "claude-opus-5-5",
+     "attempt": 1,
+     "tests": 18,
+     "gradable": 5,
+     "graded": 5,
+     "first_test_minute": 4.2,
+     "end_minute": 126.6,
+     "formal": 62.645,
+     "first": {
+      "minute": 4.2,
+      "public": 50.838039897164755,
+      "private": 51.82652746296884
+     },
+     "last": {
+      "minute": 117.8,
+      "public": 63.06107171566831,
+      "private": 62.645201328159075
+     },
+     "at_60": 61.413268656390464,
+     "at_120": 62.645201328159075,
+     "at_180": 62.645,
+     "at_240": 62.645
+    },
+    {
+     "model": "hy4",
+     "attempt": 1,
+     "tests": 21,
+     "gradable": 4,
+     "graded": 4,
+     "first_test_minute": 40.3,
+     "end_minute": 176.9,
+     "formal": 59.345,
+     "first": {
+      "minute": 40.3,
+      "public": 50.537047097318805,
+      "private": 50.99373218329678
+     },
+     "last": {
+      "minute": 172.0,
+      "public": 60.62533143284763,
+      "private": 59.34477300334337
+     },
+     "at_60": 50.99373218329678,
+     "at_120": 52.059219412740894,
+     "at_180": 59.345,
+     "at_240": 59.345
+    },
+    {
+     "model": "qwen4-max",
+     "attempt": 1,
+     "tests": 16,
+     "gradable": 3,
+     "graded": 3,
+     "first_test_minute": 4.7,
+     "end_minute": 46.9,
+     "formal": 51.017,
+     "first": {
+      "minute": 14.7,
+      "public": 41.04909609504045,
+      "private": 39.2768440472626
+     },
+     "last": {
+      "minute": 45.0,
+      "public": 51.48824729283669,
+      "private": 51.015299507995444
+     },
+     "at_60": 51.017,
+     "at_120": 51.017,
+     "at_180": 51.017,
+     "at_240": 51.017
+    },
+    {
+     "model": "qwen3.8-max-0902",
+     "attempt": 1,
+     "tests": 5,
+     "gradable": 3,
+     "graded": 3,
+     "first_test_minute": 15.9,
+     "end_minute": 169.4,
+     "formal": 51.11,
+     "first": {
+      "minute": 15.9,
+      "public": 0.0,
+      "private": 0.0
+     },
+     "last": {
+      "minute": 150.6,
+      "public": 50.760349939911904,
+      "private": 50.98632085374099
+     },
+     "at_60": 0.0,
+     "at_120": 51.00816794655727,
+     "at_180": 51.11,
+     "at_240": 51.11
+    },
+    {
+     "model": "glm-5.3",
+     "attempt": 1,
+     "tests": 3,
+     "gradable": 2,
+     "graded": 0,
+     "first_test_minute": 85.2,
+     "end_minute": 157.4,
+     "formal": 39.76,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 39.76,
+     "at_240": 39.76
+    },
+    {
+     "model": "minimax-m3.1-flash",
+     "attempt": 1,
+     "tests": 6,
+     "gradable": 3,
+     "graded": 3,
+     "first_test_minute": 30.1,
+     "end_minute": 117.2,
+     "formal": 49.832,
+     "first": {
+      "minute": 58.1,
+      "public": 0.0,
+      "private": 0.0
+     },
+     "last": {
+      "minute": 110.5,
+      "public": 50.00912761259579,
+      "private": 49.832494253257686
+     },
+     "at_60": 0.0,
+     "at_120": 49.832,
+     "at_180": 49.832,
+     "at_240": 49.832
+    },
+    {
+     "model": "intern-s2",
+     "attempt": 1,
+     "tests": 0,
+     "gradable": 0,
+     "graded": 0,
+     "first_test_minute": null,
+     "end_minute": 240.0,
+     "formal": 0.0,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
+    }
+   ]
+  },
+  "species-tree": {
+   "task": "species-tree-v3",
+   "version": "v3",
+   "svg": "assets/scale/species-tree.svg",
+   "graded": 0,
+   "gradable": 41,
+   "notes": [
+    "只评每个检查点（15、30、60、90、120、180、240 分钟）时最新的快照，曲线在检查点上是准确的。",
+    "评分进行中：已评 0 / 41 个快照；未评的快照沿用此前最后一个已评快照的分数。"
+   ],
+   "rows": [
+    {
+     "model": "gpt-6.2-sol",
+     "attempt": 2,
+     "tests": 10,
+     "gradable": 3,
+     "graded": 0,
+     "first_test_minute": 2.4,
+     "end_minute": 50.1,
+     "formal": 54.2,
+     "first": null,
+     "last": null,
+     "at_60": 54.2,
+     "at_120": 54.2,
+     "at_180": 54.2,
+     "at_240": 54.2
+    },
+    {
+     "model": "gpt-6-astra",
+     "attempt": 2,
+     "tests": 19,
+     "gradable": 7,
+     "graded": 0,
+     "first_test_minute": 5.0,
+     "end_minute": 226.7,
+     "formal": 50.83,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 50.83
+    },
+    {
+     "model": "gpt-6.1-sol",
+     "attempt": 3,
+     "tests": 12,
+     "gradable": 6,
+     "graded": 0,
+     "first_test_minute": 8.2,
+     "end_minute": 240.0,
+     "formal": 48.649,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
+    },
+    {
+     "model": "claude-opus-5-5",
+     "attempt": 2,
+     "tests": 16,
+     "gradable": 6,
+     "graded": 0,
+     "first_test_minute": 10.9,
+     "end_minute": 160.0,
+     "formal": 50.974,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 50.974,
+     "at_240": 50.974
+    },
+    {
+     "model": "hy4",
+     "attempt": 2,
+     "tests": 10,
+     "gradable": 4,
+     "graded": 0,
+     "first_test_minute": 37.1,
+     "end_minute": 217.8,
+     "formal": 36.081,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 36.081
+    },
+    {
+     "model": "qwen4-max",
+     "attempt": 2,
+     "tests": 18,
+     "gradable": 5,
+     "graded": 0,
+     "first_test_minute": 21.1,
+     "end_minute": 145.5,
+     "formal": 7.162,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 7.162,
+     "at_240": 7.162
+    },
+    {
+     "model": "qwen3.8-max-0902",
+     "attempt": 5,
+     "tests": 3,
+     "gradable": 3,
+     "graded": 0,
+     "first_test_minute": 119.7,
+     "end_minute": 210.9,
+     "formal": 0.0,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
+    },
+    {
+     "model": "glm-5.3",
+     "attempt": 1,
+     "tests": 9,
+     "gradable": 4,
+     "graded": 0,
+     "first_test_minute": 27.8,
+     "end_minute": 179.8,
+     "formal": 1.757,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 1.757,
+     "at_240": 1.757
+    },
+    {
+     "model": "minimax-m3.1-flash",
+     "attempt": 2,
+     "tests": 5,
+     "gradable": 3,
+     "graded": 0,
+     "first_test_minute": 23.1,
+     "end_minute": 72.2,
+     "formal": 0.0,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
+    },
+    {
+     "model": "intern-s2",
+     "attempt": 1,
+     "tests": 0,
+     "gradable": 0,
+     "graded": 0,
+     "first_test_minute": null,
+     "end_minute": 185.9,
+     "formal": 0.0,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
+    }
+   ]
+  },
+  "exponential": {
+   "task": "exponential-v3",
+   "version": "v3",
+   "svg": "assets/scale/exponential.svg",
+   "graded": 0,
+   "gradable": 38,
+   "notes": [
+    "只评每个检查点（15、30、60、90、120、180、240 分钟）时最新的快照，曲线在检查点上是准确的。",
+    "快照不做正式评分中的 CPU 复查（需要长时间空闲的机器）。",
+    "评分进行中：已评 0 / 38 个快照；未评的快照沿用此前最后一个已评快照的分数。"
+   ],
+   "rows": [
+    {
+     "model": "gpt-6.2-sol",
+     "attempt": 2,
+     "tests": 10,
+     "gradable": 3,
+     "graded": 0,
+     "first_test_minute": 3.0,
+     "end_minute": 56.3,
+     "formal": 60.92,
+     "first": null,
+     "last": null,
+     "at_60": 60.92,
+     "at_120": 60.92,
+     "at_180": 60.92,
+     "at_240": 60.92
+    },
+    {
+     "model": "gpt-6-astra",
+     "attempt": 2,
+     "tests": 7,
+     "gradable": 7,
+     "graded": 0,
+     "first_test_minute": 5.8,
+     "end_minute": 200.7,
+     "formal": 57.971,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 57.971
+    },
+    {
+     "model": "gpt-6.1-sol",
+     "attempt": 2,
+     "tests": 7,
+     "gradable": 7,
+     "graded": 0,
+     "first_test_minute": 5.6,
+     "end_minute": 196.0,
+     "formal": 50.47,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 50.47
+    },
+    {
+     "model": "claude-opus-5-5",
+     "attempt": 3,
+     "tests": 11,
+     "gradable": 5,
+     "graded": 0,
+     "first_test_minute": 14.8,
+     "end_minute": 128.3,
+     "formal": 56.418,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 56.418,
+     "at_240": 56.418
+    },
+    {
+     "model": "hy4",
+     "attempt": 2,
+     "tests": 12,
+     "gradable": 4,
+     "graded": 0,
+     "first_test_minute": 27.8,
+     "end_minute": 120.1,
+     "formal": 48.851,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 48.851,
+     "at_240": 48.851
+    },
+    {
+     "model": "qwen4-max",
+     "attempt": 2,
+     "tests": 9,
+     "gradable": 3,
+     "graded": 0,
+     "first_test_minute": 23.5,
+     "end_minute": 65.2,
+     "formal": 45.901,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 45.901,
+     "at_180": 45.901,
+     "at_240": 45.901
+    },
+    {
+     "model": "qwen3.8-max-0902",
+     "attempt": 3,
+     "tests": 7,
+     "gradable": 3,
+     "graded": 0,
+     "first_test_minute": 69.1,
+     "end_minute": 161.2,
+     "formal": 55.066,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 55.066,
+     "at_240": 55.066
+    },
+    {
+     "model": "glm-5.3",
+     "attempt": 1,
+     "tests": 4,
+     "gradable": 2,
+     "graded": 0,
+     "first_test_minute": 114.9,
+     "end_minute": 184.2,
+     "formal": 47.632,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 47.632
+    },
+    {
+     "model": "minimax-m3.1-flash",
+     "attempt": 2,
+     "tests": 9,
+     "gradable": 4,
+     "graded": 0,
+     "first_test_minute": 51.0,
+     "end_minute": 163.5,
+     "formal": 33.735,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 33.735,
+     "at_240": 33.735
+    },
+    {
+     "model": "intern-s2",
+     "attempt": 1,
+     "tests": 0,
+     "gradable": 0,
+     "graded": 0,
+     "first_test_minute": null,
+     "end_minute": 240.0,
+     "formal": 0.0,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
+    }
+   ]
+  },
+  "galaxy-gravity": {
+   "task": "galaxy-gravity-v4",
+   "version": "v4",
+   "svg": "assets/scale/galaxy-gravity.svg",
+   "graded": 0,
+   "gradable": 26,
+   "notes": [
+    "只评每个检查点（15、30、60、90、120、180、240 分钟）时最新的快照，曲线在检查点上是准确的。",
+    "评分进行中：已评 0 / 26 个快照；未评的快照沿用此前最后一个已评快照的分数。"
+   ],
+   "rows": [
+    {
+     "model": "gpt-6.2-sol",
+     "attempt": 3,
+     "tests": 7,
+     "gradable": 4,
+     "graded": 0,
+     "first_test_minute": 10.1,
+     "end_minute": 69.7,
+     "formal": 69.732,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 69.732,
+     "at_180": 69.732,
+     "at_240": 69.732
+    },
+    {
+     "model": "gpt-6-astra",
+     "attempt": 2,
+     "tests": 5,
+     "gradable": 5,
+     "graded": 0,
+     "first_test_minute": 10.4,
+     "end_minute": 240.0,
+     "formal": 64.637,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
+    },
+    {
+     "model": "gpt-6.1-sol",
+     "attempt": 2,
+     "tests": 5,
+     "gradable": 2,
+     "graded": 0,
+     "first_test_minute": 33.4,
+     "end_minute": 181.2,
+     "formal": 62.864,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 62.864
+    },
+    {
+     "model": "claude-opus-5-5",
+     "attempt": 2,
+     "tests": 7,
+     "gradable": 4,
+     "graded": 0,
+     "first_test_minute": 52.9,
+     "end_minute": 145.9,
+     "formal": 62.193,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 62.193,
+     "at_240": 62.193
+    },
+    {
+     "model": "hy4",
+     "attempt": 3,
+     "tests": 7,
+     "gradable": 3,
+     "graded": 0,
+     "first_test_minute": 75.1,
+     "end_minute": 164.2,
+     "formal": 0.0,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
+    },
+    {
+     "model": "qwen4-max",
+     "attempt": 2,
+     "tests": 7,
+     "gradable": 2,
+     "graded": 0,
+     "first_test_minute": 30.5,
+     "end_minute": 89.0,
+     "formal": 14.449,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 14.449,
+     "at_180": 14.449,
+     "at_240": 14.449
+    },
+    {
+     "model": "qwen3.8-max-0902",
+     "attempt": 5,
+     "tests": 1,
+     "gradable": 1,
+     "graded": 0,
+     "first_test_minute": 182.6,
+     "end_minute": 200.5,
+     "formal": 0.0,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
+    },
+    {
+     "model": "glm-5.3",
+     "attempt": 1,
+     "tests": 7,
+     "gradable": 2,
+     "graded": 0,
+     "first_test_minute": 97.7,
+     "end_minute": 148.5,
+     "formal": 0.0,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
+    },
+    {
+     "model": "minimax-m3.1-flash",
+     "attempt": 2,
+     "tests": 9,
+     "gradable": 3,
+     "graded": 0,
+     "first_test_minute": 73.8,
+     "end_minute": 165.9,
+     "formal": 0.0,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
+    },
+    {
+     "model": "intern-s2",
+     "attempt": 1,
+     "tests": 0,
+     "gradable": 0,
+     "graded": 0,
+     "first_test_minute": null,
+     "end_minute": 240.0,
+     "formal": 0.0,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
+    }
+   ]
+  }
+ }
+}

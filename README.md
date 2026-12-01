@@ -49,6 +49,31 @@ GLM-5.4 记为未测、不上榜（12-01 用户决定停测）：AIHub 上智谱
 | [blackbox-cubature](tasks/blackbox-cubature/README.md) | 50 分钟 | 9 次提交，24 分钟 | 55 分钟 | 18 次提交，232 分钟 | 11 分钟 | 16 次提交，97 分钟 | 60 分钟 | 15 次提交，221 分钟 | 51 分钟 | 12 次提交，179 分钟 | 31 分钟 | 13 次提交，121 分钟 | 56 分钟 | 1 次提交，240 分钟 | 38 分钟 | 8 次提交，181 分钟 | 26 分钟 | 9 次提交，90 分钟 | 60 分钟 | 0 次提交，240 分钟 |
 | [continuum-estimation](tasks/continuum-estimation/README.md) | 12 分钟 | 10 次提交，12 分钟 | 44 分钟 | 12 次提交，47 分钟 | 24 分钟 | 7 次提交，65 分钟 | 49 分钟 | 37 次提交，211 分钟 | 51 分钟 | 31 次提交，180 分钟 | 21 分钟 | 30 次提交，83 分钟 | 60 分钟 | 9 次提交，177 分钟 | 39 分钟 | 13 次提交，162 分钟 | 60 分钟 | 14 次提交，157 分钟 | 60 分钟 | 4 次提交，213 分钟 |
 | [fluorescence-deconvolution](tasks/fluorescence-deconvolution/README.md) | 20 分钟 | 5 次提交，24 分钟 | 57 分钟 | 4 次提交，132 分钟 | 25 分钟 | 4 次提交，199 分钟 | 59 分钟 | 3 次提交，182 分钟 | 53 分钟 | 8 次提交，178 分钟 | 22 分钟 | 6 次提交，65 分钟 | 49 分钟 | 3 次提交，220 分钟 | 44 分钟 | 8 次提交，129 分钟 | 22 分钟 | 14 次提交，74 分钟 | 60 分钟 | 1 次提交，164 分钟 |
+
+## Test-time scale（迭代设置）
+
+迭代设置下，模型每次提交测试都冻结了当时的代码。这里把这些快照在私有集上按正式规则重新评分（只用于本图，不改变任何成绩，也不反馈给模型）。曲线是到该时刻为止最后一次测试快照的私有分，尝试结束后为正式成绩；空心点是模型当时看到的公开反馈分。满分 100，参照 50。
+
+![test-time scale 各题平均](dashboard/assets/scale/average.svg)
+
+平均只含快照已全部评完的题：ihvp-sequence；评分进行中：continuum-estimation、fluorescence-deconvolution、blackbox-cubature、polarization-demosaicking、conic、trajectory-covariance、species-tree、exponential、galaxy-gravity。各题的曲线如下（点图进入该题 README，那里有逐模型的表格）。
+
+| 模型 | 60 分钟 | 120 分钟 | 180 分钟 | 240 分钟 |
+| --- | --- | --- | --- | --- |
+| GPT-6.2 Sol | 61.3 | 61.3 | 61.3 | 61.3 |
+| GPT-6 Astra | 60.5 | 63.2 | 63.2 | 63.2 |
+| GPT-6.1 Sol | 58.6 | 61.1 | 63.0 | 63.0 |
+| Claude Opus 5.5 | 48.1 | 59.0 | 60.2 | 60.2 |
+| Hunyuan 4 | 46.2 | 53.4 | 54.0 | 56.1 |
+| Qwen4 Max | 60.2 | 60.2 | 60.2 | 60.2 |
+| Qwen3.8 Max | 0.0 | 48.1 | 51.8 | 51.8 |
+| GLM-5.3 | 49.1 | 50.1 | 51.2 | 51.3 |
+| MiniMax M3.1 Flash | 49.8 | 51.7 | 53.5 | 53.5 |
+| Intern S2 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+<p><a href="tasks/conic/README.md"><img src="dashboard/assets/scale/conic.svg" width="49%" alt="conic test-time scale"></a><a href="tasks/exponential/README.md"><img src="dashboard/assets/scale/exponential.svg" width="49%" alt="exponential test-time scale"></a><a href="tasks/galaxy-gravity/README.md"><img src="dashboard/assets/scale/galaxy-gravity.svg" width="49%" alt="galaxy-gravity test-time scale"></a><a href="tasks/polarization-demosaicking/README.md"><img src="dashboard/assets/scale/polarization-demosaicking.svg" width="49%" alt="polarization-demosaicking test-time scale"></a><a href="tasks/trajectory-covariance/README.md"><img src="dashboard/assets/scale/trajectory-covariance.svg" width="49%" alt="trajectory-covariance test-time scale"></a><a href="tasks/species-tree/README.md"><img src="dashboard/assets/scale/species-tree.svg" width="49%" alt="species-tree test-time scale"></a><a href="tasks/ihvp-sequence/README.md"><img src="dashboard/assets/scale/ihvp-sequence.svg" width="49%" alt="ihvp-sequence test-time scale"></a><a href="tasks/blackbox-cubature/README.md"><img src="dashboard/assets/scale/blackbox-cubature.svg" width="49%" alt="blackbox-cubature test-time scale"></a><a href="tasks/continuum-estimation/README.md"><img src="dashboard/assets/scale/continuum-estimation.svg" width="49%" alt="continuum-estimation test-time scale"></a><a href="tasks/fluorescence-deconvolution/README.md"><img src="dashboard/assets/scale/fluorescence-deconvolution.svg" width="49%" alt="fluorescence-deconvolution test-time scale"></a></p>
+
+数据更新于 2026-12-01 10:56。
 <!-- board:end -->
 
 评测从接入到计分的完整流程：[评测流程](docs/BENCH_PROCESS.md)。成绩能说明什么以及需要人类关注的事项：[结果解读](results/INSIGHTS.md)。
