@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Prepare and seal polarization-demosaicking-v4 (model-based scenes, tasks/polarization-demosaicking/versions/v4/).
+"""Prepare and seal a model-based version of polarization-demosaicking (v4, v5: tasks/polarization-demosaicking/versions/<v>/).
 
   draw     secret seeds of the private (150) and held-out feedback (30) scenes and public seeds of the 10 samples
            -> data/private/seeds.json
   bounds   each scene's lower bound (grader/bound.py) inside the task image, which is the NumPy the grader regenerates
-           scenes with, on WORKERS development leases in parallel -> var/raw/polarization-v4/bounds-*.json
-  merge    scene files named by their region count (single__ / multi__): data/private/scenes.json (scored),
+           scenes with, on WORKERS development leases in parallel -> var/raw/polarization-<v>/bounds-*.json
+  merge    scene files named by their region (v4) or material (v5) count (single__ / multi__, v5: few__ / many__ with
+           at most / more than 4 materials): data/private/scenes.json (scored),
            data/public/scenes.json (held-out feedback; both internal only), workspace/samples.json (public)
-  seal     .runtime-ops/polarization-demosaicking-v4/: lock.json (image, workspace and data hashes) and public.tar
+  seal     .runtime-ops/polarization-demosaicking-<v>/: lock.json (image, workspace and data hashes) and public.tar
            (workspace/, the model-visible files)
 
-Usage: prepare_polarization_v4.py draw|bounds|merge|seal [--workers W] [--force]
+Usage: prepare_polarization_v4.py draw|bounds|merge|seal [--version v4|v5] [--workers W] [--memory-gib M] [--force]
 """
 from __future__ import annotations
 
@@ -29,14 +30,21 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = ROOT / 'tasks/polarization-demosaicking/versions/v4'
-WORKSPACE = VERSION / 'workspace'
-SEEDS = VERSION / 'data/private/seeds.json'
-SCORED = VERSION / 'data/private/scenes.json'
-FEEDBACK = VERSION / 'data/public/scenes.json'
-SAMPLES = WORKSPACE / 'samples.json'
-WORK = ROOT / 'var/raw/polarization-v4'
-SEALED = ROOT / '.runtime-ops/polarization-demosaicking-v4'
+VERSION = WORKSPACE = SEEDS = SCORED = FEEDBACK = SAMPLES = WORK = SEALED = Path()
+
+
+def use(version: str) -> None:
+    global VERSION, WORKSPACE, SEEDS, SCORED, FEEDBACK, SAMPLES, WORK, SEALED
+    VERSION = ROOT / 'tasks/polarization-demosaicking/versions' / version
+    WORKSPACE = VERSION / 'workspace'
+    SEEDS = VERSION / 'data/private/seeds.json'
+    SCORED = VERSION / 'data/private/scenes.json'
+    FEEDBACK = VERSION / 'data/public/scenes.json'
+    SAMPLES = WORKSPACE / 'samples.json'
+    WORK = ROOT / f'var/raw/polarization-{version}'
+    SEALED = ROOT / f'.runtime-ops/polarization-demosaicking-{version}'
+
+
 COUNTS = {'private': 150, 'feedback': 30, 'samples': 10}
 
 
@@ -67,12 +75,12 @@ def draw(force: bool) -> None:
     print(json.dumps({part: len(v) for part, v in seeds.items()}))
 
 
-def bounds(workers: int) -> None:
+def bounds(workers: int, memory_gib: int) -> None:
     """Every part split into `workers` chunks; each chunk in its own container on its own development lease."""
     seeds = json.loads(SEEDS.read_text())
     image = spec()['images']['task']['tag']
     WORK.mkdir(parents=True, exist_ok=True)
-    code = bundle(Path(tempfile.mkdtemp(prefix='pol-v4-bundle-')))
+    code = bundle(Path(tempfile.mkdtemp(prefix=f'pol-{VERSION.name}-bundle-')))
     jobs = []
     for part, values in seeds.items():
         items = [{'id': f'{part}-{i:03d}', 'seed': s} for i, s in enumerate(values)]
@@ -86,12 +94,13 @@ def bounds(workers: int) -> None:
         if (WORK / f'bounds-{job}.json').exists():
             return f'{job}: kept'
         command = ['docker', 'run', '--rm', '--network', 'none', '--cpus', '1', '--cpuset-cpus', '$LEASE_CPUSET',
-                   '--cgroup-parent', '$LEASE_CGROUP', '--memory', '4g', '-v', f'{code}:/v4:ro', '-v', f'{WORK}:/out',
+                   '--cgroup-parent', '$LEASE_CGROUP', '--memory', f'{memory_gib * 1024 - 512}m', '-v', f'{code}:/v4:ro',
+                   '-v', f'{WORK}:/out',
                    '--user', f'{os.getuid()}:{os.getgid()}', '-e', 'OMP_NUM_THREADS=1', '-e', 'OPENBLAS_NUM_THREADS=1',
                    image, 'python3', '/v4/compute_bounds.py', f'/out/in-{job}.json', f'/out/bounds-{job}.json']
         shell = ' '.join(c if c.startswith('$') else f"'{c}'" for c in command)
         done = subprocess.run([str(ROOT / 'nexus/.venv/bin/python'), str(ROOT / 'scripts/ops/with_lease.py'), '--kind', 'dev',
-                               '--pin', '--memory-gib', '5', '--isolation', 'shared', '--', 'bash', '-c', shell],
+                               '--pin', '--memory-gib', str(memory_gib), '--isolation', 'shared', '--', 'bash', '-c', shell],
                               cwd=ROOT, env={**os.environ, 'PYTHONPATH': str(ROOT)}, capture_output=True, text=True)
         (WORK / f'bounds-{job}.log').write_text(done.stdout + done.stderr)
         return f'{job}: exit {done.returncode}'
@@ -101,6 +110,12 @@ def bounds(workers: int) -> None:
             print(line, flush=True)
 
 
+def category(count: int) -> str:
+    if VERSION.name == 'v4':
+        return 'single' if count == 1 else 'multi'
+    return 'few' if count <= 4 else 'many'
+
+
 def merge() -> None:
     def load(part: str) -> list[dict]:
         rows = [r for path in sorted(WORK.glob(f'bounds-{part}-*.json')) for r in json.loads(path.read_text())]
@@ -108,8 +123,9 @@ def merge() -> None:
             raise SystemExit(f'{part}: {len(rows)} of {COUNTS[part]} bounds')
         rows.sort(key=lambda r: r['id'])
         prefix = {'private': 'p', 'feedback': 'f', 'samples': 's'}[part]
-        return [{'id': f'{"single" if r["regions"] == 1 else "multi"}__{prefix}{i:03d}', 'seed': r['seed'],
-                 'bound_mse': r['bound_mse'], 'truth_sha256': r['truth_sha256'], 'regions': r['regions'],
+        count = 'regions' if VERSION.name == 'v4' else 'materials'
+        return [{'id': f'{category(r["regions"])}__{prefix}{i:03d}', 'seed': r['seed'],
+                 'bound_mse': r['bound_mse'], 'truth_sha256': r['truth_sha256'], count: r['regions'],
                  'sigma_n': r['sigma_n']} for i, r in enumerate(rows)]
     SCORED.write_text(json.dumps(load('private'), indent=1) + '\n')
     FEEDBACK.parent.mkdir(parents=True, exist_ok=True)
@@ -152,10 +168,13 @@ def seal(force: bool) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('command', choices=('draw', 'bounds', 'merge', 'seal'))
+    parser.add_argument('--version', default='v4', choices=('v4', 'v5'))
     parser.add_argument('--workers', type=int, default=3)
+    parser.add_argument('--memory-gib', type=int, default=5, help='lease reservation of each bounds worker')
     parser.add_argument('--force', action='store_true')
     args = parser.parse_args()
-    {'draw': lambda: draw(args.force), 'bounds': lambda: bounds(args.workers), 'merge': merge,
+    use(args.version)
+    {'draw': lambda: draw(args.force), 'bounds': lambda: bounds(args.workers, args.memory_gib), 'merge': merge,
      'seal': lambda: seal(args.force)}[args.command]()
 
 

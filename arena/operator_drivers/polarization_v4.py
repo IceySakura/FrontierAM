@@ -1,12 +1,13 @@
-"""polarization-demosaicking-v4 (repository-native): scenes drawn from a known model, graded against per-scene lower
-bounds (tasks/polarization-demosaicking/versions/v4/).
+"""polarization-demosaicking model-based versions (repository-native): scenes drawn from a known model, graded against
+per-scene lower bounds. v4 (tasks/polarization-demosaicking/versions/v4/): periodic Voronoi regions; v5 (versions/v5/):
+materials on curved random partitions. The version directory is the task name's last dash-separated part.
 
 One container per grading from the task image, started as arena/operator_drivers/continuum.py starts its verifier: the
-slot's CPU and cgroup, no network, no new privileges. The grader bundle (versions/v4/grader/*.py with the public
+slot's CPU and cgroup, no network, no new privileges. The grader bundle (versions/<v>/grader/*.py with the public
 generator) and the scene list (seeds, bounds, truth hashes) are copied to /tests, readable by root only; the submission
 to /workspace/submission. grade.py regenerates each scene, runs the submission as UID 1000 on the mosaic alone and writes
-per_scene.csv, summary.json and verdict.json, which are copied back. FRONTIERAM_POLAR_V4_DATA=feedback grades the 30
-held-out feedback scenes (the public feedback), anything else the 150 scored scenes.
+per_scene.csv, summary.json and verdict.json, which are copied back. FRONTIERAM_POLAR_V4_DATA=feedback (every version)
+grades the 30 held-out feedback scenes (the public feedback), anything else the 150 scored scenes.
 """
 from __future__ import annotations
 
@@ -22,16 +23,20 @@ from pathlib import Path
 
 from ..operator_tasks import GIB, ROOT, OperatorTask
 
-VERSION = ROOT / 'tasks/polarization-demosaicking/versions/v4'
+VERSIONS = ROOT / 'tasks/polarization-demosaicking/versions'
 
 
 def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-class PolarizationDemosaickingV4(OperatorTask):
+class PolarizationDemosaickingModel(OperatorTask):
     grade_memory = 5 * GIB
     grade_timeout = 4 * 3600
+
+    @property
+    def version(self) -> Path:
+        return VERSIONS / self.name.rsplit('-', 1)[1]
 
     def data_set(self) -> str:
         return 'feedback' if os.environ.get('FRONTIERAM_POLAR_V4_DATA') == 'feedback' else 'scored'
@@ -40,7 +45,7 @@ class PolarizationDemosaickingV4(OperatorTask):
         """The lock and the scene list of this grading, both as sealed."""
         lock = self.lock()
         for name, digest in lock['grader_sha256'].items():
-            if _sha(VERSION / 'grader' / name) != digest:
+            if _sha(self.version / 'grader' / name) != digest:
                 raise RuntimeError(f'{self.name}: grader/{name} differs from the sealed grader')
         scenes = ROOT / lock['data'][self.data_set()]
         if _sha(scenes) != lock['data_sha256'][self.data_set()]:
@@ -54,8 +59,8 @@ class PolarizationDemosaickingV4(OperatorTask):
         except RuntimeError as error:
             return {'status': 'infrastructure_failure', 'raw_error': None, 'reason': str(error)}
         docker = ['docker', '-H', placement.docker_host]
-        name = f'frontieram-polar-v4-{secrets.token_hex(6)}'
-        bundle = Path(tempfile.mkdtemp(prefix='polar-v4-'))
+        name = f'frontieram-polar-{self.version.name}-{secrets.token_hex(6)}'
+        bundle = Path(tempfile.mkdtemp(prefix=f'polar-{self.version.name}-'))
         console = []
 
         def run(*command: str, timeout: float = 600) -> subprocess.CompletedProcess:
@@ -64,9 +69,9 @@ class PolarizationDemosaickingV4(OperatorTask):
             return done
 
         try:
-            for path in (VERSION / 'grader').glob('*.py'):
+            for path in (self.version / 'grader').glob('*.py'):
                 shutil.copy2(path, bundle / path.name)
-            shutil.copy2(VERSION / 'workspace/generator.py', bundle / 'generator.py')
+            shutil.copy2(self.version / 'workspace/generator.py', bundle / 'generator.py')
             shutil.copy2(scenes, bundle / 'scenes.json')
             created = run('create', '--name', name, '--network', 'none', '--cpus', '1', '--cpuset-cpus', placement.cpuset,
                           '--cgroup-parent', placement.cgroup_parent, '--memory', '5g', '--memory-swap', '5g',

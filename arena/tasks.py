@@ -392,10 +392,11 @@ TASKS[ExponentialV3.name] = ExponentialV3()
 TASKS[ExponentialV31.name] = ExponentialV31()
 TASKS[ExponentialDualV2.name] = ExponentialDualV2()
 
-from .operator_drivers.polarization_v4 import PolarizationDemosaickingV4  # noqa: E402
+from .operator_drivers.polarization_v4 import PolarizationDemosaickingModel  # noqa: E402
 
-if 'polarization-demosaicking-v4' in TASKS:   # its task.json, read by operator_tasks()
-    TASKS['polarization-demosaicking-v4'] = PolarizationDemosaickingV4(TASKS['polarization-demosaicking-v4'].spec)
+for _polar in ('polarization-demosaicking-v4', 'polarization-demosaicking-v5'):
+    if _polar in TASKS:   # its task.json, read by operator_tasks()
+        TASKS[_polar] = PolarizationDemosaickingModel(TASKS[_polar].spec)
 
 
 def placement_record(placement: Placement) -> dict[str, Any]:

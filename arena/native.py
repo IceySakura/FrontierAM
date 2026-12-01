@@ -404,6 +404,17 @@ SCORING_DISCLOSURE['polarization-demosaicking-v4'] = (
     'on the same scenes: matching the weaker one scores zero, matching the stronger one is the midpoint of the scale and '
     'reaching the bound on every scene is the maximum. Speed within the limit earns nothing extra.'
 )
+HARNESS_IMAGES['polarization-demosaicking-v5'] = HARNESS_IMAGES['polarization-demosaicking-v4']
+SCORING_DISCLOSURE['polarization-demosaicking-v5'] = (
+    'Every held-out scene must be reconstructed within its CPU-time limit, memory limit and output contract; a single '
+    'failed scene makes the whole submission score zero. For each scene the grader knows a lower bound on the error: '
+    'that of the exact posterior mean given the mosaic and the scene\'s hidden structure (partition into materials and '
+    'all material parameters), which no method that sees only the mosaic beats on average and, the partition not being '
+    'recoverable exactly, none reaches. A scene contributes R = max(0, ln(MSE / bound)) and the raw score is the mean of R '
+    'over the scenes, compared with two reference methods measured on the same scenes: matching the weaker one scores '
+    'zero, matching the stronger one is the midpoint of the scale and reaching the bound on every scene would be the '
+    'maximum. Speed within the limit earns nothing extra.'
+)
 SCORING_DISCLOSURE['exponential-v3'] = (
     'Every control case must return results within its limits and accuracy tolerance, or the submission scores zero. '
     'Each scored case counts on its own: within its limits and accuracy tolerance it scores 100 / (1 + r), where r is '
