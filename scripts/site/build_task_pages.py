@@ -316,12 +316,13 @@ def write_board(metas: list[dict], names: list[str]) -> None:
     if data:
         head, rows = scale_average_table(data, MODEL)
         average = data['average']
-        panels = ''.join(f'<a href="tasks/{name}/README.md"><img src="dashboard/{data["tasks"][name]["svg"]}" width="49%" '
-                         f'alt="{name} test-time scale"></a>' for name in names if name in data['tasks'])
+        panels = ''.join(f'<a href="dashboard/{data["tasks"][name]["svg"]}"><img src="dashboard/{data["tasks"][name]["svg"]}" '
+                         f'width="49%" alt="{name} test-time scale"></a>' for name in names if name in data['tasks'])
         board += ('\n\n## Test-time scale（迭代设置）\n\n' + data['intro'] + '\n\n'
                   + f'![test-time scale 各题平均](dashboard/{average["svg"]})\n\n'
                   + '平均只含快照已全部评完的题：' + ('、'.join(average['tasks']) or '暂无') + '；评分进行中：'
-                  + ('、'.join(average['pending']) or '无') + '。各题的曲线如下（点图进入该题 README，那里有逐模型的表格）。\n\n'
+                  + ('、'.join(average['pending']) or '无') + '。各题的曲线如下（单击放大）；逐模型的表格在各题 README：'
+                  + '、'.join(f'[{name}](tasks/{name}/README.md)' for name in names if name in data['tasks']) + '。\n\n'
                   + '\n'.join(md_table(head, rows)) + f'\n\n<p>{panels}</p>\n\n数据更新于 {data["generated"]}。')
     readme = ROOT / 'README.md'
     text = readme.read_text()

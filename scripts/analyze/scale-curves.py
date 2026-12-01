@@ -537,9 +537,9 @@ def at(cell: dict, minute: float, which: str = 'private') -> float | None:
 
 
 def curves_svg(title: str, subtitle: str, lines: dict[str, list[tuple[float, float]]],
-               dots: dict[str, list[tuple[float, float]]], ends: dict[str, tuple[float, float]], note: str = '') -> str:
-    """Step curves (x = minutes, y = 0-100, reference 50 dashed), one colour per model, with a legend; hollow dots are
-    the public scores the model saw, filled dots the formal score at the end of the attempt."""
+               ends: dict[str, tuple[float, float]], note: str = '') -> str:
+    """Step curves (x = minutes, y = 0-100, reference 50 dashed), one colour per model, with a legend; a filled dot marks
+    the formal score at the end of the attempt."""
     sys.path.insert(0, str(ROOT / 'scripts/site'))
     from board_stats import COLORS
     models = [m for m in TAGS if m in lines or m in ends]
@@ -566,11 +566,8 @@ def curves_svg(title: str, subtitle: str, lines: dict[str, list[tuple[float, flo
         colour, name = COLORS.get(model, '#6b7280'), html.escape(NAMES.get(model, model))
         if model in lines:
             path = ' '.join(f'{x(m):.1f},{y(s):.1f}' for m, s in lines[model])
-            parts.append(f'<polyline points="{path}" fill="none" stroke="{colour}" stroke-width="1.6" opacity="0.9">'
+            parts.append(f'<polyline points="{path}" fill="none" stroke="{colour}" stroke-width="1.8" opacity="0.9">'
                          f'<title>{name}</title></polyline>')
-        for m, s in dots.get(model, []):
-            parts.append(f'<circle cx="{x(m):.1f}" cy="{y(s):.1f}" r="2.3" fill="#fff" stroke="{colour}">'
-                         f'<title>{name}：{m:.0f} 分钟的测试，公开反馈 {s:.1f}</title></circle>')
         if model in ends:
             m, s = ends[model]
             parts.append(f'<circle cx="{x(m):.1f}" cy="{y(s):.1f}" r="3.4" fill="{colour}">'
@@ -579,10 +576,9 @@ def curves_svg(title: str, subtitle: str, lines: dict[str, list[tuple[float, flo
         lx, ly = left + (i % per_row) * (width - left - right) / per_row, legend_top + 16 * (i // per_row)
         parts.append(f'<line x1="{lx}" y1="{ly - 4}" x2="{lx + 18}" y2="{ly - 4}" stroke="{COLORS.get(model, "#6b7280")}" '
                      f'stroke-width="2.5"/><text x="{lx + 23}" y="{ly}" font-size="11">{html.escape(NAMES.get(model, model))}</text>')
-    parts.append(f'<text x="{left}" y="{height - 20}" font-size="10" fill="#888">实线：到该时刻为止最后一次测试快照的私有分，'
-                 '尝试结束后为正式成绩</text>'
-                 f'<text x="{left}" y="{height - 6}" font-size="10" fill="#888">空心点：当时的公开反馈分；实心点：正式成绩；'
-                 '虚线：参照 50 分</text>')
+    parts.append(f'<text x="{left}" y="{height - 20}" font-size="10" fill="#888">实线：到该时刻为止最后一次测试快照的私有分；'
+                 '实心点：尝试结束时的正式成绩</text>'
+                 f'<text x="{left}" y="{height - 6}" font-size="10" fill="#888">虚线：参照 50 分</text>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
             f'font-family="sans-serif">{"".join(parts)}</svg>\n')
 
@@ -619,17 +615,21 @@ def build_curves() -> None:
         family, version = TASKS[task]
         here = [m for m in models if (task, m) in data]
         started = progress[task][0] > 0
-        lines = {m: [(g, at(data[(task, m)], g)) for g in grid] for m in here} if started else {}
-        dots = {m: [(t['minute'], t['public']) for t in data[(task, m)]['tests'] if t['public'] is not None] for m in here}
+        # each line ends with its attempt (the dot there is the formal score); a cell whose snapshots are all still
+        # ungraded has no line yet, while one that requested no test stays at 0 until its end
+        drawn = [m for m in here if not any(t['gradable'] for t in data[(task, m)]['tests'])
+                 or any(t['gradable'] and t['private'] is not None for t in data[(task, m)]['tests'])]
+        lines = {m: [(g, at(data[(task, m)], g)) for g in grid if g < data[(task, m)]['end']]
+                 + [(data[(task, m)]['end'], at(data[(task, m)], data[(task, m)]['end']))] for m in drawn} if started else {}
         ends = {m: (data[(task, m)]['end'], data[(task, m)]['formal']) for m in here if data[(task, m)].get('formal') is not None}
         graded, gradable = progress[task]
         subtitle = (f'题目版本 {version} · 协议 v6.3 · 迭代设置 · 已评 {graded} / {gradable} 个测试快照'
                     + ('' if graded == gradable else '（评分进行中）'))
-        (svg / f'{task}.svg').write_text(curves_svg(f'{family} · test-time scale', subtitle, lines, dots, ends,
+        (svg / f'{task}.svg').write_text(curves_svg(f'{family} · test-time scale', subtitle, lines, ends,
                                                     '' if started else '快照评分进行中，尚无已评快照'))
     (svg / 'average.svg').write_text(curves_svg(
         f'test-time scale · {len(complete)} 题平均', f'协议 v6.3 · 迭代设置 · 只含快照已全部评完的题（{len(complete)} / {len(tasks)}）',
-        average, {}, {}, '' if average else '尚无评完的题'))
+        average, {}, '' if average else '尚无评完的题'))
     save('curves.json', {'tasks': tasks, 'complete': complete, 'progress': progress, 'models': models, 'marks': list(MARKS),
                          'summary': summary,
                          'average_at': {m: {str(g): s for g, s in pts if g in MARKS} for m, pts in average.items()},
@@ -657,8 +657,7 @@ def export() -> None:
                          + ('；在固定的三分之一实例（按锥族与参照是否解出分层）上评，0 分点与参照解出率取同一批实例上的值'
                             if task == 'conic' else '') + '。')
         if task in LINEAR_TASKS:
-            notes.append('本题此后换了参照：私有分按现行参照的锚点由原始误差重算（与正式成绩一致），公开反馈分也按现行反馈锚点'
-                         '重算（模型当时看到的是旧参照下的分数），两者可以直接比较。')
+            notes.append('本题此后换了参照：快照分按现行参照的锚点由原始误差重算，与正式成绩一致。')
         if task == 'exponential-v3':
             notes.append('快照不做正式评分中的 CPU 复查（需要长时间空闲的机器）。')
         if family in pending_reruns:
@@ -675,8 +674,8 @@ def export() -> None:
     data = {'generated': subprocess.run(['date', '+%Y-%m-%d %H:%M'], capture_output=True, text=True).stdout.strip(),
             'marks': list(MARKS), 'names': NAMES,
             'intro': ('迭代设置下，模型每次提交测试都冻结了当时的代码。这里把这些快照在私有集上按正式规则重新评分'
-                      '（只用于本图，不改变任何成绩，也不反馈给模型）。曲线是到该时刻为止最后一次测试快照的私有分，'
-                      '尝试结束后为正式成绩；空心点是模型当时看到的公开反馈分。满分 100，参照 50。'),
+                      '（只用于本图，不改变任何成绩，也不反馈给模型）。每条线是到该时刻为止最后一次测试快照的私有分，'
+                      '画到尝试结束为止，结束处的实心点是正式成绩。满分 100，参照 50。单击图片可放大。'),
             'average': {'svg': 'assets/scale/average.svg', 'tasks': [families[t] for t in curves['complete']],
                         'pending': [families[t] for t in curves['tasks'] if t not in curves['complete']],
                         'rows': [{'model': m, **{f'at_{int(float(k))}': v for k, v in pts.items()}}

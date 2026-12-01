@@ -182,6 +182,18 @@ def breakdown_html(spec: dict | None, results: list[dict]) -> str:
 CSS_VERSION = hashlib.sha256((SRC / 'assets/style.css').read_bytes()).hexdigest()[:10]
 
 
+# Every image and inline chart opens enlarged on a click; a click anywhere or Escape closes it.
+LIGHTBOX = ('<div id="lightbox" hidden><div class="lb-box"></div></div><script>(function(){'
+            'var box=document.getElementById("lightbox"),inner=box.firstElementChild;'
+            'function close(){box.hidden=true;inner.innerHTML="";}'
+            'document.addEventListener("click",function(e){if(!box.hidden){close();return;}'
+            'var t=e.target.closest("main img, main figure svg");if(!t)return;e.preventDefault();'
+            'var c=t.tagName.toLowerCase()==="img"?new Image():t.cloneNode(true);'
+            'if(c.tagName.toLowerCase()==="img"){c.src=t.currentSrc||t.src;c.alt=t.alt;}'
+            '["width","height","style"].forEach(function(a){c.removeAttribute(a);});inner.appendChild(c);box.hidden=false;});'
+            'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)close();});})();</script>')
+
+
 def page(title: str, body: str, depth: int = 0) -> str:
     up = '../' * depth
     return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
@@ -193,7 +205,7 @@ def page(title: str, body: str, depth: int = 0) -> str:
 {{left:"$",right:"$",display:false}}],throwOnError:false}});}});</script></head><body>
 <header><a class="brand" href="{up}index.html">FrontierAM 任务看板</a>
 <nav><a href="{up}index.html">总榜</a><a href="{up}monitor.html">实时占用</a><a href="{up}process.html">评测流程</a><a href="{up}insights.html">结果解读</a><a href="{up}protocol.html">评测协议</a></nav></header>
-<main>{body}</main><footer>{FOOTER}</footer></body></html>'''
+<main>{body}</main><footer>{FOOTER}</footer>{LIGHTBOX}</body></html>'''
 
 
 def anchor_of(r: dict) -> str:
@@ -298,14 +310,15 @@ def scale_index_html(tasks: list[dict]) -> str:
         return ''
     head, rows = scale_average_table(data, MODEL_NAMES)
     average = data['average']
-    panels = ''.join(f'<a href="tasks/{t["id"]}.html"><img src="{data["tasks"][t["name"]]["svg"]}" alt="{html.escape(t["name"])}" '
-                     'style="width:100%;height:auto"></a>' for t in tasks if t['name'] in data['tasks'])
+    panels = ''.join(f'<figure class="scale-panel"><img src="{data["tasks"][t["name"]]["svg"]}" alt="{html.escape(t["name"])}">'
+                     f'<figcaption><a href="tasks/{t["id"]}.html">{html.escape(t["name"])} 题目页（逐模型表格）</a></figcaption></figure>'
+                     for t in tasks if t['name'] in data['tasks'])
     return ('<h2>Test-time scale（迭代设置）</h2>' + f'<p>{html.escape(data["intro"])}</p>'
             + f'<img src="{average["svg"]}" alt="test-time scale 各题平均" style="max-width:100%;height:auto">'
             + '<p>平均只含快照已全部评完的题：' + html.escape('、'.join(average['tasks']) or '暂无') + '；评分进行中：'
-            + html.escape('、'.join(average['pending']) or '无') + '。各题的曲线如下，点图进入该题页面（有逐模型的表格）。</p>'
+            + html.escape('、'.join(average['pending']) or '无') + '。各题的曲线如下（单击放大），图下链接进入该题页面。</p>'
             + html_table(head, rows)
-            + f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:12px;margin-top:12px">{panels}</div>'
+            + f'<div class="scale-grid">{panels}</div>'
             + f'<p><small>数据更新于 {html.escape(data["generated"])}。</small></p>')
 
 

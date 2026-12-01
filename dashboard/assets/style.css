@@ -65,3 +65,13 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 .rank-ticks { position: relative; height: 100%; }
 .rank-ticks i { position: absolute; top: 2px; transform: translateX(-50%); font-style: normal; white-space: nowrap; }
 .rank-ticks i.ref { color: #6b7280; }
+.scale-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 12px; margin-top: 12px; }
+.scale-panel { margin: 0; }
+.scale-panel img { width: 100%; height: auto; }
+.scale-panel figcaption { font-size: 12px; margin-top: 2px; }
+main img, main figure svg { cursor: zoom-in; }
+#lightbox { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+  background: rgba(17, 24, 39, .78); cursor: zoom-out; }
+#lightbox[hidden] { display: none; }
+#lightbox .lb-box { background: #fff; padding: 12px; border-radius: 8px; max-width: 96vw; max-height: 94vh; overflow: auto; }
+#lightbox .lb-box img, #lightbox .lb-box svg { display: block; width: min(1500px, 92vw); height: auto; }

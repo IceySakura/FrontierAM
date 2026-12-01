@@ -136,14 +136,12 @@ def _fmt(value) -> str:
 
 
 def scale_task_table(task: dict, marks: list[int], names: dict[str, str]) -> tuple[list[str], list[list[str]]]:
-    """One task's curve summary per model: tests, private score at the marks, formal score, and the first and last graded
-    snapshot as public feedback / private score."""
-    pair = lambda p: '—' if not p else f'{_fmt(p["public"])} / {_fmt(p["private"])}'  # noqa: E731
-    head = ['模型', '测试次数（已评 / 应评）', '首次测试（分钟）', *(f'{m} 分钟' for m in marks), '正式成绩',
-            '首个已评快照：公开 / 私有', '最后一个已评快照：公开 / 私有']
+    """One task's curve summary per model: tests, the first graded snapshot's private score, the private score at the
+    marks and the formal score."""
+    head = ['模型', '测试次数（已评 / 应评）', '首次测试（分钟）', '首个已评快照', *(f'{m} 分钟' for m in marks), '正式成绩']
     rows = [[names.get(r['model'], r['model']), f'{r["tests"]}（{r["graded"]} / {r["gradable"]}）',
              '—' if r['first_test_minute'] is None else f'{r["first_test_minute"]:.0f}',
-             *(_fmt(r[f'at_{m}']) for m in marks), _fmt(r['formal']), pair(r['first']), pair(r['last'])]
+             _fmt((r['first'] or {}).get('private')), *(_fmt(r[f'at_{m}']) for m in marks), _fmt(r['formal'])]
             for r in task['rows']]
     return head, rows
 

@@ -38,8 +38,16 @@ while :; do
             --workers 1 --drain >> var/raw/scale-curves/grade-polarization.log 2>&1 < /dev/null &
     fi
     FRONTIERAM_RUNTIME=$RECAL $P $SC collect >> $LOG 2>&1
-    $P $SC curves >> $LOG 2>&1
-    $P $SC export >> $LOG 2>&1
+    # the exported files live under dashboard/, which publish-now.sh requires committed: redraw and commit them under
+    # its lock, so no publish meets them half-written
+    (
+        flock 9
+        $P $SC curves >> $LOG 2>&1
+        $P $SC export >> $LOG 2>&1
+        git add -- dashboard/scale.json dashboard/assets/scale
+        git diff --cached --quiet -- dashboard/scale.json dashboard/assets/scale \
+            || git commit -q -m "test-time scale: curves refreshed" -- dashboard/scale.json dashboard/assets/scale
+    ) 9> var/stores/store/reruns/publish.lock
     scripts/rounds/publish-now.sh "test-time scale curves" >> $LOG 2>&1
     sleep "$INTERVAL"
 done
