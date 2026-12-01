@@ -213,6 +213,18 @@
           "notes_md": ""
         },
         {
+          "model": "glm-5.4",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 3,
+          "submission": "trajectory-covariance-v2-20261201T162532Z-4aa3c8",
+          "store": "var/stores/store-v63",
+          "raw": "无效提交（README.md and executable run.sh required）",
+          "mapping": "任一用例失败或提交检查未通过记 0",
+          "score": 0.0,
+          "notes_md": "经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，单次输出上限 131,072；与 GLM-5.3 同一客户端）。此前在 AI Hub 上的第 1、2 次尝试（Codex + Responses）因上游限流与网关错误记未测（用户 12-01 决定），本格为新渠道的第 3 次尝试。"
+        },
+        {
           "model": "glm-5.3",
           "protocol": "v6.3",
           "setting": "单轮",

@@ -213,6 +213,30 @@
           "notes_md": "此前尝试的测试反馈是 5 个用例，其中 2 个就是工作区里带真值的样例；11-26 起反馈改为 20 个不发给模型的用例（与私有集同一组模拟参数、不同种子），本格为此后的第 2 次尝试（results/OPEN_ITEMS.md）。"
         },
         {
+          "model": "glm-5.4",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 3,
+          "submission": "species-tree-v3-20261201T151710Z-080aaa",
+          "store": "var/stores/store-v63",
+          "raw": "无效提交（开发结束时没有冻结出有效提交）",
+          "mapping": "无效提交记 0",
+          "score": 0.0,
+          "notes_md": "经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，单次输出上限 131,072；与 GLM-5.3 同一客户端）。此前在 AI Hub 上的第 1、2 次尝试（Codex + Responses）因上游限流与网关错误记未测（用户 12-01 决定），本格为新渠道的第 3 次尝试。"
+        },
+        {
+          "model": "glm-5.4",
+          "protocol": "v6.3",
+          "setting": "迭代",
+          "attempt": 3,
+          "submission": "species-tree-v3-20261201T174357Z-5a1395",
+          "store": "var/stores/store-v63",
+          "raw": "无效提交（开发结束时没有冻结出有效提交）",
+          "mapping": "无效提交记 0",
+          "score": 0.0,
+          "notes_md": "经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，单次输出上限 131,072；与 GLM-5.3 同一客户端）。此前在 AI Hub 上的第 1、2 次尝试（Codex + Responses）因上游限流与网关错误记未测（用户 12-01 决定），本格为新渠道的第 3 次尝试。第 18 分钟模型把约 15 万字符的推理写成正文后结束了回合，提交目录为空（协议写明结束回合即冻结提交）。"
+        },
+        {
           "model": "glm-5.3",
           "protocol": "v6.3",
           "setting": "单轮",

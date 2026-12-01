@@ -100,6 +100,8 @@
 | Qwen3.8 Max | 迭代 | \(E = 0.1424\)，最长序列 28.4 秒（CG：\(U = 0.2483\)，L-BFGS-PCG：\(W = 0.1478\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 51.8 | 4 次提交，179 分钟 | [`v4/qwen3.8-max-0902-iterative-2/`](solutions/v6.3/v4/qwen3.8-max-0902-iterative-2/) |
 | MiniMax M3.1 Flash | 单轮 | \(E = 0.1675\)，最长序列 28.1 秒（CG：\(U = 0.2483\)，L-BFGS-PCG：\(W = 0.1478\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 40.2 | 29 分钟 | [`v4/minimax-m3.1-flash-single-1/`](solutions/v6.3/v4/minimax-m3.1-flash-single-1/) |
 | MiniMax M3.1 Flash | 迭代 | \(E = 0.1375\)，最长序列 28.4 秒（CG：\(U = 0.2483\)，L-BFGS-PCG：\(W = 0.1478\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 53.5 | 6 次提交，162 分钟 | [`v4/minimax-m3.1-flash-iterative-1/`](solutions/v6.3/v4/minimax-m3.1-flash-iterative-1/) |
+| GLM-5.4 | 单轮 | \(E = 0.1505\)，最长序列 28.1 秒（CG：\(U = 0.2483\)，L-BFGS-PCG：\(W = 0.1478\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 48.6 | 32 分钟 | [`v4/glm-5.4-single-3/`](solutions/v6.3/v4/glm-5.4-single-3/) |
+| GLM-5.4 | 迭代 | 未测 | 评测方问题，记未测（不记 0） | — | 8 次提交，88 分钟 | [`v4/glm-5.4-iterative-1/`](solutions/v6.3/v4/glm-5.4-iterative-1/) |
 | GLM-5.3 | 单轮 | \(E = 0.1515\)，最长序列 28.5 秒（CG：\(U = 0.2483\)，L-BFGS-PCG：\(W = 0.1478\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 48.2 | 45 分钟 | [`v4/glm-5.3-single-1/`](solutions/v6.3/v4/glm-5.3-single-1/) |
 | GLM-5.3 | 迭代 | \(E = 0.1438\)，最长序列 28.0 秒（CG：\(U = 0.2483\)，L-BFGS-PCG：\(W = 0.1478\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 51.3 | 8 次提交，184 分钟 | [`v4/glm-5.3-iterative-1/`](solutions/v6.3/v4/glm-5.3-iterative-1/) |
 | Intern S2 | 单轮 | \(E = 0.2255\)，最长序列 28.7 秒（CG：\(U = 0.2483\)，L-BFGS-PCG：\(W = 0.1478\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 11.3 | 60 分钟 | [`v4/intern-s2-single-1/`](solutions/v6.3/v4/intern-s2-single-1/) |
@@ -199,6 +201,20 @@ public 分数随测试提交：0.0（22 分钟） → 52.7（67 分钟） → 53
 
 源码 [`solutions/v6.3/v4/minimax-m3.1-flash-iterative-1/source/`](solutions/v6.3/v4/minimax-m3.1-flash-iterative-1/source/)（提交 `ihvp-sequence-v4-20261125T203152Z-9b0b24`）。
 
+### GLM-5.4（单轮，v6.3）
+
+经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，单次输出上限 131,072；与 GLM-5.3 同一客户端）。此前在 AI Hub 上的第 1、2 次尝试（Codex + Responses）因上游限流与网关错误记未测（用户 12-01 决定），本格为新渠道的第 3 次尝试。
+
+源码 [`solutions/v6.3/v4/glm-5.4-single-3/source/`](solutions/v6.3/v4/glm-5.4-single-3/source/)（提交 `ihvp-sequence-v4-20261201T163913Z-9bd3ca`）。
+
+### GLM-5.4（迭代，v6.3）
+
+AI Hub 上的第 1 次尝试因上游限流与网关错误记未测（用户 12-01 决定）；新渠道的第 3 次尝试进行中。
+
+public 分数随测试提交：35.0（3 分钟） → 33.7（14 分钟） → 56.9（26 分钟） → 60.4（38 分钟） → 57.8（46 分钟） → 60.4（55 分钟） → 60.7（67 分钟） → 58.9（77 分钟）
+
+源码 [`solutions/v6.3/v4/glm-5.4-iterative-1/source/`](solutions/v6.3/v4/glm-5.4-iterative-1/source/)（提交 `ihvp-sequence-v4-20261130T124349Z-4d1824`）。
+
 ### GLM-5.3（单轮，v6.3）
 
 源码 [`solutions/v6.3/v4/glm-5.3-single-1/source/`](solutions/v6.3/v4/glm-5.3-single-1/source/)（提交 `ihvp-sequence-v4-20261128T160244Z-5db041`）。
@@ -240,7 +256,7 @@ public 分数随测试提交：43.8（48 分钟） → 47.2（86 分钟） → 4
 | MiniMax M3.1 Flash | 6（6 / 6） | 22 | 49.8 | 49.8 | 51.7 | 53.5 | 53.5 | 53.5 |
 | Intern S2 | 0（0 / 0） | — | — | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 
-数据更新于 2026-12-01 16:09；各题平均与全部曲线见[总榜](../../README.md)。
+数据更新于 2026-12-02 01:44；各题平均与全部曲线见[总榜](../../README.md)。
 
 <details><summary>旧版本的成绩与解法</summary>
 

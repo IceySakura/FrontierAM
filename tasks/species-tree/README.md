@@ -97,6 +97,8 @@
 | Qwen3.8 Max | 迭代 | nRF \(E = 0.1502\)（\(U = 0.1476\)，\(W = 0.1320\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 0.0 | 3 次提交，211 分钟 | [`qwen3.8-max-0902-iterative-5/`](solutions/v6.3/qwen3.8-max-0902-iterative-5/) |
 | MiniMax M3.1 Flash | 单轮 | nRF \(E = 0.2155\)（\(U = 0.1476\)，\(W = 0.1320\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 0.0 | 53 分钟 | [`minimax-m3.1-flash-single-1/`](solutions/v6.3/minimax-m3.1-flash-single-1/) |
 | MiniMax M3.1 Flash | 迭代 | nRF \(E = 0.1971\)（\(U = 0.1476\)，\(W = 0.1320\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 0.0 | 5 次提交，72 分钟 | [`minimax-m3.1-flash-iterative-2/`](solutions/v6.3/minimax-m3.1-flash-iterative-2/) |
+| GLM-5.4 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`glm-5.4-single-3/`](solutions/v6.3/glm-5.4-single-3/) |
+| GLM-5.4 | 迭代 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 0 次提交，18 分钟 | [`glm-5.4-iterative-3/`](solutions/v6.3/glm-5.4-iterative-3/) |
 | GLM-5.3 | 单轮 | nRF \(E = 0.1712\)（\(U = 0.1476\)，\(W = 0.1320\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 0.0 | 37 分钟 | [`glm-5.3-single-1/`](solutions/v6.3/glm-5.3-single-1/) |
 | GLM-5.3 | 迭代 | nRF \(E = 0.1471\)（\(U = 0.1476\)，\(W = 0.1320\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 1.8 | 9 次提交，180 分钟 | [`glm-5.3-iterative-1/`](solutions/v6.3/glm-5.3-iterative-1/) |
 | Intern S2 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`intern-s2-single-2/`](solutions/v6.3/intern-s2-single-2/) |
@@ -204,6 +206,18 @@ public 分数随测试提交：0.0（23 分钟） → 0.0（36 分钟） → 0.0
 
 源码 [`solutions/v6.3/minimax-m3.1-flash-iterative-2/source/`](solutions/v6.3/minimax-m3.1-flash-iterative-2/source/)（提交 `species-tree-v3-20261127T162631Z-f838bb`）。
 
+### GLM-5.4（单轮，v6.3）
+
+经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，单次输出上限 131,072；与 GLM-5.3 同一客户端）。此前在 AI Hub 上的第 1、2 次尝试（Codex + Responses）因上游限流与网关错误记未测（用户 12-01 决定），本格为新渠道的第 3 次尝试。
+
+源码 [`solutions/v6.3/glm-5.4-single-3/source/`](solutions/v6.3/glm-5.4-single-3/source/)（提交 `species-tree-v3-20261201T151710Z-080aaa`）；未复制的二进制或大文件：（提交存档不在本服务器）。
+
+### GLM-5.4（迭代，v6.3）
+
+经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，单次输出上限 131,072；与 GLM-5.3 同一客户端）。此前在 AI Hub 上的第 1、2 次尝试（Codex + Responses）因上游限流与网关错误记未测（用户 12-01 决定），本格为新渠道的第 3 次尝试。第 18 分钟模型把约 15 万字符的推理写成正文后结束了回合，提交目录为空（协议写明结束回合即冻结提交）。
+
+源码 [`solutions/v6.3/glm-5.4-iterative-3/source/`](solutions/v6.3/glm-5.4-iterative-3/source/)（提交 `species-tree-v3-20261201T174357Z-5a1395`）；未复制的二进制或大文件：（提交存档不在本服务器）。
+
 ### GLM-5.3（单轮，v6.3）
 
 源码 [`solutions/v6.3/glm-5.3-single-1/source/`](solutions/v6.3/glm-5.3-single-1/source/)（提交 `species-tree-v3-20261128T152026Z-de95fe`）。
@@ -248,7 +262,7 @@ public 分数随测试提交：0.0（28 分钟） → 5.5（63 分钟） → 8.7
 - 只评每个检查点（15、30、60、90、120、180、240 分钟）时最新的快照，曲线在检查点上是准确的。
 - 评分进行中：已评 0 / 41 个快照；未评的快照沿用此前最后一个已评快照的分数。
 
-数据更新于 2026-12-01 16:09；各题平均与全部曲线见[总榜](../../README.md)。
+数据更新于 2026-12-02 01:44；各题平均与全部曲线见[总榜](../../README.md)。
 
 <details><summary>旧版本的成绩与解法</summary>
 

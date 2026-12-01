@@ -98,6 +98,8 @@
 | Qwen3.8 Max | 迭代 | 66/66 个计分例合格，总体 \(R = 0.846\)（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 55.1 | 7 次提交，161 分钟 | [`qwen3.8-max-0902-iterative-3/`](solutions/v6.3/qwen3.8-max-0902-iterative-3/) |
 | MiniMax M3.1 Flash | 单轮 | 46/66 个计分例合格；不合格：`accuracy_failure` 20（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 12.4 | 38 分钟 | [`minimax-m3.1-flash-single-1/`](solutions/v6.3/minimax-m3.1-flash-single-1/) |
 | MiniMax M3.1 Flash | 迭代 | 64/66 个计分例合格；不合格：`accuracy_failure` 2（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 33.7 | 9 次提交，164 分钟 | [`minimax-m3.1-flash-iterative-2/`](solutions/v6.3/minimax-m3.1-flash-iterative-2/) |
+| GLM-5.4 | 单轮 | 无效提交（对照例不合格；45 例不合格：`accuracy_failure` 45） | 对照例不合格记 0 | 0.0 | 60 分钟 | [`glm-5.4-single-3/`](solutions/v6.3/glm-5.4-single-3/) |
+| GLM-5.4 | 迭代 | 未测 | 评测方问题，记未测（不记 0） | — | 9 次提交，88 分钟 | [`glm-5.4-iterative-1/`](solutions/v6.3/glm-5.4-iterative-1/) |
 | GLM-5.3 | 单轮 | 无效提交（对照例不合格；73 例不合格：`stream_io_failure` 54，`short_output` 15，`short_output;stream_io_failure` 4） | 对照例不合格记 0 | 0.0 | 36 分钟 | [`glm-5.3-single-1/`](solutions/v6.3/glm-5.3-single-1/) |
 | GLM-5.3 | 迭代 | 64/66 个计分例合格；不合格：`accuracy_failure` 2（\(r\)：逐例用时 ÷ 7 方法参照组该例最快成员） | 逐例 \(100/(1+r)\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均 | 47.6 | 4 次提交，184 分钟 | [`glm-5.3-iterative-1/`](solutions/v6.3/glm-5.3-iterative-1/) |
 | Intern S2 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`intern-s2-single-1/`](solutions/v6.3/intern-s2-single-1/) |
@@ -207,6 +209,20 @@ public 分数随测试提交：27.6（51 分钟） → 42.8（64 分钟） → 4
 
 源码 [`solutions/v6.3/minimax-m3.1-flash-iterative-2/source/`](solutions/v6.3/minimax-m3.1-flash-iterative-2/source/)（提交 `exponential-v3-20261128T024054Z-73ca86`）；未复制的二进制或大文件：bin/fastsolve（74,512 字节）。
 
+### GLM-5.4（单轮，v6.3）
+
+经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，单次输出上限 131,072；与 GLM-5.3 同一客户端）。此前在 AI Hub 上的第 1、2 次尝试（Codex + Responses）因上游限流与网关错误记未测（用户 12-01 决定），本格为新渠道的第 3 次尝试。
+
+源码 [`solutions/v6.3/glm-5.4-single-3/source/`](solutions/v6.3/glm-5.4-single-3/source/)（提交 `exponential-v3-20261201T161715Z-bca289`）；未复制的二进制或大文件：solve（29,656 字节）、solve2（25,456 字节）。
+
+### GLM-5.4（迭代，v6.3）
+
+AI Hub 上的第 1 次尝试因上游限流与网关错误记未测（用户 12-01 决定）；新渠道的第 3 次尝试进行中。
+
+public 分数随测试提交：14.8（4 分钟） → 37.5（34 分钟） → 38.0（43 分钟） → 41.8（53 分钟） → 42.4（58 分钟） → 43.3（63 分钟） → 42.7（68 分钟） → 44.4（74 分钟） → 44.6（79 分钟）
+
+源码 [`solutions/v6.3/glm-5.4-iterative-1/source/`](solutions/v6.3/glm-5.4-iterative-1/source/)（提交 `exponential-v3-20261130T145713Z-004a67`）；未复制的二进制或大文件：solver（72,000 字节）。
+
 ### GLM-5.3（单轮，v6.3）
 
 源码 [`solutions/v6.3/glm-5.3-single-1/source/`](solutions/v6.3/glm-5.3-single-1/source/)（提交 `exponential-v3-20261128T151951Z-f79fc4`）。
@@ -252,7 +268,7 @@ public 分数随测试提交：53.8（115 分钟） → 55.6（129 分钟） →
 - 快照不做正式评分中的 CPU 复查（需要长时间空闲的机器）。
 - 评分进行中：已评 0 / 38 个快照；未评的快照沿用此前最后一个已评快照的分数。
 
-数据更新于 2026-12-01 16:09；各题平均与全部曲线见[总榜](../../README.md)。
+数据更新于 2026-12-02 01:44；各题平均与全部曲线见[总榜](../../README.md)。
 
 <details><summary>旧版本的成绩与解法</summary>
 

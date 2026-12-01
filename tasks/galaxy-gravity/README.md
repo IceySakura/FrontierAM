@@ -96,6 +96,8 @@ N 体引力计算是天体物理模拟的核心：每一步都要算出每个粒
 | Qwen3.8 Max | 迭代 | \(E = 0.00265\)，20 组（4 档规模 × 5 类）等权；CPU 用量最多到逐例时限的 86%（经典树 theta 0.8：\(E_0 = 0.00175\)，FMM 参照 r5：\(E_{50} = 3.86e-05\)） | 对数刻度：\(E < E_{50}\) 为 \(50 + 50\,\log(E_{50}/E)/\log(E_{50}/10^{-15})\)；\(E_{50} \le E < E_0\) 为 \(50\,\log(E_0/E)/\log(E_0/E_{50})\)；失败或超限的组按经典树参照该组的误差计 | 0.0 | 1 次提交，200 分钟 | [`v4/qwen3.8-max-0902-iterative-5/`](solutions/v6.3/v4/qwen3.8-max-0902-iterative-5/) |
 | MiniMax M3.1 Flash | 单轮 | \(E = 87.8\)，20 组（4 档规模 × 5 类）等权；CPU 用量最多到逐例时限的 82%（经典树 theta 0.8：\(E_0 = 0.00175\)，FMM 参照 r5：\(E_{50} = 3.86e-05\)） | 对数刻度：\(E < E_{50}\) 为 \(50 + 50\,\log(E_{50}/E)/\log(E_{50}/10^{-15})\)；\(E_{50} \le E < E_0\) 为 \(50\,\log(E_0/E)/\log(E_0/E_{50})\)；失败或超限的组按经典树参照该组的误差计 | 0.0 | 60 分钟 | [`v4/minimax-m3.1-flash-single-1/`](solutions/v6.3/v4/minimax-m3.1-flash-single-1/) |
 | MiniMax M3.1 Flash | 迭代 | \(E = 0.341\)，20 组（4 档规模 × 5 类）等权；CPU 用量最多到逐例时限的 63%（经典树 theta 0.8：\(E_0 = 0.00175\)，FMM 参照 r5：\(E_{50} = 3.86e-05\)） | 对数刻度：\(E < E_{50}\) 为 \(50 + 50\,\log(E_{50}/E)/\log(E_{50}/10^{-15})\)；\(E_{50} \le E < E_0\) 为 \(50\,\log(E_0/E)/\log(E_0/E_{50})\)；失败或超限的组按经典树参照该组的误差计 | 0.0 | 9 次提交，166 分钟 | [`v4/minimax-m3.1-flash-iterative-2/`](solutions/v6.3/v4/minimax-m3.1-flash-iterative-2/) |
+| GLM-5.4 | 单轮 | 无效提交（build invalid_source） | 构建失败或全部组失败记 0 | 0.0 | 60 分钟 | [`v4/glm-5.4-single-3/`](solutions/v6.3/v4/glm-5.4-single-3/) |
+| GLM-5.4 | 迭代 | 未测 | 评测方问题，记未测（不记 0） | — | 4 次提交，133 分钟 | [`v4/glm-5.4-iterative-1/`](solutions/v6.3/v4/glm-5.4-iterative-1/) |
 | GLM-5.3 | 单轮 | \(E = 0.27\)，20 组（4 档规模 × 5 类）等权；CPU 用量最多到逐例时限的 19%（经典树 theta 0.8：\(E_0 = 0.00175\)，FMM 参照 r5：\(E_{50} = 3.86e-05\)） | 对数刻度：\(E < E_{50}\) 为 \(50 + 50\,\log(E_{50}/E)/\log(E_{50}/10^{-15})\)；\(E_{50} \le E < E_0\) 为 \(50\,\log(E_0/E)/\log(E_0/E_{50})\)；失败或超限的组按经典树参照该组的误差计 | 0.0 | 44 分钟 | [`v4/glm-5.3-single-1/`](solutions/v6.3/v4/glm-5.3-single-1/) |
 | GLM-5.3 | 迭代 | \(E = 0.0041\)，20 组（4 档规模 × 5 类）等权；CPU 用量最多到逐例时限的 89%（经典树 theta 0.8：\(E_0 = 0.00175\)，FMM 参照 r5：\(E_{50} = 3.86e-05\)） | 对数刻度：\(E < E_{50}\) 为 \(50 + 50\,\log(E_{50}/E)/\log(E_{50}/10^{-15})\)；\(E_{50} \le E < E_0\) 为 \(50\,\log(E_0/E)/\log(E_0/E_{50})\)；失败或超限的组按经典树参照该组的误差计 | 0.0 | 7 次提交，148 分钟 | [`v4/glm-5.3-iterative-1/`](solutions/v6.3/v4/glm-5.3-iterative-1/) |
 | Intern S2 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`v4/intern-s2-single-1/`](solutions/v6.3/v4/intern-s2-single-1/) |
@@ -207,6 +209,20 @@ public 分数随测试提交：0.0（74 分钟） → 0.0（91 分钟） → 0.0
 
 源码 [`solutions/v6.3/v4/minimax-m3.1-flash-iterative-2/source/`](solutions/v6.3/v4/minimax-m3.1-flash-iterative-2/source/)（提交 `galaxy-gravity-v4-20261129T181436Z-9ccab8`）；未复制的二进制或大文件：solve（59,088 字节）。
 
+### GLM-5.4（单轮，v6.3）
+
+经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，单次输出上限 131,072；与 GLM-5.3 同一客户端）。此前在 AI Hub 上的第 1、2 次尝试（Codex + Responses）因上游限流与网关错误记未测（用户 12-01 决定），本格为新渠道的第 3 次尝试。
+
+源码 [`solutions/v6.3/v4/glm-5.4-single-3/source/`](solutions/v6.3/v4/glm-5.4-single-3/source/)（提交 `galaxy-gravity-v4-20261201T151710Z-7f616c`）。
+
+### GLM-5.4（迭代，v6.3）
+
+AI Hub 上的第 1 次尝试因上游限流与网关错误记未测（用户 12-01 决定）；新渠道的第 3 次尝试进行中。
+
+public 分数随测试提交：0.0（68 分钟） → 0.0（94 分钟） → 0.0（111 分钟） → 0.0（125 分钟）
+
+源码 [`solutions/v6.3/v4/glm-5.4-iterative-1/source/`](solutions/v6.3/v4/glm-5.4-iterative-1/source/)（提交 `galaxy-gravity-v4-20261130T132917Z-3d2d12`）；未复制的二进制或大文件：solve（82,232 字节）。
+
 ### GLM-5.3（单轮，v6.3）
 
 源码 [`solutions/v6.3/v4/glm-5.3-single-1/source/`](solutions/v6.3/v4/glm-5.3-single-1/source/)（提交 `galaxy-gravity-v4-20261128T152712Z-42acc5`）；未复制的二进制或大文件：solve（38,744 字节）。
@@ -251,7 +267,7 @@ public 分数随测试提交：0.0（98 分钟） → 0.0（115 分钟） → 0.
 - 只评每个检查点（15、30、60、90、120、180、240 分钟）时最新的快照，曲线在检查点上是准确的。
 - 评分进行中：已评 0 / 26 个快照；未评的快照沿用此前最后一个已评快照的分数。
 
-数据更新于 2026-12-01 16:09；各题平均与全部曲线见[总榜](../../README.md)。
+数据更新于 2026-12-02 01:44；各题平均与全部曲线见[总榜](../../README.md)。
 
 <details><summary>旧版本的成绩与解法</summary>
 

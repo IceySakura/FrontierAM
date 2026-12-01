@@ -87,6 +87,8 @@
 | Qwen3.8 Max | 迭代 | 增益 \(G = 0.207\)（fourier -0.28，折点 ridge -1.06，乘积峰 +1.96），144 例，单例最长 1.1 秒（普通蒙特卡洛 \(G_0 = -0.713\)，HumanPortfolio-v1 为 0） | 与参照同例配对的 log10 相对误差增益（每例截到 ±2），按族×维度平均：\(G \ge 0\) 为 \(50 + 25\,G\)；\(G < 0\) 为 \(\max(0,\,50\,(G - G_0)/(-G_0))\) | 55.2 | 1 次提交，240 分钟 | [`v2/qwen3.8-max-0902-iterative-1/`](solutions/v6.3/v2/qwen3.8-max-0902-iterative-1/) |
 | MiniMax M3.1 Flash | 单轮 | 增益 \(G = -0.094\)（fourier -0.51，折点 ridge -0.07，乘积峰 +0.29），144 例，单例最长 1.2 秒（普通蒙特卡洛 \(G_0 = -0.713\)，HumanPortfolio-v1 为 0） | 与参照同例配对的 log10 相对误差增益（每例截到 ±2），按族×维度平均：\(G \ge 0\) 为 \(50 + 25\,G\)；\(G < 0\) 为 \(\max(0,\,50\,(G - G_0)/(-G_0))\) | 43.4 | 26 分钟 | [`v2/minimax-m3.1-flash-single-1/`](solutions/v6.3/v2/minimax-m3.1-flash-single-1/) |
 | MiniMax M3.1 Flash | 迭代 | 增益 \(G = 0.146\)（fourier -0.98，折点 ridge -0.59，乘积峰 +2.00），144 例，单例最长 1.7 秒（普通蒙特卡洛 \(G_0 = -0.713\)，HumanPortfolio-v1 为 0） | 与参照同例配对的 log10 相对误差增益（每例截到 ±2），按族×维度平均：\(G \ge 0\) 为 \(50 + 25\,G\)；\(G < 0\) 为 \(\max(0,\,50\,(G - G_0)/(-G_0))\) | 53.6 | 9 次提交，90 分钟 | [`v2/minimax-m3.1-flash-iterative-1/`](solutions/v6.3/v2/minimax-m3.1-flash-iterative-1/) |
+| GLM-5.4 | 单轮 | 增益 \(G = -0.314\)（fourier -0.80，折点 ridge -0.12，乘积峰 -0.02），144 例，单例最长 10.6 秒（普通蒙特卡洛 \(G_0 = -0.713\)，HumanPortfolio-v1 为 0） | 与参照同例配对的 log10 相对误差增益（每例截到 ±2），按族×维度平均：\(G \ge 0\) 为 \(50 + 25\,G\)；\(G < 0\) 为 \(\max(0,\,50\,(G - G_0)/(-G_0))\) | 27.9 | 39 分钟 | [`v2/glm-5.4-single-3/`](solutions/v6.3/v2/glm-5.4-single-3/) |
+| GLM-5.4 | 迭代 | 未测 | 评测方问题，记未测（不记 0） | — | 12 次提交，73 分钟 | [`v2/glm-5.4-iterative-1/`](solutions/v6.3/v2/glm-5.4-iterative-1/) |
 | GLM-5.3 | 单轮 | 增益 \(G = 0.499\)（fourier +0.51，折点 ridge -0.99，乘积峰 +1.98），144 例，单例最长 1.8 秒（普通蒙特卡洛 \(G_0 = -0.713\)，HumanPortfolio-v1 为 0） | 与参照同例配对的 log10 相对误差增益（每例截到 ±2），按族×维度平均：\(G \ge 0\) 为 \(50 + 25\,G\)；\(G < 0\) 为 \(\max(0,\,50\,(G - G_0)/(-G_0))\) | 62.5 | 38 分钟 | [`v2/glm-5.3-single-1/`](solutions/v6.3/v2/glm-5.3-single-1/) |
 | GLM-5.3 | 迭代 | 增益 \(G = 0.091\)（fourier -0.71，折点 ridge -0.94，乘积峰 +1.92），144 例，单例最长 15.1 秒（普通蒙特卡洛 \(G_0 = -0.713\)，HumanPortfolio-v1 为 0） | 与参照同例配对的 log10 相对误差增益（每例截到 ±2），按族×维度平均：\(G \ge 0\) 为 \(50 + 25\,G\)；\(G < 0\) 为 \(\max(0,\,50\,(G - G_0)/(-G_0))\) | 52.3 | 8 次提交，181 分钟 | [`v2/glm-5.3-iterative-1/`](solutions/v6.3/v2/glm-5.3-iterative-1/) |
 | Intern S2 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`v2/intern-s2-single-1/`](solutions/v6.3/v2/intern-s2-single-1/) |
@@ -180,6 +182,20 @@ public 分数随测试提交：52.2（19 分钟） → 52.2（26 分钟） → 5
 
 源码 [`solutions/v6.3/v2/minimax-m3.1-flash-iterative-1/source/`](solutions/v6.3/v2/minimax-m3.1-flash-iterative-1/source/)（提交 `blackbox-cubature-v2-20261125T204134Z-599310`）。
 
+### GLM-5.4（单轮，v6.3）
+
+经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，单次输出上限 131,072；与 GLM-5.3 同一客户端）。此前在 AI Hub 上的第 1、2 次尝试（Codex + Responses）因上游限流与网关错误记未测（用户 12-01 决定），本格为新渠道的第 3 次尝试。
+
+源码 [`solutions/v6.3/v2/glm-5.4-single-3/source/`](solutions/v6.3/v2/glm-5.4-single-3/source/)（提交 `blackbox-cubature-v2-20261201T160643Z-cabde3`）。
+
+### GLM-5.4（迭代，v6.3）
+
+AI Hub 上的第 1 次尝试因上游限流与网关错误记未测（用户 12-01 决定）；新渠道的第 3 次尝试进行中。
+
+public 分数随测试提交：30.3（2 分钟） → 68.7（18 分钟） → 70.3（29 分钟） → 65.8（35 分钟） → 57.9（39 分钟） → 70.2（46 分钟） → 70.1（48 分钟） → 68.1（56 分钟） → 70.3（64 分钟） → 63.4（66 分钟） → 70.2（68 分钟） → 70.3（71 分钟）
+
+源码 [`solutions/v6.3/v2/glm-5.4-iterative-1/source/`](solutions/v6.3/v2/glm-5.4-iterative-1/source/)（提交 `blackbox-cubature-v2-20261130T122903Z-e5253b`）；未复制的二进制或大文件：libpcubature.so（12,601,288 字节）。
+
 ### GLM-5.3（单轮，v6.3）
 
 源码 [`solutions/v6.3/v2/glm-5.3-single-1/source/`](solutions/v6.3/v2/glm-5.3-single-1/source/)（提交 `blackbox-cubature-v2-20261128T154620Z-dafbf1`）。
@@ -223,7 +239,7 @@ public 分数随测试提交：52.8（46 分钟） → 42.5（94 分钟） → 4
 
 - 评分进行中：已评 93 / 101 个快照；未评的快照沿用此前最后一个已评快照的分数。
 
-数据更新于 2026-12-01 16:09；各题平均与全部曲线见[总榜](../../README.md)。
+数据更新于 2026-12-02 01:44；各题平均与全部曲线见[总榜](../../README.md)。
 
 ## 观察与说明
 
