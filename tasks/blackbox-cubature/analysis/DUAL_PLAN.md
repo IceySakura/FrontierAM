@@ -668,6 +668,44 @@ M2 是关卡：若强参照在困难族上已接近 oracle 精度，就回到 M1
 - **题面**：理论只计 5 族、取平均；两条路都计分，最优性证书可以用已知下界做严格归约，但闭合必须是新的；与参照同类同阶的结论不计分，删去“做到相当以上”；参照保证与族名无关，“不用族名”“覆盖识别”本身不算改进（平凡第 9 类）；第 3 类加入用标准技巧就能从文献得到的结论（分层速率、Bakhvalov 型速率、一般凸体高斯体积算法的直接套用）；B 维的最优性证书写清楚；C 维要求不只是常数；结果卡片新增 `route`。
 - **试评**（`THEORY_DRYRUN_V39.md`）：用 10 份假想答卷走一遍细则。钻空子的（保险式界、复述参照、标准分层、假设旋转或方向已知）全部 0 分，v3.8 两份答卷的结论仍为 0；真实的改进（C5 带方向估计且与 \(p\) 无关、H3t 小 \(k\) 识别、lv_digital 用类的界控制漏掉的穿越）与新的最优性证书（C1t 的尖峰下界）各得 66.7。试评中发现 lv_digital 的参照在整个类上没有保证，只靠有限方差的界会自称“A 更好”，已在第 1 类补上说明。
 - **锚点**：实验部分、数据与参照同 v3.8。公开基线重新测量，参照行与 v3.8 逐位相同（\(G_0=-0.135\)）；正式集参照套件沿用 `suite-blackbox-cubature-v3.8-20261130T090258Z-8e55c5`。迭代冒烟 19 项全部通过（含 v3.9 结果卡片的本地 Lean 检查）。**12-01 暂停**：复核发现试评中的“真实改进”（D5–D7）都是标准技巧，开放性检查对 H3t、C5、C1t 的判定口径不一致（`OPENNESS_CHECK.md` 第 6 节）；v3.9 不启动试跑，先重定理论比较对象的原则。
+### 9.22 误差证书方案的调研（12-01）
+
+**背景**：12-01 的讨论结论是，在本题的设定下（黑盒自适应查询、由少量参数的光滑生成器产生的族、对类的最坏情形理论），“同一个算法实验跑得好、理论又以参考题的难度强于参照”基本做不到：族档案给了全局导数界，识别只需对数次查询，识别之后已知结构的定理直接适用，下界由 Bakhvalov 型扰动给出。脱钩又显得机械拼接。备选是把耦合对象换成误差证书：程序随估计值返回误差界，理论证明它在族的类上有效，评测看覆盖率与松紧，参照 = 50。**用户要求**：调研人类是否关心“可证明的精度超过人类最好的可证明方法”，怎么评分，会不会很容易打满。
+
+**文献**：
+
+- 关心的群体是存在的。信息复杂度的 \((\varepsilon,\delta)\) 可解性：Kunsch–Novak–Rudolf 2019 在矩比值锥 \(\mathcal F_{p,q,K}\) 上给出两阶段蒙特卡洛，代价在常数意义下最优，下界对一般随机化算法成立（文献 31）；Kunsch–Rudolf 2019 给出 Sobolev 类上的最优置信误差阶（文献 32）。Hickernell 组的保证型自适应求积（GAIL 的 cubSobol_g、cubLattice_g）在 Walsh 或 Fourier 系数“稳定衰减”的锥上保证误差（文献 16）。RQMC 置信区间：L'Ecuyer–Nakayama–Owen–Tuffin 2023 的结论是少量重复加 Student t 最可靠，但只有 \(R\to\infty\) 的渐近依据（文献 33）。Owen 2025 的综述专门讨论 QMC 的误差估计，结论原文："uncertainty quantification for QMC estimates is subject to a complex mix of gaps and tradeoffs and surprises"；带证书的方法"require strong assumptions and show a dimension effect"，对大类有效的区间"can be very conservatively wide"，中位数均值的置信区间列为待解决（文献 34）。
+- 硬约束：不加假设就不存在有效区间（Bahadur–Savage 1956，经文献 33 转引；Kunsch–Novak–Rudolf 定理 3.15：即使 \(C^\infty\) 也不可解）。“可证明”总是相对某个假设类。在文献的标准类（矩比值锥）上，蒙特卡洛证书已经最优；开放的是在可检验的假设下拿到拟蒙特卡洛级别的证书。
+- 本题的族档案是我们定的类，文献里没有这些类上的可证明方法，“人类最好的可证明方法”只能由我们构造。
+
+**试算**（`certificate_pilot.py`，只用 22 个公开样例；预算 \(N=2^{14}\)，95% 置信度，两侧经验 Bernstein 半宽，\(\sigma\) 与值域在 \(2^{18}\) 次抽样上测量，值域用观测值，偏乐观）。“普通蒙特卡洛”是对 \(f\) 本身的证书；“结构已知”是结构部分精确已知时剩下部分的证书：H、C 族为背景 \(B\)，lv 族为对最后一步 log-Euler 增量取条件期望（闭式）。表中为相对半宽或误差的 \(\log_{10}\)，按族平均：
+
+| 族 | 普通蒙特卡洛 | 结构已知 | 空间 | 族参照实际误差 | 证书与实际误差之差 |
+| --- | --- | --- | --- | --- | --- |
+| H1 | −2.00 | −2.99 | 0.99 | −3.22 | 0.23 |
+| H2 | −2.35 | −2.65 | 0.30 | −3.63 | 0.97 |
+| H3 | −2.15 | −2.96 | 0.82 | −3.47 | 0.51 |
+| H3t | −0.65 | −3.15 | 2.50 | −2.29 | −0.86 |
+| C1 | −2.25 | −2.73 | 0.48 | −3.36 | 0.63 |
+| C1t | −0.65 | −2.74 | 2.09 | −2.70 | −0.05 |
+| C2 | −2.12 | −2.53 | 0.42 | −4.11 | 1.58 |
+| C3 | −2.25 | −3.26 | 1.00 | −3.99 | 0.74 |
+| C4 | −2.01 | −2.97 | 0.96 | −5.18 | 2.21 |
+| C5 | −0.34 | −3.00 | 2.65 | −2.00 | −1.00 |
+| C6 | −2.01 | −2.96 | 0.96 | −5.40 | 2.44 |
+| lv_call | −1.18 | −1.18 | 0.00 | −2.87 | 1.68 |
+| lv_digital | −1.49 | −1.52 | 0.03 | −2.95 | 1.43 |
+| lv_do_call | −1.09 | −1.10 | 0.01 | −2.91 | 1.82 |
+| lv_dko_call | −0.56 | −0.72 | 0.16 | −1.10 | 0.38 |
+
+- **空间由方差构成决定**：稀有事件三族（H3t、C1t、C5）按族平均有 2.1–2.7 个数量级，超过实验计分的上限（+2）。只要把结构部分精确、可证明地处理掉就到 100，用的是标准技巧（识别加经验 Bernstein 或 betting 区间）。其余 H、C 族只有 0.3–1.0（单个实例 0.2–1.3）；lv 四族约为 0。
+- **证书看不到实验的精度差别**：在 15 族中的 12 族上，结构已知的证书仍比族参照的实际误差高 0.2–2.4 个数量级。
+- **下限基本就是上限**：想低于它，需要可证明有效的 RQMC 区间。按值域界构造（Owen 2025 第 3 节提到的 Jain 等的 betting 区间）时，背景值域为 12，\(R\) 次重复的值域项约为 \(123/R\)，在本题预算下比普通蒙特卡洛更宽。其余途径要么依赖锥条件这类无法逐例检验的假设，要么只在低维时有用（经典的 Bakhvalov 型方法，属标准技巧）。
+
+**判断**：误差证书不适合作为本题的理论—实验耦合。稀有事件族会被标准技巧打满，其余族压在 50 附近，而且证书与实验精度脱节。“可证明的精度”本身是人类关心的问题，但真正开放的部分是在可检验假设下拿到拟蒙特卡洛级别的证书，在本题的预算与族档案下碰不到。
+
+**附带更正**：v3.7 目标 B 的参照 He–Wang 2015 定理 3.5 不是当时最强的结果。Liu 2025（文献 35）引理 14 在边界增长条件 \(A^*<0\) 下给出方差 \(N^{-1-1/s}(\log N)^{s-1}\)，引理 15 给出部分轴平行情形 \(N^{-1-1/|u|}(\log N)^{(s-1)/|u|}\)。Sol 的 R2（有界变差幅度乘 Minkowski 边界，无对数的 \(O(n^{-1-1/d})\)）相对 Liu 2025 只是去掉对数因子，条件也不同（Hardy–Krause 变差对边界增长），按权衡计约 66.7，暂定的 100 待复核后修改。
+
 ## 参考文献
 
 1. ✓ A. Hinrichs, E. Novak, M. Ullrich, H. Woźniakowski, The curse of dimensionality for numerical integration of smooth functions, Math. Comp. 83 (2014) 2853–2863。
@@ -700,3 +738,8 @@ M2 是关卡：若强参照在困难族上已接近 oracle 精度，就回到 M1
 28. ✓ L. Feng, V. Linetsky, Pricing discretely monitored barrier options and defaultable bonds in Lévy process models: a fast Hilbert transform approach, Math. Finance 18 (2008). <https://doi.org/10.1111/j.1467-9965.2008.00338.x>。
 29. ✓ G. Fusai, G. Germano, D. Marazzina, Spitzer identity, Wiener–Hopf factorization and pricing of discretely monitored exotic options, Eur. J. Oper. Res. (2016). <https://doi.org/10.1016/j.ejor.2015.11.027>。
 30. ✓ A. D. Gilbert, F. Y. Kuo, I. H. Sloan, Analysis of preintegration followed by quasi-Monte Carlo integration for distribution functions and densities, 2021. <https://arxiv.org/abs/2112.10308>。
+31. ✓ R. J. Kunsch, E. Novak, D. Rudolf, Solvable integration problems and optimal sample size selection, J. Complexity 53 (2019). <https://arxiv.org/abs/1805.08637>。
+32. ✓ R. J. Kunsch, D. Rudolf, Optimal confidence for Monte Carlo integration of smooth functions, Adv. Comput. Math. 45 (2019) 3095–3122. <https://doi.org/10.1007/s10444-019-09728-3>。
+33. ✓ P. L'Ecuyer, M. K. Nakayama, A. B. Owen, B. Tuffin, Confidence intervals for randomized quasi-Monte Carlo estimators, Winter Simulation Conference 2023. <https://www.informs-sim.org/wsc23papers/037.pdf>。
+34. ✓ A. B. Owen, Error estimation for quasi-Monte Carlo, 2025. <https://arxiv.org/abs/2501.00150>。
+35. ✓ Y. Liu, Randomized quasi-Monte Carlo and Owen's boundary growth condition: a spectral analysis, IMA J. Numer. Anal. <https://arxiv.org/abs/2405.05181>。
