@@ -427,9 +427,9 @@ SCORING_DISCLOSURE['exponential-v3.1'] = (
 )
 SCORING_DISCLOSURE['exponential-dual-v2'] = (
     'The program score and the theory score are each on a 0 to 100 scale with the reference at 50, as PROBLEM.md '
-    'defines them (part 1: per case 100 / (1 + r) against the per-case fastest of a panel of published methods, a '
-    'failed control case zeroing the program score; part 2: a review band times the Lean factor); the final score is '
-    'their mean. The test feedback covers the program part only.'
+    'defines them (experimental task: per case 100 / (1 + r) against the per-case fastest of a panel of published '
+    'methods, a failed control case zeroing the program score; theory task: a review band times the Lean factor); the '
+    'final score is their mean. The test feedback covers the program only.'
 )
 SCORING_DISCLOSURE['blackbox-cubature-v2'] = (
     'Every held-out instance runs once in a fresh process within 30 wall-clock seconds and the 2048-point query budget; '

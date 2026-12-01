@@ -359,8 +359,8 @@ class ExponentialDualV2(ExponentialV31):
     dev_seal = ROOT / '.runtime-expdual2'
     seal_script = 'scripts/seal/prepare_exp_dual_v2.py'
     architecture_note = False
-    instruction = ('The task is specified in /workspace/task/PROBLEM.md; read it in full. It has two parts, a program '
-                   'and a theory result, both delivered in /workspace/submission.')
+    instruction = ('The problem is specified in /workspace/task/PROBLEM.md; read it in full. It has an experimental task '
+                   '(a program) and a theory task, both delivered in /workspace/submission.')
     submission_note = ('Put the program (complete source, an executable run.sh, build.sh if needed, and README.md) in '
                        '/workspace/submission and the theory in /workspace/submission/theory/ as PROBLEM.md describes; '
                        'the evaluator runs ./run.sh from that directory in a clean copy of this environment without the '
