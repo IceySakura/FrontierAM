@@ -1,0 +1,44 @@
+"""Polarization-mosaic demosaicking (0/45/90/135 -> four intensity planes).
+
+Method: per-(channel, phase) linear predictor on the 5x5 raw neighbourhood, trained offline by least squares on
+the public development scenes (leave-one-scene-out validated). Observed pixels are copied exactly.
+Mosaic layout (row, col parity) -> angle:  (0,0)=90  (0,1)=45  (1,0)=135  (1,1)=0.
+"""
+import base64
+import numpy as np
+
+_POS = [(0, 0), (0, 1), (1, 0), (1, 1)]
+_CH_PHASE = {2: 0, 1: 1, 3: 2, 0: 3}   # channel -> index in _POS of the phase where it is observed
+_R = 2
+_PAD = _R + 3
+_K = (_R + _R + 1) ** 2
+_COEF_B64 = "JDvGpOpElT8L/1KLVrCkvzo/2sUpH3I/AAAAAAAAAADveHw9SK9tvwAAAAAAAAAAbf1Q9nDJib+bSzdTojGjvwAAAAAAAAAAPB8Pf+wBpL/uolSEEieTvyQ034mSEIC/9UENUi4mlb8d3ed/bCSpvwAAAAAAAAAAXl9RA/uGg7/llyh64v68v9mfZINiNYE/sSW5QkHipz8AAAAAAAAAAFB2cbWgkZs/AAAAAAAAAAA797Ao+PyVv80/dYtYj5e/AAAAAAAAAAAASGKVgY6WP7l4Palb+aq/JysVafpmpL/wnuTXME62v5R0yf1pb4Y/AAAAAAAAAAAlf+viKv+gP4gtsbhV92U/5jbSybzIur9wnHgkEn+GvwAAAAAAAAAA+T27Fp9Tor8AAAAAAAAAAEoCBwUbUZ2/QS+N3/rDqz8AAAAAAAAAAPUBM0vX1bQ/nh6Zq55Vo7/DkCUqyru6v9MOtJaporU/qpIuoE7tq78AAAAAAAAAAIX3uovILrG/rnDIYvIKv79StRWvqz2MP289rkBIe6A/AAAAAAAAAAAV6rsnBbGkvwAAAAAAAAAAtEj2KHcNuD+nSNTR1fGqvwAAAAAAAAAA6VclcLcJYD+kceJlsSqsv06WQm4gS6O/JXlTh/nFsb9VyYpJP7SoPwAAAAAAAAAA33hwdt76kT8CjjWPo6OEP2jPqIMaw7K/ItRbJ9EUiL8AAAAAAAAAADtLiPTmWX0/AAAAAAAAAAA4J6a4YJiovwtv2pF10lm/AAAAAAAAAABGIAWl4dJfv6fqElpxjpq/jLFup+mClr8Fn8W+jTGTv6JSfmOTZ6O/AAAAAAAAAADNO/1UYF+Uv7NaCzjXO6O/wUSNvHwfpz/tAsz85lGkvwAAAAAAAAAAuiZBpJMOrL8AAAAAAAAAAOWaRDBOh6a/R7EQX7mGqT8AAAAAAAAAADX7/tsL+Jq/WOjot+AMmz+XIlQEypiVvxNBTAlXYKI/bKytEOpCp78AAAAAAAAAADTAWZMASbG/cfQFwCGhzz/Cgadqn5SSP7SUnH7y26S/AAAAAAAAAADfVlJQvoiZPwAAAAAAAAAASy+VQVk+zj/5ZBfZC+KjvwAAAAAAAAAA4Pgnqilikz/InlEWbLm9P1WhSqGbGcU/AZW20eD6WL/0Zgp7Z4vQPwAAAAAAAAAAIBTP2ERSqj9su0cL/R26P2bCfFnsdtk/IBESuudhpT8AAAAAAAAAAHZxq3EhSLY/AAAAAAAAAACRZqGlhZg9v87GGVMPCdg/AAAAAAAAAAAfRAb7rSNyPyFXU8++39A/u0YWUAL80z9mFN/s5zfWPzcDloDEIaE/AAAAAAAAAAAivT/STFG9P9cXZdpJMNM/jN/JigXJaz/xcKQ5qK18PwAAAAAAAAAA7DRYFl/wvz8AAAAAAAAAANZamFlUTcM/p/na14AWtL8AAAAAAAAAAF9KvoRKAYW/FH5IvZCtwj9JSh/JkcHDPxnXYJiPj5i/yZBJK4ekyD8AAAAAAAAAAF0c1zAdFbE/4ephSSKpp7925EOJZg20PzPcCHG1gaa/AAAAAAAAAAB32fu7byOvvwAAAAAAAAAABfBQDpjcsL+2gt5po9yoPwAAAAAAAAAAQ/iVk40Hqr+3xL4umE6fP5ewtIpHrpo/ENqdyl2Vsj/xw8KoIxuqvwAAAAAAAAAATJvGNOUbl79n4Iz7W/mRv0gyflXBbqa/jffcNikVsL8AAAAAAAAAADC7xl9pGJ2/AAAAAAAAAADEvYntKdSvv9yQJfLzyYm/AAAAAAAAAACPkoA5WreovxyBV03EJa6/WNjQbs6NoL+l1xLAbCOlvxmMgpaRKLC/AAAAAAAAAACDBcWcQ1SkvxF1XZuLwaI/eRd3hFr5rT/qZlZDnOXXPwAAAAAAAAAAtXRw32531j8AAAAAAAAAAEH7m9fIQbI/khp/4xmsoz8AAAAAAAAAAFN8XKHuDNY/u3+chlfdsj8xMiTLvP69PyI89rklb7I/EBER8Eq2uT8AAAAAAAAAAJpoZ3A33ds/sIo/1Dg80j83ntfo6azQP3Uf6Drpd80/AAAAAAAAAACaql+fgdzTPwAAAAAAAAAAfGqhccI1zT88pQdSxy7OPwAAAAAAAAAAvKQMCALt0j++SKLAs7nSP70NIOP7Tsg/GRsh6kkE1D+IxIwe/svPPwAAAAAAAAAA5j5VxI9cyT/CYjchBf24P+JO+jjHeLk/G2c88uny3D8AAAAAAAAAAPxIIV0z1NQ/AAAAAAAAAACXoyAXWyG6Pw4yNQF4WbY/AAAAAAAAAACzS33pxaDWPy63FV4xTp8/LZH7DO9isz+rn+yP6NShP3z3xYOyFrI/AAAAAAAAAADVVmvcS4XXP5TxXEkDxK2/H+1uYdy1mL/jEChR+GCrvwAAAAAAAAAAQjIoLOnhqL8AAAAAAAAAAGrCkEGZkZm/JK9eUA4JqL8AAAAAAAAAAHPrwZ2k05W/ZomR1bhto792bqrINF2wv37t4ZHx2qi/riThKH9mnb8AAAAAAAAAAISsnXjImqy/nOAbov4LpL/gfhG0Z8KhP4gG6YFvoaG/AAAAAAAAAAA0XVxj6WqivwAAAAAAAAAA7opW8khzmT9YV92NebpyvwAAAAAAAAAA3GyJkVLLor9M6dfQw7O0P153AHuAJbG/UcE6J31Buj8ajtS3YFqZvwAAAAAAAAAAbZ8TqZpurb9EpFx4QC7EP6c1CsZ73Ia/6G/uU7PJsz8AAAAAAAAAACdngXa64Hg/AAAAAAAAAADLUin/P7XBPwZ8qLs5U8I/AAAAAAAAAADQvy162BW2P2xaYTvn6rC/xbPUi1i5yT9NgL05Y9CHP0oF8M9ZKNI/AAAAAAAAAAB7Uh+19IV8v9yMe//5c6o/y0mulz3z1j+lD41b5Ue9PwAAAAAAAAAAWhuNtHy6cD8AAAAAAAAAAM34b7aj7tM/DfnesmrI0z8AAAAAAAAAADgP9/IZcLA/DsbTyTfP1j+PV+wVeuuhP47THlhNfNY/rjEtQqe7tD8AAAAAAAAAAJV/eVhkNbQ/DtwS77CZ0D//xSE6PI6DPy21m469XZ4/AAAAAAAAAACcjq4ceGKRPwAAAAAAAAAATdvl4Tg7xT+MYzdxOie+PwAAAAAAAAAAE4RC5QmhpD8AfHBqNZiiv8t7dPYxxss/ijW2DW62lD+DQchUzY/OPwAAAAAAAAAAY+udX7zHoL8WDIQzRyOlv48ZSPnE5Jk/Ec8GGqWYsL8AAAAAAAAAAF5dN3+jh5q/AAAAAAAAAAC4WN7Jh42Dv4OZPDBdkJY/AAAAAAAAAABPBP5P2Oelv0CO5zRbxas/tHLlH7tnqr8Kea4R9fOqP69qVM6DmpW/AAAAAAAAAAC1MN2Es1Gov3yBnD1EDrS/uWnF1Vcbpz/ZROGcYeCMvwAAAAAAAAAAfp9ZLiOibL8AAAAAAAAAAE7OSSRKa56/FVKz3EPqmL8AAAAAAAAAAPSe9Q2/S3M/sCFAA/ZDn7+RpiFJxlCLvwUWcOgJlbS/djzFEvtafD8AAAAAAAAAAC1E3efiVW6/DpKuX3j6wj/NS/rd9LXDv5Ytc5U7iHc/AAAAAAAAAADpR0u4rRKgvwAAAAAAAAAAe5wRlSyNpb8+R3sin+GhvwAAAAAAAAAA0JtmyFVUoL8z8oJZaaSjvxE7CClt8Iw/3O1TmzuYhj/BXfm09Py9vwAAAAAAAAAAHVN3rMdapj8NppE80a3AvwUaMnfFcL8/wThmatvUsL8AAAAAAAAAAO+OThanbLw/AAAAAAAAAAALx8dIF3Oxv+9aXVFnrqm/AAAAAAAAAACEyXAyMEeSv8QL/9dFL6Y/xb9vppBIo78kkwEfZQ+1vw/umpKHbYQ/AAAAAAAAAABXUylIuwegv8bgDW81TY0/siYaOYnsvL9/leiTM/+oPwAAAAAAAAAAm309x0D4dz8AAAAAAAAAABtqAhqbBaa/nFHzqDHwrb8AAAAAAAAAAKSDc4r5QIE/mWfDsfCRk7+yvSp+t36Av936eH39dlk/HEIUtdLft78AAAAAAAAAAHhup12vEKo/kyA+85gAqr+IosBQX5OQvz166nkBg5W/AAAAAAAAAAB1MNVrogahvwAAAAAAAAAAJjX/8jfWl7+JsTGOzBqSvwAAAAAAAAAAORgvpMCoX7+Kw6Wsum6jvzadFCpqTmK/Q3L5kWrKor9HkvbHqaliPwAAAAAAAAAAcn8PhISJdz/58HA9kRilP6LYaokDrJQ/ayCtYWcSaj8AAAAAAAAAALdOeYzG2KY/AAAAAAAAAAA0iH00ZtmnP0yXFV7O92c/AAAAAAAAAABQZ6baBMKzP0HgtS+CNp4/FTorOgHuqz9+f2MAe+Rwv2A624xaQok/AAAAAAAAAADjAaFOARmovw=="
+
+
+def _load_coef():
+    buf = base64.b64decode(_COEF_B64)
+    return np.frombuffer(buf, dtype='<f8').reshape(_K + 1, 4, 4)
+
+
+def reconstruct(raw):
+    a = np.asarray(raw).astype(np.float32)
+    H, W = a.shape
+    h2, w2 = H // 2, W // 2
+    n = h2 * w2
+    coef = _load_coef()
+    padded = np.pad(a, _PAD, mode='edge')
+    out = np.empty((4, H, W), np.float32)
+    # For each target phase, the raw window features as a contiguous (K, N) matrix.
+    feats = [np.stack([padded[_PAD + tr + dr::2, _PAD + tc + dc::2][:h2, :w2].reshape(-1)
+                       for dr in range(-_R, _R + 1) for dc in range(-_R, _R + 1)])
+             for (tr, tc) in _POS]
+    for ch in range(4):
+        r, c = _POS[_CH_PHASE[ch]]
+        out[ch, r::2, c::2] = a[r::2, c::2]
+        for pi, (tr, tc) in enumerate(_POS):
+            if (tr, tc) == (r, c):
+                continue
+            pred = coef[:-1, ch, pi].T.astype(np.float32) @ feats[pi]   # (N,)
+            pred += coef[-1, ch, pi]
+            out[ch, tr::2, tc::2] = pred.reshape(h2, w2)
+    return out

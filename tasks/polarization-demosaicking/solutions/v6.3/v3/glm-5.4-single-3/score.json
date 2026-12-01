@@ -1,0 +1,26 @@
+{
+ "id": "job-20261201T171751Z-1c94ad",
+ "task": "polarization-demosaicking-v3",
+ "submission": "polarization-demosaicking-v3-20261201T171721Z-bf933c",
+ "kind": "candidate",
+ "note": null,
+ "isolation": "dev_idle",
+ "enqueued_utc": "2026-12-01T17:17:51+00:00",
+ "claimed_utc": "2026-12-01T17:17:52+00:00",
+ "worker_pid": 1053519,
+ "status": "submission_failure",
+ "score": 0.0,
+ "finished_utc": "2026-12-01T18:56:38+00:00",
+ "candidate": {
+  "status": "submission_failure",
+  "raw_error": null,
+  "reason": "build failure",
+  "package_score": null,
+  "cases_passed": 0,
+  "expected_cases": 116,
+  "max_wall_s": null,
+  "mode": "formal",
+  "scene_statuses": {},
+  "scene_rmse": {}
+ }
+}
