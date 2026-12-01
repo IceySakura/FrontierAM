@@ -74,7 +74,8 @@ def board_cells(task: str) -> list[dict]:
     family, version = TASKS[task]
     meta = json.loads((ROOT / 'tasks' / family / 'meta.json').read_text())
     group = next(g for g in meta['result_groups'] if g.get('protocol') == 'v6.3' and g.get('version') == version)
-    return [r for r in group['results'] if r['setting'] == '迭代' and r['model'] in TAGS]
+    # an unmeasured cell (score None: an earlier attempt shown until its replacement has a result) has no curve
+    return [r for r in group['results'] if r['setting'] == '迭代' and r['model'] in TAGS and r.get('score') is not None]
 
 
 def inventory() -> list[dict]:
@@ -436,11 +437,11 @@ def collect() -> None:
                 if (work / 'score.json').exists():
                     shutil.copy2(work / 'score.json', out)
             elif not out.exists():
-                scorer, extra = {'blackbox-cubature-v2': ('cubature-suite-score.py', ['--task', 'blackbox-cubature-v2']),
-                                 'trajectory-covariance-v2': ('trajectory-suite-score.py', ['--reference', anchor_suite(task)]),
-                                 'species-tree-v3': ('species-v2-suite-score.py', ['--reference', anchor_suite(task)]),
-                                 'galaxy-gravity-v4': ('galaxy-v4-suite-score.py', ['--reference', anchor_suite(task),
-                                                                                     '--per-group'])}[task]
+                scorer = {'blackbox-cubature-v2': 'cubature-suite-score.py', 'trajectory-covariance-v2': 'trajectory-suite-score.py',
+                          'species-tree-v3': 'species-v2-suite-score.py', 'galaxy-gravity-v4': 'galaxy-v4-suite-score.py'}[task]
+                # only the suite-referenced scorers have an anchor suite (blackbox's anchor event carries none)
+                extra = (['--task', task] if task == 'blackbox-cubature-v2' else
+                         ['--reference', anchor_suite(task), *(['--per-group'] if task == 'galaxy-gravity-v4' else [])])
                 subprocess.run([str(ROOT / '.venv-ops/bin/python'), str(ROOT / 'scripts/grade' / scorer), '--store', str(CURVES),
                                 *extra, '--candidate', q['suite'], '--out', str(out)], cwd=ROOT, capture_output=True, check=False)
             if out.exists():
