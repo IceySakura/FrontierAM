@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01 12:08",
+ "generated": "2026-12-01 12:38",
  "marks": [
   60,
   120,
@@ -1334,12 +1334,12 @@
    "task": "conic",
    "version": "v3",
    "svg": "assets/scale/conic.svg",
-   "graded": 13,
-   "gradable": 36,
+   "graded": 8,
+   "gradable": 34,
    "notes": [
     "只评每个检查点（15、30、60、90、120、180、240 分钟）时最新的快照，曲线在检查点上是准确的；在固定的三分之一实例（按锥族与参照是否解出分层）上评，0 分点与参照解出率取同一批实例上的值。",
     "本题的迭代格正在重跑（12-01 修复了测试反馈的换算）；重跑出结果后，曲线换成新的尝试。",
-    "评分进行中：已评 13 / 36 个快照；未评的快照沿用此前最后一个已评快照的分数。"
+    "评分进行中：已评 8 / 34 个快照；未评的快照沿用此前最后一个已评快照的分数。"
    ],
    "rows": [
     {
@@ -1424,27 +1424,19 @@
     },
     {
      "model": "qwen4-max",
-     "attempt": 1,
-     "tests": 20,
-     "gradable": 5,
-     "graded": 5,
-     "first_test_minute": 26.4,
-     "end_minute": 179.5,
-     "formal": 10.92,
-     "first": {
-      "minute": 26.4,
-      "public": 0.0,
-      "private": 0.0
-     },
-     "last": {
-      "minute": 172.9,
-      "public": 0.0,
-      "private": 10.416666666666668
-     },
+     "attempt": 2,
+     "tests": 5,
+     "gradable": 3,
+     "graded": 0,
+     "first_test_minute": 42.4,
+     "end_minute": 115.7,
+     "formal": null,
+     "first": null,
+     "last": null,
      "at_60": 0.0,
-     "at_120": 10.833333333333332,
-     "at_180": 10.92,
-     "at_240": 10.92
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
     },
     {
      "model": "qwen3.8-max-0902",
