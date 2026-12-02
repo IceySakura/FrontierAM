@@ -47,7 +47,8 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = ROOT / 'tasks/hss-approximation/versions/v1'
+VERSION_NAME = os.environ.get('FRONTIERAM_HSS_VERSION', 'v1')
+VERSION = ROOT / 'tasks/hss-approximation/versions' / VERSION_NAME
 sys.path.insert(0, str(VERSION / 'generation'))
 from hss_core import ERROR_CAP, HSSFactors, expand_hss, log10_excess, make_matrix  # noqa: E402
 

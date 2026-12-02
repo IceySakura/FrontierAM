@@ -1184,6 +1184,7 @@ class HssApproximationV1(PublicInternetDev, OperatorTask):
              '--cgroup-parent', placement.cgroup_parent,
              '--case-limit', str(self.spec.get('case_limit_s', 30))],
             env={**os.environ, 'DOCKER_HOST': placement.docker_host,
+                 'FRONTIERAM_HSS_VERSION': self.VERSION.name,
                  'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1'},
             capture_output=True, text=True, timeout=self.grade_timeout)
         (out.parent / f'{out.name}-grader.log').write_text(done.stdout + done.stderr)
@@ -1224,6 +1225,12 @@ class HssApproximationV1(PublicInternetDev, OperatorTask):
                 'families': cand_agg['families'], 'anchors': {'weak': u, 'strong': w}}
 
 
+class HssApproximationV2(HssApproximationV1):
+    """hss-approximation v2: closes Fang 2026 explicit-greedy loophole in THEORY_PROBLEM, perturbs banded_inv so A^-1
+    is dense, isolates public/private seeds in data/{public,private}/seeds.json, and anchors on tuned r2 reference."""
+    VERSION = ROOT / 'tasks/hss-approximation/versions/v2'
+
+
 CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2, 'galaxy-gravity-v3': GalaxyGravityV3,
            'galaxy-gravity-v4': GalaxyGravityV4,
            'polarization-demosaicking': PolarizationDemosaicking, 'polarization-demosaicking-v2': PolarizationDemosaicking,
@@ -1241,6 +1248,7 @@ CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2
            'blackbox-cubature-theory-v2': BlackboxCubatureTheoryV2,
            'decentralized-sum-of-nonconvex-theory-v2': DecentralizedSumOfNonconvexTheoryV2,
            'hss-approximation-v1': HssApproximationV1,
+           'hss-approximation-v2': HssApproximationV2,
            'continuum-estimation': ContinuumEstimation, 'fluorescence-deconvolution': FluorescenceDeconvolution}
 
 

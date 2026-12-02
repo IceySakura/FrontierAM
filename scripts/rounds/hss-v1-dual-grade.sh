@@ -11,7 +11,12 @@ cd "$(dirname "$0")/../.."
 R=$PWD
 TAGS=${*:-sol62 opus}
 STORE=var/stores/store-v63
-TASK=hss-approximation-v1
+TASK=${TASK:-hss-approximation-v1}
+case $TASK in
+  hss-approximation-v1) PFX=hssv1trial; SUBDIR=v1-trial;;
+  hss-approximation-v2) PFX=hssv2trial; SUBDIR=v2-trial;;
+  *) echo "unknown TASK $TASK" >&2; exit 2;;
+esac
 RT=$R/.runtime-recal
 
 field() { python3 -c "import json,sys; print(json.loads(sys.stdin.read()).get('$1') or '')"; }
@@ -25,8 +30,8 @@ grade_one() {
     dsflash) model=deepseek-flash;;
     *) echo "unknown tag $tag" >&2; return 1;;
   esac
-  log=var/stores/store/reruns/hssv1trial-$tag-iterative-$n.log
-  out=tasks/hss-approximation/solutions/v1-trial/$model-iterative-$n
+  log=var/stores/store/reruns/$PFX-$tag-iterative-$n.log
+  out=tasks/hss-approximation/solutions/$SUBDIR/$model-iterative-$n
   until grep -q '"event": "develop_finished"' "$log" 2>/dev/null; do sleep 30; done
   line=$(grep '"event": "develop_finished"' "$log" | tail -1)
   sub=$(echo "$line" | field submission)

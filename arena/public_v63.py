@@ -84,6 +84,7 @@ PUBLIC = {
     'ihvp-sequence-v4': {'family': 'ihvp-sequence', 'store': STORE, 'env': {'FRONTIERAM_IHVP_DATA': 'public'}},
     'ihvp-sequence-v5': {'family': 'ihvp-sequence', 'store': STORE, 'env': {'FRONTIERAM_IHVP_DATA': 'public'}},
     'hss-approximation-v1': {'family': 'hss-approximation', 'store': STORE, 'env': {'FRONTIERAM_HSS_DATA': 'public'}},
+    'hss-approximation-v2': {'family': 'hss-approximation', 'store': STORE, 'env': {'FRONTIERAM_HSS_DATA': 'public'}},
 }
 SUITE_FAMILIES = ('conic', 'exponential')
 

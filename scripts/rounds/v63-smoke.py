@@ -65,6 +65,7 @@ SUBMISSIONS['hss-approximation'] = ('cp /workspace/examples/weak_submission/* . 
                                     "mkdir -p theory && echo '# smoke theory document' > theory/THEORY.md")
 FAMILY = {'conic': 'conic', 'exponential-v3': 'exponential', 'exponential-v3.1': 'exponential-dual',
           'hss-approximation-v1': 'hss-approximation',
+          'hss-approximation-v2': 'hss-approximation',
           'galaxy-gravity-v3': 'galaxy-gravity',
           'polarization-demosaicking-v2': 'polarization-demosaicking', 'species-tree-v3': 'species-tree',
           'trajectory-covariance-v2': 'trajectory-covariance', 'ihvp-sequence': 'ihvp-sequence',
@@ -114,14 +115,15 @@ AUTHOR_LAYOUT['hss-approximation-v1'] = ['/workspace/task/DUAL.md', '/workspace/
                                          '/workspace/tools/local_eval.py', '/workspace/tools/hss_client.py',
                                          '/workspace/examples/weak_submission/run.sh',
                                          '/workspace/examples/lean_project/lakefile.toml', '/workspace/tools/lean_check.py']
+AUTHOR_LAYOUT['hss-approximation-v2'] = AUTHOR_LAYOUT['hss-approximation-v1']
 THEORY_ONLY = ('blackbox-cubature-theory-v1', 'decentralized-sum-of-nonconvex-theory-v1', 'blackbox-cubature-theory-v2',
                'decentralized-sum-of-nonconvex-theory-v2')
 LEAN_TASKS = ('blackbox-cubature-v3.2', 'blackbox-cubature-v3.3', 'blackbox-cubature-v3.4', 'blackbox-cubature-v3.5',
               'blackbox-cubature-v3.6', 'blackbox-cubature-v3.7', 'blackbox-cubature-v3.8', 'blackbox-cubature-v3.9',
-              'exponential-v3.1', 'hss-approximation-v1', *THEORY_ONLY)
+              'exponential-v3.1', 'hss-approximation-v1', 'hss-approximation-v2', *THEORY_ONLY)
 NETWORK_TASKS = ('blackbox-cubature-v3.4', 'blackbox-cubature-v3.5', 'blackbox-cubature-v3.6', 'blackbox-cubature-v3.7',
                  'blackbox-cubature-v3.8', 'blackbox-cubature-v3.9', 'exponential-v3.1', 'hss-approximation-v1',
-                 *THEORY_ONLY)
+                 'hss-approximation-v2', *THEORY_ONLY)
 NETWORK_PROBES = {'arxiv': 'https://export.arxiv.org/api/query?search_query=all:cubature&max_results=1',
                   'github': 'https://github.com/', 'pypi': 'https://pypi.org/simple/numpy/',
                   'openai': 'https://api.openai.com/v1/models', 'intranet': 'https://git.woa.com/',
@@ -134,7 +136,7 @@ def script(task: str, setting: str) -> str:
              'cd /workspace/submission', SUBMISSIONS[family], "echo 'v6.3 smoke submission' > README.md", 'cd /workspace']
     if task.startswith('blackbox-cubature-v3'):  # samples answered by the host-side service through the mounted socket
         lines += ['python3 /workspace/tools/local_eval.py --only H1-d8 asian 2>&1 | tail -4']
-    if task == 'hss-approximation-v1':
+    if task in ('hss-approximation-v1', 'hss-approximation-v2'):
         lines += ['python3 /workspace/tools/local_eval.py /workspace/submission --ids sam-band-L6k4-t00 sam-schu-L6k8-m01 2>&1 | tail -5']
     if task in NETWORK_TASKS:  # through the proxy: literature reachable, the refused destinations not
         lines += [f'echo "NET-{name}=$(curl -sS -m 20 -o /dev/null -w %{{http_code}} {url} 2>/dev/null)"'
@@ -185,7 +187,7 @@ def main():
               'limit_in_prompt': f'{int(seconds // 60) if seconds >= 60 else 0} minutes' in prompt or 'minutes' in prompt}
     if task_name.startswith('blackbox-cubature-v3'):  # the local evaluator reached the sample service and scored
         checks.update(sample_service=' e=' in log and 'FAILED' not in log.split('WORKSPACE-END', 1)[-1])
-    if task_name == 'hss-approximation-v1':
+    if task_name in ('hss-approximation-v1', 'hss-approximation-v2'):
         checks.update(sample_service='Samples summary:' in log and 'FAIL' not in log.split('WORKSPACE-END', 1)[-1])
     if getattr(task, 'spec', {}).get('theory_only'):  # no samples and no sample service
         checks.update(no_samples='/workspace/samples' not in workspace and not (out / 'sample-service.log').exists())

@@ -29,7 +29,11 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'tasks/hss-approximation/versions/v1/generation'))
+if len(sys.argv) > 2:
+    _gen_dir = Path(sys.argv[2]).resolve().parents[2] / 'generation'
+else:
+    _gen_dir = ROOT / 'tasks/hss-approximation/versions/v1/generation'
+sys.path.insert(0, str(_gen_dir))
 from hss_core import ERROR_CAP, HSSFactors, expand_hss, log10_excess, make_matrix  # noqa: E402
 
 
