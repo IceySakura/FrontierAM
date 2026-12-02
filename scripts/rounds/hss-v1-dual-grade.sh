@@ -16,6 +16,7 @@ case $TASK in
   hss-approximation-v1) PFX=hssv1trial; TASK_DIR=hss-approximation; SUBDIR=v1-trial;;
   hss-approximation-v2) PFX=hssv2trial; TASK_DIR=hss-approximation; SUBDIR=v2-trial;;
   memory-convex-opt-v1) PFX=mcov1trial; TASK_DIR=memory-convex-opt; SUBDIR=v1-trial;;
+  galerkin-amg-v1) PFX=amgv1trial; TASK_DIR=galerkin-amg; SUBDIR=v1-trial;;
   *) echo "unknown TASK $TASK" >&2; exit 2;;
 esac
 RT=$R/.runtime-recal

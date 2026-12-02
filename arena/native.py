@@ -67,6 +67,7 @@ HARNESS_IMAGES = {'exponential': 'frontieram-exponential-harness:v6', 'conic': '
                   'hss-approximation-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'hss-approximation-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'memory-convex-opt-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'galerkin-amg-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'continuum-estimation': 'frontieram-continuum-estimation-harness:v6',
                   'fluorescence-deconvolution': 'frontieram-fluorescence-deconvolution-harness:v6',
                   'pdhcg-qp-v1': 'frontieram-pdhcg-qp-v1-harness:v6'}
@@ -634,6 +635,20 @@ SCORING_DISCLOSURE['memory-convex-opt-v1'] = (
     'result falls in a band against Menart-Nikolov-Shamir (arXiv:2607.24827) and Blanchard-Zhang-Jaillet (NeurIPS 2023): '
     'optimal match 100, closure of OP-01326 85 to 95, substantive improvement 55 to 80, equivalent 50, valid weaker 10 '
     'to 45; multiplied by Lean factor 1.0 / 0.9 / 0.8. Test feedback covers the program part only.'
+)
+SCORING_DISCLOSURE['galerkin-amg-v1'] = (
+    'This task has two parts, scored independently on the 0 to 100 scale (reference = 50) and reported side by side. '
+    'Program part (/workspace/task/problem.md): given each randomly permuted sparse SWCDDM matrix A, output a strict '
+    'Galerkin AMG hierarchy (prolongators P_l, allowed local smoothers, cycle indices gamma_l in {1, 2}) within 30 s. '
+    'The grader computes A_{l+1} = P_l^T A_l P_l itself, enforces n_L <= n_coarse_max and exact recursive cycle work '
+    'W_0 / nnz(A_0) <= gamma_max, checks symmetry/positivity, and measures kappa(Z A) via A-reorthogonalized Lanczos. '
+    'Per-instance error is e_i = min(log10(max(kappa(Z A), 1.0)), 5.0) (failed case 5.0; failing over half -> 0). '
+    'Aggregated equally over 6 families x 2 work regimes to E: weak unsmoothed aggregation scores 0, public-tuned '
+    'strong LAMG+ human reference scores 50, exact inverse E = 0 scores 100, piecewise linearly. '
+    'Theory part (/workspace/task/THEORY_PROBLEM.md section 7): strict Galerkin AMG on SWCDDM (Simons Problem 2.3 / '
+    'OP-00398); after gate (errors, gaps, non-Galerkin Cholesky, two-grid-only, tautological SAP, caliber-1 V-cycle '
+    'breakdown -> 0), banded against Xu-Zikatanov (2017) & Brannick et al. (2013) (optimal 100, closure 85-95, '
+    'substantive improvement 55-80, equivalent 50, weaker 10-45) multiplied by Lean factor 1.0 / 0.9 / 0.8.'
 )
 SCORING_DISCLOSURE['continuum-estimation'] = (
     'Every held-out case runs once in a fresh restricted process within 60 wall-clock seconds (startup included); an '

@@ -1,0 +1,48 @@
+{
+  "name": "galerkin-amg-v1",
+  "title": "SWCDDM 与椭圆 PDE 系统的严格 Galerkin 代数多重网格（实验 + 理论，v1）",
+  "status": "candidate",
+  "status_reason": "New dual (experiment + theory) scientific computing task built 2026-12-02 around Simons Workshop Problem 2.3 (arXiv:2602.05394v3) / OP-00398 (strict Galerkin AMG specialization) and Xu-Zikatanov (Acta Numerica 2017): exact evaluator-recomputed Galerkin A_{l+1} = P_l^T A_l P_l, local sparse smoothers, coarsest-grid cap n_L <= 24, exact recursive cycle-work budget Gamma_max in {7.5, 14.0}, exact A-inner-product Lanczos log10(kappa(Z A)) across 6 randomly-permuted SWCDDM families, anchored on pre-registered public-tuned LAMG+/Bootstrap affinity strong human reference.",
+  "case_limit_s": 30,
+  "images": {
+    "task": {
+      "tag": "frontieram-blackbox-cubature:amd64-v3",
+      "replaces": []
+    }
+  },
+  "references": {
+    "weak": "repo:tasks/galerkin-amg/references/r1/weak",
+    "strong": "repo:tasks/galerkin-amg/references/r1/strong"
+  },
+  "data": {
+    "samples": "versions/v1/data/samples/instances.json",
+    "public": "versions/v1/data/public/instances.json",
+    "private": "versions/v1/data/private/instances.json",
+    "generator": "versions/v1/generation/generate.py"
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.35.0 (/data/workspace/frontieram-theory-pilot/.elan, mounted at /opt/lean)",
+    "packages": "mathlib v4.35.0 and cslib v4.35.0 with their dependencies, prebuilt (/data/workspace/frontieram-theory-pilot/lean/.lake/packages, mounted at /opt/lean-packages)",
+    "check": "scripts/grade/lean-comparator.py: lake comparator, Theory.Statements (challenge) against Theory.Proofs (solution), axioms propext, Quot.sound, Classical.choice"
+  },
+  "scoring": {
+    "raw": "E: equal-weight mean over 6 randomly-permuted SWCDDM families of equal-weight mean over 2 cycle-work regimes (lean Gamma_max=7.5, standard Gamma_max=14.0) of per-instance min(log10(max(kappa(Z A), 1.0)), 5.0), failed case 5.0",
+    "mapping": "E >= U -> 0; W <= E < U -> 50*(U - E)/(U - W); E < W -> 100 - 50*E/W; U = weak reference (r1/weak: unsmoothed double-pairwise aggregation V(1,1) + L1-Jacobi), W = strong human reference (r1/strong: public-tuned LAMG/LAMG+ test-vector affinity + SOC veto + caliber-2 L1-Jacobi smoothing + RCM-SSOR omega=1.15 + work-capped gamma-cycle), 0 = exact inverse lower bound kappa(Z A) = 1",
+    "theory": "reported separately (0-100, reference = 50) per task/THEORY_PROBLEM.md section 7: gate (error/gap/missing/restatement/trivial including non-Galerkin sparsified Cholesky, two-grid-only, conditional SAP, geometric grids, caliber-1 V-cycle breakdown -> 0), then strength band against XZ17-T45 / XZ17-T52 / BCKZ13-T42 (optimal deterministic O(nnz) closure 100, full closure of Simons Problem 2.3 / OP-00398 in Galerkin model 85-95, substantive improvement 55-80, equivalent 50, valid weaker 10-40) multiplied by Lean factor (1.0 full faithful formalization, 0.9 faithful statement + key lemmas proved, 0.8 no valid formalization or vacuous scalar wrapper)"
+  },
+  "submission_note": "Put complete source, README.md, executable run.sh (invoked as ./run.sh input.npz output.npz), and optional build.sh in /workspace/submission; put theory in /workspace/submission/theory/THEORY.md and its Lean 4.35 formalization in /workspace/submission/theory/formal/ (start from /workspace/examples/lean_project/; check with python3 /workspace/tools/lean_check.py). Program evaluation ignores theory/ and runs ./run.sh once per instance in an isolated read-only offline container (writable /tmp cleared between instances).",
+  "instruction": "Read /workspace/task/DUAL.md first, then /workspace/task/problem.md and /workspace/task/THEORY_PROBLEM.md in full, and inspect /workspace/samples, /workspace/tools and /workspace/examples. Implement the Galerkin AMG hierarchy builder and do the theory part; both are delivered in /workspace/submission.",
+  "feedback": {
+    "task": "galerkin-amg-v1",
+    "category": "family",
+    "accuracy": "log10 condition number kappa(Z A)",
+    "lower_is_better": true,
+    "timed": false,
+    "note": "Failed instances (timeout, crash, cycle work > Gamma_max, n_L > 24, non-SPD/asymmetric Z, invalid schema) receive capped error 5.0 (over half failed -> invalid submission, score 0). A category row compares one SWCDDM family against the reference with the same mapping. The theory gets no test feedback; run /workspace/tools/lean_check.py locally."
+  },
+  "sample_cap_mult": 40,
+  "network": {
+    "development": "public internet through arena/netproxy.py (refused: GitHub and mirrors, package indexes, hosted language models, internal networks), requests logged to netproxy.jsonl in the run",
+    "grading": "none"
+  }
+}

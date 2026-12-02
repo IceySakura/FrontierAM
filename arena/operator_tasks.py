@@ -1353,6 +1353,98 @@ class MemoryConvexOptV1(PublicInternetDev, OperatorTask):
                 'families': cand_agg['families'], 'anchors': {'weak': u, 'strong': w}}
 
 
+class GalerkinAmgV1(PublicInternetDev, OperatorTask):
+    """Strict Galerkin Algebraic Multigrid for SWCDDM & elliptic PDEs (Simons Problem 2.3 / OP-00398).
+    Driver arena/operator_drivers/galerkin_amg.py computes exact Galerkin A_{l+1} = P_l^T A_l P_l, enforces
+    recursive cycle work budget <= gamma_max and n_L <= n_coarse_max, and measures kappa(Z A) via Lanczos."""
+    VERSION = ROOT / 'tasks/galerkin-amg/versions/v1'
+    dev_memory = 8 * GIB + GIB // 2
+    dev_container_memory = 8 * GIB
+    grade_memory = 4 * GIB + GIB // 2
+    grade_timeout = 3 * 3600
+
+    def data_set(self) -> str:
+        return 'public' if os.environ.get('FRONTIERAM_AMG_DATA') == 'public' else 'private'
+
+    def cases(self) -> list[dict]:
+        return json.loads((self.VERSION / 'data' / self.data_set() / 'instances.json').read_text())['instances']
+
+    def suite(self, runtime=None) -> list[dict]:
+        limit = self.spec.get('case_limit_s', 30)
+        return [{'id': c['id'], 'group': c['family'], 'time_limit_seconds': limit} for c in self.cases()]
+
+    def dev_service(self, output: Path):
+        proxy, stop_proxy = proxy_service(output)
+        return [*lean_mounts(self.VERSION), *proxy], stop_proxy
+
+    async def grade(self, runtime, placement, output, case_ids=None):
+        source = output / 'source'
+        if (source / PAIR).exists():
+            parts = {which: self.run_grader(source / which, output / which, placement, case_ids)
+                     for which in ('weak', 'strong')}
+            return {'exit_status': 'finished', 'kind': 'reference_pair', 'parts': parts}
+        return {'exit_status': 'finished', 'kind': 'candidate',
+                'parts': {'candidate': self.run_grader(source, output / 'candidate', placement, case_ids)}}
+
+    def run_grader(self, source, out, placement, case_ids=None):
+        out.parent.mkdir(parents=True, exist_ok=True)
+        instances = self.cases()
+        if case_ids:
+            wanted = set(case_ids)
+            instances = [c for c in instances if c['id'] in wanted]
+            if len(instances) != len(wanted):
+                raise ValueError('case_ids name instances outside the data set')
+        listing = out.parent / f'{out.name}-cases.json'
+        listing.write_text(json.dumps(instances) + '\n')
+        listing.chmod(0o600)
+        driver = ROOT / 'arena/operator_drivers/galerkin_amg.py'
+        done = subprocess.run(
+            [str(GRADER_PYTHON), '-B', str(driver), str(listing), str(source), str(out),
+             '--image', self.lock()['image']['id'], '--cpuset', placement.cpuset,
+             '--cgroup-parent', placement.cgroup_parent,
+             '--case-limit', str(self.spec.get('case_limit_s', 30))],
+            env={**os.environ, 'DOCKER_HOST': placement.docker_host,
+                 'FRONTIERAM_AMG_VERSION': self.VERSION.name,
+                 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1'},
+            capture_output=True, text=True, timeout=self.grade_timeout)
+        (out.parent / f'{out.name}-grader.log').write_text(done.stdout + done.stderr)
+        summary = json.loads((out / 'summary.json').read_text()) if (out / 'summary.json').exists() else {}
+        reason = summary.get('reason') or (done.stderr.strip().splitlines()[-1] if done.returncode and done.stderr.strip() else None)
+        return {'status': summary.get('status', 'infrastructure_failure'), 'raw_error': summary.get('raw_error'),
+                'reason': reason, 'package_score': None, 'cases': summary.get('cases'),
+                'failures': summary.get('failures'), 'max_wall_s': summary.get('max_wall_s'),
+                'families': summary.get('families'), 'rows': summary.get('rows', []), 'data': self.data_set()}
+
+    def baseline_ok(self, metrics):
+        parts = metrics['parts']
+        weak, strong = parts.get('weak', {}), parts.get('strong', {})
+        if not weak.get('status') == strong.get('status') == 'ok':
+            return False, f'reference pair not valid: weak={weak.get("status")} strong={strong.get("status")}'
+        u, w = weak.get('raw_error'), strong.get('raw_error')
+        ok = _finite(u) and _finite(w) and 0 < w < u
+        return ok, f'weak U={u:.4f}, strong W={w:.4f} (require 0 < W < U)' if _finite(u) and _finite(w) else 'non-finite anchors'
+
+    def score(self, runtime, metrics, baseline):
+        from .operator_drivers.galerkin_amg import aggregate, score_100 as amg_score
+
+        part = metrics['parts'].get('candidate') or {}
+        status = part.get('status')
+        if status == 'infrastructure_failure' or status is None:
+            return {'status': 'unmeasured', 'score': None, 'reason': part.get('reason')}
+        if status != 'ok':
+            return {'status': 'submission_failure', 'score': 0.0, 'reason': part.get('reason')}
+        if baseline is None:
+            return {'status': 'ok', 'raw_error': part.get('raw_error'), 'score': None}
+        anchors = baseline['metrics']['parts']
+        ids = {row['id'] for row in part['rows']}
+        weak_agg = aggregate([r for r in anchors['weak']['rows'] if r['id'] in ids])
+        strong_agg = aggregate([r for r in anchors['strong']['rows'] if r['id'] in ids])
+        cand_agg = aggregate(part['rows'])
+        u, w, e = weak_agg['raw_error'], strong_agg['raw_error'], cand_agg['raw_error']
+        return {'status': 'ok', 'raw_error': e, 'score': amg_score(e, u, w),
+                'families': cand_agg['families'], 'anchors': {'weak': u, 'strong': w}}
+
+
 CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2, 'galaxy-gravity-v3': GalaxyGravityV3,
            'galaxy-gravity-v4': GalaxyGravityV4,
            'polarization-demosaicking': PolarizationDemosaicking, 'polarization-demosaicking-v2': PolarizationDemosaicking,
@@ -1372,6 +1464,7 @@ CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2
            'hss-approximation-v1': HssApproximationV1,
            'hss-approximation-v2': HssApproximationV2,
            'memory-convex-opt-v1': MemoryConvexOptV1,
+           'galerkin-amg-v1': GalerkinAmgV1,
            'continuum-estimation': ContinuumEstimation, 'fluorescence-deconvolution': FluorescenceDeconvolution}
 
 

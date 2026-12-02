@@ -86,6 +86,7 @@ PUBLIC = {
     'hss-approximation-v1': {'family': 'hss-approximation', 'store': STORE, 'env': {'FRONTIERAM_HSS_DATA': 'public'}},
     'hss-approximation-v2': {'family': 'hss-approximation', 'store': STORE, 'env': {'FRONTIERAM_HSS_DATA': 'public'}},
     'memory-convex-opt-v1': {'family': 'memory-convex-opt', 'store': STORE, 'env': {'FRONTIERAM_MCO_DATA': 'public'}},
+    'galerkin-amg-v1': {'family': 'galerkin-amg', 'store': STORE, 'env': {'FRONTIERAM_AMG_DATA': 'public'}},
 }
 SUITE_FAMILIES = ('conic', 'exponential')
 
@@ -347,6 +348,17 @@ def _mco(out: Path) -> list[dict]:
     return rows
 
 
+def _amg(out: Path) -> list[dict]:
+    rows = []
+    for r in read_json(out / 'summary.json').get('rows', []):
+        reason = str(r.get('reason') or '')
+        status = ('passed' if r.get('ok') else 'timeout' if 'timeout' in reason else
+                  'crash' if 'exit ' in reason else 'wrong')
+        rows.append({'id': r['id'], 'category': r['family'], 'regime': r['regime'], 'status': status,
+                     'accuracy': float(r.get('log10_kappa', 5.0)), 'seconds': r.get('wall_s')})
+    return rows
+
+
 def _rows(task, store: Store, record: dict, partial: dict, which: str = 'candidate') -> list[dict]:
     if family(task.name) == 'conic':
         return _conic(store, record, partial)
@@ -355,7 +367,7 @@ def _rows(task, store: Store, record: dict, partial: dict, which: str = 'candida
         return []
     return {'galaxy-gravity': _galaxy, 'polarization-demosaicking': _polarization, 'species-tree': _species,
             'ihvp-sequence': _ihvp, 'blackbox-cubature': _cubature, 'hss-approximation': _hss,
-            'memory-convex-opt': _mco,
+            'memory-convex-opt': _mco, 'galerkin-amg': _amg,
             'continuum-estimation': _continuum, 'fluorescence-deconvolution': _fluorescence, 'pdhcg-qp': _pdhcg,
             }.get(family(task.name), lambda o: _trajectory(task, o))(out)
 
@@ -363,7 +375,7 @@ def _rows(task, store: Store, record: dict, partial: dict, which: str = 'candida
 # Raw metrics and the final mapping -----------------------------------------------------------------------------
 def raw_error(task: str, rows: list[dict]) -> float | None:
     """The task's own aggregate over the given rows; None if a failure makes the formal submission invalid."""
-    if task.startswith(('hss-approximation', 'memory-convex-opt')):
+    if task.startswith(('hss-approximation', 'memory-convex-opt', 'galerkin-amg')):
         if sum(1 for r in rows if r['status'] != 'passed') > len(rows) // 2:
             return None
         by_fr: dict[str, dict[str, list[float]]] = {}
@@ -532,7 +544,7 @@ def public_scope(task, store: Store, job: str) -> bool:
     if fam == 'continuum-estimation':  # feedback: the 15 held-out cases (since 2026-11-26); public: the 8 examples
         summary = grade / 'candidate/summary.json'
         return read_json(summary).get('partition') in ('feedback', 'public') if summary.exists() else True
-    if fam in ('blackbox-cubature', 'hss-approximation', 'memory-convex-opt'):
+    if fam in ('blackbox-cubature', 'hss-approximation', 'memory-convex-opt', 'galerkin-amg'):
         part = read_json(grade / 'metrics.json')['parts'].get('candidate', {}) if (grade / 'metrics.json').exists() else {}
         return part.get('data', 'public') == 'public'
     if fam == 'galaxy-gravity':

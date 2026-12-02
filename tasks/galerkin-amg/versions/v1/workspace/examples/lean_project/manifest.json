@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "id": "R0",
+      "claim": "THEORY.md, example entry (replace): x^2 >= 0",
+      "lean": ["GalerkinAMG.energy_nonneg_example"],
+      "status": "proved",
+      "kind": "lemma",
+      "comparison": {
+        "reference": "XZ17-T52",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "example only"},
+          "B": {"rating": "worse", "reason": "example only: no multilevel Galerkin AMG bound"},
+          "C": {"rating": "equal", "reason": "example only"}
+        },
+        "human": ["Xu & Zikatanov, Acta Numerica 26 (2017), Theorem 5.2"]
+      },
+      "coordinates": {
+        "matrix_class": "c-polynomially bounded SWCDDM matrices M in R^(n x n)",
+        "galerkin_model": "exact variational Galerkin A_{l+1} = P_l^T A_l P_l",
+        "smoother_class": "local sparse relaxation (Jacobi / L1-Jacobi / SSOR / O(1)-deg polynomial)",
+        "coarsest_size": "n_L = O(1)",
+        "setup_complexity": "explicit setup time T_setup(M)",
+        "apply_complexity": "explicit cycle work W_0(M)",
+        "spectral_bound": "explicit spectral equivalence constants a <= b or kappa(Z M)",
+        "hypotheses": "published results used as explicit hypotheses, with sources (none)"
+      }
+    }
+  ]
+}

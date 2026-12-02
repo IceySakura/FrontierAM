@@ -1,0 +1,1818 @@
+{
+ "elapsed_s": 301.7,
+ "n_instances": 36,
+ "U_36": 1.6027005543086557,
+ "W_36": 0.6555984395688981,
+ "winner": "LAMG_cal2std_w115_t10",
+ "winner_cfg": {
+  "name": "LAMG_cal2std_w115_t10",
+  "family": "lamg",
+  "K": 4,
+  "tau_soc": 0.1,
+  "max_agg": 4,
+  "cal_mode": "cal2_std",
+  "omega_p": 0.75,
+  "smoother": "ssor",
+  "omega": 1.15,
+  "rcm": true,
+  "sched": "gamma_then_sweep",
+  "elim_deg": 0
+ },
+ "results": [
+  {
+   "name": "Weak_UA_L1Jac",
+   "cfg": {
+    "name": "Weak_UA_L1Jac",
+    "family": "weak"
+   },
+   "E_36": 1.6027005543086557,
+   "E_pub24": 1.6122701478409363,
+   "E_sam12": 1.5835613672440942,
+   "E_lean": 1.4900306492002002,
+   "E_std": 1.7153704594171109,
+   "fails": 0,
+   "max_solve_s": 0.103,
+   "max_eval_s": 0.107,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 1.3799990593003129,
+     "regimes": {
+      "lean": 1.3707255392536635,
+      "standard": 1.3892725793469622
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 1.3912590933181632,
+     "regimes": {
+      "lean": 1.3934002159374315,
+      "standard": 1.389117970698895
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 1.0577430764053821,
+     "regimes": {
+      "lean": 0.9165827021135677,
+      "standard": 1.1989034506971965
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 1.9847226399831799,
+     "regimes": {
+      "lean": 1.8120736310399657,
+      "standard": 2.1573716489263943
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 1.6140409235692998,
+     "regimes": {
+      "lean": 1.5514293247384359,
+      "standard": 1.676652522400164
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 2.188438533275596,
+     "regimes": {
+      "lean": 1.8959724821181378,
+      "standard": 2.480904584433054
+     }
+    }
+   }
+  },
+  {
+   "name": "LAMG_cal2std_w115_t10",
+   "cfg": {
+    "name": "LAMG_cal2std_w115_t10",
+    "family": "lamg",
+    "K": 4,
+    "tau_soc": 0.1,
+    "max_agg": 4,
+    "cal_mode": "cal2_std",
+    "omega_p": 0.75,
+    "smoother": "ssor",
+    "omega": 1.15,
+    "rcm": true,
+    "sched": "gamma_then_sweep",
+    "elim_deg": 0
+   },
+   "E_36": 0.6555984395688981,
+   "E_pub24": 0.6700454363730279,
+   "E_sam12": 0.6267044459606383,
+   "E_lean": 0.7640905921448184,
+   "E_std": 0.5471062869929777,
+   "fails": 0,
+   "max_solve_s": 0.366,
+   "max_eval_s": 2.739,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.5735165513354213,
+     "regimes": {
+      "lean": 0.6753237170545711,
+      "standard": 0.4717093856162717
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.6296468657172748,
+     "regimes": {
+      "lean": 0.7274097206661555,
+      "standard": 0.5318840107683941
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.5222696858073944,
+     "regimes": {
+      "lean": 0.6120458650070968,
+      "standard": 0.4324935066076921
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 0.7169588439914256,
+     "regimes": {
+      "lean": 0.9041421414007509,
+      "standard": 0.5297755465821002
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.6858565962845606,
+     "regimes": {
+      "lean": 0.8204211094450254,
+      "standard": 0.5512920831240957
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 0.8053420942773116,
+     "regimes": {
+      "lean": 0.845200999295311,
+      "standard": 0.7654831892593122
+     }
+    }
+   }
+  },
+  {
+   "name": "LAMG_cal2std_w100_t10",
+   "cfg": {
+    "name": "LAMG_cal2std_w100_t10",
+    "family": "lamg",
+    "K": 4,
+    "tau_soc": 0.1,
+    "max_agg": 4,
+    "cal_mode": "cal2_std",
+    "omega_p": 0.75,
+    "smoother": "ssor",
+    "omega": 1.0,
+    "rcm": true,
+    "sched": "gamma_then_sweep",
+    "elim_deg": 0
+   },
+   "E_36": 0.6594176025113628,
+   "E_pub24": 0.6709872312589075,
+   "E_sam12": 0.6362783450162733,
+   "E_lean": 0.7683853542381396,
+   "E_std": 0.550449850784586,
+   "fails": 0,
+   "max_solve_s": 0.374,
+   "max_eval_s": 2.096,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.5802397539389492,
+     "regimes": {
+      "lean": 0.6794067408140622,
+      "standard": 0.48107276706383634
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.6464074972292858,
+     "regimes": {
+      "lean": 0.7456391994341255,
+      "standard": 0.5471757950244461
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.5340170184198522,
+     "regimes": {
+      "lean": 0.6240624977163155,
+      "standard": 0.4439715391233889
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 0.7221139744659526,
+     "regimes": {
+      "lean": 0.9022433715809922,
+      "standard": 0.5419845773509131
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.6853510061099702,
+     "regimes": {
+      "lean": 0.8202830836130567,
+      "standard": 0.5504189286068838
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 0.7883763649041668,
+     "regimes": {
+      "lean": 0.8386772322702857,
+      "standard": 0.738075497538048
+     }
+    }
+   }
+  },
+  {
+   "name": "LAMG_cal2std_w125_t10",
+   "cfg": {
+    "name": "LAMG_cal2std_w125_t10",
+    "family": "lamg",
+    "K": 4,
+    "tau_soc": 0.1,
+    "max_agg": 4,
+    "cal_mode": "cal2_std",
+    "omega_p": 0.75,
+    "smoother": "ssor",
+    "omega": 1.25,
+    "rcm": true,
+    "sched": "gamma_then_sweep",
+    "elim_deg": 0
+   },
+   "E_36": 0.6638053421692688,
+   "E_pub24": 0.6800529334991253,
+   "E_sam12": 0.6313101595095558,
+   "E_lean": 0.7708897613364357,
+   "E_std": 0.5567209230021019,
+   "fails": 0,
+   "max_solve_s": 0.296,
+   "max_eval_s": 2.734,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.5785352482234769,
+     "regimes": {
+      "lean": 0.6823693542961581,
+      "standard": 0.4747011421507956
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.6305086593516209,
+     "regimes": {
+      "lean": 0.7246619623363841,
+      "standard": 0.5363553563668577
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.523176746754188,
+     "regimes": {
+      "lean": 0.6123891071350518,
+      "standard": 0.43396438637332424
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 0.7206659404017217,
+     "regimes": {
+      "lean": 0.9102188824900589,
+      "standard": 0.5311129983133847
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.6968178886284517,
+     "regimes": {
+      "lean": 0.8309010598975638,
+      "standard": 0.5627347173593398
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 0.8331275696561533,
+     "regimes": {
+      "lean": 0.8647982018633975,
+      "standard": 0.8014569374489091
+     }
+    }
+   }
+  },
+  {
+   "name": "SA_t08_rcmssor115_g",
+   "cfg": {
+    "name": "SA_t08_rcmssor115_g",
+    "family": "sa",
+    "theta": 0.08,
+    "omega_p": 0.85,
+    "smoother": "ssor",
+    "omega": 1.15,
+    "sched": "gamma_then_sweep"
+   },
+   "E_36": 0.6825166523462683,
+   "E_pub24": 0.6835270904364049,
+   "E_sam12": 0.6804957761659954,
+   "E_lean": 0.7257544901802525,
+   "E_std": 0.6392788145122844,
+   "fails": 0,
+   "max_solve_s": 0.193,
+   "max_eval_s": 6.843,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.4341199095467385,
+     "regimes": {
+      "lean": 0.5001139918247751,
+      "standard": 0.36812582726870186
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.43630326890410637,
+     "regimes": {
+      "lean": 0.48905950530465897,
+      "standard": 0.38354703250355376
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.49773210225503994,
+     "regimes": {
+      "lean": 0.45757903428168395,
+      "standard": 0.5378851702283959
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 0.7946930247594806,
+     "regimes": {
+      "lean": 0.821942573562251,
+      "standard": 0.7674434759567101
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.7041144386283709,
+     "regimes": {
+      "lean": 0.790103193442251,
+      "standard": 0.6181256838144908
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 1.2281371699838746,
+     "regimes": {
+      "lean": 1.2957286426658954,
+      "standard": 1.1605456973018538
+     }
+    }
+   }
+  },
+  {
+   "name": "LAMG_cal2all_w115_t15",
+   "cfg": {
+    "name": "LAMG_cal2all_w115_t15",
+    "family": "lamg",
+    "K": 4,
+    "tau_soc": 0.15,
+    "max_agg": 4,
+    "cal_mode": "cal2_all",
+    "omega_p": 0.8,
+    "smoother": "ssor",
+    "omega": 1.15,
+    "rcm": true,
+    "sched": "gamma_then_sweep",
+    "elim_deg": 0
+   },
+   "E_36": 0.6927941507705483,
+   "E_pub24": 0.6994745252182192,
+   "E_sam12": 0.6794334018752065,
+   "E_lean": 0.858571562395599,
+   "E_std": 0.5270167391454978,
+   "fails": 0,
+   "max_solve_s": 0.391,
+   "max_eval_s": 1.682,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.5055456151756131,
+     "regimes": {
+      "lean": 0.5838286104489202,
+      "standard": 0.427262619902306
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.7034094329289815,
+     "regimes": {
+      "lean": 0.8974039116840311,
+      "standard": 0.5094149541739318
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.5286364550715987,
+     "regimes": {
+      "lean": 0.6156054303369393,
+      "standard": 0.44166747980625826
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 0.8718389788423513,
+     "regimes": {
+      "lean": 1.2420873998291704,
+      "standard": 0.5015905578555323
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.7465293907504966,
+     "regimes": {
+      "lean": 0.9585879252710267,
+      "standard": 0.5344708562299666
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 0.8008050318542489,
+     "regimes": {
+      "lean": 0.8539160968035057,
+      "standard": 0.7476939669049921
+     }
+    }
+   }
+  },
+  {
+   "name": "LAMG_cal2all_w115_t05",
+   "cfg": {
+    "name": "LAMG_cal2all_w115_t05",
+    "family": "lamg",
+    "K": 4,
+    "tau_soc": 0.05,
+    "max_agg": 4,
+    "cal_mode": "cal2_all",
+    "omega_p": 0.8,
+    "smoother": "ssor",
+    "omega": 1.15,
+    "rcm": true,
+    "sched": "gamma_then_sweep",
+    "elim_deg": 0
+   },
+   "E_36": 0.7012429581330025,
+   "E_pub24": 0.7166741830447098,
+   "E_sam12": 0.6703805083095884,
+   "E_lean": 0.8645036161506113,
+   "E_std": 0.5379823001153939,
+   "fails": 0,
+   "max_solve_s": 0.374,
+   "max_eval_s": 2.846,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.5416407672407381,
+     "regimes": {
+      "lean": 0.6358178650090028,
+      "standard": 0.44746366947247324
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.7341425556834492,
+     "regimes": {
+      "lean": 0.9334245291477217,
+      "standard": 0.5348605822191768
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.5271693600015517,
+     "regimes": {
+      "lean": 0.6282450818813129,
+      "standard": 0.4260936381217904
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 0.870759687374996,
+     "regimes": {
+      "lean": 1.2420873998291704,
+      "standard": 0.4994319749208216
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.7420926107083081,
+     "regimes": {
+      "lean": 0.9427819468054496,
+      "standard": 0.5414032746111667
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 0.7916527677889724,
+     "regimes": {
+      "lean": 0.8046648742310101,
+      "standard": 0.7786406613469349
+     }
+    }
+   }
+  },
+  {
+   "name": "LAMG_cal2all_w115_t10",
+   "cfg": {
+    "name": "LAMG_cal2all_w115_t10",
+    "family": "lamg",
+    "K": 4,
+    "tau_soc": 0.1,
+    "max_agg": 4,
+    "cal_mode": "cal2_all",
+    "omega_p": 0.75,
+    "smoother": "ssor",
+    "omega": 1.15,
+    "rcm": true,
+    "sched": "gamma_then_sweep",
+    "elim_deg": 0
+   },
+   "E_36": 0.7113279407081031,
+   "E_pub24": 0.7246997236176194,
+   "E_sam12": 0.6845843748890705,
+   "E_lean": 0.8755495944232287,
+   "E_std": 0.5471062869929777,
+   "fails": 0,
+   "max_solve_s": 0.348,
+   "max_eval_s": 2.818,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.5734053318849883,
+     "regimes": {
+      "lean": 0.675101278153705,
+      "standard": 0.4717093856162717
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.7507654118665748,
+     "regimes": {
+      "lean": 0.9696468129647554,
+      "standard": 0.5318840107683941
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.5222696858073944,
+     "regimes": {
+      "lean": 0.6120458650070968,
+      "standard": 0.4324935066076921
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 0.8859314732056354,
+     "regimes": {
+      "lean": 1.2420873998291704,
+      "standard": 0.5297755465821002
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.7302536472067143,
+     "regimes": {
+      "lean": 0.9092152112893329,
+      "standard": 0.5512920831240957
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 0.8053420942773116,
+     "regimes": {
+      "lean": 0.845200999295311,
+      "standard": 0.7654831892593122
+     }
+    }
+   }
+  },
+  {
+   "name": "LAMG_cal3all_agg3_w115",
+   "cfg": {
+    "name": "LAMG_cal3all_agg3_w115",
+    "family": "lamg",
+    "K": 6,
+    "tau_soc": 0.08,
+    "max_agg": 3,
+    "cal_mode": "cal3_all_std",
+    "omega_p": 0.85,
+    "smoother": "ssor",
+    "omega": 1.15,
+    "rcm": true,
+    "sched": "gamma_then_sweep",
+    "elim_deg": 0
+   },
+   "E_36": 0.7142196807122382,
+   "E_pub24": 0.7549283670171357,
+   "E_sam12": 0.6328023081024432,
+   "E_lean": 0.8812837613213417,
+   "E_std": 0.5471556001031349,
+   "fails": 0,
+   "max_solve_s": 0.545,
+   "max_eval_s": 1.728,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.49902920512694315,
+     "regimes": {
+      "lean": 0.6558950702322508,
+      "standard": 0.34216334002163545
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.6130403805522999,
+     "regimes": {
+      "lean": 0.8395003822797852,
+      "standard": 0.38658037882481455
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.49975959064890163,
+     "regimes": {
+      "lean": 0.5831613522239247,
+      "standard": 0.4163578290738786
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 0.8000909586755804,
+     "regimes": {
+      "lean": 1.2151264423650565,
+      "standard": 0.38505547498610443
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.6976480427297864,
+     "regimes": {
+      "lean": 0.8737497804764484,
+      "standard": 0.5215463049831244
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 1.175749906539918,
+     "regimes": {
+      "lean": 1.120269540350584,
+      "standard": 1.2312302727292521
+     }
+    }
+   }
+  },
+  {
+   "name": "SA_t08_rcmssor_g",
+   "cfg": {
+    "name": "SA_t08_rcmssor_g",
+    "family": "sa",
+    "theta": 0.08,
+    "omega_p": 0.75,
+    "smoother": "ssor",
+    "omega": 1.0,
+    "sched": "gamma_then_sweep"
+   },
+   "E_36": 0.7249051882669596,
+   "E_pub24": 0.719998939964564,
+   "E_sam12": 0.7347176848717508,
+   "E_lean": 0.7534910450430669,
+   "E_std": 0.6963193314908525,
+   "fails": 0,
+   "max_solve_s": 0.178,
+   "max_eval_s": 5.292,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.5014364214451354,
+     "regimes": {
+      "lean": 0.5617355782143377,
+      "standard": 0.44113726467593306
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.498936145128381,
+     "regimes": {
+      "lean": 0.5310913509433849,
+      "standard": 0.4667809393133772
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.524529958898787,
+     "regimes": {
+      "lean": 0.48080365344200143,
+      "standard": 0.5682562643555724
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 0.8181729243211099,
+     "regimes": {
+      "lean": 0.8372389588317736,
+      "standard": 0.7991068898104462
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.7953259466621228,
+     "regimes": {
+      "lean": 0.8316447222746152,
+      "standard": 0.7590071710496303
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 1.2110297331462219,
+     "regimes": {
+      "lean": 1.2784320065522883,
+      "standard": 1.1436274597401554
+     }
+    }
+   }
+  },
+  {
+   "name": "SA_t15_rcmssor115_g",
+   "cfg": {
+    "name": "SA_t15_rcmssor115_g",
+    "family": "sa",
+    "theta": 0.15,
+    "omega_p": 0.75,
+    "smoother": "ssor",
+    "omega": 1.15,
+    "sched": "gamma_then_sweep"
+   },
+   "E_36": 0.7448158745736073,
+   "E_pub24": 0.7084844527242294,
+   "E_sam12": 0.8174787182723632,
+   "E_lean": 0.7703511459260336,
+   "E_std": 0.7192806032211809,
+   "fails": 0,
+   "max_solve_s": 0.472,
+   "max_eval_s": 4.783,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.48965242750414817,
+     "regimes": {
+      "lean": 0.5314461992433619,
+      "standard": 0.4478586557649344
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.4575137859888246,
+     "regimes": {
+      "lean": 0.5112241030599535,
+      "standard": 0.4038034689176957
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.5908002527526471,
+     "regimes": {
+      "lean": 0.5696933610405402,
+      "standard": 0.611907144464754
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 0.9353497719837063,
+     "regimes": {
+      "lean": 1.1237302006864898,
+      "standard": 0.7469693432809227
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.7611673960348784,
+     "regimes": {
+      "lean": 0.8926979569776194,
+      "standard": 0.6296368350921374
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 1.234411613177439,
+     "regimes": {
+      "lean": 0.9933150545482362,
+      "standard": 1.4755081718066416
+     }
+    }
+   }
+  },
+  {
+   "name": "LAMG_cal3std_w115_t10",
+   "cfg": {
+    "name": "LAMG_cal3std_w115_t10",
+    "family": "lamg",
+    "K": 4,
+    "tau_soc": 0.1,
+    "max_agg": 4,
+    "cal_mode": "cal3_std",
+    "omega_p": 0.8,
+    "smoother": "ssor",
+    "omega": 1.15,
+    "rcm": true,
+    "sched": "gamma_then_sweep",
+    "elim_deg": 0
+   },
+   "E_36": 0.7625414361033706,
+   "E_pub24": 0.77154458605201,
+   "E_sam12": 0.7445351362060917,
+   "E_lean": 0.7582225000805661,
+   "E_std": 0.7668603721261752,
+   "fails": 0,
+   "max_solve_s": 0.561,
+   "max_eval_s": 4.566,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.5317557098787373,
+     "regimes": {
+      "lean": 0.6561953965160553,
+      "standard": 0.40731602324141924
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.579616224835635,
+     "regimes": {
+      "lean": 0.7085325665532443,
+      "standard": 0.4506998831180257
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.5306339323837341,
+     "regimes": {
+      "lean": 0.6271301188037895,
+      "standard": 0.43413774596367877
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 0.6654896676771724,
+     "regimes": {
+      "lean": 0.912807574992485,
+      "standard": 0.41817176036186
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.7056914000378681,
+     "regimes": {
+      "lean": 0.7994683443225116,
+      "standard": 0.6119144557532247
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 1.562061681807077,
+     "regimes": {
+      "lean": 0.845200999295311,
+      "standard": 2.2789223643188428
+     }
+    }
+   }
+  },
+  {
+   "name": "LAMG_cal3all_cgs_w115",
+   "cfg": {
+    "name": "LAMG_cal3all_cgs_w115",
+    "family": "lamg",
+    "K": 6,
+    "tau_soc": 0.08,
+    "max_agg": 4,
+    "cal_mode": "cal3_all_std",
+    "omega_p": 0.85,
+    "smoother": "ssor",
+    "omega": 1.15,
+    "rcm": true,
+    "sched": "coarse_gamma_sweep_lv0",
+    "elim_deg": 0
+   },
+   "E_36": 0.7780320860458524,
+   "E_pub24": 0.7908842554097237,
+   "E_sam12": 0.7523277473181098,
+   "E_lean": 0.8217865494205027,
+   "E_std": 0.7342776226712022,
+   "fails": 0,
+   "max_solve_s": 0.603,
+   "max_eval_s": 4.663,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.4625241047383646,
+     "regimes": {
+      "lean": 0.5592927898070607,
+      "standard": 0.36575541966966846
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.6663900301077208,
+     "regimes": {
+      "lean": 0.8966066812816825,
+      "standard": 0.436173378933759
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.49196897115136684,
+     "regimes": {
+      "lean": 0.5847406087670705,
+      "standard": 0.3991973335356633
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 0.8088830486378141,
+     "regimes": {
+      "lean": 1.2420873998291704,
+      "standard": 0.3756786974464579
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.7205512514517362,
+     "regimes": {
+      "lean": 0.8911639607806506,
+      "standard": 0.5499385421228217
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 1.517875110188112,
+     "regimes": {
+      "lean": 0.7568278560573812,
+      "standard": 2.2789223643188428
+     }
+    }
+   }
+  },
+  {
+   "name": "LAMG_cal3all_elim2_w115",
+   "cfg": {
+    "name": "LAMG_cal3all_elim2_w115",
+    "family": "lamg",
+    "K": 6,
+    "tau_soc": 0.08,
+    "max_agg": 4,
+    "cal_mode": "cal3_all_std",
+    "omega_p": 0.85,
+    "smoother": "ssor",
+    "omega": 1.15,
+    "rcm": true,
+    "sched": "gamma_then_sweep",
+    "elim_deg": 2
+   },
+   "E_36": 0.7795906721318652,
+   "E_pub24": 0.7932221345387429,
+   "E_sam12": 0.7523277473181098,
+   "E_lean": 0.8217865494205027,
+   "E_std": 0.7373947948432278,
+   "fails": 0,
+   "max_solve_s": 0.564,
+   "max_eval_s": 4.915,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.4718756212544414,
+     "regimes": {
+      "lean": 0.5592927898070607,
+      "standard": 0.38445845270182205
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.6663900301077208,
+     "regimes": {
+      "lean": 0.8966066812816825,
+      "standard": 0.436173378933759
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.49196897115136684,
+     "regimes": {
+      "lean": 0.5847406087670705,
+      "standard": 0.3991973335356633
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 0.8088830486378141,
+     "regimes": {
+      "lean": 1.2420873998291704,
+      "standard": 0.3756786974464579
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.7205512514517362,
+     "regimes": {
+      "lean": 0.8911639607806506,
+      "standard": 0.5499385421228217
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 1.517875110188112,
+     "regimes": {
+      "lean": 0.7568278560573812,
+      "standard": 2.2789223643188428
+     }
+    }
+   }
+  },
+  {
+   "name": "LAMG_cal3all_cgs_w125",
+   "cfg": {
+    "name": "LAMG_cal3all_cgs_w125",
+    "family": "lamg",
+    "K": 6,
+    "tau_soc": 0.08,
+    "max_agg": 4,
+    "cal_mode": "cal3_all_std",
+    "omega_p": 0.85,
+    "smoother": "ssor",
+    "omega": 1.25,
+    "rcm": true,
+    "sched": "coarse_gamma_sweep_lv0",
+    "elim_deg": 0
+   },
+   "E_36": 0.7846374352423434,
+   "E_pub24": 0.7966004429437415,
+   "E_sam12": 0.7607114198395472,
+   "E_lean": 0.8232981268105334,
+   "E_std": 0.7459767436741535,
+   "fails": 0,
+   "max_solve_s": 0.643,
+   "max_eval_s": 5.456,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.4627358157685642,
+     "regimes": {
+      "lean": 0.5554746859480416,
+      "standard": 0.3699969455890868
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.6629728201312214,
+     "regimes": {
+      "lean": 0.8889950241004237,
+      "standard": 0.43695061616201897
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.4940560468845099,
+     "regimes": {
+      "lean": 0.5863648999943094,
+      "standard": 0.40174719377471035
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 0.8177598983267751,
+     "regimes": {
+      "lean": 1.2437537539562118,
+      "standard": 0.39176604269733845
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.7198134108552154,
+     "regimes": {
+      "lean": 0.8817949374290842,
+      "standard": 0.5578318842813466
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 1.5504866194877744,
+     "regimes": {
+      "lean": 0.7834054594351295,
+      "standard": 2.3175677795404193
+     }
+    }
+   }
+  },
+  {
+   "name": "LAMG_cal3all_stg_w115",
+   "cfg": {
+    "name": "LAMG_cal3all_stg_w115",
+    "family": "lamg",
+    "K": 6,
+    "tau_soc": 0.08,
+    "max_agg": 4,
+    "cal_mode": "cal3_all_std",
+    "omega_p": 0.85,
+    "smoother": "ssor",
+    "omega": 1.15,
+    "rcm": true,
+    "sched": "sweep_then_gamma",
+    "elim_deg": 0
+   },
+   "E_36": 0.7925572954085124,
+   "E_pub24": 0.8091679242981519,
+   "E_sam12": 0.7593360376292333,
+   "E_lean": 0.8428400855528104,
+   "E_std": 0.7422745052642142,
+   "fails": 0,
+   "max_solve_s": 0.646,
+   "max_eval_s": 4.619,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.518370002914157,
+     "regimes": {
+      "lean": 0.6303768156397757,
+      "standard": 0.40636319018853845
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.6749300476661515,
+     "regimes": {
+      "lean": 0.9210327750567598,
+      "standard": 0.4288273202755432
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.5306175175208808,
+     "regimes": {
+      "lean": 0.6196990220414329,
+      "standard": 0.44153601300032874
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 0.8087432620948815,
+     "regimes": {
+      "lean": 1.2420873998291704,
+      "standard": 0.3753991243605925
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.7068555556460391,
+     "regimes": {
+      "lean": 0.8911120918506382,
+      "standard": 0.5225990194414399
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 1.5158273866089644,
+     "regimes": {
+      "lean": 0.7527324088990861,
+      "standard": 2.2789223643188428
+     }
+    }
+   }
+  },
+  {
+   "name": "LAMG_cal3all_w115_t10",
+   "cfg": {
+    "name": "LAMG_cal3all_w115_t10",
+    "family": "lamg",
+    "K": 4,
+    "tau_soc": 0.1,
+    "max_agg": 4,
+    "cal_mode": "cal3_all_std",
+    "omega_p": 0.85,
+    "smoother": "ssor",
+    "omega": 1.15,
+    "rcm": true,
+    "sched": "gamma_then_sweep",
+    "elim_deg": 0
+   },
+   "E_36": 0.8011405565903406,
+   "E_pub24": 0.8098301427206688,
+   "E_sam12": 0.7837613843296838,
+   "E_lean": 0.85800916721996,
+   "E_std": 0.7442719459607208,
+   "fails": 0,
+   "max_solve_s": 0.566,
+   "max_eval_s": 4.432,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.49687856587281487,
+     "regimes": {
+      "lean": 0.5964682249628838,
+      "standard": 0.39728890678274603
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.6740673785397872,
+     "regimes": {
+      "lean": 0.9147533091090034,
+      "standard": 0.4333814479705708
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.50849746199323,
+     "regimes": {
+      "lean": 0.6011389068116199,
+      "standard": 0.41585601717484016
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 0.8130022441019071,
+     "regimes": {
+      "lean": 1.2420873998291704,
+      "standard": 0.3839170883746439
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.7523360072272263,
+     "regimes": {
+      "lean": 0.9484061633117719,
+      "standard": 0.5562658511426808
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 1.562061681807077,
+     "regimes": {
+      "lean": 0.845200999295311,
+      "standard": 2.2789223643188428
+     }
+    }
+   }
+  },
+  {
+   "name": "LAMG_cal3all_w125_t05",
+   "cfg": {
+    "name": "LAMG_cal3all_w125_t05",
+    "family": "lamg",
+    "K": 6,
+    "tau_soc": 0.05,
+    "max_agg": 4,
+    "cal_mode": "cal3_all_std",
+    "omega_p": 0.85,
+    "smoother": "ssor",
+    "omega": 1.25,
+    "rcm": true,
+    "sched": "gamma_then_sweep",
+    "elim_deg": 0
+   },
+   "E_36": 0.8027962759200348,
+   "E_pub24": 0.8028551395714539,
+   "E_sam12": 0.8026785486171967,
+   "E_lean": 0.8451643523511003,
+   "E_std": 0.7604281994889693,
+   "fails": 0,
+   "max_solve_s": 0.615,
+   "max_eval_s": 5.006,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.48179745800978946,
+     "regimes": {
+      "lean": 0.5738052169058278,
+      "standard": 0.3897896991137512
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.662576516615246,
+     "regimes": {
+      "lean": 0.8847681434562227,
+      "standard": 0.4403848897742692
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.47548655371986664,
+     "regimes": {
+      "lean": 0.5658823594965104,
+      "standard": 0.38509074794322284
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 0.8499771927878477,
+     "regimes": {
+      "lean": 1.2437537539562118,
+      "standard": 0.4562006316194836
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.7302298657085073,
+     "regimes": {
+      "lean": 0.8869242824743448,
+      "standard": 0.5735354489426697
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 1.6167100686789517,
+     "regimes": {
+      "lean": 0.9158523578174842,
+      "standard": 2.3175677795404193
+     }
+    }
+   }
+  },
+  {
+   "name": "Notay_t15_rcm115",
+   "cfg": {
+    "name": "Notay_t15_rcm115",
+    "family": "notay",
+    "theta": 0.15,
+    "omega": 1.15,
+    "rcm": true,
+    "sched": "gamma_then_sweep"
+   },
+   "E_36": 0.961819473619919,
+   "E_pub24": 0.9599270696883129,
+   "E_sam12": 0.9656042814831314,
+   "E_lean": 0.94282387004991,
+   "E_std": 0.9808150771899281,
+   "fails": 0,
+   "max_solve_s": 0.133,
+   "max_eval_s": 5.24,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.6823536525834526,
+     "regimes": {
+      "lean": 0.7335959879151827,
+      "standard": 0.6311113172517225
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.7281482340210136,
+     "regimes": {
+      "lean": 0.8484631595491458,
+      "standard": 0.6078333084928814
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.562875658911486,
+     "regimes": {
+      "lean": 0.579617713824703,
+      "standard": 0.546133603998269
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 1.0510042319190365,
+     "regimes": {
+      "lean": 0.9923510020178267,
+      "standard": 1.1096574618202462
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.8325915558353455,
+     "regimes": {
+      "lean": 0.8183564670822298,
+      "standard": 0.8468266445884612
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 1.9139435084491798,
+     "regimes": {
+      "lean": 1.6845588899103718,
+      "standard": 2.143328126987988
+     }
+    }
+   }
+  },
+  {
+   "name": "LAMG_cal3all_cheb2",
+   "cfg": {
+    "name": "LAMG_cal3all_cheb2",
+    "family": "lamg",
+    "K": 4,
+    "tau_soc": 0.1,
+    "max_agg": 4,
+    "cal_mode": "cal3_all_std",
+    "omega_p": 0.85,
+    "smoother": "chebyshev",
+    "cheb_deg": 2,
+    "sched": "gamma_then_sweep",
+    "elim_deg": 0
+   },
+   "E_36": 0.9891426378103277,
+   "E_pub24": 1.018212867333243,
+   "E_sam12": 0.9310021787644969,
+   "E_lean": 1.0038653806706106,
+   "E_std": 0.9744198949500446,
+   "fails": 0,
+   "max_solve_s": 0.561,
+   "max_eval_s": 4.692,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.5991970814616919,
+     "regimes": {
+      "lean": 0.7316797821828187,
+      "standard": 0.4667143807405652
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.7355135327921475,
+     "regimes": {
+      "lean": 0.8557289620173529,
+      "standard": 0.615298103566942
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.5822255259373101,
+     "regimes": {
+      "lean": 0.6003849968204856,
+      "standard": 0.5640660550541347
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 1.1807088300517772,
+     "regimes": {
+      "lean": 1.2442987642847707,
+      "standard": 1.1171188958187834
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.852183337304944,
+     "regimes": {
+      "lean": 0.8726985971843345,
+      "standard": 0.8316680774255535
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 1.985027519314095,
+     "regimes": {
+      "lean": 1.7184011815339006,
+      "standard": 2.2516538570942894
+     }
+    }
+   }
+  },
+  {
+   "name": "Notay_t25_rcm115",
+   "cfg": {
+    "name": "Notay_t25_rcm115",
+    "family": "notay",
+    "theta": 0.25,
+    "omega": 1.15,
+    "rcm": true,
+    "sched": "gamma_then_sweep"
+   },
+   "E_36": 1.0035378682537628,
+   "E_pub24": 1.0315256864978835,
+   "E_sam12": 0.9475622317655215,
+   "E_lean": 1.0035118672834888,
+   "E_std": 1.0035638692240367,
+   "fails": 0,
+   "max_solve_s": 0.131,
+   "max_eval_s": 4.961,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.6926873619820073,
+     "regimes": {
+      "lean": 0.7330936449100252,
+      "standard": 0.6522810790539894
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.7199797065337545,
+     "regimes": {
+      "lean": 0.8395003822797852,
+      "standard": 0.600459030787724
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.5767040391311263,
+     "regimes": {
+      "lean": 0.5953578464155177,
+      "standard": 0.558050231846735
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 1.1784685160256636,
+     "regimes": {
+      "lean": 1.2420873998291704,
+      "standard": 1.1148496322221566
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.8452853287956107,
+     "regimes": {
+      "lean": 0.8737497804764484,
+      "standard": 0.816820877114773
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 2.0081022570544147,
+     "regimes": {
+      "lean": 1.7372821497899864,
+      "standard": 2.2789223643188428
+     }
+    }
+   }
+  },
+  {
+   "name": "Notay_t25_rcm100",
+   "cfg": {
+    "name": "Notay_t25_rcm100",
+    "family": "notay",
+    "theta": 0.25,
+    "omega": 1.0,
+    "rcm": true,
+    "sched": "gamma_then_sweep"
+   },
+   "E_36": 1.006543757739325,
+   "E_pub24": 1.0352571590578539,
+   "E_sam12": 0.9491169551022672,
+   "E_lean": 1.0038653806706106,
+   "E_std": 1.0092221348080395,
+   "fails": 0,
+   "max_solve_s": 0.13,
+   "max_eval_s": 5.133,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.7036038010356764,
+     "regimes": {
+      "lean": 0.7316797821828187,
+      "standard": 0.675527819888534
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.7355135327921475,
+     "regimes": {
+      "lean": 0.8557289620173529,
+      "standard": 0.615298103566942
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.5822255259373101,
+     "regimes": {
+      "lean": 0.6003849968204856,
+      "standard": 0.5640660550541347
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 1.1807088300517772,
+     "regimes": {
+      "lean": 1.2442987642847707,
+      "standard": 1.1171188958187834
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.852183337304944,
+     "regimes": {
+      "lean": 0.8726985971843345,
+      "standard": 0.8316680774255535
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 1.985027519314095,
+     "regimes": {
+      "lean": 1.7184011815339006,
+      "standard": 2.2516538570942894
+     }
+    }
+   }
+  },
+  {
+   "name": "LAMG_cal3all_cheb3",
+   "cfg": {
+    "name": "LAMG_cal3all_cheb3",
+    "family": "lamg",
+    "K": 4,
+    "tau_soc": 0.1,
+    "max_agg": 4,
+    "cal_mode": "cal3_all_std",
+    "omega_p": 0.85,
+    "smoother": "chebyshev",
+    "cheb_deg": 3,
+    "sched": "gamma_then_sweep",
+    "elim_deg": 0
+   },
+   "E_36": 1.006543757739325,
+   "E_pub24": 1.0352571590578539,
+   "E_sam12": 0.9491169551022672,
+   "E_lean": 1.0038653806706106,
+   "E_std": 1.0092221348080395,
+   "fails": 0,
+   "max_solve_s": 0.635,
+   "max_eval_s": 4.517,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.7036038010356764,
+     "regimes": {
+      "lean": 0.7316797821828187,
+      "standard": 0.675527819888534
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.7355135327921475,
+     "regimes": {
+      "lean": 0.8557289620173529,
+      "standard": 0.615298103566942
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.5822255259373101,
+     "regimes": {
+      "lean": 0.6003849968204856,
+      "standard": 0.5640660550541347
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 1.1807088300517772,
+     "regimes": {
+      "lean": 1.2442987642847707,
+      "standard": 1.1171188958187834
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.852183337304944,
+     "regimes": {
+      "lean": 0.8726985971843345,
+      "standard": 0.8316680774255535
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 1.985027519314095,
+     "regimes": {
+      "lean": 1.7184011815339006,
+      "standard": 2.2516538570942894
+     }
+    }
+   }
+  },
+  {
+   "name": "Notay_t25_ssor100",
+   "cfg": {
+    "name": "Notay_t25_ssor100",
+    "family": "notay",
+    "theta": 0.25,
+    "omega": 1.0,
+    "rcm": false,
+    "sched": "gamma_then_sweep"
+   },
+   "E_36": 1.0102504495830866,
+   "E_pub24": 1.0401368434340725,
+   "E_sam12": 0.9504776618811154,
+   "E_lean": 1.0082406779867374,
+   "E_std": 1.012260221179436,
+   "fails": 0,
+   "max_solve_s": 0.13,
+   "max_eval_s": 5.0,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.716606668157231,
+     "regimes": {
+      "lean": 0.7422866400208052,
+      "standard": 0.6909266962936568
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.7451078634384698,
+     "regimes": {
+      "lean": 0.8659283281409907,
+      "standard": 0.624287398735949
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 0.5894699709301161,
+     "regimes": {
+      "lean": 0.6129055106171029,
+      "standard": 0.5660344312431295
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 1.1738711272842517,
+     "regimes": {
+      "lean": 1.2322887944073122,
+      "standard": 1.1154534601611912
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.8592462946525217,
+     "regimes": {
+      "lean": 0.8812611148484825,
+      "standard": 0.8372314744565608
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 1.9772007730359307,
+     "regimes": {
+      "lean": 1.7147736798857316,
+      "standard": 2.2396278661861295
+     }
+    }
+   }
+  },
+  {
+   "name": "RS_t25_rcmssor_g",
+   "cfg": {
+    "name": "RS_t25_rcmssor_g",
+    "family": "rs",
+    "theta": 0.25,
+    "omega": 1.15,
+    "rcm": true,
+    "sched": "gamma_then_sweep"
+   },
+   "E_36": 1.1460101003035554,
+   "E_pub24": 1.1265875298186039,
+   "E_sam12": 1.184855241273459,
+   "E_lean": 0.9172466541520089,
+   "E_std": 1.374773546455102,
+   "fails": 0,
+   "max_solve_s": 0.242,
+   "max_eval_s": 1.463,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.4275305555702924,
+     "regimes": {
+      "lean": 0.449281852060321,
+      "standard": 0.40577925908026385
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.5099057266069782,
+     "regimes": {
+      "lean": 0.6405090226162352,
+      "standard": 0.37930243059772123
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 2.0739218953028438,
+     "regimes": {
+      "lean": 0.6692725099526476,
+      "standard": 3.4785712806530396
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 1.8250120618081684,
+     "regimes": {
+      "lean": 1.0266245486448493,
+      "standard": 2.6233995749714873
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.7738560037242446,
+     "regimes": {
+      "lean": 0.9805098418480136,
+      "standard": 0.5672021656004755
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 1.2658343588088061,
+     "regimes": {
+      "lean": 1.7372821497899864,
+      "standard": 0.794386567827626
+     }
+    }
+   }
+  },
+  {
+   "name": "RS_t25_ssor_v",
+   "cfg": {
+    "name": "RS_t25_ssor_v",
+    "family": "rs",
+    "theta": 0.25,
+    "omega": 1.0,
+    "rcm": true,
+    "sched": "none"
+   },
+   "E_36": 1.2714762053718291,
+   "E_pub24": 1.2504055258991045,
+   "E_sam12": 1.3136175643172787,
+   "E_lean": 1.0597112651343241,
+   "E_std": 1.4832411456093342,
+   "fails": 0,
+   "max_solve_s": 0.263,
+   "max_eval_s": 0.743,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.580194291920869,
+     "regimes": {
+      "lean": 0.6087886574232447,
+      "standard": 0.5515999264184933
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.7532543218401391,
+     "regimes": {
+      "lean": 0.8859024233039078,
+      "standard": 0.6206062203763704
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 2.1416867866392746,
+     "regimes": {
+      "lean": 0.7684005893936444,
+      "standard": 3.514972983884905
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 2.014644847043818,
+     "regimes": {
+      "lean": 1.1972619552181918,
+      "standard": 2.832027738869444
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.885852282371131,
+     "regimes": {
+      "lean": 1.1795127361623097,
+      "standard": 0.5921918285799525
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 1.2532247024157435,
+     "regimes": {
+      "lean": 1.7184012293046464,
+      "standard": 0.7880481755268405
+     }
+    }
+   }
+  },
+  {
+   "name": "SA_t08_cheb2_g",
+   "cfg": {
+    "name": "SA_t08_cheb2_g",
+    "family": "sa",
+    "theta": 0.08,
+    "omega_p": 0.75,
+    "smoother": "chebyshev",
+    "cheb_deg": 2,
+    "sched": "gamma_then_sweep"
+   },
+   "E_36": 1.141309304652203,
+   "E_pub24": 1.1339824722944243,
+   "E_sam12": 1.15596296936776,
+   "E_lean": 1.0038653806706106,
+   "E_std": 1.2787532286337953,
+   "fails": 2,
+   "max_solve_s": 0.408,
+   "max_eval_s": 2.622,
+   "families": {
+    "aniso_swirl_2d": {
+     "mean_log10_kappa": 0.6231912352272908,
+     "regimes": {
+      "lean": 0.7316797821828187,
+      "standard": 0.514702688271763
+     }
+    },
+    "cutcell_neumann_2d": {
+     "mean_log10_kappa": 0.6626252145878061,
+     "regimes": {
+      "lean": 0.8557289620173529,
+      "standard": 0.4695214671582593
+     }
+    },
+    "jump_coeff_3d": {
+     "mean_log10_kappa": 1.3160471482696023,
+     "regimes": {
+      "lean": 0.6003849968204856,
+      "standard": 2.031709299718719
+     }
+    },
+    "spe10_channel_2d": {
+     "mean_log10_kappa": 1.8665539194536946,
+     "regimes": {
+      "lean": 1.2442987642847707,
+      "standard": 2.4888090746226186
+     }
+    },
+    "stretched_graded_2d": {
+     "mean_log10_kappa": 0.8514090719591161,
+     "regimes": {
+      "lean": 0.8726985971843345,
+      "standard": 0.8301195467338975
+     }
+    },
+    "swcddm_hubs_graph": {
+     "mean_log10_kappa": 1.5280292384157081,
+     "regimes": {
+      "lean": 1.7184011815339006,
+      "standard": 1.3376572952975156
+     }
+    }
+   }
+  }
+ ]
+}
