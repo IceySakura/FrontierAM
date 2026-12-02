@@ -569,6 +569,14 @@ def cells() -> dict:
     return out
 
 
+def auarc(cell: dict, minutes: int = MINUTES) -> float:
+    """Area under the cell's curve over [0, minutes) divided by `minutes`: the time-weighted average score
+    (AutoResearchExam's AUARC, https://benchmarks.bespokelabs.ai/autoresearchexam/), the formal score held from the
+    attempt's end on."""
+    grid = [i / 4 for i in range(4 * minutes)]
+    return sum(at(cell, g) for g in grid) / len(grid)
+
+
 def at(cell: dict, minute: float, which: str = 'private') -> float | None:
     """The score of the latest test snapshot requested by `minute` (0 before the first test); the formal score from the
     end of the attempt on. A snapshot not graded yet keeps the previous value."""
@@ -645,6 +653,7 @@ def build_curves() -> None:
                         'formal': cell.get('formal'), 'best_snapshot': max((t['private'] for t in graded), default=None),
                         'first_test_minute': round(cell['tests'][0]['minute'], 1) if cell['tests'] else None,
                         **{f'at_{m}': at(cell, m) for m in (DUAL_MARKS if task in DUAL else MARKS)},
+                        'auarc': auarc(cell, DUAL_MINUTES if task in DUAL else MINUTES),
                         'first': point(graded[0]) if graded else None, 'last': point(graded[-1]) if graded else None,
                         'mean_public_minus_private': sum(gaps) / len(gaps) if gaps else None})
         done = progress.setdefault(task, [0, 0])
@@ -657,6 +666,9 @@ def build_curves() -> None:
     complete = [t for t in tasks if progress[t][0] == progress[t][1]]
     average = {m: [(g, sum(at(data[(t, m)], g) for t in complete) / len(complete)) for g in grid]
                for m in models if complete and all((t, m) in data for t in complete)}
+    # AUARC and the formal score, each averaged over the same fully graded tasks, to compare the two rankings
+    auarc_rows = {m: {'auarc': sum(auarc(data[(t, m)]) for t in complete) / len(complete),
+                      'final': sum(data[(t, m)].get('formal') or 0.0 for t in complete) / len(complete)} for m in average}
     svg = OUT / 'svg'
     svg.mkdir(parents=True, exist_ok=True)
     for task in tasks + duals:
@@ -685,6 +697,7 @@ def build_curves() -> None:
                          'marks': list(MARKS),
                          'summary': summary,
                          'average_at': {m: {str(g): s for g, s in pts if g in MARKS} for m, pts in average.items()},
+                         'auarc': auarc_rows,
                          'cells': {f'{t}/{m}': c for (t, m), c in data.items()}})
     print(json.dumps({'cells': len(data), 'tasks': len(tasks), 'complete': complete, 'average_models': len(average)}))
 
@@ -719,7 +732,7 @@ def export() -> None:
         tasks[family] = {'task': task, 'version': version, 'svg': f'assets/scale/{family}.svg', 'graded': graded,
                          'gradable': gradable, 'notes': notes,
                          'rows': [{k: r[k] for k in ('model', 'attempt', 'tests', 'gradable', 'graded', 'first_test_minute',
-                                                     'end_minute', 'formal', 'first', 'last', *(f'at_{m}' for m in MARKS))}
+                                                     'end_minute', 'formal', 'first', 'last', 'auarc', *(f'at_{m}' for m in MARKS))}
                                   for r in curves['summary'] if r['task'] == task]}
     for family in curves.get('dual', []):
         shutil.copy2(OUT / 'svg' / f'{family}.svg', target / f'{family}.svg')
@@ -734,18 +747,24 @@ def export() -> None:
         tasks[family] = {'task': family, 'version': dual_version(family), 'svg': f'assets/scale/{family}.svg',
                          'graded': graded, 'gradable': gradable, 'notes': notes, 'dual': True, 'marks': list(DUAL_MARKS),
                          'rows': [{k: r[k] for k in ('model', 'attempt', 'tests', 'gradable', 'graded', 'first_test_minute',
-                                                     'end_minute', 'formal', 'first', 'last', *(f'at_{m}' for m in DUAL_MARKS))}
+                                                     'end_minute', 'formal', 'first', 'last', 'auarc', *(f'at_{m}' for m in DUAL_MARKS))}
                                   for r in curves['summary'] if r['task'] == family]}
     shutil.copy2(OUT / 'svg/average.svg', target / 'average.svg')
     families = {t: TASKS[t][0] for t in curves['tasks']}
+    scored = curves.get('auarc', {})
+    ranks = {k: {m: i + 1 for i, m in enumerate(sorted(scored, key=lambda m: -scored[m][k]))} for k in ('auarc', 'final')}
     data = {'generated': subprocess.run(['date', '+%Y-%m-%d %H:%M'], capture_output=True, text=True).stdout.strip(),
             'marks': list(MARKS), 'names': NAMES,
             'intro': ('迭代设置下，模型每次提交测试都冻结了当时的代码。这里把这些快照在私有集上按正式规则重新评分'
                       '（只用于本图，不改变任何成绩，也不反馈给模型）。每条线是到该时刻为止最后一次测试快照的私有分，'
-                      '画到尝试结束为止，结束处的实心点是正式成绩。满分 100，参照 50。单击图片可放大。'),
+                      '画到尝试结束为止，结束处的实心点是正式成绩。满分 100，参照 50。单击图片可放大。'
+                      'AUARC 是曲线下面积除以时限（迭代 240 分钟），即按时间加权的平均分（定义同 AutoResearchExam）：'
+                      '同样的分数拿到得越早，面积越大；尝试提前结束后保持正式成绩，第一次测试之前按 0 计。'),
             'average': {'svg': 'assets/scale/average.svg', 'tasks': [families[t] for t in curves['complete']],
                         'pending': [families[t] for t in curves['tasks'] if t not in curves['complete']],
-                        'rows': [{'model': m, **{f'at_{int(float(k))}': v for k, v in pts.items()}}
+                        'rows': [{'model': m, **{f'at_{int(float(k))}': v for k, v in pts.items()},
+                                  **curves.get('auarc', {}).get(m, {}),
+                                  **({'auarc_rank': ranks['auarc'][m], 'final_rank': ranks['final'][m]} if m in ranks['auarc'] else {})}
                                  for m, pts in curves['average_at'].items()]},
             'tasks': tasks}
     (SITE / 'scale.json').write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n')

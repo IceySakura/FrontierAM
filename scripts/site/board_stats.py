@@ -177,16 +177,22 @@ def scale_task_table(task: dict, marks: list[int], names: dict[str, str]) -> tup
     """One task's curve summary per model: tests, the first graded snapshot's private score, the private score at the
     marks (the task's own marks if it has them: dual tasks run up to 6 hours) and the formal score."""
     marks = task.get('marks') or marks
-    head = ['模型', '测试次数（已评 / 应评）', '首次测试（分钟）', '首个已评快照', *(f'{m} 分钟' for m in marks), '正式成绩']
+    head = ['模型', '测试次数（已评 / 应评）', '首次测试（分钟）', '首个已评快照', *(f'{m} 分钟' for m in marks), 'AUARC',
+            '正式成绩']
     rows = [[names.get(r['model'], r['model']), f'{r["tests"]}（{r["graded"]} / {r["gradable"]}）',
              '—' if r['first_test_minute'] is None else f'{r["first_test_minute"]:.0f}',
-             _fmt((r['first'] or {}).get('private')), *(_fmt(r[f'at_{m}']) for m in marks), _fmt(r['formal'])]
+             _fmt((r['first'] or {}).get('private')), *(_fmt(r[f'at_{m}']) for m in marks), _fmt(r.get('auarc')),
+             _fmt(r['formal'])]
             for r in task['rows']]
     return head, rows
 
 
 def scale_average_table(data: dict, names: dict[str, str]) -> tuple[list[str], list[list[str]]]:
-    head = ['模型', *(f'{m} 分钟' for m in data['marks'])]
-    rows = [[names.get(r['model'], r['model']), *(_fmt(r.get(f'at_{m}')) for m in data['marks'])]
-            for r in data['average']['rows']]
+    """Per model: the average curve at the marks, then AUARC and the formal score averaged over the same tasks, each
+    with its rank (the two rankings can differ: AUARC credits reaching a score earlier)."""
+    ranked = lambda r, k: '—' if r.get(k) is None else f'{r[k]:.1f}（{r.get(k + "_rank", "—")}）'
+    head = ['模型', *(f'{m} 分钟' for m in data['marks']), 'AUARC（名次）', '正式成绩平均（名次）']
+    rows = [[names.get(r['model'], r['model']), *(_fmt(r.get(f'at_{m}')) for m in data['marks']),
+             ranked(r, 'auarc'), ranked(r, 'final')]
+            for r in sorted(data['average']['rows'], key=lambda r: r.get('auarc_rank', 99))]
     return head, rows
