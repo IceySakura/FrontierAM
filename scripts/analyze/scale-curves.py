@@ -636,10 +636,15 @@ def curves_svg(title: str, subtitle: str, lines: dict[str, list[tuple[float, flo
             f'font-family="sans-serif">{"".join(parts)}</svg>\n')
 
 
+def on_board(task: str) -> bool:
+    """False for a task whose meta.json has "board": false: it leaves the curves as it leaves the main page."""
+    return json.loads((ROOT / f'tasks/{TASKS[task][0]}/meta.json').read_text()).get('board', True)
+
+
 def build_curves() -> None:
     """Curves of the latest test snapshot's private score per cell, their average over the fully graded tasks per
     model, summary rows and grading progress -> curves.json and svg/."""
-    data = cells()
+    data = {k: v for k, v in cells().items() if k[0] not in TASKS or on_board(k[0])}
     summary, progress = [], {}
     order = [*TASKS, *DUAL]
     model_order = [*TAGS, *sorted({m for _, m in data} - set(TAGS))]
