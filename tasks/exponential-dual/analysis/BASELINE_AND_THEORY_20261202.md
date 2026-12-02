@@ -49,6 +49,12 @@
 
 本题现有 4 个结果的理论分为 100、80、64、60.75，对模型仍有区分；“饱和”只发生在最强的一个模型上。
 
+## 用户决定（12-02）
+
+- 程序参照做 r3：在 r2 上加入有理（移位求逆）Krylov 成员，由独立 agent（Gemini 4 Neon）在隔离目录中修复精度下限并只用公开数据调参；完成后 exponential 与 exponential-dual 的全部格子按新锚点重算，旧分数留档。
+- 理论部分保留现题，只记录饱和（`results/PAPER_APPENDIX_NOTES.md` 第 1 节）。
+- v2 两次超过 4 小时的成绩按 6 小时上限标注保留。
+
 ## 文件
 
 - `discount_tradeoff.py`、`discount_tradeoff.json`：第 2 节第 1–3 条的数值（12-02，种子 1，单核租约约 14 分钟）。

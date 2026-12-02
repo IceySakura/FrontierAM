@@ -480,7 +480,7 @@
     },
     {
       "category": "参照偏弱（刚性网格族）",
-      "claim": "11-30 起参照组为 r2（8 个人类方法在公开数据上重调，逐例最快：lanczos-phi 55 例、chebyshev-r2 17 例）。12-02 按已存逐例用时分族看：standard、heavytail、logspectrum、signed 上参照组强（最好的模型 \\(r\\approx0.8\\)–1.0）；刚性网格 diffusion2d、diffusion3d 上弱，中游模型也快约 2 倍，最好的快 4–6 倍。8 个成员都是多项式类方法，没有有理（移位求逆）Krylov；11-06 的有理候选只因一个公开例误差为门槛的 0.122 倍而落选。估算网格族参照快 4 倍时各格降 3.5–5 分、加 geometric 降 7–9 分，排名基本不变；是否做 r3 待出题人决定。",
+      "claim": "11-30 起参照组为 r2（8 个人类方法在公开数据上重调，逐例最快：lanczos-phi 55 例、chebyshev-r2 17 例）。12-02 按已存逐例用时分族看：standard、heavytail、logspectrum、signed 上参照组强（最好的模型 \\(r\\approx0.8\\)–1.0）；刚性网格 diffusion2d、diffusion3d 上弱，中游模型也快约 2 倍，最好的快 4–6 倍。8 个成员都是多项式类方法，没有有理（移位求逆）Krylov；11-06 的有理候选只因一个公开例误差为门槛的 0.122 倍而落选。估算网格族参照快 4 倍时各格降 3.5–5 分、加 geometric 降 7–9 分，排名基本不变。用户决定（12-02）做 r3：有理成员由独立 agent 修复精度下限并只用公开数据调参，完成后全部格子按新锚点重算（进行中）。",
       "confidence": "实测（用时比）/ 推断（加强后的分数）",
       "attention": "review",
       "evidence": "`tasks/exponential-dual/analysis/BASELINE_AND_THEORY_20261202.md`"

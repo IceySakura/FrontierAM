@@ -120,7 +120,7 @@
   },
   {
    "category": "参照偏弱",
-   "claim": "程序部分的参照组（exponential r2，8 个人类方法）在刚性网格族上偏弱：diffusion2d、diffusion3d 上几乎所有模型都比参照组逐例最快者快 2–6 倍（中游模型 \\(r\\approx0.5\\)，GPT-6.2 Sol 0.16–0.29），其余 4 族最好的模型也只有 \\(r\\approx0.8\\)–1.0。参照组没有有理（移位求逆）Krylov 方法；11-06 的候选（van den Eshof–Hochbruck 2006）只因一个公开例的误差为门槛的 0.122 倍而落选。按已存逐例用时估算，网格族参照快 4 倍时各模型程序分约降 3.5–5 分，再加 geometric 族约降 7–9 分，排名基本不变",
+   "claim": "程序部分的参照组（exponential r2，8 个人类方法）在刚性网格族上偏弱：diffusion2d、diffusion3d 上几乎所有模型都比参照组逐例最快者快 2–6 倍（中游模型 \\(r\\approx0.5\\)，GPT-6.2 Sol 0.16–0.29），其余 4 族最好的模型也只有 \\(r\\approx0.8\\)–1.0。参照组没有有理（移位求逆）Krylov 方法；11-06 的候选（van den Eshof–Hochbruck 2006）只因一个公开例的误差为门槛的 0.122 倍而落选。按已存逐例用时估算，网格族参照快 4 倍时各模型程序分约降 3.5–5 分，再加 geometric 族约降 7–9 分，排名基本不变。用户决定（12-02）做 r3（加有理成员，进行中），完成后程序分按新锚点重算",
    "evidence": "tasks/exponential/references/candidates/rational/；tasks/exponential-dual/analysis/BASELINE_AND_THEORY_20261202.md",
    "confidence": "实测（用时比）/ 推断（加强后的分数）",
    "attention": "review"
