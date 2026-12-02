@@ -90,6 +90,7 @@
 | MiniMax M3.1 Flash | 单轮 | RMSE \(E = 1.7097\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 32.5 | 23 分钟 | [`v3/minimax-m3.1-flash-single-1/`](solutions/v6.3/v3/minimax-m3.1-flash-single-1/) |
 | MiniMax M3.1 Flash | 迭代 | RMSE \(E = 1.6657\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 36.1 | 2 次提交，56 分钟 | [`v3/minimax-m3.1-flash-iterative-2/`](solutions/v6.3/v3/minimax-m3.1-flash-iterative-2/) |
 | GLM-5.4 | 单轮 | 无效提交（build failure） | 任一用例失败或提交检查未通过记 0 | 0.0 | 60 分钟 | [`v3/glm-5.4-single-3/`](solutions/v6.3/v3/glm-5.4-single-3/) |
+| GLM-5.4 | 迭代 | RMSE \(E = 1.5219\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 48.1 | 16 次提交，133 分钟 | [`v3/glm-5.4-iterative-3/`](solutions/v6.3/v3/glm-5.4-iterative-3/) |
 | GLM-5.3 | 单轮 | RMSE \(E = 1.6636\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 36.3 | 29 分钟 | [`v3/glm-5.3-single-1/`](solutions/v6.3/v3/glm-5.3-single-1/) |
 | GLM-5.3 | 迭代 | RMSE \(E = 1.5595\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 44.9 | 3 次提交，126 分钟 | [`v3/glm-5.3-iterative-1/`](solutions/v6.3/v3/glm-5.3-iterative-1/) |
 | Intern S2 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`v3/intern-s2-single-1/`](solutions/v6.3/v3/intern-s2-single-1/) |
@@ -200,6 +201,14 @@ public 分数随测试提交：34.6（32 分钟） → 34.6（50 分钟）
 经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，单次输出上限 131,072；与 GLM-5.3 同一客户端）。此前在 AI Hub 上的第 1、2 次尝试（Codex + Responses）因上游限流与网关错误记未测（用户 12-01 决定），本格为新渠道的第 3 次尝试。
 
 源码 [`solutions/v6.3/v3/glm-5.4-single-3/source/`](solutions/v6.3/v3/glm-5.4-single-3/source/)（提交 `polarization-demosaicking-v3-20261201T171721Z-bf933c`）。
+
+### GLM-5.4（迭代，v6.3）
+
+经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，单次输出上限 131,072；与 GLM-5.3 同一客户端）。此前在 AI Hub 上的第 1、2 次尝试（Codex + Responses）因上游限流与网关错误记未测（用户 12-01 决定），本格为新渠道的第 3 次尝试。
+
+public 分数随测试提交：34.3（57 分钟） → 39.0（72 分钟） → 43.9（79 分钟） → 41.6（87 分钟） → 45.1（89 分钟） → 42.2（90 分钟） → 43.5（103 分钟） → 45.1（110 分钟） → 45.7（114 分钟） → 46.2（116 分钟） → 46.6（118 分钟） → 46.7（120 分钟） → 46.7（122 分钟） → 46.7（125 分钟） → 46.7（127 分钟） → 46.7（131 分钟）
+
+源码 [`solutions/v6.3/v3/glm-5.4-iterative-3/source/`](solutions/v6.3/v3/glm-5.4-iterative-3/source/)（提交 `polarization-demosaicking-v3-20261202T101021Z-ae2116`）。
 
 ### GLM-5.3（单轮，v6.3）
 
