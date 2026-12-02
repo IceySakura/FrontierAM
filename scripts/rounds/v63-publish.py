@@ -219,10 +219,14 @@ for _task in TASKS:
     for _setting in ('single', 'iterative'):
         RERUN[(_task, _setting, 'glm-5.4')] = (3, GLM54_ROUTE)
         UNMEASURED[(_task, _setting, 'glm-5.4')] = ('AI Hub 上的第 1 次尝试因上游限流与网关错误记未测（用户 12-01 决定）；'
-                                                    '新渠道余额 12-02 02:27 耗尽，第 3 次尝试暂停，充值后继续'
+                                                    '新渠道余额 12-02 02:27 耗尽、12:57 充值后续跑，第 3 次尝试进行中'
                                                     '（results/OPEN_ITEMS.md）。')
 RERUN[('species-tree-v3', 'iterative', 'glm-5.4')] = (3, GLM54_ROUTE + '第 18 分钟模型把约 15 万字符的推理写成正文后结束了回合，'
                                                       '提交目录为空（协议写明结束回合即冻结提交）。')
+for _task, _minute in (('conic', 70), ('exponential-v3', 57), ('galaxy-gravity-v4', 90), ('trajectory-covariance-v2', 19)):
+    RERUN[(_task, 'iterative', 'glm-5.4')] = (3, GLM54_ROUTE + f'第 3 次尝试的首次运行在第 {_minute} 分钟因渠道余额耗尽中断'
+                                              f'（基础设施原因，记未测；日志存为 `v63-glm-iterative-{_task}-3.quota.log`），'
+                                              '本格为充值后的同编号重跑。')
 # gpt-6.2-sol polarization v3: the first gradings ran beside 6 development attempts and other gradings, and scenes
 # timed out at the 1 s limit. As in the 11-14 and 11-17 cases: unmeasured, regraded once no development slot is leased
 # (scripts/rounds/regrade-dev-idle.sh keeps the first result as score.first.json); the regrade stands once it exists.
