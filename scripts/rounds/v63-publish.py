@@ -223,10 +223,12 @@ for _task in TASKS:
                                                     '（results/OPEN_ITEMS.md）。')
 RERUN[('species-tree-v3', 'iterative', 'glm-5.4')] = (3, GLM54_ROUTE + '第 18 分钟模型把约 15 万字符的推理写成正文后结束了回合，'
                                                       '提交目录为空（协议写明结束回合即冻结提交）。')
-for _task, _minute in (('conic', 70), ('exponential-v3', 57), ('galaxy-gravity-v4', 90), ('trajectory-covariance-v2', 19)):
-    RERUN[(_task, 'iterative', 'glm-5.4')] = (3, GLM54_ROUTE + f'第 3 次尝试的首次运行在第 {_minute} 分钟因渠道余额耗尽中断'
-                                              f'（基础设施原因，记未测；日志存为 `v63-glm-iterative-{_task}-3.quota.log`），'
-                                              '本格为充值后的同编号重跑。')
+for _task, _quota, _outage in (('conic', 70, 180), ('exponential-v3', 57, 180), ('galaxy-gravity-v4', 90, 180),
+                               ('trajectory-covariance-v2', 19, 149)):
+    RERUN[(_task, 'iterative', 'glm-5.4')] = (3, GLM54_ROUTE + f'第 3 次尝试的首次运行在第 {_quota} 分钟因渠道余额耗尽中断、'
+                                              f'第二次运行在第 {_outage} 分钟因渠道上游暂时没有 glm-5.4 可用（503）中断'
+                                              f'（均为基础设施原因，记未测；日志存为 `v63-glm-iterative-{_task}-3.quota.log`、'
+                                              f'`…-3.unavailable.log`），本格为第三次同编号运行。')
 # gpt-6.2-sol polarization v3: the first gradings ran beside 6 development attempts and other gradings, and scenes
 # timed out at the 1 s limit. As in the 11-14 and 11-17 cases: unmeasured, regraded once no development slot is leased
 # (scripts/rounds/regrade-dev-idle.sh keeps the first result as score.first.json); the regrade stands once it exists.
