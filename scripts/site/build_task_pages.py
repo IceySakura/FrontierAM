@@ -28,6 +28,7 @@ TEXT = {'.md', '.py', '.txt', '.json', '.sh', '.c', '.cc', '.cpp', '.h', '.hpp',
         '.m', '.cfg', ''}
 MODEL = {'gpt-6.1-sol': 'GPT-6.1 Sol', 'gpt-6.2-sol': 'GPT-6.2 Sol', 'gpt-6-astra': 'GPT-6 Astra', 'claude-opus-5-5': 'Claude Opus 5.5', 'qwen3.8-max-0902': 'Qwen3.8 Max', 'hy4': 'Hunyuan 4', 'intern-s2': 'Intern S2', 'qwen4-max': 'Qwen4 Max', 'minimax-m3.1-flash': 'MiniMax M3.1 Flash', 'glm-5.4': 'GLM-5.4', 'glm-5.3': 'GLM-5.3', 'deepseek-flash': 'DeepSeek-Flash'}
 SETTING = {'单轮': 'single', '迭代': 'iterative'}
+V63_MINUTES = {'单轮': 60, '迭代': 240}   # standard development limits of protocol v6.3
 REFERENCE_SOURCES = {
     'galaxy-gravity': ['.runtime-ops/galaxy-gravity-v2/packages/operator/operator/baselines'],
     'polarization-demosaicking': ['.runtime-ops/polarization-demosaicking/packages/operator/'
@@ -122,8 +123,10 @@ def run_index() -> tuple[dict, dict]:
     return sub2run, {Path(p).name: Path(p) for p in glob.glob(str(ROOT / 'var/stores/*/dev-runs/*'))}
 
 
-def process_stats(submission: str, index: tuple[dict, dict]) -> dict | None:
-    """Only what the board shows: test submissions (iterative) and the development time actually used."""
+def process_stats(submission: str, index: tuple[dict, dict], setting: str | None = None,
+                  protocol: str | None = None) -> dict | None:
+    """Only what the board shows: test submissions (iterative), the development time actually used and, for a v6.3
+    attempt run under another limit than the standard one, that limit."""
     sub2run, rundirs = index
     run = rundirs.get(sub2run.get(submission, ''))
     if not run or not (run / 'develop_result.json').exists():
@@ -134,7 +137,12 @@ def process_stats(submission: str, index: tuple[dict, dict]) -> dict | None:
     curve = [{'minute': round(e['requested_at_seconds'] / 60, 1), 'score': e.get('score') if e.get('status') == 'ok' else None,
               'status': e.get('status')}
              for e in r.get('evaluations', []) if e.get('kind') == 'test' and e.get('requested_at_seconds') is not None]
-    return {'minutes': round(r['development_seconds'] / 60, 1), 'public_tests': tests, **({'public_curve': curve} if curve else {})}
+    stats = {'minutes': round(r['development_seconds'] / 60, 1), 'public_tests': tests, **({'public_curve': curve} if curve else {})}
+    if protocol == 'v6.3' and (run / 'spec.json').exists():
+        limit = round((json.loads((run / 'spec.json').read_text()).get('development_seconds') or 0) / 60)
+        if limit and limit != V63_MINUTES.get(setting):
+            stats['limit_minutes'] = limit
+    return stats
 
 
 def curve_text(p: dict | None) -> str:
@@ -150,7 +158,8 @@ def curve_text(p: dict | None) -> str:
 def process_text(p: dict | None, iterative: bool) -> str:
     if not p:
         return ''
-    return (f'{p["public_tests"]} 次提交，' if iterative else '') + f'{p["minutes"]:.0f} 分钟'
+    limit = f'（时限 {p["limit_minutes"] / 60:g} 小时）' if p.get('limit_minutes') else ''
+    return (f'{p["public_tests"]} 次提交，' if iterative else '') + f'{p["minutes"]:.0f} 分钟' + limit
 
 
 def attempt_dir(r: dict) -> str:
@@ -276,7 +285,8 @@ COLUMNS = [('gpt-6.2-sol', '单轮'), ('gpt-6.2-sol', '迭代'), ('gpt-6-astra',
            ('qwen3.8-max-0902', '单轮'), ('qwen3.8-max-0902', '迭代'), ('minimax-m3.1-flash', '单轮'), ('minimax-m3.1-flash', '迭代'),
            ('glm-5.4', '单轮'), ('glm-5.4', '迭代'), ('glm-5.3', '单轮'), ('glm-5.3', '迭代'), ('intern-s2', '单轮'), ('intern-s2', '迭代')]
 PROTOCOLS = ('v6.3', 'v6.2', 'v6.1', 'v6')  # newest first; the board shows the newest one that has results
-DUAL_NOTE = '程序与理论在同一次会话中完成（默认 4 小时迭代，与单实验对齐；表中 12-01 的首批试跑上限为 6 小时，各次实际用时见下方用时表）；总分 = (程序分 + 理论分) / 2，参照 50。不计入上表平均。'
+DUAL_NOTE = ('程序与理论在同一次会话中完成，迭代设置，时限 4 小时；用时注明“时限 6 小时”的格是此前按 6 小时时限做的试跑。'
+             '总分 = (程序分 + 理论分) / 2，参照 50，不计入上表平均。')
 
 
 def dual_table(metas: list[dict], names: list[str]) -> str:
@@ -440,7 +450,7 @@ def main():
                 omitted = extract_solution(r['store'], r['submission'], target)
                 result = {k: r.get(k) for k in ('model', 'protocol', 'setting', 'submission', 'raw', 'mapping', 'score', 'review')}
                 previous = json.loads((target / 'result.json').read_text()).get('process') if (target / 'result.json').exists() else None
-                result['process'] = process_stats(r['submission'], runs) or previous
+                result['process'] = process_stats(r['submission'], runs, r.get('setting'), protocol) or previous
                 r['_process'] = result['process']
                 (target / 'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=1) + '\n')
                 solutions.append((r, folder, omitted))

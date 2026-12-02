@@ -17,7 +17,7 @@
 | 单轮 | 1 小时 | 无（只有 samples 自检） | 结束或到时的 `/workspace/submission` |
 | 迭代 | 4 小时 | `submit --test` 返回 public 反馈 | `submit --final` 的版本；没有时为到时的 `/workspace/submission` |
 
-题面写明时限和“只按最终私有集得分”，不提示用满时间；早停算模型能力的一部分。记录并展示提交（测试）次数和实际用时。双考题（实验 + 理论）自 2026-12-02 起同样采用默认 4 小时迭代设置（用户决定；12-01 首批试跑上限为 6 小时：hss-approximation 两次与 exponential-dual 的 GPT-6.2 Sol、DeepSeek-Flash 在 3 小时内完成，exponential-dual v2 的 GPT-6.1 Sol 与 Qwen3.8 Max 分别用了 5.4 与 4.5 小时）。
+题面写明时限和“只按最终私有集得分”，不提示用满时间；早停算模型能力的一部分。记录并展示提交（测试）次数和实际用时。双考题（实验 + 理论）自 2026-12-02 起同样为 4 小时迭代（用户决定）；此前按 6 小时时限做的试跑保留成绩，榜上在用时处注明时限。
 
 ## 迭代评测（`arena/native.py` EvalServiceV63）
 

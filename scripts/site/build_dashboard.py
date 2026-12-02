@@ -270,9 +270,8 @@ def process_cell(task: dict, r: dict) -> str:
     folder = r.get('folder') or f'{r["model"]}-{setting}-{r.get("attempt", 1)}'
     path = ROOT / 'tasks' / task['name'] / 'solutions' / (r.get('protocol') or 'v6.2') / folder / 'result.json'
     process = json.loads(path.read_text()).get('process') if path.exists() else None
-    if not process:
-        return ''
-    return (f'{process["public_tests"]} 次提交，' if setting == 'iterative' else '') + f'{process["minutes"]:.0f} 分钟'
+    from build_task_pages import process_text
+    return process_text(process, setting == 'iterative')
 
 
 def result_rows(task: dict, group: dict) -> str:

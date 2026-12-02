@@ -3,7 +3,7 @@
  "protocol": "v6.3",
  "setting": "迭代",
  "submission": "exponential-dual-v2-20261201T172457Z-a056f8",
- "raw": "程序：55/66 合格（11 例精度不合格）；理论：实质改进档（同一时刻、无次数折扣，无条件常数 \\(\\cosh(t\\|A\\|_2/2)\\)，证明了的权衡），Lean 验证主定理",
+ "raw": "程序：55/66 合格（11 例精度不合格）；理论：实质改进档（同一时刻、无次数折扣，无条件常数 \\(\\cosh(t\\|A\\|_2/2)\\)，证明了的权衡）；Lean：主定理通过，推论与下界未形式化",
  "mapping": "程序 17.7（同 exponential）；理论 67.5 × 0.9；总分为两者平均",
  "score": 39.242,
  "review": "solutions/v6.3/qwen3.8-max-0902-iterative-1/THEORY_REVIEW.md",
@@ -31,6 +31,7 @@
     "score": 32.330230899360195,
     "status": "ok"
    }
-  ]
+  ],
+  "limit_minutes": 360
  }
 }

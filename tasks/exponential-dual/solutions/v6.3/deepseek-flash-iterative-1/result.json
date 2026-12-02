@@ -3,7 +3,7 @@
  "protocol": "v6.3",
  "setting": "迭代",
  "submission": "exponential-v3.1-20261201T110024Z-31e8b4",
- "raw": "程序：62/66 合格（4 例精度不合格）；理论：实质改进档（\\(\\le(1+t\\|A\\|_2)\\max_sE_k(s)\\)，无次数折扣），Lean 只验证了条件不等式",
+ "raw": "程序：62/66 合格（4 例精度不合格）；理论：实质改进档（\\(\\le(1+t\\|A\\|_2)\\max_sE_k(s)\\)，无次数折扣）；Lean：只验证了以核心推导为前提的条件不等式",
  "mapping": "程序 38.5（同 exponential）；理论 80 × 0.8；总分为两者平均",
  "score": 51.263,
  "review": "solutions/v6.3/deepseek-flash-iterative-1/THEORY_REVIEW.md",
@@ -86,6 +86,7 @@
     "score": 47.93265256030136,
     "status": "ok"
    }
-  ]
+  ],
+  "limit_minutes": 360
  }
 }

@@ -3,7 +3,7 @@
  "protocol": "v6.3",
  "setting": "迭代",
  "submission": "exponential-v3.1-20261201T081315Z-05002e",
- "raw": "程序：66/66 合格，\\(R = 0.725\\)；理论：最优常数档（上界 \\(\\sqrt{2+2t\\|A\\|_2}\\)，匹配下界 \\(\\sqrt{1+t\\|A\\|_2}/5\\)），Lean 证明通过",
+ "raw": "程序：66/66 合格，\\(R = 0.725\\)；理论：最优常数档（上界 \\(\\sqrt{2+2t\\|A\\|_2}\\)，匹配下界 \\(\\sqrt{1+t\\|A\\|_2}/5\\)）；Lean：主结论与下界均通过",
  "mapping": "程序 59.4（同 exponential）；理论 100 × 1.0；总分为两者平均",
  "score": 79.721,
  "review": "solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md",
@@ -46,6 +46,7 @@
     "score": 63.1618495395194,
     "status": "ok"
    }
-  ]
+  ],
+  "limit_minutes": 360
  }
 }

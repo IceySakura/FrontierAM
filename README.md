@@ -48,7 +48,7 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 
 ## 双考题（实验 + 理论）
 
-程序与理论在同一次会话中完成（默认 4 小时迭代，与单实验对齐；表中 12-01 的首批试跑上限为 6 小时，各次实际用时见下方用时表）；总分 = (程序分 + 理论分) / 2，参照 50。不计入上表平均。
+程序与理论在同一次会话中完成，迭代设置，时限 4 小时；用时注明“时限 6 小时”的格是此前按 6 小时时限做的试跑。总分 = (程序分 + 理论分) / 2，参照 50，不计入上表平均。
 
 | task | GPT-6.2 Sol 程序 | GPT-6.2 Sol 理论 | GPT-6.2 Sol 总分 | GPT-6.1 Sol 程序 | GPT-6.1 Sol 理论 | GPT-6.1 Sol 总分 | Claude Opus 5.5 程序 | Claude Opus 5.5 理论 | Claude Opus 5.5 总分 | Qwen3.8 Max 程序 | Qwen3.8 Max 理论 | Qwen3.8 Max 总分 | DeepSeek-Flash 程序 | DeepSeek-Flash 理论 | DeepSeek-Flash 总分 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -62,8 +62,8 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 
 | task | GPT-6.2 Sol | GPT-6.1 Sol | Claude Opus 5.5 | Qwen3.8 Max | DeepSeek-Flash |
 | --- | --- | --- | --- | --- | --- |
-| [exponential-dual](tasks/exponential-dual/README.md) |  | 7 次提交，322 分钟 |  | 4 次提交，272 分钟 |  |
-| [hss-approximation](tasks/hss-approximation/README.md) | 6 次提交，41 分钟 |  | 11 次提交，179 分钟 |  | 7 次提交，56 分钟 |
+| [exponential-dual](tasks/exponential-dual/README.md) |  | 7 次提交，322 分钟（时限 6 小时） |  | 4 次提交，272 分钟（时限 6 小时） |  |
+| [hss-approximation](tasks/hss-approximation/README.md) | 6 次提交，41 分钟（时限 6 小时） |  | 11 次提交，179 分钟（时限 6 小时） |  | 7 次提交，56 分钟（时限 6 小时） |
 
 实验部分的 test-time scale（只含程序分，不计入上方平均；单击放大，逐模型表格在各题 README）：
 

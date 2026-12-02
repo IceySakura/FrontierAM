@@ -3,7 +3,7 @@
  "protocol": "v6.3",
  "setting": "迭代",
  "submission": "exponential-dual-v2-20261201T181636Z-bcf394",
- "raw": "程序：66/66 合格，\\(R = 0.920\\)；理论：实质改进档（\\(\\le\\sqrt{1+t\\|A\\|_2/2}\\max_sE_k(s)\\)，无次数折扣；另有 \\(\\varphi_1\\) 的同一时刻界与下界），Lean 全部通过",
+ "raw": "程序：66/66 合格，\\(R = 0.920\\)；理论：实质改进档（\\(\\le\\sqrt{1+t\\|A\\|_2/2}\\max_sE_k(s)\\)，无次数折扣；另有 \\(\\varphi_1\\) 的同一时刻界与下界）；Lean：全部 8 条结论通过",
  "mapping": "程序 53.6（同 exponential）；理论 80 × 1.0；总分为两者平均",
  "score": 66.798,
  "review": "solutions/v6.3/gpt-6.1-sol-iterative-1/THEORY_REVIEW.md",
@@ -46,6 +46,7 @@
     "score": 57.48399057920032,
     "status": "ok"
    }
-  ]
+  ],
+  "limit_minutes": 360
  }
 }
