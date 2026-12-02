@@ -1,0 +1,51 @@
+{
+ "model": "deepseek-flash",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "hss-approximation-v1-20261201T201843Z-a5e6b1",
+ "raw": "程序：72/72 合格，\\(E = 0.4584\\)（最慢 2.5 s）；理论：声称 Rademacher 素描版 T13 存在离散降秩致命反例与关键证明缺口，Lean 仅为空壳标量算术（闸门不通过）",
+ "mapping": "程序 49.8（\\(50(U-E)/(U-W_{r2})\\)；旧 r1 为 66.1）；理论 0.0；总分为两者平均",
+ "score": 24.876,
+ "review": "solutions/v6.3/deepseek-flash-iterative-1/THEORY_REVIEW.md",
+ "process": {
+  "minutes": 56.2,
+  "public_tests": 7,
+  "public_curve": [
+   {
+    "minute": 22.4,
+    "score": null,
+    "status": "invalid_submission"
+   },
+   {
+    "minute": 35.8,
+    "score": 48.94606507583718,
+    "status": "ok"
+   },
+   {
+    "minute": 39.2,
+    "score": 48.19746175447229,
+    "status": "ok"
+   },
+   {
+    "minute": 43.5,
+    "score": 48.622359169198155,
+    "status": "ok"
+   },
+   {
+    "minute": 45.8,
+    "score": 49.17381658398813,
+    "status": "ok"
+   },
+   {
+    "minute": 47.4,
+    "score": 49.17381658398813,
+    "status": "ok"
+   },
+   {
+    "minute": 52.8,
+    "score": 49.21602650494659,
+    "status": "ok"
+   }
+  ]
+ }
+}

@@ -19,14 +19,14 @@ import tarfile
 
 from pathlib import Path
 
-from board_stats import (CHART_FILES, HIDDEN, SETTINGS, averages, chart_svgs, rank_models, scale_average_table, scale_data,
-                         scale_task_table)
+from board_stats import (CHART_FILES, DUAL_FIELDS, HIDDEN, SETTINGS, averages, chart_svgs, dual_averages,
+                         rank_dual_models, rank_models, scale_average_table, scale_data, scale_task_table)
 
 ROOT = Path(__file__).resolve().parents[2]
 TASKS = ROOT / 'tasks'
 TEXT = {'.md', '.py', '.txt', '.json', '.sh', '.c', '.cc', '.cpp', '.h', '.hpp', '.R', '.toml', '.yaml', '.yml', '.jl',
         '.m', '.cfg', ''}
-MODEL = {'gpt-6.1-sol': 'GPT-6.1 Sol', 'gpt-6.2-sol': 'GPT-6.2 Sol', 'gpt-6-astra': 'GPT-6 Astra', 'claude-opus-5-5': 'Claude Opus 5.5', 'qwen3.8-max-0902': 'Qwen3.8 Max', 'hy4': 'Hunyuan 4', 'intern-s2': 'Intern S2', 'qwen4-max': 'Qwen4 Max', 'minimax-m3.1-flash': 'MiniMax M3.1 Flash', 'glm-5.4': 'GLM-5.4', 'glm-5.3': 'GLM-5.3'}
+MODEL = {'gpt-6.1-sol': 'GPT-6.1 Sol', 'gpt-6.2-sol': 'GPT-6.2 Sol', 'gpt-6-astra': 'GPT-6 Astra', 'claude-opus-5-5': 'Claude Opus 5.5', 'qwen3.8-max-0902': 'Qwen3.8 Max', 'hy4': 'Hunyuan 4', 'intern-s2': 'Intern S2', 'qwen4-max': 'Qwen4 Max', 'minimax-m3.1-flash': 'MiniMax M3.1 Flash', 'glm-5.4': 'GLM-5.4', 'glm-5.3': 'GLM-5.3', 'deepseek-flash': 'DeepSeek-Flash'}
 SETTING = {'单轮': 'single', '迭代': 'iterative'}
 REFERENCE_SOURCES = {
     'galaxy-gravity': ['.runtime-ops/galaxy-gravity-v2/packages/operator/operator/baselines'],
@@ -276,19 +276,63 @@ COLUMNS = [('gpt-6.2-sol', '单轮'), ('gpt-6.2-sol', '迭代'), ('gpt-6-astra',
            ('qwen3.8-max-0902', '单轮'), ('qwen3.8-max-0902', '迭代'), ('minimax-m3.1-flash', '单轮'), ('minimax-m3.1-flash', '迭代'),
            ('glm-5.4', '单轮'), ('glm-5.4', '迭代'), ('glm-5.3', '单轮'), ('glm-5.3', '迭代'), ('intern-s2', '单轮'), ('intern-s2', '迭代')]
 PROTOCOLS = ('v6.3', 'v6.2', 'v6.1', 'v6')  # newest first; the board shows the newest one that has results
-DUAL_NOTE = '程序与理论在同一次会话中完成；总分 = (程序分 + 理论分) / 2，参照 50。不计入上表平均。'
+DUAL_NOTE = '程序与理论在同一次会话中完成（6 小时迭代）；总分 = (程序分 + 理论分) / 2，参照 50。不计入上表平均。'
 
 
-def dual_table(metas: list[dict], names: list[str]) -> list[str]:
-    """One row per attempt of every dual (experiment plus theory) task, newest group only."""
-    def fmt(x):
-        return '—' if x is None else f'{x:.1f}'
-    rows = []
+def dual_table(metas: list[dict], names: list[str]) -> str:
+    """Matrix scoreboard for dual (experiment plus theory) tasks, mirroring the single-experiment board:
+    one row per task + average, three columns per model (程序 / 理论 / 总分), plus a matching process table."""
+    groups = [m['result_groups'][0] for m in metas if m['result_groups']]
+    seen = []
+    for g in groups:
+        for r in g['results']:
+            if r['model'] not in seen and r['model'] not in HIDDEN:
+                seen.append(r['model'])
+    if not seen:
+        return ''
+    models = rank_dual_models(groups, seen)
+    labels = (('program_score', '程序', False), ('theory_score', '理论', False), ('score', '总分', True))
+    score_head = ['task', *(f'{MODEL.get(m, m)} {lbl}' for m in models for _, lbl, _ in labels)]
+    proc_head = ['task', *(MODEL.get(m, m) for m in models)]
+    score_rows, proc_rows = [], []
     for meta, name in zip(metas, names):
-        for r in (meta['result_groups'][0]['results'] if meta['result_groups'] else []):
-            rows.append([f'[{name}](tasks/{name}/README.md)', MODEL.get(r['model'], r['model']),
-                         fmt(r.get('program_score')), fmt(r.get('theory_score')), f'**{fmt(r.get("score"))}**'])
-    return md_table(['task', '模型', '程序分', '理论分', '总分'], rows)
+        if not meta['result_groups']:
+            continue
+        results = meta['result_groups'][0]['results']
+        link = f'[{name}](tasks/{name}/README.md)'
+        row_s, row_p = [link], [link]
+        for m in models:
+            hits = sorted((r for r in results if r['model'] == m), key=lambda r: r.get('attempt', 1))
+            for field, _, bold in labels:
+                if not hits:
+                    row_s.append('')
+                else:
+                    parts = []
+                    for r in hits:
+                        v = r.get(field)
+                        if v is None:
+                            parts.append('—')
+                        else:
+                            parts.append(f'**{v:.1f}**' if bold else f'{v:.1f}')
+                    row_s.append(' / '.join(parts))
+            row_p.append(' / '.join(process_text(r.get('_process'), True) or '—' for r in hits) if hits else '')
+        score_rows.append(row_s)
+        proc_rows.append(row_p)
+    dmeans = dual_averages(groups, models)
+    avg_row = ['**平均**']
+    for m in models:
+        for field in DUAL_FIELDS:
+            mean, cnt = dmeans[(m, field)]
+            if mean is None:
+                avg_row.append('—')
+            else:
+                suffix = f' ({cnt}/{len(groups)})' if cnt < len(groups) else ''
+                avg_row.append(f'**{mean:.1f}**{suffix}')
+    score_rows.append(avg_row)
+    return ('\n'.join(md_table(score_head, score_rows))
+            + '\n\n满分 100，参照 = 50；列按总分平均排序（还缺格的行按缺格记 0 估算位置）；平均为各题分数的简单平均，没有成绩的题不计。\n\n'
+            + '**提交次数与用时**\n\n'
+            + '\n'.join(md_table(proc_head, proc_rows)))
 
 
 def write_board(metas: list[dict], names: list[str]) -> None:
@@ -332,8 +376,9 @@ def write_board(metas: list[dict], names: list[str]) -> None:
              + '\n'.join(scores) + '\n\n满分 100，参照 = 50；列按迭代平均分排序（还缺格的行按缺格记 0 估算位置）；平均为各题分数的简单平均，没有成绩的题不计。\n\n**提交次数与用时**\n\n'
              + '\n'.join(process))
     if dual:
-        board += ('\n\n## 双考题（实验 + 理论）\n\n' + DUAL_NOTE + '\n\n'
-                  + '\n'.join(dual_table([m for m, _ in dual], [n for _, n in dual])))
+        dual_md = dual_table([m for m, _ in dual], [n for _, n in dual])
+        if dual_md:
+            board += '\n\n## 双考题（实验 + 理论）\n\n' + DUAL_NOTE + '\n\n' + dual_md
     data = scale_data()
     if data:
         head, rows = scale_average_table(data, MODEL)

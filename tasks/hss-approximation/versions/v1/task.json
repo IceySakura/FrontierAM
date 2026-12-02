@@ -1,8 +1,8 @@
 {
   "name": "hss-approximation-v1",
   "title": "黑盒矩阵向量乘下的层次半可分矩阵（HSS）逼近（实验 + 理论，v1）",
-  "status": "candidate",
-  "status_reason": "New dual (experiment + theory) task built 2026-12-01 around Amsel et al. (SIMAX 2026) and Levitt-Martinsson (SISC 2024): black-box matvec HSS approximation in tight O(k) and moderate O(kL) query budgets against mathematically guaranteed per-instance lower bounds, paired with open problems OP-00177 (depth-independent O(k) matvecs) and OP-00176 (constant-factor quasi-optimality). Trial runs only; not on the main board.",
+  "status": "formal",
+  "status_reason": "Dual (experiment + theory) task on the main board (promoted 2026-12-02 with public-tuned r2 strong human reference W=0.4505): black-box matvec HSS approximation in tight O(k) and moderate O(kL) query budgets against mathematically guaranteed per-instance lower bounds, paired with Amsel et al. (SIMAX 2026) and open problems OP-00177 / OP-00176.",
   "case_limit_s": 30,
   "images": {
     "task": {

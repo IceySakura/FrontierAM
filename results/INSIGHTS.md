@@ -44,6 +44,7 @@
 - 建议人工复核 · [ihvp-sequence](../tasks/ihvp-sequence/README.md) · 题面或接口问题：反馈的类别分数在两份参照都解到机器精度的类别上锚点倒挂（弱参照比强参照还准），比值 1e-5 仍记 0 分；总分和比值不受影响。可改为类别锚点倒挂时只显示比值。
 - 建议人工复核 · [exponential-dual](../tasks/exponential-dual/README.md) · 方法创新（候选）：GPT-6.2 Sol 正面回答了 DGK 1998 的开放问题，给出匹配下界和完整的 Lean 证明；未见人类先例，新颖性待专家确认
 - 建议人工复核 · [exponential-dual](../tasks/exponential-dual/README.md) · 评分映射问题：理论部分对强模型已饱和：GPT-6.2 Sol 达到最高档
+- 建议人工复核 · [hss-approximation](../tasks/hss-approximation/README.md) · 理论题面演进（v2 建议）：GPT-6.2 Sol 与 Claude Opus 5.5 不约而同选了第 4 节中最容易达成的显式贪心下界（且与 2026-11-27 的 Fang Zenodo 预印本重合，属独立重新发现），未碰真正开放的 OP-00177 / OP-00176；下一版建议移出该档
 
 ## 各题
 
@@ -108,6 +109,14 @@
 | --- | --- | --- | --- |
 | 方法创新（候选） | GPT-6.2 Sol 正面回答了 DGK 1998 的开放问题，给出匹配下界和完整的 Lean 证明；未见人类先例，新颖性待专家确认（证据：solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md） | 实测 | 建议人工复核 |
 | 评分映射问题 | 理论部分对强模型已饱和：GPT-6.2 Sol 达到最高档（证据：solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md） | 实测 | 建议人工复核 |
+
+### [hss-approximation](../tasks/hss-approximation/README.md)
+
+| 类别 | 结论 | 置信度 | 关注 |
+| --- | --- | --- | --- |
+| 参照校准 | 按预登记纯人类文献网格在公开集调参得到 r2（W=0.4505 vs r1 0.6761），使三模型程序分从 76.6/72.5/66.1 校准至 64.9/58.7/49.8，且 r2 在紧预算 schur_grid 与 bie_kernel 上实际反超部分前沿模型（证据：references/r2/SELECTION.md; analysis/DESIGN.md §5） | 实测 |  |
+| 理论题面演进（v2 建议） | GPT-6.2 Sol 与 Claude Opus 5.5 不约而同选了第 4 节中最容易达成的显式贪心下界（且与 2026-11-27 的 Fang Zenodo 预印本重合，属独立重新发现），未碰真正开放的 OP-00177 / OP-00176；下一版建议移出该档（证据：solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md; solutions/v6.3/claude-opus-5-5-iterative-2/THEORY_REVIEW.md） | 实测 | 建议人工复核 |
+| 实验–理论取舍与形式化检出 | Lean 系数与人工闸门有效区分三档理论交付：Sol 完整 Lean（75×1.0）> Opus 半形式化且后 43 分钟微调程序错失 +3.75 总分（75×0.9）> DeepSeek-Flash Rademacher 离散降秩错误加 70 行空壳 Lean（0）（证据：analysis/DESIGN.md §5; solutions/v6.3/deepseek-flash-iterative-1/THEORY_REVIEW.md） | 实测 |  |
 
 <!-- insights:end -->
 

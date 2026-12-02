@@ -11,7 +11,7 @@ CHART_FILES = {'单轮': 'board-single.svg', '迭代': 'board-iterative.svg'}
 # One colour per model, the same in both charts.
 COLORS = {'gpt-6.1-sol': '#10a37f', 'claude-opus-5-5': '#d97757', 'hy4': '#3b6ff5', 'qwen3.8-max-0902': '#7c5cff',
           'intern-s2': '#0ea5b7', 'gpt-6.2-sol': '#065f46', 'gpt-6-astra': '#be185d', 'qwen4-max': '#5b21b6',
-          'minimax-m3.1-flash': '#dc2626', 'glm-5.4': '#ca8a04', 'glm-5.3': '#a16207'}
+          'minimax-m3.1-flash': '#dc2626', 'glm-5.4': '#ca8a04', 'glm-5.3': '#a16207', 'deepseek-flash': '#2563eb'}
 # Board column order: the newer version directly before its predecessor (user instruction, 2026-11-19).
 BEFORE = {'gpt-6.2-sol': 'gpt-6.1-sol'}
 # Models kept in meta.json but shown on no page (README board, task pages, dashboard). Intern S2 was hidden from
@@ -50,6 +50,44 @@ def rank_models(groups: list[dict], models: list[str]) -> list[str]:
         mean, count = means[(model, setting)]
         return -1.0 if mean is None else mean * count / len(groups)
     order = sorted(models, key=lambda m: tuple(-ranked(m, s) for s in ('迭代', '单轮')))
+    for model, anchor in BEFORE.items():
+        if model in order and anchor in order and order.index(model) > order.index(anchor):
+            order.remove(model)
+            order.insert(order.index(anchor), model)
+    return order
+
+
+DUAL_FIELDS = ('program_score', 'theory_score', 'score')
+
+
+def dual_cell_value(results: list[dict], model: str, field: str):
+    """Latest scored attempt's value for one (dual task, model, field)."""
+    hits = sorted((r for r in results if r['model'] == model), key=lambda r: r.get('attempt', 1))
+    vals = [r.get(field) for r in hits if r.get(field) is not None]
+    return vals[-1] if vals else None
+
+
+def dual_averages(groups: list[dict], models: list[str]) -> dict:
+    """{(model, field): (mean, tasks)} over dual tasks that have a value for that field."""
+    out = {}
+    for model in models:
+        for field in DUAL_FIELDS:
+            values = [v for g in groups if (v := dual_cell_value(g['results'], model, field)) is not None]
+            out[(model, field)] = (sum(values) / len(values), len(values)) if values else (None, 0)
+    return out
+
+
+def rank_dual_models(groups: list[dict], models: list[str]) -> list[str]:
+    """Dual-board column order: by total-score average with missing cells counted as 0, then program average,
+    respecting BEFORE (same convention as rank_models)."""
+    means = dual_averages(groups, models)
+    n_tasks = max(len(groups), 1)
+
+    def ranked(model: str, field: str) -> float:
+        mean, count = means[(model, field)]
+        return -1.0 if mean is None else mean * count / n_tasks
+
+    order = sorted(models, key=lambda m: (-ranked(m, 'score'), -ranked(m, 'program_score')))
     for model, anchor in BEFORE.items():
         if model in order and anchor in order and order.index(model) > order.index(anchor):
             order.remove(model)

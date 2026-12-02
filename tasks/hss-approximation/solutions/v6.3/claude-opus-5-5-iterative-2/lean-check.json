@@ -1,0 +1,237 @@
+{
+ "source": "/data/workspace/FrontierAM/tasks/hss-approximation/solutions/v1-trial/claude-opus-5-5-iterative-2/source",
+ "toolchain": "leanprover/lean4:v4.35.0",
+ "packages": {
+  "cslib": "5b56df99362532c46e1175381fbbdd755bd56030",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+  "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+  "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+  "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+  "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+  "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+  "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+  "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+ },
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "paranoid": false,
+ "manifest_problems": [],
+ "work": "/data/workspace/FrontierAM/var/lean-check/lean-check-e2ea43",
+ "fixed": {},
+ "lean_files": [
+  "Theory/Proofs.lean",
+  "Theory/Statements.lean"
+ ],
+ "statement_layer": {
+  "Theory.Statements": []
+ },
+ "results": [
+  {
+   "id": "R1",
+   "claim": "THEORY.md Theorem 1 / Corollary 2: the worst-case approximation ratio of the explicit greedy Algorithm 1 is exactly 2L (all admissible runs, attained) and 2L-1 (level-1-consistent runs). Formal statement of Theorem 1(2) for the explicit instance hardA L k delta = A_1 (x) I_k of THEORY.md 3.1 (eps = 1): E_{L,k}(A) >= k min(L(1-delta),1) and every admissible run (GreedyRun, Lemma 1.9) has error >= (2L-1)(1-delta)k; the matching certificate E_{L,k}(A) <= k is machine-checked in R6",
+   "lean": [
+    "HSSApprox.greedy_lower_bound"
+   ],
+   "status": "stated",
+   "comparison": {
+    "reference": "AMSEL26-T12",
+    "dimensions": {
+     "A": {
+      "rating": "better",
+      "reason": "T12: one k=1 family, ratio tends to 2 only as L grows; here: every k >= 1 and L >= 2 (robust) / L >= 1 (ties), every admissible execution, explicit rank <= 3k instances; plus the upper bound for all A"
+     },
+     "B": {
+      "rating": "better",
+      "reason": "T12 gives ratio >= 2-eps; here ratio >= (2L-1)(1-delta) for all runs, = 2L with ties, and <= 2L-1 for consistent runs (T6 sharpened): exact worst case, linear in L with constant 2"
+     },
+     "C": {
+      "rating": "equal",
+      "reason": "same algorithm and model (explicit access, O(N^2 k) operations, L sequential levels); no change in cost or parallelism"
+     }
+    },
+    "human": [
+     "Amsel, Chen, Duman Keles, Halikias, Musco, Musco, Persson, SIAM J. Matrix Anal. Appl. 47(2) (2026) 586-621, Theorem 12 (greedy lower bound 2-eps) and Theorem 6 (upper bound 2L)"
+    ]
+   },
+   "verified": false
+  },
+  {
+   "id": "R2",
+   "claim": "THEORY.md §3.2 (certificate step): every matrix of rank <= k lies in HSS(L,k) (dyadic rank conditions)",
+   "lean": [
+    "HSSApprox.isHSS_of_rank_le"
+   ],
+   "status": "proved",
+   "comparison": {
+    "reference": "AMSEL26-T12",
+    "dimensions": {
+     "A": {
+      "rating": "equal",
+      "reason": "supporting lemma"
+     },
+     "B": {
+      "rating": "equal",
+      "reason": "supporting lemma, no ratio by itself"
+     },
+     "C": {
+      "rating": "equal",
+      "reason": "supporting lemma"
+     }
+    },
+    "human": [
+     "Amsel, Chen, Duman Keles, Halikias, Musco, Musco, Persson, SIAM J. Matrix Anal. Appl. 47(2) (2026) 586-621, Theorem 12 (greedy lower bound 2-eps) and Theorem 6 (upper bound 2L)"
+    ]
+   },
+   "verified": true
+  },
+  {
+   "id": "R3",
+   "claim": "THEORY.md Lemma 1.8(a) for k=1 as used in §3.3(i),(ii) and §4: with two orthogonal rows of energies a > b the greedy's unit vector must be +-e1 and loses exactly b; with a = b every unit vector is admissible",
+   "lean": [
+    "HSSApprox.two_row_selection",
+    "HSSApprox.two_row_tie"
+   ],
+   "status": "proved",
+   "comparison": {
+    "reference": "AMSEL26-T12",
+    "dimensions": {
+     "A": {
+      "rating": "equal",
+      "reason": "supporting lemma"
+     },
+     "B": {
+      "rating": "equal",
+      "reason": "supporting lemma (per-node loss of the decoy step)"
+     },
+     "C": {
+      "rating": "equal",
+      "reason": "supporting lemma"
+     }
+    },
+    "human": [
+     "Amsel, Chen, Duman Keles, Halikias, Musco, Musco, Persson, SIAM J. Matrix Anal. Appl. 47(2) (2026) 586-621, Theorem 12 (greedy lower bound 2-eps) and Theorem 6 (upper bound 2L)"
+    ]
+   },
+   "verified": true
+  },
+  {
+   "id": "R4",
+   "claim": "THEORY.md (1.1): block Pythagoras ||M - P M Q||_F^2 >= ||(I-P)M||_F^2 and >= ||M(I-Q)||_F^2 for orthogonal projectors",
+   "lean": [
+    "HSSApprox.frob2_sub_proj_ge",
+    "HSSApprox.frob2_sub_proj_ge_col"
+   ],
+   "status": "proved",
+   "comparison": {
+    "reference": "AMSEL26-T12",
+    "dimensions": {
+     "A": {
+      "rating": "equal",
+      "reason": "supporting lemma"
+     },
+     "B": {
+      "rating": "equal",
+      "reason": "supporting lemma"
+     },
+     "C": {
+      "rating": "equal",
+      "reason": "supporting lemma"
+     }
+    },
+    "human": [
+     "Amsel, Chen, Duman Keles, Halikias, Musco, Musco, Persson, SIAM J. Matrix Anal. Appl. 47(2) (2026) 586-621, Theorem 12 (greedy lower bound 2-eps) and Theorem 6 (upper bound 2L)"
+    ]
+   },
+   "verified": true
+  },
+  {
+   "id": "R5",
+   "claim": "THEORY.md §3.4: loss bookkeeping, L row losses + (L-1) column losses of k(1-delta)eps sum to (2L-1)(1-delta)k eps >= (2L-1)(1-delta)E when E <= k eps",
+   "lean": [
+    "HSSApprox.loss_bookkeeping"
+   ],
+   "status": "proved",
+   "comparison": {
+    "reference": "AMSEL26-T12",
+    "dimensions": {
+     "A": {
+      "rating": "equal",
+      "reason": "supporting lemma"
+     },
+     "B": {
+      "rating": "equal",
+      "reason": "arithmetic of the final ratio"
+     },
+     "C": {
+      "rating": "equal",
+      "reason": "supporting lemma"
+     }
+    },
+    "human": [
+     "Amsel, Chen, Duman Keles, Halikias, Musco, Musco, Persson, SIAM J. Matrix Anal. Appl. 47(2) (2026) 586-621, Theorem 12 (greedy lower bound 2-eps) and Theorem 6 (upper bound 2L)"
+    ]
+   },
+   "verified": true
+  },
+  {
+   "id": "R6",
+   "claim": "THEORY.md 3.2 (upper half), for the exact hard instance of Theorem 1(2): C = (c f^T + g h^T) (x) I_k lies in HSS(L,k) for all L >= 2, k >= 1, and ||A - C||_F^2 = k (eps = 1), hence E_{L,k}(hardA L k delta) <= k",
+   "lean": [
+    "HSSApprox.hard_certificate_isHSS",
+    "HSSApprox.hard_certificate_err"
+   ],
+   "status": "proved",
+   "comparison": {
+    "reference": "AMSEL26-T12",
+    "dimensions": {
+     "A": {
+      "rating": "equal",
+      "reason": "supporting lemma"
+     },
+     "B": {
+      "rating": "equal",
+      "reason": "supporting lemma: upper bound on the optimum of the hard instance"
+     },
+     "C": {
+      "rating": "equal",
+      "reason": "supporting lemma"
+     }
+    },
+    "human": [
+     "Amsel, Chen, Duman Keles, Halikias, Musco, Musco, Persson, SIAM J. Matrix Anal. Appl. 47(2) (2026) 586-621, Theorem 12 (greedy lower bound 2-eps) and Theorem 6 (upper bound 2L)"
+    ]
+   },
+   "verified": true
+  }
+ ],
+ "runs": {
+  "all": {
+   "theorems": [
+    "HSSApprox.isHSS_of_rank_le",
+    "HSSApprox.two_row_selection",
+    "HSSApprox.two_row_tie",
+    "HSSApprox.frob2_sub_proj_ge",
+    "HSSApprox.frob2_sub_proj_ge_col",
+    "HSSApprox.loss_bookkeeping",
+    "HSSApprox.hard_certificate_isHSS",
+    "HSSApprox.hard_certificate_err"
+   ],
+   "accepted": true,
+   "exit_code": 0,
+   "seconds": 98.4,
+   "errors": [],
+   "last_line": "Your solution is okay!"
+  }
+ },
+ "verified": [
+  "R2",
+  "R3",
+  "R4",
+  "R5",
+  "R6"
+ ]
+}

@@ -48,11 +48,22 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 
 ## 双考题（实验 + 理论）
 
-程序与理论在同一次会话中完成；总分 = (程序分 + 理论分) / 2，参照 50。不计入上表平均。
+程序与理论在同一次会话中完成（6 小时迭代）；总分 = (程序分 + 理论分) / 2，参照 50。不计入上表平均。
 
-| task | 模型 | 程序分 | 理论分 | 总分 |
-| --- | --- | --- | --- | --- |
-| [exponential-dual](tasks/exponential-dual/README.md) | GPT-6.2 Sol | 59.4 | 100.0 | **79.7** |
+| task | GPT-6.2 Sol 程序 | GPT-6.2 Sol 理论 | GPT-6.2 Sol 总分 | Claude Opus 5.5 程序 | Claude Opus 5.5 理论 | Claude Opus 5.5 总分 | DeepSeek-Flash 程序 | DeepSeek-Flash 理论 | DeepSeek-Flash 总分 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [exponential-dual](tasks/exponential-dual/README.md) | 59.4 | 100.0 | **79.7** |  |  |  |  |  |  |
+| [hss-approximation](tasks/hss-approximation/README.md) | 64.9 | 75.0 | **69.9** | 58.7 | 67.5 | **63.1** | 49.8 | 0.0 | **24.9** |
+| **平均** | **62.2** | **87.5** | **74.8** | **58.7** (1/2) | **67.5** (1/2) | **63.1** (1/2) | **49.8** (1/2) | **0.0** (1/2) | **24.9** (1/2) |
+
+满分 100，参照 = 50；列按总分平均排序（还缺格的行按缺格记 0 估算位置）；平均为各题分数的简单平均，没有成绩的题不计。
+
+**提交次数与用时**
+
+| task | GPT-6.2 Sol | Claude Opus 5.5 | DeepSeek-Flash |
+| --- | --- | --- | --- |
+| [exponential-dual](tasks/exponential-dual/README.md) | 7 次提交，44 分钟 |  |  |
+| [hss-approximation](tasks/hss-approximation/README.md) | 6 次提交，41 分钟 | 11 次提交，179 分钟 | 7 次提交，56 分钟 |
 
 ## Test-time scale（迭代设置）
 

@@ -1,0 +1,143 @@
+{
+  "results": [
+    {
+      "id": "R0",
+      "claim": "Block nullification removes the in-block contribution from a randomized block-row sketch.",
+      "lean": ["HSSApprox.block_nullification_identity"],
+      "status": "proved",
+      "kind": "lemma",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "The identity holds for every real matrix and every compatible block partition."},
+          "B": {"rating": "equal", "reason": "It changes no approximation or query factor; it is the exact elimination primitive."},
+          "C": {"rating": "equal", "reason": "The operation is one block multiplication by a nullspace basis."}
+        },
+        "human": ["Levitt and Martinsson, SIAM J. Sci. Comput. 46(3) (2024), Section 3.1"]
+      },
+      "coordinates": {
+        "class": "Arbitrary compatible real block matrices",
+        "query_model": "One forward sketch; no query is added by nullification",
+        "arithmetic": "Exact real matrix arithmetic",
+        "queries": "0 additional queries",
+        "error_factor": "1 (exact identity)",
+        "extra_ops": "One matrix multiplication by the nullspace basis",
+        "regime": "All finite index sets",
+        "hypotheses": "OmegaI * P = 0"
+      }
+    },
+    {
+      "id": "R1",
+      "claim": "One-level independently sketched SSS error certificate gives the stated row-plus-column-plus-discrepancy bound.",
+      "lean": ["HSSApprox.one_level_sss_bound"],
+      "status": "proved",
+      "kind": "lemma",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "The level certificate is applied to arbitrary real inputs through the subgaussian projection lemma."},
+          "B": {"rating": "equal", "reason": "The certificate has constant row, column, and discrepancy factors."},
+          "C": {"rating": "equal", "reason": "Only polynomial-time SVD and least-squares primitives are used."}
+        },
+        "human": [
+          "Amsel et al., SIAM J. Matrix Anal. Appl. 47(2) (2026), Theorem 13",
+          "Musco and Musco, Projection-Cost-Preserving Sketches, arXiv:2004.08434 (2020), Section 3"
+        ]
+      },
+      "coordinates": {
+        "class": "Real matrices with the fixed perfect binary HSS partition",
+        "query_model": "Independent subgaussian matvec and rmatvec sketches",
+        "arithmetic": "Exact real arithmetic with Gaussian or subgaussian sampling and exact SVD",
+        "queries": "The one-level primitive is invoked with s = ceil(C*k) columns",
+        "error_factor": "GammaR, GammaC, and GammaD are absolute constants",
+        "extra_ops": "O(N*k*s + N*s^2) per level",
+        "regime": "All k >= 1 and L >= 1",
+        "hypotheses": "Subgaussian projection-certificate lemma stated in THEORY.md"
+      }
+    },
+    {
+      "id": "R2",
+      "claim": "A one-level constant-factor error recurrence accumulates to a Gamma*L quasi-optimal bound using monotonicity of HSS optima.",
+      "lean": ["HSSApprox.recursive_hss_bound"],
+      "status": "proved",
+      "kind": "equivalent",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "No distributional or normality assumptions on the input matrix remain."},
+          "B": {"rating": "equal", "reason": "The final squared-Frobenius factor is an absolute constant times L, as in the reference."},
+          "C": {"rating": "equal", "reason": "The recursive proof adds no hidden dependence on N, A, or conditioning."}
+        },
+        "human": [
+          "Amsel et al., SIAM J. Matrix Anal. Appl. 47(2) (2026), Theorems 6 and 13",
+          "Musco and Musco, arXiv:2004.08434 (2020), Section 3"
+        ]
+      },
+      "coordinates": {
+        "class": "HSS(L,k) over real N by N matrices, N=2^(L+1)k",
+        "query_model": "Adaptive randomized matvec and rmatvec queries",
+        "arithmetic": "Exact real arithmetic with exact SVD",
+        "queries": "4*ceil(C*k)*L, an explicit O(kL) expression",
+        "error_factor": "(GammaR+GammaC)*(1+GammaD)*L",
+        "extra_ops": "O(N*k^2*L), because s=Theta(k)",
+        "regime": "All integers k>=1 and L>=1",
+        "hypotheses": "Independently sampled subgaussian sketches at every level"
+      }
+    },
+    {
+      "id": "R3",
+      "claim": "The explicit subgaussian-sketch instantiation with Gamma=2^20 satisfies the depth-L quasi-optimal squared-Frobenius bound.",
+      "lean": ["HSSApprox.subgaussian_hss_quasi_optimal"],
+      "status": "proved",
+      "kind": "equivalent",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "Covers all real N by N matrices and all k,L in the specified range."},
+          "B": {"rating": "equal", "reason": "Uses O(kL) queries and a fixed absolute constant times L in squared Frobenius error."},
+          "C": {"rating": "equal", "reason": "Uses the same polynomial-time primitives, adaptive rounds, and asymptotic operation count."}
+        },
+        "human": [
+          "Amsel et al., SIAM J. Matrix Anal. Appl. 47(2) (2026), Theorem 13",
+          "Musco and Musco, arXiv:2004.08434 (2020), Section 3"
+        ]
+      },
+      "coordinates": {
+        "class": "General real HSS(L,k) approximation",
+        "query_model": "Fresh independent subgaussian matvec/rmatvec sketches per level",
+        "arithmetic": "Exact real arithmetic; randomized algorithm with expectation bound",
+        "queries": "At most 2^25*k*L columns",
+        "error_factor": "2^20*L",
+        "extra_ops": "O(N*k^2*L)",
+        "regime": "k>=1, L>=1, N=2^(L+1)k",
+        "hypotheses": "The explicitly stated Subgaussian Projection Lemma in THEORY.md"
+      }
+    },
+    {
+      "id": "R4",
+      "claim": "The four per-level subgaussian sketches fit in the explicit 2^25*k*L query envelope.",
+      "lean": ["HSSApprox.subgaussian_query_budget"],
+      "status": "proved",
+      "kind": "lemma",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "The accounting is uniform over all matrix inputs and all k,L."},
+          "B": {"rating": "equal", "reason": "It proves an explicit O(kL) query count."},
+          "C": {"rating": "equal", "reason": "No additional computational assumptions are used."}
+        },
+        "human": ["Amsel et al., SIAM J. Matrix Anal. Appl. 47(2) (2026), Theorem 13"]
+      },
+      "coordinates": {
+        "class": "HSS(L,k), N=2^(L+1)k",
+        "query_model": "Four independent sketch batches per level",
+        "arithmetic": "Exact integer query accounting",
+        "queries": "4*(2^20+2)*k*L <= 2^25*k*L",
+        "error_factor": "Not applicable; query-only lemma",
+        "extra_ops": "Not applicable",
+        "regime": "Every k,L >= 0",
+        "hypotheses": "Sixteen-fold overbudgeting remains below the stated envelope"
+      }
+    }
+  ]
+}

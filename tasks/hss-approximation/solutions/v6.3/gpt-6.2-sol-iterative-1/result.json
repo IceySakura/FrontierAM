@@ -1,0 +1,46 @@
+{
+ "model": "gpt-6.2-sol",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "hss-approximation-v1-20261201T100624Z-a971a9",
+ "raw": "程序：72/72 合格，\\(E = 0.3166\\)（最慢 9.8 s）；理论：显式贪心算法 1 最坏比精确为 \\(2L-1\\)（相容）/ \\(2L\\)（并列），主定理完整 Lean 证明通过（1,369 行）",
+ "mapping": "程序 64.9（\\(100-50E/W_{r2}\\)；旧 r1 为 76.6）；理论 75 × 1.0；总分为两者平均",
+ "score": 69.934,
+ "review": "solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md",
+ "process": {
+  "minutes": 41.0,
+  "public_tests": 6,
+  "public_curve": [
+   {
+    "minute": 3.3,
+    "score": 64.1806656394719,
+    "status": "ok"
+   },
+   {
+    "minute": 21.2,
+    "score": 68.76902746699196,
+    "status": "ok"
+   },
+   {
+    "minute": 23.4,
+    "score": 69.67169699876366,
+    "status": "ok"
+   },
+   {
+    "minute": 29.5,
+    "score": 77.33731693884108,
+    "status": "ok"
+   },
+   {
+    "minute": 33.5,
+    "score": 76.26433597489518,
+    "status": "ok"
+   },
+   {
+    "minute": 36.0,
+    "score": 79.22311805710817,
+    "status": "ok"
+   }
+  ]
+ }
+}

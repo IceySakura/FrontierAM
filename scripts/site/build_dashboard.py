@@ -26,8 +26,8 @@ from pathlib import Path
 
 import markdown
 
-from board_stats import (HIDDEN, SETTINGS, averages, chart_svgs, rank_models, ranking_html, scale_average_table, scale_data,
-                         scale_task_table)
+from board_stats import (HIDDEN, SETTINGS, averages, chart_svgs, dual_averages, rank_dual_models, rank_models,
+                         ranking_html, scale_average_table, scale_data, scale_task_table)
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / 'dashboard'
@@ -35,7 +35,7 @@ MATH = re.compile(r'(\$\$.+?\$\$|\\\[.+?\\\]|\\\(.+?\\\)|(?<![\\$])\$[^$\n]+?\$)
 LINK = re.compile(r'\[([^\]]+)\]\((?!https?://)[^)]+\)')
 MODEL_NAMES = {'gpt-6.1-sol': 'GPT-6.1 Sol', 'gpt-6.2-sol': 'GPT-6.2 Sol', 'gpt-6-astra': 'GPT-6 Astra', 'claude-opus-5-5': 'Claude Opus 5.5',
                'hy4': 'Hunyuan 4', 'intern-s2': 'Intern S2', 'step-5-preview': 'Step-5 Preview', 'deepseek-v4-pro': 'DeepSeek V4 Pro',
-               'minimax-m3.1-flash': 'MiniMax M3.1 Flash', 'qwen3.8-max-0902': 'Qwen3.8 Max', 'qwen4-max': 'Qwen4 Max', 'glm-5.4': 'GLM-5.4', 'glm-5.3': 'GLM-5.3'}
+               'minimax-m3.1-flash': 'MiniMax M3.1 Flash', 'qwen3.8-max-0902': 'Qwen3.8 Max', 'qwen4-max': 'Qwen4 Max', 'glm-5.4': 'GLM-5.4', 'glm-5.3': 'GLM-5.3', 'deepseek-flash': 'DeepSeek-Flash'}
 GROUP_NAMES = {'linear': '线性', 'quadratic': '二次', 'soc': '二阶锥', 'psd': '半正定', 'exponential': '指数锥'}
 
 
@@ -465,18 +465,56 @@ BOARD_MODELS = ['gpt-6.2-sol', 'gpt-6-astra', 'gpt-6.1-sol', 'claude-opus-5-5', 
 
 
 def dual_html(tasks: list[dict]) -> str:
-    """Dual (experiment plus theory) tasks: one row per attempt of the newest group, outside the main averages."""
+    """Dual (experiment plus theory) tasks: matrix table mirroring the main single-experiment board."""
     from build_task_pages import DUAL_NOTE
-    rows = ''.join(
-        f'<tr><td><a href="tasks/{t["id"]}.html">{html.escape(t.get("name", t["title"]))}</a></td>'
-        f'<td>{html.escape(model_name(r["model"]))}</td>'
-        f'<td>{fmt_score(r.get("program_score"))}</td><td>{fmt_score(r.get("theory_score"))}</td>'
-        f'<td><span class="score {score_class(r.get("score"))}">{fmt_score(r.get("score"))}</span></td></tr>'
-        for t in tasks for r in (t['result_groups'][0]['results'] if t['result_groups'] else []))
-    if not rows:
+    groups = [t['result_groups'][0] for t in tasks if t['result_groups']]
+    seen = []
+    for g in groups:
+        for r in g['results']:
+            if r['model'] not in seen and r['model'] not in HIDDEN:
+                seen.append(r['model'])
+    if not seen:
         return ''
-    return (f'<h2>双考题（实验 + 理论）</h2><p>{html.escape(DUAL_NOTE)}</p><table class="matrix"><tr><th>题目</th><th>模型</th>'
-            f'<th>程序分</th><th>理论分</th><th>总分</th></tr>{rows}</table>')
+    models = rank_dual_models(groups, seen)
+    head = ''.join(f'<th>{html.escape(model_name(m))}</th>' for m in models)
+    rows = []
+    for task in tasks:
+        if not task['result_groups']:
+            continue
+        newest = task['result_groups'][0]
+        name = html.escape(task.get('name', task['title']))
+        cells = []
+        for m in models:
+            hits = ordered([r for r in newest['results'] if r['model'] == m])
+            if not hits:
+                cells.append('<td></td>')
+                continue
+            parts = []
+            for r in hits:
+                proc = process_cell(task, r)
+                parts.append(
+                    f'<small>总分</small> <span class="score {score_class(r.get("score"))}">{fmt_score(r.get("score"))}</span>'
+                    f'<br><small>程序 {fmt_score(r.get("program_score"))} · 理论 {fmt_score(r.get("theory_score"))}</small>'
+                    + (f'<br><small>{html.escape(proc)}</small>' if proc else '')
+                )
+            cells.append('<td>' + '<br>'.join(parts) + '</td>')
+        rows.append(f'<tr><td><a href="tasks/{task["id"]}.html">{name}</a><br><small>{html.escape(group_label(newest))}</small></td>'
+                    f'{"".join(cells)}</tr>')
+    dmeans = dual_averages(groups, models)
+    avg_cells = []
+    for m in models:
+        tot, cnt = dmeans[(m, 'score')]
+        prog, _ = dmeans[(m, 'program_score')]
+        theo, _ = dmeans[(m, 'theory_score')]
+        tot_s = '—' if tot is None else f'{tot:.1f}'
+        prog_s = '—' if prog is None else f'{prog:.1f}'
+        theo_s = '—' if theo is None else f'{theo:.1f}'
+        cnt_s = f' <small>({cnt}/{len(groups)})</small>' if 0 < cnt < len(groups) else ''
+        avg_cells.append(f'<td><small>总分</small> <b>{tot_s}</b>{cnt_s}<br><small>程序 {prog_s} · 理论 {theo_s}</small></td>')
+    rows.append('<tr class="avg"><td><b>平均</b></td>' + ''.join(avg_cells) + '</tr>')
+    return (f'<h2>双考题（实验 + 理论）</h2><p>{html.escape(DUAL_NOTE)}'
+            ' 空格表示该模型没有在这道题上尝试；列按总分平均排序（缺格按 0 估算位置）；最后一行为各题分数的简单平均（没有成绩的题不计）。</p>'
+            f'<table class="matrix"><tr><th>题目 / 版本</th>{head}</tr>{"".join(rows)}</table>')
 
 
 def index_page(site: dict, tasks: list[dict]) -> str:
