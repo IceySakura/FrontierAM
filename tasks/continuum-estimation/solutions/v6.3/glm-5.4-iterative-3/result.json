@@ -1,0 +1,56 @@
+{
+ "model": "glm-5.4",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "continuum-estimation-20261202T114806Z-9448ab",
+ "raw": "损失 \\(E = 0.00169627\\)，45 例，单例最长 0.5 秒（一阶 Richardson：\\(U = 0.0176266\\)，GRE 参照 r2（只保留两个光滑核）：\\(W = 0.00151877\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 49.449,
+ "review": null,
+ "process": {
+  "minutes": 230.4,
+  "public_tests": 8,
+  "public_curve": [
+   {
+    "minute": 81.1,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 108.8,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 113.2,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 118.0,
+    "score": 42.126841166261954,
+    "status": "ok"
+   },
+   {
+    "minute": 142.2,
+    "score": 27.5077638005689,
+    "status": "ok"
+   },
+   {
+    "minute": 171.0,
+    "score": 42.63621152130949,
+    "status": "ok"
+   },
+   {
+    "minute": 194.4,
+    "score": 42.74083167811394,
+    "status": "ok"
+   },
+   {
+    "minute": 221.1,
+    "score": 42.74083167811394,
+    "status": "ok"
+   }
+  ]
+ }
+}
