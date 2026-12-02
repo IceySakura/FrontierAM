@@ -1,0 +1,107 @@
+{
+ "toolchain": "leanprover/lean4:v4.35.0",
+ "packages": {
+  "cslib": "5b56df99362532c46e1175381fbbdd755bd56030",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+  "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+  "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+  "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+  "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+  "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+  "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+  "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+ },
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "paranoid": false,
+ "manifest_problems": [],
+ "fixed": {},
+ "lean_files": [
+  "Theory/Proofs.lean",
+  "Theory/Statements.lean"
+ ],
+ "statement_layer": {
+  "Theory.Statements": []
+ },
+ "results": [
+  {
+   "id": "R1",
+   "claim": "THEORY.md, Theorem 1 after the block-ODE reduction: the exact-arithmetic Lanczos exponential error obeys the Duhamel estimate with degree k (not k-2) and the actual off-diagonal coupling beta_(k+1).",
+   "lean": [
+    "LanczosExp.exponential_duhamel_bound"
+   ],
+   "status": "proved",
+   "comparison": {
+    "reference": "DGK98-45",
+    "dimensions": {
+     "A": {
+      "rating": "equal",
+      "reason": "Real symmetric positive semidefinite operators, Euclidean norm, exact arithmetic, same b and t."
+     },
+     "B": {
+      "rating": "better",
+      "reason": "The best-approximation degree is k instead of k-2, and the integral/actual beta form replaces 3||A||^2 t^2 max_s."
+     },
+     "C": {
+      "rating": "equal",
+      "reason": "Both results concern ordinary Lanczos-FA: one matrix-vector product, short recurrence, and O(k) vectors per iteration."
+     }
+    },
+    "human": [
+     "Druskin, Greenbaum, Knizhnerman, SIAM J. Sci. Comput. 19(1) (1998), equation (45)"
+    ]
+   },
+   "verified": true
+  },
+  {
+   "id": "R2",
+   "claim": "THEORY.md, Lemma 2: adding the optimal Krylov tail to the coupled first-block error costs at most the tail norm.",
+   "lean": [
+    "LanczosExp.add_tail_norm_bound"
+   ],
+   "status": "proved",
+   "comparison": {
+    "reference": "DGK98-45",
+    "dimensions": {
+     "A": {
+      "rating": "equal",
+      "reason": "This is the vector-norm triangle step in the same real Hilbert space."
+     },
+     "B": {
+      "rating": "equal",
+      "reason": "It retains the exact residual/tail term rather than weakening it."
+     },
+     "C": {
+      "rating": "equal",
+      "reason": "No additional matrix-vector products or storage are introduced."
+     }
+    },
+    "human": [
+     "Druskin, Greenbaum, Knizhnerman, SIAM J. Sci. Comput. 19(1) (1998)"
+    ]
+   },
+   "verified": true
+  }
+ ],
+ "runs": {
+  "all": {
+   "theorems": [
+    "LanczosExp.exponential_duhamel_bound",
+    "LanczosExp.add_tail_norm_bound"
+   ],
+   "accepted": true,
+   "exit_code": 0,
+   "seconds": 102.7,
+   "errors": [],
+   "last_line": "Your solution is okay!"
+  }
+ },
+ "verified": [
+  "R1",
+  "R2"
+ ]
+}

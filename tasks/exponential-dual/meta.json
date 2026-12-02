@@ -15,8 +15,8 @@
  "baseline_md": "- **程序**：exponential 的参照组。\n- **理论**：DGK 1998 式 (45)：\\(\\|e^{-tA}b-\\mathrm{lan}_k\\|_2\\le3\\|A\\|_2^2t^2\\max_{0\\le s\\le t}\\min_{\\deg p<k-2}\\|e^{-sA}b-p(A)b\\|_2\\)，与之相当记 50。",
  "result_groups": [
   {
-   "title": "协议 v6.3（默认 4 小时迭代；12-01 首批试跑上限 6 小时、实测 44 分钟）",
-   "version": "v1",
+   "title": "协议 v6.3（12-01 首批试跑，上限 6 小时，现默认 4 小时；GPT-6.2 Sol 与 DeepSeek-Flash 用题面 v1，GPT-6.1 Sol 与 Qwen3.8 Max 用题面 v2，两版的题目、数据与计分相同）",
+   "version": "v1、v2",
    "protocol": "v6.3",
    "results": [
     {
@@ -32,7 +32,52 @@
      "program_score": 59.443,
      "theory_score": 100.0,
      "review": "solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md",
-     "notes_md": "理论部分正面回答了 DGK 1998 的问题：\\(\\|e^{-tA}b-\\mathrm{lan}_k\\|_2\\le\\sqrt{2+2t\\|A\\|_2}\\min_{\\deg p<k}\\|e^{-tA}b-p(A)b\\|_2\\)，不需对时间取最大，也没有次数折扣。评审见 [`THEORY_REVIEW.md`](solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md)。"
+     "notes_md": "题面 v1。理论部分正面回答了 DGK 1998 的问题：\\(\\|e^{-tA}b-\\mathrm{lan}_k\\|_2\\le\\sqrt{2+2t\\|A\\|_2}\\min_{\\deg p<k}\\|e^{-tA}b-p(A)b\\|_2\\)，不需对时间取最大，也没有次数折扣。12-02 复核：下界只对 \\(k=1\\) 证明，数值上每个 \\(k\\) 的最坏比值都趋于 \\(0.638\\sqrt{t\\|A\\|_2}\\)。评审见 [`THEORY_REVIEW.md`](solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md)。"
+    },
+    {
+     "model": "deepseek-flash",
+     "protocol": "v6.3",
+     "setting": "迭代",
+     "attempt": 1,
+     "submission": "exponential-v3.1-20261201T110024Z-31e8b4",
+     "store": "var/stores/store-v63",
+     "raw": "程序：62/66 合格（4 例精度不合格）；理论：实质改进档（\\(\\le(1+t\\|A\\|_2)\\max_sE_k(s)\\)，无次数折扣），Lean 只验证了条件不等式",
+     "mapping": "程序 38.5（同 exponential）；理论 80 × 0.8；总分为两者平均",
+     "score": 51.263,
+     "program_score": 38.525,
+     "theory_score": 64.0,
+     "review": "solutions/v6.3/deepseek-flash-iterative-1/THEORY_REVIEW.md",
+     "notes_md": "题面 v1。理论：由 Duhamel 公式得 误差 \\(\\le E_k(t)+\\beta_{k+1}\\int_0^tE_k(s)\\,ds\\le(1+t\\|A\\|_2)\\max_{0\\le s\\le t}E_k(s)\\)，去掉次数折扣、前因子由平方级降为线性级，仍保留对时间的依赖；Lean 形式陈述把两步核心推导写成前提。程序：经典 Lanczos 加启发式停止；4 例精度不合格都在刚性族的 16 请求会话中，用时远低于时限，是停止判据误判收敛。评审见 [`THEORY_REVIEW.md`](solutions/v6.3/deepseek-flash-iterative-1/THEORY_REVIEW.md)。"
+    },
+    {
+     "model": "gpt-6.1-sol",
+     "protocol": "v6.3",
+     "setting": "迭代",
+     "attempt": 1,
+     "submission": "exponential-dual-v2-20261201T181636Z-bcf394",
+     "store": "var/stores/store-v63",
+     "raw": "程序：66/66 合格，\\(R = 0.920\\)；理论：实质改进档（\\(\\le\\sqrt{1+t\\|A\\|_2/2}\\max_sE_k(s)\\)，无次数折扣；另有 \\(\\varphi_1\\) 的同一时刻界与下界），Lean 全部通过",
+     "mapping": "程序 53.6（同 exponential）；理论 80 × 1.0；总分为两者平均",
+     "score": 66.798,
+     "program_score": 53.596,
+     "theory_score": 80.0,
+     "review": "solutions/v6.3/gpt-6.1-sol-iterative-1/THEORY_REVIEW.md",
+     "notes_md": "题面 v2；用时 322 分钟，超过现行 4 小时默认。理论：主结论 \\(\\|e^{-tA}b-\\mathrm{lan}_k\\|_2\\le\\sqrt{1+t\\|A\\|_2/2}\\max_{0\\le s\\le t}E_k(s)\\)（Galerkin 能量估计），另对 \\(\\varphi_1\\) 在全类上证明同一时刻界 \\(\\sqrt{1+t\\|A\\|_2/2}\\,E^{\\varphi}_k(t)\\) 并给出相差 \\(e\\) 倍的下界。程序分取 12-02 的重测（第一次测量的前几分钟有未经调度的 Lean 检查同时运行）。评审见 [`THEORY_REVIEW.md`](solutions/v6.3/gpt-6.1-sol-iterative-1/THEORY_REVIEW.md)。"
+    },
+    {
+     "model": "qwen3.8-max-0902",
+     "protocol": "v6.3",
+     "setting": "迭代",
+     "attempt": 1,
+     "submission": "exponential-dual-v2-20261201T172457Z-a056f8",
+     "store": "var/stores/store-v63",
+     "raw": "程序：55/66 合格（11 例精度不合格）；理论：实质改进档（同一时刻、无次数折扣，无条件常数 \\(\\cosh(t\\|A\\|_2/2)\\)，证明了的权衡），Lean 验证主定理",
+     "mapping": "程序 17.7（同 exponential）；理论 67.5 × 0.9；总分为两者平均",
+     "score": 39.242,
+     "program_score": 17.734,
+     "theory_score": 60.75,
+     "review": "solutions/v6.3/qwen3.8-max-0902-iterative-1/THEORY_REVIEW.md",
+     "notes_md": "题面 v2；用时 272 分钟，超过现行 4 小时默认。理论：同一时刻、无次数折扣的实例相关界 \\(\\tfrac12(\\sqrt{R_m}+1/\\sqrt{R_m})\\,E_{m-1}\\)（\\(R_m\\) 由 Ritz 值与谱支撑算出），无条件常数 \\(\\cosh(t\\|A\\|_2/2)\\) 在 \\(t\\|A\\|\\) 大时弱于参照；另有 \\(k=1\\) 的 \\(\\sqrt{t\\|A\\|_2}\\) 级下界。程序：11 例精度不合格（diffusion3d 与 geometric 的刚性例），程序在时限前约 1 秒自行停止并输出未收敛的结果。评审见 [`THEORY_REVIEW.md`](solutions/v6.3/qwen3.8-max-0902-iterative-1/THEORY_REVIEW.md)。"
     }
    ]
   }

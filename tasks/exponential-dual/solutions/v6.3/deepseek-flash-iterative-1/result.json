@@ -1,0 +1,91 @@
+{
+ "model": "deepseek-flash",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "exponential-v3.1-20261201T110024Z-31e8b4",
+ "raw": "程序：62/66 合格（4 例精度不合格）；理论：实质改进档（\\(\\le(1+t\\|A\\|_2)\\max_sE_k(s)\\)，无次数折扣），Lean 只验证了条件不等式",
+ "mapping": "程序 38.5（同 exponential）；理论 80 × 0.8；总分为两者平均",
+ "score": 51.263,
+ "review": "solutions/v6.3/deepseek-flash-iterative-1/THEORY_REVIEW.md",
+ "process": {
+  "minutes": 160.8,
+  "public_tests": 15,
+  "public_curve": [
+   {
+    "minute": 54.2,
+    "score": 34.95114704612546,
+    "status": "ok"
+   },
+   {
+    "minute": 65.7,
+    "score": 45.81806791811354,
+    "status": "ok"
+   },
+   {
+    "minute": 70.9,
+    "score": 48.48189111846586,
+    "status": "ok"
+   },
+   {
+    "minute": 74.5,
+    "score": 48.286889144172825,
+    "status": "ok"
+   },
+   {
+    "minute": 90.6,
+    "score": 48.47959687962063,
+    "status": "ok"
+   },
+   {
+    "minute": 104.2,
+    "score": 49.73255582839216,
+    "status": "ok"
+   },
+   {
+    "minute": 108.0,
+    "score": 47.85154518599821,
+    "status": "ok"
+   },
+   {
+    "minute": 112.9,
+    "score": 50.3124320123199,
+    "status": "ok"
+   },
+   {
+    "minute": 120.2,
+    "score": 50.64681322256531,
+    "status": "ok"
+   },
+   {
+    "minute": 124.6,
+    "score": 50.76460049907124,
+    "status": "ok"
+   },
+   {
+    "minute": 129.1,
+    "score": 51.0065791913271,
+    "status": "ok"
+   },
+   {
+    "minute": 136.6,
+    "score": 50.91367364413154,
+    "status": "ok"
+   },
+   {
+    "minute": 143.1,
+    "score": 50.018509274988354,
+    "status": "ok"
+   },
+   {
+    "minute": 150.0,
+    "score": 50.31505798414673,
+    "status": "ok"
+   },
+   {
+    "minute": 155.2,
+    "score": 47.93265256030136,
+    "status": "ok"
+   }
+  ]
+ }
+}

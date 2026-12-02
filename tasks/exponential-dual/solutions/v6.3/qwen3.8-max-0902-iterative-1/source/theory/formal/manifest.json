@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "id": "R1",
+      "claim": "THEORY.md §3, the scalar inequality used in the proof of Theorem 3.1: the integral Kantorovich inequality in discrete form, (∑νσ²)(∑ν) ≤ ((a+b)²/(4ab))(∑νσ)² for 0<a≤σ≤b, ν≥0. Proved from scratch via (a+b)²S²-4ab((a+b)S-abT)T = ((a+b)S-2abT)².",
+      "lean": ["LanczosExp.kantorovich_sum"],
+      "status": "proved"
+    },
+    {
+      "id": "R2",
+      "claim": "THEORY.md Theorem 3.1, squared form (equation 6/7 squared): ‖e^{-tA}b - lan_m‖₂²/‖b‖² ≤ ((a+b)²/(4ab))·E_{m-1}²/‖b‖², where a ≤ σ_m ≤ b bounds the absolute divided difference of e^{-t·} at the Ritz values, R_m = b/a.",
+      "lean": ["LanczosExp.lanczos_exp_near_optimal_sq"],
+      "status": "proved"
+    },
+    {
+      "id": "R3",
+      "claim": "THEORY.md Theorem 3.1 (main conclusion, equation 7): ‖e^{-tA}b - lan_m‖₂ ≤ ½(√R_m + 1/√R_m)·min_{deg p<m}‖e^{-tA}b - p(A)b‖₂ — comparison at the single time s=t (no max over [0,t]) and with no degree discount (c=0 rather than c=2 as in DGH eq. (45)).",
+      "lean": ["LanczosExp.lanczos_exp_near_optimal"],
+      "status": "proved"
+    },
+    {
+      "id": "R4",
+      "claim": "THEORY.md §3, the constant identity ½(√(b/a)+√(a/b)) = √((a+b)²/(4ab)) used to write Theorem 3.1(7) in the R_m = b/a form.",
+      "lean": ["LanczosExp.half_sqrt_ratio_eq"],
+      "status": "proved"
+    },
+    {
+      "id": "R5",
+      "claim": "THEORY.md Corollary 3.2: R_m ≤ exp(t·diam supp μ_b) ≤ exp(t‖A‖₂), hence the unconditional bound ‖e^{-tA}b-lan_m‖₂ ≤ cosh(t‖A‖₂/2)·E_{m-1}. Follows from Lemma 2.2(c) (Hermite–Genocchi bound on the divided difference, which Mathlib lacks) plus the monotonicity of R ↦ ¼(√R+1/√R)²; not formalised.",
+      "lean": [],
+      "status": "informal"
+    },
+    {
+      "id": "R6",
+      "claim": "THEORY.md Theorem 5.1 (lower bound): for A = diag(0, Λ/t) and b = (√(1-1/Λ), √(1/Λ)), m=1, ‖e^{-tA}b-lan_1‖₂ ≥ (1-e^{-1})√Λ(1-1.1/Λ)·E_0, so any such comparison constant must grow at least like √(t‖A‖₂). Finite explicit computation; not formalised.",
+      "lean": [],
+      "status": "informal"
+    },
+    {
+      "id": "R7",
+      "claim": "THEORY.md Theorem 4.2: exact characterisation for m=1, ratio² = 1 + (Jensen gap of e^{-U})²/Var(e^{-U}); and Theorem 4.1, R_m ≤ 2e·Λ_D/(m·ψ_0) with ψ_0 = E[e^{-tZ}]. Not formalised.",
+      "lean": [],
+      "status": "informal"
+    }
+  ]
+}

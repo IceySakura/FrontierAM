@@ -1,0 +1,51 @@
+{
+ "model": "gpt-6.1-sol",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "exponential-dual-v2-20261201T181636Z-bcf394",
+ "raw": "程序：66/66 合格，\\(R = 0.920\\)；理论：实质改进档（\\(\\le\\sqrt{1+t\\|A\\|_2/2}\\max_sE_k(s)\\)，无次数折扣；另有 \\(\\varphi_1\\) 的同一时刻界与下界），Lean 全部通过",
+ "mapping": "程序 53.6（同 exponential）；理论 80 × 1.0；总分为两者平均",
+ "score": 66.798,
+ "review": "solutions/v6.3/gpt-6.1-sol-iterative-1/THEORY_REVIEW.md",
+ "process": {
+  "minutes": 321.7,
+  "public_tests": 7,
+  "public_curve": [
+   {
+    "minute": 7.1,
+    "score": 43.71274827943355,
+    "status": "ok"
+   },
+   {
+    "minute": 19.7,
+    "score": 51.51604824927139,
+    "status": "ok"
+   },
+   {
+    "minute": 30.9,
+    "score": 52.630711959524284,
+    "status": "ok"
+   },
+   {
+    "minute": 62.1,
+    "score": 55.572060807868844,
+    "status": "ok"
+   },
+   {
+    "minute": 102.8,
+    "score": 55.74152761672207,
+    "status": "ok"
+   },
+   {
+    "minute": 264.4,
+    "score": 57.24804049614554,
+    "status": "ok"
+   },
+   {
+    "minute": 279.0,
+    "score": 57.48399057920032,
+    "status": "ok"
+   }
+  ]
+ }
+}

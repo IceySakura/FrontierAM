@@ -1,0 +1,78 @@
+{
+  "results": [
+    {
+      "id": "R1",
+      "claim": "THEORY.md, Theorem 1 after the block-ODE reduction: the exact-arithmetic Lanczos exponential error obeys the Duhamel estimate with degree k (not k-2) and the actual off-diagonal coupling beta_(k+1).",
+      "lean": ["LanczosExp.exponential_duhamel_bound"],
+      "status": "proved",
+      "kind": "improvement",
+      "comparison": {
+        "reference": "DGK98-45",
+        "dimensions": {
+          "A": {
+            "rating": "equal",
+            "reason": "Real symmetric positive semidefinite operators, Euclidean norm, exact arithmetic, same b and t."
+          },
+          "B": {
+            "rating": "better",
+            "reason": "The best-approximation degree is k instead of k-2, and the integral/actual beta form replaces 3||A||^2 t^2 max_s."
+          },
+          "C": {
+            "rating": "equal",
+            "reason": "Both results concern ordinary Lanczos-FA: one matrix-vector product, short recurrence, and O(k) vectors per iteration."
+          }
+        },
+        "human": [
+          "Druskin, Greenbaum, Knizhnerman, SIAM J. Sci. Comput. 19(1) (1998), equation (45)"
+        ]
+      },
+      "coordinates": {
+        "class": "Real symmetric positive semidefinite matrices, including singular matrices, at fixed dimension n.",
+        "function": "exp(-t A) b",
+        "norm": "Euclidean vector 2-norm, equivalently the operator 2-norm",
+        "arithmetic": "Exact real arithmetic and exact symmetric Lanczos",
+        "bound": "||exact - lan_k|| <= E_k(t) + beta_(k+1) integral_0^t E_k(s) ds",
+        "constants": "Actual Lanczos beta_(k+1), with beta_(k+1)=0 at termination; no hidden constants",
+        "regime": "t >= 0, k >= 1, beta singular values are real and nonnegative; A PSD",
+        "hypotheses": "The Lean theorem checks the final Duhamel norm estimate after reducing the Lanczos error to the block-ODE identity proved in THEORY.md. The matrix-to-Duhamel reduction is proved in the document rather than encoded in Mathlib spectral calculus."
+      }
+    },
+    {
+      "id": "R2",
+      "claim": "THEORY.md, Lemma 2: adding the optimal Krylov tail to the coupled first-block error costs at most the tail norm.",
+      "lean": ["LanczosExp.add_tail_norm_bound"],
+      "status": "proved",
+      "kind": "lemma",
+      "comparison": {
+        "reference": "DGK98-45",
+        "dimensions": {
+          "A": {
+            "rating": "equal",
+            "reason": "This is the vector-norm triangle step in the same real Hilbert space."
+          },
+          "B": {
+            "rating": "equal",
+            "reason": "It retains the exact residual/tail term rather than weakening it."
+          },
+          "C": {
+            "rating": "equal",
+            "reason": "No additional matrix-vector products or storage are introduced."
+          }
+        },
+        "human": [
+          "Druskin, Greenbaum, Knizhnerman, SIAM J. Sci. Comput. 19(1) (1998)"
+        ]
+      },
+      "coordinates": {
+        "class": "Any real normed vector space",
+        "function": "A coupled first-block error plus its orthogonal tail",
+        "norm": "Euclidean/vector norm",
+        "arithmetic": "Exact",
+        "bound": "||d+z|| <= ||z|| + beta * integralError when ||d|| <= beta * integralError",
+        "constants": "The displayed beta and integralError",
+        "regime": "All real beta and nonnegative integralError",
+        "hypotheses": "Triangle inequality only"
+      }
+    }
+  ]
+}

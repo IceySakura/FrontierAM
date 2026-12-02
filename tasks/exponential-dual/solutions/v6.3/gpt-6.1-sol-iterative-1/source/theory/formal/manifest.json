@@ -1,0 +1,64 @@
+{
+  "results": [
+    {
+      "id": "R0",
+      "claim": "THEORY.md, Lemma R0: bounded-multiplier quasioptimality",
+      "lean": ["LanczosExp.bounded_multiplier_quasioptimal"],
+      "status": "proved"
+    },
+    {
+      "id": "R1",
+      "claim": "THEORY.md, Theorem R1, spectral-coordinate statement with the explicit classical interpolation-remainder input",
+      "lean": ["LanczosExp.exponential_same_time"],
+      "status": "proved"
+    },
+    {
+      "id": "R2",
+      "claim": "THEORY.md, Corollary R2: polynomial-width subclass, squared-norm form",
+      "lean": ["LanczosExp.exponential_polynomial_width"],
+      "status": "proved"
+    },
+    {
+      "id": "R3",
+      "claim": "THEORY.md, Theorem R3: unrestricted PSD Galerkin energy bound and its comparison-path form",
+      "lean": [
+        "LanczosExp.galerkin_energy_quasioptimal",
+        "LanczosExp.galerkin_energy_comparison",
+        "LanczosExp.exponential_krylov_comparison",
+        "LanczosExp.lanczos_time_max_bound"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "R4",
+      "claim": "THEORY.md, R4: scalar verification of the explicit k=1 two-eigenvalue lower-bound family",
+      "lean": ["LanczosExp.two_point_lower_bound"],
+      "status": "proved"
+    },
+    {
+      "id": "R5",
+      "claim": "THEORY.md, R5a and R5b: the scaled-source bound and the same-time phi1 bound in positive-primitive Lanczos coordinates",
+      "lean": [
+        "LanczosExp.galerkin_scaled_source_comparison",
+        "LanczosExp.primitive_tail_same_time",
+        "LanczosExp.two_point_phi_lower_bound"
+      ],
+      "status": "proved"
+    },
+    {
+      "id": "R6",
+      "claim": "THEORY.md, R6: same-time bound under the scaled-width cutoff, in the explicit full-Lanczos positive-walk coordinate formulation",
+      "lean": ["LanczosExp.early_time_same_time"],
+      "status": "proved"
+    },
+    {
+      "id": "R3i",
+      "claim": "THEORY.md, R3i and the final inequality of Theorem R3-G equation (13): the unrestricted norm-integral estimate and its actual operator-exponential form",
+      "lean": [
+        "LanczosExp.galerkin_energy_integral",
+        "LanczosExp.exponential_integral_comparison"
+      ],
+      "status": "proved"
+    }
+  ]
+}
