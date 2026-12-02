@@ -303,7 +303,7 @@ def grade(tasks: list[str], workers: int, queue_only: bool = False) -> None:
 
 # Formal attempt lanes the spare leaves room for, by their queue file, with their concurrency: the conic rerun lane
 # (scripts/rounds/conic-feedback-reruns.sh) and the GLM-5.4 lane on the apihy channel (scripts/rounds/glm54-apihy.sh)
-RERUN_LANES = {'conic-feedback-queue.txt': 3, 'glm54-apihy-queue.txt': 3}
+RERUN_LANES = {'conic-feedback-queue.txt': 3, 'glm54-apihy-queue.txt': 5}
 TEST_GIB, DEV_GIB = 8.5, 8.5               # test lease of an iterative attempt, largest development lease
 
 
@@ -342,7 +342,10 @@ def spare(tasks: list[str], most: int) -> None:
                 attempts = sum(n for queue, n in RERUN_LANES.items()
                                if subprocess.run(['pgrep', '-f', queue], capture_output=True).returncode == 0)
                 live = broker._live('attempt')
-                reserve = (live * TEST_GIB + max(0, attempts - live) * DEV_GIB) * gib if attempts else 0
+                # room for one test at a time (iterative tests are short and rarely overlap; reserving one per running
+                # attempt stopped all spare grading while five GLM-5.4 attempts ran, 12-02) and for the lane's
+                # attempts that have not started yet
+                reserve = (min(live, 1) * TEST_GIB + max(0, attempts - live) * DEV_GIB) * gib if attempts else 0
                 used = sum(int(r.get('memory_bytes', 0)) for r in broker.leases())
                 need = ARENA_TASKS[pending[0]['task']].grade_memory
                 if broker._live('priority') == 0 and used + need + reserve <= layout['memory_budget_bytes']:
