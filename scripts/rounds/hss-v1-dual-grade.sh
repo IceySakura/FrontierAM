@@ -13,8 +13,9 @@ TAGS=${*:-sol62 opus}
 STORE=var/stores/store-v63
 TASK=${TASK:-hss-approximation-v1}
 case $TASK in
-  hss-approximation-v1) PFX=hssv1trial; SUBDIR=v1-trial;;
-  hss-approximation-v2) PFX=hssv2trial; SUBDIR=v2-trial;;
+  hss-approximation-v1) PFX=hssv1trial; TASK_DIR=hss-approximation; SUBDIR=v1-trial;;
+  hss-approximation-v2) PFX=hssv2trial; TASK_DIR=hss-approximation; SUBDIR=v2-trial;;
+  memory-convex-opt-v1) PFX=mcov1trial; TASK_DIR=memory-convex-opt; SUBDIR=v1-trial;;
   *) echo "unknown TASK $TASK" >&2; exit 2;;
 esac
 RT=$R/.runtime-recal
@@ -31,7 +32,7 @@ grade_one() {
     *) echo "unknown tag $tag" >&2; return 1;;
   esac
   log=var/stores/store/reruns/$PFX-$tag-iterative-$n.log
-  out=tasks/hss-approximation/solutions/$SUBDIR/$model-iterative-$n
+  out=tasks/$TASK_DIR/solutions/$SUBDIR/$model-iterative-$n
   until grep -q '"event": "develop_finished"' "$log" 2>/dev/null; do sleep 30; done
   line=$(grep '"event": "develop_finished"' "$log" | tail -1)
   sub=$(echo "$line" | field submission)

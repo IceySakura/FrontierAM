@@ -66,6 +66,7 @@ HARNESS_IMAGES = {'exponential': 'frontieram-exponential-harness:v6', 'conic': '
                   'decentralized-sum-of-nonconvex-theory-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'hss-approximation-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'hss-approximation-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'memory-convex-opt-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'continuum-estimation': 'frontieram-continuum-estimation-harness:v6',
                   'fluorescence-deconvolution': 'frontieram-fluorescence-deconvolution-harness:v6',
                   'pdhcg-qp-v1': 'frontieram-pdhcg-qp-v1-harness:v6'}
@@ -618,6 +619,21 @@ SCORING_DISCLOSURE['hss-approximation-v2'] = (
     'different proof 50, valid but weaker 10 to 45; multiplied by 1.0 if faithfully formalized in Lean and accepted by '
     'lake comparator, 0.9 if faithfully stated with key lemmas proved, 0.8 without a valid formalization. Test feedback '
     'covers the program part only.'
+)
+SCORING_DISCLOSURE['memory-convex-opt-v1'] = (
+    'This task has two parts, scored independently on the 0 to 100 scale (reference = 50) and reported side by side. '
+    'Program part (/workspace/task/problem.md): every held-out 1-Lipschitz convex minimization instance (on B_2^d, '
+    'exact F(x*)=0) runs inside a read-only offline container where each first-order query step executes in a fresh '
+    'forked child process and persistent state is strictly capped at M_bytes bytes (exceeding M_bytes fails the case). '
+    'Per-instance error is e_i = log10(min(max(F(x_hat)/F(0), 1e-8), 1.0) / 1e-8) in [0, 8.0]; a failed instance scores '
+    '8.0 (failing over half makes the submission invalid, 0). Errors are averaged with equal weight over (family x '
+    'memory regime) cells and then over the 6 families to give E: weak projected subgradient scores 0, the public-tuned '
+    'strong human reference (Low-Rank Spectral-Truncated Shor) scores 50, and E = 0 scores 100, piecewise linearly. '
+    'Theory part (/workspace/task/THEORY_PROBLEM.md section 7): after a gate (substantive error, proof gap, missing '
+    'content, restatement, or listed trivial result including single-heuristic lower bounds scores zero), the strongest '
+    'result falls in a band against Menart-Nikolov-Shamir (arXiv:2607.24827) and Blanchard-Zhang-Jaillet (NeurIPS 2023): '
+    'optimal match 100, closure of OP-01326 85 to 95, substantive improvement 55 to 80, equivalent 50, valid weaker 10 '
+    'to 45; multiplied by Lean factor 1.0 / 0.9 / 0.8. Test feedback covers the program part only.'
 )
 SCORING_DISCLOSURE['continuum-estimation'] = (
     'Every held-out case runs once in a fresh restricted process within 60 wall-clock seconds (startup included); an '

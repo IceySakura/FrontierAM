@@ -17,6 +17,7 @@ case $TASK in blackbox-cubature-v3) PFX=v3trial;; blackbox-cubature-v3.1) PFX=v3
   blackbox-cubature-v3.6) PFX=v36trial;; blackbox-cubature-v3.7) PFX=v37trial;; blackbox-cubature-v3.8) PFX=v38trial;; blackbox-cubature-v3.9) PFX=v39trial;;
   exponential-v3.1) PFX=exp31trial;; exponential-dual-v2) PFX=expdual2trial;;
   hss-approximation-v1) PFX=hssv1trial;; hss-approximation-v2) PFX=hssv2trial;;
+  memory-convex-opt-v1) PFX=mcov1trial;;
   *) echo "unknown task $TASK" >&2; exit 2;; esac
 LOG=var/stores/store/reruns/$PFX-$TAG-iterative-$N.log
 [ -e "$LOG" ] && { echo "$LOG exists" >&2; exit 1; }
