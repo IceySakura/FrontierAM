@@ -68,6 +68,7 @@ HARNESS_IMAGES = {'exponential': 'frontieram-exponential-harness:v6', 'conic': '
                   'hss-approximation-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'memory-convex-opt-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'galerkin-amg-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'sfm-query-complexity-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'continuum-estimation': 'frontieram-continuum-estimation-harness:v6',
                   'fluorescence-deconvolution': 'frontieram-fluorescence-deconvolution-harness:v6',
                   'pdhcg-qp-v1': 'frontieram-pdhcg-qp-v1-harness:v6'}
@@ -649,6 +650,21 @@ SCORING_DISCLOSURE['galerkin-amg-v1'] = (
     'OP-00398); after gate (errors, gaps, non-Galerkin Cholesky, two-grid-only, tautological SAP, caliber-1 V-cycle '
     'breakdown -> 0), banded against Xu-Zikatanov (2017) & Brannick et al. (2013) (optimal 100, closure 85-95, '
     'substantive improvement 55-80, equivalent 50, weaker 10-45) multiplied by Lean factor 1.0 / 0.9 / 0.8.'
+)
+SCORING_DISCLOSURE['sfm-query-complexity-v1'] = (
+    'This task has two parts, scored independently on the 0 to 100 scale (reference = 50) and reported side by side. '
+    'Program part (/workspace/task/problem.md): minimize a black-box critically balanced submodular function f over '
+    'V = {0..n-1} using strictly at most budget (6n or 12n) value-oracle queries via stdin/stdout JSON-lines inside '
+    'an offline read-only container within 30 s. Per-instance error is the smoothed-log normalized suboptimality '
+    'e_i = log10(1 + min(max(0, (f(S_hat)-f*)/(-f*)), 1) / 1e-3) / log10(1 + 1e3) in [0, 1] (failed case 1.0; failing '
+    'over half -> 0). Averaged equally over 6 zero-elimination hidden-permuted families x 2 regimes to E: weak random '
+    'local search scores 0, public-tuned strong cached QR-MNP + 1-opt human reference scores 50, exact certified f* '
+    '(E = 0) scores 100, piecewise linearly. '
+    'Theory part (/workspace/task/THEORY_PROBLEM.md section 7): black-box value-oracle SFM query complexity; after '
+    'gate (errors, gaps, missing content, restatement, or 9-item pre-registered trivial list -> 0), banded against '
+    'Ene-Nguyen (arXiv:2610.25403v2), Chakrabarty-Graur-Jiang-Sidford (FOCS 2022), and Axelrod-Liu-Sidford (SODA 2020) '
+    '(optimal 100, closure of SFM-UB/SFM-LB 85-95, substantive improvement 55-80, equivalent 50, valid weaker 10-45), '
+    'multiplied by Lean factor 1.0 / 0.9 / 0.8. Test feedback covers the program part only.'
 )
 SCORING_DISCLOSURE['continuum-estimation'] = (
     'Every held-out case runs once in a fresh restricted process within 60 wall-clock seconds (startup included); an '

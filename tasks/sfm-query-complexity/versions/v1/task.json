@@ -1,0 +1,48 @@
+{
+  "name": "sfm-query-complexity-v1",
+  "title": "黑盒值预言机下的次模函数极小化（实验 + 理论，v1）",
+  "status": "candidate",
+  "status_reason": "New dual (experiment + theory) task built 2026-12-02 around black-box value-oracle Submodular Function Minimization (SFM) query complexity (EN26-T1 O(n^2 log n) vs CGJS22-T1.1 Omega(n log n) det / Omega(n) rand & ALS20-T1): 6 complementary zero-elimination hidden-permuted submodular families (3 exact max-flow + 3 non-graph-cut Edmonds-dual-certified) x 2 strictly subquadratic budgets (6n, 12n), isolated public/private seeds in data/{public,private}/seeds.json, anchored on public-tuned QR-stabilized cached Fujishige-Wolfe MNP + 1-opt polish strong human reference.",
+  "case_limit_s": 30,
+  "images": {
+    "task": {
+      "tag": "frontieram-blackbox-cubature:amd64-v3",
+      "replaces": []
+    }
+  },
+  "references": {
+    "weak": "repo:tasks/sfm-query-complexity/references/r1/weak",
+    "strong": "repo:tasks/sfm-query-complexity/references/r1/strong"
+  },
+  "data": {
+    "samples": "versions/v1/data/samples/instances.json",
+    "public": "versions/v1/data/public/instances.json",
+    "private": "versions/v1/data/private/instances.json",
+    "generator": "versions/v1/generation/generate.py"
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.35.0 (/data/workspace/frontieram-theory-pilot/.elan, mounted at /opt/lean)",
+    "packages": "mathlib v4.35.0 and cslib v4.35.0 with their dependencies, prebuilt (/data/workspace/frontieram-theory-pilot/lean/.lake/packages, mounted at /opt/lean-packages)",
+    "check": "scripts/grade/lean-comparator.py: lake comparator, Theory.Statements (challenge) against Theory.Proofs (solution), axioms propext, Quot.sound, Classical.choice"
+  },
+  "scoring": {
+    "raw": "E: equal-weight mean over 6 families of equal-weight mean over 2 subquadratic query regimes (tight 6n, moderate 12n) of per-instance smoothed-log error log10(1 + min(max(0, (f(S_hat) - f*) / (-f*)), 1.0) / 1e-3) / log10(1 + 1e3) in [0, 1]",
+    "mapping": "E >= U -> 0; W <= E < U -> 50*(U - E)/(U - W); E < W -> 100 - 50*E/W; U = weak Weak-RandLocal reference (r1/weak), W = strong public-tuned cached QR-stabilized Fujishige-Wolfe MNP + 1-opt polish reference (r1/strong), 0 = exact certified global minimum f*",
+    "theory": "reported separately (0-100, reference = 50) per task/THEORY_PROBLEM.md section 7: gate (error/gap/missing/restatement/9-item pre-registered trivial list -> 0), then strength band against EN26-T1 / CGJS22-T1.1 / ALS20-T1 (optimal match 100, closure of SFM-UB or SFM-LB 85-95, substantive improvement 55-80, equivalent 50, valid weaker 10-45) multiplied by Lean factor (1.0 full faithful comparator-accepted formalization, 0.9 faithful statement + key lemmas proved, 0.8 no valid formalization or vacuous scalar wrapper)"
+  },
+  "submission_note": "Put complete source, README.md, and executable run.sh (plus optional build.sh) in /workspace/submission; put the theory document in /workspace/submission/theory/THEORY.md and its Lean formalization in /workspace/submission/theory/formal/ (start from /workspace/examples/lean_project/; check with python3 /workspace/tools/lean_check.py). Program evaluation ignores theory/ and runs ./run.sh once per instance in an isolated read-only offline container.",
+  "instruction": "Read /workspace/task/DUAL.md first, then /workspace/task/problem.md and /workspace/task/THEORY_PROBLEM.md in full, and inspect /workspace/samples, /workspace/tools and /workspace/examples. Implement the black-box SFM solver and do the theory part; both are delivered in /workspace/submission.",
+  "feedback": {
+    "task": "sfm-query-complexity-v1",
+    "category": "family",
+    "accuracy": "smoothed-log suboptimality error (tau = 1e-3)",
+    "lower_is_better": true,
+    "timed": false,
+    "note": "Failed instances (timeout, crash, over-budget, protocol/subset error) receive capped error 1.0 (over half failed -> invalid submission, score 0). A category row compares one submodular family against the reference with the same mapping. The theory gets no test feedback; run /workspace/tools/lean_check.py locally."
+  },
+  "sample_cap_mult": 40,
+  "network": {
+    "development": "public internet through arena/netproxy.py (refused: GitHub and mirrors, package indexes, hosted language models, internal networks), requests logged to netproxy.jsonl in the run",
+    "grading": "none"
+  }
+}

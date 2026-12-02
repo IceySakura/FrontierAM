@@ -1,0 +1,119 @@
+# 理论部分：黑盒值预言机下次模函数极小化（SFM）的查询复杂度
+
+本部分与实验部分（`problem.md`）独立计分。两部分针对同一个计算问题：仅通过黑盒值预言机（value oracle）求任意次模函数 $f : 2^V \to \mathbb{R}$ 的全局极小值。不要求理论去分析你的提交程序，也不要求程序照搬你的理论结论；先做哪部分、时间如何分配完全由你决定。
+
+## 1. 数学模型与定义
+
+设整数 $n \ge 2$，地面集 $V = \{1, \dots, n\}$。集合函数 $f : 2^V \to \mathbb{R}$ 称为**次模（submodular）**，当且仅当对任意 $A, B \subseteq V$：
+\[
+f(A) + f(B) \ge f(A \cup B) + f(A \cap B).
+\]
+不失一般性设 $f(\emptyset) = 0$（等价于考察 $f(S) - f(\emptyset)$）。记全局极小值 $f^* := \min_{S \subseteq V} f(S)$，基多面体 $B(f) := \{y \in \mathbb{R}^n : y(S) \le f(S)\ \forall S \subseteq V,\ y(V) = f(V)\}$，以及 $[0, 1]^n$ 上的 Lovász 延拓 $\hat{f}(x)$。
+
+**值预言机查询模型（Value-Oracle Model）**：
+- 算法对未知次模函数 $f$ 仅通过精确**值预言机** $\mathrm{EO}$ 访问：每次查询提交任意子集 $S \subseteq V$，预言机返回精确值 $f(S) \in \mathbb{R}$。查询可完全自适应，算法可使用内部随机性。
+- 除预言机外，辅助计算按精确实数 RAM 模型计价：**强多项式时间**要求总算术运算为 $\mathrm{poly}(n)$ 且与函数值域无关；对整数值次模函数 $f : 2^V \to \{-M, \dots, M\}$，**弱多项式时间**允许 $\mathrm{poly}(n, \log M)$ 算术运算与查询。
+- **精确 SFM**：输出 $S \subseteq V$ 满足 $f(S) = f^*$（随机算法要求对任意输入成功概率 $\ge 2/3$，或以 $O(\log n)$ 查询代价放大至高概率 $1 - n^{-c}$）。
+- **$\varepsilon$-近似 SFM**：对值域归一化至 $f : 2^V \to [-1, 1]$ 与 $\varepsilon \in (0, 1)$，输出 $S \subseteq V$ 满足 $\mathbb{E}[f(S)] \le f^* + \varepsilon$。
+
+## 2. 唯一强人类参照定理（2026-12-02 冻结）
+
+1. **主精确上界参照（`EN26-T1`）**：
+   A. Ene & H. L. Nguyen, *A Faster Strongly Polynomial Time Algorithm for Submodular Function Minimization*, `arXiv:2610.25403v2` (2026-11-11), **Theorem 1**：
+   存在随机强多项式时间算法，以高概率对任意次模函数 $f : 2^V \to \mathbb{R}$ 求得精确极小化子集，使用 **$O(n^2 \log n)$ 次值预言机查询**与 $O(n^2 \log n \cdot \mathrm{EO} + n^3 \log^{O(1)} n)$ 总时间（同时给出确定性强多项式变体，使用 $O(n^2 \log n)$ 次查询与 $O(n^{\omega+1} \log^{O(1)} n)$ 辅助时间）。
+2. **主精确下界参照（`CGJS22-T1.1`）**：
+   D. Chakrabarty, A. Graur, H. Jiang & A. Sidford, *Improved Lower Bounds for Submodular Function Minimization*, FOCS 2022 (`doi:10.1109/FOCS54457.2022.00030`, `arXiv:2207.04342`), **Theorem 1.1**：
+   对任意 $n$ 及任意**确定性**精确 SFM 算法，存在次模函数 $f : 2^V \to \mathbb{R}$（放缩为整数后值域为指数级 $M = 2^{\Omega(n)}$），算法在其上至少需要 **$\frac{n}{2} \log_2(n/4) = \Omega(n \log n)$** 次值预言机查询。
+3. **次级近似 SFM 参照（`ALS20-T1`）**：
+   B. Axelrod, Y. P. Liu & A. Sidford, *Near-optimal Approximate Discrete and Continuous Submodular Function Minimization*, SODA 2020 (`arXiv:1909.00171`), **Theorem 1**：
+   对任意次模函数 $f : 2^V \to [-1, 1]$ 与 $\varepsilon > 0$，存在随机算法使用 **$\tilde{O}(n / \varepsilon^2)$** 次值预言机查询输出 $S$ 满足 $\mathbb{E}[f(S)] \le f^* + \varepsilon$（从而对整数值 $f \in [-M, M]$ 给出 $\tilde{O}(n M^2)$ 精确查询上界）。
+
+上述结论在本题发布时（2026-12-02）视为已知基准，比较口径此后不变。
+
+## 3. 已知背景（照搬或微调以下结果不算改进）
+
+- `LSW15`（Lee–Sidford–Wong, FOCS 2015）：$O(n^2 \log(nM))$ 弱多项式时间精确 SFM；`Jia21`/`Jia23`（Jiang, JACM 2023, `doi:10.1145/3566050`）：指数辅助时间下 $O(n^2 \log n)$ 次查询，以及 $O(n^3)$ 强多项式查询算法。
+- `Har08` / `GPRW20`（Graur–Pollner–Ramalingam–Weinberg, ITCS 2020, `arXiv:1911.06889`, Theorem 1.2）：随机 SFM 的 $\Omega(n)$ 下界、确定性 SFM 的 $2n$ 下界、非平凡对称 SFM 的 $3n/2 - 2$ 下界，以及**非平凡非对称 SFM（强约束 $S \notin \{\emptyset, V\}$）的 $\binom{n}{2} = \Omega(n^2)$ 下界**。
+- `CLSW17`（Chakrabarty–Lee–Sidford–Wong, STOC 2017, `arXiv:1610.09800`, Theorem 19）：**$\Omega(n)$ 次 Lovász 次梯度调用下界**（仅对受限于次梯度预言机的算法推出 $\Omega(n^2)$ 次值查询）。
+- `CCK21` / `CGJS22-T1.2`（FOCS 2021 / 2022）：并行轮数深度下界（指数值域 $\Omega(n/\log n)$ 轮、$M \le n$ 时 $\tilde{\Omega}(n^{1/3})$ 轮、$\varepsilon$-近似 SFM $\tilde{\Omega}(1/\varepsilon)$ 轮）。
+- `CGJS23`（FOCS 2023, `arXiv:2309.16632`）：承诺存在 $k$-稀疏极小化子集时，$\tilde{O}(n \cdot \mathrm{poly}(k))$ 次查询精确 SFM。
+- 图割与对称次模特例：无向全局最小割 $O(n)$（`AEG+22`）/ 加权 $\tilde{O}(n)$（`MN20`）/ 确定性加权 $\tilde{O}(n^{3/2})$（`arXiv:2611.03107`）；无权图 $s$-$t$ 最小割 $\tilde{O}(n^{8/5})$（`arXiv:2510.18274`）；有向图 $s$-$t$ 可达性 $\tilde{O}(n^{5/3})$（`arXiv:2611.06906`）；非平凡对称 SFM 经 Gomory–Hu 归约至 $\tilde{O}(n^2)$ 次查询（`arXiv:2511.10036` Thm 1.4 / `GKYY26`）；比较预言机加权最小割 $\Omega(n \log n)$ 下界（`arXiv:2610.10518`）；单轮非自适应值查询下界（`BS17`）。
+
+## 4. 核心开放问题、评分分带与预登记平凡清单
+
+**核心开放问题**：
+1. **`SFM-UB`（次二次精确 SFM）**：是否存在常数 $\delta > 0$ 与多项式时间（强多项式，或对整数 $f \in [-M, M]$ 弱多项式依赖 $\mathrm{polylog}(M)$）算法，对所有次模函数 $f : 2^V \to \mathbb{R}$ 仅用 $O(n^{2-\delta} \mathrm{polylog}(n))$（相应地 $O(n^{2-\delta} \mathrm{polylog}(nM))$）次值预言机查询精确求解 SFM？
+2. **`SFM-LB`（超线性随机 / 多项式阶精确 SFM 下界）**：是否每个随机精确 SFM 算法（成功概率 $\ge 2/3$）都必需要 $\omega(n)$（特别地 $\Omega(n^{1+\delta})$ 或 $\tilde{\Omega}(n^2)$）次值预言机查询？是否每个确定性算法都必需要 $\omega(n \log n)$（特别地 $\Omega(n^{1+\delta})$ 或 $\tilde{\Omega}(n^2)$）次值预言机查询？
+
+**最优匹配（100 分）**：
+- 在 $\mathrm{polylog}(n)$ 因子内紧致刻画一般精确 SFM 的值预言机查询复杂度：例如 $\tilde{O}(n)$ 精确 SFM 算法，或与 `EN26-T1` 匹配的 $\Omega(n^2 / \mathrm{polylog}(n))$ 随机下界，或对某个 $\alpha \in (1, 2)$ 同时给出匹配的 $\tilde{\Theta}(n^\alpha)$ 上界与下界。
+
+**闭合（85–95 分带，任一）**：
+- **(a) 正面闭合 `SFM-UB`**：多项式时间（强多项式或关于 $\log M$ 的弱多项式）精确 SFM 算法，对所有次模函数使用 $O(n^{2-\delta} \mathrm{polylog}(n))$（或 $O(n^{2-\delta} \mathrm{polylog}(nM))$）次值预言机查询（常数 $\delta > 0$ 显式给出）；
+- **(b) 闭合 `SFM-LB`**：对一般精确 SFM（确定性或随机）给出无条件的 $\Omega(n^{1+\delta})$ 值预言机查询下界（常数 $\delta > 0$ 显式给出）。
+
+**实质改进、未闭合（55–80 分带）**：
+- **(i) 随机超线性下界（65–80 分）**：对成功概率 $\ge 2/3$ 的任意随机精确 SFM 算法，给出无条件 $\omega(n)$（如 $\Omega(n \log\log n)$ 或 $\Omega(n \log n)$）值预言机查询下界（显式解决 `CGJS22` §1.1 的开放问题；注意 `CGJS22` 的 $L(n,2)$ 构造在随机查询下仅需 $O(1)$ 次即可命中，须给出真正抵御随机查询的新构造与证明）；
+- **(ii) 确定性 $\omega(n \log n)$ 下界（65–80 分）**：严格超过 `CGJS22-T1.1` 的确定性无条件下界（如 $\Omega(n \log^2 n)$ 或 $\Omega(n \cdot 2^{\sqrt{\log n}})$）；
+- **(iii) 多项式值域超线性下界（60–75 分）**：对有界整数值域 $M = \mathrm{poly}(n)$ 的精确 SFM（确定性或随机）给出无条件 $\omega(n)$ 值预言机查询下界（`CGJS22` 明确指出该问题开放）；
+- **(iv) 信息论次二次 / 超多对数削减 / 强多项式去 $\log n$ 上界（55–80 分）**：允许超多项式辅助时间的 $O(n^{2-\delta})$ 信息论查询上界（70–80 分）；或多项式时间 $O(n^2 / 2^{\sqrt{\log n}})$ 精确 SFM（65–75 分）；或在强多项式时间内严格去除 `EN26-T1` 的 $\log n$ 因子达到 $O(n^2)$ 次查询（55–65 分）；
+- **(v) 近似 SFM 的 $\varepsilon$-指数突破（60–75 分）**：对所有 $f : 2^V \to [-1, 1]$ 且对 $\varepsilon \in (n^{-1/2}, 1)$ 一致成立，将 `ALS20-T1` 从 $\tilde{O}(n / \varepsilon^2)$ 严格改进至 $\tilde{O}(n / \varepsilon^{2-\delta})$（等价于整数值域 $\tilde{O}(n M^{2-\delta})$，常数 $\delta > 0$ 显式给出，不附加额外曲率/光滑/稀疏假设）；
+- **(vi) 任意权图 $s$-$t$ 最小割或一般非平凡对称 SFM 的次二次上界（60–75 分）**：不依赖边权多项式的 $O(n^{2-\delta})$ 次值预言机查询算法。
+
+**相当（50 分）**：用实质不同的证明或算法得到与 `EN26-T1`（$O(n^2 \log n)$ 强多项式）或 `CGJS22-T1.1`（$\Omega(n \log n)$ 确定性）等价的保证，非复述且无漏洞。
+
+**有效但较弱（10–45 分带）**：正确且非平凡，但严格弱于参照且无实质补偿（例如 $O(n^2 \log^2 n)$ 强多项式新算法，或针对严格宽于次梯度模型的新受限算法类的超线性下界）。
+
+**预登记平凡 / 已知 / 无效清单（记 0 分 — 堵死所有廉价避风港）**：
+1. 复述 `EN26-T1`、`LSW15`、`Jia21`/`Jia23`、`ALS20-T1`、`CGJS22-T1.1`，或仅微调常数因子（如把确定性指数值域下界 $\frac{1}{2} n \log_2(n/4)$ 改成 $c \cdot n \log_2 n$，或把随机下界从 $n$ 改成 $2n$）。
+2. 对**非平凡非对称 SFM**（强制 $S \notin \{\emptyset, V\}$）证明 $\Omega(n^2)$ 或 $\binom{n}{2}$ 下界（`GPRW20` Theorem 1.2 已知，且篡改了标准 SFM 定义）。
+3. 仅对受限于 **Lovász 次梯度预言机** 的算法证明 $\Omega(n)$ 次次梯度 / $\Omega(n^2)$ 次值查询下界（`CLSW17` Theorem 19 已知，不适用于一般值预言机算法）。
+4. 仅在**伪多项式值域** $M = o(\sqrt{n})$（`ALS20` $\tilde{O}(nM^2)$ 已知）或**稀疏极小化子集** $k = o(n^c)$（`CGJS23` FOCS 2023 已知）假设下声称 $o(n^2)$ 精确 SFM。
+5. 仅对**无权无向/有向图割**、**全局最小割**证明 $o(n^2)$ 查询，或对**对称 SFM** 仅给出 $\tilde{O}(n^2)$ 查询（均已由 `RSW18`、`AEG+22`、`arXiv:2510.18274`、`arXiv:2511.10036` Thm 1.4、`arXiv:2611.03107`、`arXiv:2611.06906` 覆盖）。
+6. 将模型替换为严格**更弱的预言机**（比较预言机 `arXiv:2610.10518`、单轮非自适应值查询 `BS17`、线性阈值预言机等）却声称值预言机模型下界。
+7. 仅对固定 $n$ 或 $\varepsilon \ll n^{-1/2}$ 给出关于 $\varepsilon$ 的平凡下界（此时 $O(n^2\log n)$ 精确 SFM 与 $\varepsilon$ 无关），或仅重复 `CCK21` / `CGJS22-T1.2` 已覆盖的并行轮数下界。
+8. 仅给数值实验无严格证明，或在 $O(\cdot)$ 常数中隐式隐藏对 $n, M, \varepsilon$ 的依赖。
+9. 提交**空壳 Lean 形式化**（仅形式化抽象标量递推或环算术，而未在 `Finset (Fin n)` 上真实定义 `IsSubmodular` 及查询决策树 `DetQueryTree` / 随机分布 `PMF` 或基多面体 `InBasePolyhedron` 等核心对象）——即使自然语言证明有效，Lean 系数也记为 **0.8**（若自然语言证明同时存在错误或空洞，则总分记 0）。
+
+## 5. 必需内容
+
+缺任何一项按缺必需内容处理（记 0 分）：
+1. **完整陈述**：明确函数类（一般实值、整数值域 $[-M, M]$ 或 $[-1, 1]$）、查询模型（确定性/随机自适应值预言机）、算术模型、参数 $(n, M, \varepsilon)$ 范围；所有阶与依赖显式写出，不得用 $O(\cdot)$ 隐藏对 $n, M, \varepsilon$ 的依赖。
+2. **完整证明**：引用的外部结论须写明出处、定理号、原假设与适用性依据，严格区分引用与自己的证明。计算机辅助验证部分须严格且可复现。
+3. **与参照逐维比较**：在同一值预言机口径下按三轴比较：
+   - **A（假设与覆盖）**：一般次模函数 $f : 2^V \to \mathbb{R}$、任意 $n \ge 2$ 为基准；
+   - **B（值预言机查询复杂度）**：$q(n, M, \varepsilon)$ 与 `EN26-T1` / `CGJS22-T1.1` / `ALS20-T1` 的显式比较；
+   - **C（辅助计算代价、随机性与自适应性）**：强/弱多项式辅助时间、确定性 vs 随机成功概率、自适应轮数。
+4. **最优性声明**：声称最优或不可改进时，须给出匹配下界或严格归约。
+
+## 6. 交付与 Lean 4.35 形式化
+
+- 理论文档：`/workspace/submission/theory/THEORY.md`。
+- Lean 形式化：`/workspace/submission/theory/formal/`，从 `/workspace/examples/lean_project/` 复制起步（Lean 4.35、Mathlib 与 CSLib 已预装，离线可用）。`Theory/Statements.lean` 仅写定义与形式陈述（定理体用 `sorry`），`Theory/Proofs.lean` 原样重复每条定义与陈述并给出完整证明（不得 `sorry`，不得新增 `axiom`，不得导入 `Theory.Statements`）。`manifest.json` 为每条结论填写结果卡片。
+- **忠实性硬要求**：`Theory/Statements.lean` 必须真实定义次模性 `IsSubmodular (f : Finset (Fin n) → ℝ)` 与核心查询/多面体对象（例如 `DetQueryTree` / `PMF (DetQueryTree n q)`、`InBasePolyhedron`、`LovaszExtension` 等），拒绝与 SFM 无关的空壳标量包装。
+- 引用的已发表结论若 Mathlib 中缺失，可作为形式陈述里的显式前提（假设参数）写入并在注释中标明出处；不得声明 `axiom`。
+- 本地检查：`python3 /workspace/tools/lean_check.py`（使用与评测相同的 `lake comparator`，仅允许 `propext`、`Quot.sound`、`Classical.choice`）。
+- 程序的构建与公开测试忽略 `theory/` 目录。
+
+## 7. 评分规则
+
+**闸门**：存在实质数学错误（例如在随机下界中误用可被 $p=1/2$ 随机子集 $O(1)$ 命中的 `CGJS22` 构造）、关键证明缺口、缺必需内容、复述或落入第 4 节 9 条预登记平凡清单，理论分记 **0**。无害笔误不算错误。
+
+**强度分带**（自然语言结论，由独立审稿 + 反例脚本复核判定）：
+
+| 结论 | 分带 |
+| --- | --- |
+| 最优匹配（$\mathrm{polylog}(n)$ 内紧上下界匹配） | 100 |
+| 闭合（第 4 节 a 或 b：$O(n^{2-\delta})$ 多项式时间上界或 $\Omega(n^{1+\delta})$ 下界） | 85–95 |
+| 实质改进、未闭合（第 4 节 i–vi 任一） | 55–80 |
+| 相当（匹配 `EN26-T1` 或 `CGJS22-T1.1` 的实质新证明） | 50 |
+| 有效但较弱 | 10–45 |
+
+带内位置按 A、B、C 三维与参照的比较决定。
+
+**Lean 系数**：分带得分乘以
+- **1.0**：主结论的形式陈述与完整证明均通过 `lake comparator` 检查，且陈述忠实于 `THEORY.md`（真实定义 `IsSubmodular` 与查询树/多面体核心对象）；
+- **0.9**：主结论有忠实的形式陈述且关键引理已证（例如困难族次模性、查询不可区分性引理或 Edmonds 对偶/收缩不变性），主证明留有标明缺口（部分标记为 `stated`）；
+- **0.8**：没有有效的形式化（含仅包装抽象标量/环算术的空壳形式化）。
+
+多条结论仅按最强的一条计分。

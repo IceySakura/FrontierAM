@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Seal sfm-query-complexity-v1: measure weak/strong references on the 12 samples in the container grader,
+build workspace public.tar (including samples/samples.json) and lock.json under .runtime-ops/sfm-query-complexity-v1/.
+
+Usage: python3 scripts/seal/prepare_sfm.py [--force] [--remeasure-samples]
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import io
+import json
+import os
+import subprocess
+import tarfile
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+VERSION = ROOT / 'tasks/sfm-query-complexity/versions/v1'
+DATA = VERSION / 'data'
+SEALED = ROOT / '.runtime-ops/sfm-query-complexity-v1'
+EXECUTABLE = {'tools/local_eval.py', 'tools/lean_check.py', 'examples/weak_submission/run.sh'}
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def measure_samples(image_id: str) -> Path:
+    out_file = DATA / 'samples/reference_rows.json'
+    refs = {'weak': ROOT / 'tasks/sfm-query-complexity/references/r1/weak',
+            'strong': ROOT / 'tasks/sfm-query-complexity/references/r1/strong'}
+    rows = {}
+    with tempfile.TemporaryDirectory(prefix='sfm-sample-ref-') as tmp:
+        tmp_path = Path(tmp)
+        for which, ref_dir in refs.items():
+            out_dir = tmp_path / which
+            grader_py = ROOT / '.venv-ops/bin/python'
+            env_1t = {**os.environ, 'FRONTIERAM_SFM_VERSION': 'v1',
+                      'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1'}
+            done = subprocess.run(
+                [str(grader_py), '-B', str(ROOT / 'arena/operator_drivers/sfm_query_complexity.py'),
+                 str(DATA / 'samples/instances.json'), str(ref_dir), str(out_dir),
+                 '--image', image_id, '--cpuset', '0', '--cgroup-parent', 'user.slice', '--case-limit', '30'],
+                env=env_1t, capture_output=True, text=True, check=True)
+            summary = json.loads((out_dir / 'summary.json').read_text())
+            if summary.get('status') != 'ok':
+                raise SystemExit(f'sample reference {which} failed: {summary.get("reason")}\n{done.stderr}')
+            rows[which] = summary['rows']
+            print(f'  sample reference {which}: raw_error={summary["raw_error"]:.4f} '
+                  f'({summary["cases"]} cases, max_wall={summary["max_wall_s"]}s)')
+    out_file.write_text(json.dumps({'task': 'sfm-query-complexity-v1', 'rows': rows}, indent=1) + '\n')
+    return out_file
+
+
+def samples_json() -> bytes:
+    data = json.loads((DATA / 'samples/instances.json').read_text())
+    refs = json.loads((DATA / 'samples/reference_rows.json').read_text())['rows']
+    weak = {r['id']: r for r in refs['weak']}
+    strong = {r['id']: r for r in refs['strong']}
+    out = []
+    for inst in data['instances']:
+        iid = inst['id']
+        out.append({
+            'id': iid, 'family': inst['family'], 'regime': inst['regime'],
+            'n': inst['n'], 'budget': inst['budget'], 'f_star': inst['f_star'],
+            'weak_smoothed_log_error': weak[iid]['smoothed_log_error'],
+            'strong_smoothed_log_error': strong[iid]['smoothed_log_error'],
+        })
+    note = ('Sample submodular instances (same 6 zero-elimination hidden-permuted families and 2 subquadratic query '
+            'regimes as hidden public/private, independent seeds). Oracles are served by the host socket '
+            '(/run/sfm-samples/oracle.sock); run python3 /workspace/tools/local_eval.py /workspace/submission.')
+    return (json.dumps({'note': note, 'instances': out}, indent=1) + '\n').encode('utf-8')
+
+
+def workspace_tar(destination: Path) -> int:
+    ws = VERSION / 'workspace'
+    members = sorted(p for p in ws.rglob('*') if p.is_file() and '__pycache__' not in p.parts)
+    files = {str(p.relative_to(ws)): p.read_bytes() for p in members}
+    files['samples/samples.json'] = samples_json()
+    with tarfile.open(destination, 'x') as tar:
+        for directory in sorted({str(Path(n).parent) for n in files} - {'.'}):
+            parts = Path(directory).parts
+            for i in range(1, len(parts) + 1):
+                name = str(Path(*parts[:i]))
+                if name not in tar.getnames():
+                    info = tarfile.TarInfo(name)
+                    info.type, info.mode, info.mtime = tarfile.DIRTYPE, 0o755, 0
+                    tar.addfile(info)
+        for name, body in sorted(files.items()):
+            info = tarfile.TarInfo(name)
+            info.size, info.mode, info.mtime = len(body), 0o555 if name in EXECUTABLE else 0o444, 0
+            tar.addfile(info, io.BytesIO(body))
+    return len(files)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--force', action='store_true')
+    ap.add_argument('--remeasure-samples', action='store_true')
+    args = ap.parse_args()
+
+    spec = json.loads((VERSION / 'task.json').read_text())
+    tag = spec['images']['task']['tag']
+    info = json.loads(subprocess.run(['docker', 'image', 'inspect', tag], check=True, capture_output=True, text=True).stdout)[0]
+    if info['Architecture'] != 'amd64':
+        raise SystemExit('task image must be linux/amd64')
+
+    if args.remeasure_samples or not (DATA / 'samples/reference_rows.json').exists():
+        measure_samples(info['Id'])
+
+    if SEALED.exists():
+        if not args.force:
+            raise SystemExit(f'{SEALED} exists; pass --force to replace it')
+        for p in SEALED.iterdir():
+            p.unlink()
+    SEALED.mkdir(parents=True, exist_ok=True)
+    pub_tar = SEALED / 'public.tar'
+    count = workspace_tar(pub_tar)
+    lock = {
+        'task': spec['name'],
+        'sealed_utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+        'image': {'tag': tag, 'id': info['Id'], 'architecture': info['Architecture']},
+        'public_tar_sha256': sha256(pub_tar),
+        'workspace_files': count,
+        'data_sha256': {split: sha256(DATA / split / 'instances.json') for split in ('samples', 'public', 'private')},
+    }
+    (SEALED / 'lock.json').write_text(json.dumps(lock, indent=1) + '\n')
+    print(json.dumps(lock, indent=1))
+
+
+if __name__ == '__main__':
+    main()

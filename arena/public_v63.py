@@ -87,6 +87,7 @@ PUBLIC = {
     'hss-approximation-v2': {'family': 'hss-approximation', 'store': STORE, 'env': {'FRONTIERAM_HSS_DATA': 'public'}},
     'memory-convex-opt-v1': {'family': 'memory-convex-opt', 'store': STORE, 'env': {'FRONTIERAM_MCO_DATA': 'public'}},
     'galerkin-amg-v1': {'family': 'galerkin-amg', 'store': STORE, 'env': {'FRONTIERAM_AMG_DATA': 'public'}},
+    'sfm-query-complexity-v1': {'family': 'sfm-query-complexity', 'store': STORE, 'env': {'FRONTIERAM_SFM_DATA': 'public'}},
 }
 SUITE_FAMILIES = ('conic', 'exponential')
 
@@ -359,6 +360,17 @@ def _amg(out: Path) -> list[dict]:
     return rows
 
 
+def _sfm(out: Path) -> list[dict]:
+    rows = []
+    for r in read_json(out / 'summary.json').get('rows', []):
+        reason = str(r.get('reason') or '')
+        status = ('passed' if r.get('ok') else 'timeout' if 'wall limit' in reason else
+                  'crash' if 'exited' in reason or 'protocol' in reason else 'wrong')
+        rows.append({'id': r['id'], 'category': r['family'], 'regime': r['regime'], 'status': status,
+                     'accuracy': float(r.get('smoothed_log_error', 1.0)), 'seconds': r.get('wall_s')})
+    return rows
+
+
 def _rows(task, store: Store, record: dict, partial: dict, which: str = 'candidate') -> list[dict]:
     if family(task.name) == 'conic':
         return _conic(store, record, partial)
@@ -367,7 +379,7 @@ def _rows(task, store: Store, record: dict, partial: dict, which: str = 'candida
         return []
     return {'galaxy-gravity': _galaxy, 'polarization-demosaicking': _polarization, 'species-tree': _species,
             'ihvp-sequence': _ihvp, 'blackbox-cubature': _cubature, 'hss-approximation': _hss,
-            'memory-convex-opt': _mco, 'galerkin-amg': _amg,
+            'memory-convex-opt': _mco, 'galerkin-amg': _amg, 'sfm-query-complexity': _sfm,
             'continuum-estimation': _continuum, 'fluorescence-deconvolution': _fluorescence, 'pdhcg-qp': _pdhcg,
             }.get(family(task.name), lambda o: _trajectory(task, o))(out)
 
@@ -375,7 +387,7 @@ def _rows(task, store: Store, record: dict, partial: dict, which: str = 'candida
 # Raw metrics and the final mapping -----------------------------------------------------------------------------
 def raw_error(task: str, rows: list[dict]) -> float | None:
     """The task's own aggregate over the given rows; None if a failure makes the formal submission invalid."""
-    if task.startswith(('hss-approximation', 'memory-convex-opt', 'galerkin-amg')):
+    if task.startswith(('hss-approximation', 'memory-convex-opt', 'galerkin-amg', 'sfm-query-complexity')):
         if sum(1 for r in rows if r['status'] != 'passed') > len(rows) // 2:
             return None
         by_fr: dict[str, dict[str, list[float]]] = {}
