@@ -87,7 +87,7 @@
 | MiniMax M3.1 Flash | 单轮 | 74 / 650（\(p = 0.114\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 0.0 | 30 分钟 | [`minimax-m3.1-flash-single-1/`](solutions/v6.3/minimax-m3.1-flash-single-1/) |
 | MiniMax M3.1 Flash | 迭代 | 129 / 650（\(p = 0.198\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 0.0 | 12 次提交，123 分钟 | [`minimax-m3.1-flash-iterative-2/`](solutions/v6.3/minimax-m3.1-flash-iterative-2/) |
 | GLM-5.4 | 单轮 | 无效提交（提交检查未通过，650 例均未运行） | 无效提交记 0 | 0.0 | 60 分钟 | [`glm-5.4-single-3/`](solutions/v6.3/glm-5.4-single-3/) |
-| GLM-5.4 | 迭代 | 未测 | 评测方问题，记未测（不记 0） | — | 2 次提交，53 分钟 | [`glm-5.4-iterative-1/`](solutions/v6.3/glm-5.4-iterative-1/) |
+| GLM-5.4 | 迭代 | 无效提交（提交检查未通过，650 例均未运行） | 无效提交记 0 | 0.0 | 0 次提交，240 分钟 | [`glm-5.4-iterative-3/`](solutions/v6.3/glm-5.4-iterative-3/) |
 | GLM-5.3 | 单轮 | 138 / 650（\(p = 0.212\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 0.0 | 34 分钟 | [`glm-5.3-single-1/`](solutions/v6.3/glm-5.3-single-1/) |
 | GLM-5.3 | 迭代 | 161 / 650（\(p = 0.248\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 0.0 | 9 次提交，218 分钟 | [`glm-5.3-iterative-2/`](solutions/v6.3/glm-5.3-iterative-2/) |
 | Intern S2 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`intern-s2-single-1/`](solutions/v6.3/intern-s2-single-1/) |
@@ -203,11 +203,9 @@ public 分数随测试提交：0.0（40 分钟） → 0.0（53 分钟） → 0.0
 
 ### GLM-5.4（迭代，v6.3）
 
-AI Hub 上的第 1 次尝试因上游限流与网关错误记未测（用户 12-01 决定）；新渠道余额 12-02 02:27 耗尽、12:57 充值后续跑，第 3 次尝试进行中（results/OPEN_ITEMS.md）。
+经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，单次输出上限 131,072；与 GLM-5.3 同一客户端）。此前在 AI Hub 上的第 1、2 次尝试（Codex + Responses）因上游限流与网关错误记未测（用户 12-01 决定），本格为新渠道的第 3 次尝试。第 3 次尝试的首次运行在第 70 分钟因渠道余额耗尽中断、第二次运行在第 180 分钟因渠道上游暂时没有 glm-5.4 可用（503）中断（均为基础设施原因，记未测；日志存为 `v63-glm-iterative-conic-3.quota.log`、`…-3.unavailable.log`），本格为第三次同编号运行。
 
-public 分数随测试提交：0.0（27 分钟） → 0.0（43 分钟）
-
-源码 [`solutions/v6.3/glm-5.4-iterative-1/source/`](solutions/v6.3/glm-5.4-iterative-1/source/)（提交 `conic-20261130T163922Z-4eaa0d`）。
+源码 [`solutions/v6.3/glm-5.4-iterative-3/source/`](solutions/v6.3/glm-5.4-iterative-3/source/)（提交 `conic-20261202T135024Z-4d2044`）。
 
 ### GLM-5.3（单轮，v6.3）
 
