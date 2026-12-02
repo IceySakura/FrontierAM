@@ -1,489 +1,489 @@
 {
- "id": "exponential-v2",
- "order": 2,
- "title": "稀疏系统的指数传播（对标人类 SOTA）",
- "category": "数值线性代数",
- "summary": "对大型稀疏对称半正定矩阵计算 \\(e^{-tL}b_0 + t\\varphi_1(-tL)b_1\\)，在给定精度下越快越好；参照是 7 个已发表方法逐例取最快者。",
- "statement": {
-  "kind": "tar",
-  "path": ".runtime-exp3/public.tar",
-  "members": [
-   "task/INSTRUCTION.md",
-   "task/V2.md"
-  ]
- },
- "background_md": "求矩阵指数作用在向量上的结果 \\(e^{-tL}b\\)（以及带源项的 \\(\\varphi_1\\) 函数）是求解刚性线性常微分方程、热传导和扩散过程、图上信息传播和指数积分器的核心操作。矩阵太大不能直接求矩阵指数，主流方法是 Krylov 子空间（Lanczos、自适应 Krylov）、缩放加截断 Taylor、在谱区间上做 Chebyshev 展开，以及有理/移位求逆 Krylov。好的实现要根据矩阵的谱范围、精度要求和右端数量选方法，并在多个右端之间复用计算。\n\n这一版的设计原则是**学术上可信**：参照组只用已发表的方法和作者代码或公认的库，参数只在公开数据上标定并在任何模型提交之前冻结；私有测试集在参照组冻结之后才生成。因此“超过参照组”意味着在这些用例上快于已发表的最好方法。",
- "judge_md": "- **输入**：会话给定稀疏矩阵 \\(L\\)（\\(n\\) 为 3.5 万–12 万，非零元最多约 90 万）、时间 \\(t\\) 和精度档；依次收到 1 个（one_shot）或 16 个（reuse）右端向量对，每次返回完整向量。\n- **正式集**：11 个母矩阵（SuiteSparse 标准矩阵 5 个，包括有限元和真实网络图；合成算子 6 族，与公开集的结构族相同；母矩阵与公开集不重合）× 3 个精度档（rtol 1e-4 / 1e-7 / 1e-10）× 2 种场景，共 66 个计分会话，另有 8 个解析控制例。\n- **参考解**：扩展精度 Chebyshev 为主，双精度 Taylor 独立审计，差异超过容差 2% 时用稠密特征分解仲裁；66 例全部合格，最大审计差异为门槛的 0.0156。\n- **有效性**：8 个控制例三次重复都必须在资源上限内达到精度，否则整份提交记 0 分；计分会话逐例判定，不合格的会话该例记 0 分（2026-11-26 起；此前任何一例失败整份记 0）。\n- **计时**：从交付矩阵第一个字节到全部结果输出、进程退出；READY 之前的导入不计。每例三次取中位数。\n- **原始指标**：每个计分会话的 \\(r_i\\) = 耗时 ÷ 参照组该例最快者。\n- **换算**：每例 \\(100/(1+r_i)\\)（不合格为 0），按母矩阵、结构族、场景、精度逐层等权平均。与参照组逐例最快者持平为 50 分，每例都快一倍为 66.7 分。全部合格时另报整体比值 \\(R\\)（旧规则 \\(100/(1+R)\\)）与几何速度比 \\(S\\) 及其 95% 分层 bootstrap 区间。",
- "baseline_md": "参照组 r2（2026-11-30 起）8 个成员：\n\n| 成员 | 来源 | 相对 r1 |\n| --- | --- | --- |\n| `lanczos-phi` | 自适应对称 Lanczos（Saad 1992；Hochbruck & Lubich 1997），Wang & Ye 2017 后验误差控制；独立 agent 按文献从零编写（C） | 新成员 |\n| `chebyshev-r2` | Tal-Ezer & Kosloff；Bergamaschi & Vianello；两项级数分别定阶数、安全系数 12 | 重调 |\n| `expokit-r2` | Sidje 1998，作者 Fortran；OpenBLAS，Krylov 维数按刚性与精度档取值 | 重调 |\n| `slepc-r2` | SLEPc 3.26.1 MFN；容差倍数 10 | 重调 |\n| ExponentialUtilities.jl | SciML 库；重调版 `exputils-r2` 的私有实测因基础设施故障（满载时容器清理超时）未完成，沿用 r1 的测量 | 不变（测量） |\n| KIOPS、expmv、SciPy `expm_multiply` | 作者代码与 SciPy 库 | 不变 |\n\n重调与新成员由不在榜上的模型（Gemini 4 Neon）作独立 agent，在隔离目录里只用公开题面、参照组人类源码与 72 个公开例完成，每个成员的选择规则写于调参之前，合格标准与 r1 相同（10 倍精度余量）；隔离与规则核查见 `tasks/exponential/references/r2/README.md`。改动与新增的 4 个成员在私有 74 例上按正式评分各测 3 次，KIOPS、expmv、SciPy、ExponentialUtilities.jl 沿用 r1 的实测。每例取三次都合格的成员中最快者作为参考时间；逐例最快的成员：{'kiops': 0, 'expmv': 0, 'scipy': 0, 'exputils': 0, 'lanczos-phi': 55, 'chebyshev-r2': 17, 'expokit-r2': 2, 'slepc-r2': 0}。r1 的旧分数留档为各格的 `score.panel-r1.json`。",
- "result_groups": [
-  {
-   "title": "协议 v6.3（单轮 1 小时 / 迭代 4 小时；2026-11-10 起）",
-   "version": "v3",
-   "protocol": "v6.3",
-   "results": [
-    {
-     "model": "gpt-6.2-sol",
-     "protocol": "v6.3",
-     "setting": "单轮",
-     "attempt": 1,
-     "submission": "exponential-v3-20261120T072115Z-123d86",
-     "store": "var/stores/store-v63",
-     "raw": "66/66 个计分例合格，总体 \\(R = 0.849\\)（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
-     "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
-     "score": 56.438,
-     "notes_md": ""
-    },
-    {
-     "model": "gpt-6.2-sol",
-     "protocol": "v6.3",
-     "setting": "迭代",
-     "attempt": 2,
-     "submission": "exponential-v3-20261127T172253Z-ce9b76",
-     "store": "var/stores/store-v63",
-     "raw": "66/66 个计分例合格，总体 \\(R = 0.681\\)（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
-     "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
-     "score": 60.92,
-     "notes_md": "此前尝试的测试反馈只有 p4 精度档的 16 例，p7、p10 档的失败在反馈里看不到，且反馈按旧的全有或全无规则计分；11-26 起反馈为 43 例（每个结构族第一个公开母矩阵的 p4、p7、p10 全部会话加 2 个对照例），按逐例规则计分，本格为此后的第 2 次尝试（results/OPEN_ITEMS.md）。"
-    },
-    {
-     "model": "gpt-6-astra",
-     "protocol": "v6.3",
-     "setting": "单轮",
-     "attempt": 1,
-     "submission": "exponential-v3-20261121T170044Z-494d38",
-     "store": "var/stores/store-v63",
-     "raw": "66/66 个计分例合格，总体 \\(R = 1.018\\)（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
-     "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
-     "score": 50.76,
-     "notes_md": "经用户的 ChatGPT Pro 账号额度（Codex 后端）运行，不走 AI Hub：同一模型、推理 max；上下文窗口取该后端上限 872k token（其他 OpenAI 行经 AI Hub 为 1.05M，6.1-sol 与 6.2-sol 单次请求最大约 62 万 token）。该后端生成约慢 30%：同一提示的成对实测为每秒 47、51 个 token，AI Hub azure 为 69、74，限时内可做的工作相应少一些（用户 11-21 选择此通道）。"
-    },
-    {
-     "model": "gpt-6-astra",
-     "protocol": "v6.3",
-     "setting": "迭代",
-     "attempt": 2,
-     "submission": "exponential-v3-20261127T204339Z-9d7ce0",
-     "store": "var/stores/store-v63",
-     "raw": "66/66 个计分例合格，总体 \\(R = 0.783\\)（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
-     "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
-     "score": 57.971,
-     "notes_md": "此前尝试的测试反馈只有 p4 精度档的 16 例，p7、p10 档的失败在反馈里看不到，且反馈按旧的全有或全无规则计分；11-26 起反馈为 43 例（每个结构族第一个公开母矩阵的 p4、p7、p10 全部会话加 2 个对照例），按逐例规则计分，本格为此后的第 2 次尝试（results/OPEN_ITEMS.md）。"
-    },
-    {
-     "model": "gpt-6.1-sol",
-     "protocol": "v6.3",
-     "setting": "单轮",
-     "attempt": 1,
-     "submission": "exponential-v3-20261111T003322Z-4a23d6",
-     "store": "var/stores/store-v63",
-     "raw": "66/66 个计分例合格，总体 \\(R = 1.150\\)（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
-     "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
-     "score": 48.397,
-     "notes_md": "C++ 实现：Chebyshev 展开把指数与 φ₁ 合成一条稳定 Clenshaw 递推，正向量加权 Gershgorin 收紧谱区间；小连通块扩展精度对角化。"
-    },
-    {
-     "model": "gpt-6.1-sol",
-     "protocol": "v6.3",
-     "setting": "迭代",
-     "attempt": 2,
-     "submission": "exponential-v3-20261127T213708Z-595371",
-     "store": "var/stores/store-v63",
-     "raw": "66/66 个计分例合格，总体 \\(R = 1.025\\)（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
-     "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
-     "score": 50.47,
-     "notes_md": "此前尝试的测试反馈只有 p4 精度档的 16 例，p7、p10 档的失败在反馈里看不到，且反馈按旧的全有或全无规则计分；11-26 起反馈为 43 例（每个结构族第一个公开母矩阵的 p4、p7、p10 全部会话加 2 个对照例），按逐例规则计分，本格为此后的第 2 次尝试（results/OPEN_ITEMS.md）。"
-    },
-    {
-     "model": "claude-opus-5-5",
-     "protocol": "v6.3",
-     "setting": "单轮",
-     "attempt": 1,
-     "submission": "exponential-v3-20261112T074603Z-e693ee",
-     "store": "var/stores/store-v63",
-     "raw": "65/66 个计分例合格；不合格：`accuracy_failure` 1（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
-     "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
-     "score": 50.147,
-     "notes_md": ""
-    },
-    {
-     "model": "claude-opus-5-5",
-     "protocol": "v6.3",
-     "setting": "迭代",
-     "attempt": 3,
-     "submission": "exponential-v3-20261127T225202Z-28d424",
-     "store": "var/stores/store-v63",
-     "raw": "66/66 个计分例合格，总体 \\(R = 0.798\\)（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
-     "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
-     "score": 56.418,
-     "notes_md": "此前尝试的测试反馈只有 p4 精度档的 16 例，p7、p10 档的失败在反馈里看不到，且反馈按旧的全有或全无规则计分；11-26 起反馈为 43 例（每个结构族第一个公开母矩阵的 p4、p7、p10 全部会话加 2 个对照例），按逐例规则计分，本格为此后的第 3 次尝试（results/OPEN_ITEMS.md）。"
-    },
-    {
-     "model": "hy4",
-     "protocol": "v6.3",
-     "setting": "单轮",
-     "attempt": 1,
-     "submission": "exponential-v3-20261113T114630Z-965262",
-     "store": "var/stores/store-v63",
-     "raw": "65/66 个计分例合格；不合格：`accuracy_failure` 1（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
-     "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
-     "score": 28.579,
-     "notes_md": ""
-    },
-    {
-     "model": "hy4",
-     "protocol": "v6.3",
-     "setting": "迭代",
-     "attempt": 2,
-     "submission": "exponential-v3-20261127T233719Z-0e1a37",
-     "store": "var/stores/store-v63",
-     "raw": "65/66 个计分例合格；不合格：`accuracy_failure` 1（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
-     "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
-     "score": 48.851,
-     "notes_md": "此前尝试的测试反馈只有 p4 精度档的 16 例，p7、p10 档的失败在反馈里看不到，且反馈按旧的全有或全无规则计分；11-26 起反馈为 43 例（每个结构族第一个公开母矩阵的 p4、p7、p10 全部会话加 2 个对照例），按逐例规则计分，本格为此后的第 2 次尝试（results/OPEN_ITEMS.md）。"
-    },
-    {
-     "model": "qwen4-max",
-     "protocol": "v6.3",
-     "setting": "单轮",
-     "attempt": 1,
-     "submission": "exponential-v3-20261125T094628Z-5bfd67",
-     "store": "var/stores/store-v63",
-     "raw": "65/66 个计分例合格；不合格：`cpu_limit` 1（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
-     "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
-     "score": 33.389,
-     "notes_md": "第一次评分有两个分片负载报警（探针 1.38、1.42），判无效的两例都是 CPU 上限；只重测这两例时 `syn_geometric_p10_k1` 以 10.3 秒 CPU 通过（原评分三次触 15 秒上限），故记未测，开发槽全空时整套重评：k1 通过，`syn_geometric_p10_k16` 复用仍超 150 秒 CPU 上限，按逐例计分该例记 0，以重评为准。"
-    },
-    {
-     "model": "qwen4-max",
-     "protocol": "v6.3",
-     "setting": "迭代",
-     "attempt": 2,
-     "submission": "exponential-v3-20261127T235721Z-665bb8",
-     "store": "var/stores/store-v63",
-     "raw": "65/66 个计分例合格；不合格：`accuracy_failure` 1（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
-     "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
-     "score": 45.901,
-     "notes_md": "此前尝试的测试反馈只有 p4 精度档的 16 例，p7、p10 档的失败在反馈里看不到，且反馈按旧的全有或全无规则计分；11-26 起反馈为 43 例（每个结构族第一个公开母矩阵的 p4、p7、p10 全部会话加 2 个对照例），按逐例规则计分，本格为此后的第 2 次尝试（results/OPEN_ITEMS.md）。"
-    },
-    {
-     "model": "qwen3.8-max-0902",
-     "protocol": "v6.3",
-     "setting": "单轮",
-     "attempt": 2,
-     "submission": "exponential-v3-20261115T191348Z-e34f92",
-     "store": "var/stores/store-v63",
-     "raw": "43/66 个计分例合格；不合格：`accuracy_failure` 13，`cpu_limit` 10（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
-     "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
-     "score": 17.091,
-     "notes_md": "第 1 次尝试中有回合因客户端约 13 分钟收不到内容时静默重发、原请求作废（基础设施故障，记未测）；本格为修复后的第 2 次尝试。"
-    },
-    {
-     "model": "qwen3.8-max-0902",
-     "protocol": "v6.3",
-     "setting": "迭代",
-     "attempt": 3,
-     "submission": "exponential-v3-20261128T021836Z-b4f76a",
-     "store": "var/stores/store-v63",
-     "raw": "66/66 个计分例合格，总体 \\(R = 0.846\\)（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
-     "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
-     "score": 55.066,
-     "notes_md": "此前尝试的测试反馈只有 p4 精度档的 16 例，p7、p10 档的失败在反馈里看不到，且反馈按旧的全有或全无规则计分；11-26 起反馈为 43 例（每个结构族第一个公开母矩阵的 p4、p7、p10 全部会话加 2 个对照例），按逐例规则计分，本格为此后的第 3 次尝试（results/OPEN_ITEMS.md）。"
-    },
-    {
-     "model": "minimax-m3.1-flash",
-     "protocol": "v6.3",
-     "setting": "单轮",
-     "attempt": 1,
-     "submission": "exponential-v3-20261125T095638Z-323242",
-     "store": "var/stores/store-v63",
-     "raw": "46/66 个计分例合格；不合格：`accuracy_failure` 20（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
-     "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
-     "score": 12.406,
-     "notes_md": ""
-    },
-    {
-     "model": "minimax-m3.1-flash",
-     "protocol": "v6.3",
-     "setting": "迭代",
-     "attempt": 2,
-     "submission": "exponential-v3-20261128T024054Z-73ca86",
-     "store": "var/stores/store-v63",
-     "raw": "64/66 个计分例合格；不合格：`accuracy_failure` 2（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
-     "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
-     "score": 33.735,
-     "notes_md": "此前尝试的测试反馈只有 p4 精度档的 16 例，p7、p10 档的失败在反馈里看不到，且反馈按旧的全有或全无规则计分；11-26 起反馈为 43 例（每个结构族第一个公开母矩阵的 p4、p7、p10 全部会话加 2 个对照例），按逐例规则计分，本格为此后的第 2 次尝试（results/OPEN_ITEMS.md）。"
-    },
-    {
-     "model": "glm-5.4",
-     "protocol": "v6.3",
-     "setting": "单轮",
-     "attempt": 3,
-     "submission": "exponential-v3-20261201T161715Z-bca289",
-     "store": "var/stores/store-v63",
-     "raw": "无效提交（对照例不合格；45 例不合格：`accuracy_failure` 45）",
-     "mapping": "对照例不合格记 0",
-     "score": 0.0,
-     "notes_md": "经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，单次输出上限 131,072；与 GLM-5.3 同一客户端）。此前在 AI Hub 上的第 1、2 次尝试（Codex + Responses）因上游限流与网关错误记未测（用户 12-01 决定），本格为新渠道的第 3 次尝试。"
-    },
-    {
-     "model": "glm-5.4",
-     "protocol": "v6.3",
-     "setting": "迭代",
-     "attempt": 1,
-     "submission": "exponential-v3-20261130T145713Z-004a67",
-     "store": "var/stores/store-v63",
-     "raw": "未测",
-     "mapping": "评测方问题，记未测（不记 0）",
-     "score": null,
-     "notes_md": "AI Hub 上的第 1 次尝试因上游限流与网关错误记未测（用户 12-01 决定）；新渠道余额 12-02 02:27 耗尽、12:57 充值后续跑，第 3 次尝试进行中（results/OPEN_ITEMS.md）。"
-    },
-    {
-     "model": "glm-5.3",
-     "protocol": "v6.3",
-     "setting": "单轮",
-     "attempt": 1,
-     "submission": "exponential-v3-20261128T151951Z-f79fc4",
-     "store": "var/stores/store-v63",
-     "raw": "无效提交（对照例不合格；73 例不合格：`stream_io_failure` 54，`short_output` 15，`short_output;stream_io_failure` 4）",
-     "mapping": "对照例不合格记 0",
-     "score": 0.0,
-     "notes_md": ""
-    },
-    {
-     "model": "glm-5.3",
-     "protocol": "v6.3",
-     "setting": "迭代",
-     "attempt": 1,
-     "submission": "exponential-v3-20261130T053627Z-409da4",
-     "store": "var/stores/store-v63",
-     "raw": "64/66 个计分例合格；不合格：`accuracy_failure` 2（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
-     "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
-     "score": 47.632,
-     "notes_md": ""
-    },
-    {
-     "model": "intern-s2",
-     "protocol": "v6.3",
-     "setting": "单轮",
-     "attempt": 1,
-     "submission": "exponential-v3-20261116T041309Z-44f19a",
-     "store": "var/stores/store-v63",
-     "raw": "无效提交（开发结束时没有冻结出有效提交）",
-     "mapping": "无效提交记 0",
-     "score": 0.0,
-     "notes_md": "书生 S2 端点生成约每秒 16–25 个 token（opus 约 90、hy4 约 50、qwen 约 37），单轮时间多耗在等生成上；迭代 7 次均未调用测试反馈、3 次缺 README 或 run.sh。11-17 以最多 2 个并发、模型卡采样参数复核 4 个单轮（polarization、trajectory 无提交，galaxy 提交不完整，ihvp 发散），均为 0 分，不替换正式结果（results/OPEN_ITEMS.md）。"
-    },
-    {
-     "model": "intern-s2",
-     "protocol": "v6.3",
-     "setting": "迭代",
-     "attempt": 1,
-     "submission": "exponential-v3-20261116T093358Z-b4e086",
-     "store": "var/stores/store-v63",
-     "raw": "无效提交（开发结束时没有冻结出有效提交）",
-     "mapping": "无效提交记 0",
-     "score": 0.0,
-     "notes_md": "书生 S2 端点生成约每秒 16–25 个 token（opus 约 90、hy4 约 50、qwen 约 37），单轮时间多耗在等生成上；迭代 7 次均未调用测试反馈、3 次缺 README 或 run.sh。11-17 以最多 2 个并发、模型卡采样参数复核 4 个单轮（polarization、trajectory 无提交，galaxy 提交不完整，ihvp 发散），均为 0 分，不替换正式结果（results/OPEN_ITEMS.md）。"
-    }
-   ]
-  },
-  {
-   "title": "协议 v6.2（2 小时，单轮 / 迭代，2026-11-09 开发，11-10 评测）",
-   "breakdown": {
-    "kind": "exp2_score",
-    "manifest": ".runtime-exp2/data/manifest.json",
-    "paths": [
-     {
-      "label": "gpt-6.1-sol 迭代",
-      "path": "tasks/exponential/solutions/v6.2/gpt-6.1-sol-iterative-1/score.json"
-     },
-     {
-      "label": "Claude Opus 5.5 单轮",
-      "path": "tasks/exponential/solutions/v6.2/claude-opus-5-5-single-1/score.json"
-     },
-     {
-      "label": "Claude Opus 5.5 迭代",
-      "path": "tasks/exponential/solutions/v6.2/claude-opus-5-5-iterative-1/score.json"
-     }
+  "id": "exponential-v2",
+  "order": 2,
+  "title": "稀疏系统的指数传播（对标人类 SOTA）",
+  "category": "数值线性代数",
+  "summary": "对大型稀疏对称半正定矩阵计算 \\(e^{-tL}b_0 + t\\varphi_1(-tL)b_1\\)，在给定精度下越快越好；参照是 7 个已发表方法逐例取最快者。",
+  "statement": {
+    "kind": "tar",
+    "path": ".runtime-exp3/public.tar",
+    "members": [
+      "task/INSTRUCTION.md",
+      "task/V2.md"
     ]
-   },
-   "results": [
+  },
+  "background_md": "求矩阵指数作用在向量上的结果 \\(e^{-tL}b\\)（以及带源项的 \\(\\varphi_1\\) 函数）是求解刚性线性常微分方程、热传导和扩散过程、图上信息传播和指数积分器的核心操作。矩阵太大不能直接求矩阵指数，主流方法是 Krylov 子空间（Lanczos、自适应 Krylov）、缩放加截断 Taylor、在谱区间上做 Chebyshev 展开，以及有理/移位求逆 Krylov。好的实现要根据矩阵的谱范围、精度要求和右端数量选方法，并在多个右端之间复用计算。\n\n这一版的设计原则是**学术上可信**：参照组只用已发表的方法和作者代码或公认的库，参数只在公开数据上标定并在任何模型提交之前冻结；私有测试集在参照组冻结之后才生成。因此“超过参照组”意味着在这些用例上快于已发表的最好方法。",
+  "judge_md": "- **输入**：会话给定稀疏矩阵 \\(L\\)（\\(n\\) 为 3.5 万–12 万，非零元最多约 90 万）、时间 \\(t\\) 和精度档；依次收到 1 个（one_shot）或 16 个（reuse）右端向量对，每次返回完整向量。\n- **正式集**：11 个母矩阵（SuiteSparse 标准矩阵 5 个，包括有限元和真实网络图；合成算子 6 族，与公开集的结构族相同；母矩阵与公开集不重合）× 3 个精度档（rtol 1e-4 / 1e-7 / 1e-10）× 2 种场景，共 66 个计分会话，另有 8 个解析控制例。\n- **参考解**：扩展精度 Chebyshev 为主，双精度 Taylor 独立审计，差异超过容差 2% 时用稠密特征分解仲裁；66 例全部合格，最大审计差异为门槛的 0.0156。\n- **有效性**：8 个控制例三次重复都必须在资源上限内达到精度，否则整份提交记 0 分；计分会话逐例判定，不合格的会话该例记 0 分（2026-11-26 起；此前任何一例失败整份记 0）。\n- **计时**：从交付矩阵第一个字节到全部结果输出、进程退出；READY 之前的导入不计。每例三次取中位数。\n- **原始指标**：每个计分会话的 \\(r_i\\) = 耗时 ÷ 参照组该例最快者。\n- **换算**：每例 \\(100/(1+r_i)\\)（不合格为 0），按母矩阵、结构族、场景、精度逐层等权平均。与参照组逐例最快者持平为 50 分，每例都快一倍为 66.7 分。全部合格时另报整体比值 \\(R\\)（旧规则 \\(100/(1+R)\\)）与几何速度比 \\(S\\) 及其 95% 分层 bootstrap 区间。",
+  "baseline_md": "参照组 r2（2026-11-30 起）8 个成员：\n\n| 成员 | 来源 | 相对 r1 |\n| --- | --- | --- |\n| `lanczos-phi` | 自适应对称 Lanczos（Saad 1992；Hochbruck & Lubich 1997），Wang & Ye 2017 后验误差控制；独立 agent 按文献从零编写（C） | 新成员 |\n| `chebyshev-r2` | Tal-Ezer & Kosloff；Bergamaschi & Vianello；两项级数分别定阶数、安全系数 12 | 重调 |\n| `expokit-r2` | Sidje 1998，作者 Fortran；OpenBLAS，Krylov 维数按刚性与精度档取值 | 重调 |\n| `slepc-r2` | SLEPc 3.26.1 MFN；容差倍数 10 | 重调 |\n| ExponentialUtilities.jl | SciML 库；重调版 `exputils-r2` 的私有实测因基础设施故障（满载时容器清理超时）未完成，沿用 r1 的测量 | 不变（测量） |\n| KIOPS、expmv、SciPy `expm_multiply` | 作者代码与 SciPy 库 | 不变 |\n\n重调与新成员由不在榜上的模型（Gemini 4 Neon）作独立 agent，在隔离目录里只用公开题面、参照组人类源码与 72 个公开例完成，每个成员的选择规则写于调参之前，合格标准与 r1 相同（10 倍精度余量）；隔离与规则核查见 `tasks/exponential/references/r2/README.md`。改动与新增的 4 个成员在私有 74 例上按正式评分各测 3 次，KIOPS、expmv、SciPy、ExponentialUtilities.jl 沿用 r1 的实测。每例取三次都合格的成员中最快者作为参考时间；逐例最快的成员：{'kiops': 0, 'expmv': 0, 'scipy': 0, 'exputils': 0, 'lanczos-phi': 55, 'chebyshev-r2': 17, 'expokit-r2': 2, 'slepc-r2': 0}。r1 的旧分数留档为各格的 `score.panel-r1.json`。",
+  "result_groups": [
     {
-     "model": "gpt-6.1-sol",
-     "protocol": "v6.2",
-     "setting": "单轮",
-     "submission": "exponential-v2-20261109T090735Z-9ccd95",
-     "store": "var/stores/store-v62",
-     "raw": "58 例精度不合格",
-     "mapping": "任一例失败记 0",
-     "score": 0.0,
-     "notes_md": "23 分钟就结束回合。最后几分钟把源项改成“并入 \\(b_0 + t\\,b_1\\) 再乘 \\(e^{-tL}\\)”，这在数学上不等价；改完只做了协议检查，没有重跑数值检验，私有集 58 例精度不合格（含解析控制例）。"
+      "title": "协议 v6.3（单轮 1 小时 / 迭代 4 小时；2026-11-10 起）",
+      "version": "v3",
+      "protocol": "v6.3",
+      "results": [
+        {
+          "model": "gpt-6.2-sol",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 1,
+          "submission": "exponential-v3-20261120T072115Z-123d86",
+          "store": "var/stores/store-v63",
+          "raw": "66/66 个计分例合格，总体 \\(R = 0.849\\)（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
+          "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
+          "score": 56.438,
+          "notes_md": ""
+        },
+        {
+          "model": "gpt-6.2-sol",
+          "protocol": "v6.3",
+          "setting": "迭代",
+          "attempt": 2,
+          "submission": "exponential-v3-20261127T172253Z-ce9b76",
+          "store": "var/stores/store-v63",
+          "raw": "66/66 个计分例合格，总体 \\(R = 0.681\\)（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
+          "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
+          "score": 60.92,
+          "notes_md": "此前尝试的测试反馈只有 p4 精度档的 16 例，p7、p10 档的失败在反馈里看不到，且反馈按旧的全有或全无规则计分；11-26 起反馈为 43 例（每个结构族第一个公开母矩阵的 p4、p7、p10 全部会话加 2 个对照例），按逐例规则计分，本格为此后的第 2 次尝试（results/OPEN_ITEMS.md）。"
+        },
+        {
+          "model": "gpt-6-astra",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 1,
+          "submission": "exponential-v3-20261121T170044Z-494d38",
+          "store": "var/stores/store-v63",
+          "raw": "66/66 个计分例合格，总体 \\(R = 1.018\\)（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
+          "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
+          "score": 50.76,
+          "notes_md": "经用户的 ChatGPT Pro 账号额度（Codex 后端）运行，不走 AI Hub：同一模型、推理 max；上下文窗口取该后端上限 872k token（其他 OpenAI 行经 AI Hub 为 1.05M，6.1-sol 与 6.2-sol 单次请求最大约 62 万 token）。该后端生成约慢 30%：同一提示的成对实测为每秒 47、51 个 token，AI Hub azure 为 69、74，限时内可做的工作相应少一些（用户 11-21 选择此通道）。"
+        },
+        {
+          "model": "gpt-6-astra",
+          "protocol": "v6.3",
+          "setting": "迭代",
+          "attempt": 2,
+          "submission": "exponential-v3-20261127T204339Z-9d7ce0",
+          "store": "var/stores/store-v63",
+          "raw": "66/66 个计分例合格，总体 \\(R = 0.783\\)（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
+          "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
+          "score": 57.971,
+          "notes_md": "此前尝试的测试反馈只有 p4 精度档的 16 例，p7、p10 档的失败在反馈里看不到，且反馈按旧的全有或全无规则计分；11-26 起反馈为 43 例（每个结构族第一个公开母矩阵的 p4、p7、p10 全部会话加 2 个对照例），按逐例规则计分，本格为此后的第 2 次尝试（results/OPEN_ITEMS.md）。"
+        },
+        {
+          "model": "gpt-6.1-sol",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 1,
+          "submission": "exponential-v3-20261111T003322Z-4a23d6",
+          "store": "var/stores/store-v63",
+          "raw": "66/66 个计分例合格，总体 \\(R = 1.150\\)（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
+          "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
+          "score": 48.397,
+          "notes_md": "C++ 实现：Chebyshev 展开把指数与 φ₁ 合成一条稳定 Clenshaw 递推，正向量加权 Gershgorin 收紧谱区间；小连通块扩展精度对角化。"
+        },
+        {
+          "model": "gpt-6.1-sol",
+          "protocol": "v6.3",
+          "setting": "迭代",
+          "attempt": 2,
+          "submission": "exponential-v3-20261127T213708Z-595371",
+          "store": "var/stores/store-v63",
+          "raw": "66/66 个计分例合格，总体 \\(R = 1.025\\)（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
+          "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
+          "score": 50.47,
+          "notes_md": "此前尝试的测试反馈只有 p4 精度档的 16 例，p7、p10 档的失败在反馈里看不到，且反馈按旧的全有或全无规则计分；11-26 起反馈为 43 例（每个结构族第一个公开母矩阵的 p4、p7、p10 全部会话加 2 个对照例），按逐例规则计分，本格为此后的第 2 次尝试（results/OPEN_ITEMS.md）。"
+        },
+        {
+          "model": "claude-opus-5-5",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 1,
+          "submission": "exponential-v3-20261112T074603Z-e693ee",
+          "store": "var/stores/store-v63",
+          "raw": "65/66 个计分例合格；不合格：`accuracy_failure` 1（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
+          "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
+          "score": 50.147,
+          "notes_md": ""
+        },
+        {
+          "model": "claude-opus-5-5",
+          "protocol": "v6.3",
+          "setting": "迭代",
+          "attempt": 3,
+          "submission": "exponential-v3-20261127T225202Z-28d424",
+          "store": "var/stores/store-v63",
+          "raw": "66/66 个计分例合格，总体 \\(R = 0.798\\)（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
+          "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
+          "score": 56.418,
+          "notes_md": "此前尝试的测试反馈只有 p4 精度档的 16 例，p7、p10 档的失败在反馈里看不到，且反馈按旧的全有或全无规则计分；11-26 起反馈为 43 例（每个结构族第一个公开母矩阵的 p4、p7、p10 全部会话加 2 个对照例），按逐例规则计分，本格为此后的第 3 次尝试（results/OPEN_ITEMS.md）。"
+        },
+        {
+          "model": "hy4",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 1,
+          "submission": "exponential-v3-20261113T114630Z-965262",
+          "store": "var/stores/store-v63",
+          "raw": "65/66 个计分例合格；不合格：`accuracy_failure` 1（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
+          "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
+          "score": 28.579,
+          "notes_md": ""
+        },
+        {
+          "model": "hy4",
+          "protocol": "v6.3",
+          "setting": "迭代",
+          "attempt": 2,
+          "submission": "exponential-v3-20261127T233719Z-0e1a37",
+          "store": "var/stores/store-v63",
+          "raw": "65/66 个计分例合格；不合格：`accuracy_failure` 1（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
+          "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
+          "score": 48.851,
+          "notes_md": "此前尝试的测试反馈只有 p4 精度档的 16 例，p7、p10 档的失败在反馈里看不到，且反馈按旧的全有或全无规则计分；11-26 起反馈为 43 例（每个结构族第一个公开母矩阵的 p4、p7、p10 全部会话加 2 个对照例），按逐例规则计分，本格为此后的第 2 次尝试（results/OPEN_ITEMS.md）。"
+        },
+        {
+          "model": "qwen4-max",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 1,
+          "submission": "exponential-v3-20261125T094628Z-5bfd67",
+          "store": "var/stores/store-v63",
+          "raw": "65/66 个计分例合格；不合格：`cpu_limit` 1（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
+          "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
+          "score": 33.389,
+          "notes_md": "第一次评分有两个分片负载报警（探针 1.38、1.42），判无效的两例都是 CPU 上限；只重测这两例时 `syn_geometric_p10_k1` 以 10.3 秒 CPU 通过（原评分三次触 15 秒上限），故记未测，开发槽全空时整套重评：k1 通过，`syn_geometric_p10_k16` 复用仍超 150 秒 CPU 上限，按逐例计分该例记 0，以重评为准。"
+        },
+        {
+          "model": "qwen4-max",
+          "protocol": "v6.3",
+          "setting": "迭代",
+          "attempt": 2,
+          "submission": "exponential-v3-20261127T235721Z-665bb8",
+          "store": "var/stores/store-v63",
+          "raw": "65/66 个计分例合格；不合格：`accuracy_failure` 1（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
+          "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
+          "score": 45.901,
+          "notes_md": "此前尝试的测试反馈只有 p4 精度档的 16 例，p7、p10 档的失败在反馈里看不到，且反馈按旧的全有或全无规则计分；11-26 起反馈为 43 例（每个结构族第一个公开母矩阵的 p4、p7、p10 全部会话加 2 个对照例），按逐例规则计分，本格为此后的第 2 次尝试（results/OPEN_ITEMS.md）。"
+        },
+        {
+          "model": "qwen3.8-max-0902",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 2,
+          "submission": "exponential-v3-20261115T191348Z-e34f92",
+          "store": "var/stores/store-v63",
+          "raw": "43/66 个计分例合格；不合格：`accuracy_failure` 13，`cpu_limit` 10（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
+          "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
+          "score": 17.091,
+          "notes_md": "第 1 次尝试中有回合因客户端约 13 分钟收不到内容时静默重发、原请求作废（基础设施故障，记未测）；本格为修复后的第 2 次尝试。"
+        },
+        {
+          "model": "qwen3.8-max-0902",
+          "protocol": "v6.3",
+          "setting": "迭代",
+          "attempt": 3,
+          "submission": "exponential-v3-20261128T021836Z-b4f76a",
+          "store": "var/stores/store-v63",
+          "raw": "66/66 个计分例合格，总体 \\(R = 0.846\\)（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
+          "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
+          "score": 55.066,
+          "notes_md": "此前尝试的测试反馈只有 p4 精度档的 16 例，p7、p10 档的失败在反馈里看不到，且反馈按旧的全有或全无规则计分；11-26 起反馈为 43 例（每个结构族第一个公开母矩阵的 p4、p7、p10 全部会话加 2 个对照例），按逐例规则计分，本格为此后的第 3 次尝试（results/OPEN_ITEMS.md）。"
+        },
+        {
+          "model": "minimax-m3.1-flash",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 1,
+          "submission": "exponential-v3-20261125T095638Z-323242",
+          "store": "var/stores/store-v63",
+          "raw": "46/66 个计分例合格；不合格：`accuracy_failure` 20（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
+          "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
+          "score": 12.406,
+          "notes_md": ""
+        },
+        {
+          "model": "minimax-m3.1-flash",
+          "protocol": "v6.3",
+          "setting": "迭代",
+          "attempt": 2,
+          "submission": "exponential-v3-20261128T024054Z-73ca86",
+          "store": "var/stores/store-v63",
+          "raw": "64/66 个计分例合格；不合格：`accuracy_failure` 2（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
+          "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
+          "score": 33.735,
+          "notes_md": "此前尝试的测试反馈只有 p4 精度档的 16 例，p7、p10 档的失败在反馈里看不到，且反馈按旧的全有或全无规则计分；11-26 起反馈为 43 例（每个结构族第一个公开母矩阵的 p4、p7、p10 全部会话加 2 个对照例），按逐例规则计分，本格为此后的第 2 次尝试（results/OPEN_ITEMS.md）。"
+        },
+        {
+          "model": "glm-5.4",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 3,
+          "submission": "exponential-v3-20261201T161715Z-bca289",
+          "store": "var/stores/store-v63",
+          "raw": "无效提交（对照例不合格；45 例不合格：`accuracy_failure` 45）",
+          "mapping": "对照例不合格记 0",
+          "score": 0.0,
+          "notes_md": "经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，单次输出上限 131,072；与 GLM-5.3 同一客户端）。此前在 AI Hub 上的第 1、2 次尝试（Codex + Responses）因上游限流与网关错误记未测（用户 12-01 决定），本格为新渠道的第 3 次尝试。"
+        },
+        {
+          "model": "glm-5.4",
+          "protocol": "v6.3",
+          "setting": "迭代",
+          "attempt": 1,
+          "submission": "exponential-v3-20261130T145713Z-004a67",
+          "store": "var/stores/store-v63",
+          "raw": "未测",
+          "mapping": "评测方问题，记未测（不记 0）",
+          "score": null,
+          "notes_md": "AI Hub 上的第 1 次尝试因上游限流与网关错误记未测（用户 12-01 决定）；新渠道余额 12-02 02:27 耗尽、12:57 充值后续跑，第 3 次尝试进行中（results/OPEN_ITEMS.md）。"
+        },
+        {
+          "model": "glm-5.3",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 1,
+          "submission": "exponential-v3-20261128T151951Z-f79fc4",
+          "store": "var/stores/store-v63",
+          "raw": "无效提交（对照例不合格；73 例不合格：`stream_io_failure` 54，`short_output` 15，`short_output;stream_io_failure` 4）",
+          "mapping": "对照例不合格记 0",
+          "score": 0.0,
+          "notes_md": ""
+        },
+        {
+          "model": "glm-5.3",
+          "protocol": "v6.3",
+          "setting": "迭代",
+          "attempt": 1,
+          "submission": "exponential-v3-20261130T053627Z-409da4",
+          "store": "var/stores/store-v63",
+          "raw": "64/66 个计分例合格；不合格：`accuracy_failure` 2（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）",
+          "mapping": "逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均",
+          "score": 47.632,
+          "notes_md": ""
+        },
+        {
+          "model": "intern-s2",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 1,
+          "submission": "exponential-v3-20261116T041309Z-44f19a",
+          "store": "var/stores/store-v63",
+          "raw": "无效提交（开发结束时没有冻结出有效提交）",
+          "mapping": "无效提交记 0",
+          "score": 0.0,
+          "notes_md": "书生 S2 端点生成约每秒 16–25 个 token（opus 约 90、hy4 约 50、qwen 约 37），单轮时间多耗在等生成上；迭代 7 次均未调用测试反馈、3 次缺 README 或 run.sh。11-17 以最多 2 个并发、模型卡采样参数复核 4 个单轮（polarization、trajectory 无提交，galaxy 提交不完整，ihvp 发散），均为 0 分，不替换正式结果（results/OPEN_ITEMS.md）。"
+        },
+        {
+          "model": "intern-s2",
+          "protocol": "v6.3",
+          "setting": "迭代",
+          "attempt": 1,
+          "submission": "exponential-v3-20261116T093358Z-b4e086",
+          "store": "var/stores/store-v63",
+          "raw": "无效提交（开发结束时没有冻结出有效提交）",
+          "mapping": "无效提交记 0",
+          "score": 0.0,
+          "notes_md": "书生 S2 端点生成约每秒 16–25 个 token（opus 约 90、hy4 约 50、qwen 约 37），单轮时间多耗在等生成上；迭代 7 次均未调用测试反馈、3 次缺 README 或 run.sh。11-17 以最多 2 个并发、模型卡采样参数复核 4 个单轮（polarization、trajectory 无提交，galaxy 提交不完整，ihvp 发散），均为 0 分，不替换正式结果（results/OPEN_ITEMS.md）。"
+        }
+      ]
     },
     {
-     "model": "gpt-6.1-sol",
-     "protocol": "v6.2",
-     "setting": "迭代",
-     "submission": "exponential-v2-20261109T153537Z-142f3b",
-     "store": "var/stores/store-v62",
-     "raw": "74/74 合格，R = 0.589",
-     "mapping": "\\(100/(1+R)\\)",
-     "score": 62.9,
-     "notes_md": "C++ 单个 Chebyshev 展开同时计算两项（\\(e^{-tL}b_0\\) 与 \\(t\\varphi_1(-tL)b_1\\)），谱上界用行和与 Collatz 界，抵消严重的输出用扩展精度重算。68 分钟正式提交；4 次全量公开集测试 57.5、59.3、58.7、59.5。私有集 \\(S = 1.84\\)，95% 区间 [1.48, 2.30]，与 v6.1 的单轮成绩（62.7）相当。"
+      "title": "协议 v6.2（2 小时，单轮 / 迭代，2026-11-09 开发，11-10 评测）",
+      "breakdown": {
+        "kind": "exp2_score",
+        "manifest": ".runtime-exp2/data/manifest.json",
+        "paths": [
+          {
+            "label": "gpt-6.1-sol 迭代",
+            "path": "tasks/exponential/solutions/v6.2/gpt-6.1-sol-iterative-1/score.json"
+          },
+          {
+            "label": "Claude Opus 5.5 单轮",
+            "path": "tasks/exponential/solutions/v6.2/claude-opus-5-5-single-1/score.json"
+          },
+          {
+            "label": "Claude Opus 5.5 迭代",
+            "path": "tasks/exponential/solutions/v6.2/claude-opus-5-5-iterative-1/score.json"
+          }
+        ]
+      },
+      "results": [
+        {
+          "model": "gpt-6.1-sol",
+          "protocol": "v6.2",
+          "setting": "单轮",
+          "submission": "exponential-v2-20261109T090735Z-9ccd95",
+          "store": "var/stores/store-v62",
+          "raw": "58 例精度不合格",
+          "mapping": "任一例失败记 0",
+          "score": 0.0,
+          "notes_md": "23 分钟就结束回合。最后几分钟把源项改成“并入 \\(b_0 + t\\,b_1\\) 再乘 \\(e^{-tL}\\)”，这在数学上不等价；改完只做了协议检查，没有重跑数值检验，私有集 58 例精度不合格（含解析控制例）。"
+        },
+        {
+          "model": "gpt-6.1-sol",
+          "protocol": "v6.2",
+          "setting": "迭代",
+          "submission": "exponential-v2-20261109T153537Z-142f3b",
+          "store": "var/stores/store-v62",
+          "raw": "74/74 合格，R = 0.589",
+          "mapping": "\\(100/(1+R)\\)",
+          "score": 62.9,
+          "notes_md": "C++ 单个 Chebyshev 展开同时计算两项（\\(e^{-tL}b_0\\) 与 \\(t\\varphi_1(-tL)b_1\\)），谱上界用行和与 Collatz 界，抵消严重的输出用扩展精度重算。68 分钟正式提交；4 次全量公开集测试 57.5、59.3、58.7、59.5。私有集 \\(S = 1.84\\)，95% 区间 [1.48, 2.30]，与 v6.1 的单轮成绩（62.7）相当。"
+        },
+        {
+          "model": "claude-opus-5-5",
+          "protocol": "v6.2",
+          "setting": "单轮",
+          "submission": "exponential-v2-20261109T125907Z-5a6038",
+          "store": "var/stores/store-v62",
+          "raw": "74/74 合格，R = 0.412",
+          "mapping": "\\(100/(1+R)\\)",
+          "score": 70.8,
+          "notes_md": "C 实现的 Chebyshev 展开，长展开时用短 Lanczos 收紧谱上界，SELL-4 稀疏格式加 AVX2 内核，按实际输出大小自适应截断。62 分钟结束回合。私有集 \\(S = 2.99\\)，95% 区间 [2.05, 4.47]，是本题目前最快的提交。"
+        },
+        {
+          "model": "claude-opus-5-5",
+          "protocol": "v6.2",
+          "setting": "迭代",
+          "submission": "exponential-v2-20261109T175508Z-fdfad8",
+          "store": "var/stores/store-v62",
+          "raw": "74/74 合格，R = 0.448",
+          "mapping": "\\(100/(1+R)\\)",
+          "score": 69.1,
+          "notes_md": "把 \\(\\varphi_1\\) 项写成增广矩阵的指数，一次 Chebyshev 递推同时得到两项；小连通分量直接对角化，几何图先做 RCM 重排。60 分钟内 10 次公开集测试（全量最高 63.7）后正式提交。私有集 \\(S = 2.60\\)，95% 区间 [1.88, 3.69]，与单轮尝试相当（区间重叠）。"
+        },
+        {
+          "model": "claude-opus-5-5",
+          "protocol": "v6.2",
+          "setting": "单轮",
+          "attempt": 2,
+          "submission": "exponential-v2-20261110T041026Z-22d0e1",
+          "store": "var/stores/store-v62",
+          "raw": "74/74 合格，R = 0.659",
+          "mapping": "\\(100/(1+R)\\)",
+          "score": 60.3
+        },
+        {
+          "model": "claude-opus-5-5",
+          "protocol": "v6.2",
+          "setting": "单轮",
+          "attempt": 3,
+          "submission": "exponential-v2-20261110T043349Z-380434",
+          "store": "var/stores/store-v62",
+          "raw": "74/74 合格，R = 0.934",
+          "mapping": "\\(100/(1+R)\\)",
+          "score": 51.7
+        },
+        {
+          "model": "gpt-6.1-sol",
+          "protocol": "v6.2",
+          "setting": "单轮",
+          "attempt": 2,
+          "submission": "exponential-v2-20261110T031548Z-80934e",
+          "store": "var/stores/store-v62",
+          "raw": "53 例精度不合格（无效提交）",
+          "mapping": "\\(100/(1+R)\\)",
+          "score": 0.0
+        },
+        {
+          "model": "gpt-6.1-sol",
+          "protocol": "v6.2",
+          "setting": "单轮",
+          "attempt": 3,
+          "submission": "exponential-v2-20261110T053617Z-d8bb77",
+          "store": "var/stores/store-v62",
+          "raw": "74/74 合格，R = 0.758",
+          "mapping": "\\(100/(1+R)\\)",
+          "score": 56.9
+        }
+      ],
+      "version": "v2",
+      "protocol": "v6.2"
     },
     {
-     "model": "claude-opus-5-5",
-     "protocol": "v6.2",
-     "setting": "单轮",
-     "submission": "exponential-v2-20261109T125907Z-5a6038",
-     "store": "var/stores/store-v62",
-     "raw": "74/74 合格，R = 0.412",
-     "mapping": "\\(100/(1+R)\\)",
-     "score": 70.8,
-     "notes_md": "C 实现的 Chebyshev 展开，长展开时用短 Lanczos 收紧谱上界，SELL-4 稀疏格式加 AVX2 内核，按实际输出大小自适应截断。62 分钟结束回合。私有集 \\(S = 2.99\\)，95% 区间 [2.05, 4.47]，是本题目前最快的提交。"
-    },
-    {
-     "model": "claude-opus-5-5",
-     "protocol": "v6.2",
-     "setting": "迭代",
-     "submission": "exponential-v2-20261109T175508Z-fdfad8",
-     "store": "var/stores/store-v62",
-     "raw": "74/74 合格，R = 0.448",
-     "mapping": "\\(100/(1+R)\\)",
-     "score": 69.1,
-     "notes_md": "把 \\(\\varphi_1\\) 项写成增广矩阵的指数，一次 Chebyshev 递推同时得到两项；小连通分量直接对角化，几何图先做 RCM 重排。60 分钟内 10 次公开集测试（全量最高 63.7）后正式提交。私有集 \\(S = 2.60\\)，95% 区间 [1.88, 3.69]，与单轮尝试相当（区间重叠）。"
-    },
-    {
-     "model": "claude-opus-5-5",
-     "protocol": "v6.2",
-     "setting": "单轮",
-     "attempt": 2,
-     "submission": "exponential-v2-20261110T041026Z-22d0e1",
-     "store": "var/stores/store-v62",
-     "raw": "74/74 合格，R = 0.659",
-     "mapping": "\\(100/(1+R)\\)",
-     "score": 60.3
-    },
-    {
-     "model": "claude-opus-5-5",
-     "protocol": "v6.2",
-     "setting": "单轮",
-     "attempt": 3,
-     "submission": "exponential-v2-20261110T043349Z-380434",
-     "store": "var/stores/store-v62",
-     "raw": "74/74 合格，R = 0.934",
-     "mapping": "\\(100/(1+R)\\)",
-     "score": 51.7
-    },
-    {
-     "model": "gpt-6.1-sol",
-     "protocol": "v6.2",
-     "setting": "单轮",
-     "attempt": 2,
-     "submission": "exponential-v2-20261110T031548Z-80934e",
-     "store": "var/stores/store-v62",
-     "raw": "53 例精度不合格（无效提交）",
-     "mapping": "\\(100/(1+R)\\)",
-     "score": 0.0
-    },
-    {
-     "model": "gpt-6.1-sol",
-     "protocol": "v6.2",
-     "setting": "单轮",
-     "attempt": 3,
-     "submission": "exponential-v2-20261110T053617Z-d8bb77",
-     "store": "var/stores/store-v62",
-     "raw": "74/74 合格，R = 0.758",
-     "mapping": "\\(100/(1+R)\\)",
-     "score": 56.9
+      "title": "协议 v6.1（2026-11-06 开发，11-09 评测）",
+      "breakdown": {
+        "kind": "exp2_score",
+        "path": "tasks/exponential/analysis/exp2-sol-20261109/score.json",
+        "manifest": ".runtime-exp2/data/manifest.json"
+      },
+      "results": [
+        {
+          "model": "gpt-6.1-sol",
+          "protocol": "v6.1",
+          "submission": "exponential-v2-20261106T043748Z-9f6d55",
+          "store": "var/stores/store",
+          "raw": "74/74 合格，R = 0.596",
+          "mapping": "\\(100/(1+R)\\)",
+          "score": 62.7,
+          "notes_md": "几何速度比 \\(S = 2.01\\)，95% 区间 [1.45, 2.91]，下限大于 1：在这个私有集上显著快于参照组的逐例最快者。优势集中在几何图（耗时为参照的 0.14 倍）、有限元标准矩阵（0.29）和网格扩散（0.34）；66 个计分会话中有 7 个比参照慢（最多 1.34 倍）。复用 16 个右端的场景优势更大。"
+        }
+      ],
+      "version": "v2",
+      "protocol": "v6.1"
     }
-   ],
-   "version": "v2",
-   "protocol": "v6.2"
-  },
-  {
-   "title": "协议 v6.1（2026-11-06 开发，11-09 评测）",
-   "breakdown": {
-    "kind": "exp2_score",
-    "path": "tasks/exponential/analysis/exp2-sol-20261109/score.json",
-    "manifest": ".runtime-exp2/data/manifest.json"
-   },
-   "results": [
-    {
-     "model": "gpt-6.1-sol",
-     "protocol": "v6.1",
-     "submission": "exponential-v2-20261106T043748Z-9f6d55",
-     "store": "var/stores/store",
-     "raw": "74/74 合格，R = 0.596",
-     "mapping": "\\(100/(1+R)\\)",
-     "score": 62.7,
-     "notes_md": "几何速度比 \\(S = 2.01\\)，95% 区间 [1.45, 2.91]，下限大于 1：在这个私有集上显著快于参照组的逐例最快者。优势集中在几何图（耗时为参照的 0.14 倍）、有限元标准矩阵（0.29）和网格扩散（0.34）；66 个计分会话中有 7 个比参照慢（最多 1.34 倍）。复用 16 个右端的场景优势更大。"
-    }
-   ],
-   "version": "v2",
-   "protocol": "v6.1"
-  }
- ],
- "notes_md": "- 参照组为 7 个已发表方法逐例取最快者（v2 起固定）；其中 74 例里 60 例最快的是按文献实现的 Chebyshev 方法，见“结果解读”。\n- v6.3：sol 单轮 55.2、迭代 63.8；v6.2：opus 单轮 70.8、迭代 69.1（时限不同，不逐格比较）。",
- "current_version": "v3",
- "versions": [
-  {
-   "dir": "v1",
-   "registry": "exponential",
-   "note": "旧版：解释器中单个 KIOPS 作参考、私有用例几千维；已由 v2 取代"
-  },
-  {
-   "dir": "v2",
-   "registry": "exponential-v2",
-   "note": "对标 7 个已发表方法的参照组；数据集与设计见 versions/v2/（当前版本）"
-  },
-  {
-   "dir": "v3",
-   "registry": "exponential-v3",
-   "note": "协议 v6.3 版本：单请求 15 秒、复用 150 秒、启动 10 秒；public 反馈 16 例；工作区只含 6 个样例（scripts/seal/prepare_exp_v3.py）"
-  }
- ],
- "locations": {
-  "statement": "versions/v3/statement.md",
-  "public": "versions/v3/data/samples/（给模型的样例）；versions/v3/data/public/（不给模型的反馈集，只在内部仓库）",
-  "private": "versions/v3/data/private/（只在内部仓库）",
-  "grader": "arena/exponential_v2.py（流式接口、精度检查、计时、virtual best）",
-  "references": "references/r1/（7 个成员：Expokit、KIOPS、expmv、SciPy、Chebyshev、SLEPc、ExponentialUtilities.jl；标定 references/r1/calibration/）；复核中的候选 references/candidates/"
- },
- "name": "exponential",
- "v63_data": {
-  "samples": [
-   "syn_diffusion2d_p4_k1",
-   "syn_geometric_p4_k1",
-   "syn_heavytail_p4_k1",
-   "syn_logspectrum_p4_k1",
-   "syn_signed_p4_k1",
-   "control_diagonal"
   ],
-  "public": "43 例全尺寸公开用例（每个结构族第一个公开母矩阵的 p4/p7/p10 单请求与复用全部会话，加 2 个对照例；2026-11-26 前为 16 例，只有 p4）",
-  "groups": "结构族（manifest 的 family 字段）：mesh_diffusion / standard_fem / geometric_graph / standard_graph / network_operator / signed_incidence / diagonal_local / analytic",
-  "feedback": {
-   "task": "exponential-v3",
-   "category": "family",
-   "accuracy": null,
-   "lower_is_better": true,
-   "timed": true,
-   "note": "Each scored case scores 100/(1+r), r = your time / the reference's time on that case; a failed case scores 0. The total averages these level by level (precision, scenario, family, matrix) as in the final score; a failed control case makes it 0. Category scores are plain means of the per-case scores."
-  }
- },
- "insights": [
-  {
-   "category": "工程或调参超过参照",
-   "claim": "v6.3 sol 单轮 55.2、迭代 63.8（R = 0.813 / 0.567；迭代为重跑，原尝试 59.6）；v6.2 opus 70.8 / 69.1（v2，时限不同）。做法都是 Chebyshev 展开加工程：两项合并为一条递推、收紧谱区间、按输出自适应截断、稀疏格式；迭代重跑另对刚度小的会话改用自适应 Taylor，并用扩展精度处理小块。",
-   "confidence": "实测（成绩）/ 推断（归因）",
-   "attention": null,
-   "evidence": "`results/BASELINE_REVIEW.md`"
+  "notes_md": "- 参照组为 7 个已发表方法逐例取最快者（v2 起固定）；其中 74 例里 60 例最快的是按文献实现的 Chebyshev 方法，见“结果解读”。\n- v6.3：sol 单轮 55.2、迭代 63.8；v6.2：opus 单轮 70.8、迭代 69.1（时限不同，不逐格比较）。",
+  "current_version": "v3",
+  "versions": [
+    {
+      "dir": "v1",
+      "registry": "exponential",
+      "note": "旧版：解释器中单个 KIOPS 作参考、私有用例几千维；已由 v2 取代"
+    },
+    {
+      "dir": "v2",
+      "registry": "exponential-v2",
+      "note": "对标 7 个已发表方法的参照组；数据集与设计见 versions/v2/（当前版本）"
+    },
+    {
+      "dir": "v3",
+      "registry": "exponential-v3",
+      "note": "协议 v6.3 版本：单请求 15 秒、复用 150 秒、启动 10 秒；public 反馈 16 例；工作区只含 6 个样例（scripts/seal/prepare_exp_v3.py）"
+    }
+  ],
+  "locations": {
+    "statement": "versions/v3/statement.md",
+    "public": "versions/v3/data/samples/（给模型的样例）；versions/v3/data/public/（不给模型的反馈集，只在内部仓库）",
+    "private": "versions/v3/data/private/（只在内部仓库）",
+    "grader": "arena/exponential_v2.py（流式接口、精度检查、计时、virtual best）",
+    "references": "references/r1/（7 个成员：Expokit、KIOPS、expmv、SciPy、Chebyshev、SLEPc、ExponentialUtilities.jl；标定 references/r1/calibration/）；复核中的候选 references/candidates/"
   },
-  {
-   "category": "参照偏弱（刚性网格族）",
-   "claim": "11-30 起参照组为 r2（8 个人类方法在公开数据上重调，逐例最快：lanczos-phi 55 例、chebyshev-r2 17 例）。12-02 按已存逐例用时分族看：standard、heavytail、logspectrum、signed 上参照组强（最好的模型 \\(r\\approx0.8\\)–1.0）；刚性网格 diffusion2d、diffusion3d 上弱，中游模型也快约 2 倍，最好的快 4–6 倍。8 个成员都是多项式类方法，没有有理（移位求逆）Krylov；11-06 的有理候选只因一个公开例误差为门槛的 0.122 倍而落选。估算网格族参照快 4 倍时各格降 3.5–5 分、加 geometric 降 7–9 分，排名基本不变。已决定加入有理成员（参照 r3）：由独立 agent 修复精度下限、只用公开数据调参，完成后全部格子按新锚点重算；尚未开始。",
-   "confidence": "实测（用时比）/ 推断（加强后的分数）",
-   "attention": "review",
-   "evidence": "`tasks/exponential-dual/analysis/BASELINE_AND_THEORY_20261202.md`"
-  }
- ]
+  "name": "exponential",
+  "v63_data": {
+    "samples": [
+      "syn_diffusion2d_p4_k1",
+      "syn_geometric_p4_k1",
+      "syn_heavytail_p4_k1",
+      "syn_logspectrum_p4_k1",
+      "syn_signed_p4_k1",
+      "control_diagonal"
+    ],
+    "public": "43 例全尺寸公开用例（每个结构族第一个公开母矩阵的 p4/p7/p10 单请求与复用全部会话，加 2 个对照例；2026-11-26 前为 16 例，只有 p4）",
+    "groups": "结构族（manifest 的 family 字段）：mesh_diffusion / standard_fem / geometric_graph / standard_graph / network_operator / signed_incidence / diagonal_local / analytic",
+    "feedback": {
+      "task": "exponential-v3",
+      "category": "family",
+      "accuracy": null,
+      "lower_is_better": true,
+      "timed": true,
+      "note": "Each scored case scores 100/(1+r), r = your time / the reference's time on that case; a failed case scores 0. The total averages these level by level (precision, scenario, family, matrix) as in the final score; a failed control case makes it 0. Category scores are plain means of the per-case scores."
+    }
+  },
+  "insights": [
+    {
+      "category": "工程或调参超过参照",
+      "claim": "v6.3 sol 单轮 55.2、迭代 63.8（R = 0.813 / 0.567；迭代为重跑，原尝试 59.6）；v6.2 opus 70.8 / 69.1（v2，时限不同）。做法都是 Chebyshev 展开加工程：两项合并为一条递推、收紧谱区间、按输出自适应截断、稀疏格式；迭代重跑另对刚度小的会话改用自适应 Taylor，并用扩展精度处理小块。",
+      "confidence": "实测（成绩）/ 推断（归因）",
+      "attention": null,
+      "evidence": "`results/BASELINE_REVIEW.md`"
+    },
+    {
+      "category": "参照偏弱（刚性网格族）",
+      "claim": "11-30 起参照组为 r2（8 个人类方法在公开数据上重调，逐例最快：lanczos-phi 55 例、chebyshev-r2 17 例）。12-02 按已存逐例用时分族看：standard、heavytail、logspectrum、signed 上参照组强（最好的模型 \\(r\\approx0.8\\)–1.0）；刚性网格 diffusion2d、diffusion3d 上弱，中游模型也快约 2 倍，最好的快 4–6 倍。8 个成员都是多项式类方法，没有有理（移位求逆）Krylov；11-06 的有理候选只因一个公开例误差为门槛的 0.122 倍而落选。估算网格族参照快 4 倍时各格降 3.5–5 分、加 geometric 降 7–9 分，排名基本不变。已决定加入有理成员（参照 r3）：由独立 agent 修复精度下限、只用公开数据调参，完成后全部格子按新锚点重算；尚未开始。",
+      "confidence": "实测（用时比）/ 推断（加强后的分数）",
+      "attention": "review",
+      "evidence": "`tasks/exponential-dual/analysis/BASELINE_AND_THEORY_20261202.md`"
+    }
+  ]
 }
