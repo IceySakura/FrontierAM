@@ -538,7 +538,6 @@ def index_page(site: dict, tasks: list[dict]) -> str:
         return found
 
     newest_groups = [t['result_groups'][0] for t in tasks if t['result_groups']]
-    older_groups = [g for t in tasks for g in t['result_groups'][1:]]
     # The main board always lists these models (empty cells where they have no result), then any other with results,
     # ordered by their iterative average.
     models = rank_models(newest_groups, [*(m for m in BOARD_MODELS if m not in HIDDEN),
@@ -561,18 +560,15 @@ def index_page(site: dict, tasks: list[dict]) -> str:
             cells.append('<td>' + '<br>'.join(lines) + '</td>')
         return ''.join(cells)
 
-    old_models = models_of(older_groups)
-    old_head = ''.join(f'<th>{html.escape(model_name(m))}</th>' for m in old_models)
-    rows, history = [], []
+    # older task versions are shown on the task pages only (user 2026-12-02)
+    rows = []
     for task in tasks:
         if not task['result_groups']:
             continue
-        newest, *older = task['result_groups']
+        newest = task['result_groups'][0]
         name = html.escape(task.get('name', task['title']))
         rows.append(f'<tr><td><a href="tasks/{task["id"]}.html">{name}</a><br><small>{html.escape(group_label(newest))}</small></td>'
                     f'{cells_for(task, newest, models)}</tr>')
-        history += [f'<tr><td>{name}<br><small>{html.escape(group_label(g))}</small></td>{cells_for(task, g, old_models)}</tr>'
-                    for g in older]
     means = averages(newest_groups, models)
     rows.append('<tr class="avg"><td><b>平均</b></td>' + ''.join(
         '<td>' + '<br>'.join(f'<small>{s}</small> <b>{"—" if means[(m, s)][0] is None else f"{means[(m, s)][0]:.1f}"}</b>'
@@ -590,10 +586,8 @@ def index_page(site: dict, tasks: list[dict]) -> str:
             '<h2>总榜（满分 100，本机参照实现 = 50）</h2>'
             f'{charts}'
             '<p>每道题只列最新版本（题目版本 · 协议）的成绩；同一格多次尝试按次数依次列出。空格表示该模型没有在这道题上尝试；“—”表示尚未评测。'
-            '列按迭代平均分排序（还缺格的行按缺格记 0 估算位置）；最后一行为各题分数的简单平均（没有成绩的题不计）。旧版本的成绩在表格下方折叠。</p>'
+            '列按迭代平均分排序（还缺格的行按缺格记 0 估算位置）；最后一行为各题分数的简单平均（没有成绩的题不计）。旧版本的成绩见各题页面。</p>'
             f'<table class="matrix"><tr><th>题目 / 版本</th>{head}</tr>{"".join(rows)}</table>'
-            + (f'<details><summary>旧版本的成绩（{len(history)} 组）</summary>'
-               f'<table class="matrix"><tr><th>题目 / 版本</th>{old_head}</tr>{"".join(history)}</table></details>' if history else '')
             + dual_html(dual)
             + scale_index_html(tasks))
     return page(site['title'], body)
