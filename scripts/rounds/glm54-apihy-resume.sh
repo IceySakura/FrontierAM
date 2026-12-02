@@ -2,8 +2,8 @@
 # GLM-5.4 on the apihy channel after an outage (its balance ran out 2026-12-02 02:27; its upstream had no channel for
 # glm-5.4 from 15:57, results/OPEN_ITEMS.md): every 10 minutes ask
 # the channel for a request that pre-consumes about $1.4 (about 480k input tokens, max output, one-word answer): refused
-# for lack of balance it costs nothing and reports the balance; once answered (about $0.6 of input) and no GLM-5.4
-# attempt is still running, keep each iterative attempt 3 that ended unmeasured as
+# for lack of balance it costs nothing and reports the balance; once answered (about $0.6 of input), keep each
+# iterative attempt 3 that ended unmeasured (cells still running keep their logs and are not queued) as
 # v63-glm-iterative-<task>-3.<cause>.log (same-number reruns, as for qwen4 conic) and run every iterative cell without an
 # attempt-3 log, at most MAX at a time (the queue file's name makes the curves' spare grading leave room). One grade loop
 # per task is kept alive (an earlier loop for the task is reused, never doubled); ihvp-v4-finals.sh, still waiting for
@@ -42,7 +42,6 @@ until [ "$(probe | cut -d' ' -f1)" = 200 ]; do
     sleep 600
 done
 say '"event": "channel_answers"'
-while pgrep -f "develop --task .* --model glm-5.4" > /dev/null; do sleep 60; done
 
 for task in $TASKS; do
     log=var/stores/store/reruns/v63-glm-iterative-$task-3.log
