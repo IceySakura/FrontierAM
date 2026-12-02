@@ -88,6 +88,7 @@ MCMC 的输出是相关的样本，不能用独立样本的公式算均值的标
 | MiniMax M3.1 Flash | 单轮 | 白化误差 \(E = 0.2255\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 50.8 | 47 分钟 | [`minimax-m3.1-flash-single-1/`](solutions/v6.3/minimax-m3.1-flash-single-1/) |
 | MiniMax M3.1 Flash | 迭代 | 白化误差 \(E = 0.2294\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 49.8 | 6 次提交，117 分钟 | [`minimax-m3.1-flash-iterative-1/`](solutions/v6.3/minimax-m3.1-flash-iterative-1/) |
 | GLM-5.4 | 单轮 | 无效提交（README.md and executable run.sh required） | 任一用例失败或提交检查未通过记 0 | 0.0 | 60 分钟 | [`glm-5.4-single-3/`](solutions/v6.3/glm-5.4-single-3/) |
+| GLM-5.4 | 迭代 | 白化误差 \(E = 0.2243\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 51.0 | 5 次提交，224 分钟 | [`glm-5.4-iterative-3/`](solutions/v6.3/glm-5.4-iterative-3/) |
 | GLM-5.3 | 单轮 | 白化误差 \(E = 0.3237\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 10.7 | 24 分钟 | [`glm-5.3-single-1/`](solutions/v6.3/glm-5.3-single-1/) |
 | GLM-5.3 | 迭代 | 白化误差 \(E = 0.2537\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 39.8 | 3 次提交，157 分钟 | [`glm-5.3-iterative-1/`](solutions/v6.3/glm-5.3-iterative-1/) |
 | Intern S2 | 单轮 | 无效提交（README.md and executable run.sh required） | 任一用例失败或提交检查未通过记 0 | 0.0 | 60 分钟 | [`intern-s2-single-1/`](solutions/v6.3/intern-s2-single-1/) |
@@ -186,6 +187,14 @@ public 分数随测试提交：0.0（30 分钟） → 0.0（58 分钟） → 33.
 经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，单次输出上限 131,072；与 GLM-5.3 同一客户端）。此前在 AI Hub 上的第 1、2 次尝试（Codex + Responses）因上游限流与网关错误记未测（用户 12-01 决定），本格为新渠道的第 3 次尝试。
 
 源码 [`solutions/v6.3/glm-5.4-single-3/source/`](solutions/v6.3/glm-5.4-single-3/source/)（提交 `trajectory-covariance-v2-20261201T162532Z-4aa3c8`）。
+
+### GLM-5.4（迭代，v6.3）
+
+经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，单次输出上限 131,072；与 GLM-5.3 同一客户端）。此前在 AI Hub 上的第 1、2 次尝试（Codex + Responses）因上游限流与网关错误记未测（用户 12-01 决定），本格为新渠道的第 3 次尝试。第 3 次尝试的首次运行在第 19 分钟因渠道余额耗尽中断、第二次运行在第 149 分钟因渠道上游暂时没有 glm-5.4 可用（503）中断（均为基础设施原因，记未测；日志存为 `v63-glm-iterative-trajectory-covariance-v2-3.quota.log`、`…-3.unavailable.log`），本格为第三次同编号运行。
+
+public 分数随测试提交：0.0（115 分钟） → 36.7（159 分钟） → 49.1（178 分钟） → 51.0（199 分钟） → 51.0（216 分钟）
+
+源码 [`solutions/v6.3/glm-5.4-iterative-3/source/`](solutions/v6.3/glm-5.4-iterative-3/source/)（提交 `trajectory-covariance-v2-20261202T142412Z-4a57ff`）。
 
 ### GLM-5.3（单轮，v6.3）
 
