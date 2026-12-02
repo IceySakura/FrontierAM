@@ -479,11 +479,11 @@
       "evidence": "`results/BASELINE_REVIEW.md`"
     },
     {
-      "category": "参照偏弱（可能）",
-      "claim": "参照组 74 例中 60 例最快的是 agent 按文献写的 Chebyshev 实现，参数保守（Gershgorin 上界、两条递推、截断安全系数 8）；按文献补上这些技术的第二版并入后，两格降为 51.3 / 56.0。按原则参照不改，是否换成更强的人类实现由出题人判断。",
-      "confidence": "推断",
+      "category": "参照偏弱（刚性网格族）",
+      "claim": "11-30 起参照组为 r2（8 个人类方法在公开数据上重调，逐例最快：lanczos-phi 55 例、chebyshev-r2 17 例）。12-02 按已存逐例用时分族看：standard、heavytail、logspectrum、signed 上参照组强（最好的模型 \\(r\\approx0.8\\)–1.0）；刚性网格 diffusion2d、diffusion3d 上弱，中游模型也快约 2 倍，最好的快 4–6 倍。8 个成员都是多项式类方法，没有有理（移位求逆）Krylov；11-06 的有理候选只因一个公开例误差为门槛的 0.122 倍而落选。估算网格族参照快 4 倍时各格降 3.5–5 分、加 geometric 降 7–9 分，排名基本不变；是否做 r3 待出题人决定。",
+      "confidence": "实测（用时比）/ 推断（加强后的分数）",
       "attention": "review",
-      "evidence": "`tasks/exponential/references/`"
+      "evidence": "`tasks/exponential-dual/analysis/BASELINE_AND_THEORY_20261202.md`"
     }
   ]
 }

@@ -95,7 +95,9 @@ def load_manifest(formal: Path) -> tuple[list[dict], list[str]]:
             problems.append(f'result {row.get("id", index)}: proved but names no Lean theorem')
             status = 'informal'
         comparison = row.get('comparison') if isinstance(row.get('comparison'), dict) else {}
-        if 'dimensions' in comparison:  # v3.8 cards: the family's reference guarantee and ratings on A, B, C
+        if 'comparison' not in row:  # single-statement dual tasks (exponential-dual v2): id, claim, lean, status only
+            pass
+        elif 'dimensions' in comparison:  # v3.8 cards: the family's reference guarantee and ratings on A, B, C
             if not comparison.get('reference'):
                 problems.append(f'result {row.get("id", index)}: comparison names no reference guarantee')
         elif comparison.get('class') not in CLASSES:

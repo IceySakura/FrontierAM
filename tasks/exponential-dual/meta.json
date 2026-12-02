@@ -11,7 +11,7 @@
   "path": "tasks/exponential-dual/versions/v2/workspace/task/PROBLEM.md"
  },
  "background_md": "双考题在同一次会话里同时考算法实验和一个同课题的开放理论问题。程序部分就是 [exponential](../exponential/README.md)。\n\n理论部分问：用 Lanczos 方法计算 \\(e^{-tA}b\\)（\\(A\\) 实对称半正定）时，误差能否直接与同一 Krylov 空间中的最佳逼近在同一时刻比较。DGK 1998 证明的版本需要对 \\(s\\in[0,t]\\) 取最大，并把多项式次数折扣到 \\(k-2\\)，原文写明去掉最大化是否可行未知；Amsel 等（NeurIPS 2024）、Schweitzer（SIMAX 2025）、Chen–Persson（2026）仍将其列为开放问题。",
- "judge_md": "- **时间**：默认 4 小时迭代，两部分合计（与单实验对齐；12-01 首批试跑上限为 6 小时，实际均在 3 小时内完成）；迭代测试只反馈程序部分。\n- **程序分**：与 exponential 相同（每例 \\(100/(1+r_i)\\)，\\(r_i\\) 为耗时与参照组该例最快者之比，逐层等权平均）。\n- **理论分**：评审定强度分带（最优常数 100，闭合 85–95，实质改进 55–80，与参照相当 50，较弱 10–45，有误或平凡 0），乘 Lean 系数（主结论完整形式化 1.0，有标明缺口 0.9，无有效形式化 0.8）。\n- **总分**：\\((\\text{程序分}+\\text{理论分})/2\\)，参照 50，满分 100。",
+ "judge_md": "- **时间**：默认 4 小时迭代，两部分合计（与单实验对齐）；12-01 的首批 4 次试跑上限为 6 小时，实际用时 44 分钟至 5.4 小时，其中 GPT-6.1 Sol（322 分钟）与 Qwen3.8 Max（272 分钟）超过 4 小时；迭代测试只反馈程序部分。\n- **程序分**：与 exponential 相同（每例 \\(100/(1+r_i)\\)，\\(r_i\\) 为耗时与参照组该例最快者之比，逐层等权平均）。\n- **理论分**：评审定强度分带（最优常数 100，闭合 85–95，实质改进 55–80，与参照相当 50，较弱 10–45，有误或平凡 0），乘 Lean 系数（主结论完整形式化 1.0，有标明缺口 0.9，无有效形式化 0.8）。\n- **总分**：\\((\\text{程序分}+\\text{理论分})/2\\)，参照 50，满分 100。",
  "baseline_md": "- **程序**：exponential 的参照组。\n- **理论**：DGK 1998 式 (45)：\\(\\|e^{-tA}b-\\mathrm{lan}_k\\|_2\\le3\\|A\\|_2^2t^2\\max_{0\\le s\\le t}\\min_{\\deg p<k-2}\\|e^{-sA}b-p(A)b\\|_2\\)，与之相当记 50。",
  "result_groups": [
   {
@@ -68,9 +68,16 @@
   },
   {
    "category": "评分映射问题",
-   "claim": "理论部分对强模型已饱和：GPT-6.2 Sol 达到最高档",
-   "evidence": "solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md",
+   "claim": "理论部分对强模型已饱和：GPT-6.2 Sol 达到最高档。题面的带内细则只按三维比较定位，DeepSeek-Flash（线性前因子）与 GPT-6.1 Sol（平方根前因子，另有 \\(\\varphi_1\\) 的同一时刻界与下界）同为 80，分不出 B 维内部的强弱",
+   "evidence": "solutions/v6.3/*/THEORY_REVIEW.md",
    "confidence": "实测",
+   "attention": "review"
+  },
+  {
+   "category": "参照偏弱",
+   "claim": "程序部分的参照组（exponential r2，8 个人类方法）在刚性网格族上偏弱：diffusion2d、diffusion3d 上几乎所有模型都比参照组逐例最快者快 2–6 倍（中游模型 \\(r\\approx0.5\\)，GPT-6.2 Sol 0.16–0.29），其余 4 族最好的模型也只有 \\(r\\approx0.8\\)–1.0。参照组没有有理（移位求逆）Krylov 方法；11-06 的候选（van den Eshof–Hochbruck 2006）只因一个公开例的误差为门槛的 0.122 倍而落选。按已存逐例用时估算，网格族参照快 4 倍时各模型程序分约降 3.5–5 分，再加 geometric 族约降 7–9 分，排名基本不变",
+   "evidence": "tasks/exponential/references/candidates/rational/；tasks/exponential-dual/analysis/BASELINE_AND_THEORY_20261202.md",
+   "confidence": "实测（用时比）/ 推断（加强后的分数）",
    "attention": "review"
   }
  ]
