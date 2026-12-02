@@ -65,6 +65,10 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 | [exponential-dual](tasks/exponential-dual/README.md) | 7 次提交，44 分钟 |  |  |
 | [hss-approximation](tasks/hss-approximation/README.md) | 6 次提交，41 分钟 | 11 次提交，179 分钟 | 7 次提交，56 分钟 |
 
+实验部分的 test-time scale（只含程序分，不计入上方平均；单击放大，逐模型表格在各题 README）：
+
+<p><a href="dashboard/assets/scale/exponential-dual.svg"><img src="dashboard/assets/scale/exponential-dual.svg" width="49%" alt="exponential-dual test-time scale"></a><a href="dashboard/assets/scale/hss-approximation.svg"><img src="dashboard/assets/scale/hss-approximation.svg" width="49%" alt="hss-approximation test-time scale"></a></p>
+
 ## Test-time scale（迭代设置）
 
 迭代设置下，模型每次提交测试都冻结了当时的代码。这里把这些快照在私有集上按正式规则重新评分（只用于本图，不改变任何成绩，也不反馈给模型）。每条线是到该时刻为止最后一次测试快照的私有分，画到尝试结束为止，结束处的实心点是正式成绩。满分 100，参照 50。单击图片可放大。
@@ -88,7 +92,7 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 
 <p><a href="dashboard/assets/scale/conic.svg"><img src="dashboard/assets/scale/conic.svg" width="49%" alt="conic test-time scale"></a><a href="dashboard/assets/scale/exponential.svg"><img src="dashboard/assets/scale/exponential.svg" width="49%" alt="exponential test-time scale"></a><a href="dashboard/assets/scale/galaxy-gravity.svg"><img src="dashboard/assets/scale/galaxy-gravity.svg" width="49%" alt="galaxy-gravity test-time scale"></a><a href="dashboard/assets/scale/polarization-demosaicking.svg"><img src="dashboard/assets/scale/polarization-demosaicking.svg" width="49%" alt="polarization-demosaicking test-time scale"></a><a href="dashboard/assets/scale/trajectory-covariance.svg"><img src="dashboard/assets/scale/trajectory-covariance.svg" width="49%" alt="trajectory-covariance test-time scale"></a><a href="dashboard/assets/scale/species-tree.svg"><img src="dashboard/assets/scale/species-tree.svg" width="49%" alt="species-tree test-time scale"></a><a href="dashboard/assets/scale/ihvp-sequence.svg"><img src="dashboard/assets/scale/ihvp-sequence.svg" width="49%" alt="ihvp-sequence test-time scale"></a><a href="dashboard/assets/scale/blackbox-cubature.svg"><img src="dashboard/assets/scale/blackbox-cubature.svg" width="49%" alt="blackbox-cubature test-time scale"></a><a href="dashboard/assets/scale/continuum-estimation.svg"><img src="dashboard/assets/scale/continuum-estimation.svg" width="49%" alt="continuum-estimation test-time scale"></a><a href="dashboard/assets/scale/fluorescence-deconvolution.svg"><img src="dashboard/assets/scale/fluorescence-deconvolution.svg" width="49%" alt="fluorescence-deconvolution test-time scale"></a></p>
 
-数据更新于 2026-12-02 11:54。
+数据更新于 2026-12-02 12:17。
 <!-- board:end -->
 
 评测从接入到计分的完整流程：[评测流程](docs/BENCH_PROCESS.md)。成绩能说明什么以及需要人类关注的事项：[结果解读](results/INSIGHTS.md)。
