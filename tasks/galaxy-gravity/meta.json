@@ -245,14 +245,14 @@
           "model": "glm-5.4",
           "protocol": "v6.3",
           "setting": "迭代",
-          "attempt": 1,
-          "submission": "galaxy-gravity-v4-20261130T132917Z-3d2d12",
+          "attempt": 3,
+          "submission": "galaxy-gravity-v4-20261202T121310Z-3cb3e3",
           "store": "var/stores/store-v63",
-          "raw": "未测",
-          "mapping": "评测方问题，记未测（不记 0）",
-          "score": null,
-          "notes_md": "AI Hub 上的第 1 次尝试因上游限流与网关错误记未测（用户 12-01 决定）；新渠道余额 12-02 02:27 耗尽、12:57 充值后续跑，第 3 次尝试进行中（results/OPEN_ITEMS.md）。",
-          "folder": "v4/glm-5.4-iterative-1"
+          "raw": "无效提交（20 组全部失败）",
+          "mapping": "构建失败或全部组失败记 0",
+          "score": 0.0,
+          "notes_md": "经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，单次输出上限 131,072；与 GLM-5.3 同一客户端）。此前在 AI Hub 上的第 1、2 次尝试（Codex + Responses）因上游限流与网关错误记未测（用户 12-01 决定），本格为新渠道的第 3 次尝试。第 3 次尝试的首次运行在第 90 分钟因渠道余额耗尽中断、第二次运行在第 180 分钟因渠道上游暂时没有 glm-5.4 可用（503）中断（均为基础设施原因，记未测；日志存为 `v63-glm-iterative-galaxy-gravity-v4-3.quota.log`、`…-3.unavailable.log`），本格为第三次同编号运行。",
+          "folder": "v4/glm-5.4-iterative-3"
         },
         {
           "model": "glm-5.3",
