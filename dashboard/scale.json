@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02 13:18",
+ "generated": "2026-12-02 13:48",
  "marks": [
   60,
   120,
@@ -2513,14 +2513,14 @@
   },
   "exponential-dual": {
    "task": "exponential-dual",
-   "version": "v1",
+   "version": "v1、v2",
    "svg": "assets/scale/exponential-dual.svg",
    "graded": 0,
-   "gradable": 3,
+   "gradable": 16,
    "notes": [
     "只画实验（程序）部分：快照按该格提交的程序任务在私有集上评分，规则与正式程序分相同；理论部分不在曲线上，结束处的实心点是该格的程序分。不计入各题平均。",
     "只评每个检查点（15、30、60、90、120、180、240、300、360 分钟）时最新的快照；快照不做正式评分中的 CPU 复查。",
-    "评分进行中：已评 0 / 3 个快照；未评的快照沿用此前最后一个已评快照的分数。"
+    "评分进行中：已评 0 / 16 个快照；未评的快照沿用此前最后一个已评快照的分数。"
    ],
    "dual": true,
    "marks": [
@@ -2549,6 +2549,60 @@
      "at_240": 59.443,
      "at_300": 59.443,
      "at_360": 59.443
+    },
+    {
+     "model": "gpt-6.1-sol",
+     "attempt": 1,
+     "tests": 7,
+     "gradable": 6,
+     "graded": 0,
+     "first_test_minute": 7.1,
+     "end_minute": 321.7,
+     "formal": 53.596,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0,
+     "at_300": 0.0,
+     "at_360": 53.596
+    },
+    {
+     "model": "qwen3.8-max-0902",
+     "attempt": 1,
+     "tests": 4,
+     "gradable": 3,
+     "graded": 0,
+     "first_test_minute": 144.6,
+     "end_minute": 272.0,
+     "formal": 17.734,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0,
+     "at_300": 17.734,
+     "at_360": 17.734
+    },
+    {
+     "model": "deepseek-flash",
+     "attempt": 1,
+     "tests": 15,
+     "gradable": 4,
+     "graded": 0,
+     "first_test_minute": 54.2,
+     "end_minute": 160.8,
+     "formal": 38.525,
+     "first": null,
+     "last": null,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 38.525,
+     "at_240": 38.525,
+     "at_300": 38.525,
+     "at_360": 38.525
     }
    ]
   },
