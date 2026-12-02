@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Keeps the test-time scale curves on the README board, the dashboard and every task page current (user request
 # 2026-12-01). Every INTERVAL seconds: register the test snapshots of the board's iterative cells (a rerun that replaces
-# a cell brings new ones) and queue their grading, keep the graders running (spare memory only; polarization waits for
+# a cell brings new ones; the dual tasks' cells for their experiment part only, user 2026-12-02) and queue their
+# grading, keep the graders running (spare memory only; polarization waits for
 # idle development slots), put a task's held intermediate checkpoints back in the queue once its first and last
 # snapshots are graded, then collect the scores, redraw the curves and publish (scripts/rounds/publish-now.sh commits
 # only what changed).
@@ -14,8 +15,9 @@ P=nexus/.venv/bin/python
 SC=scripts/analyze/scale-curves.py
 RECAL=$PWD/.runtime-recal
 CONIC=$PWD/.runtime-conic-v3
-# grading order: species and exponential first (user 12-01), galaxy (the costliest) last
-SPARE="species-tree-v3 exponential-v3 continuum-estimation fluorescence-deconvolution blackbox-cubature-v2 trajectory-covariance-v2 galaxy-gravity-v4"
+# grading order: species and exponential first (user 12-01), galaxy (the costliest) last among the board tasks, then the
+# program tasks of the dual tasks' snapshots (experiment part only, user 12-02)
+SPARE="species-tree-v3 exponential-v3 continuum-estimation fluorescence-deconvolution blackbox-cubature-v2 trajectory-covariance-v2 galaxy-gravity-v4 exponential-v3.1 exponential-dual-v2 hss-approximation-v1"
 PAUSE_CONIC=var/raw/scale-curves/pause-conic   # while present, the conic snapshots wait (memory for the tasks above)
 export PYTHONPATH=$PWD
 say() { echo "{\"time\": \"$(date +%FT%T)\", $1}" >> $LOG; }

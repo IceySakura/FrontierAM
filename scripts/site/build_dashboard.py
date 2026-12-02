@@ -512,9 +512,15 @@ def dual_html(tasks: list[dict]) -> str:
         cnt_s = f' <small>({cnt}/{len(groups)})</small>' if 0 < cnt < len(groups) else ''
         avg_cells.append(f'<td><small>总分</small> <b>{tot_s}</b>{cnt_s}<br><small>程序 {prog_s} · 理论 {theo_s}</small></td>')
     rows.append('<tr class="avg"><td><b>平均</b></td>' + ''.join(avg_cells) + '</tr>')
+    scale = (scale_data() or {}).get('tasks', {})
+    panels = ''.join(f'<figure class="scale-panel"><img src="{scale[t["name"]]["svg"]}" alt="{html.escape(t["name"])}">'
+                     f'<figcaption><a href="tasks/{t["id"]}.html">{html.escape(t["name"])} 题目页（逐模型表格）</a></figcaption></figure>'
+                     for t in tasks if t.get('name') in scale)
+    curves = ('<p>实验部分的 test-time scale（只含程序分，不计入平均；单击放大，图下链接进入该题页面）。</p>'
+              f'<div class="scale-grid">{panels}</div>') if panels else ''
     return (f'<h2>双考题（实验 + 理论）</h2><p>{html.escape(DUAL_NOTE)}'
             ' 空格表示该模型没有在这道题上尝试；列按总分平均排序（缺格按 0 估算位置）；最后一行为各题分数的简单平均（没有成绩的题不计）。</p>'
-            f'<table class="matrix"><tr><th>题目 / 版本</th>{head}</tr>{"".join(rows)}</table>')
+            f'<table class="matrix"><tr><th>题目 / 版本</th>{head}</tr>{"".join(rows)}</table>' + curves)
 
 
 def index_page(site: dict, tasks: list[dict]) -> str:

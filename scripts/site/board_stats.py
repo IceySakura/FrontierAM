@@ -175,7 +175,8 @@ def _fmt(value) -> str:
 
 def scale_task_table(task: dict, marks: list[int], names: dict[str, str]) -> tuple[list[str], list[list[str]]]:
     """One task's curve summary per model: tests, the first graded snapshot's private score, the private score at the
-    marks and the formal score."""
+    marks (the task's own marks if it has them: dual tasks run up to 6 hours) and the formal score."""
+    marks = task.get('marks') or marks
     head = ['模型', '测试次数（已评 / 应评）', '首次测试（分钟）', '首个已评快照', *(f'{m} 分钟' for m in marks), '正式成绩']
     rows = [[names.get(r['model'], r['model']), f'{r["tests"]}（{r["graded"]} / {r["gradable"]}）',
              '—' if r['first_test_minute'] is None else f'{r["first_test_minute"]:.0f}',

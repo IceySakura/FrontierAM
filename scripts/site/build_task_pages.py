@@ -379,6 +379,12 @@ def write_board(metas: list[dict], names: list[str]) -> None:
         dual_md = dual_table([m for m, _ in dual], [n for _, n in dual])
         if dual_md:
             board += '\n\n## 双考题（实验 + 理论）\n\n' + DUAL_NOTE + '\n\n' + dual_md
+            scale = (scale_data() or {}).get('tasks', {})
+            panels = ''.join(f'<a href="dashboard/{scale[n]["svg"]}"><img src="dashboard/{scale[n]["svg"]}" width="49%" '
+                             f'alt="{n} test-time scale"></a>' for _, n in dual if n in scale)
+            if panels:
+                board += ('\n\n实验部分的 test-time scale（只含程序分，不计入上方平均；单击放大，逐模型表格在各题 README）：'
+                          f'\n\n<p>{panels}</p>')
     data = scale_data()
     if data:
         head, rows = scale_average_table(data, MODEL)
