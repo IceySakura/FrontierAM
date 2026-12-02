@@ -276,7 +276,7 @@ COLUMNS = [('gpt-6.2-sol', '单轮'), ('gpt-6.2-sol', '迭代'), ('gpt-6-astra',
            ('qwen3.8-max-0902', '单轮'), ('qwen3.8-max-0902', '迭代'), ('minimax-m3.1-flash', '单轮'), ('minimax-m3.1-flash', '迭代'),
            ('glm-5.4', '单轮'), ('glm-5.4', '迭代'), ('glm-5.3', '单轮'), ('glm-5.3', '迭代'), ('intern-s2', '单轮'), ('intern-s2', '迭代')]
 PROTOCOLS = ('v6.3', 'v6.2', 'v6.1', 'v6')  # newest first; the board shows the newest one that has results
-DUAL_NOTE = '程序与理论在同一次会话中完成（6 小时迭代）；总分 = (程序分 + 理论分) / 2，参照 50。不计入上表平均。'
+DUAL_NOTE = '程序与理论在同一次会话中完成（默认 4 小时迭代，与单实验对齐；12-01 首批试跑上限 6 小时，实际均未超过 3 小时）；总分 = (程序分 + 理论分) / 2，参照 50。不计入上表平均。'
 
 
 def dual_table(metas: list[dict], names: list[str]) -> str:
