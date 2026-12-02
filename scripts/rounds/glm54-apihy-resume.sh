@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# GLM-5.4 on the apihy channel after its balance ran out (2026-12-02 02:27, results/OPEN_ITEMS.md): every 10 minutes ask
+# GLM-5.4 on the apihy channel after an outage (its balance ran out 2026-12-02 02:27; its upstream had no channel for
+# glm-5.4 from 15:57, results/OPEN_ITEMS.md): every 10 minutes ask
 # the channel for a request that pre-consumes about $1.4 (about 480k input tokens, max output, one-word answer): refused
 # for lack of balance it costs nothing and reports the balance; once answered (about $0.6 of input) and no GLM-5.4
 # attempt is still running, keep each iterative attempt 3 that ended unmeasured as
@@ -11,7 +12,7 @@ set -uo pipefail
 cd "$(dirname "$0")/../.."
 LOG=var/stores/store/reruns/glm54-apihy.log
 QUEUE=var/stores/store/reruns/glm54-apihy-queue.txt
-MAX=${MAX:-3}
+MAX=${MAX:-5}
 TASKS="galaxy-gravity-v4 conic species-tree-v3 exponential-v3 trajectory-covariance-v2 blackbox-cubature-v2
        ihvp-sequence-v4 polarization-demosaicking-v3 continuum-estimation fluorescence-deconvolution"
 say() { echo "{\"time\": \"$(date +%FT%T)\", $1}" >> $LOG; }
@@ -51,8 +52,11 @@ for task in $TASKS; do
     run=$(grep -o '"run": "[^"]*"' "$log" | head -1 | cut -d'"' -f4)
     cause=unmeasured
     grep -qs "Not enough quota" var/stores/store-v63/dev-runs/$run/cli.log && cause=quota
-    mv "$log" "${log%.log}.$cause.log"
-    [ -d "$log.claim" ] && mv "$log.claim" "${log%.log}.$cause.log.claim"
+    grep -qs "No available channel" var/stores/store-v63/dev-runs/$run/cli.log && cause=unavailable
+    kept="${log%.log}.$cause.log" n=2
+    while [ -e "$kept" ]; do kept="${log%.log}.$cause-$n.log" n=$((n + 1)); done
+    mv "$log" "$kept"
+    [ -d "$log.claim" ] && mv "$log.claim" "$kept.claim"
     say "\"event\": \"kept_unmeasured\", \"task\": \"$task\", \"run\": \"$run\", \"cause\": \"$cause\""
 done
 for task in $TASKS; do

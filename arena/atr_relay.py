@@ -36,6 +36,9 @@ FAILED_STREAM = b'event: response.failed'
 IN_STREAM = (b'"code":"rate_limit_exceeded"', b'"code":"1011"', NO_ACCOUNT)
 # a gateway's own error page (nginx 502 / 504 in front of the model service, glm-5.4 iterative 2026-11-30)
 GATEWAY = (502, 503, 504)
+# a new-api gateway with no upstream channel free for the model at that moment (the apihy channel's 503 JSON,
+# "No available channel for model glm-5.4 under group ...", glm-5.4 iterative 2026-12-02): retryable like AI Hub's 1011
+NO_CHANNEL = b'No available channel for model'
 HOP = {'connection', 'keep-alive', 'transfer-encoding', 'content-length', 'proxy-connection', 'te', 'trailer', 'upgrade'}
 
 
@@ -45,7 +48,7 @@ def transient(status: int, body: bytes) -> bool:
     if (status == 200 and body.startswith(FAILED_STREAM) and b'"output":[]' in body and len(body) < 16384
             and any(m in body for m in IN_STREAM)):
         return True
-    if status in GATEWAY and body.lstrip()[:5].lower() == b'<html':
+    if status in GATEWAY and (body.lstrip()[:5].lower() == b'<html' or NO_CHANNEL in body):
         return True
     return status == 429 and any(m in body for m in TRANSIENT) and b'insufficient_quota' not in body
 

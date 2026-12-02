@@ -88,3 +88,13 @@ def test_gateway_error_pages_are_retried():
                                            sleep=lambda s: None)
     assert (status, body) == (200, b'{"ok": true}') and len(calls) == 3
     server.shutdown()
+
+
+def test_no_available_channel_is_retried():
+    busy = (b'{"error":{"message":"No available channel for model glm-5.4 under group  (distributor)","type":'
+            b'"new_api_error","param":"","code":"model_not_found"}}')
+    server, calls = upstream([(503, busy), (200, b'{"ok": true}')])
+    status, _, _, body = atr_relay.forward(server.server_address[1], 'POST', '/v1/messages', [], b'{}', lambda e: None,
+                                           sleep=lambda s: None)
+    assert (status, body) == (200, b'{"ok": true}') and len(calls) == 2
+    server.shutdown()
