@@ -97,7 +97,7 @@
 | Qwen3.8 Max | 迭代 | nRF \(E = 0.1502\)（\(U = 0.1476\)，\(W = 0.1320\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 0.0 | 3 次提交，211 分钟 | [`qwen3.8-max-0902-iterative-5/`](solutions/v6.3/qwen3.8-max-0902-iterative-5/) |
 | MiniMax M3.1 Flash | 单轮 | nRF \(E = 0.2155\)（\(U = 0.1476\)，\(W = 0.1320\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 0.0 | 53 分钟 | [`minimax-m3.1-flash-single-1/`](solutions/v6.3/minimax-m3.1-flash-single-1/) |
 | MiniMax M3.1 Flash | 迭代 | nRF \(E = 0.1971\)（\(U = 0.1476\)，\(W = 0.1320\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 0.0 | 5 次提交，72 分钟 | [`minimax-m3.1-flash-iterative-2/`](solutions/v6.3/minimax-m3.1-flash-iterative-2/) |
-| GLM-5.4 | 单轮 | 未测 | 评测方问题，记未测（不记 0） | — | 60 分钟 | [`glm-5.4-single-3/`](solutions/v6.3/glm-5.4-single-3/) |
+| GLM-5.4 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`glm-5.4-single-4/`](solutions/v6.3/glm-5.4-single-4/) |
 | GLM-5.4 | 迭代 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 0 次提交，18 分钟 | [`glm-5.4-iterative-3/`](solutions/v6.3/glm-5.4-iterative-3/) |
 | GLM-5.3 | 单轮 | nRF \(E = 0.1712\)（\(U = 0.1476\)，\(W = 0.1320\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 0.0 | 37 分钟 | [`glm-5.3-single-1/`](solutions/v6.3/glm-5.3-single-1/) |
 | GLM-5.3 | 迭代 | nRF \(E = 0.1471\)（\(U = 0.1476\)，\(W = 0.1320\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 1.8 | 9 次提交，180 分钟 | [`glm-5.3-iterative-1/`](solutions/v6.3/glm-5.3-iterative-1/) |
@@ -208,9 +208,9 @@ public 分数随测试提交：0.0（23 分钟） → 0.0（36 分钟） → 0.0
 
 ### GLM-5.4（单轮，v6.3）
 
-第 3 次尝试时 apihy 上游排队（12-01 22:00–23:30、12-02 19:00–22:30 首字节等待中位 13–86 秒，平时 3–7 秒），本格超出正常的等待共 21.6 分钟、占开发时长的 36%，到时限仍未交出有效提交（基础设施原因，记未测；用户 12-03 决定重跑）；第 4 次尝试进行中。
+经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，单次输出上限 131,072；与 GLM-5.3 同一客户端）。此前在 AI Hub 上的第 1、2 次尝试（Codex + Responses）因上游限流与网关错误记未测（用户 12-01 决定）。第 3 次尝试时 apihy 上游排队（12-01 22:00–23:30、12-02 19:00–22:30 首字节等待中位 13–86 秒，平时 3–7 秒），本格超出正常的等待共 21.6 分钟、占开发时长的 36%，到时限仍未交出有效提交（基础设施原因，记未测；用户 12-03 决定重跑），本格为第 4 次尝试。
 
-源码 [`solutions/v6.3/glm-5.4-single-3/source/`](solutions/v6.3/glm-5.4-single-3/source/)（提交 `species-tree-v3-20261201T151710Z-080aaa`）；未复制的二进制或大文件：（提交存档不在本服务器）。
+源码 [`solutions/v6.3/glm-5.4-single-4/source/`](solutions/v6.3/glm-5.4-single-4/source/)（提交 `species-tree-v3-20261203T085216Z-fa801c`）；未复制的二进制或大文件：（提交存档不在本服务器）。
 
 ### GLM-5.4（迭代，v6.3）
 
