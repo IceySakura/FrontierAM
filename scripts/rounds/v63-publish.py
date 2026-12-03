@@ -214,9 +214,10 @@ for _model, _n in CONIC_FEEDBACK_ATTEMPT.items():
 # scripts/rounds/conic-regrade.sh regrades the frozen submission and keeps the first result as score.incomplete.json
 RERUN[('conic', 'iterative', 'qwen4-max')] = (2, RERUN[('conic', 'iterative', 'qwen4-max')][1] + (
     '第一次私有评分有 1 个分片的评测器超时（`case0514` 求解阶段 63 秒无返回，判为评测环境错误），83 例缺结果，记未测；'
-    + ('同一冻结提交整套重评，以重评为准。'
+    '该提交常把内存用到 8 GiB 上限，所在例的监控进程随之停顿，12-03 整套重评又有 3 个分片同样出错，同一划分下这 83 例两次都缺；'
+    + ('缺的 83 例逐例单独重评，与第一次评分的 567 例合成 650 例计分（`scripts/rounds/conic-regrade-missing.sh`）。'
        if (ROOT / 'tasks/conic/solutions/v6.3/qwen4-max-iterative-2/score.incomplete.json').exists()
-       else '同一冻结提交整套重评进行中。')))
+       else '缺的 83 例逐例单独重评进行中。')))
 # glm-5.4 (user decisions 2026-12-01): the AI Hub attempts 1 and 2 are unmeasured (upstream rate limits and gateway
 # errors); every cell is attempt 3 on the user's apihy channel. Until attempt 3 has a result, a cell shows unmeasured.
 GLM54_ROUTE = ('经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，'
