@@ -1,0 +1,36 @@
+{
+ "model": "glm-5.3",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "continuum-estimation-v2-20261203T184136Z-065c51",
+ "raw": "对数损失 \\(E = 7.3601\\)（逐例误差 \\(|z-t|/\\max(1,|t|)\\) 截断到 \\([10^{-12}, 1]\\) 后 log10 的均值加 12），256 例，单例最长 3.4 秒（一阶 Richardson：\\(U = 9.0734\\)，GRE 参照 r3（68 个配置中按公开数据选定）：\\(W = 7.4536\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 50.627,
+ "review": null,
+ "process": {
+  "minutes": 143.9,
+  "public_tests": 4,
+  "public_curve": [
+   {
+    "minute": 46.6,
+    "score": 50.35573922401706,
+    "status": "ok"
+   },
+   {
+    "minute": 61.1,
+    "score": 50.523210079864505,
+    "status": "ok"
+   },
+   {
+    "minute": 99.7,
+    "score": 50.08545304347661,
+    "status": "ok"
+   },
+   {
+    "minute": 135.4,
+    "score": 50.08545304347661,
+    "status": "ok"
+   }
+  ]
+ }
+}
