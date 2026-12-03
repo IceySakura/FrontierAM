@@ -344,6 +344,19 @@
           "score": 54.75,
           "notes_md": "",
           "folder": "v2/claude-opus-5-5-single-1"
+        },
+        {
+          "model": "qwen4-max",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 1,
+          "submission": "continuum-estimation-v2-20261203T074159Z-b71672",
+          "store": "var/stores/store-v63",
+          "raw": "损失 \\(E = 7.60313\\)，256 例，单例最长 3.4 秒（一阶 Richardson：\\(U = 9.07342\\)，GRE 参照 r2（只保留两个光滑核）：\\(W = 7.45355\\)）",
+          "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+          "score": 45.383,
+          "notes_md": "",
+          "folder": "v2/qwen4-max-single-1"
         }
       ],
       "candidate": true
