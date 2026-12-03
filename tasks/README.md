@@ -13,7 +13,7 @@
 | [ihvp-sequence](ihvp-sequence/README.md) | 30 |
 | [pdhcg-qp](pdhcg-qp/README.md) | 0 |
 | [blackbox-cubature](blackbox-cubature/README.md) | 33 |
-| [continuum-estimation](continuum-estimation/README.md) | 39 |
+| [continuum-estimation](continuum-estimation/README.md) | 40 |
 | [fluorescence-deconvolution](fluorescence-deconvolution/README.md) | 33 |
 | [exponential-dual](exponential-dual/README.md) | 6 |
 | [hss-approximation](hss-approximation/README.md) | 8 |
