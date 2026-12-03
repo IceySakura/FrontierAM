@@ -1,0 +1,14 @@
+{
+ "model": "minimax-m3.1-flash",
+ "protocol": "v6.3",
+ "setting": "单轮",
+ "submission": "blackbox-cubature-v4-20261203T135207Z-7f102b",
+ "raw": "增益 \\(G = 0.042\\)，256 例，单例最长 1.8 秒（普通蒙特卡洛 \\(G_0 = -0.927\\)，参照（按维度选定：\\(d=2,3\\) Gauss 张量积，\\(d=5,8\\) 准回归）为 0）",
+ "mapping": "与参照同例配对的 log10 相对误差增益（每例截到 ±2），按维度平均：\\(G \\ge 0\\) 为 \\(50 + 25\\,G\\)；\\(G < 0\\) 为 \\(\\max(0,\\,50\\,(G - G_0)/(-G_0))\\)",
+ "score": 51.04,
+ "review": null,
+ "process": {
+  "minutes": 50.8,
+  "public_tests": 0
+ }
+}
