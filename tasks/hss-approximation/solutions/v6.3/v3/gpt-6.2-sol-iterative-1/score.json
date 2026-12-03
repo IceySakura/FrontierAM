@@ -1,0 +1,54 @@
+{
+  "status": "ok",
+  "raw_error": 0.41906143005902635,
+  "score": 54.320362577605614,
+  "families": {
+    "adversarial_coupled": {
+      "mean_log10_excess": 0.45115576132018753,
+      "regimes": {
+        "moderate": 0.24084363306680148,
+        "tight": 0.6614678895735736
+      }
+    },
+    "banded_inv": {
+      "mean_log10_excess": 0.46698528600537,
+      "regimes": {
+        "moderate": 0.26337258528719676,
+        "tight": 0.6705979867235432
+      }
+    },
+    "bie_kernel": {
+      "mean_log10_excess": 0.5150735153664846,
+      "regimes": {
+        "moderate": 0.27465765824210414,
+        "tight": 0.755489372490865
+      }
+    },
+    "matern_kernel": {
+      "mean_log10_excess": 0.48807561333127625,
+      "regimes": {
+        "moderate": 0.3864568534494744,
+        "tight": 0.5896943732130782
+      }
+    },
+    "noisy_hss": {
+      "mean_log10_excess": 0.3551217642536064,
+      "regimes": {
+        "moderate": 0.1517265872999201,
+        "tight": 0.5585169412072927
+      }
+    },
+    "schur_grid": {
+      "mean_log10_excess": 0.23795664007723316,
+      "regimes": {
+        "moderate": 0.21328990016168112,
+        "tight": 0.2626233799927852
+      }
+    }
+  },
+  "anchors": {
+    "weak": 1.9772159709500492,
+    "strong": 0.45869609929695065
+  },
+  "baseline": "hss-approximation-v3-20261203T041056Z-68b7c3"
+}

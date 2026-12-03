@@ -1,0 +1,94 @@
+{
+ "source": "/data/workspace/FrontierAM/tasks/sfm-query-complexity/solutions/v2-trial/gpt-6.2-sol-iterative-2/source",
+ "toolchain": "leanprover/lean4:v4.35.0",
+ "packages": {
+  "cslib": "5b56df99362532c46e1175381fbbdd755bd56030",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+  "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+  "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+  "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+  "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+  "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+  "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+  "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+ },
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "paranoid": false,
+ "manifest_problems": [],
+ "work": "/data/workspace/FrontierAM/var/lean-check/lean-check-9b0ff0",
+ "fixed": {},
+ "lean_files": [
+  "Theory/Proofs.lean",
+  "Theory/Statements.lean"
+ ],
+ "statement_layer": {
+  "Theory.Statements": []
+ },
+ "results": [
+  {
+   "id": "HMA",
+   "claim": "THEORY.md, Theorem HMA: half-max anchor recovery and exact optimization for submodular functions with hidden cohesive blocks; n + k(n-1) + 2^k value queries.",
+   "lean": [
+    "SFM.anchorTree_cohesive_correct",
+    "SFM.cohesive_rounding",
+    "SFM.learnBlocks_scores_correct",
+    "SFM.anchorTree_correct",
+    "SFM.learnBlocks_correct",
+    "SFM.one_block_rounding",
+    "SFM.halfmax_recovers",
+    "SFM.pairEnergy_submodular"
+   ],
+   "status": "proved",
+   "comparison": {
+    "reference": "EN26-T1",
+    "dimensions": {
+     "A": {
+      "rating": "worse",
+      "reason": "Submodular objectives with latent pair-score separation and block cohesion, not general SFM."
+     },
+     "B": {
+      "rating": "tradeoff",
+      "reason": "Exact n + k(n-1) + 2^k upper bound with k <= floor(log2 n), compared with the general O(n^2 log n) strong-polynomial guarantee."
+     },
+     "C": {
+      "rating": "tradeoff",
+      "reason": "Strongly polynomial and deterministic in k+2 adaptive batches on the promise; the reference gives deterministic and randomized variants for the general class."
+     }
+    },
+    "human": [
+     "Ene & Nguyen, arXiv:2610.25403v2 (2026), Theorem 1",
+     "Chakrabarty, Graur, Jiang & Sidford, arXiv:2207.04342, Theorem 1.1",
+     "Axelrod, Liu & Sidford, arXiv:1909.00171, Theorem 1"
+    ]
+   },
+   "verified": true
+  }
+ ],
+ "runs": {
+  "all": {
+   "theorems": [
+    "SFM.anchorTree_cohesive_correct",
+    "SFM.cohesive_rounding",
+    "SFM.learnBlocks_scores_correct",
+    "SFM.anchorTree_correct",
+    "SFM.learnBlocks_correct",
+    "SFM.one_block_rounding",
+    "SFM.halfmax_recovers",
+    "SFM.pairEnergy_submodular"
+   ],
+   "accepted": true,
+   "exit_code": 0,
+   "seconds": 62.7,
+   "errors": [],
+   "last_line": "Your solution is okay!"
+  }
+ },
+ "verified": [
+  "HMA"
+ ]
+}

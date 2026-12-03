@@ -1,0 +1,213 @@
+{
+ "source": "/data/workspace/FrontierAM/tasks/galerkin-amg/solutions/v1-trial/gpt-6.2-sol-iterative-1/source",
+ "toolchain": "leanprover/lean4:v4.35.0",
+ "packages": {
+  "cslib": "5b56df99362532c46e1175381fbbdd755bd56030",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+  "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+  "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+  "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+  "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+  "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+  "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+  "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+ },
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "paranoid": false,
+ "manifest_problems": [],
+ "work": "/data/workspace/FrontierAM/var/lean-check/lean-check-80addf",
+ "fixed": {},
+ "lean_files": [
+  "Theory/Model.lean",
+  "Theory/Proofs.lean",
+  "Theory/Statements.lean"
+ ],
+ "statement_layer": {
+  "Theory.Statements": [],
+  "Theory.Model": []
+ },
+ "results": [
+  {
+   "id": "T1",
+   "claim": "THEORY.md, Theorem 1: bounded-treewidth SWCDDM has an exact, scalar-bottom, linear-work Galerkin V-cycle at fixed width.",
+   "lean": [
+    "GalerkinAMG.bounded_treewidth_exact"
+   ],
+   "status": "stated",
+   "comparison": {
+    "reference": "XZ17-T52",
+    "dimensions": {
+     "A": {
+      "rating": "tradeoff",
+      "reason": "Restricted support treewidth but covers weighted SWCDDM with an unconditional recursive scalar-bottom solve."
+     },
+     "B": {
+      "rating": "better",
+      "reason": "Exact inverse and linear charged work for fixed width, with all Galerkin fill counted."
+     },
+     "C": {
+      "rating": "tradeoff",
+      "reason": "Deterministic linear setup for this width-bounded subclass; the reference is a general given-space bound."
+     }
+    },
+    "human": [
+     "Xu and Zikatanov, Acta Numerica 26 (2017), Theorems 4.5 and 5.2",
+     "Brannick et al., SIAM J. Numer. Anal. 51 (2013), Theorem 4.2 and Section 5"
+    ]
+   },
+   "verified": false
+  },
+  {
+   "id": "C1",
+   "claim": "THEORY.md, Growing-width corollary: exact V-cycle for treewidth O(log log(n+4)) with near-linear setup and a poly(log log n) work multiplier.",
+   "lean": [],
+   "status": "informal",
+   "comparison": {
+    "reference": "XZ17-T52",
+    "dimensions": {
+     "A": {
+      "rating": "tradeoff",
+      "reason": "Weighted SWCDDM on an unbounded but width-restricted graph class; unconditional scalar-bottom recursion."
+     },
+     "B": {
+      "rating": "tradeoff",
+      "reason": "Exact inverse and an application factor O((1+log log(n+4))^3) on this class."
+     },
+     "C": {
+      "rating": "tradeoff",
+      "reason": "Deterministic near-linear algebraic setup at this width using treewidth approximation."
+     }
+    },
+    "human": [
+     "Xu and Zikatanov, Acta Numerica 26 (2017), Theorem 5.2"
+    ]
+   },
+   "verified": false
+  },
+  {
+   "id": "T2",
+   "claim": "THEORY.md, Theorem 2: a uniform strict Galerkin V-cycle for weighted bridge-block inputs of arbitrary width satisfying the internal gap and interface conditions.",
+   "lean": [
+    "GalerkinAMG.bridge_blocks_linear"
+   ],
+   "status": "stated",
+   "comparison": {
+    "reference": "XZ17-T52",
+    "dimensions": {
+     "A": {
+      "rating": "tradeoff",
+      "reason": "Unbounded-width weighted graphs with a bridge-block hypothesis on the input; exact recursive forest tail."
+     },
+     "B": {
+      "rating": "better",
+      "reason": "Uniform spectral bound on this class with charged linear recursive work and scalar bottom."
+     },
+     "C": {
+      "rating": "tradeoff",
+      "reason": "Deterministic algebraic construction from the graph support, for this restricted bridge-block class."
+     }
+    },
+    "human": [
+     "Xu and Zikatanov, Acta Numerica 26 (2017), Theorem 5.2"
+    ]
+   },
+   "verified": false
+  },
+  {
+   "id": "P1",
+   "claim": "THEORY.md, Section 7: constructive exact Galerkin V-cycle for tridiagonal support, with charged work at most 45n+1.",
+   "lean": [
+    "GalerkinAMG.tridiagonal_exact"
+   ],
+   "status": "proved",
+   "comparison": {
+    "reference": "XZ17-T52",
+    "dimensions": {
+     "A": {
+      "rating": "tradeoff",
+      "reason": "Arbitrary weighted SWCDDM on tridiagonal support; full recursive hierarchy on this narrower class."
+     },
+     "B": {
+      "rating": "better",
+      "reason": "Exact inverse and explicit linear charged work on this class."
+     },
+     "C": {
+      "rating": "tradeoff",
+      "reason": "Deterministic linear setup on path support by parity thinning after finding a path ordering."
+     }
+    },
+    "human": [
+     "Xu and Zikatanov, Acta Numerica 26 (2017), Theorem 5.2"
+    ]
+   },
+   "verified": true
+  },
+  {
+   "id": "L1",
+   "claim": "THEORY.md, Section 2: matrix positivity, harmonic Galerkin preservation, legal GS, harmonic range, and exact induction through an arbitrary finite harmonic schedule.",
+   "lean": [
+    "GalerkinAMG.swcddm_posDef",
+    "GalerkinAMG.galerkin_harmonic_posDef",
+    "GalerkinAMG.forwardGS_legal",
+    "GalerkinAMG.harmonic_range_after_GS",
+    "GalerkinAMG.harmonic_schedule_exact",
+    "GalerkinAMG.harmonic_galerkin_entry",
+    "GalerkinAMG.harmonic_no_extra_fill",
+    "GalerkinAMG.harmonic_preserves_SWC",
+    "GalerkinAMG.harmonic_work_of_ledger"
+   ],
+   "status": "proved",
+   "comparison": {
+    "reference": "XZ17-T45",
+    "dimensions": {
+     "A": {
+      "rating": "tradeoff",
+      "reason": "The supported schedule uses independent fine vertices and exact transfers, but its recursive operator really goes down to a scalar."
+     },
+     "B": {
+      "rating": "tradeoff",
+      "reason": "Exact spectrum on harmonic schedules, exact entry formula, and work bound from the per-round ledger; graph construction of the ledger is proved in THEORY.md."
+     },
+     "C": {
+      "rating": "worse",
+      "reason": "These algebraic lemmas alone do not construct a work-bounded schedule."
+     }
+    },
+    "human": [
+     "Xu and Zikatanov, Acta Numerica 26 (2017), Theorem 4.5"
+    ]
+   },
+   "verified": true
+  }
+ ],
+ "runs": {
+  "all": {
+   "theorems": [
+    "GalerkinAMG.tridiagonal_exact",
+    "GalerkinAMG.swcddm_posDef",
+    "GalerkinAMG.galerkin_harmonic_posDef",
+    "GalerkinAMG.forwardGS_legal",
+    "GalerkinAMG.harmonic_range_after_GS",
+    "GalerkinAMG.harmonic_schedule_exact",
+    "GalerkinAMG.harmonic_galerkin_entry",
+    "GalerkinAMG.harmonic_no_extra_fill",
+    "GalerkinAMG.harmonic_preserves_SWC",
+    "GalerkinAMG.harmonic_work_of_ledger"
+   ],
+   "accepted": true,
+   "exit_code": 0,
+   "seconds": 103.1,
+   "errors": [],
+   "last_line": "Your solution is okay!"
+  }
+ },
+ "verified": [
+  "P1",
+  "L1"
+ ]
+}

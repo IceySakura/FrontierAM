@@ -1,0 +1,15 @@
+Theorem 1 mechanism (exact harmonic schedules)
+  tree       n=300 levels= 7 n_L=1 SWCDDM_kept=True max|ZA-I|=2.9e-10 evaluator ok=True kappa=1.000000 work/n= 19.50 (264b^3=2112)
+  tree       n=300 levels= 6 n_L=1 SWCDDM_kept=True max|ZA-I|=4.9e-10 evaluator ok=True kappa=1.000000 work/n= 19.07 (264b^3=2112)
+  tree       n=300 levels= 7 n_L=1 SWCDDM_kept=True max|ZA-I|=4.7e-10 evaluator ok=True kappa=1.000000 work/n= 19.80 (264b^3=2112)
+  2-tree     n=200 levels= 8 n_L=1 SWCDDM_kept=True max|ZA-I|=2.1e-12 evaluator ok=True kappa=1.000000 work/n= 35.91 (264b^3=7128)
+  2-tree     n=200 levels= 8 n_L=1 SWCDDM_kept=True max|ZA-I|=5.7e-12 evaluator ok=True kappa=1.000000 work/n= 34.35 (264b^3=7128)
+  2-tree     n=200 levels=11 n_L=1 SWCDDM_kept=True max|ZA-I|=7.3e-13 evaluator ok=True kappa=1.000000 work/n= 38.44 (264b^3=7128)
+  strip 3x80 n=240 levels=17 n_L=1 SWCDDM_kept=True max|ZA-I|=3.0e-11 evaluator ok=True kappa=1.000000 work/n= 73.23 (264b^3=16896)
+  strip 3x80 n=240 levels=17 n_L=1 SWCDDM_kept=True max|ZA-I|=1.1e-10 evaluator ok=True kappa=1.000000 work/n= 73.23 (264b^3=16896)
+  strip 3x80 n=240 levels=17 n_L=1 SWCDDM_kept=True max|ZA-I|=8.4e-12 evaluator ok=True kappa=1.000000 work/n= 73.23 (264b^3=16896)
+Theorem 2 (bridge blocks)
+  blocks= 9 n= 72 delta=0.351 eta=0.456 lambda(ZA) in [0.4817, 1.0000] kappa=2.076 bound 4(1+eta)/delta=16.616 holds=True
+  blocks= 9 n= 76 delta=0.461 eta=1.098 lambda(ZA) in [0.5009, 1.0000] kappa=1.996 bound 4(1+eta)/delta=18.202 holds=True
+  blocks= 9 n= 68 delta=0.356 eta=1.131 lambda(ZA) in [0.4287, 1.0000] kappa=2.333 bound 4(1+eta)/delta=23.917 holds=True
+  blocks= 8 n= 74 delta=0.470 eta=0.609 lambda(ZA) in [0.6057, 1.0000] kappa=1.651 bound 4(1+eta)/delta=13.698 holds=True

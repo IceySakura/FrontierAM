@@ -1,0 +1,54 @@
+{
+  "status": "ok",
+  "raw_error": 0.21505112118722525,
+  "score": 55.445040941222075,
+  "families": {
+    "cgjs_layered": {
+      "mean_smoothed_log_error": 0.0,
+      "regimes": {
+        "moderate": 0.0,
+        "tight": 0.0
+      }
+    },
+    "coverage_fl": {
+      "mean_smoothed_log_error": 0.365090270196803,
+      "regimes": {
+        "moderate": 0.16666666666666666,
+        "tight": 0.5635138737269394
+      }
+    },
+    "graph_cut": {
+      "mean_smoothed_log_error": 0.035168266809349084,
+      "regimes": {
+        "moderate": 0.0,
+        "tight": 0.07033653361869817
+      }
+    },
+    "hypergraph_cut": {
+      "mean_smoothed_log_error": 0.49327981315003766,
+      "regimes": {
+        "moderate": 0.36476852871761434,
+        "tight": 0.621791097582461
+      }
+    },
+    "logdet_dpp": {
+      "mean_smoothed_log_error": 0.14400014923298524,
+      "regimes": {
+        "moderate": 0.0,
+        "tight": 0.2880002984659705
+      }
+    },
+    "smooth_concave": {
+      "mean_smoothed_log_error": 0.2527682277341764,
+      "regimes": {
+        "moderate": 0.2517935326229166,
+        "tight": 0.25374292284543615
+      }
+    }
+  },
+  "anchors": {
+    "weak": 0.7458423534597286,
+    "strong": 0.24133241925273108
+  },
+  "baseline": "sfm-query-complexity-v2-20261203T041247Z-f91dc4"
+}
