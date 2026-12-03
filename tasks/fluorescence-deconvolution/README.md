@@ -256,12 +256,17 @@ public 分数随测试提交：4.5（116 分钟）
 | 模型 | 设置 | 原始指标 | 换算 | 得分 | 提交次数与用时 | 目录 |
 | --- | --- | --- | --- | --- | --- | --- |
 | GPT-6.2 Sol | 单轮 | nMSE \(E = 0.14187\)，96 例，单例最长 0.98 秒（RL20：\(U = 0.71508\)，参照 r3（358 个配置中按公开数据选定：原始–对偶 KL + TV，120 次）：\(W = 0.27155\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 73.9 | 57 分钟 | [`v2/gpt-6.2-sol-single-2/`](solutions/v6.3/v2/gpt-6.2-sol-single-2/) |
+| GPT-6 Astra | 单轮 | nMSE \(E = 0.15528\)，96 例，单例最长 0.99 秒（RL20：\(U = 0.71508\)，参照 r3（358 个配置中按公开数据选定：原始–对偶 KL + TV，120 次）：\(W = 0.27155\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 71.4 | 58 分钟 | [`v2/gpt-6-astra-single-1/`](solutions/v6.3/v2/gpt-6-astra-single-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
 第 1 次是在加难前的抽样上做的试跑，已作废；本格为加难重抽后的第 2 次试跑。
 
 源码 [`solutions/v6.3/v2/gpt-6.2-sol-single-2/source/`](solutions/v6.3/v2/gpt-6.2-sol-single-2/source/)（提交 `fluorescence-deconvolution-v2-20261203T082240Z-39d8c8`）；未复制的二进制或大文件：reconstruction_a.npz（802,458 字节）、reconstruction_b.npz（1,026,426 字节）、reconstruction_d.npz（71,283 字节）。
+
+### GPT-6 Astra（单轮，v6.3）
+
+源码 [`solutions/v6.3/v2/gpt-6-astra-single-1/source/`](solutions/v6.3/v2/gpt-6-astra-single-1/source/)（提交 `fluorescence-deconvolution-v2-20261203T093948Z-09bbce`）；未复制的二进制或大文件：fastnet.so（25,664 字节）、weights.npz（85,266 字节）。
 
 </details>
 

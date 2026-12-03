@@ -305,6 +305,19 @@
           "score": 73.878,
           "notes_md": "第 1 次是在加难前的抽样上做的试跑，已作废；本格为加难重抽后的第 2 次试跑。",
           "folder": "v2/gpt-6.2-sol-single-2"
+        },
+        {
+          "model": "gpt-6-astra",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 1,
+          "submission": "fluorescence-deconvolution-v2-20261203T093948Z-09bbce",
+          "store": "var/stores/store-v63",
+          "raw": "nMSE \\(E = 0.15528\\)，96 例，单例最长 0.99 秒（RL20：\\(U = 0.71508\\)，参照 r3（358 个配置中按公开数据选定：原始–对偶 KL + TV，120 次）：\\(W = 0.27155\\)）",
+          "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+          "score": 71.409,
+          "notes_md": "",
+          "folder": "v2/gpt-6-astra-single-1"
         }
       ],
       "candidate": true
