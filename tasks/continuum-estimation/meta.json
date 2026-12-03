@@ -346,6 +346,19 @@
           "folder": "v2/claude-opus-5-5-single-1"
         },
         {
+          "model": "hy4",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 1,
+          "submission": "continuum-estimation-v2-20261203T074843Z-49162b",
+          "store": "var/stores/store-v63",
+          "raw": "损失 \\(E = 7.58388\\)，256 例，单例最长 2.3 秒（一阶 Richardson：\\(U = 9.07342\\)，GRE 参照 r2（只保留两个光滑核）：\\(W = 7.45355\\)）",
+          "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+          "score": 45.977,
+          "notes_md": "",
+          "folder": "v2/hy4-single-1"
+        },
+        {
           "model": "qwen4-max",
           "protocol": "v6.3",
           "setting": "单轮",
