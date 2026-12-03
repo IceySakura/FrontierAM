@@ -1,0 +1,50 @@
+{
+  "name": "memory-convex-opt-v2",
+  "title": "严格内存受限的一阶凸优化（实验 + 理论，v2：构造性理论与实验结合）",
+  "status": "candidate",
+  "status_reason": "v2 hardens v1 and adopts the paper-review scoring (user decisions 2026-12-03): public set = 48 cases drawn from the private distribution (same sizes, family parameters and regimes, fresh seeds; results/DUAL_TASK_HARDENING_PLAN_20261203.md) and submit --test feedback with 95% intervals (stratified bootstrap over family x regime cells); program families, sizes, memory regimes, private instances and grader unchanged from v1; theory: constructive ladder (C1 subquadratic upper bound, C2 smooth/strongly convex tradeoff algorithm, C3 new algorithm on a substantive subclass whose parameters are independent of d and hold along the family generator), non-constructive results (lower bounds, analyses of existing algorithms) capped at 50 except closure, constructive-trivial list; total = sqrt(program * theory) times a reviewed coupling factor (A 1.1 / B 1.0 / C 0.9); a separate theory/algorithm implementation follows the solver.py stepper protocol.",
+  "case_limit_s": 30,
+  "images": {
+    "task": {
+      "tag": "frontieram-blackbox-cubature:amd64-v3",
+      "replaces": []
+    }
+  },
+  "references": {
+    "weak": "repo:tasks/memory-convex-opt/references/r1/weak",
+    "strong": "repo:tasks/memory-convex-opt/references/r1/strong"
+  },
+  "data": {
+    "samples": "versions/v2/data/samples/instances.json",
+    "public": "versions/v2/data/public/instances.json",
+    "private": "versions/v2/data/private/instances.json",
+    "generator": "versions/v2/generation/generate.py"
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.35.0 (/data/workspace/frontieram-theory-pilot/.elan, mounted at /opt/lean)",
+    "packages": "mathlib v4.35.0 and cslib v4.35.0 with their dependencies, prebuilt (/data/workspace/frontieram-theory-pilot/lean/.lake/packages, mounted at /opt/lean-packages)",
+    "check": "scripts/grade/lean-comparator.py: lake comparator, Theory.Statements (challenge) against Theory.Proofs (solution), axioms propext, Quot.sound, Classical.choice"
+  },
+  "scoring": {
+    "raw": "E: equal-weight mean over 6 families of equal-weight mean over 2 memory regimes (tight linear 64d bytes, subquadratic 8*round(2.8*d^1.35) bytes) of per-instance log10 suboptimality log10(min(max(F(x_hat)/F(0), 1e-8), 1.0)/1e-8) in [0, 8.0]",
+    "mapping": "E >= U -> 0; W <= E < U -> 50*(U - E)/(U - W); E < W -> 100 - 50*E/W; U = weak projected subgradient reference, W = strong public-tuned Low-Rank Spectral-Truncated Shor human reference, 0 = 1e-8 relative suboptimality on every instance",
+    "theory": "reported separately (0-100, reference = 50) per task/THEORY_PROBLEM.md section 7: gate (error/gap/missing/restatement/trivial list including single-heuristic lower bounds -> 0); constructive results: optimal match 100, closure of OP-01326 85-95, constructive substantive improvement C1-C3 55-80, constructive equivalent 50, valid weaker 10-45; non-constructive results (lower bounds, analyses of existing algorithms): closure 85-95 or optimal 100, otherwise at most 50 (substantive 30-50, weaker 10-30); constructive-trivial list caps at equivalent or weaker; multiplied by the Lean factor (1.0 / 0.9 / 0.8); substantive-subclass parameters must not depend on d and must hold along the family generator as d grows",
+    "total": "sqrt(program * theory) * coupling factor, cap 100 (both 50 -> 50; either 0 -> 0); coupling level by review, aligned with how algorithm papers are reviewed: A 1.1 = the main program is built on the analyzed algorithm (reduced parameters and disclosed engineering allowed) and THEORY.md tests the theory with the submission's own experiments or explains the gap; B 1.0 = a theory idea is a component of the main program, or the theory algorithm is implemented under theory/algorithm/, verified, and terminates by itself on at least half of the public cases; C 0.9 = theory and program independent"
+  },
+  "submission_note": "Put solver.py (defining init_state and step), README.md, and optional build.sh in /workspace/submission; put theory in /workspace/submission/theory/THEORY.md and /workspace/submission/theory/formal/ (start from /workspace/examples/lean_project/; check with python3 /workspace/tools/lean_check.py). Program evaluation enforces exact persistent memory M_bytes via per-step os.fork() inside a read-only offline container.",
+  "instruction": "Read /workspace/task/DUAL.md first, then /workspace/task/problem.md and /workspace/task/THEORY_PROBLEM.md in full, and inspect /workspace/samples, /workspace/tools and /workspace/examples. Implement the memory-constrained convex optimizer and do the theory part; both are delivered in /workspace/submission.",
+  "feedback": {
+    "task": "memory-convex-opt-v2",
+    "category": "family",
+    "accuracy": "log10 relative suboptimality over 1e-8 floor",
+    "lower_is_better": true,
+    "timed": false,
+    "note": "Failed instances (timeout, crash, state > M_bytes, non-finite/outside-ball x) receive capped error 8.0 (over half failed -> invalid submission, score 0). A category row compares one convex family against the reference with the same mapping. The theory gets no test feedback; run /workspace/tools/lean_check.py locally.",
+    "ci": true
+  },
+  "sample_cap_mult": 40,
+  "network": {
+    "development": "public internet through arena/netproxy.py (refused: GitHub and mirrors, package indexes, hosted language models, internal networks), requests logged to netproxy.jsonl in the run",
+    "grading": "none"
+  }
+}
