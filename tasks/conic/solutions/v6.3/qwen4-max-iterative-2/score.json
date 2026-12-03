@@ -1,33 +1,13 @@
 {
  "suite": "suite-conic-20261201T041341Z-88311a",
- "complete": false,
- "successes": 239,
- "cases": 567,
- "p": 0.42151675485008816,
+ "fill_suite": "suite-conic-20261203T084818Z-67d8bc",
+ "complete": true,
+ "successes": 270,
+ "cases": 650,
+ "p": 0.4153846153846154,
  "p_B": 0.7892307692307692,
  "p0": 0.25384615384615383,
  "rule": "weak-anchor",
- "score": null,
- "groups": {
-  "exponential": {
-   "cases": 33,
-   "successes": 13
-  },
-  "quadratic": {
-   "cases": 219,
-   "successes": 76
-  },
-  "linear": {
-   "cases": 164,
-   "successes": 139
-  },
-  "soc": {
-   "cases": 117,
-   "successes": 11
-  },
-  "psd": {
-   "cases": 34,
-   "successes": 0
-  }
- }
+ "score": 15.086206896551728,
+ "note": "cases of shards lost to verifier environment errors graded again one case per shard"
 }
