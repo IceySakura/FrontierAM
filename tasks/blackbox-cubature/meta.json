@@ -366,6 +366,19 @@
           "score": 52.242,
           "notes_md": "",
           "folder": "v4/claude-opus-5-5-single-1"
+        },
+        {
+          "model": "hy4",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 1,
+          "submission": "blackbox-cubature-v4-20261203T123247Z-1ad89d",
+          "store": "var/stores/store-v63",
+          "raw": "增益 \\(G = 0.126\\)，256 例，单例最长 1.7 秒（普通蒙特卡洛 \\(G_0 = -0.927\\)，参照（按维度选定：\\(d=2,3\\) Gauss 张量积，\\(d=5,8\\) 准回归）为 0）",
+          "mapping": "与参照同例配对的 log10 相对误差增益（每例截到 ±2），按维度平均：\\(G \\ge 0\\) 为 \\(50 + 25\\,G\\)；\\(G < 0\\) 为 \\(\\max(0,\\,50\\,(G - G_0)/(-G_0))\\)",
+          "score": 53.14,
+          "notes_md": "",
+          "folder": "v4/hy4-single-1"
         }
       ],
       "candidate": true
