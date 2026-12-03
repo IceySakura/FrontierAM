@@ -39,7 +39,8 @@
     "accuracy": "smoothed-log suboptimality error (tau = 1e-3)",
     "lower_is_better": true,
     "timed": false,
-    "note": "Failed instances (timeout, crash, over-budget, protocol/subset error) receive capped error 1.0 (over half failed -> invalid submission, score 0). A category row compares one submodular family against the reference with the same mapping. The theory gets no test feedback; run /workspace/tools/lean_check.py locally."
+    "note": "Failed instances (timeout, crash, over-budget, protocol/subset error) receive capped error 1.0 (over half failed -> invalid submission, score 0). A category row compares one submodular family against the reference with the same mapping. The theory gets no test feedback; run /workspace/tools/lean_check.py locally.",
+    "ci": true
   },
   "sample_cap_mult": 40,
   "network": {

@@ -86,3 +86,4 @@ g_i(\hat{S}_i) := \max\!\left(0,\; \frac{f_i(\hat{S}_i) - f_i^*}{\min(f_i(\empty
   python3 /workspace/tools/local_eval.py /workspace/submission
   ```
   可通过宿主样例预言机（`/run/sfm-samples/oracle.sock`）本地验证协议并计算 12 个样例的误差与得分。
+- `/opt/frontieram/bin/submit --test` 在隐藏的 48 例公开集上评测：公开集与最终评测的私有集同分布（同样的规模、族与预算档，只是种子不同），反馈给出总分与按族得分，方括号内是 95% 区间（按族与预算档分层的自助法），区间内的差别属于噪声。

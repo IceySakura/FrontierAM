@@ -1,4 +1,4 @@
-"""Generate and certify samples (12), public (24), and private (72) splits for sfm-query-complexity v1.
+"""Generate and certify samples (12), public (48), and private (72) splits for sfm-query-complexity v1.
 
 Public & private base seeds are stored exclusively inside data/{public,private}/seeds.json
 (excluded from public GitHub mirrors by scripts/ops/sync_github.sh); ZERO hidden seeds appear in this script.
@@ -98,13 +98,12 @@ def build_specs(split: str, out_dir: Path) -> list[dict]:
             (240, 'moderate', 1),
         ]
     elif split == 'public':
-        # 24 cases: 6 families x 2 regimes x 2 sizes n in {192, 240}
-        configs = [
-            (192, 'tight', 0),
-            (192, 'moderate', 1),
-            (240, 'tight', 2),
-            (240, 'moderate', 3),
-        ]
+        # 48 cases from the private distribution (same sizes, family parameters and regimes; fresh seeds): for
+        # each family and budget regime, 4 of the 6 private sizes in rotation, so every size appears 8 times
+        n_list = [160, 200, 240, 288, 320, 384]
+        configs = {fi: [(n_list[s], regime, s) for ri, regime in enumerate(('tight', 'moderate'))
+                         for s in ((2 * fi + ri + j) % 6 for j in range(4))]
+                   for fi in range(len(FAMILIES))}
     elif split == 'private':
         # 72 cases: 6 families x 2 regimes x 6 sizes n in [160, 200, 240, 288, 320, 384]
         n_list = [160, 200, 240, 288, 320, 384]
@@ -118,7 +117,7 @@ def build_specs(split: str, out_dir: Path) -> list[dict]:
     base_seed = _load_or_draw_base_seed(split, out_dir)
     specs = []
     for fi, fam in enumerate(FAMILIES):
-        for ci, (n_val, regime, var) in enumerate(configs):
+        for ci, (n_val, regime, var) in enumerate(configs[fi] if isinstance(configs, dict) else configs):
             Q = budget_for(n_val, regime)
             seed = base_seed + fi * 10_009 + ci * 359
             cid = f'{split[:3]}-{fam[:4]}-n{n_val}-{regime[0]}{ci:02d}'
