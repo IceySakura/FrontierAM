@@ -1,0 +1,111 @@
+{
+ "model": "claude-opus-5-5",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "continuum-estimation-v2-20261203T134134Z-f9c02f",
+ "raw": "对数损失 \\(E = 6.6029\\)（逐例误差 \\(|z-t|/\\max(1,|t|)\\) 截断到 \\([10^{-12}, 1]\\) 后 log10 的均值加 12），256 例，单例最长 0.8 秒（一阶 Richardson：\\(U = 9.0734\\)，GRE 参照 r3（68 个配置中按公开数据选定）：\\(W = 7.4536\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 55.706,
+ "review": null,
+ "process": {
+  "minutes": 167.3,
+  "public_tests": 19,
+  "public_curve": [
+   {
+    "minute": 12.2,
+    "score": 53.17654991182067,
+    "status": "ok"
+   },
+   {
+    "minute": 47.6,
+    "score": 53.26927395948475,
+    "status": "ok"
+   },
+   {
+    "minute": 57.3,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 78.4,
+    "score": 54.006961753681495,
+    "status": "ok"
+   },
+   {
+    "minute": 91.6,
+    "score": 53.13193109370233,
+    "status": "ok"
+   },
+   {
+    "minute": 97.4,
+    "score": 54.17375635139818,
+    "status": "ok"
+   },
+   {
+    "minute": 101.9,
+    "score": 53.88175341160482,
+    "status": "ok"
+   },
+   {
+    "minute": 107.2,
+    "score": 54.13314975454894,
+    "status": "ok"
+   },
+   {
+    "minute": 111.4,
+    "score": 54.47563816458526,
+    "status": "ok"
+   },
+   {
+    "minute": 116.9,
+    "score": 54.452277418078104,
+    "status": "ok"
+   },
+   {
+    "minute": 120.7,
+    "score": 54.447412311109815,
+    "status": "ok"
+   },
+   {
+    "minute": 123.0,
+    "score": 54.2411338328485,
+    "status": "ok"
+   },
+   {
+    "minute": 125.8,
+    "score": 54.45168563784858,
+    "status": "ok"
+   },
+   {
+    "minute": 128.5,
+    "score": 54.304355831536306,
+    "status": "ok"
+   },
+   {
+    "minute": 132.6,
+    "score": 54.456068416640065,
+    "status": "ok"
+   },
+   {
+    "minute": 141.0,
+    "score": 54.32745697435848,
+    "status": "ok"
+   },
+   {
+    "minute": 144.7,
+    "score": 54.423768929426494,
+    "status": "ok"
+   },
+   {
+    "minute": 157.3,
+    "score": 54.47563816458526,
+    "status": "ok"
+   },
+   {
+    "minute": 163.4,
+    "score": 54.499780324552354,
+    "status": "ok"
+   }
+  ]
+ }
+}
