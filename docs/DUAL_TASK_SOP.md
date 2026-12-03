@@ -88,6 +88,11 @@
    - 写独立脚本做数值/反例复核（重点测边界情形与退化输入）；
    - 逐行审查 `Statements.lean` 忠实性（是否真实定义了题目核心对象与定理，拒绝空壳算术包装）。
 3. 检查结果区分度、饱和度与新颖性：若暴露题目缺陷，出 `v2` 修正后再上榜；若区分度与校准健康，补齐 `meta.json`（`kind: "dual"`）、`solutions/v6.3/`、`task.json` 置 `formal`，跑 `build_task_pages.py` 与 `build_dashboard.py` 上双考矩阵主榜。
+4. **及时更新主榜（用户 2026-12-03）**：每出一个新结果、新版本或新题，当天就更新主榜。
+   - 在 `meta.json` 对应版本的结果组里加条目，最新版本的组放在最前（双考矩阵只显示第一组）；同一协议下较新的版本用 `folder: "vN/<模型>-iterative-<n>"`，避免与旧版本目录撞名。
+   - 把评审、`score.json`、`lean-check.json`、`coupling.json` 与 `review/` 复制进 `solutions/v6.3/<folder>/`；源码与过程曲线由构建脚本从评测库提取。
+   - 先提交 `meta.json`，再运行 `scripts/rounds/publish-now.sh`。新题首次上榜后，补交新生成的 `tasks/<task>/README.md` 与当前版本的 `statement.md`，因为发布脚本的通配在构建前展开，不会包含新文件。
+   - 尚未开跑的新版本写进 `versions` 列表并注明状态；`current_version` 指向已有结果、显示在主榜上的版本。
 
 ---
 
