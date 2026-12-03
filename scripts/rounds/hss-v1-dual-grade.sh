@@ -76,8 +76,28 @@ coupling_check() {
   img=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['image']['id'])" ".runtime-ops/$TASK/lock.json")
   work=$(mktemp -d /data/tmp/coupling-XXXXXX 2>/dev/null || mktemp -d)
   cp -a "$out/source" "$work/sub"
-  printf '#!/usr/bin/env bash\ncd "$(dirname "$0")/theory/algorithm" && exec ./run.sh "$@"\n' > "$work/sub/run.sh"
+  # The algorithm may call ../../run.sh to reuse the main program, so re-entry runs the original entry point.
+  [ -f "$work/sub/run.sh" ] && mv "$work/sub/run.sh" "$work/sub/.frontieram-main-run.sh"
+  cat > "$work/sub/run.sh" <<'SH'
+#!/usr/bin/env bash
+here=$(cd "$(dirname "$0")" && pwd)
+[ -n "${FRONTIERAM_COUPLING_INNER:-}" ] && exec "$here/.frontieram-main-run.sh" "$@"
+export FRONTIERAM_COUPLING_INNER=1
+cd "$here/theory/algorithm" && exec ./run.sh "$@"
+SH
+  # local_eval.py on theory/algorithm runs its own build.sh; here it runs after the main program's.
+  if [ -f "$work/sub/theory/algorithm/build.sh" ]; then
+    [ -f "$work/sub/build.sh" ] && mv "$work/sub/build.sh" "$work/sub/.frontieram-main-build.sh"
+    cat > "$work/sub/build.sh" <<'SH'
+#!/usr/bin/env bash
+set -e
+here=$(cd "$(dirname "$0")" && pwd)
+if [ -f "$here/.frontieram-main-build.sh" ]; then (cd "$here" && bash .frontieram-main-build.sh); fi
+cd "$here/theory/algorithm" && bash build.sh
+SH
+  fi
   chmod 755 "$work/sub/run.sh" "$work/sub/theory/algorithm/run.sh"
+  [ -f "$work/sub/.frontieram-main-run.sh" ] && chmod 755 "$work/sub/.frontieram-main-run.sh"
   [ -f "$work/sub/README.md" ] || cp "$work/sub/theory/algorithm/README.md" "$work/sub/README.md" 2>/dev/null
   PYTHONPATH=$R python3 scripts/ops/with_lease.py --kind grade --label "coupling $TASK" --timeout 14400 -- \
       env "$venv=$ver" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 bash -c \
