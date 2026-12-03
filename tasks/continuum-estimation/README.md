@@ -261,6 +261,7 @@ public 分数随测试提交：85.5（156 分钟） → 86.8（181 分钟） →
 | Claude Opus 5.5 | 单轮 | 损失 \(E = 6.74544\)，256 例，单例最长 2.3 秒（一阶 Richardson：\(U = 9.07342\)，GRE 参照 r2（只保留两个光滑核）：\(W = 7.45355\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 54.8 | 34 分钟 | [`v2/claude-opus-5-5-single-1/`](solutions/v6.3/v2/claude-opus-5-5-single-1/) |
 | Hunyuan 4 | 单轮 | 损失 \(E = 7.58388\)，256 例，单例最长 2.3 秒（一阶 Richardson：\(U = 9.07342\)，GRE 参照 r2（只保留两个光滑核）：\(W = 7.45355\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 46.0 | 53 分钟 | [`v2/hy4-single-1/`](solutions/v6.3/v2/hy4-single-1/) |
 | Qwen4 Max | 单轮 | 损失 \(E = 7.60313\)，256 例，单例最长 3.4 秒（一阶 Richardson：\(U = 9.07342\)，GRE 参照 r2（只保留两个光滑核）：\(W = 7.45355\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 45.4 | 23 分钟 | [`v2/qwen4-max-single-1/`](solutions/v6.3/v2/qwen4-max-single-1/) |
+| Qwen3.8 Max | 单轮 | 损失 \(E = 7.52292\)，256 例，单例最长 0.6 秒（一阶 Richardson：\(U = 9.07342\)，GRE 参照 r2（只保留两个光滑核）：\(W = 7.45355\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 47.9 | 33 分钟 | [`v2/qwen3.8-max-0902-single-1/`](solutions/v6.3/v2/qwen3.8-max-0902-single-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -287,6 +288,10 @@ public 分数随测试提交：85.5（156 分钟） → 86.8（181 分钟） →
 ### Qwen4 Max（单轮，v6.3）
 
 源码 [`solutions/v6.3/v2/qwen4-max-single-1/source/`](solutions/v6.3/v2/qwen4-max-single-1/source/)（提交 `continuum-estimation-v2-20261203T074159Z-b71672`）。
+
+### Qwen3.8 Max（单轮，v6.3）
+
+源码 [`solutions/v6.3/v2/qwen3.8-max-0902-single-1/source/`](solutions/v6.3/v2/qwen3.8-max-0902-single-1/source/)（提交 `continuum-estimation-v2-20261203T075210Z-5809c1`）。
 
 </details>
 
