@@ -1,0 +1,71 @@
+{
+ "model": "gpt-6.2-sol",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "continuum-estimation-v2-20261203T100448Z-eef7b5",
+ "raw": "对数损失 \\(E = 6.4730\\)（逐例误差 \\(|z-t|/\\max(1,|t|)\\) 截断到 \\([10^{-12}, 1]\\) 后 log10 的均值加 12），256 例，单例最长 4.0 秒（一阶 Richardson：\\(U = 9.0734\\)，GRE 参照 r3（68 个配置中按公开数据选定）：\\(W = 7.4536\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 56.578,
+ "review": null,
+ "process": {
+  "minutes": 72.4,
+  "public_tests": 11,
+  "public_curve": [
+   {
+    "minute": 6.6,
+    "score": 54.43848291270181,
+    "status": "ok"
+   },
+   {
+    "minute": 11.0,
+    "score": 54.909409402985055,
+    "status": "ok"
+   },
+   {
+    "minute": 16.4,
+    "score": 54.89257354502158,
+    "status": "ok"
+   },
+   {
+    "minute": 20.1,
+    "score": 55.15259041128826,
+    "status": "ok"
+   },
+   {
+    "minute": 24.1,
+    "score": 55.19509353476753,
+    "status": "ok"
+   },
+   {
+    "minute": 29.8,
+    "score": 55.4067759926796,
+    "status": "ok"
+   },
+   {
+    "minute": 35.4,
+    "score": 55.266899240849554,
+    "status": "ok"
+   },
+   {
+    "minute": 41.4,
+    "score": 55.48701165932809,
+    "status": "ok"
+   },
+   {
+    "minute": 48.2,
+    "score": 55.32876709765102,
+    "status": "ok"
+   },
+   {
+    "minute": 54.7,
+    "score": 55.48033029184588,
+    "status": "ok"
+   },
+   {
+    "minute": 62.7,
+    "score": 55.38256286364505,
+    "status": "ok"
+   }
+  ]
+ }
+}
