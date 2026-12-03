@@ -396,6 +396,10 @@ def cell(task: str, score: dict) -> tuple[str, str]:
         anchors = baseline_anchors(task)
         if candidate.get('status') == 'submission_failure':
             return f'无效提交（{candidate.get("reason") or "有用例失败"}）', '任一用例无效、缺失、超时或失败记 0'
+        if task == 'continuum-estimation-v2':
+            return (f'对数损失 \\(E = {raw:.4f}\\)（逐例误差 \\(|z-t|/\\max(1,|t|)\\) 截断到 \\([10^{{-12}}, 1]\\) 后 log10 的均值加 12），'
+                    f'{candidate.get("cases")} 例，单例最长 {candidate.get("max_wall_s") or 0:.1f} 秒（一阶 Richardson：'
+                    f'\\(U = {anchors["weak"]:.4f}\\)，GRE 参照 r3（68 个配置中按公开数据选定）：\\(W = {anchors["strong"]:.4f}\\)）', LINEAR)
         return (f'损失 \\(E = {raw:.6g}\\)，{candidate.get("cases")} 例，单例最长 {candidate.get("max_wall_s") or 0:.1f} 秒'
                 f'（一阶 Richardson：\\(U = {anchors["weak"]:.6g}\\)，GRE 参照 r2（只保留两个光滑核）：\\(W = {anchors["strong"]:.6g}\\)）', LINEAR)
     if family == 'fluorescence-deconvolution':
