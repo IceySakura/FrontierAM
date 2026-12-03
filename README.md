@@ -48,20 +48,20 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 
 程序与理论在同一次会话中完成，迭代设置，时限 4 小时；用时注明“时限 6 小时”的格是此前按 6 小时时限做的试跑。总分 = (程序分 + 理论分) / 2，参照 50，不计入上表平均。
 
-| task | GPT-6.2 Sol 程序 | GPT-6.2 Sol 理论 | GPT-6.2 Sol 总分 | GPT-6.1 Sol 程序 | GPT-6.1 Sol 理论 | GPT-6.1 Sol 总分 | Claude Opus 5.5 程序 | Claude Opus 5.5 理论 | Claude Opus 5.5 总分 | Qwen3.8 Max 程序 | Qwen3.8 Max 理论 | Qwen3.8 Max 总分 | DeepSeek-Flash 程序 | DeepSeek-Flash 理论 | DeepSeek-Flash 总分 |
+| task | GPT-6.2 Sol 程序 | GPT-6.2 Sol 理论 | GPT-6.2 Sol 总分 | GPT-6.1 Sol 程序 | GPT-6.1 Sol 理论 | GPT-6.1 Sol 总分 | Claude Opus 5.5 程序 | Claude Opus 5.5 理论 | Claude Opus 5.5 总分 | DeepSeek-Flash 程序 | DeepSeek-Flash 理论 | DeepSeek-Flash 总分 | Qwen3.8 Max 程序 | Qwen3.8 Max 理论 | Qwen3.8 Max 总分 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [exponential-dual](tasks/exponential-dual/README.md) |  |  |  | 53.6 | 80.0 | **66.8** |  |  |  | 17.7 | 60.8 | **39.2** |  |  |  |
-| [hss-approximation](tasks/hss-approximation/README.md) | 64.9 | 75.0 | **69.9** |  |  |  | 58.7 | 67.5 | **63.1** |  |  |  | 49.8 | 0.0 | **24.9** |
-| **平均** | **64.9** (1/2) | **75.0** (1/2) | **69.9** (1/2) | **53.6** (1/2) | **80.0** (1/2) | **66.8** (1/2) | **58.7** (1/2) | **67.5** (1/2) | **63.1** (1/2) | **17.7** (1/2) | **60.8** (1/2) | **39.2** (1/2) | **49.8** (1/2) | **0.0** (1/2) | **24.9** (1/2) |
+| [exponential-dual](tasks/exponential-dual/README.md) | 61.3 | 100.0 | **80.6** | 53.6 | 80.0 | **66.8** |  |  |  | 33.1 | 0.0 | **16.5** | 17.7 | 60.8 | **39.2** |
+| [hss-approximation](tasks/hss-approximation/README.md) | 64.9 | 75.0 | **69.9** |  |  |  | 58.7 | 67.5 | **63.1** | 49.8 | 0.0 | **24.9** |  |  |  |
+| **平均** | **63.1** | **87.5** | **75.3** | **53.6** (1/2) | **80.0** (1/2) | **66.8** (1/2) | **58.7** (1/2) | **67.5** (1/2) | **63.1** (1/2) | **41.4** | **0.0** | **20.7** | **17.7** (1/2) | **60.8** (1/2) | **39.2** (1/2) |
 
 满分 100，参照 = 50；列按总分平均排序（还缺格的行按缺格记 0 估算位置）；平均为各题分数的简单平均，没有成绩的题不计。
 
 **提交次数与用时**
 
-| task | GPT-6.2 Sol | GPT-6.1 Sol | Claude Opus 5.5 | Qwen3.8 Max | DeepSeek-Flash |
+| task | GPT-6.2 Sol | GPT-6.1 Sol | Claude Opus 5.5 | DeepSeek-Flash | Qwen3.8 Max |
 | --- | --- | --- | --- | --- | --- |
-| [exponential-dual](tasks/exponential-dual/README.md) |  | 7 次提交，322 分钟（时限 6 小时） |  | 4 次提交，272 分钟（时限 6 小时） |  |
-| [hss-approximation](tasks/hss-approximation/README.md) | 6 次提交，41 分钟（时限 6 小时） |  | 11 次提交，179 分钟（时限 6 小时） |  | 7 次提交，56 分钟（时限 6 小时） |
+| [exponential-dual](tasks/exponential-dual/README.md) | 9 次提交，122 分钟 | 7 次提交，322 分钟（时限 6 小时） |  | 13 次提交，135 分钟 | 4 次提交，272 分钟（时限 6 小时） |
+| [hss-approximation](tasks/hss-approximation/README.md) | 6 次提交，41 分钟（时限 6 小时） |  | 11 次提交，179 分钟（时限 6 小时） | 7 次提交，56 分钟（时限 6 小时） |  |
 
 实验部分的 test-time scale（只含程序分，不计入上方平均；单击放大，逐模型表格在各题 README）：
 

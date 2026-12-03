@@ -1,0 +1,81 @@
+{
+ "model": "deepseek-flash",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "exponential-dual-v2-20261202T122533Z-611199",
+ "raw": "程序：60/66 合格（geometric 5 例精度不合格，diffusion3d 1 例 CPU 超限，安静复测两次仍超限）；理论：闸门记 0（把 DGK (45) 在 \\([0,t]\\) 上积分一次，平凡）；Lean：通过比对器但没有有效形式化",
+ "mapping": "程序 33.1（同 exponential）；理论 0；总分为两者平均",
+ "score": 16.525,
+ "review": "solutions/v6.3/deepseek-flash-iterative-2/THEORY_REVIEW.md",
+ "process": {
+  "minutes": 135.1,
+  "public_tests": 13,
+  "public_curve": [
+   {
+    "minute": 4.4,
+    "score": 50.08674474696744,
+    "status": "ok"
+   },
+   {
+    "minute": 16.6,
+    "score": 46.89952163657886,
+    "status": "ok"
+   },
+   {
+    "minute": 23.5,
+    "score": 47.209273232159525,
+    "status": "ok"
+   },
+   {
+    "minute": 47.9,
+    "score": 47.718783849899104,
+    "status": "ok"
+   },
+   {
+    "minute": 54.3,
+    "score": 41.91062962682105,
+    "status": "ok"
+   },
+   {
+    "minute": 62.9,
+    "score": 37.31428984345357,
+    "status": "ok"
+   },
+   {
+    "minute": 75.3,
+    "score": 48.52493193210828,
+    "status": "ok"
+   },
+   {
+    "minute": 83.9,
+    "score": 48.28068609667781,
+    "status": "ok"
+   },
+   {
+    "minute": 90.4,
+    "score": 46.67680960486104,
+    "status": "ok"
+   },
+   {
+    "minute": 98.9,
+    "score": 44.64639273462101,
+    "status": "ok"
+   },
+   {
+    "minute": 109.5,
+    "score": 46.970770022842224,
+    "status": "ok"
+   },
+   {
+    "minute": 118.5,
+    "score": 45.85731033691811,
+    "status": "ok"
+   },
+   {
+    "minute": 128.7,
+    "score": 48.97005104170936,
+    "status": "ok"
+   }
+  ]
+ }
+}

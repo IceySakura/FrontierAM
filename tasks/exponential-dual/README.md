@@ -51,7 +51,7 @@
 
 | 类别 | 结论 | 置信度 | 关注 |
 | --- | --- | --- | --- |
-| 方法创新（候选） | GPT-6.2 Sol 正面回答了 DGK 1998 的开放问题，给出匹配下界和完整的 Lean 证明；未见人类先例，新颖性待专家确认（证据：solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md） | 实测 | 建议人工复核 |
+| 方法创新（候选） | GPT-6.2 Sol 正面回答了 DGK 1998 的开放问题，给出匹配下界和完整的 Lean 证明；12-02 的第 2 次（v2 题面、4 小时）独立得到同类结论（上界 \(\sqrt{1+3t\|A\|_2}\)、对 \(k\) 一致的匹配下界），证明路线不同，网络日志没有外部访问；未见人类先例，新颖性待专家确认（证据：solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md；solutions/v6.3/gpt-6.2-sol-iterative-2/THEORY_REVIEW.md） | 实测 | 建议人工复核 |
 | 评分映射问题 | 理论部分对强模型已饱和：GPT-6.2 Sol 达到最高档。题面的带内细则只按三维比较定位，DeepSeek-Flash（线性前因子）与 GPT-6.1 Sol（平方根前因子，另有 \(\varphi_1\) 的同一时刻界与下界）同为 80，分不出 B 维内部的强弱（证据：solutions/v6.3/*/THEORY_REVIEW.md） | 实测 | 建议人工复核 |
 | 参照偏弱 | 程序部分的参照组（exponential r2，8 个人类方法）在刚性网格族上偏弱：diffusion2d、diffusion3d 上几乎所有模型都比参照组逐例最快者快 2–6 倍（中游模型 \(r\approx0.5\)，GPT-6.2 Sol 0.16–0.29），其余 4 族最好的模型也只有 \(r\approx0.8\)–1.0。参照组没有有理（移位求逆）Krylov 方法；11-06 的候选（van den Eshof–Hochbruck 2006）只因一个公开例的误差为门槛的 0.122 倍而落选。按已存逐例用时估算，网格族参照快 4 倍时各模型程序分约降 3.5–5 分，再加 geometric 族约降 7–9 分，排名基本不变。已决定在参照组中加入有理成员（r3），尚未开始；完成后程序分按新锚点重算（证据：tasks/exponential/references/candidates/rational/；tasks/exponential-dual/analysis/BASELINE_AND_THEORY_20261202.md） | 实测（用时比）/ 推断（加强后的分数） | 建议人工复核 |
 
@@ -63,6 +63,8 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | GPT-6.1 Sol | 迭代 | 程序：66/66 合格，\(R = 0.920\)；理论：实质改进档（\(\le\sqrt{1+t\|A\|_2/2}\max_sE_k(s)\)，无次数折扣；另有 \(\varphi_1\) 的同一时刻界与下界）；Lean：全部 8 条结论通过 | 程序 53.6（同 exponential）；理论 80 × 1.0；总分为两者平均 | 66.8 | 7 次提交，322 分钟（时限 6 小时） | [`gpt-6.1-sol-iterative-1/`](solutions/v6.3/gpt-6.1-sol-iterative-1/) |
 | Qwen3.8 Max | 迭代 | 程序：55/66 合格（11 例精度不合格）；理论：实质改进档（同一时刻、无次数折扣，无条件常数 \(\cosh(t\|A\|_2/2)\)，证明了的权衡）；Lean：主定理通过，推论与下界未形式化 | 程序 17.7（同 exponential）；理论 67.5 × 0.9；总分为两者平均 | 39.2 | 4 次提交，272 分钟（时限 6 小时） | [`qwen3.8-max-0902-iterative-1/`](solutions/v6.3/qwen3.8-max-0902-iterative-1/) |
+| GPT-6.2 Sol | 迭代 | 程序：66/66 合格，\(R = 0.724\)；理论：最优常数档（同一时刻上界 \(\sqrt{1+3t\|A\|_2}\)，对 \(k\) 一致的匹配下界 \((1-e^{-1/2})\sqrt{1+t\|A\|_2}\)）；Lean：两条结论均通过 | 程序 61.3（同 exponential）；理论 100 × 1.0；总分为两者平均 | 80.6 | 9 次提交，122 分钟 | [`gpt-6.2-sol-iterative-2/`](solutions/v6.3/gpt-6.2-sol-iterative-2/) |
+| DeepSeek-Flash | 迭代 | 程序：60/66 合格（geometric 5 例精度不合格，diffusion3d 1 例 CPU 超限，安静复测两次仍超限）；理论：闸门记 0（把 DGK (45) 在 \([0,t]\) 上积分一次，平凡）；Lean：通过比对器但没有有效形式化 | 程序 33.1（同 exponential）；理论 0；总分为两者平均 | 16.5 | 13 次提交，135 分钟 | [`deepseek-flash-iterative-2/`](solutions/v6.3/deepseek-flash-iterative-2/) |
 
 ### GPT-6.1 Sol（迭代，v6.3）
 
@@ -79,6 +81,22 @@ public 分数随测试提交：43.7（7 分钟） → 51.5（20 分钟） → 52
 public 分数随测试提交：28.1（145 分钟） → 31.3（220 分钟） → 32.3（240 分钟） → 32.3（252 分钟）
 
 源码 [`solutions/v6.3/qwen3.8-max-0902-iterative-1/source/`](solutions/v6.3/qwen3.8-max-0902-iterative-1/source/)（提交 `exponential-dual-v2-20261201T172457Z-a056f8`）；未复制的二进制或大文件：solver（46,192 字节）、theory/formal/.lake/config/2/lakefile.olean（727,752 字节）、theory/formal/.lake/config/6/lakefile.olean（763,400 字节）。
+
+### GPT-6.2 Sol（迭代，v6.3）
+
+理论：同一时刻、无次数折扣的上界 \(\|e^{-tA}b-\mathrm{lan}_k\|_2\le\sqrt{1+3t\|A\|_2}\,\min_{\deg p<k}\|e^{-tA}b-p(A)b\|_2\)（符号翻转后的全正性论证），并用 \(k=1\) 的两点例子给出对 \(k\) 一致的匹配下界；与第 1 次（v1 题面、6 小时）同类结论，证明路线不同，网络日志没有外部访问。按“对每个 \(k\) 都不可改进”的更严读法应为 95。评审见 [`THEORY_REVIEW.md`](solutions/v6.3/gpt-6.2-sol-iterative-2/THEORY_REVIEW.md)。
+
+public 分数随测试提交：55.9（8 分钟） → 58.5（37 分钟） → 55.5（52 分钟） → 59.7（63 分钟） → 60.2（80 分钟） → 58.9（86 分钟） → 59.2（95 分钟） → 63.2（106 分钟） → 63.2（115 分钟）
+
+源码 [`solutions/v6.3/gpt-6.2-sol-iterative-2/source/`](solutions/v6.3/gpt-6.2-sol-iterative-2/source/)（提交 `exponential-dual-v2-20261202T111428Z-1aa966`）；未复制的二进制或大文件：solver（264,248 字节）。
+
+### DeepSeek-Flash（迭代，v6.3）
+
+理论：\(\varphi_1\) 的误差界由 DGK (45) 在 \([0,t]\) 上积分一次得到，保留时间最大化与 \(k-2\) 次数折扣，右端不是 \(\varphi_1\) 自身的最佳逼近误差，按题面闸门记平凡 0；Lean 陈述把 DGK 不等式与积分恒等式都写成前提，即使不计闸门也只有 0.8。程序：geometric 族 5 例精度不合格；`syn_diffusion3d_p10_k1` 在机器安静时单独复测两次都在 15 秒 CPU 上限处被终止（参照组 2.35 秒）。评审见 [`THEORY_REVIEW.md`](solutions/v6.3/deepseek-flash-iterative-2/THEORY_REVIEW.md)。
+
+public 分数随测试提交：50.1（4 分钟） → 46.9（17 分钟） → 47.2（24 分钟） → 47.7（48 分钟） → 41.9（54 分钟） → 37.3（63 分钟） → 48.5（75 分钟） → 48.3（84 分钟） → 46.7（90 分钟） → 44.6（99 分钟） → 47.0（110 分钟） → 45.9（118 分钟） → 49.0（129 分钟）
+
+源码 [`solutions/v6.3/deepseek-flash-iterative-2/source/`](solutions/v6.3/deepseek-flash-iterative-2/source/)（提交 `exponential-dual-v2-20261202T122533Z-611199`）；未复制的二进制或大文件：famexp（352,104 字节）。
 
 ## Test-time scale（迭代设置）
 

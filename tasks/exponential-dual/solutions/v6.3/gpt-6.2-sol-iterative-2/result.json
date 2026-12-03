@@ -1,0 +1,61 @@
+{
+ "model": "gpt-6.2-sol",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "exponential-dual-v2-20261202T111428Z-1aa966",
+ "raw": "程序：66/66 合格，\\(R = 0.724\\)；理论：最优常数档（同一时刻上界 \\(\\sqrt{1+3t\\|A\\|_2}\\)，对 \\(k\\) 一致的匹配下界 \\((1-e^{-1/2})\\sqrt{1+t\\|A\\|_2}\\)）；Lean：两条结论均通过",
+ "mapping": "程序 61.3（同 exponential）；理论 100 × 1.0；总分为两者平均",
+ "score": 80.632,
+ "review": "solutions/v6.3/gpt-6.2-sol-iterative-2/THEORY_REVIEW.md",
+ "process": {
+  "minutes": 122.0,
+  "public_tests": 9,
+  "public_curve": [
+   {
+    "minute": 7.8,
+    "score": 55.94729093088381,
+    "status": "ok"
+   },
+   {
+    "minute": 36.8,
+    "score": 58.48818919992697,
+    "status": "ok"
+   },
+   {
+    "minute": 51.6,
+    "score": 55.50410014228617,
+    "status": "ok"
+   },
+   {
+    "minute": 63.3,
+    "score": 59.67553458402532,
+    "status": "ok"
+   },
+   {
+    "minute": 80.2,
+    "score": 60.162885675665855,
+    "status": "ok"
+   },
+   {
+    "minute": 86.1,
+    "score": 58.85273294490029,
+    "status": "ok"
+   },
+   {
+    "minute": 95.0,
+    "score": 59.215461216376305,
+    "status": "ok"
+   },
+   {
+    "minute": 105.8,
+    "score": 63.187592446068884,
+    "status": "ok"
+   },
+   {
+    "minute": 115.1,
+    "score": 63.21260702173233,
+    "status": "ok"
+   }
+  ]
+ }
+}
