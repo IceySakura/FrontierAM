@@ -25,8 +25,10 @@ flock 9
         git add -- "${paths[@]}"
         if ! git diff --cached --quiet -- "${paths[@]}"; then
             git commit -q -m "auto-publish: ${1:-graded cells}" -- "${paths[@]}" && timeout 300 git push -q origin HEAD
-            systemctl restart frontieram-dashboard-build.service
         fi
+        # the served dashboard is rebuilt even when nothing new was committed here: its sources (dashboard/site.json,
+        # README.md) may have been committed just before this call
+        systemctl restart frontieram-dashboard-build.service
     fi
     stamp=var/stores/store/reruns/github-sync.stamp
     if [ ! -f $stamp ] || [ $(( $(date +%s) - $(stat -c %Y $stamp) )) -gt 1800 ]; then
