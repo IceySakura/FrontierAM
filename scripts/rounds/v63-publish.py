@@ -335,8 +335,9 @@ def cell(task: str, score: dict) -> tuple[str, str]:
     if family == 'blackbox-cubature':
         if score.get('status') == 'submission_failure':
             return f'无效提交（{(score.get("reasons") or ["有用例失败"])[0]}）', '任一用例失败、超时或违反协议记 0'
-        if task == 'blackbox-cubature-v4':   # the driver's gain and anchors are kept with the grading job's result
-            scored = json.loads((ROOT / 'var/stores/store-v63/results' / score['id'] / 'score.json').read_text())
+        if task == 'blackbox-cubature-v4':   # the driver's gain and anchors, or those of a rescore on new anchors
+            scored = score.get('rescored') or json.loads(
+                (ROOT / 'var/stores/store-v63/results' / score['id'] / 'score.json').read_text())
             candidate = score.get('candidate') or {}
             return (f'增益 \\(G = {scored["raw_error"]:.3f}\\)，{candidate.get("cases")} 例，单例最长 '
                     f'{candidate.get("max_wall_s") or 0:.1f} 秒（普通蒙特卡洛 \\(G_0 = {scored["anchors"]["weak"]:.3f}\\)，'
