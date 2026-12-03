@@ -25,7 +25,7 @@ GRIDS = {
     's': {'all': [0, 1, 2, math.inf], 'no0': [1, 2, math.inf], 'smooth': [2, math.inf]},
     'ell': {'base': [.1, .2, .5, 1, 2, 5, 10, 15, 20, 100], 'log16': [float(v) for v in np.geomspace(0.05, 200, 16)]},
 }
-CONFIG = {'family': 'varpro', 'delta': 1, 'pmin': 0.2, 'points': 'all'}   # selected on the 136 public cases (../CALIBRATION.md)
+CONFIG = {'family': 'gre', 'r': 'fine', 's': 'smooth', 'ell': 'log16', 'select': 'ml', 'nugget': 1e-8}   # ../CALIBRATION.md
 if os.environ.get('R3_CONFIG'):
     CONFIG = json.loads(os.environ['R3_CONFIG'])
 
