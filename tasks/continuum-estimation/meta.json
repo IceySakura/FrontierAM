@@ -287,6 +287,27 @@
           "notes_md": "11-18 补跑：同一把 key 两个并发（裸测单请求 32.7 token/秒、两并发每路约 31），会话内生成约 17–23 token/秒，无上游错误、断流或重试（results/OPEN_ITEMS.md）。 11-18 前两次迭代都在约 3 小时时因书生端点按自己的粗估判定上下文超限（HTTP 400，约 910 KB 请求、端点报告约 12 万 token）而退出，Claude Code 在这种单轮长会话中没有压缩；基础设施问题，两次均记未测。11-19 起 Claude Code 自动压缩阈值设为 100000，并由传输层在请求超过 800 KB 时清理最早的工具输出（最近 8 条消息不动），本格为此后的尝试。 出题人只提供带真值的公开样例和 private 集，没有留出的 public 集：迭代时的 public 反馈就是这些样例上的成绩，模型本地也能算出，不含留出信息（results/OPEN_ITEMS.md）。"
         }
       ]
+    },
+    {
+      "title": "协议 v6.3（单轮 1 小时 / 迭代 4 小时；2026-11-10 起） · 新生成器（每例结构随机，样例、留出反馈与计分集同分布），全部模型重跑完成前单列，不替代现行版本",
+      "version": "v2",
+      "protocol": "v6.3",
+      "results": [
+        {
+          "model": "gpt-6.2-sol",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 2,
+          "submission": "continuum-estimation-v2-20261203T055111Z-a1886d",
+          "store": "var/stores/store-v63",
+          "raw": "损失 \\(E = 6.56537\\)，256 例，单例最长 7.1 秒（一阶 Richardson：\\(U = 9.07342\\)，GRE 参照 r2（只保留两个光滑核）：\\(W = 7.45355\\)）",
+          "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+          "score": 55.958,
+          "notes_md": "第 1 次是在加难前的抽样上做的试跑，已作废；本格为加难重抽后的第 2 次试跑。",
+          "folder": "v2/gpt-6.2-sol-single-2"
+        }
+      ],
+      "candidate": true
     }
   ],
   "current_version": "v1",

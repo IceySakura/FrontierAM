@@ -1,0 +1,14 @@
+{
+ "model": "gpt-6.2-sol",
+ "protocol": "v6.3",
+ "setting": "单轮",
+ "submission": "continuum-estimation-v2-20261203T055111Z-a1886d",
+ "raw": "损失 \\(E = 6.56537\\)，256 例，单例最长 7.1 秒（一阶 Richardson：\\(U = 9.07342\\)，GRE 参照 r2（只保留两个光滑核）：\\(W = 7.45355\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 55.958,
+ "review": null,
+ "process": {
+  "minutes": 43.5,
+  "public_tests": 0
+ }
+}
