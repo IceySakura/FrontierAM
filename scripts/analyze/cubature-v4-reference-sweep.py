@@ -1,4 +1,4 @@
-"""blackbox-cubature v4 strong-reference selection (tasks/blackbox-cubature/references/v4/SELECTION.md): the ten
+"""blackbox-cubature v4 strong-reference selection (tasks/blackbox-cubature/references/v4/SELECTION.md): the twelve
 methods of references/v4/source/reference.py on the 152 public v4 cases (24 samples + 128 held-out feedback), inside
 the task image, in one process (the method calls the v4 oracle directly instead of the query protocol).
 
@@ -24,7 +24,8 @@ oracle = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(oracle)
 
 cases = json.load(open('/work/samples.json'))['cases'] + json.load(open('/work/feedback.json'))['cases']
-METHODS = ['pcubature', 'dnb2', 'lattice', 'lattice-baker', 'halton', 'qreg-1', 'qreg-2', 'qreg-3', 'qreg-4', 'qreg-cv']
+METHODS = ['pcubature', 'dnb2', 'lattice', 'lattice-baker', 'halton', 'qreg-1', 'qreg-2', 'qreg-3', 'qreg-4', 'qreg-cv',
+           'hcubature', 'gauss-tensor']   # the last two: rule v2 (SELECTION.md)
 for method in METHODS:
     per_case, by_dim, worst = {}, defaultdict(list), 0.0
     for case in cases:

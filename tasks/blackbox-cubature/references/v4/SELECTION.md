@@ -22,3 +22,14 @@
 - 每个维度取平均 \(e\) 最低的方法，组成 v4 强参照，冻结为 `references/v4/source`（`CONFIG`）。
 - 运行条件：评测镜像内；冻结后在正式评测器上检查每例墙钟 ≤ 24 秒（时限 30 秒的 0.8 倍）。
 - 选定后在 256 个正式例上与普通蒙特卡洛成对标定；私有结果无论升降都照实记录，不再据此改选。
+
+## 规则 v2（2026-12-03 15:40，在重抽数据上做 GPT-6.2 Sol 试跑之后、新候选在任何数据上运行之前写定）
+
+试跑在 \(d=2\) 的光滑例子上用张量 Gauss 求积比参照准近三个数量级：候选空间缺少两个标准的人类方法。补入后按同一数据、指标与规则重选全部四个维度：
+
+| 方法 | 文献 |
+| --- | --- |
+| hcubature：Genz–Malik 7 次规则内嵌 5 次规则估误差，误差最大的区域沿四阶差分最大的轴二分 | Genz & Malik 1980；Berntsen, Espelid & Genz 1991；S. G. Johnson 的 cubature 库（hcubature） |
+| 张量 Gauss–Legendre：每维 \(\lfloor 2048^{1/d}\rfloor\) 个节点 | Gauss 求积的乘积规则（Davis & Rabinowitz《Methods of Numerical Integration》§5.6） |
+
+参照选定后，按 `results/BASELINE_POLICY.md` 第 5 条，本版本已有的格子按新锚点重算（原始逐例误差不变）。
