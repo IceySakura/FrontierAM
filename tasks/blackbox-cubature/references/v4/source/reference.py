@@ -20,7 +20,7 @@ import sys
 
 import numpy as np
 
-CONFIG = {'2': 'pcubature', '3': 'lattice-baker', '5': 'lattice-baker', '8': 'lattice-baker'}   # ../CALIBRATION.md
+CONFIG = {'2': 'lattice-baker', '3': 'qreg-3', '5': 'qreg-2', '8': 'qreg-3'}   # ../CALIBRATION.md
 if os.environ.get('R4_CONFIG'):
     CONFIG = json.loads(os.environ['R4_CONFIG'])
 
