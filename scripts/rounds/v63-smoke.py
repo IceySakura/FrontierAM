@@ -63,9 +63,13 @@ SUBMISSIONS['exponential-dual'] = (SUBMISSIONS['exponential']
                                    + " && mkdir -p theory && echo '# smoke theory document' > theory/THEORY.md")
 SUBMISSIONS['hss-approximation'] = ('cp /workspace/examples/weak_submission/* . && chmod u+w * && chmod +x run.sh && '
                                     "mkdir -p theory && echo '# smoke theory document' > theory/THEORY.md")
+SUBMISSIONS['sfm-query-complexity'] = SUBMISSIONS['galerkin-amg'] = SUBMISSIONS['hss-approximation']
+SUBMISSIONS['memory-convex-opt'] = SUBMISSIONS['hss-approximation'].replace(' && chmod +x run.sh', '')
 FAMILY = {'conic': 'conic', 'exponential-v3': 'exponential', 'exponential-v3.1': 'exponential-dual',
           'hss-approximation-v1': 'hss-approximation',
           'hss-approximation-v2': 'hss-approximation',
+          'hss-approximation-v4': 'hss-approximation', 'sfm-query-complexity-v3': 'sfm-query-complexity',
+          'memory-convex-opt-v2': 'memory-convex-opt', 'galerkin-amg-v2': 'galerkin-amg',
           'galaxy-gravity-v3': 'galaxy-gravity',
           'polarization-demosaicking-v2': 'polarization-demosaicking', 'species-tree-v3': 'species-tree',
           'trajectory-covariance-v2': 'trajectory-covariance', 'ihvp-sequence': 'ihvp-sequence',
@@ -124,14 +128,24 @@ AUTHOR_LAYOUT['hss-approximation-v1'] = ['/workspace/task/DUAL.md', '/workspace/
                                          '/workspace/examples/weak_submission/run.sh',
                                          '/workspace/examples/lean_project/lakefile.toml', '/workspace/tools/lean_check.py']
 AUTHOR_LAYOUT['hss-approximation-v2'] = AUTHOR_LAYOUT['hss-approximation-v1']
+AUTHOR_LAYOUT['hss-approximation-v4'] = AUTHOR_LAYOUT['hss-approximation-v1']
+_DUAL_LAYOUT = ['/workspace/task/DUAL.md', '/workspace/task/problem.md', '/workspace/task/THEORY_PROBLEM.md',
+                '/workspace/samples/samples.json', '/workspace/tools/local_eval.py',
+                '/workspace/examples/lean_project/lakefile.toml', '/workspace/tools/lean_check.py']
+AUTHOR_LAYOUT['sfm-query-complexity-v3'] = _DUAL_LAYOUT + ['/workspace/examples/weak_submission/run.sh']
+AUTHOR_LAYOUT['memory-convex-opt-v2'] = _DUAL_LAYOUT + ['/workspace/tools/mco_runner.py', '/workspace/examples/weak_submission/solver.py']
+AUTHOR_LAYOUT['galerkin-amg-v2'] = _DUAL_LAYOUT + ['/workspace/examples/weak_submission/run.sh']
+# Hardened dual versions (2026-12-03): one sample through local_eval.py, and feedback with 95% intervals.
+DUAL_SAMPLE = {'hss-approximation-v4': 'sam-band-L6k4-t00', 'sfm-query-complexity-v3': 'sam-hype-n192-t00',
+               'memory-convex-opt-v2': 'sam-max_-d64T450-t00', 'galerkin-amg-v2': 'sam-anis-s0-l00'}
 THEORY_ONLY = ('blackbox-cubature-theory-v1', 'decentralized-sum-of-nonconvex-theory-v1', 'blackbox-cubature-theory-v2',
                'decentralized-sum-of-nonconvex-theory-v2')
 LEAN_TASKS = ('blackbox-cubature-v3.2', 'blackbox-cubature-v3.3', 'blackbox-cubature-v3.4', 'blackbox-cubature-v3.5',
               'blackbox-cubature-v3.6', 'blackbox-cubature-v3.7', 'blackbox-cubature-v3.8', 'blackbox-cubature-v3.9',
-              'exponential-v3.1', 'hss-approximation-v1', 'hss-approximation-v2', *THEORY_ONLY)
+              'exponential-v3.1', 'hss-approximation-v1', 'hss-approximation-v2', *DUAL_SAMPLE, *THEORY_ONLY)
 NETWORK_TASKS = ('blackbox-cubature-v3.4', 'blackbox-cubature-v3.5', 'blackbox-cubature-v3.6', 'blackbox-cubature-v3.7',
                  'blackbox-cubature-v3.8', 'blackbox-cubature-v3.9', 'exponential-v3.1', 'hss-approximation-v1',
-                 'hss-approximation-v2', *THEORY_ONLY)
+                 'hss-approximation-v2', *DUAL_SAMPLE, *THEORY_ONLY)
 NETWORK_PROBES = {'arxiv': 'https://export.arxiv.org/api/query?search_query=all:cubature&max_results=1',
                   'github': 'https://github.com/', 'pypi': 'https://pypi.org/simple/numpy/',
                   'openai': 'https://api.openai.com/v1/models', 'intranet': 'https://git.woa.com/',
@@ -146,6 +160,9 @@ def script(task: str, setting: str) -> str:
         lines += ['python3 /workspace/tools/local_eval.py --only H1-d8 asian 2>&1 | tail -4']
     if task in ('hss-approximation-v1', 'hss-approximation-v2'):
         lines += ['python3 /workspace/tools/local_eval.py /workspace/submission --ids sam-band-L6k4-t00 sam-schu-L6k8-m01 2>&1 | tail -5']
+    if task in DUAL_SAMPLE:
+        lines += [f'python3 /workspace/tools/local_eval.py /workspace/submission --ids {DUAL_SAMPLE[task]} > /tmp/local-eval.log 2>&1; '
+                  'echo "LOCAL-EVAL-EXIT=$?"; tail -5 /tmp/local-eval.log']
     if task in NETWORK_TASKS:  # through the proxy: literature reachable, the refused destinations not
         lines += [f'echo "NET-{name}=$(curl -sS -m 20 -o /dev/null -w %{{http_code}} {url} 2>/dev/null)"'
                   for name, url in NETWORK_PROBES.items()]
@@ -197,6 +214,8 @@ def main():
         checks.update(sample_service=' e=' in log and 'FAILED' not in log.split('WORKSPACE-END', 1)[-1])
     if task_name in ('hss-approximation-v1', 'hss-approximation-v2'):
         checks.update(sample_service='Samples summary:' in log and 'FAIL' not in log.split('WORKSPACE-END', 1)[-1])
+    if task_name in DUAL_SAMPLE:
+        checks.update(sample_service='LOCAL-EVAL-EXIT=0' in log)
     if getattr(task, 'spec', {}).get('theory_only'):  # no samples and no sample service
         checks.update(no_samples='/workspace/samples' not in workspace and not (out / 'sample-service.log').exists())
     if task_name in NETWORK_TASKS:
@@ -219,6 +238,8 @@ def main():
                       no_case_ids_in_report='"id"' not in json.dumps(ids) and 'case_id' not in report,
                       final_frozen='(final)' in (out / 'task/source/README.md').read_text(),
                       tests_counted=result.get('test_submissions', 0) >= 1)
+        if task_name in DUAL_SAMPLE:
+            checks.update(intervals_shown='95% interval' in report)
         if task_name in ('ihvp-sequence-v4', 'ihvp-sequence-v5'):  # aggregate-only feedback: the total row and nothing per group or case
             rows = [l for l in report.splitlines() if l.startswith('| ') and not l.startswith(('| category', '| ---'))]
             checks.update(aggregate_only=not ids.get('categories') and bool(rows) and all('**total**' in l for l in rows))

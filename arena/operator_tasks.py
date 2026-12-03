@@ -1367,6 +1367,13 @@ class MemoryConvexOptV1(PublicInternetDev, OperatorTask):
                 'families': cand_agg['families'], 'anchors': {'weak': u, 'strong': w}}
 
 
+class MemoryConvexOptV2(MemoryConvexOptV1):
+    """memory-convex-opt v2: same program part with a 48-case public set drawn from the hidden-set distribution,
+    a stronger human reference, and the theory part scored as algorithm papers are reviewed (constructive ladder,
+    total = sqrt(program x theory) x coupling level; 2026-12-03)."""
+    VERSION = ROOT / 'tasks/memory-convex-opt/versions/v2'
+
+
 class GalerkinAmgV1(PublicInternetDev, OperatorTask):
     """Strict Galerkin Algebraic Multigrid for SWCDDM & elliptic PDEs (Simons Problem 2.3 / OP-00398).
     Driver arena/operator_drivers/galerkin_amg.py computes exact Galerkin A_{l+1} = P_l^T A_l P_l, enforces
@@ -1457,6 +1464,14 @@ class GalerkinAmgV1(PublicInternetDev, OperatorTask):
         u, w, e = weak_agg['raw_error'], strong_agg['raw_error'], cand_agg['raw_error']
         return {'status': 'ok', 'raw_error': e, 'score': amg_score(e, u, w),
                 'families': cand_agg['families'], 'anchors': {'weak': u, 'strong': w}}
+
+
+
+class GalerkinAmgV2(GalerkinAmgV1):
+    """galerkin-amg v2: same program part with a 48-case public set drawn from the hidden-set distribution, a
+    stronger human reference, and the theory part scored as algorithm papers are reviewed (constructive ladder,
+    total = sqrt(program x theory) x coupling level; 2026-12-03)."""
+    VERSION = ROOT / 'tasks/galerkin-amg/versions/v2'
 
 
 class SfmQueryComplexityV1(PublicInternetDev, OperatorTask):
@@ -1617,7 +1632,9 @@ CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2
            'hss-approximation-v3': HssApproximationV3,
            'hss-approximation-v4': HssApproximationV4,
            'memory-convex-opt-v1': MemoryConvexOptV1,
+           'memory-convex-opt-v2': MemoryConvexOptV2,
            'galerkin-amg-v1': GalerkinAmgV1,
+           'galerkin-amg-v2': GalerkinAmgV2,
            'sfm-query-complexity-v1': SfmQueryComplexityV1,
            'sfm-query-complexity-v2': SfmQueryComplexityV2,
            'sfm-query-complexity-v3': SfmQueryComplexityV3,

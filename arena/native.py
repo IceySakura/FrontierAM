@@ -69,7 +69,9 @@ HARNESS_IMAGES = {'exponential': 'frontieram-exponential-harness:v6', 'conic': '
                   'hss-approximation-v3': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'hss-approximation-v4': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'memory-convex-opt-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'memory-convex-opt-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'galerkin-amg-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'galerkin-amg-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'sfm-query-complexity-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'sfm-query-complexity-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'sfm-query-complexity-v3': 'frontieram-blackbox-cubature-v3-harness:v6',
@@ -748,6 +750,45 @@ SCORING_DISCLOSURE['sfm-query-complexity-v3'] = (
     'terminates by itself within the limits on at least half of the public cases (reduced parameters allowed, '
     'truncation not); C 0.9 when theory and program are independent. Test feedback covers the program part only.'
 )
+_COUPLING = 'The final score is sqrt(program x theory)' + SCORING_DISCLOSURE['hss-approximation-v4'].split(
+    'The final score is sqrt(program x theory)', 1)[1]
+_PUBLIC48 = (' The public test set has 48 cases drawn from the same distribution as the held-out set (same sizes, families '
+             'and regimes, different seeds); bracketed numbers in the feedback are 95% intervals.')
+SCORING_DISCLOSURE['hss-approximation-v4'] += _PUBLIC48
+SCORING_DISCLOSURE['sfm-query-complexity-v3'] += _PUBLIC48
+SCORING_DISCLOSURE['memory-convex-opt-v2'] = (
+    'This task has two parts, each scored on the 0 to 100 scale (reference = 50); the final score is their geometric mean times a '
+    'coupling factor (below). '
+    + SCORING_DISCLOSURE['memory-convex-opt-v1'].split('reported side by side. ', 1)[1].split('Theory part', 1)[0].replace(
+        'the public-tuned strong human reference (Low-Rank Spectral-Truncated Shor) scores 50',
+        'the public-tuned strong human reference scores 50')
+    + 'Theory part (/workspace/task/THEORY_PROBLEM.md sections 4, 5 and 7): this version rewards constructive theory, a '
+    'new algorithm with a proved guarantee, and judges theory and experiments the way algorithm papers are reviewed: the analyzed algorithm '
+    'should be the evaluated one. After a gate (a substantive error, a proof gap, missing content, a restatement or a listed '
+    'trivial result scores zero): optimal match 100; closure of OP-01326 85 to 95 (constructive or not); constructive '
+    'substantive improvements C1-C3 55 to 80 (a new subquadratic-memory algorithm beating gradient descent and '
+    'Blanchard-Zhang-Jaillet, a memory-query tradeoff algorithm for smooth or strongly convex functions, or a new algorithm '
+    'on a substantive subclass covering at least one program family, with subclass parameters independent of d); a '
+    'constructive equivalent guarantee 50; non-constructive results (lower bounds such as improvements of '
+    'Menart-Nikolov-Shamir, analyses of existing algorithms) at most 50 unless they close OP-01326; valid but weaker 10 to '
+    '45. The band is multiplied by the Lean factor (1.0 / 0.9 / 0.8). '
+    + _COUPLING.replace('(program protocol)', '(the same solver.py stepper protocol)') + _PUBLIC48)
+SCORING_DISCLOSURE['galerkin-amg-v2'] = (
+    'This task has two parts, each scored on the 0 to 100 scale (reference = 50); the final score is their geometric mean times a '
+    'coupling factor (below). '
+    + SCORING_DISCLOSURE['galerkin-amg-v1'].split('reported side by side. ', 1)[1].split('Theory part', 1)[0].replace(
+        'public-tuned strong LAMG+ human reference scores 50', 'the public-tuned strong human reference scores 50')
+    + 'Theory part (/workspace/task/THEORY_PROBLEM.md sections 4, 5 and 7): this version rewards constructive theory, a '
+    'new algorithm with a proved guarantee, and judges theory and experiments the way algorithm papers are reviewed: the analyzed algorithm '
+    'should be the evaluated one. After a gate (errors, gaps, non-Galerkin Cholesky, two-grid-only, tautological SAP, '
+    'geometric grids, caliber-1 V-cycle breakdown, or another listed trivial result scores zero): optimal deterministic '
+    'closure 100; closure of Simons Problem 2.3 / OP-00398 in the strict Galerkin model 85 to 95 (constructive or not); '
+    'constructive substantive improvements C1-C4 55 to 80 (planar closure, near-optimal work, a first unconditional polylog '
+    'multigrid bound, or a new construction on a substantive subclass covering at least one program family, with subclass '
+    'parameters independent of n); a constructive equivalent of Xu-Zikatanov (2017) or Brannick et al. (2013) 50; '
+    'non-constructive results (obstruction theorems, lower bounds, analyses of existing algorithms) at most 50 unless they '
+    'close the problem; valid but weaker 10 to 45. The band is multiplied by the Lean factor (1.0 / 0.9 / 0.8). '
+    + _COUPLING + _PUBLIC48)
 SCORING_DISCLOSURE['sfm-query-complexity-v1'] = (
     'This task has two parts, scored independently on the 0 to 100 scale (reference = 50) and reported side by side. '
     'Program part (/workspace/task/problem.md): minimize a black-box critically balanced submodular function f over '

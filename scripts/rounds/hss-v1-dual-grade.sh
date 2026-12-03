@@ -65,26 +65,48 @@ PY
 # score. The whole submission is copied and its entry point enters theory/algorithm/, so relative reuse of the main
 # program and its build.sh work as stated in THEORY_PROBLEM.md section 6. Writes OUT/coupling.json.
 coupling_check() {
-  local out=$1 driver venv ver img work
-  [ -f "$out/source/theory/algorithm/run.sh" ] || return 0
+  local out=$1 driver venv ver img work entry=run.sh
+  case $TASK in memory-convex-opt-*) entry=solver.py;; esac
+  [ -f "$out/source/theory/algorithm/$entry" ] || return 0
   case $TASK in
     hss-approximation-*) driver=arena/operator_drivers/hss_approximation.py; venv=FRONTIERAM_HSS_VERSION;;
     sfm-query-complexity-*) driver=arena/operator_drivers/sfm_query_complexity.py; venv=FRONTIERAM_SFM_VERSION;;
+    memory-convex-opt-*) driver=arena/operator_drivers/memory_convex_opt.py; venv=FRONTIERAM_MCO_VERSION;;
+    galerkin-amg-*) driver=arena/operator_drivers/galerkin_amg.py; venv=FRONTIERAM_AMG_VERSION;;
     *) return 0;;
   esac
   ver=${TASK##*-}
   img=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['image']['id'])" ".runtime-ops/$TASK/lock.json")
   work=$(mktemp -d /data/tmp/coupling-XXXXXX 2>/dev/null || mktemp -d)
   cp -a "$out/source" "$work/sub"
-  # The algorithm may call ../../run.sh to reuse the main program, so re-entry runs the original entry point.
-  [ -f "$work/sub/run.sh" ] && mv "$work/sub/run.sh" "$work/sub/.frontieram-main-run.sh"
-  cat > "$work/sub/run.sh" <<'SH'
+  if [ "$entry" = solver.py ]; then
+    # memory-convex-opt: the stepper loads <sub>/solver.py by path; re-export the theory algorithm's stepper functions.
+    [ -f "$work/sub/solver.py" ] && mv "$work/sub/solver.py" "$work/sub/.frontieram-main-solver.py"
+    cat > "$work/sub/solver.py" <<'PY'
+import importlib.util, os, sys
+_alg = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'theory', 'algorithm')
+sys.path.insert(0, _alg)
+_mod = sys.modules.get('frontieram_theory_solver')
+if _mod is None:
+    _spec = importlib.util.spec_from_file_location('frontieram_theory_solver', os.path.join(_alg, 'solver.py'))
+    _mod = importlib.util.module_from_spec(_spec)
+    sys.modules['frontieram_theory_solver'] = _mod
+    _spec.loader.exec_module(_mod)
+init_state, step = _mod.init_state, _mod.step
+PY
+  else
+    # The algorithm may call ../../run.sh to reuse the main program, so re-entry runs the original entry point.
+    [ -f "$work/sub/run.sh" ] && mv "$work/sub/run.sh" "$work/sub/.frontieram-main-run.sh"
+    cat > "$work/sub/run.sh" <<'SH'
 #!/usr/bin/env bash
 here=$(cd "$(dirname "$0")" && pwd)
 [ -n "${FRONTIERAM_COUPLING_INNER:-}" ] && exec "$here/.frontieram-main-run.sh" "$@"
 export FRONTIERAM_COUPLING_INNER=1
 cd "$here/theory/algorithm" && exec ./run.sh "$@"
 SH
+    chmod 755 "$work/sub/run.sh" "$work/sub/theory/algorithm/run.sh"
+    [ -f "$work/sub/.frontieram-main-run.sh" ] && chmod 755 "$work/sub/.frontieram-main-run.sh"
+  fi
   # local_eval.py on theory/algorithm runs its own build.sh; here it runs after the main program's.
   if [ -f "$work/sub/theory/algorithm/build.sh" ]; then
     [ -f "$work/sub/build.sh" ] && mv "$work/sub/build.sh" "$work/sub/.frontieram-main-build.sh"
@@ -96,8 +118,6 @@ if [ -f "$here/.frontieram-main-build.sh" ]; then (cd "$here" && bash .frontiera
 cd "$here/theory/algorithm" && bash build.sh
 SH
   fi
-  chmod 755 "$work/sub/run.sh" "$work/sub/theory/algorithm/run.sh"
-  [ -f "$work/sub/.frontieram-main-run.sh" ] && chmod 755 "$work/sub/.frontieram-main-run.sh"
   [ -f "$work/sub/README.md" ] || cp "$work/sub/theory/algorithm/README.md" "$work/sub/README.md" 2>/dev/null
   PYTHONPATH=$R python3 scripts/ops/with_lease.py --kind grade --label "coupling $TASK" --timeout 14400 -- \
       env "$venv=$ver" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 bash -c \
@@ -132,7 +152,9 @@ main() {
     hss-approximation-v3) PFX=hssv3trial; TASK_DIR=hss-approximation; SUBDIR=v3-trial;;
     hss-approximation-v4) PFX=hssv4trial; TASK_DIR=hss-approximation; SUBDIR=v4-trial;;
     memory-convex-opt-v1) PFX=mcov1trial; TASK_DIR=memory-convex-opt; SUBDIR=v1-trial;;
+    memory-convex-opt-v2) PFX=mcov2trial; TASK_DIR=memory-convex-opt; SUBDIR=v2-trial;;
     galerkin-amg-v1) PFX=amgv1trial; TASK_DIR=galerkin-amg; SUBDIR=v1-trial;;
+    galerkin-amg-v2) PFX=amgv2trial; TASK_DIR=galerkin-amg; SUBDIR=v2-trial;;
     sfm-query-complexity-v1) PFX=sfmv1trial; TASK_DIR=sfm-query-complexity; SUBDIR=v1-trial;;
     sfm-query-complexity-v2) PFX=sfmv2trial; TASK_DIR=sfm-query-complexity; SUBDIR=v2-trial;;
     sfm-query-complexity-v3) PFX=sfmv3trial; TASK_DIR=sfm-query-complexity; SUBDIR=v3-trial;;

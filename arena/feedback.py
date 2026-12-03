@@ -76,6 +76,37 @@ def build(task: str, rows: list[dict], reference: list[dict], *, score: float | 
     return report
 
 
+def intervals(rows: list[dict], reference: list[dict], score: Callable[[list[dict], list[dict]], float | None], *,
+              seed: int, draws: int = 400) -> dict:
+    """95% intervals of the total and per-category scores: cases are resampled with replacement within each
+    (category, regime) cell and each keeps its own reference row, so the interval reflects case-to-case variation
+    on a public set drawn from the private set's distribution."""
+    import random
+
+    ref = {r['id']: r for r in reference}
+    usable = [r for r in rows if r['id'] in ref]
+    rng = random.Random(seed)
+
+    def interval(subset: list[dict]) -> tuple[float, float] | None:
+        cells: dict[tuple, list[dict]] = {}
+        for r in subset:
+            cells.setdefault((r['category'], r.get('regime')), []).append(r)
+        values = []
+        for _ in range(draws):
+            sample = [rng.choice(cell) for cell in cells.values() for _ in cell]
+            value = score(sample, [ref[r['id']] for r in sample])
+            if value is not None:
+                values.append(value)
+        if len(values) < draws // 2:
+            return None
+        values.sort()
+        return values[int(0.025 * (len(values) - 1))], values[round(0.975 * (len(values) - 1))]
+
+    return {'total': interval(usable),
+            'categories': {name: interval([r for r in usable if r['category'] == name])
+                           for name in sorted({r['category'] for r in usable})}}
+
+
 def invalid(task: str, reason: str) -> dict:
     return {'task': task, 'status': 'invalid_submission', 'score': 0.0, 'reason': reason[:500], 'categories': {}}
 
@@ -88,8 +119,10 @@ def _ratio(value: float | None) -> str:
     return '—' if value is None else f'{value:.3g}'
 
 
-def _score(value: float | None) -> str:
-    return '—' if value is None else f'{value:.1f}'
+def _score(value: float | None, interval: tuple[float, float] | None = None) -> str:
+    if value is None:
+        return '—'
+    return f'{value:.1f}' if not interval else f'{value:.1f} [{interval[0]:.1f}, {interval[1]:.1f}]'
 
 
 def render(report: dict) -> str:
@@ -99,22 +132,27 @@ def render(report: dict) -> str:
     if report['status'] != 'ok':
         return '\n'.join(lines + [f'Not measured (evaluator side, not a verdict on your submission): {report.get("reason")}', ''])
     total = report['total']
-    lines += [f'Public-set score: **{_score(report["score"])}** / 100 (reference = 50, same mapping as the final score).', '']
+    lines += [f'Public-set score: **{_score(report["score"])}** / 100 (reference = 50, same mapping as the final score).'
+              + (f' 95% interval [{report["score_ci"][0]:.1f}, {report["score_ci"][1]:.1f}].' if report.get('score_ci') else ''), '']
     accuracy = (f'{report["accuracy"]}: you / reference ({"lower" if report["lower_is_better"] else "higher"} is better)'
                 if report['accuracy'] else None)
     speed = 'time: you / reference (lower is faster)' if report['timed'] else None
     head = ['category', 'cases', 'passed / wrong / timeout / crash'] + ([accuracy] if accuracy else []) \
         + ([speed] if speed else []) + ['score']
 
-    def row(name: str, part: dict, score: float | None) -> str:
+    def row(name: str, part: dict, score: float | None, interval: tuple[float, float] | None) -> str:
         cells = [name, str(part['cases']), ' / '.join(str(part[s]) for s in STATUSES)]
         cells += [_ratio(part['accuracy_ratio'])] if accuracy else []
         cells += [_ratio(part['speed_ratio'])] if speed else []
-        return '| ' + ' | '.join(cells + [_score(score)]) + ' |'
+        return '| ' + ' | '.join(cells + [_score(score, interval)]) + ' |'
 
     lines += ['| ' + ' | '.join(head) + ' |', '|' + ' --- |' * len(head)]
-    lines += [row(name, part, part['score']) for name, part in report['categories'].items()]
-    lines.append(row('**total**', total, report['score']))
+    lines += [row(name, part, part['score'], part.get('score_ci')) for name, part in report['categories'].items()]
+    lines.append(row('**total**', total, report['score'], report.get('score_ci')))
+    if report.get('score_ci'):
+        lines += ['', 'Bracketed figures are 95% intervals from resampling the public cases with replacement within each '
+                      'category and budget regime (each case paired with the reference on the same case). The private set '
+                      'is drawn from the same distribution as the public set, so differences inside an interval are noise.']
     if report.get('not_evaluated'):
         lines += ['', f'{report["not_evaluated"]} cases were not evaluated before the time cap; the figures cover the '
                       f'evaluated cases only.']

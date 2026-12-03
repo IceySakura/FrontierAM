@@ -31,8 +31,8 @@ def sha256(path: Path) -> str:
 
 def measure_samples(image_id: str) -> Path:
     out_file = DATA / 'samples/reference_rows.json'
-    refs = {'weak': ROOT / 'tasks/sfm-query-complexity/references/r1/weak',
-            'strong': ROOT / 'tasks/sfm-query-complexity/references/r1/strong'}
+    spec = json.loads((VERSION / 'task.json').read_text())
+    refs = {which: ROOT / spec['references'][which].removeprefix('repo:') for which in ('weak', 'strong')}
     rows = {}
     with tempfile.TemporaryDirectory(prefix='sfm-sample-ref-') as tmp:
         tmp_path = Path(tmp)
@@ -44,7 +44,7 @@ def measure_samples(image_id: str) -> Path:
             done = subprocess.run(
                 [str(grader_py), '-B', str(ROOT / 'arena/operator_drivers/sfm_query_complexity.py'),
                  str(DATA / 'samples/instances.json'), str(ref_dir), str(out_dir),
-                 '--image', image_id, '--cpuset', '0', '--cgroup-parent', 'user.slice', '--case-limit', '30'],
+                 '--image', image_id, '--cpuset', os.environ.get('LEASE_CPUSET', '0'), '--cgroup-parent', os.environ.get('LEASE_CGROUP', 'user.slice'), '--case-limit', '30'],
                 env=env_1t, capture_output=True, text=True, check=True)
             summary = json.loads((out_dir / 'summary.json').read_text())
             if summary.get('status') != 'ok':

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Seal memory-convex-opt-v1: measure references on the 12 samples, build workspace public.tar and
+"""Seal memory-convex-opt-<version> (default v1): measure references on the 12 samples, build workspace public.tar and
 lock.json under .runtime-ops/memory-convex-opt-v1/.
 
-Usage: python3 scripts/seal/prepare_mco.py [--force] [--remeasure-samples]
+Usage: python3 scripts/seal/prepare_mco.py [--version v1|v2] [--force] [--remeasure-samples]
 """
 from __future__ import annotations
 
@@ -18,9 +18,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-VERSION = ROOT / 'tasks/memory-convex-opt/versions/v1'
+VERSION_NAME = 'v1'
+VERSION = ROOT / 'tasks/memory-convex-opt/versions' / VERSION_NAME
 DATA = VERSION / 'data'
-SEALED = ROOT / '.runtime-ops/memory-convex-opt-v1'
+SEALED = ROOT / '.runtime-ops' / f'memory-convex-opt-{VERSION_NAME}'
 EXECUTABLE = {'tools/local_eval.py', 'tools/lean_check.py', 'tools/mco_runner.py'}
 
 
@@ -30,20 +31,20 @@ def sha256(path: Path) -> str:
 
 def measure_samples(image_id: str) -> Path:
     out_file = DATA / 'samples/reference_rows.json'
-    refs = {'weak': ROOT / 'tasks/memory-convex-opt/references/r1/weak',
-            'strong': ROOT / 'tasks/memory-convex-opt/references/r1/strong'}
+    spec = json.loads((VERSION / 'task.json').read_text())
+    refs = {which: ROOT / spec['references'][which].removeprefix('repo:') for which in ('weak', 'strong')}
     rows = {}
     with tempfile.TemporaryDirectory(prefix='mco-sample-ref-') as tmp:
         tmp_path = Path(tmp)
         for which, ref_dir in refs.items():
             out_dir = tmp_path / which
             grader_py = ROOT / '.venv-ops/bin/python'
-            env_1t = {**os.environ, 'FRONTIERAM_MCO_VERSION': 'v1',
+            env_1t = {**os.environ, 'FRONTIERAM_MCO_VERSION': VERSION_NAME,
                       'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1'}
             done = subprocess.run(
                 [str(grader_py), '-B', str(ROOT / 'arena/operator_drivers/memory_convex_opt.py'),
                  str(DATA / 'samples/instances.json'), str(ref_dir), str(out_dir),
-                 '--image', image_id, '--cpuset', '0', '--cgroup-parent', 'user.slice', '--case-limit', '30'],
+                 '--image', image_id, '--cpuset', os.environ.get('LEASE_CPUSET', '0'), '--cgroup-parent', os.environ.get('LEASE_CGROUP', 'user.slice'), '--case-limit', '30'],
                 env=env_1t, capture_output=True, text=True, check=True)
             summary = json.loads((out_dir / 'summary.json').read_text())
             if summary.get('status') != 'ok':
@@ -51,7 +52,7 @@ def measure_samples(image_id: str) -> Path:
             rows[which] = summary['rows']
             print(f'  sample reference {which}: raw_error={summary["raw_error"]:.4f} '
                   f'({summary["cases"]} cases, max_wall={summary["max_wall_s"]}s)')
-    out_file.write_text(json.dumps({'task': 'memory-convex-opt-v1', 'rows': rows}, indent=1) + '\n')
+    out_file.write_text(json.dumps({'task': spec['name'], 'rows': rows}, indent=1) + '\n')
     return out_file
 
 
@@ -98,9 +99,15 @@ def workspace_tar(destination: Path) -> int:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--version', default='v1', choices=('v1', 'v2'))
     ap.add_argument('--force', action='store_true')
     ap.add_argument('--remeasure-samples', action='store_true')
     args = ap.parse_args()
+    global VERSION_NAME, VERSION, DATA, SEALED
+    VERSION_NAME = args.version
+    VERSION = ROOT / 'tasks/memory-convex-opt/versions' / VERSION_NAME
+    DATA = VERSION / 'data'
+    SEALED = ROOT / '.runtime-ops' / f'memory-convex-opt-{VERSION_NAME}'
 
     spec = json.loads((VERSION / 'task.json').read_text())
     tag = spec['images']['task']['tag']

@@ -9,6 +9,7 @@ it. Nothing here reads held-out data.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
@@ -96,7 +97,9 @@ PUBLIC = {
     'hss-approximation-v3': {'family': 'hss-approximation', 'store': STORE, 'env': {'FRONTIERAM_HSS_DATA': 'public'}},
     'hss-approximation-v4': {'family': 'hss-approximation', 'store': STORE, 'env': {'FRONTIERAM_HSS_DATA': 'public'}},
     'memory-convex-opt-v1': {'family': 'memory-convex-opt', 'store': STORE, 'env': {'FRONTIERAM_MCO_DATA': 'public'}},
+    'memory-convex-opt-v2': {'family': 'memory-convex-opt', 'store': STORE, 'env': {'FRONTIERAM_MCO_DATA': 'public'}},
     'galerkin-amg-v1': {'family': 'galerkin-amg', 'store': STORE, 'env': {'FRONTIERAM_AMG_DATA': 'public'}},
+    'galerkin-amg-v2': {'family': 'galerkin-amg', 'store': STORE, 'env': {'FRONTIERAM_AMG_DATA': 'public'}},
     'sfm-query-complexity-v1': {'family': 'sfm-query-complexity', 'store': STORE, 'env': {'FRONTIERAM_SFM_DATA': 'public'}},
     'sfm-query-complexity-v2': {'family': 'sfm-query-complexity', 'store': STORE, 'env': {'FRONTIERAM_SFM_DATA': 'public'}},
     'sfm-query-complexity-v3': {'family': 'sfm-query-complexity', 'store': STORE, 'env': {'FRONTIERAM_SFM_DATA': 'public'}},
@@ -648,10 +651,16 @@ def report_from(task, store: Store, record: dict, partial: dict, unfinished: lis
             measured = {k: v for k, v in candidate['aggregates'].items() if k in ids}
             scored = task.scoring().score_submission(cases, measured, {c['id']: reference['best'][c['id']] for c in cases})
             total = per_case_score(cases, scored['case_results']) if scored['controls_valid'] else 0.0
-    return feedback.build(task.name, rows, ref_rows, score=total, categorized=bool(cfg.get('category')),
-                          accuracy_name=cfg.get('accuracy'), lower_is_better=cfg.get('lower_is_better', True),
-                          timed=cfg.get('timed', True), category_score=score_of,
-                          not_evaluated=max(0, total_cases - len(rows)), note=cfg.get('note', ''))
+    report = feedback.build(task.name, rows, ref_rows, score=total, categorized=bool(cfg.get('category')),
+                            accuracy_name=cfg.get('accuracy'), lower_is_better=cfg.get('lower_is_better', True),
+                            timed=cfg.get('timed', True), category_score=score_of,
+                            not_evaluated=max(0, total_cases - len(rows)), note=cfg.get('note', ''))
+    if cfg.get('ci') and total is not None:
+        ci = feedback.intervals(rows, ref_rows, score_of, seed=int(hashlib.sha256(job.encode()).hexdigest()[:8], 16))
+        report['score_ci'] = ci['total']
+        for name, part in report['categories'].items():
+            part['score_ci'] = ci['categories'].get(name)
+    return report
 
 
 def require_public(task) -> None:

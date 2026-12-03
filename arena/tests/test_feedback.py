@@ -34,6 +34,33 @@ def test_report_has_categories_ratios_and_no_case_ids():
     assert all(f'| {case} |' not in text for case in 'abc')
 
 
+def test_intervals_bracket_the_score_and_render():
+    mine, ref = [], []
+    for fam, base in (('x', 0.2), ('y', 0.6)):
+        for regime in ('tight', 'moderate'):
+            for i in range(4):
+                case = f'{fam}-{regime}-{i}'
+                mine.append(row(case, fam, accuracy=base + 0.05 * i, regime=regime))
+                ref.append(row(case, fam, accuracy=0.4, regime=regime))
+
+    def score(m, r):
+        return 50.0 * (sum(x['accuracy'] for x in r) / len(r)) / (sum(x['accuracy'] for x in m) / len(m))
+
+    report = feedback.build('t', mine, ref, score=score(mine, ref), categorized=True, accuracy_name='error',
+                            timed=False, category_score=score)
+    ci = feedback.intervals(mine, ref, score, seed=7)
+    assert ci == feedback.intervals(mine, ref, score, seed=7)
+    lo, hi = ci['total']
+    assert lo <= report['score'] <= hi and lo < hi
+    for name, part in report['categories'].items():
+        clo, chi = ci['categories'][name]
+        assert clo <= part['score'] <= chi
+        part['score_ci'] = ci['categories'][name]
+    report['score_ci'] = ci['total']
+    text = feedback.render(report)
+    assert f'[{lo:.1f}, {hi:.1f}]' in text and '95% interval' in text
+
+
 def test_uncategorized_report_has_total_only():
     mine = [row('a', 'all', accuracy=0.2), row('b', 'all', accuracy=0.4)]
     report = feedback.build('t', mine, mine, score=50.0, categorized=False, accuracy_name='RMSE', timed=False)

@@ -21,7 +21,7 @@ main() {
     blackbox-cubature-v3.6) PFX=v36trial;; blackbox-cubature-v3.7) PFX=v37trial;; blackbox-cubature-v3.8) PFX=v38trial;; blackbox-cubature-v3.9) PFX=v39trial;;
     exponential-v3.1) PFX=exp31trial;; exponential-dual-v2) PFX=expdual2trial;;
     hss-approximation-v1) PFX=hssv1trial;; hss-approximation-v2) PFX=hssv2trial;; hss-approximation-v3) PFX=hssv3trial;; hss-approximation-v4) PFX=hssv4trial;;
-    memory-convex-opt-v1) PFX=mcov1trial;; galerkin-amg-v1) PFX=amgv1trial;; sfm-query-complexity-v1) PFX=sfmv1trial;; sfm-query-complexity-v2) PFX=sfmv2trial;; sfm-query-complexity-v3) PFX=sfmv3trial;;
+    memory-convex-opt-v1) PFX=mcov1trial;; memory-convex-opt-v2) PFX=mcov2trial;; galerkin-amg-v1) PFX=amgv1trial;; galerkin-amg-v2) PFX=amgv2trial;; sfm-query-complexity-v1) PFX=sfmv1trial;; sfm-query-complexity-v2) PFX=sfmv2trial;; sfm-query-complexity-v3) PFX=sfmv3trial;;
     *) echo "unknown task $TASK" >&2; exit 2;; esac
   LOG=var/stores/store/reruns/$PFX-$TAG-iterative-$N.log
   [ -e "$LOG" ] && { echo "$LOG exists" >&2; exit 1; }

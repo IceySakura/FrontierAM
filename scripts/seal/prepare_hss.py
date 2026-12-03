@@ -41,7 +41,7 @@ def measure_samples(version: str, data_dir: Path, image_id: str) -> Path:
             done = subprocess.run(
                 [str(grader_py), '-B', str(ROOT / 'arena/operator_drivers/hss_approximation.py'),
                  str(data_dir / 'samples/instances.json'), str(ref_dir), str(out_dir),
-                 '--image', image_id, '--cpuset', '0', '--cgroup-parent', 'user.slice', '--case-limit', '30'],
+                 '--image', image_id, '--cpuset', os.environ.get('LEASE_CPUSET', '0'), '--cgroup-parent', os.environ.get('LEASE_CGROUP', 'user.slice'), '--case-limit', '30'],
                 env=env_1t, capture_output=True, text=True, check=True)
             summary = json.loads((out_dir / 'summary.json').read_text())
             if summary.get('status') != 'ok':
