@@ -2,7 +2,7 @@
   "name": "hss-approximation-v4",
   "title": "黑盒矩阵向量乘下的层次半可分矩阵（HSS）逼近（实验 + 理论，v4：构造性理论与实验结合）",
   "status": "candidate",
-  "status_reason": "v4 keeps the v3 program part (same instances, seeds, references and grader) and the v3 theory ladder, and tightens three points after the 12-03 constructive-theory pilot (user decision 2026-12-03, results/CONSTRUCTIVE_PILOT_20261203.md): parameters of a substantive subclass (C4) must be independent of N, L and k and must hold along the family generator as the size grows; scoring follows how algorithm papers are reviewed (user decision 2026-12-03): total = sqrt(program * theory) times a reviewed coupling factor (A 1.1 / B 1.0 / C 0.9), replacing the theory-only 1.1; level B needs a theory idea in the main program or a verified theory/algorithm implementation that terminates by itself (reduced parameters allowed, truncation not) on at least half of the public cases; citing and explaining the submission's own experiments is a condition of level A, not required content.",
+  "status_reason": "v4 keeps the v3 program part (same private instances, seeds, references and grader) and the v3 theory ladder, and tightens three points after the 12-03 constructive-theory pilot (user decision 2026-12-03, results/CONSTRUCTIVE_PILOT_20261203.md): parameters of a substantive subclass (C4) must be independent of N, L and k and must hold along the family generator as the size grows; scoring follows how algorithm papers are reviewed (user decision 2026-12-03): total = sqrt(program * theory) times a reviewed coupling factor (A 1.1 / B 1.0 / C 0.9), replacing the theory-only 1.1; level B needs a theory idea in the main program or a verified theory/algorithm implementation that terminates by itself (reduced parameters allowed, truncation not) on at least half of the public cases; citing and explaining the submission's own experiments is a condition of level A, not required content. Hardening (2026-12-03): public set = 48 cases drawn from the private distribution (same sizes, family parameters and regimes, fresh seeds; results/DUAL_TASK_HARDENING_PLAN_20261203.md) and submit --test feedback with 95% intervals (stratified bootstrap over family x regime cells); constructive-trivial list and the evidence reviewers check for coupling level A added to the theory statement.",
   "case_limit_s": 30,
   "images": {
     "task": {
@@ -39,7 +39,8 @@
     "accuracy": "log10 excess over lower bound",
     "lower_is_better": true,
     "timed": false,
-    "note": "Failed instances receive the capped log10 excess 3.0 (over half failed -> invalid submission, score 0). A category row compares one matrix family against the reference with the same mapping. The theory gets no test feedback; run /workspace/tools/lean_check.py locally."
+    "note": "Failed instances receive the capped log10 excess 3.0 (over half failed -> invalid submission, score 0). A category row compares one matrix family against the reference with the same mapping. The theory gets no test feedback; run /workspace/tools/lean_check.py locally.",
+    "ci": true
   },
   "sample_cap_mult": 40,
   "network": {

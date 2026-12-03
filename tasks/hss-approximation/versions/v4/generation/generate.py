@@ -1,4 +1,4 @@
-"""Generate and verify samples (12), public (24), and private (72) instance sets for hss-approximation v1.
+"""Generate and verify samples (12), public (48), and private (72) instance sets for hss-approximation v1.
 
 For every instance, computes:
   - exact mathematically guaranteed lower bound lb_frob2 <= E_{L,k}(A)
@@ -113,13 +113,12 @@ def build_specs(split: str, out_dir: Path) -> list[dict]:
         # 12 cases: 6 families x 2 regimes (L=6, k=4 tight; L=6, k=8 moderate)
         configs = [(6, 4, 'tight', 0), (6, 8, 'moderate', 1)]
     elif split == 'public':
-        # 24 cases: 6 families x 2 regimes x 2 configs (N=1024 -> fast ~20s feedback)
-        configs = [
-            (6, 8, 'tight', 0),
-            (6, 8, 'moderate', 1),
-            (7, 4, 'tight', 2),
-            (7, 4, 'moderate', 3),
-        ]
+        # 48 cases from the private distribution (same sizes, family parameters and regimes; fresh seeds): for
+        # each family and budget regime, 4 of the 6 private sizes in rotation, so every size appears 8 times
+        lk_list = [(6, 4), (6, 6), (6, 8), (7, 4), (7, 8), (8, 4)]
+        configs = {fi: [(*lk_list[s], regime, s) for ri, regime in enumerate(('tight', 'moderate'))
+                         for s in ((2 * fi + ri + j) % 6 for j in range(4))]
+                   for fi in range(len(FAMILIES))}
     elif split == 'private':
         # 72 cases: 6 families x 2 regimes x 6 (L, k) configs (N in {512, 768, 1024, 2048}, L in {6, 7, 8}, k in {4, 6, 8})
         lk_list = [(6, 4), (6, 6), (6, 8), (7, 4), (7, 8), (8, 4)]
@@ -133,7 +132,7 @@ def build_specs(split: str, out_dir: Path) -> list[dict]:
 
     specs = []
     for fi, fam in enumerate(FAMILIES):
-        for ci, (L, k, regime, var) in enumerate(configs):
+        for ci, (L, k, regime, var) in enumerate(configs[fi] if isinstance(configs, dict) else configs):
             N = (1 << (L + 1)) * k
             Q = budget_for(L, k, regime)
             seed = base_seed + fi * 10_003 + ci * 317

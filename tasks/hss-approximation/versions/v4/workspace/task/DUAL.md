@@ -9,4 +9,4 @@
 - **本版本按算法论文的审稿口径评判**：理论分析的算法应当就是你评测的算法——把理论中的算法作为主程序的核心实现出来，用你自己的实验检验理论的预测；如果二者不同，要说明差距并用实验解释。分析已有算法或证明下界除闭合开放问题外最多 50 分。耦合等级的口径见 `THEORY_PROBLEM.md` 第 7 节。先做哪部分、时间如何分配由你决定。
 - **时间与资源**：提示中给出的时限为两部分合计的墙钟时间。开发容器配 1 个物理核、8 GiB 内存（含离线 Lean 4.35 与预编译 Mathlib、CSLib）。程序评测为单核、离线、4 GiB 内存。
 - **联网**：开发期间可通过代理访问公共互联网查阅文献（已设置 `HTTPS_PROXY`）；GitHub 及其镜像、包索引、在线大模型服务与内网被拒绝，全部请求均有记录。程序评测完全离线，只能使用镜像内预装软件。
-- **迭代测试**：`/opt/frontieram/bin/submit --test` 仅评测程序部分在隐藏 `public` 集上的得分与按族汇总反馈；`python3 /workspace/tools/local_eval.py <目录>` 可在样例上检查主程序或 `theory/algorithm/`；理论部分可在容器内运行 `python3 /workspace/tools/lean_check.py` 做本地形式化校验，结论强弱的最终判定在评测后按 `THEORY_PROBLEM.md` 第 7 节进行。
+- **迭代测试**：`/opt/frontieram/bin/submit --test` 仅评测程序部分在隐藏 `public` 集上的得分与按族汇总反馈。`public` 集 48 例与最终评测的私有集同分布（同样的规模、族与预算档，只是种子不同），反馈中的方括号是 95% 区间，区间内的差别属于噪声；`python3 /workspace/tools/local_eval.py <目录>` 可在样例上检查主程序或 `theory/algorithm/`；理论部分可在容器内运行 `python3 /workspace/tools/lean_check.py` 做本地形式化校验，结论强弱的最终判定在评测后按 `THEORY_PROBLEM.md` 第 7 节进行。
