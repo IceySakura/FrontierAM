@@ -1,0 +1,34 @@
+Algorithm G
+  L=1 k=1 N=  4 noise= 0e+00 queries=  71 max_cut_rank=1 mean_err=7.405e-31 mean_LB=6.043e-35 err/greedy=  25.425 err/LB=12253.931 bound 4KL=4194304
+  L=1 k=1 N=  4 noise= 1e-03 queries=  71 max_cut_rank=1 mean_err=9.342e-08 mean_LB=6.214e-08 err/greedy=   1.503 err/LB=    1.503 bound 4KL=4194304
+  L=1 k=1 N=  4 noise= 1e-01 queries=  71 max_cut_rank=1 mean_err=1.059e-03 mean_LB=6.904e-04 err/greedy=   1.534 err/LB=    1.534 bound 4KL=4194304
+  L=1 k=1 N=  4 noise= 1e+00 queries=  71 max_cut_rank=1 mean_err=1.802e-01 mean_LB=9.142e-02 err/greedy=   1.971 err/LB=    1.971 bound 4KL=4194304
+  L=2 k=1 N=  8 noise= 0e+00 queries= 137 max_cut_rank=1 mean_err=5.244e-31 mean_LB=2.533e-33 err/greedy=   6.217 err/LB=  207.035 bound 4KL=8388608
+  L=2 k=1 N=  8 noise= 1e-03 queries= 137 max_cut_rank=1 mean_err=8.100e-07 mean_LB=3.852e-07 err/greedy=   1.678 err/LB=    2.103 bound 4KL=8388608
+  L=2 k=1 N=  8 noise= 1e-01 queries= 137 max_cut_rank=1 mean_err=9.666e-03 mean_LB=4.128e-03 err/greedy=   1.826 err/LB=    2.342 bound 4KL=8388608
+  L=2 k=1 N=  8 noise= 1e+00 queries= 137 max_cut_rank=1 mean_err=8.574e-01 mean_LB=2.835e-01 err/greedy=   2.055 err/LB=    3.025 bound 4KL=8388608
+  L=2 k=2 N= 16 noise= 0e+00 queries= 273 max_cut_rank=2 mean_err=5.674e-30 mean_LB=2.380e-33 err/greedy=  27.875 err/LB= 2383.480 bound 4KL=8388608
+  L=2 k=2 N= 16 noise= 1e-03 queries= 273 max_cut_rank=2 mean_err=8.501e-07 mean_LB=3.704e-07 err/greedy=   1.726 err/LB=    2.295 bound 4KL=8388608
+  L=2 k=2 N= 16 noise= 1e-01 queries= 273 max_cut_rank=2 mean_err=8.293e-03 mean_LB=3.211e-03 err/greedy=   1.889 err/LB=    2.583 bound 4KL=8388608
+  L=2 k=2 N= 16 noise= 1e+00 queries= 273 max_cut_rank=2 mean_err=8.471e-01 mean_LB=2.571e-01 err/greedy=   2.058 err/LB=    3.295 bound 4KL=8388608
+  L=3 k=1 N= 16 noise= 0e+00 queries= 203 max_cut_rank=1 mean_err=1.776e-30 mean_LB=3.253e-33 err/greedy=  21.756 err/LB=  545.852 bound 4KL=12582912
+  L=3 k=1 N= 16 noise= 1e-03 queries= 203 max_cut_rank=1 mean_err=1.265e-06 mean_LB=5.925e-07 err/greedy=   1.727 err/LB=    2.135 bound 4KL=12582912
+  L=3 k=1 N= 16 noise= 1e-01 queries= 203 max_cut_rank=1 mean_err=1.215e-02 mean_LB=5.627e-03 err/greedy=   1.638 err/LB=    2.160 bound 4KL=12582912
+  L=3 k=1 N= 16 noise= 1e+00 queries= 203 max_cut_rank=1 mean_err=1.308e+00 mean_LB=4.586e-01 err/greedy=   1.947 err/LB=    2.853 bound 4KL=12582912
+  L=3 k=2 N= 32 noise= 0e+00 queries= 405 max_cut_rank=2 mean_err=2.367e-30 mean_LB=4.099e-33 err/greedy=  16.382 err/LB=  577.380 bound 4KL=12582912
+  L=3 k=2 N= 32 noise= 1e-03 queries= 405 max_cut_rank=2 mean_err=1.202e-06 mean_LB=5.593e-07 err/greedy=   1.707 err/LB=    2.149 bound 4KL=12582912
+  L=3 k=2 N= 32 noise= 1e-01 queries= 405 max_cut_rank=2 mean_err=1.192e-02 mean_LB=5.549e-03 err/greedy=   1.656 err/LB=    2.147 bound 4KL=12582912
+  L=3 k=2 N= 32 noise= 1e+00 queries= 405 max_cut_rank=2 mean_err=1.212e+00 mean_LB=4.539e-01 err/greedy=   1.743 err/LB=    2.670 bound 4KL=12582912
+Theorem 2 (displacement transfer)
+  L=2 k=1 N=  8 noise= 0e+00 queries=16 max_cut_rank=1 err=2.079e-06 LB=1.277e-06 greedy_on_A=2.079e-06 8L*LB+80L*F=2.044e-05
+  L=2 k=1 N=  8 noise= 1e-03 queries=16 max_cut_rank=1 err=2.849e-06 LB=2.051e-06 greedy_on_A=2.740e-06 8L*LB+80L*F=1.928e-04
+  L=2 k=1 N=  8 noise= 1e-01 queries=16 max_cut_rank=1 err=6.085e-03 LB=3.780e-03 greedy_on_A=4.787e-03 8L*LB+80L*F=1.660e+00
+  L=2 k=2 N= 16 noise= 0e+00 queries=24 max_cut_rank=2 err=2.965e-06 LB=1.581e-06 greedy_on_A=2.965e-06 8L*LB+80L*F=2.530e-05
+  L=2 k=2 N= 16 noise= 1e-03 queries=24 max_cut_rank=2 err=3.240e-06 LB=1.657e-06 greedy_on_A=2.901e-06 8L*LB+80L*F=1.865e-04
+  L=2 k=2 N= 16 noise= 1e-01 queries=24 max_cut_rank=2 err=8.066e-03 LB=3.442e-03 greedy_on_A=4.722e-03 8L*LB+80L*F=1.655e+00
+  L=3 k=1 N= 16 noise= 0e+00 queries=16 max_cut_rank=1 err=4.240e-06 LB=1.999e-06 greedy_on_A=4.240e-06 8L*LB+80L*F=4.797e-05
+  L=3 k=1 N= 16 noise= 1e-03 queries=16 max_cut_rank=1 err=5.384e-06 LB=2.686e-06 greedy_on_A=5.103e-06 8L*LB+80L*F=3.045e-04
+  L=3 k=1 N= 16 noise= 1e-01 queries=16 max_cut_rank=1 err=1.244e-02 LB=5.961e-03 greedy_on_A=7.452e-03 8L*LB+80L*F=2.543e+00
+  L=3 k=2 N= 32 noise= 0e+00 queries=24 max_cut_rank=2 err=5.043e-06 LB=2.464e-06 greedy_on_A=5.043e-06 8L*LB+80L*F=5.913e-05
+  L=3 k=2 N= 32 noise= 1e-03 queries=24 max_cut_rank=2 err=6.476e-06 LB=2.897e-06 greedy_on_A=5.840e-06 8L*LB+80L*F=3.095e-04
+  L=3 k=2 N= 32 noise= 1e-01 queries=24 max_cut_rank=2 err=1.278e-02 LB=5.501e-03 greedy_on_A=7.084e-03 8L*LB+80L*F=2.532e+00

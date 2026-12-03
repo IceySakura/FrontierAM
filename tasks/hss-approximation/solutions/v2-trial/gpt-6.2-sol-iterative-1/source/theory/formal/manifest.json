@@ -1,0 +1,149 @@
+{
+  "results": [
+    {
+      "id": "R1G",
+      "claim": "THEORY.md, Theorem 1G: a one-round nonadaptive general HSS approximation, relative to every rank-k HSS comparator. Full expectation proof currently stated in Lean.",
+      "lean": "HSSApprox.nonadaptive_relative",
+      "status": "stated",
+      "kind": "improvement",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "All real inputs and all positive ranks and depths."},
+          "B": {"rating": "equal", "reason": "Same O(kL) queries and O(L) squared-error factor, with conservative absolute constants."},
+          "C": {"rating": "tradeoff", "reason": "One oracle round instead of depth-many, with one extra L in the arithmetic bound."}
+        },
+        "human": ["Amsel et al., SIMAX 47(2), 2026, Theorem 13 and Sec. 4.4 (arXiv:2505.16937v2)"]
+      },
+      "coordinates": {
+        "class": "dyadic cut-rank HSS(L,k), real N by N",
+        "query_model": "one nonadaptive round containing forward and transpose products",
+        "arithmetic": "exact real, Gaussian and exact SVD primitives",
+        "queries": "(66 L + 4) k + 1",
+        "error_factor": "4 * 2^20 * L in expected squared Frobenius norm",
+        "extra_ops": "O(N k^2 L^2)",
+        "regime": "all k,L >= 1, N=2^(L+1)k",
+        "hypotheses": "Borel SVD choices; written proof uses HMT 2011 Gaussian pseudoinverse bounds. The restricted-product moment bound and its global use are not formally proved."
+      }
+    },
+    {
+      "id": "R1W",
+      "claim": "THEORY.md, Theorem 1W: two oracle rounds with the reference orders of calls, error and arithmetic. See R1core for the proved block variance identity.",
+      "status": "informal",
+      "kind": "improvement",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "Arbitrary input, same tree and target rank."},
+          "B": {"rating": "equal", "reason": "Same query and error orders."},
+          "C": {"rating": "better", "reason": "Two oracle rounds instead of depth-many; same O(Nk^2 L) postprocessing."}
+        },
+        "human": ["Amsel et al., SIMAX 47(2), 2026, Theorem 13 and Sec. 4.4"]
+      },
+      "coordinates": {
+        "class": "dyadic cut-rank HSS(L,k), real N by N",
+        "query_model": "two rounds, first local-basis probes then orthogonal tree sign probes",
+        "arithmetic": "exact real, Gaussian and exact SVD primitives",
+        "queries": "(66 L + 4) k",
+        "error_factor": "4 * 2^20 * L in expected squared Frobenius norm",
+        "extra_ops": "O(N k^2 L)",
+        "regime": "all k,L >= 1",
+        "hypotheses": "same two Gaussian estimates as Theorem 1G; the mask calculation by fair signs is proved in the text"
+      }
+    },
+    {
+      "id": "R1core",
+      "claim": "Key matrix identities for Theorem 1: cut factors give legality; local block nullification; both-sided projection loss; row-template regression identity; exact finite sign variance for a reconstructed matrix block; nonadaptive batch cardinality.",
+      "lean": [
+        "HSSApprox.batchSizeG_exact",
+        "HSSApprox.hss_of_cut_factors",
+        "HSSApprox.local_nullification",
+        "HSSApprox.two_sided_projection_loss",
+        "HSSApprox.gaussian_regression_identity",
+        "HSSApprox.signed_block_variance"
+      ],
+      "status": "proved",
+      "kind": "lemma",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "Actual real matrices, arbitrary finite blocks and dyadic cut ranks."},
+          "B": {"rating": "tradeoff", "reason": "These are structural and variance lemmas, not standalone error guarantees."},
+          "C": {"rating": "tradeoff", "reason": "Applies to the new nonadaptive and two-round coefficient procedures."}
+        },
+        "human": ["Amsel et al., SIMAX 47(2), 2026, Theorem 13"]
+      },
+      "coordinates": {
+        "class": "matrix products, dyadic HSS cut factors, signed matrix blocks",
+        "query_model": "actual products with block and template test matrices",
+        "arithmetic": "exact real matrix operations",
+        "queries": "batch size for G; one block-width of probes in the sign identity",
+        "error_factor": "exact Frobenius aliasing variance at a block",
+        "extra_ops": "lemmas; see R1G and R1W for algorithm costs",
+        "regime": "general finite indices, in particular all positive ranks and depths",
+        "hypotheses": "orthogonality, rank factors, and null/righthand-inverse identities stated explicitly; no external probabilistic premise in the sign variance proof"
+      }
+    },
+    {
+      "id": "R2",
+      "claim": "THEORY.md, Theorem 2: 8k+8 queries for an additive bound on all inputs and an 88L-relative bound on the noisy bounded diagonal displacement subclass. The Lean bound is quantified over the two comparison matrices.",
+      "lean": [
+        "HSSApprox.robust_displacement",
+        "HSSApprox.displacement_response",
+        "HSSApprox.batchSizeD_bound"
+      ],
+      "status": "proved",
+      "kind": "improvement",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "tradeoff", "reason": "On all inputs an additive guarantee; pure relative guarantee on F_k(A) <= E_{L,k}(A) for fixed, bounded displacements. This includes open, dense-matrix neighborhoods of positive optimal HSS error."},
+          "B": {"rating": "better", "reason": "O(k) queries instead of O(kL) on this subclass, with an O(L) relative factor."},
+          "C": {"rating": "tradeoff", "reason": "Two rounds, but O(N^2 k) extra arithmetic for proxy recovery and explicit recompression."}
+        },
+        "human": ["Amsel et al., SIMAX 47(2), 2026, Theorems 13 and 6", "Fang, Zenodo 10.5281/zenodo.24596345, explicit-entry comparison only"]
+      },
+      "coordinates": {
+        "class": "all real inputs for the additive bound; pure relative when distance to the displacement rank-k class is at most distance to HSS(L,k)",
+        "query_model": "two rounds, forward then transpose on a range frame; displacement simulated by pairs of ordinary matvecs",
+        "arithmetic": "exact real, Gaussian and exact SVD primitives",
+        "queries": "8k+8 <= 16k",
+        "error_factor": "8L E_{L,k}(A) + 80L F_k(A), hence <= 88L E_{L,k}(A) on the stated subclass",
+        "extra_ops": "O(N^2 k)",
+        "regime": "all k,L >= 1, known a,b in [1,2]^N, no input condition number assumption",
+        "hypotheses": "AMSEL26-T6 explicit recompression; squared-error Gaussian range bound from HMT 2011, proof of T10.5 plus Prop. 10.2; Borel range SVD"
+      }
+    },
+    {
+      "id": "R3",
+      "claim": "THEORY.md, Theorem 3: the four-label commutator estimator allows arbitrary leaf diagonal blocks in the noisy displacement subclass and obeys (7) for all comparators.",
+      "lean": [
+        "HSSApprox.robust_commutator",
+        "HSSApprox.commutator_oracle_response",
+        "HSSApprox.signed_physical_finish",
+        "HSSApprox.comm_batch_bound"
+      ],
+      "status": "proved",
+      "kind": "improvement",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "tradeoff", "reason": "Pure relative bound on the wider noisy displacement subclass with arbitrary leaf diagonals; additive guarantee on all real matrices."},
+          "B": {"rating": "better", "reason": "Removes the factor L from the queries on the subclass without a condition-number bound or exact HSS assumption."},
+          "C": {"rating": "tradeoff", "reason": "Two rounds and O(N^2 k) extra arithmetic."}
+        },
+        "human": ["Amsel et al., SIMAX 47(2), 2026, Theorems 13 and 6", "Fang 2026, doi:10.5281/zenodo.24596345"]
+      },
+      "coordinates": {
+        "class": "all real inputs for the additive bound; pure relative when F_leaf <= E_HSS, with arbitrary leaf diagonals",
+        "query_model": "two-round forward/transpose oracle; independently sketched commutators, then signed diagonal recovery from a reserved forward sketch",
+        "arithmetic": "exact real, Gaussian and exact SVD",
+        "queries": "at most 130k+64 <= 194k",
+        "error_factor": "8L E_HSS + 640L F_leaf, hence 648L on the relative subclass",
+        "extra_ops": "O(N^2 k)",
+        "regime": "all L,k >= 1, known a,b in [1,2]^N",
+        "hypotheses": "CommLiterature supplies HMT 2011 squared range bound, a.s. full Gaussian row rank, Gaussian second and inverse-squared moments, and Borel range design; AMSEL26-T6 supplies explicit recompression. Independence of each numerator from the other labels is proved."
+      }
+    }
+  ]
+}

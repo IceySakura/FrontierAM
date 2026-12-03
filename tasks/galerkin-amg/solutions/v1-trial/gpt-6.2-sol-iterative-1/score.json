@@ -1,0 +1,54 @@
+{
+  "status": "ok",
+  "raw_error": 0.25770596655824246,
+  "score": 81.46038228990771,
+  "families": {
+    "aniso_swirl_2d": {
+      "mean_log10_kappa": 0.15619966088010745,
+      "regimes": {
+        "lean": 0.20868793674261002,
+        "standard": 0.10371138501760489
+      }
+    },
+    "cutcell_neumann_2d": {
+      "mean_log10_kappa": 0.0928979449207919,
+      "regimes": {
+        "lean": 0.14457490658848127,
+        "standard": 0.04122098325310253
+      }
+    },
+    "jump_coeff_3d": {
+      "mean_log10_kappa": 0.21715025409540173,
+      "regimes": {
+        "lean": 0.24267400785458534,
+        "standard": 0.1916265003362181
+      }
+    },
+    "spe10_channel_2d": {
+      "mean_log10_kappa": 0.17318298707381222,
+      "regimes": {
+        "lean": 0.2506987488153007,
+        "standard": 0.09566722533232375
+      }
+    },
+    "stretched_graded_2d": {
+      "mean_log10_kappa": 0.28225019000106033,
+      "regimes": {
+        "lean": 0.35148039072299714,
+        "standard": 0.2130199892791235
+      }
+    },
+    "swcddm_hubs_graph": {
+      "mean_log10_kappa": 0.624554762378281,
+      "regimes": {
+        "lean": 0.8291961973139287,
+        "standard": 0.41991332744263327
+      }
+    }
+  },
+  "anchors": {
+    "weak": 1.6061024013259535,
+    "strong": 0.69501424082212
+  },
+  "baseline": "galerkin-amg-v1-20261202T102843Z-b8419e"
+}

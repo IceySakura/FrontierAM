@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "id": "R1",
+      "claim": "Radius-sensitive query- and bit-preserving reduction to Lipschitz functions of prescribed positive curvature on the unit ball; in particular a subquadratic-memory lower bound for curvature 1/2.",
+      "lean": ["MCO.strongConvexTransfer", "MCO.fixedCurvatureAt", "MCO.randomStrongConvexTransfer", "MCO.removeOffsetHardness"],
+      "status": "proved",
+      "kind": "improvement",
+      "comparison": {
+        "reference": "MNS26-T1",
+        "dimensions": {
+          "A": {"rating": "tradeoff", "reason": "Same deterministic finite-bit model, but globally Lipschitz objectives have fixed positive curvature on the unit ball. Lower bound holds at a finer, still polynomial accuracy."},
+          "B": {"rating": "tradeoff", "reason": "Preserves the exact query count and bit limit in the lift; it changes input gap delta to delta^2/256 in the radius-one, curvature-one-half case. The resulting polynomial query excess over the unrestricted O(d log d) bound persists on the strongly convex subclass."},
+          "C": {"rating": "equal", "reason": "Information-theoretic; the simulator adds only O(d) real arithmetic per oracle call and needs no extra persistent bits."}
+        },
+        "human": ["Menart, Nikolov & Shamir, arXiv:2607.24827v1 (2026), Theorem 1", "Comparison with Theorem 2 of the same paper, BZJ23-T32 and WS19 in THEORY.md"]
+      },
+      "coordinates": {
+        "class": "Convex and 1-Lipschitz on R^d, global minimizer in B_2^d, mu-strongly convex on B_2^d (mu=1/2 for the main corollary)",
+        "memory_model": "M_det(m,T) and M_rand(m,T) with time-local coins, global queries and outputs allowed for the strongly convex solver",
+        "precision": "eta=1/(4096 d^13) in the deterministic MNS instantiation; general transfer eta + (mu/2)(rR)^2 <= r delta/16",
+        "memory_bits": "Exactly m in the simulation. d log d <= m <= d^2/(128 log d) for the deterministic instantiation.",
+        "queries": "At least min(d^(8/5), d^(8/3)/m^(2/3))/(C3 log d), with the same absolute constants as the cited base lower bound",
+        "extra_ops": "Unconditional oracle lower bound; O(d) real arithmetic, including two Euclidean norms, for the simulation of a query",
+        "regime": "d above the absolute threshold of MNS26-T1; formal reduction valid for every d, m, T",
+        "hypotheses": "BallHardAt is an explicit hypothesis of the Lean theorem (bounded hard function values at the origin, legal norm-bounded subgradients). The MNS theorem is cited, not a Lean axiom."
+      }
+    }
+  ]
+}

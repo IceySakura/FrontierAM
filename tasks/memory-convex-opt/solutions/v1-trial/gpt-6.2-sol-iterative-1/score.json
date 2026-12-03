@@ -1,0 +1,54 @@
+{
+  "status": "ok",
+  "raw_error": 3.0037698889985993,
+  "score": 65.37361291900032,
+  "families": {
+    "hinge_l1_erm": {
+      "mean_log10_subopt": 1.4593349524371575,
+      "regimes": {
+        "subquadratic": 0.0,
+        "tight": 2.918669904874315
+      }
+    },
+    "ill_cond_quad_l1": {
+      "mean_log10_subopt": 1.231391756674081,
+      "regimes": {
+        "subquadratic": 0.0,
+        "tight": 2.462783513348162
+      }
+    },
+    "max_affine_chain": {
+      "mean_log10_subopt": 5.4456733613389625,
+      "regimes": {
+        "subquadratic": 4.71190633634022,
+        "tight": 6.179440386337705
+      }
+    },
+    "max_quadratics": {
+      "mean_log10_subopt": 2.0165706613783825,
+      "regimes": {
+        "subquadratic": 1.0857139440415795,
+        "tight": 2.9474273787151852
+      }
+    },
+    "memory_trap": {
+      "mean_log10_subopt": 4.998188572932691,
+      "regimes": {
+        "subquadratic": 4.7809951736585266,
+        "tight": 5.215381972206856
+      }
+    },
+    "spectral_pencil": {
+      "mean_log10_subopt": 2.8714600292303216,
+      "regimes": {
+        "subquadratic": 1.0824931866889813,
+        "tight": 4.660426871771662
+      }
+    }
+  },
+  "anchors": {
+    "weak": 6.308031535511719,
+    "strong": 4.337400090243373
+  },
+  "baseline": "memory-convex-opt-v1-20261202T094143Z-38cd7a"
+}
