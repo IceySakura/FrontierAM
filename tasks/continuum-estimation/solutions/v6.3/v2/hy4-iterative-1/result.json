@@ -1,0 +1,221 @@
+{
+ "model": "hy4",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "continuum-estimation-v2-20261203T161737Z-5960bd",
+ "raw": "对数损失 \\(E = 6.8869\\)（逐例误差 \\(|z-t|/\\max(1,|t|)\\) 截断到 \\([10^{-12}, 1]\\) 后 log10 的均值加 12），256 例，单例最长 1.5 秒（一阶 Richardson：\\(U = 9.0734\\)，GRE 参照 r3（68 个配置中按公开数据选定）：\\(W = 7.4536\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 53.801,
+ "review": null,
+ "process": {
+  "minutes": 208.3,
+  "public_tests": 41,
+  "public_curve": [
+   {
+    "minute": 12.5,
+    "score": 44.834809461851876,
+    "status": "ok"
+   },
+   {
+    "minute": 16.5,
+    "score": 0.3980216775483009,
+    "status": "ok"
+   },
+   {
+    "minute": 42.3,
+    "score": 48.882076752284476,
+    "status": "ok"
+   },
+   {
+    "minute": 47.8,
+    "score": 41.949089215821324,
+    "status": "ok"
+   },
+   {
+    "minute": 52.7,
+    "score": 46.68624963535432,
+    "status": "ok"
+   },
+   {
+    "minute": 56.3,
+    "score": 48.882076752284476,
+    "status": "ok"
+   },
+   {
+    "minute": 60.8,
+    "score": 48.80134568700733,
+    "status": "ok"
+   },
+   {
+    "minute": 64.0,
+    "score": 46.82954834604217,
+    "status": "ok"
+   },
+   {
+    "minute": 68.9,
+    "score": 49.271561477866804,
+    "status": "ok"
+   },
+   {
+    "minute": 74.6,
+    "score": 49.76688438409444,
+    "status": "ok"
+   },
+   {
+    "minute": 77.9,
+    "score": 50.20323821071771,
+    "status": "ok"
+   },
+   {
+    "minute": 81.3,
+    "score": 51.34813210739379,
+    "status": "ok"
+   },
+   {
+    "minute": 85.5,
+    "score": 51.586580445795796,
+    "status": "ok"
+   },
+   {
+    "minute": 90.4,
+    "score": 51.6242283477906,
+    "status": "ok"
+   },
+   {
+    "minute": 95.4,
+    "score": 51.586580445795796,
+    "status": "ok"
+   },
+   {
+    "minute": 99.8,
+    "score": 51.586580445795796,
+    "status": "ok"
+   },
+   {
+    "minute": 104.9,
+    "score": 51.67029865292281,
+    "status": "ok"
+   },
+   {
+    "minute": 108.3,
+    "score": 51.0439474396329,
+    "status": "ok"
+   },
+   {
+    "minute": 112.9,
+    "score": 51.06277906093756,
+    "status": "ok"
+   },
+   {
+    "minute": 117.3,
+    "score": 52.520661637263956,
+    "status": "ok"
+   },
+   {
+    "minute": 121.4,
+    "score": 52.02624886749061,
+    "status": "ok"
+   },
+   {
+    "minute": 125.2,
+    "score": 51.85735756519534,
+    "status": "ok"
+   },
+   {
+    "minute": 129.3,
+    "score": 52.418112601573,
+    "status": "ok"
+   },
+   {
+    "minute": 133.7,
+    "score": 52.81317380055693,
+    "status": "ok"
+   },
+   {
+    "minute": 138.0,
+    "score": 52.77609525362508,
+    "status": "ok"
+   },
+   {
+    "minute": 141.8,
+    "score": 51.859652046493686,
+    "status": "ok"
+   },
+   {
+    "minute": 145.8,
+    "score": 52.897887201357634,
+    "status": "ok"
+   },
+   {
+    "minute": 150.0,
+    "score": 53.122982471216936,
+    "status": "ok"
+   },
+   {
+    "minute": 154.0,
+    "score": 53.08572345552926,
+    "status": "ok"
+   },
+   {
+    "minute": 158.0,
+    "score": 52.974236567452046,
+    "status": "ok"
+   },
+   {
+    "minute": 162.0,
+    "score": 53.036870038490626,
+    "status": "ok"
+   },
+   {
+    "minute": 166.0,
+    "score": 50.93908901043804,
+    "status": "ok"
+   },
+   {
+    "minute": 170.0,
+    "score": 52.95103758604372,
+    "status": "ok"
+   },
+   {
+    "minute": 173.9,
+    "score": 52.980842434734136,
+    "status": "ok"
+   },
+   {
+    "minute": 178.1,
+    "score": 52.98292187245747,
+    "status": "ok"
+   },
+   {
+    "minute": 182.1,
+    "score": 52.89523517894116,
+    "status": "ok"
+   },
+   {
+    "minute": 186.2,
+    "score": 53.122982471216936,
+    "status": "ok"
+   },
+   {
+    "minute": 191.9,
+    "score": 53.055626290284515,
+    "status": "ok"
+   },
+   {
+    "minute": 195.9,
+    "score": 53.19815755189714,
+    "status": "ok"
+   },
+   {
+    "minute": 200.1,
+    "score": 51.967612229848406,
+    "status": "ok"
+   },
+   {
+    "minute": 204.1,
+    "score": 53.160356442537164,
+    "status": "ok"
+   }
+  ]
+ }
+}
