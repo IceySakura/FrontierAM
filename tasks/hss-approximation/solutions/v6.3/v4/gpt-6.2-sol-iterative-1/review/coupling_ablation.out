@@ -1,0 +1,11 @@
+Public 48 cases, official driver; public anchors U=1.9956, W=0.4444.
+full = frozen submission; general = HSS_BAND/RADIAL/MEAN/SPECTRAL=0; no-theory = general plus HSS_RAW=0 HSS_DIRECT=0 HSS_RPROXY=0
+full       E=0.4210 score=52.63
+general    E=0.5777 score=45.70
+no-theory  E=0.5901 score=45.30
+adversarial_coupled  full=0.501 general=0.472 no-theory=0.501
+banded_inv           full=0.451 general=0.449 no-theory=0.446
+bie_kernel           full=0.534 general=0.584 no-theory=0.578
+matern_kernel        full=0.461 general=0.547 no-theory=0.543
+noisy_hss            full=0.381 general=0.381 no-theory=0.378
+schur_grid           full=0.197 general=1.033 no-theory=1.093

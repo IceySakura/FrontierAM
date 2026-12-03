@@ -1,0 +1,41 @@
+{
+ "model": "gpt-6.2-sol",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "hss-approximation-v4-20261203T113744Z-08caea",
+ "raw": "程序：72/72 合格，\\(E = 0.4260\\)（最慢 7.0 s）；理论：单轮因子化面板 + 独立路径回归，\\((10k+32)L+4k+2\\) 次查询、\\(O(L)\\) 因子（另有两轮小波读出变体）",
+ "mapping": "程序 53.6（\\(E<W\\) 时 \\(100-50E/W\\)，\\(W=0.4587\\)、\\(U=1.9772\\)）；理论 50 × 0.9 = 45（相当）；总分 = √(程序 × 理论) × 耦合 B 1.0",
+ "score": 49.094,
+ "review": "solutions/v6.3/v4/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md",
+ "process": {
+  "minutes": 108.7,
+  "public_tests": 5,
+  "public_curve": [
+   {
+    "minute": 17.6,
+    "score": 48.43016844178872,
+    "status": "ok"
+   },
+   {
+    "minute": 50.9,
+    "score": 49.64689476816408,
+    "status": "ok"
+   },
+   {
+    "minute": 81.5,
+    "score": 50.02339366707804,
+    "status": "ok"
+   },
+   {
+    "minute": 91.3,
+    "score": 52.12426344307516,
+    "status": "ok"
+   },
+   {
+    "minute": 101.5,
+    "score": 52.62940899269265,
+    "status": "ok"
+   }
+  ]
+ }
+}
