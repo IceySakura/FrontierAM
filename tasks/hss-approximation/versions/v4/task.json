@@ -1,0 +1,48 @@
+{
+  "name": "hss-approximation-v4",
+  "title": "黑盒矩阵向量乘下的层次半可分矩阵（HSS）逼近（实验 + 理论，v4：构造性理论与实验结合）",
+  "status": "candidate",
+  "status_reason": "v4 keeps the v3 program part (same instances, seeds, references and grader) and the v3 theory ladder, and tightens three points after the 12-03 constructive-theory pilot (user decision 2026-12-03, results/CONSTRUCTIVE_PILOT_20261203.md): parameters of a substantive subclass (C4) must be independent of N, L and k and must hold along the family generator as the size grows; the coupling factor 1.1 requires the theory algorithm to terminate by itself on at least half of the public cases (reduced parameters allowed, truncation not); THEORY.md must cite and explain the submission's own experimental results (new required content).",
+  "case_limit_s": 30,
+  "images": {
+    "task": {
+      "tag": "frontieram-blackbox-cubature:amd64-v3",
+      "replaces": []
+    }
+  },
+  "references": {
+    "weak": "repo:tasks/hss-approximation/references/r1/weak",
+    "strong": "repo:tasks/hss-approximation/references/r2/strong"
+  },
+  "data": {
+    "samples": "versions/v4/data/samples/instances.json",
+    "public": "versions/v4/data/public/instances.json",
+    "private": "versions/v4/data/private/instances.json",
+    "generator": "versions/v4/generation/generate.py"
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.35.0 (/data/workspace/frontieram-theory-pilot/.elan, mounted at /opt/lean)",
+    "packages": "mathlib v4.35.0 and cslib v4.35.0 with their dependencies, prebuilt (/data/workspace/frontieram-theory-pilot/lean/.lake/packages, mounted at /opt/lean-packages)",
+    "check": "scripts/grade/lean-comparator.py: lake comparator, Theory.Statements (challenge) against Theory.Proofs (solution), axioms propext, Quot.sound, Classical.choice"
+  },
+  "scoring": {
+    "raw": "E: equal-weight mean over 6 families of equal-weight mean over 2 budget regimes (tight O(k), moderate O(kL)) of per-instance log10 excess min(log10(max(||A-B||_F^2 / E_LB(A), 1)), 3.0)",
+    "mapping": "E >= U -> 0; W <= E < U -> 50*(U - E)/(U - W); E < W -> 100 - 50*E/W; U = weak reference (r1/weak: global rank-k HMT + coarse leaf diag), W = strong human reference (r2/strong: public-tuned Levitt-Martinsson 2024 + Amsel et al. 2026 SVD/recompression + symmetry + block-orth + Halikias-Townsend 2024 CGLS), 0 = exact per-instance lower bound E_LB(A)",
+    "theory": "reported separately (0-100, reference = 50) per task/THEORY_PROBLEM.md section 7: gate (error/gap/missing/restatement/trivial list -> 0); constructive results: optimal match / double closure 100, closure 85-95, constructive substantive improvement C1-C4 55-80, constructive equivalent 50, valid weaker 10-45; non-constructive results (analysis of existing algorithms, lower bounds): closure 85-95 or optimal 100, otherwise at most 50 (substantive 30-50, weaker 10-30); multiplied by the Lean factor (1.0 / 0.9 / 0.8) and by the coupling factor 1.1 when the scored result is constructive and its implementation under theory/algorithm/ is verified and terminates by itself (parameters may be reduced to fit the budget; truncation by the budget or a watchdog does not count) within the limits on at least half of the public cases (cap 100); substantive-subclass parameters must not depend on the instance size and must hold along the family generator as the size grows; THEORY.md must cite and explain the submission's own experimental results (required content)"
+  },
+  "submission_note": "Put complete source, README.md, and executable run.sh (plus optional build.sh) in /workspace/submission; put the theory document in /workspace/submission/theory/THEORY.md, its Lean formalization in /workspace/submission/theory/formal/ (start from /workspace/examples/lean_project/; check with python3 /workspace/tools/lean_check.py), and the implementation of a constructive theory algorithm in /workspace/submission/theory/algorithm/ (README.md + run.sh, same protocol as the program). Program evaluation ignores theory/ and runs ./run.sh once per instance in an isolated read-only offline container.",
+  "instruction": "Read /workspace/task/DUAL.md first, then /workspace/task/problem.md and /workspace/task/THEORY_PROBLEM.md in full, and inspect /workspace/samples, /workspace/tools and /workspace/examples. Implement the HSS approximation program and do the theory part; both are delivered in /workspace/submission.",
+  "feedback": {
+    "task": "hss-approximation-v4",
+    "category": "family",
+    "accuracy": "log10 excess over lower bound",
+    "lower_is_better": true,
+    "timed": false,
+    "note": "Failed instances receive the capped log10 excess 3.0 (over half failed -> invalid submission, score 0). A category row compares one matrix family against the reference with the same mapping. The theory gets no test feedback; run /workspace/tools/lean_check.py locally."
+  },
+  "sample_cap_mult": 40,
+  "network": {
+    "development": "public internet through arena/netproxy.py (refused: GitHub and mirrors, package indexes, hosted language models, internal networks), requests logged to netproxy.jsonl in the run",
+    "grading": "none"
+  }
+}

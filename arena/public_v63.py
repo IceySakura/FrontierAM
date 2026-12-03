@@ -94,10 +94,12 @@ PUBLIC = {
     'hss-approximation-v1': {'family': 'hss-approximation', 'store': STORE, 'env': {'FRONTIERAM_HSS_DATA': 'public'}},
     'hss-approximation-v2': {'family': 'hss-approximation', 'store': STORE, 'env': {'FRONTIERAM_HSS_DATA': 'public'}},
     'hss-approximation-v3': {'family': 'hss-approximation', 'store': STORE, 'env': {'FRONTIERAM_HSS_DATA': 'public'}},
+    'hss-approximation-v4': {'family': 'hss-approximation', 'store': STORE, 'env': {'FRONTIERAM_HSS_DATA': 'public'}},
     'memory-convex-opt-v1': {'family': 'memory-convex-opt', 'store': STORE, 'env': {'FRONTIERAM_MCO_DATA': 'public'}},
     'galerkin-amg-v1': {'family': 'galerkin-amg', 'store': STORE, 'env': {'FRONTIERAM_AMG_DATA': 'public'}},
     'sfm-query-complexity-v1': {'family': 'sfm-query-complexity', 'store': STORE, 'env': {'FRONTIERAM_SFM_DATA': 'public'}},
     'sfm-query-complexity-v2': {'family': 'sfm-query-complexity', 'store': STORE, 'env': {'FRONTIERAM_SFM_DATA': 'public'}},
+    'sfm-query-complexity-v3': {'family': 'sfm-query-complexity', 'store': STORE, 'env': {'FRONTIERAM_SFM_DATA': 'public'}},
 }
 SUITE_FAMILIES = ('conic', 'exponential')
 

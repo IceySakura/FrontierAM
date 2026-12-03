@@ -1238,6 +1238,13 @@ class HssApproximationV3(HssApproximationV2):
     VERSION = ROOT / 'tasks/hss-approximation/versions/v3'
 
 
+class HssApproximationV4(HssApproximationV3):
+    """hss-approximation v4: the v3 program part and theory ladder, with three points tightened after the pilot
+    (2026-12-03): subclass parameters independent of the instance size, coupling only when the theory algorithm
+    terminates by itself, and THEORY.md must cite and explain the submission's own experimental results."""
+    VERSION = ROOT / 'tasks/hss-approximation/versions/v4'
+
+
 class MemoryConvexOptV1(PublicInternetDev, OperatorTask):
     """Memory-constrained first-order convex optimization (OP-01326, experiment + theory).
     Driver arena/operator_drivers/memory_convex_opt.py enforces bit-exact persistent state memory M_bytes via
@@ -1582,6 +1589,13 @@ class SfmQueryComplexityV2(SfmQueryComplexityV1):
     VERSION = ROOT / 'tasks/sfm-query-complexity/versions/v2'
 
 
+class SfmQueryComplexityV3(SfmQueryComplexityV2):
+    """sfm-query-complexity v3: the v2 program part and theory ladder, with three points tightened after the pilot
+    (2026-12-03): subclass parameters independent of n along the family generator, coupling only when the theory
+    algorithm terminates by itself, and THEORY.md must cite and explain the submission's own experimental results."""
+    VERSION = ROOT / 'tasks/sfm-query-complexity/versions/v3'
+
+
 CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2, 'galaxy-gravity-v3': GalaxyGravityV3,
            'galaxy-gravity-v4': GalaxyGravityV4,
            'polarization-demosaicking': PolarizationDemosaicking, 'polarization-demosaicking-v2': PolarizationDemosaicking,
@@ -1601,10 +1615,12 @@ CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2
            'hss-approximation-v1': HssApproximationV1,
            'hss-approximation-v2': HssApproximationV2,
            'hss-approximation-v3': HssApproximationV3,
+           'hss-approximation-v4': HssApproximationV4,
            'memory-convex-opt-v1': MemoryConvexOptV1,
            'galerkin-amg-v1': GalerkinAmgV1,
            'sfm-query-complexity-v1': SfmQueryComplexityV1,
            'sfm-query-complexity-v2': SfmQueryComplexityV2,
+           'sfm-query-complexity-v3': SfmQueryComplexityV3,
            'continuum-estimation': ContinuumEstimation, 'fluorescence-deconvolution': FluorescenceDeconvolution}
 
 

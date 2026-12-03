@@ -130,10 +130,12 @@ main() {
     hss-approximation-v1) PFX=hssv1trial; TASK_DIR=hss-approximation; SUBDIR=v1-trial;;
     hss-approximation-v2) PFX=hssv2trial; TASK_DIR=hss-approximation; SUBDIR=v2-trial;;
     hss-approximation-v3) PFX=hssv3trial; TASK_DIR=hss-approximation; SUBDIR=v3-trial;;
+    hss-approximation-v4) PFX=hssv4trial; TASK_DIR=hss-approximation; SUBDIR=v4-trial;;
     memory-convex-opt-v1) PFX=mcov1trial; TASK_DIR=memory-convex-opt; SUBDIR=v1-trial;;
     galerkin-amg-v1) PFX=amgv1trial; TASK_DIR=galerkin-amg; SUBDIR=v1-trial;;
     sfm-query-complexity-v1) PFX=sfmv1trial; TASK_DIR=sfm-query-complexity; SUBDIR=v1-trial;;
     sfm-query-complexity-v2) PFX=sfmv2trial; TASK_DIR=sfm-query-complexity; SUBDIR=v2-trial;;
+    sfm-query-complexity-v3) PFX=sfmv3trial; TASK_DIR=sfm-query-complexity; SUBDIR=v3-trial;;
     *) echo "unknown TASK $TASK" >&2; exit 2;;
   esac
   RT=$R/.runtime-recal
