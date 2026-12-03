@@ -14,7 +14,7 @@
 | [pdhcg-qp](pdhcg-qp/README.md) | 0 |
 | [blackbox-cubature](blackbox-cubature/README.md) | 24 |
 | [continuum-estimation](continuum-estimation/README.md) | 34 |
-| [fluorescence-deconvolution](fluorescence-deconvolution/README.md) | 25 |
+| [fluorescence-deconvolution](fluorescence-deconvolution/README.md) | 26 |
 | [exponential-dual](exponential-dual/README.md) | 6 |
 | [hss-approximation](hss-approximation/README.md) | 7 |
 | [memory-convex-opt](memory-convex-opt/README.md) | 1 |
