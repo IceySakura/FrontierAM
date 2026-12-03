@@ -66,9 +66,11 @@ HARNESS_IMAGES = {'exponential': 'frontieram-exponential-harness:v6', 'conic': '
                   'decentralized-sum-of-nonconvex-theory-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'hss-approximation-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'hss-approximation-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'hss-approximation-v3': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'memory-convex-opt-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'galerkin-amg-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'sfm-query-complexity-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'sfm-query-complexity-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'continuum-estimation': 'frontieram-continuum-estimation-harness:v6',
                   'fluorescence-deconvolution': 'frontieram-fluorescence-deconvolution-harness:v6',
                   'pdhcg-qp-v1': 'frontieram-pdhcg-qp-v1-harness:v6'}
@@ -591,6 +593,26 @@ SCORING_DISCLOSURE['decentralized-sum-of-nonconvex-theory-v2'] = SCORING_DISCLOS
     'equivalent result or an established tradeoff, nothing if worse, absent or unresolved; upper-bound and resource rows '
     'must come from one algorithm and tuning. If every verified result restates known human results, both scores are '
     '10. The task score is the larger of the two;')
+SCORING_DISCLOSURE['hss-approximation-v3'] = (
+    'This task has two parts, each scored on the 0 to 100 scale (reference = 50); the final score is their average. '
+    'Program part (/workspace/task/problem.md): every held-out matrix runs in a fresh offline process within 30 '
+    'wall-clock seconds and its exact matvec query budget Q (counting every column of matvec and rmatvec). Per-instance '
+    'error is e_i = min(log10(max(||A - B||_F^2 / E_LB(A), 1)), 3.0), where E_LB(A) <= min_{C in HSS(L, k)} ||A - C||_F^2 '
+    'is a mathematically guaranteed per-instance lower bound; a failed instance scores 3.0 (failing over half makes the '
+    'submission invalid, 0). Errors are averaged with equal weight over (family x budget regime) cells and then over '
+    'the 6 families to give E: the local weak reference (global rank-k randomized SVD) scores 0, the public-tuned '
+    'strong human reference scores 50, and E = 0 scores 100, piecewise linearly. '
+    'Theory part (/workspace/task/THEORY_PROBLEM.md sections 4 and 7): this version rewards constructive theory, a new '
+    'algorithm with a proved guarantee. After a gate (a substantive error, an essential proof gap, missing mandatory '
+    'content, a restatement or a listed known/trivial result scores zero): optimal match or double closure 100; closure '
+    'of OP-00177 or OP-00176 85 to 95 (constructive or not); constructive substantive improvements C1-C4 55 to 80 '
+    '(fewer queries, a smaller error factor, or a substantive subclass covering at least one program matrix family); a '
+    'constructive equivalent guarantee 50; non-constructive results (analyses of existing algorithms, lower bounds) at '
+    'most 50 unless they close an open problem; valid but weaker 10 to 45. The band is multiplied by the Lean factor '
+    '(1.0 / 0.9 / 0.8) and by 1.1 when the scored result is constructive and its implementation in '
+    '/workspace/submission/theory/algorithm/ (program protocol) is verified and completes at least half of the public '
+    'cases (cap 100). Test feedback covers the program part only.'
+)
 SCORING_DISCLOSURE['hss-approximation-v1'] = (
     'This task has two parts, scored independently on the 0 to 100 scale (reference = 50) and reported side by side. '
     'Program part (/workspace/task/problem.md): every held-out matrix runs in a fresh offline process within 30 '
@@ -655,6 +677,24 @@ SCORING_DISCLOSURE['galerkin-amg-v1'] = (
     'OP-00398); after gate (errors, gaps, non-Galerkin Cholesky, two-grid-only, tautological SAP, caliber-1 V-cycle '
     'breakdown -> 0), banded against Xu-Zikatanov (2017) & Brannick et al. (2013) (optimal 100, closure 85-95, '
     'substantive improvement 55-80, equivalent 50, weaker 10-45) multiplied by Lean factor 1.0 / 0.9 / 0.8.'
+)
+SCORING_DISCLOSURE['sfm-query-complexity-v2'] = (
+    'This task has two parts, each scored on the 0 to 100 scale (reference = 50); the final score is their average. '
+    'Program part (/workspace/task/problem.md): minimize a black-box critically balanced submodular function f over '
+    'V = {0..n-1} using strictly at most budget (6n or 12n) value-oracle queries via stdin/stdout JSON-lines inside '
+    'an offline read-only container within 30 s. Per-instance error is the smoothed-log normalized suboptimality '
+    'e_i = log10(1 + min(max(0, (f(S_hat)-f*)/(-f*)), 1) / 1e-3) / log10(1 + 1e3) in [0, 1] (failed case 1.0; failing '
+    'over half -> 0). Averaged equally over 6 families x 2 regimes to E: weak random local search scores 0, the '
+    'public-tuned strong human reference scores 50, exact certified f* (E = 0) scores 100, piecewise linearly. '
+    'Theory part (/workspace/task/THEORY_PROBLEM.md sections 4 and 7): this version rewards constructive theory, a new '
+    'algorithm with a proved guarantee. After a gate (errors, gaps, missing content, restatement, or the 9-item trivial '
+    'list -> 0): optimal match 100; closure of SFM-UB or SFM-LB 85-95 (constructive or not); constructive substantive '
+    'improvements iv-vii 55-80 (including new algorithms on a substantive subclass that covers at least one program '
+    'family); a constructive equivalent of EN26-T1 50; query lower bounds and analyses of existing algorithms (items '
+    'i-iii) at most 50 unless they close SFM-LB; valid but weaker 10-45. The band is multiplied by the Lean factor '
+    '(1.0 / 0.9 / 0.8) and by 1.1 when the scored result is constructive and its implementation in '
+    '/workspace/submission/theory/algorithm/ (program protocol) is verified and completes at least half of the public '
+    'cases (cap 100). Test feedback covers the program part only.'
 )
 SCORING_DISCLOSURE['sfm-query-complexity-v1'] = (
     'This task has two parts, scored independently on the 0 to 100 scale (reference = 50) and reported side by side. '

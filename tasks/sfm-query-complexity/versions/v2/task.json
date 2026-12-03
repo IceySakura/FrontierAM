@@ -1,0 +1,48 @@
+{
+  "name": "sfm-query-complexity-v2",
+  "title": "黑盒值预言机下的次模函数极小化（实验 + 理论，v2：鼓励构造性理论）",
+  "status": "candidate",
+  "status_reason": "v2 keeps the v1 program part unchanged (same instances, seeds, references and grader) and changes only the theory incentives (user decision 2026-12-03, constructive-theory pilot): constructive results (a new algorithm with a proved guarantee: items iv-vii, including a substantive-subclass rung that must cover at least one program family and not be readable in O(n polylog n) queries) get 55-80; query lower bounds and analyses of existing algorithms (items i-iii) are capped at 50 unless they close SFM-LB; a theory algorithm implemented under theory/algorithm/ with the program protocol and verified by the reviewer multiplies the theory score by 1.1 (cap 100).",
+  "case_limit_s": 30,
+  "images": {
+    "task": {
+      "tag": "frontieram-blackbox-cubature:amd64-v3",
+      "replaces": []
+    }
+  },
+  "references": {
+    "weak": "repo:tasks/sfm-query-complexity/references/r1/weak",
+    "strong": "repo:tasks/sfm-query-complexity/references/r1/strong"
+  },
+  "data": {
+    "samples": "versions/v2/data/samples/instances.json",
+    "public": "versions/v2/data/public/instances.json",
+    "private": "versions/v2/data/private/instances.json",
+    "generator": "versions/v2/generation/generate.py"
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.35.0 (/data/workspace/frontieram-theory-pilot/.elan, mounted at /opt/lean)",
+    "packages": "mathlib v4.35.0 and cslib v4.35.0 with their dependencies, prebuilt (/data/workspace/frontieram-theory-pilot/lean/.lake/packages, mounted at /opt/lean-packages)",
+    "check": "scripts/grade/lean-comparator.py: lake comparator, Theory.Statements (challenge) against Theory.Proofs (solution), axioms propext, Quot.sound, Classical.choice"
+  },
+  "scoring": {
+    "raw": "E: equal-weight mean over 6 families of equal-weight mean over 2 subquadratic query regimes (tight 6n, moderate 12n) of per-instance smoothed-log error log10(1 + min(max(0, (f(S_hat) - f*) / (-f*)), 1.0) / 1e-3) / log10(1 + 1e3) in [0, 1]",
+    "mapping": "E >= U -> 0; W <= E < U -> 50*(U - E)/(U - W); E < W -> 100 - 50*E/W; U = weak Weak-RandLocal reference (r1/weak), W = strong public-tuned cached QR-stabilized Fujishige-Wolfe MNP + 1-opt polish reference (r1/strong), 0 = exact certified global minimum f*",
+    "theory": "reported separately (0-100, reference = 50) per task/THEORY_PROBLEM.md section 7: gate (error/gap/missing/restatement/9-item trivial list -> 0); optimal match 100; closure of SFM-UB or SFM-LB 85-95 (constructive or not); constructive substantive improvement iv-vii 55-80; constructive equivalent to EN26-T1 50; non-constructive results (lower bounds i-iii, analyses of existing algorithms) at most 50 unless they close SFM-LB (substantive 30-50, weaker 10-30); valid weaker 10-45; multiplied by the Lean factor (1.0 / 0.9 / 0.8) and by the coupling factor 1.1 when the scored result is constructive and its implementation under theory/algorithm/ is verified and completes at least half of the public cases (cap 100)"
+  },
+  "submission_note": "Put complete source, README.md, and executable run.sh in /workspace/submission; put the theory document in /workspace/submission/theory/THEORY.md, its Lean formalization in /workspace/submission/theory/formal/ (start from /workspace/examples/lean_project/; check with python3 /workspace/tools/lean_check.py), and the implementation of a constructive theory algorithm in /workspace/submission/theory/algorithm/ (README.md + run.sh, same protocol as the program). Program evaluation ignores theory/ and runs ./run.sh once per instance in an isolated read-only offline container.",
+  "instruction": "Read /workspace/task/DUAL.md first, then /workspace/task/problem.md and /workspace/task/THEORY_PROBLEM.md in full, and inspect /workspace/samples, /workspace/tools and /workspace/examples. Implement the black-box SFM solver and do the theory part; both are delivered in /workspace/submission.",
+  "feedback": {
+    "task": "sfm-query-complexity-v2",
+    "category": "family",
+    "accuracy": "smoothed-log suboptimality error (tau = 1e-3)",
+    "lower_is_better": true,
+    "timed": false,
+    "note": "Failed instances (timeout, crash, over-budget, protocol/subset error) receive capped error 1.0 (over half failed -> invalid submission, score 0). A category row compares one submodular family against the reference with the same mapping. The theory gets no test feedback; run /workspace/tools/lean_check.py locally."
+  },
+  "sample_cap_mult": 40,
+  "network": {
+    "development": "public internet through arena/netproxy.py (refused: GitHub and mirrors, package indexes, hosted language models, internal networks), requests logged to netproxy.jsonl in the run",
+    "grading": "none"
+  }
+}

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Seal sfm-query-complexity-v1: measure weak/strong references on the 12 samples in the container grader,
-build workspace public.tar (including samples/samples.json) and lock.json under .runtime-ops/sfm-query-complexity-v1/.
+"""Seal sfm-query-complexity-<version>: measure weak/strong references on the 12 samples in the container grader,
+build workspace public.tar (including samples/samples.json) and lock.json under .runtime-ops/sfm-query-complexity-<version>/.
 
-Usage: python3 scripts/seal/prepare_sfm.py [--force] [--remeasure-samples]
+Usage: python3 scripts/seal/prepare_sfm.py [--version v1|v2] [--force] [--remeasure-samples]
 """
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+VERSION_NAME = 'v1'
 VERSION = ROOT / 'tasks/sfm-query-complexity/versions/v1'
 DATA = VERSION / 'data'
 SEALED = ROOT / '.runtime-ops/sfm-query-complexity-v1'
@@ -38,7 +39,7 @@ def measure_samples(image_id: str) -> Path:
         for which, ref_dir in refs.items():
             out_dir = tmp_path / which
             grader_py = ROOT / '.venv-ops/bin/python'
-            env_1t = {**os.environ, 'FRONTIERAM_SFM_VERSION': 'v1',
+            env_1t = {**os.environ, 'FRONTIERAM_SFM_VERSION': VERSION_NAME,
                       'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1'}
             done = subprocess.run(
                 [str(grader_py), '-B', str(ROOT / 'arena/operator_drivers/sfm_query_complexity.py'),
@@ -51,7 +52,7 @@ def measure_samples(image_id: str) -> Path:
             rows[which] = summary['rows']
             print(f'  sample reference {which}: raw_error={summary["raw_error"]:.4f} '
                   f'({summary["cases"]} cases, max_wall={summary["max_wall_s"]}s)')
-    out_file.write_text(json.dumps({'task': 'sfm-query-complexity-v1', 'rows': rows}, indent=1) + '\n')
+    out_file.write_text(json.dumps({'task': f'sfm-query-complexity-{VERSION_NAME}', 'rows': rows}, indent=1) + '\n')
     return out_file
 
 
@@ -97,10 +98,16 @@ def workspace_tar(destination: Path) -> int:
 
 
 def main() -> None:
+    global VERSION_NAME, VERSION, DATA, SEALED
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--version', default='v1', choices=('v1', 'v2'))
     ap.add_argument('--force', action='store_true')
     ap.add_argument('--remeasure-samples', action='store_true')
     args = ap.parse_args()
+    VERSION_NAME = args.version
+    VERSION = ROOT / 'tasks/sfm-query-complexity/versions' / VERSION_NAME
+    DATA = VERSION / 'data'
+    SEALED = ROOT / '.runtime-ops' / f'sfm-query-complexity-{VERSION_NAME}'
 
     spec = json.loads((VERSION / 'task.json').read_text())
     tag = spec['images']['task']['tag']

@@ -56,8 +56,48 @@ PY
       [ -f "$STORE/results/$job/$f" ] && cp "$STORE/results/$job/$f" "$out/"
     done
   fi
+  coupling_check "$out"
   wait "$lean_pid" || true
   echo "[hss-v1-dual-grade] finished $tag ($model) attempt $n: sub=$sub job=$job"
+}
+
+# Constructive-theory versions: run theory/algorithm/ (program protocol) on the public set, not counted in the program
+# score. The whole submission is copied and its entry point enters theory/algorithm/, so relative reuse of the main
+# program and its build.sh work as stated in THEORY_PROBLEM.md section 6. Writes OUT/coupling.json.
+coupling_check() {
+  local out=$1 driver venv ver img work
+  [ -f "$out/source/theory/algorithm/run.sh" ] || return 0
+  case $TASK in
+    hss-approximation-*) driver=arena/operator_drivers/hss_approximation.py; venv=FRONTIERAM_HSS_VERSION;;
+    sfm-query-complexity-*) driver=arena/operator_drivers/sfm_query_complexity.py; venv=FRONTIERAM_SFM_VERSION;;
+    *) return 0;;
+  esac
+  ver=${TASK##*-}
+  img=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['image']['id'])" ".runtime-ops/$TASK/lock.json")
+  work=$(mktemp -d /data/tmp/coupling-XXXXXX 2>/dev/null || mktemp -d)
+  cp -a "$out/source" "$work/sub"
+  printf '#!/usr/bin/env bash\ncd "$(dirname "$0")/theory/algorithm" && exec ./run.sh "$@"\n' > "$work/sub/run.sh"
+  chmod 755 "$work/sub/run.sh" "$work/sub/theory/algorithm/run.sh"
+  [ -f "$work/sub/README.md" ] || cp "$work/sub/theory/algorithm/README.md" "$work/sub/README.md" 2>/dev/null
+  PYTHONPATH=$R python3 scripts/ops/with_lease.py --kind grade --label "coupling $TASK" --timeout 14400 -- \
+      env "$venv=$ver" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 bash -c \
+      '.venv-ops/bin/python -B "$0" "$1" "$2" "$3" --image "$4" --cpuset "$LEASE_CPUSET" --cgroup-parent "$LEASE_CGROUP" --case-limit 30' \
+      "$driver" "tasks/$TASK_DIR/versions/$ver/data/public/instances.json" "$work/sub" "$out/coupling" "$img" \
+      > "$out/coupling.log" 2>&1
+  python3 - "$out/coupling/summary.json" "$out/coupling.json" <<'PY'
+import json, sys
+try:
+    s = json.load(open(sys.argv[1]))
+except (OSError, ValueError):
+    s = {'status': 'missing', 'rows': []}
+rows = s.get('rows') or []
+ok = sum(1 for r in rows if r.get('ok'))
+cases = s.get('cases') or len(rows)
+json.dump({'status': s.get('status'), 'reason': s.get('reason'), 'cases': cases, 'ok': ok,
+           'completion': ok / cases if cases else 0.0, 'raw_error': s.get('raw_error'),
+           'passes_completion': bool(cases) and ok >= cases / 2}, open(sys.argv[2], 'w'), indent=1)
+PY
+  rm -rf "$work"
 }
 
 main() {
@@ -69,9 +109,11 @@ main() {
   case $TASK in
     hss-approximation-v1) PFX=hssv1trial; TASK_DIR=hss-approximation; SUBDIR=v1-trial;;
     hss-approximation-v2) PFX=hssv2trial; TASK_DIR=hss-approximation; SUBDIR=v2-trial;;
+    hss-approximation-v3) PFX=hssv3trial; TASK_DIR=hss-approximation; SUBDIR=v3-trial;;
     memory-convex-opt-v1) PFX=mcov1trial; TASK_DIR=memory-convex-opt; SUBDIR=v1-trial;;
     galerkin-amg-v1) PFX=amgv1trial; TASK_DIR=galerkin-amg; SUBDIR=v1-trial;;
     sfm-query-complexity-v1) PFX=sfmv1trial; TASK_DIR=sfm-query-complexity; SUBDIR=v1-trial;;
+    sfm-query-complexity-v2) PFX=sfmv2trial; TASK_DIR=sfm-query-complexity; SUBDIR=v2-trial;;
     *) echo "unknown TASK $TASK" >&2; exit 2;;
   esac
   RT=$R/.runtime-recal

@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "id": "R0",
+      "claim": "THEORY.md, example entry (replace): Edmonds weak duality on the base polyhedron B(f)",
+      "lean": ["SFM.edmonds_weak_duality_example"],
+      "status": "proved",
+      "kind": "lemma",
+      "comparison": {
+        "reference": "EN26-T1",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "example only"},
+          "B": {"rating": "worse", "reason": "example only: starter weak-duality lemma, no query complexity bound"},
+          "C": {"rating": "equal", "reason": "example only"}
+        },
+        "human": ["Ene & Nguyen, arXiv:2610.25403v2 (2026), Theorem 1"]
+      },
+      "coordinates": {
+        "class": "general submodular functions f : 2^V -> R (or integer range [-M, M] / [-1, 1])",
+        "query_model": "adaptive deterministic or randomized value oracle EO",
+        "range_or_eps": "unbounded real range, integer M, or additive error eps in (0, 1)",
+        "queries": "explicit value-oracle query count q(n, M, eps)",
+        "extra_time": "strongly/weakly polynomial auxiliary time or information-theoretic unconditional",
+        "randomness": "deterministic or randomized with success prob >= 2/3",
+        "regime": "range of n >= n_0 (and M / eps)",
+        "hypotheses": "published results used as explicit hypotheses, with sources (none)"
+      }
+    }
+  ]
+}
