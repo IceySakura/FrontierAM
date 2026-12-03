@@ -269,6 +269,7 @@ public 分数随测试提交：85.5（156 分钟） → 86.8（181 分钟） →
 | Qwen4 Max | 迭代 | 对数损失 \(E = 6.9370\)（逐例误差 \(|z-t|/\max(1,|t|)\) 截断到 \([10^{-12}, 1]\) 后 log10 的均值加 12），256 例，单例最长 1.1 秒（一阶 Richardson：\(U = 9.0734\)，GRE 参照 r3（68 个配置中按公开数据选定）：\(W = 7.4536\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 53.5 | 19 次提交，88 分钟 | [`v2/qwen4-max-iterative-1/`](solutions/v6.3/v2/qwen4-max-iterative-1/) |
 | Qwen3.8 Max | 单轮 | 对数损失 \(E = 7.5229\)（逐例误差 \(|z-t|/\max(1,|t|)\) 截断到 \([10^{-12}, 1]\) 后 log10 的均值加 12），256 例，单例最长 0.6 秒（一阶 Richardson：\(U = 9.0734\)，GRE 参照 r3（68 个配置中按公开数据选定）：\(W = 7.4536\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 47.9 | 33 分钟 | [`v2/qwen3.8-max-0902-single-1/`](solutions/v6.3/v2/qwen3.8-max-0902-single-1/) |
 | MiniMax M3.1 Flash | 单轮 | 对数损失 \(E = 7.5754\)（逐例误差 \(|z-t|/\max(1,|t|)\) 截断到 \([10^{-12}, 1]\) 后 log10 的均值加 12），256 例，单例最长 9.8 秒（一阶 Richardson：\(U = 9.0734\)，GRE 参照 r3（68 个配置中按公开数据选定）：\(W = 7.4536\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 46.2 | 60 分钟 | [`v2/minimax-m3.1-flash-single-1/`](solutions/v6.3/v2/minimax-m3.1-flash-single-1/) |
+| MiniMax M3.1 Flash | 迭代 | 对数损失 \(E = 7.6994\)（逐例误差 \(|z-t|/\max(1,|t|)\) 截断到 \([10^{-12}, 1]\) 后 log10 的均值加 12），256 例，单例最长 6.2 秒（一阶 Richardson：\(U = 9.0734\)，GRE 参照 r3（68 个配置中按公开数据选定）：\(W = 7.4536\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 42.4 | 6 次提交，192 分钟 | [`v2/minimax-m3.1-flash-iterative-1/`](solutions/v6.3/v2/minimax-m3.1-flash-iterative-1/) |
 | GLM-5.4 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`v2/glm-5.4-single-1/`](solutions/v6.3/v2/glm-5.4-single-1/) |
 | GLM-5.4 | 迭代 | 对数损失 \(E = 7.5292\)（逐例误差 \(|z-t|/\max(1,|t|)\) 截断到 \([10^{-12}, 1]\) 后 log10 的均值加 12），256 例，单例最长 3.8 秒（一阶 Richardson：\(U = 9.0734\)，GRE 参照 r3（68 个配置中按公开数据选定）：\(W = 7.4536\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 47.7 | 4 次提交，192 分钟 | [`v2/glm-5.4-iterative-1/`](solutions/v6.3/v2/glm-5.4-iterative-1/) |
 | GLM-5.3 | 单轮 | 对数损失 \(E = 7.5799\)（逐例误差 \(|z-t|/\max(1,|t|)\) 截断到 \([10^{-12}, 1]\) 后 log10 的均值加 12），256 例，单例最长 1.2 秒（一阶 Richardson：\(U = 9.0734\)，GRE 参照 r3（68 个配置中按公开数据选定）：\(W = 7.4536\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 46.1 | 22 分钟 | [`v2/glm-5.3-single-1/`](solutions/v6.3/v2/glm-5.3-single-1/) |
@@ -343,6 +344,12 @@ public 分数随测试提交：51.5（16 分钟） → 51.5（20 分钟） → 5
 ### MiniMax M3.1 Flash（单轮，v6.3）
 
 源码 [`solutions/v6.3/v2/minimax-m3.1-flash-single-1/source/`](solutions/v6.3/v2/minimax-m3.1-flash-single-1/source/)（提交 `continuum-estimation-v2-20261203T084206Z-1e789c`）。
+
+### MiniMax M3.1 Flash（迭代，v6.3）
+
+public 分数随测试提交：—（111 分钟） → —（129 分钟） → 38.0（155 分钟） → 37.7（163 分钟） → 37.7（171 分钟） → 37.7（186 分钟）（—：没有拿到报告）
+
+源码 [`solutions/v6.3/v2/minimax-m3.1-flash-iterative-1/source/`](solutions/v6.3/v2/minimax-m3.1-flash-iterative-1/source/)（提交 `continuum-estimation-v2-20261203T183431Z-73831a`）。
 
 ### GLM-5.4（单轮，v6.3）
 

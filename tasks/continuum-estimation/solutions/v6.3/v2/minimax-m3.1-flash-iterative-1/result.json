@@ -1,0 +1,46 @@
+{
+ "model": "minimax-m3.1-flash",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "continuum-estimation-v2-20261203T183431Z-73831a",
+ "raw": "对数损失 \\(E = 7.6994\\)（逐例误差 \\(|z-t|/\\max(1,|t|)\\) 截断到 \\([10^{-12}, 1]\\) 后 log10 的均值加 12），256 例，单例最长 6.2 秒（一阶 Richardson：\\(U = 9.0734\\)，GRE 参照 r3（68 个配置中按公开数据选定）：\\(W = 7.4536\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 42.413,
+ "review": null,
+ "process": {
+  "minutes": 191.5,
+  "public_tests": 6,
+  "public_curve": [
+   {
+    "minute": 111.2,
+    "score": null,
+    "status": "unmeasured"
+   },
+   {
+    "minute": 128.8,
+    "score": null,
+    "status": "unmeasured"
+   },
+   {
+    "minute": 155.3,
+    "score": 37.965247479504995,
+    "status": "ok"
+   },
+   {
+    "minute": 163.3,
+    "score": 37.72898359471028,
+    "status": "ok"
+   },
+   {
+    "minute": 171.0,
+    "score": 37.72857399352213,
+    "status": "ok"
+   },
+   {
+    "minute": 186.5,
+    "score": 37.728983593027706,
+    "status": "ok"
+   }
+  ]
+ }
+}
