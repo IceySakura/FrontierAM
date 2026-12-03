@@ -257,6 +257,7 @@ public 分数随测试提交：4.5（116 分钟）
 | --- | --- | --- | --- | --- | --- | --- |
 | GPT-6.2 Sol | 单轮 | nMSE \(E = 0.14187\)，96 例，单例最长 0.98 秒（RL20：\(U = 0.71508\)，参照 r3（358 个配置中按公开数据选定：原始–对偶 KL + TV，120 次）：\(W = 0.27155\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 73.9 | 57 分钟 | [`v2/gpt-6.2-sol-single-2/`](solutions/v6.3/v2/gpt-6.2-sol-single-2/) |
 | GPT-6 Astra | 单轮 | nMSE \(E = 0.15528\)，96 例，单例最长 0.99 秒（RL20：\(U = 0.71508\)，参照 r3（358 个配置中按公开数据选定：原始–对偶 KL + TV，120 次）：\(W = 0.27155\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 71.4 | 58 分钟 | [`v2/gpt-6-astra-single-1/`](solutions/v6.3/v2/gpt-6-astra-single-1/) |
+| GPT-6.1 Sol | 单轮 | nMSE \(E = 0.16218\)，96 例，单例最长 1.03 秒（RL20：\(U = 0.71508\)，参照 r3（358 个配置中按公开数据选定：原始–对偶 KL + TV，120 次）：\(W = 0.27155\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 70.1 | 56 分钟 | [`v2/gpt-6.1-sol-single-1/`](solutions/v6.3/v2/gpt-6.1-sol-single-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -267,6 +268,10 @@ public 分数随测试提交：4.5（116 分钟）
 ### GPT-6 Astra（单轮，v6.3）
 
 源码 [`solutions/v6.3/v2/gpt-6-astra-single-1/source/`](solutions/v6.3/v2/gpt-6-astra-single-1/source/)（提交 `fluorescence-deconvolution-v2-20261203T093948Z-09bbce`）；未复制的二进制或大文件：fastnet.so（25,664 字节）、weights.npz（85,266 字节）。
+
+### GPT-6.1 Sol（单轮，v6.3）
+
+源码 [`solutions/v6.3/v2/gpt-6.1-sol-single-1/source/`](solutions/v6.3/v2/gpt-6.1-sol-single-1/source/)（提交 `fluorescence-deconvolution-v2-20261203T103614Z-e560ae`）；未复制的二进制或大文件：kernels.so（20,696 字节）、model.npz（455,414 字节）。
 
 </details>
 

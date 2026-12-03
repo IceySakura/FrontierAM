@@ -1,0 +1,14 @@
+{
+ "model": "gpt-6.1-sol",
+ "protocol": "v6.3",
+ "setting": "单轮",
+ "submission": "fluorescence-deconvolution-v2-20261203T103614Z-e560ae",
+ "raw": "nMSE \\(E = 0.16218\\)，96 例，单例最长 1.03 秒（RL20：\\(U = 0.71508\\)，参照 r3（358 个配置中按公开数据选定：原始–对偶 KL + TV，120 次）：\\(W = 0.27155\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 70.138,
+ "review": null,
+ "process": {
+  "minutes": 56.3,
+  "public_tests": 0
+ }
+}
