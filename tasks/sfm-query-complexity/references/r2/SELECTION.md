@@ -194,3 +194,9 @@ During Tier 5 execution, `T5_01_prog_zoom_logcosh` stalled in Stage 3 (`m_2 ≈ 
   - `raw_error`: `0.300282` (exact `0.0` discrepancy vs sweep `0.300282`)
 - **Per-case discrepancy across all 60 instances**: `max_abs_err_diff = 0.0` (bit-for-bit exact match between in-process sweep and containerized JSON-lines protocol execution).
 
+
+---
+
+## Author note on the public anchors (2026-12-03 20:00 CST)
+
+The selection above was made on the 12 samples and the first public draw (base seed 1244881085). Because the winner was chosen on those same instances, its public-set error was optimistically biased (first-draw public 0.3003 vs private 0.3921), which would have made the public feedback about 10 points lower than the final private score. Before the v3 trial started, the 48-case public set was redrawn with a fresh seed (1391600414; same families, sizes, regimes and parameters), and the public anchors are computed on the new draw. The frozen r2 reference and this selection record are unchanged.
