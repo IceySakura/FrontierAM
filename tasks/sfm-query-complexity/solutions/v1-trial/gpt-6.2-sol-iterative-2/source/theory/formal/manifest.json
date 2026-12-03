@@ -1,0 +1,33 @@
+{
+  "results": [
+    {
+      "id": "R1",
+      "claim": "THEORY.md (1): Omega(n log log n) exact SFM queries for randomized success at least 2/3, by a three-query simulation of any subset using permuted LeadingOnes.",
+      "lean": [
+        "SFM.randomized_query_lower_bound",
+        "SFM.randomized_query_lower_bound_asymptotic"
+      ],
+      "status": "proved",
+      "kind": "improvement",
+      "comparison": {
+        "reference": "CGJS22-T1.1",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "Worst-case exact value-oracle SFM on arbitrary real submodular inputs. A normalized, integer-valued hard family suffices."},
+          "B": {"rating": "tradeoff", "reason": "The deterministic reference has the stronger Omega(n log n) rate, but the new Omega(n log log n) rate holds for randomized solvers and strictly exceeds the previous randomized linear bound."},
+          "C": {"rating": "better", "reason": "Unconditional on auxiliary time or adaptivity, against bounded-error randomized algorithms as well as deterministic algorithms."}
+        },
+        "human": ["Chakrabarty, Graur, Jiang & Sidford, arXiv:2207.04342, Theorem 1.1 (FOCS 2022)"]
+      },
+      "coordinates": {
+        "class": "Normalized integer-valued submodular functions, included in the class of all real submodular functions",
+        "query_model": "Arbitrary subsets; adaptive exact value queries, no subgradient oracle or parallel-round restriction",
+        "range_or_eps": "Exact; M = (2n+2)^floor(n/2)",
+        "queries": "For m=floor(n/2) and an absolute c>0, c m ln ln m <= 3(3q+1)/2 + m, hence q = Omega(n log log n)",
+        "extra_time": "No bound on time or arithmetic required for the lower bound",
+        "randomness": "Per-input success probability at least 2/3; PMF pushforward under deterministic-tree simulation",
+        "regime": "Every n with floor(n/2) sufficiently large, including odd n",
+        "hypotheses": "PublishedLOBound: bounded-error consequence of Afshani et al., arXiv:1812.08480v1, Theorem 5.1; the restart and permutation-recovery argument is provided in THEORY.md."
+      }
+    }
+  ]
+}
