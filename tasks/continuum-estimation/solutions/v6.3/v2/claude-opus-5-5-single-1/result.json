@@ -1,0 +1,14 @@
+{
+ "model": "claude-opus-5-5",
+ "protocol": "v6.3",
+ "setting": "单轮",
+ "submission": "continuum-estimation-v2-20261203T065547Z-511c8b",
+ "raw": "损失 \\(E = 6.74544\\)，256 例，单例最长 2.3 秒（一阶 Richardson：\\(U = 9.07342\\)，GRE 参照 r2（只保留两个光滑核）：\\(W = 7.45355\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 54.75,
+ "review": null,
+ "process": {
+  "minutes": 34.5,
+  "public_tests": 0
+ }
+}

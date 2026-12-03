@@ -256,12 +256,17 @@ public 分数随测试提交：85.5（156 分钟） → 86.8（181 分钟） →
 | 模型 | 设置 | 原始指标 | 换算 | 得分 | 提交次数与用时 | 目录 |
 | --- | --- | --- | --- | --- | --- | --- |
 | GPT-6.2 Sol | 单轮 | 损失 \(E = 6.56537\)，256 例，单例最长 7.1 秒（一阶 Richardson：\(U = 9.07342\)，GRE 参照 r2（只保留两个光滑核）：\(W = 7.45355\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 56.0 | 44 分钟 | [`v2/gpt-6.2-sol-single-2/`](solutions/v6.3/v2/gpt-6.2-sol-single-2/) |
+| Claude Opus 5.5 | 单轮 | 损失 \(E = 6.74544\)，256 例，单例最长 2.3 秒（一阶 Richardson：\(U = 9.07342\)，GRE 参照 r2（只保留两个光滑核）：\(W = 7.45355\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 54.8 | 34 分钟 | [`v2/claude-opus-5-5-single-1/`](solutions/v6.3/v2/claude-opus-5-5-single-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
 第 1 次是在加难前的抽样上做的试跑，已作废；本格为加难重抽后的第 2 次试跑。
 
 源码 [`solutions/v6.3/v2/gpt-6.2-sol-single-2/source/`](solutions/v6.3/v2/gpt-6.2-sol-single-2/source/)（提交 `continuum-estimation-v2-20261203T055111Z-a1886d`）。
+
+### Claude Opus 5.5（单轮，v6.3）
+
+源码 [`solutions/v6.3/v2/claude-opus-5-5-single-1/source/`](solutions/v6.3/v2/claude-opus-5-5-single-1/source/)（提交 `continuum-estimation-v2-20261203T065547Z-511c8b`）。
 
 </details>
 

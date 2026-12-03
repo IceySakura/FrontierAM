@@ -305,6 +305,19 @@
           "score": 55.958,
           "notes_md": "第 1 次是在加难前的抽样上做的试跑，已作废；本格为加难重抽后的第 2 次试跑。",
           "folder": "v2/gpt-6.2-sol-single-2"
+        },
+        {
+          "model": "claude-opus-5-5",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 1,
+          "submission": "continuum-estimation-v2-20261203T065547Z-511c8b",
+          "store": "var/stores/store-v63",
+          "raw": "损失 \\(E = 6.74544\\)，256 例，单例最长 2.3 秒（一阶 Richardson：\\(U = 9.07342\\)，GRE 参照 r2（只保留两个光滑核）：\\(W = 7.45355\\)）",
+          "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+          "score": 54.75,
+          "notes_md": "",
+          "folder": "v2/claude-opus-5-5-single-1"
         }
       ],
       "candidate": true
