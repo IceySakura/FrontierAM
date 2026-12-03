@@ -1,0 +1,51 @@
+{
+ "model": "glm-5.4",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "conic-20261203T122046Z-06662b",
+ "raw": "169 / 650（\\(p = 0.260\\)；弱参照 HiGHS \\(p_0 = 0.254\\)，参照 \\(p_B = 0.789\\)）",
+ "mapping": "\\(p \\le p_0\\) 记 0；\\(p_0 < p \\le p_B\\) 为 \\(50\\,(p-p_0)/(p_B-p_0)\\)；高于 \\(p_B\\) 为 \\(50 + 50\\,(p-p_B)/(1-p_B)\\)",
+ "score": 0.575,
+ "review": null,
+ "process": {
+  "minutes": 234.6,
+  "public_tests": 7,
+  "public_curve": [
+   {
+    "minute": 47.9,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 158.2,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 176.0,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 187.5,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 201.5,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 218.1,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 229.2,
+    "score": 0.0,
+    "status": "ok"
+   }
+  ]
+ }
+}
