@@ -359,6 +359,19 @@
           "folder": "v2/gpt-6.1-sol-single-1"
         },
         {
+          "model": "gpt-6.1-sol",
+          "protocol": "v6.3",
+          "setting": "迭代",
+          "attempt": 1,
+          "submission": "continuum-estimation-v2-20261203T131607Z-b66c9e",
+          "store": "var/stores/store-v63",
+          "raw": "对数损失 \\(E = 6.5398\\)（逐例误差 \\(|z-t|/\\max(1,|t|)\\) 截断到 \\([10^{-12}, 1]\\) 后 log10 的均值加 12），256 例，单例最长 1.7 秒（一阶 Richardson：\\(U = 9.0734\\)，GRE 参照 r3（68 个配置中按公开数据选定）：\\(W = 7.4536\\)）",
+          "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+          "score": 56.13,
+          "notes_md": "",
+          "folder": "v2/gpt-6.1-sol-iterative-1"
+        },
+        {
           "model": "claude-opus-5-5",
           "protocol": "v6.3",
           "setting": "单轮",
