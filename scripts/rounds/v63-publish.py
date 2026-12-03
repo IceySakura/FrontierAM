@@ -317,6 +317,9 @@ def baseline_anchors(task: str) -> dict:
 
 
 CUBATURE_FAMILY = {'fourier_ridge': 'fourier', 'kinked_ridge_sum': '折点 ridge', 'product_peak': '乘积峰', 'polynomial_ridge': '多项式'}
+# the 50-point reference of a new version as the board names it; follows the active baseline when a reference changes
+REFERENCE_LABEL = {'fluorescence-deconvolution-v2': '参照 r3（358 个配置中按公开数据选定：原始–对偶 KL + TV，120 次）',
+                   'blackbox-cubature-v4': '参照（按维度选定：\\(d=2,3\\) Gauss 张量积，\\(d=5,8\\) 准回归）'}
 
 
 def cell(task: str, score: dict) -> tuple[str, str]:
@@ -331,6 +334,14 @@ def cell(task: str, score: dict) -> tuple[str, str]:
     if family == 'blackbox-cubature':
         if score.get('status') == 'submission_failure':
             return f'无效提交（{(score.get("reasons") or ["有用例失败"])[0]}）', '任一用例失败、超时或违反协议记 0'
+        if task == 'blackbox-cubature-v4':   # the driver's gain and anchors are kept with the grading job's result
+            scored = json.loads((ROOT / 'var/stores/store-v63/results' / score['id'] / 'score.json').read_text())
+            candidate = score.get('candidate') or {}
+            return (f'增益 \\(G = {scored["raw_error"]:.3f}\\)，{candidate.get("cases")} 例，单例最长 '
+                    f'{candidate.get("max_wall_s") or 0:.1f} 秒（普通蒙特卡洛 \\(G_0 = {scored["anchors"]["weak"]:.3f}\\)，'
+                    f'{REFERENCE_LABEL[task]}为 0）',
+                    '与参照同例配对的 log10 相对误差增益（每例截到 ±2），按维度平均：\\(G \\ge 0\\) 为 \\(50 + 25\\,G\\)；'
+                    '\\(G < 0\\) 为 \\(\\max(0,\\,50\\,(G - G_0)/(-G_0))\\)')
         parts = '，'.join(f'{CUBATURE_FAMILY.get(f, f)} {v:+.2f}' for f, v in sorted(score['families'].items()))
         return (f'增益 \\(G = {score["gain"]:.3f}\\)（{parts}），{score["cases"]} 例，单例最长 {score["max_wall_s"]:.1f} 秒'
                 f'（普通蒙特卡洛 \\(G_0 = {score["mc_gain"]:.3f}\\)，HumanPortfolio-v1 为 0）',
@@ -406,8 +417,9 @@ def cell(task: str, score: dict) -> tuple[str, str]:
         anchors = baseline_anchors(task)
         if raw is None:
             return f'无效提交（{candidate.get("reason") or "有用例失败"}）', '任一用例失败或超时记 0'
+        reference = REFERENCE_LABEL.get(task, '参照 r2（TV + ℓ1 原始–对偶）')
         return (f'nMSE \\(E = {raw:.5f}\\)，{candidate.get("cases")} 例，单例最长 {candidate.get("max_wall_s") or 0:.2f} 秒'
-                f'（RL20：\\(U = {anchors["weak"]:.5f}\\)，参照 r2（TV + ℓ1 原始–对偶）：\\(W = {anchors["strong"]:.5f}\\)）', LINEAR)
+                f'（RL20：\\(U = {anchors["weak"]:.5f}\\)，{reference}：\\(W = {anchors["strong"]:.5f}\\)）', LINEAR)
     if family == 'polarization-demosaicking':
         anchors = baseline_anchors(task)
         if raw is None:
