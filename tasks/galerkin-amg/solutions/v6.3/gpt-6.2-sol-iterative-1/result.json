@@ -1,0 +1,46 @@
+{
+ "model": "gpt-6.2-sol",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "galerkin-amg-v1-20261202T134834Z-714a35",
+ "raw": "程序：72/72 合格，\\(E = 0.2577\\)（最慢 23.9 s）；理论：有界树宽与桥接块 SWCDDM 上的精确或有界 Galerkin 循环构造（\\(\\kappa=1\\) 或 \\(4(1+\\eta)/\\delta\\)）",
+ "mapping": "程序 81.5（\\(E<W\\) 时 \\(100-50E/W\\)，\\(W=0.695\\)、\\(U=1.6061\\)）；理论 15 × 0.9（有效但较弱）；总分为两者平均",
+ "score": 47.48,
+ "review": "solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md",
+ "process": {
+  "minutes": 82.9,
+  "public_tests": 6,
+  "public_curve": [
+   {
+    "minute": 11.4,
+    "score": 68.18010503263861,
+    "status": "ok"
+   },
+   {
+    "minute": 26.4,
+    "score": 74.39178551172012,
+    "status": "ok"
+   },
+   {
+    "minute": 36.3,
+    "score": 80.52372183794236,
+    "status": "ok"
+   },
+   {
+    "minute": 50.7,
+    "score": 81.97693198913373,
+    "status": "ok"
+   },
+   {
+    "minute": 62.1,
+    "score": 82.47111804624836,
+    "status": "ok"
+   },
+   {
+    "minute": 72.7,
+    "score": 83.29482352529763,
+    "status": "ok"
+   }
+  ]
+ }
+}

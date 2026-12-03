@@ -1,0 +1,56 @@
+{
+ "model": "gpt-6.2-sol",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "sfm-query-complexity-v1-20261202T124324Z-ea3ad3",
+ "raw": "程序：72/72 合格，\\(E = 0.2612\\)（最慢 1.0 s）；理论：随机精确 SFM 的 \\(\\Omega(n\\log\\log n)\\) 值查询下界（隐藏排列 LeadingOnes 归约），完整 Lean 证明",
+ "mapping": "程序 48.0（\\(W\\le E<U\\) 时 \\(50(U-E)/(U-W)\\)，\\(W=0.2413\\)、\\(U=0.7458\\)）；理论 72 × 1.0（第 4 节 (i)）；总分为两者平均",
+ "score": 60.017,
+ "review": "solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md",
+ "process": {
+  "minutes": 88.8,
+  "public_tests": 8,
+  "public_curve": [
+   {
+    "minute": 4.7,
+    "score": 39.83433389849494,
+    "status": "ok"
+   },
+   {
+    "minute": 31.7,
+    "score": 43.29678445233085,
+    "status": "ok"
+   },
+   {
+    "minute": 38.7,
+    "score": 42.69736213943189,
+    "status": "ok"
+   },
+   {
+    "minute": 53.6,
+    "score": 42.35641300805494,
+    "status": "ok"
+   },
+   {
+    "minute": 61.3,
+    "score": 50.15703578880676,
+    "status": "ok"
+   },
+   {
+    "minute": 67.1,
+    "score": 63.809207769532044,
+    "status": "ok"
+   },
+   {
+    "minute": 78.0,
+    "score": 63.809207769532044,
+    "status": "ok"
+   },
+   {
+    "minute": 86.2,
+    "score": 63.809207769532044,
+    "status": "ok"
+   }
+  ]
+ }
+}

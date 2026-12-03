@@ -1,0 +1,144 @@
+{
+  "results": [
+    {
+      "id": "T1",
+      "claim": "THEORY.md, Theorem 1: bounded-treewidth SWCDDM has an exact, scalar-bottom, linear-work Galerkin V-cycle at fixed width.",
+      "lean": ["GalerkinAMG.bounded_treewidth_exact"],
+      "status": "stated",
+      "kind": "weaker",
+      "comparison": {
+        "reference": "XZ17-T52",
+        "dimensions": {
+          "A": {"rating": "tradeoff", "reason": "Restricted support treewidth but covers weighted SWCDDM with an unconditional recursive scalar-bottom solve."},
+          "B": {"rating": "better", "reason": "Exact inverse and linear charged work for fixed width, with all Galerkin fill counted."},
+          "C": {"rating": "tradeoff", "reason": "Deterministic linear setup for this width-bounded subclass; the reference is a general given-space bound."}
+        },
+        "human": ["Xu and Zikatanov, Acta Numerica 26 (2017), Theorems 4.5 and 5.2", "Brannick et al., SIAM J. Numer. Anal. 51 (2013), Theorem 4.2 and Section 5"]
+      },
+      "coordinates": {
+        "matrix_class": "c-polynomially bounded SWCDDM with support treewidth at most b-1",
+        "galerkin_model": "Exact variational Galerkin with independent-set harmonic interpolation",
+        "smoother_class": "Ordered point Gauss-Seidel, one forward and one backward sweep",
+        "coarsest_size": "1",
+        "setup_complexity": "Deterministic O((f(b)+b^3) nnz(A)) sparse index operations and real arithmetic",
+        "apply_complexity": "Charged work at most 264 b^3 n + 5 b^3 + 1",
+        "spectral_bound": "a=1 and b_spectral=1; Z=A^-1",
+        "hypotheses": "Graph treewidth and SWCDDM on the input only; Bodlaender's fixed-width recognition and decomposition theorem is used for setup."
+      }
+    },
+    {
+      "id": "C1",
+      "claim": "THEORY.md, Growing-width corollary: exact V-cycle for treewidth O(log log(n+4)) with near-linear setup and a poly(log log n) work multiplier.",
+      "lean": [],
+      "status": "informal",
+      "kind": "weaker",
+      "comparison": {
+        "reference": "XZ17-T52",
+        "dimensions": {
+          "A": {"rating": "tradeoff", "reason": "Weighted SWCDDM on an unbounded but width-restricted graph class; unconditional scalar-bottom recursion."},
+          "B": {"rating": "tradeoff", "reason": "Exact inverse and an application factor O((1+log log(n+4))^3) on this class."},
+          "C": {"rating": "tradeoff", "reason": "Deterministic near-linear algebraic setup at this width using treewidth approximation."}
+        },
+        "human": ["Xu and Zikatanov, Acta Numerica 26 (2017), Theorem 5.2"]
+      },
+      "coordinates": {
+        "matrix_class": "c-polynomially bounded SWCDDM with support treewidth O(log log(n+4))",
+        "galerkin_model": "Exact variational Galerkin with independent-set harmonic interpolation",
+        "smoother_class": "Ordered point Gauss-Seidel",
+        "coarsest_size": "1",
+        "setup_complexity": "Deterministic near-linear sparse index operations and real arithmetic",
+        "apply_complexity": "O(nnz(A)(1+log log(n+4))^3)",
+        "spectral_bound": "Z=A^-1 and spectral constants (1,1)",
+        "hypotheses": "Input support width only; Korhonen arXiv:2104.07463v3 Theorem 1.1 supplies a bounded-factor width approximation."
+      }
+    },
+    {
+      "id": "T2",
+      "claim": "THEORY.md, Theorem 2: a uniform strict Galerkin V-cycle for weighted bridge-block inputs of arbitrary width satisfying the internal gap and interface conditions.",
+      "lean": ["GalerkinAMG.bridge_blocks_linear"],
+      "status": "stated",
+      "kind": "weaker",
+      "comparison": {
+        "reference": "XZ17-T52",
+        "dimensions": {
+          "A": {"rating": "tradeoff", "reason": "Unbounded-width weighted graphs with a bridge-block hypothesis on the input; exact recursive forest tail."},
+          "B": {"rating": "better", "reason": "Uniform spectral bound on this class with charged linear recursive work and scalar bottom."},
+          "C": {"rating": "tradeoff", "reason": "Deterministic algebraic construction from the graph support, for this restricted bridge-block class."}
+        },
+        "human": ["Xu and Zikatanov, Acta Numerica 26 (2017), Theorem 5.2"]
+      },
+      "coordinates": {
+        "matrix_class": "c-polynomially bounded SWCDDM with uniformly gapped bridge blocks and bounded external-to-internal degree ratio",
+        "galerkin_model": "Block indicator Galerkin transfer, then exact harmonic Galerkin forest recursion",
+        "smoother_class": "Ordered point Gauss-Seidel",
+        "coarsest_size": "1",
+        "setup_complexity": "Deterministic O(nnz(A))",
+        "apply_complexity": "At most 2117 nnz(A) + 41 charged work",
+        "spectral_bound": "a=delta/(4(1+eta)), upper constant 1",
+        "hypotheses": "Normalized weighted gap and interface dominance on input blocks only."
+      }
+    },
+    {
+      "id": "P1",
+      "claim": "THEORY.md, Section 7: constructive exact Galerkin V-cycle for tridiagonal support, with charged work at most 45n+1.",
+      "lean": ["GalerkinAMG.tridiagonal_exact"],
+      "status": "proved",
+      "kind": "weaker",
+      "comparison": {
+        "reference": "XZ17-T52",
+        "dimensions": {
+          "A": {"rating": "tradeoff", "reason": "Arbitrary weighted SWCDDM on tridiagonal support; full recursive hierarchy on this narrower class."},
+          "B": {"rating": "better", "reason": "Exact inverse and explicit linear charged work on this class."},
+          "C": {"rating": "tradeoff", "reason": "Deterministic linear setup on path support by parity thinning after finding a path ordering."}
+        },
+        "human": ["Xu and Zikatanov, Acta Numerica 26 (2017), Theorem 5.2"]
+      },
+      "coordinates": {
+        "matrix_class": "c-polynomially bounded SWCDDM with tridiagonal support in path order",
+        "galerkin_model": "Exact variational Galerkin with independent-set harmonic transfer",
+        "smoother_class": "Coarse-first ordered Gauss-Seidel",
+        "coarsest_size": "1",
+        "setup_complexity": "Linear path traversal and linear total sparse work",
+        "apply_complexity": "At most 45n+1",
+        "spectral_bound": "SpectralEquiv A Z 1 1; exact inverse",
+        "hypotheses": "Support and SWCDDM at input only; no external spectrum results."
+      }
+    },
+    {
+      "id": "L1",
+      "claim": "THEORY.md, Section 2: matrix positivity, harmonic Galerkin preservation, legal GS, harmonic range, and exact induction through an arbitrary finite harmonic schedule.",
+      "lean": [
+        "GalerkinAMG.swcddm_posDef",
+        "GalerkinAMG.galerkin_harmonic_posDef",
+        "GalerkinAMG.forwardGS_legal",
+        "GalerkinAMG.harmonic_range_after_GS",
+        "GalerkinAMG.harmonic_schedule_exact",
+        "GalerkinAMG.harmonic_galerkin_entry",
+        "GalerkinAMG.harmonic_no_extra_fill",
+        "GalerkinAMG.harmonic_preserves_SWC",
+        "GalerkinAMG.harmonic_work_of_ledger"
+      ],
+      "status": "proved",
+      "kind": "lemma",
+      "comparison": {
+        "reference": "XZ17-T45",
+        "dimensions": {
+          "A": {"rating": "tradeoff", "reason": "The supported schedule uses independent fine vertices and exact transfers, but its recursive operator really goes down to a scalar."},
+          "B": {"rating": "tradeoff", "reason": "Exact spectrum on harmonic schedules, exact entry formula, and work bound from the per-round ledger; graph construction of the ledger is proved in THEORY.md."},
+          "C": {"rating": "worse", "reason": "These algebraic lemmas alone do not construct a work-bounded schedule."}
+        },
+        "human": ["Xu and Zikatanov, Acta Numerica 26 (2017), Theorem 4.5"]
+      },
+      "coordinates": {
+        "matrix_class": "Input SWCDDM over finite real matrices; individual Galerkin and smoothing lemmas on SPD",
+        "galerkin_model": "Exact P^T A P, with recursive cycleError",
+        "smoother_class": "Ordered Gauss-Seidel with the actual lower triangle",
+        "coarsest_size": "1 in the schedule lemma",
+        "setup_complexity": "Not asserted by the algebraic lemmas",
+        "apply_complexity": "264 b^3 n + 5 b^3 + 1 given the per-round ledger of Section 4",
+        "spectral_bound": "The exact cycle is SPD and SpectralEquiv A Z 1 1",
+        "hypotheses": "No external spectral estimate or convergence assumption."
+      }
+    }
+  ]
+}

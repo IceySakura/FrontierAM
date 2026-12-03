@@ -1,0 +1,76 @@
+{
+ "model": "gpt-6.2-sol",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "sfm-query-complexity-v1-20261203T054355Z-718977",
+ "raw": "程序：72/72 合格，\\(E = 0.2391\\)（最慢 0.9 s）；理论：同一 \\(\\Omega(n\\log\\log n)\\) 下界的独立复现（整数值门函数、三查询判别），完整 Lean 证明",
+ "mapping": "程序 50.5（\\(E<W\\) 时 \\(100-50E/W\\)，\\(W=0.2413\\)、\\(U=0.7458\\)）；理论 72 × 1.0（第 4 节 (i)）；总分为两者平均",
+ "score": 61.235,
+ "review": "solutions/v6.3/gpt-6.2-sol-iterative-2/THEORY_REVIEW.md",
+ "process": {
+  "minutes": 85.9,
+  "public_tests": 12,
+  "public_curve": [
+   {
+    "minute": 8.7,
+    "score": 39.953962613268224,
+    "status": "ok"
+   },
+   {
+    "minute": 25.7,
+    "score": 42.141335359982236,
+    "status": "ok"
+   },
+   {
+    "minute": 28.9,
+    "score": 49.0072899800692,
+    "status": "ok"
+   },
+   {
+    "minute": 34.4,
+    "score": 50.340174433966226,
+    "status": "ok"
+   },
+   {
+    "minute": 44.4,
+    "score": 48.549665736698266,
+    "status": "ok"
+   },
+   {
+    "minute": 51.8,
+    "score": 47.20465879902948,
+    "status": "ok"
+   },
+   {
+    "minute": 59.0,
+    "score": 52.061108123599546,
+    "status": "ok"
+   },
+   {
+    "minute": 63.8,
+    "score": 54.05936835891979,
+    "status": "ok"
+   },
+   {
+    "minute": 67.2,
+    "score": 50.59309550354769,
+    "status": "ok"
+   },
+   {
+    "minute": 71.6,
+    "score": 49.95172172106275,
+    "status": "ok"
+   },
+   {
+    "minute": 74.1,
+    "score": 54.63875178394518,
+    "status": "ok"
+   },
+   {
+    "minute": 81.1,
+    "score": 54.63875178394518,
+    "status": "ok"
+   }
+  ]
+ }
+}

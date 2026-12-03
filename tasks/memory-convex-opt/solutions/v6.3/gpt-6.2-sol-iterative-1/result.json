@@ -1,0 +1,46 @@
+{
+ "model": "gpt-6.2-sol",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "memory-convex-opt-v1-20261202T135652Z-3de4ad",
+ "raw": "程序：72/72 合格，\\(E = 3.0038\\)（最慢 7.9 s）；理论：把 `MNS26` 的内存–查询下界迁移到强凸子类（同样 \\(m\\) 比特、\\(T\\) 次查询下不可能），迁移定理完整 Lean 证明",
+ "mapping": "程序 65.4（\\(E<W\\) 时 \\(100-50E/W\\)，\\(W=4.3374\\)、\\(U=6.308\\)）；理论 60 × 1.0（实质改进）；总分为两者平均",
+ "score": 62.687,
+ "review": "solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md",
+ "process": {
+  "minutes": 73.3,
+  "public_tests": 6,
+  "public_curve": [
+   {
+    "minute": 4.5,
+    "score": 52.86809439618575,
+    "status": "ok"
+   },
+   {
+    "minute": 33.1,
+    "score": 66.24477849918812,
+    "status": "ok"
+   },
+   {
+    "minute": 53.6,
+    "score": 63.65231189090171,
+    "status": "ok"
+   },
+   {
+    "minute": 63.1,
+    "score": 63.658243144624024,
+    "status": "ok"
+   },
+   {
+    "minute": 66.6,
+    "score": 66.24416668602245,
+    "status": "ok"
+   },
+   {
+    "minute": 69.2,
+    "score": 66.24416668602245,
+    "status": "ok"
+   }
+  ]
+ }
+}

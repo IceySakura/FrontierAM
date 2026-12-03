@@ -1,0 +1,56 @@
+{
+  "results": [
+    {
+      "id": "cardinality-split-exact",
+      "claim": "THEORY.md Sections 1-5: deterministic exact submodular minimization by overlapping cardinality splits with the explicit query bound (1).",
+      "lean": ["SFM.cardinality_split_exact", "SFM.approximation_queries"],
+      "status": "proved",
+      "kind": "improvement",
+      "comparison": {
+        "reference": "EN26-T1",
+        "dimensions": {
+          "A": {"rating": "worse", "reason": "This result needs context-uniform elementary interactions bounded above and below with a fixed positive ratio; no value range assumption."},
+          "B": {"rating": "better", "reason": "O_kappa(n log^5(n+1)(1+log log(n+2))) exact queries on the promised class, versus O(n^2 log n) generally."},
+          "C": {"rating": "tradeoff", "reason": "Deterministic adaptive strongly polynomial oracle algorithm for fixed kappa, with explicit polynomial dependence and no use of randomized algorithms."}
+        },
+        "human": ["Ene & Nguyen, arXiv:2610.25403v2, Theorem 1"]
+      },
+      "coordinates": {
+        "class": "Real set functions on Finset (Fin n), with all elementary drops in [d,kappa*d] for some d>0.",
+        "query_model": "Deterministic adaptive OracleProgram, calibrated only through value queries.",
+        "range_or_eps": "Arbitrary real values, exact output; no error tolerance or integer range assumption.",
+        "queries": "SFM.provedBudget n kappa, the bound from (1) for the variant without optional warm iterations.",
+        "extra_time": "Strongly polynomial in n for fixed kappa, explicitly O(n^2 L (B(T+1)+256)) arithmetic operations.",
+        "randomness": "None.",
+        "regime": "n>=2, integer kappa>=1.",
+        "hypotheses": "Uniform elementary interactions; the algorithm knows the ratio bound, not the scale. No cited theorem is a premise."
+      }
+    },
+    {
+      "id": "split",
+      "claim": "THEORY.md Section 3: a penalized approximate minimizer gives exact lower and upper restrictions, each with a bounded added width. Their oracle scans have the stated costs.",
+      "lean": ["SFM.split_restriction", "SFM.split_query_cost"],
+      "status": "proved",
+      "kind": "lemma",
+      "comparison": {
+        "reference": "EN26-T1",
+        "dimensions": {
+          "A": {"rating": "worse", "reason": "Uniform positive elementary interaction bounds on all contexts."},
+          "B": {"rating": "tradeoff", "reason": "One restriction costs at most m+1 queries once an approximate penalized minimizer is available."},
+          "C": {"rating": "tradeoff", "reason": "Two exact, potentially overlapping branches are inferred deterministically."}
+        },
+        "human": ["Ene & Nguyen, arXiv:2610.25403v2, Theorem 1"]
+      },
+      "coordinates": {
+        "class": "Real set functions with elementary drops in [4a,H].",
+        "query_model": "Adaptive deterministic value oracle on Finset (Fin n).",
+        "range_or_eps": "Arbitrary reals; penalized additive accuracy a r^2.",
+        "queries": "1+|R minus P| and 1+|P| for the two toggle scans, respectively.",
+        "extra_time": "Linear in the free dimension for the scans in the arithmetic model.",
+        "randomness": "None.",
+        "regime": "Finite ground set, a>0, H>=0, r>0.",
+        "hypotheses": "An approximate minimizer of the penalized set function, as proved in the main analysis."
+      }
+    }
+  ]
+}

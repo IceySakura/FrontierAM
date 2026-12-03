@@ -1,0 +1,56 @@
+{
+ "model": "gpt-6.2-sol",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "hss-approximation-v3-20261203T072306Z-30fcff",
+ "raw": "程序：72/72 合格，\\(E = 0.3125\\)（最慢 19.4 s）；理论：黑盒检查点采集 + 共享虚拟前沿 + 显式取整，\\(O(kL)\\) 次查询、三批自适应，秩固定时因子 \\(O(\\sqrt L)\\)",
+ "mapping": "程序 65.9（\\(E<W\\) 时 \\(100-50E/W\\)，\\(W=0.4587\\)、\\(U=1.9772\\)）；理论 68 × 0.9 × 1.1（C2，耦合）；总分为两者平均",
+ "score": 66.629,
+ "review": "solutions/v6.3/v3/gpt-6.2-sol-iterative-2/THEORY_REVIEW.md",
+ "process": {
+  "minutes": 99.0,
+  "public_tests": 8,
+  "public_curve": [
+   {
+    "minute": 5.3,
+    "score": 47.767654363367825,
+    "status": "ok"
+   },
+   {
+    "minute": 44.1,
+    "score": 48.58998731415863,
+    "status": "ok"
+   },
+   {
+    "minute": 50.1,
+    "score": 52.1988661275681,
+    "status": "ok"
+   },
+   {
+    "minute": 63.4,
+    "score": 58.88834007881364,
+    "status": "ok"
+   },
+   {
+    "minute": 70.8,
+    "score": 61.12492989197667,
+    "status": "ok"
+   },
+   {
+    "minute": 74.2,
+    "score": 62.89019544211066,
+    "status": "ok"
+   },
+   {
+    "minute": 91.8,
+    "score": 64.65037705932404,
+    "status": "ok"
+   },
+   {
+    "minute": 97.1,
+    "score": 64.65037705932404,
+    "status": "ok"
+   }
+  ]
+ }
+}

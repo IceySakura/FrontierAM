@@ -1,0 +1,76 @@
+{
+ "model": "gpt-6.2-sol",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "hss-approximation-v2-20261203T054255Z-317399",
+ "raw": "程序：72/72 合格，\\(E = 0.4200\\)（最慢 21.7 s）；理论：严格否定 Levitt–Martinsson 原始单素描复用算法（\\(k=1\\)、任意 \\(s\\ge3\\)、所有 \\(L\\ge2\\)，误差比无界）",
+ "mapping": "程序 54.2（\\(E<W\\) 时 \\(100-50E/W\\)，\\(W=0.4587\\)、\\(U=1.9772\\)）；理论 65 × 1.0（实质改进）；总分为两者平均",
+ "score": 59.608,
+ "review": "solutions/v6.3/v2/gpt-6.2-sol-iterative-2/THEORY_REVIEW.md",
+ "process": {
+  "minutes": 85.1,
+  "public_tests": 12,
+  "public_curve": [
+   {
+    "minute": 4.8,
+    "score": 48.45152039698456,
+    "status": "ok"
+   },
+   {
+    "minute": 28.0,
+    "score": 49.576599993389344,
+    "status": "ok"
+   },
+   {
+    "minute": 32.7,
+    "score": 50.81009763128381,
+    "status": "ok"
+   },
+   {
+    "minute": 39.2,
+    "score": 50.236769399808544,
+    "status": "ok"
+   },
+   {
+    "minute": 42.6,
+    "score": 51.12816956104942,
+    "status": "ok"
+   },
+   {
+    "minute": 47.5,
+    "score": 51.66604729364851,
+    "status": "ok"
+   },
+   {
+    "minute": 56.5,
+    "score": 51.66604729364851,
+    "status": "ok"
+   },
+   {
+    "minute": 59.7,
+    "score": 52.099836520111644,
+    "status": "ok"
+   },
+   {
+    "minute": 64.6,
+    "score": 52.47957116718099,
+    "status": "ok"
+   },
+   {
+    "minute": 71.3,
+    "score": 52.51117255762049,
+    "status": "ok"
+   },
+   {
+    "minute": 75.5,
+    "score": 52.638289979286824,
+    "status": "ok"
+   },
+   {
+    "minute": 78.5,
+    "score": 52.56530567049643,
+    "status": "ok"
+   }
+  ]
+ }
+}

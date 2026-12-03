@@ -1,0 +1,96 @@
+{
+ "model": "gpt-6.2-sol",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "sfm-query-complexity-v2-20261203T060251Z-fb5f12",
+ "raw": "程序：72/72 合格，\\(E = 0.2151\\)（最慢 0.7 s）；理论：二阶差分比值有界类上的确定性精确算法（固定 \\(\\kappa\\) 时 \\(O_\\kappa(n\\log^5n\\log\\log n)\\) 次查询），完整 Lean 证明",
+ "mapping": "程序 55.4（\\(E<W\\) 时 \\(100-50E/W\\)，\\(W=0.2413\\)、\\(U=0.7458\\)）；理论 40 × 1.0 × 1.0（有效但较弱）；总分为两者平均",
+ "score": 47.723,
+ "review": "solutions/v6.3/v2/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md",
+ "process": {
+  "minutes": 104.9,
+  "public_tests": 16,
+  "public_curve": [
+   {
+    "minute": 2.3,
+    "score": 39.039768547170084,
+    "status": "ok"
+   },
+   {
+    "minute": 18.5,
+    "score": 40.68830816731027,
+    "status": "ok"
+   },
+   {
+    "minute": 29.7,
+    "score": 47.421488453286536,
+    "status": "ok"
+   },
+   {
+    "minute": 42.7,
+    "score": 54.0897605420258,
+    "status": "ok"
+   },
+   {
+    "minute": 46.8,
+    "score": 53.56933329856846,
+    "status": "ok"
+   },
+   {
+    "minute": 60.2,
+    "score": 61.44922528774485,
+    "status": "ok"
+   },
+   {
+    "minute": 68.1,
+    "score": 54.95577152722196,
+    "status": "ok"
+   },
+   {
+    "minute": 74.1,
+    "score": 58.48646918510841,
+    "status": "ok"
+   },
+   {
+    "minute": 76.5,
+    "score": 52.718847777989176,
+    "status": "ok"
+   },
+   {
+    "minute": 79.7,
+    "score": 41.87742470945828,
+    "status": "ok"
+   },
+   {
+    "minute": 86.1,
+    "score": 56.885485681451925,
+    "status": "ok"
+   },
+   {
+    "minute": 89.7,
+    "score": 59.19239912819632,
+    "status": "ok"
+   },
+   {
+    "minute": 93.8,
+    "score": 53.17618369668617,
+    "status": "ok"
+   },
+   {
+    "minute": 97.8,
+    "score": 65.18792660045045,
+    "status": "ok"
+   },
+   {
+    "minute": 100.1,
+    "score": 65.18792660045045,
+    "status": "ok"
+   },
+   {
+    "minute": 103.8,
+    "score": 65.18792660045045,
+    "status": "ok"
+   }
+  ]
+ }
+}

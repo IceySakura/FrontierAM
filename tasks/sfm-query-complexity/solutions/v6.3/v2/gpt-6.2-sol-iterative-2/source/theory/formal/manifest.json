@@ -1,0 +1,52 @@
+{
+  "results": [
+    {
+      "id": "HMA",
+      "claim": "THEORY.md, Theorem HMA: half-max anchor recovery and exact optimization for submodular functions with hidden cohesive blocks; n + k(n-1) + 2^k value queries.",
+      "lean": [
+        "SFM.anchorTree_cohesive_correct",
+        "SFM.cohesive_rounding",
+        "SFM.learnBlocks_scores_correct",
+        "SFM.anchorTree_correct",
+        "SFM.learnBlocks_correct",
+        "SFM.one_block_rounding",
+        "SFM.halfmax_recovers",
+        "SFM.pairEnergy_submodular"
+      ],
+      "status": "proved",
+      "kind": "weaker",
+      "comparison": {
+        "reference": "EN26-T1",
+        "dimensions": {
+          "A": {
+            "rating": "worse",
+            "reason": "Submodular objectives with latent pair-score separation and block cohesion, not general SFM."
+          },
+          "B": {
+            "rating": "tradeoff",
+            "reason": "Exact n + k(n-1) + 2^k upper bound with k <= floor(log2 n), compared with the general O(n^2 log n) strong-polynomial guarantee."
+          },
+          "C": {
+            "rating": "tradeoff",
+            "reason": "Strongly polynomial and deterministic in k+2 adaptive batches on the promise; the reference gives deterministic and randomized variants for the general class."
+          }
+        },
+        "human": [
+          "Ene & Nguyen, arXiv:2610.25403v2 (2026), Theorem 1",
+          "Chakrabarty, Graur, Jiang & Sidford, arXiv:2207.04342, Theorem 1.1",
+          "Axelrod, Liu & Sidford, arXiv:1909.00171, Theorem 1"
+        ]
+      },
+      "coordinates": {
+        "class": "Cohesive submodular functions with hidden row-separated pair scores, including a weighted-cut specialization.",
+        "query_model": "Exact adaptive deterministic subset-value queries.",
+        "range_or_eps": "Arbitrary reals; exact output.",
+        "queries": "n + sum_t(r_t-1) + 2^k uncached queries, at most n + k(n-1) + 2^k <= 2n + (n-1)floor(log2 n).",
+        "extra_time": "Strongly polynomial; O(n^2(k+1) + nk 2^k) operations with bit-vector sets.",
+        "randomness": "None.",
+        "regime": "All n >= 2 and any hidden k <= floor(log2 n).",
+        "hypotheses": "Row separation and block cohesion. No published results invoked in the proof."
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "results": [
+    {
+      "id": "R1",
+      "claim": "THEORY.md Section 1, equations (1)-(2): an Omega(n log log n) adaptive randomized lower bound for exact SFM, with unbounded auxiliary time.",
+      "lean": [
+        "SFM.gate_submodular",
+        "SFM.hard_normalized_submodular",
+        "SFM.hard_range",
+        "SFM.hard_minimizer_matches",
+        "SFM.decoder_correct",
+        "SFM.simulate_eval",
+        "SFM.transfer_success",
+        "SFM.transfer_bounded_success",
+        "SFM.randomized_sfm_lower_bound",
+        "SFM.randomized_bounded_sfm_lower_bound",
+        "SFM.randomized_sfm_loglog",
+        "SFM.randomized_sfm_superlinear"
+      ],
+      "status": "proved",
+      "kind": "improvement",
+      "comparison": {
+        "reference": "CGJS22-T1.1",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "General exact submodular minimization with arbitrary real values; no constraint on the output except exact optimality."},
+          "B": {"rating": "tradeoff", "reason": "Omega(n log log n) for randomized exact SFM, versus the stronger Omega(n log n) for deterministic exact SFM."},
+          "C": {"rating": "better", "reason": "Allows arbitrary adaptive randomized algorithms of pointwise success at least 2/3, with unbounded auxiliary computation."}
+        },
+        "human": [
+          "Chakrabarty, Graur, Jiang, Sidford, arXiv:2207.04342, Theorem 1.1",
+          "Ene and Nguyen, arXiv:2610.25403v2, Theorem 1",
+          "Axelrod, Liu, Sidford, arXiv:1909.00171, Theorem 1"
+        ]
+      },
+      "coordinates": {
+        "class": "general exact SFM in the ordinary unconstrained output domain",
+        "query_model": "exact adaptive set-value queries on arbitrary subsets",
+        "range_or_eps": "normalized real, witnesses in [-1/2,1/2]; integer consequence for M >= [2(n+1)]^floor(n/2)/2; no epsilon claim",
+        "queries": "3q >= (2c/3)m log_2 log_2 m - 2m/3 - 1 for m = floor(n/2) >= m0; absolute c > 0",
+        "extra_time": "unconditional information-theoretic lower bound; additionally valid in the exact real RAM",
+        "randomness": "pointwise success probability >= 2/3",
+        "regime": "all sufficiently large n with explicit finite-size transfer for either parity",
+        "hypotheses": "Afshani et al. (2013) Theorem 4, external bounded-error string-recovery consequence derived in THEORY.md Section 2"
+      }
+    }
+  ]
+}

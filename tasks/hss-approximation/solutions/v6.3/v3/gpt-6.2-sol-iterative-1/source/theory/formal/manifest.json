@@ -1,0 +1,62 @@
+{
+  "results": [
+    {
+      "id": "CodedHSS",
+      "claim": "THEORY.md, coded cut sketches theorem (1). The unconditional Gaussian moment estimates are proved in the document and are not yet formalized.",
+      "lean": "HSSApprox.coded_cut_main",
+      "status": "stated",
+      "kind": "equivalent",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "arbitrary real matrices for all positive L and k"},
+          "B": {"rating": "equal", "reason": "O(kL) columns and O(L) expected squared relative error, with larger explicit constants"},
+          "C": {"rating": "tradeoff", "reason": "one nonadaptive round at the expense of an extra L factor in work with shared QR"}
+        },
+        "human": ["Amsel et al., SIAM J. Matrix Anal. Appl. 47(2) (2026), Theorem 13"]
+      },
+      "coordinates": {
+        "class": "real dyadic HSS(L,k) output, general real N by N input",
+        "query_model": "matvec and transpose matvec, one nonadaptive round",
+        "arithmetic": "exact real arithmetic with Gaussian sampling and SVD",
+        "queries": "258 k L + 4 k + 2, at most 264 k L",
+        "error_factor": "3 (2 + 48*32^4) L for expected squared Frobenius error",
+        "extra_ops": "O(N k^2 (L+2)^2) with shared QR, O(N k^2 (L+2)^3) with separate SVD fits",
+        "regime": "all integers L,k >= 1, N = 2^(L+1) k",
+        "hypotheses": "StageLocal specifies no use of other draws for a local decision; integrability is proved by the analytic estimates in THEORY.md"
+      }
+    },
+    {
+      "id": "CodedAlgebra",
+      "claim": "Exact cancellation (2), the deterministic part of (3), rank legality, nested loss identity (7), and expectation aggregation given the two Gaussian estimates.",
+      "lean": [
+        "HSSApprox.coded_nullification",
+        "HSSApprox.telescoping_membership",
+        "HSSApprox.nested_loss_accounting",
+        "HSSApprox.cut_projection_comparison",
+        "HSSApprox.coded_cut_aggregation"
+      ],
+      "status": "proved",
+      "kind": "lemma",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "same real matrix domain and cut-rank definition"},
+          "B": {"rating": "tradeoff", "reason": "supports the equivalent guarantee with explicit Gaussian moment premises"},
+          "C": {"rating": "tradeoff", "reason": "algebra uses the nonadaptive coded products and independent linear fit"}
+        },
+        "human": ["Amsel et al., SIAM J. Matrix Anal. Appl. 47(2) (2026), Theorem 13"]
+      },
+      "coordinates": {
+        "class": "dyadic HSS(L,k), Frobenius squared norm",
+        "query_model": "Gaussian block-coded products and a terminal product",
+        "arithmetic": "exact real matrix operations",
+        "queries": "258 k L + 4 k + 2",
+        "error_factor": "3 (2 + 48*32^4) L conditional on the explicitly stated moments in the assembly lemma",
+        "extra_ops": "same algorithm as CodedHSS",
+        "regime": "all positive L and k for the main estimate",
+        "hypotheses": "TrialIntegrable, CutMoments and FitMoments are explicit premises of coded_cut_aggregation only"
+      }
+    }
+  ]
+}

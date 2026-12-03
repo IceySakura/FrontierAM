@@ -1,0 +1,94 @@
+{
+  "results": [
+    {
+      "id": "false_far_block",
+      "claim": "THEORY.md, Theorem 1: false far block from reused samples",
+      "lean": ["HSSApprox.reuse_far_risk", "HSSApprox.depth_family"],
+      "status": "proved",
+      "kind": "improvement",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "tradeoff", "reason": "Same oracle and Frobenius loss; algorithm-specific negative result at rank one."},
+          "B": {"rating": "tradeoff", "reason": "The original reuse algorithm uses 2s queries, but its expected squared approximation ratio is unbounded."},
+          "C": {"rating": "tradeoff", "reason": "One nonadaptive batch rather than depth-many adaptive rounds; no robust approximation guarantee."}
+        },
+        "human": ["Amsel et al., SIMAX 47(2) (2026), Theorem 13",
+                  "Levitt and Martinsson, SISC 46(3) (2024), Algorithm 3.1",
+                  "Amsel et al., SIMAX 47(2) (2026), Theorem 6",
+                  "Fang, Zenodo doi:10.5281/zenodo.24596345"]
+      },
+      "coordinates": {
+        "class": "Dyadic HSS on N=2^(L+1) real coordinates, rank 1; two nonzero input entries.",
+        "query_model": "One batch of s forward and s transpose Gaussian matvec queries.",
+        "arithmetic": "Exact real operations with Gaussian sampling, QR and Moore-Penrose solves.",
+        "queries": "2s for the analyzed algorithm.",
+        "error_factor": "At least 1/(2^32 s^2 eta) in expectation; at least (L+1)^2 for the displayed depth-indexed family.",
+        "extra_ops": "At most 2000 N s^2 at rank 1.",
+        "regime": "L >= 2, s >= 3, 0 < eta <= 1/128.",
+        "hypotheses": "Local measurable unit null selection; normalized col with first coordinate in the zero case."
+      }
+    },
+    {
+      "id": "matrix_comparator",
+      "claim": "The optimal squared error is eta^2 in the actual dyadic rank class.",
+      "lean": "HSSApprox.opt_input",
+      "status": "proved",
+      "kind": "lemma",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "tradeoff", "reason": "Same rank constraints, restricted to the explicit rank-one counterexample family."},
+          "B": {"rating": "tradeoff", "reason": "Exact comparison value, not an oracle upper bound."},
+          "C": {"rating": "equal", "reason": "No extra algorithm; analytical comparator lemma."}
+        },
+        "human": ["Amsel et al., SIMAX 47(2) (2026), Theorem 13"]
+      },
+      "coordinates": {
+        "class": "Real dyadic HSS(L,1) and input supported on the first pair of leaves.",
+        "query_model": "Comparator lemma; no queries.",
+        "arithmetic": "Exact real.",
+        "queries": "Not applicable.",
+        "error_factor": "Exact optimum eta^2.",
+        "extra_ops": "Not applicable.",
+        "regime": "L >= 2, 0 <= eta <= 1.",
+        "hypotheses": "None."
+      }
+    },
+    {
+      "id": "reused_packet",
+      "claim": "The local elimination identities, a quantified packet witness, and its Frobenius lift.",
+      "lean": [
+        "HSSApprox.basis_unit",
+        "HSSApprox.eliminate_null_response",
+        "HSSApprox.eliminate_zero_transpose",
+        "HSSApprox.eliminate_axial",
+        "HSSApprox.packet_discrepancy",
+        "HSSApprox.falseBlock_norm",
+        "HSSApprox.root_coeff_matches"
+      ],
+      "status": "proved",
+      "kind": "lemma",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "tradeoff", "reason": "Rank-one local sketch structure, with arbitrary orthogonal null choices."},
+          "B": {"rating": "tradeoff", "reason": "Deterministic witness orthogonal to the reused test row, not a positive approximation guarantee."},
+          "C": {"rating": "equal", "reason": "Uses the published small local elimination matrices."}
+        },
+        "human": ["Amsel et al., SIMAX 47(2) (2026), Theorem 13",
+                  "Levitt and Martinsson, SISC 46(3) (2024), Algorithm 3.1"]
+      },
+      "coordinates": {
+        "class": "Actual sketch matrices on dyadic pairs and the assembled far block.",
+        "query_model": "Identities for the same two sketches at successive levels.",
+        "arithmetic": "Exact real.",
+        "queries": "No extra matvecs after initial sketches.",
+        "error_factor": "On the good forward event the packet response has correlation at least 1/32 with a unit null direction.",
+        "extra_ops": "As in the analyzed algorithm.",
+        "regime": "Depth at least two for the assembled far block.",
+        "hypotheses": "Deterministic good forward event in packet_discrepancy; no probability premise in the lemma."
+      }
+    }
+  ]
+}
