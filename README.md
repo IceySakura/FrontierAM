@@ -82,15 +82,14 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 | GPT-6.1 Sol | 56.2 | 54.0 | 61.5 | 63.1 | 54.6（3） | 63.2（3） |
 | Claude Opus 5.5 | 43.6 | 59.7 | 60.3 | 61.1 | 50.2（4） | 61.1（4） |
 | Hunyuan 4 | 42.7 | 44.2 | 44.6 | 44.8 | 36.5（5） | 44.8（5） |
-| MiniMax M3.1 Flash | 25.7 | 31.4 | 31.3 | 31.3 | 26.1（6） | 31.3（9） |
-| GLM-5.3 | 21.4 | 34.3 | 33.2 | 33.2 | 24.3（7） | 33.2（8） |
-| GLM-5.4 | 18.0 | 27.7 | 33.4 | 33.3 | 22.6（8） | 33.3（7） |
-| Qwen3.8 Max | 0.0 | 31.1 | 34.9 | 35.0 | 19.6（9） | 35.5（6） |
-| Intern S2 | 0.0 | 2.7 | 2.7 | 4.9 | 1.9（10） | 8.6（10） |
+| MiniMax M3.1 Flash | 25.7 | 31.4 | 31.3 | 31.3 | 26.1（6） | 31.3（8） |
+| GLM-5.3 | 21.4 | 34.3 | 33.2 | 33.2 | 24.3（7） | 33.2（7） |
+| Qwen3.8 Max | 0.0 | 31.1 | 34.9 | 35.0 | 19.6（8） | 35.5（6） |
+| Intern S2 | 0.0 | 2.7 | 2.7 | 4.9 | 1.9（9） | 8.6（9） |
 
 <p><a href="dashboard/assets/scale/conic.svg"><img src="dashboard/assets/scale/conic.svg" width="49%" alt="conic test-time scale"></a><a href="dashboard/assets/scale/galaxy-gravity.svg"><img src="dashboard/assets/scale/galaxy-gravity.svg" width="49%" alt="galaxy-gravity test-time scale"></a><a href="dashboard/assets/scale/polarization-demosaicking.svg"><img src="dashboard/assets/scale/polarization-demosaicking.svg" width="49%" alt="polarization-demosaicking test-time scale"></a><a href="dashboard/assets/scale/trajectory-covariance.svg"><img src="dashboard/assets/scale/trajectory-covariance.svg" width="49%" alt="trajectory-covariance test-time scale"></a><a href="dashboard/assets/scale/species-tree.svg"><img src="dashboard/assets/scale/species-tree.svg" width="49%" alt="species-tree test-time scale"></a><a href="dashboard/assets/scale/ihvp-sequence.svg"><img src="dashboard/assets/scale/ihvp-sequence.svg" width="49%" alt="ihvp-sequence test-time scale"></a><a href="dashboard/assets/scale/blackbox-cubature.svg"><img src="dashboard/assets/scale/blackbox-cubature.svg" width="49%" alt="blackbox-cubature test-time scale"></a><a href="dashboard/assets/scale/continuum-estimation.svg"><img src="dashboard/assets/scale/continuum-estimation.svg" width="49%" alt="continuum-estimation test-time scale"></a><a href="dashboard/assets/scale/fluorescence-deconvolution.svg"><img src="dashboard/assets/scale/fluorescence-deconvolution.svg" width="49%" alt="fluorescence-deconvolution test-time scale"></a></p>
 
-数据更新于 2026-12-03 15:27。
+数据更新于 2026-12-03 15:57。
 <!-- board:end -->
 
 评测从接入到计分的完整流程：[评测流程](docs/BENCH_PROCESS.md)。成绩能说明什么以及需要人类关注的事项：[结果解读](results/INSIGHTS.md)。
