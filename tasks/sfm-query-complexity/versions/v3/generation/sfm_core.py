@@ -120,6 +120,32 @@ def _make_blocks(n: int, k_blocks: int) -> list[np.ndarray]:
     return [np.arange(starts[k], starts[k + 1]) for k in range(k_blocks)]
 
 
+def _dirichlet_blocks(
+    n: int,
+    k_blocks: int,
+    min_sz: int,
+    alpha: float,
+    rng: np.random.Generator,
+) -> list[np.ndarray]:
+    """Partition {0..n-1} into k_blocks contiguous blocks of heterogeneous Dirichlet sizes >= min_sz."""
+    if k_blocks * min_sz > n:
+        raise ValueError(f'cannot partition n={n} into {k_blocks} blocks of size >= {min_sz}')
+    rem = n - k_blocks * min_sz
+    if rem == 0:
+        sizes = np.full(k_blocks, min_sz, dtype=np.int64)
+    else:
+        probs = rng.dirichlet(np.full(k_blocks, alpha, dtype=np.float64))
+        raw = probs * rem
+        extra = np.floor(raw).astype(np.int64)
+        leftover = int(rem - extra.sum())
+        if leftover > 0:
+            order = np.argsort(-(raw - extra))
+            extra[order[:leftover]] += 1
+        sizes = min_sz + extra
+    starts = np.cumsum(np.concatenate([[0], sizes]))
+    return [np.arange(starts[k], starts[k + 1]) for k in range(k_blocks)]
+
+
 def _haar_orthogonal(dim: int, rng: np.random.Generator) -> np.ndarray:
     g = rng.standard_normal((dim, dim))
     q, r = np.linalg.qr(g)
@@ -208,52 +234,112 @@ class SFMOracle:
 
         if self.family == 'graph_cut':
             k_req = int(spec.get('n_blocks', 16))
-            K = 2 * (min(k_req, max(8, n // 10)) // 2)
             span = float(spec.get('scale_span', 25.0))
             frust = float(spec.get('frust_frac', 0.32))
             bridge_mult = float(spec.get('bridge_mult', 1.0))
 
-            blocks = _make_blocks(n, K)
+            # Heterogeneous block count K in [n/8, n/6] (even for polarity balance) with Dirichlet sizes >= 4
+            div = {12: 7.4, 14: 6.7, 16: 6.0}.get(k_req, 6.7)
+            K = 2 * max(10, int(round(n / div)) // 2)
+            K = min(K, 2 * ((n // 5) // 2))
+            blocks = _dirichlet_blocks(n, K, min_sz=4, alpha=1.8, rng=rng)
+            blk_order = rng.permutation(K)
+            blocks = [blocks[int(i)] for i in blk_order]
             scales = np.repeat(np.geomspace(10.0, 10.0 / span, K // 2), 2)
+
+            node_scale = np.empty(n, dtype=np.float64)
+            node_block = np.empty(n, dtype=np.int32)
+            for k, blk in enumerate(blocks):
+                node_scale[blk] = scales[k]
+                node_block[blk] = k
 
             bg_scale = 240.0 / float(n)
             W = rng.uniform(0.008, 0.024, size=(n, n)) * bg_scale
             W = 0.5 * (W + W.T)
             np.fill_diagonal(W, 0.0)
 
-            for k in range(K):
-                blk = blocks[k]
-                sub = rng.uniform(0.85, 1.55, size=(len(blk), len(blk))) * scales[k]
-                sub = 0.5 * (sub + sub.T)
+            # Sparse geometric + Erdos-Renyi intra-block graphs (density ~0.35-0.55) with heavy-tailed weights
+            sigma_w = 0.85
+            for k, blk in enumerate(blocks):
+                m = len(blk)
+                sk = scales[k]
+                z = np.sort(rng.uniform(0.0, 1.0, size=m))
+                dist = np.abs(z[:, None] - z[None, :])
+                geom_mask = dist <= 0.34
+                for idx in range(m - 1):
+                    geom_mask[idx, idx + 1] = True
+                    geom_mask[idx + 1, idx] = True
+                er_mask = rng.random((m, m)) < 0.16
+                er_mask = np.triu(er_mask, 1)
+                er_mask = er_mask | er_mask.T
+                adj = geom_mask | er_mask
+                np.fill_diagonal(adj, False)
+
+                raw_w = np.clip(rng.lognormal(0.0, sigma_w, size=(m, m)), 0.20, 5.2)
+                raw_w = 0.5 * (raw_w + raw_w.T)
+                prox = np.exp(-1.5 * dist)
+                norm_sz = math.sqrt(7.0 / float(m))
+                sub = np.where(adj, raw_w * prox * sk * 1.40 * norm_sz, 0.0)
                 np.fill_diagonal(sub, 0.0)
                 W[np.ix_(blk, blk)] += sub
 
-            for k in range(0, K - 1, 2):
-                b1, b2 = blocks[k], blocks[k + 1]
-                sc = math.sqrt(scales[k] * scales[k + 1]) * bridge_mult
-                link = rng.uniform(0.045, 0.105, size=(len(b1), len(b2))) * sc
-                W[np.ix_(b1, b2)] += link
-                W[np.ix_(b2, b1)] += link.T
+            # Random sparse long-range inter-block bridges with heavy-tailed lognormal weights
+            bm_eff = math.sqrt(bridge_mult)
+            for k in range(K):
+                b1 = blocks[k]
+                others = [j for j in range(K) if j != k]
+                scale_dist = np.abs(np.log(scales[others] / scales[k]))
+                probs = np.exp(-0.75 * scale_dist) + 0.18
+                probs /= probs.sum()
+                partners = rng.choice(others, size=min(5, len(others)), replace=False, p=probs)
+                for kp in partners:
+                    b2 = blocks[int(kp)]
+                    sc_pair = math.sqrt(scales[k] * scales[int(kp)]) * bm_eff * 0.20
+                    mask = rng.random((len(b1), len(b2))) < 0.15
+                    if not np.any(mask):
+                        mask[int(rng.integers(0, len(b1))), int(rng.integers(0, len(b2)))] = True
+                    lw = np.clip(rng.lognormal(0.0, sigma_w, size=(len(b1), len(b2))), 0.20, 5.2)
+                    link = np.where(mask, lw * sc_pair, 0.0)
+                    W[np.ix_(b1, b2)] += link
+                    W[np.ix_(b2, b1)] += link.T
+
+            # Global sparse heavy-tailed long-range edges across distinct blocks
+            n_long = int(round(2.0 * n))
+            for _ in range(n_long):
+                u = int(rng.integers(0, n))
+                v = int(rng.integers(0, n))
+                if node_block[u] == node_block[v]:
+                    continue
+                sc_uv = math.sqrt(node_scale[u] * node_scale[v]) * bm_eff * 0.16
+                w_uv = float(np.clip(rng.lognormal(0.0, sigma_w), 0.22, 5.2)) * sc_uv
+                W[u, v] += w_uv
+                W[v, u] += w_uv
 
             W = np.round(W, 4)
             deg = W.sum(axis=1)
 
+            # Correlated-subblock modular frustration along latent z so the min-cut slices through blocks
             raw_theta = np.empty(n, dtype=np.float64)
-            for k in range(K):
-                blk = blocks[k]
+            for k, blk in enumerate(blocks):
                 m = len(blk)
-                n_fr = max(2, int(round(frust * m)))
+                n_fr = max(1, min(m - 1, int(round(frust * m))))
+                n_contig = max(1, int(round(0.85 * n_fr)))
+                start_c = 0 if rng.random() < 0.5 else (m - n_contig)
+                fr_idx = list(range(start_c, start_c + n_contig))
+                rem_need = n_fr - n_contig
+                if rem_need > 0:
+                    avail = [idx for idx in range(m) if idx not in fr_idx]
+                    fr_idx.extend(rng.choice(avail, size=min(rem_need, len(avail)), replace=False).tolist())
+                fr = np.array(fr_idx, dtype=np.int64)
                 if k % 2 == 0:
-                    th = rng.uniform(0.64, 0.78, size=m)
-                    fr = rng.choice(m, size=n_fr, replace=False)
-                    th[fr] = rng.uniform(0.22, 0.36, size=n_fr)
+                    th = rng.uniform(0.675, 0.815, size=m)
+                    th[fr] = rng.uniform(0.185, 0.325, size=len(fr))
                 else:
-                    th = rng.uniform(0.22, 0.36, size=m)
-                    fr = rng.choice(m, size=n_fr, replace=False)
-                    th[fr] = rng.uniform(0.64, 0.78, size=n_fr)
+                    th = rng.uniform(0.185, 0.325, size=m)
+                    th[fr] = rng.uniform(0.675, 0.815, size=len(fr))
                 raw_theta[blk] = th
 
-            a = calibrate_critical_modular(deg, -deg, 0.0, raw_theta, lo=0.10, hi=0.90, round_decimals=4)
+            a = calibrate_critical_modular(deg, -deg, 0.0, raw_theta, lo=0.08, hi=0.92, round_decimals=4)
             perm = rng.permutation(n)
             self.W = np.ascontiguousarray(W[np.ix_(perm, perm)], dtype=np.float64)
             self.deg = self.W.sum(axis=1)
@@ -554,53 +640,153 @@ class SFMOracle:
 
         elif self.family == 'cgjs_layered':
             l_req = int(spec.get('n_layers', 12))
-            L = min(l_req, max(8, n // 12))
             span = float(spec.get('scale_span', 22.0))
             gate_mult = float(spec.get('gate_mult', 1.0))
             frust = float(spec.get('frust_frac', 0.30))
 
-            layers = _make_blocks(n, L)
+            # More layers with heterogeneous Dirichlet sizes and geometric scale decay
+            div = {10: 11.5, 12: 10.2, 14: 9.2}.get(l_req, 10.2)
+            L = max(14, min(n // 6, int(round(n / div))))
+            layers = _dirichlet_blocks(n, L, min_sz=6, alpha=2.0, rng=rng)
             scales = np.geomspace(10.0, 10.0 / span, L)
-            targets, non_targets = [], []
-            for l in range(L):
-                frac_l = float(rng.uniform(0.42, 0.56))
-                k_t = max(4, min(len(layers[l]) - 4, int(round(frac_l * len(layers[l])))))
-                targets.append(layers[l][:k_t])
-                non_targets.append(layers[l][k_t:])
 
+            targets, non_targets = [], []
+            node_scale = np.empty(n, dtype=np.float64)
+            for l in range(L):
+                lay = layers[l]
+                node_scale[lay] = scales[l]
+                frac_l = float(rng.uniform(0.42, 0.58))
+                k_t = max(2, min(len(lay) - 2, int(round(frac_l * len(lay)))))
+                perm_l = rng.permutation(lay)
+                targets.append(np.sort(perm_l[:k_t]))
+                non_targets.append(np.sort(perm_l[k_t:]))
+
+            # Independent cohesion partition across 3 broad scale bands, decoupled from target membership
+            band_edges = np.linspace(0, L, 4, dtype=int)
+            coh_groups = []
+            coh_band_slices = []
+            for b in range(3):
+                g_start = len(coh_groups)
+                band_nodes = np.concatenate(layers[band_edges[b]:band_edges[b + 1]])
+                nb = len(band_nodes)
+                gb = max(4, min(nb // 4, int(round(nb / 7.5))))
+                shuf = rng.permutation(band_nodes)
+                for g in _dirichlet_blocks(nb, gb, min_sz=4, alpha=1.8, rng=rng):
+                    coh_groups.append(np.sort(shuf[g]))
+                coh_band_slices.append((g_start, len(coh_groups)))
+            G = len(coh_groups)
+            node_coh = np.empty(n, dtype=np.int32)
+            for g_idx, grp in enumerate(coh_groups):
+                node_coh[grp] = g_idx
+
+            sigma_w = 0.65
+            gm_eff = math.sqrt(gate_mult)
             W_terms, gammas_t, betas_t = [], [], []
             D_dir = np.zeros((n, n), dtype=np.float64)
+
+            # 1. Layer-local overlapping concave saturation terms (sharp on partial targets + weak decoy on non-targets)
             for l in range(L):
-                sc = scales[l]
+                sc_l = scales[l]
                 tl, ntl = targets[l], non_targets[l]
-                w_r = np.zeros(n, dtype=np.float64)
-                w_r[tl] = rng.uniform(1.2, 2.0, size=len(tl))
-                W_terms.append(w_r); gammas_t.append(0.20); betas_t.append(3.8 * sc)
+                for _ in range(2):
+                    w_r = np.zeros(n, dtype=np.float64)
+                    k_sub = max(2, int(round(rng.uniform(0.65, 0.92) * len(tl))))
+                    sub_t = rng.choice(tl, size=k_sub, replace=False)
+                    w_r[sub_t] = np.clip(rng.lognormal(0.5, 0.45, size=len(sub_t)), 0.8, 4.2)
+                    n_dist = min(len(ntl), int(rng.integers(1, max(2, min(3, len(ntl) + 1)))))
+                    dist_nt = rng.choice(ntl, size=n_dist, replace=False)
+                    w_r[dist_nt] = np.clip(rng.lognormal(-0.5, 0.35, size=n_dist), 0.15, 1.0)
+                    W_terms.append(w_r)
+                    gammas_t.append(float(rng.uniform(0.14, 0.22)))
+                    betas_t.append(float(22.0 * sc_l * rng.uniform(0.8, 1.25)))
 
                 w_nr = np.zeros(n, dtype=np.float64)
-                w_nr[ntl] = rng.uniform(1.0, 1.8, size=len(ntl))
-                W_terms.append(w_nr); gammas_t.append(0.62); betas_t.append(2.2 * sc)
+                w_nr[ntl] = np.clip(rng.lognormal(0.3, 0.4, size=len(ntl)), 0.5, 3.0)
+                n_ov = min(len(tl), max(1, len(tl) // 4))
+                ov_t = rng.choice(tl, size=n_ov, replace=False)
+                w_nr[ov_t] = np.clip(rng.lognormal(-0.6, 0.35, size=n_ov), 0.15, 0.9)
+                W_terms.append(w_nr)
+                gammas_t.append(float(rng.uniform(0.75, 0.86)))
+                betas_t.append(float(5.5 * sc_l * rng.uniform(0.8, 1.25)))
 
-                # Scale-invariant intra-layer cohesion (normalized by block size so n in 160..384 behaves uniformly)
-                sub_r = rng.uniform(0.45, 0.90, size=(len(tl), len(tl))) * sc * (10.0 / len(tl))
-                np.fill_diagonal(sub_r, 0.0)
-                D_dir[np.ix_(tl, tl)] += sub_r
+            # 2. Decoupled cohesion groups: sparse asymmetric directed cohesion + sharp concave saturation
+            for grp in coh_groups:
+                mg = len(grp)
+                g_scales = node_scale[grp]
+                adj = rng.random((mg, mg)) < 0.42
+                np.fill_diagonal(adj, False)
+                for idx in range(mg):
+                    adj[idx, (idx + 1) % mg] = True
+                lw = np.clip(rng.lognormal(0.0, sigma_w, size=(mg, mg)), 0.32, 3.0)
+                sc_mat = np.sqrt(g_scales[:, None] * g_scales[None, :])
+                norm_g = 6.0 / max(4.0, float(mg))
+                sub_d = np.where(adj, lw * sc_mat * 0.36 * norm_g, 0.0)
+                np.fill_diagonal(sub_d, 0.0)
+                D_dir[np.ix_(grp, grp)] += sub_d
 
-                sub_nr = rng.uniform(0.40, 0.85, size=(len(ntl), len(ntl))) * sc * (10.0 / len(ntl))
-                np.fill_diagonal(sub_nr, 0.0)
-                D_dir[np.ix_(ntl, ntl)] += sub_nr
+                w_c = np.zeros(n, dtype=np.float64)
+                mean_sc = float(np.exp(np.mean(np.log(g_scales))))
+                w_c[grp] = np.clip(rng.lognormal(0.4, 0.45, size=mg), 0.6, 3.8) * (g_scales / mean_sc) ** 0.5
+                W_terms.append(w_c)
+                gammas_t.append(float(rng.uniform(0.18, 0.30)))
+                betas_t.append(float(11.0 * mean_sc * rng.uniform(0.8, 1.25)))
 
-                if l + 1 < L:
-                    t_next, nt_next = targets[l + 1], non_targets[l + 1]
-                    D_dir[np.ix_(t_next, tl)] += (
-                        rng.uniform(0.55, 1.05, size=(len(t_next), len(tl))) * scales[l + 1] * gate_mult * (10.0 / len(tl))
-                    )
-                    D_dir[np.ix_(ntl, nt_next)] += (
-                        rng.uniform(0.50, 0.95, size=(len(ntl), len(nt_next))) * scales[l + 1] * gate_mult * (10.0 / len(nt_next))
-                    )
-                    D_dir[np.ix_(tl, ntl)] += (
-                        rng.uniform(0.04, 0.10, size=(len(tl), len(ntl))) * sc * (10.0 / len(ntl))
-                    )
+            # 3. Randomized sparse heavy-tailed asymmetric inter-layer directed gates (with mild reverse feedback)
+            for l in range(L - 1):
+                tl, ntl = targets[l], non_targets[l]
+                t_next, nt_next = targets[l + 1], non_targets[l + 1]
+                sc_next = scales[l + 1]
+
+                for u in t_next:
+                    deg_g = min(len(tl), int(rng.integers(2, 5)))
+                    preds = rng.choice(tl, size=deg_g, replace=False)
+                    lw = np.clip(rng.lognormal(0.0, sigma_w, size=deg_g), 0.32, 3.0)
+                    D_dir[u, preds] += lw * sc_next * gm_eff * 1.50 * (3.0 / deg_g)
+                    lw_b = np.clip(rng.lognormal(0.0, sigma_w, size=deg_g), 0.32, 3.0)
+                    D_dir[preds, u] += lw_b * sc_next * gm_eff * 0.55 * (3.0 / deg_g)
+
+                    if l >= 1 and rng.random() < 0.55:
+                        tl_prev = targets[l - 1]
+                        deg_s = min(len(tl_prev), int(rng.integers(1, 3)))
+                        spreds = rng.choice(tl_prev, size=deg_s, replace=False)
+                        lw_s = np.clip(rng.lognormal(0.0, sigma_w, size=deg_s), 0.32, 2.8)
+                        D_dir[u, spreds] += lw_s * sc_next * gm_eff * 0.50 * (2.0 / deg_s)
+
+                    if rng.random() < 0.35:
+                        v_d = int(rng.choice(ntl))
+                        lw_d = float(np.clip(rng.lognormal(0.0, sigma_w), 0.32, 2.6))
+                        D_dir[u, v_d] += lw_d * sc_next * gm_eff * 0.14
+
+                for v in ntl:
+                    deg_g = min(len(nt_next), int(rng.integers(2, 5)))
+                    succs = rng.choice(nt_next, size=deg_g, replace=False)
+                    lw = np.clip(rng.lognormal(0.0, sigma_w, size=deg_g), 0.32, 3.0)
+                    D_dir[v, succs] += lw * sc_next * gm_eff * 1.50 * (3.0 / deg_g)
+                    lw_b = np.clip(rng.lognormal(0.0, sigma_w, size=deg_g), 0.32, 3.0)
+                    D_dir[succs, v] += lw_b * sc_next * gm_eff * 0.55 * (3.0 / deg_g)
+
+                    if l + 2 < L and rng.random() < 0.55:
+                        nt_skip = non_targets[l + 2]
+                        deg_s = min(len(nt_skip), int(rng.integers(1, 3)))
+                        ssuccs = rng.choice(nt_skip, size=deg_s, replace=False)
+                        lw_s = np.clip(rng.lognormal(0.0, sigma_w, size=deg_s), 0.32, 2.8)
+                        D_dir[v, ssuccs] += lw_s * scales[l + 2] * gm_eff * 0.50 * (2.0 / deg_s)
+
+                    if rng.random() < 0.35:
+                        u_d = int(rng.choice(t_next))
+                        lw_d = float(np.clip(rng.lognormal(0.0, sigma_w), 0.32, 2.6))
+                        D_dir[v, u_d] += lw_d * sc_next * gm_eff * 0.14
+
+                w_gc = np.zeros(n, dtype=np.float64)
+                k1 = max(1, min(len(tl), int(round(0.65 * len(tl)))))
+                k2 = max(1, min(len(t_next), int(round(0.65 * len(t_next)))))
+                p1 = rng.choice(tl, size=k1, replace=False)
+                p2 = rng.choice(t_next, size=k2, replace=False)
+                w_gc[p1] = np.clip(rng.lognormal(0.45, 0.4, size=k1), 0.7, 3.8)
+                w_gc[p2] = np.clip(rng.lognormal(0.45, 0.4, size=k2), 0.7, 3.8)
+                W_terms.append(w_gc)
+                gammas_t.append(float(rng.uniform(0.14, 0.22)))
+                betas_t.append(float(11.0 * sc_next * gm_eff))
 
             bg = rng.uniform(0.008, 0.024, size=(n, n)) * (240.0 / float(n))
             np.fill_diagonal(bg, 0.0)
@@ -623,20 +809,25 @@ class SFMOracle:
                     bet_arr * (np.power(1.0 + tot_w, gam_arr) - np.power(1.0 + tot_w - wi, gam_arr))
                 ))
 
+            coh_bias = rng.uniform(-0.10, 0.10, size=G)
+            for g_start, g_end in coh_band_slices:
+                coh_bias[g_start:g_end] -= float(np.mean(coh_bias[g_start:g_end]))
             raw_theta = np.empty(n, dtype=np.float64)
             for l in range(L):
                 tl, ntl = targets[l], non_targets[l]
-                n_fr_t = max(2, min(len(tl) - 1, int(round(frust * len(tl)))))
-                th_t = rng.uniform(0.58, 0.74, size=len(tl))
-                fr_t = rng.choice(len(tl), size=n_fr_t, replace=False)
-                th_t[fr_t] = rng.uniform(0.24, 0.36, size=n_fr_t)
-                raw_theta[tl] = th_t
+                n_fr_t = max(1, min(len(tl) - 1, int(round(frust * len(tl)))))
+                th_t = rng.uniform(0.64, 0.78, size=len(tl)) + coh_bias[node_coh[tl]]
+                fr_scores_t = -coh_bias[node_coh[tl]] + rng.normal(0.0, 0.05, size=len(tl))
+                fr_t = np.argsort(-fr_scores_t)[:n_fr_t]
+                th_t[fr_t] = rng.uniform(0.20, 0.32, size=n_fr_t)
+                raw_theta[tl] = np.clip(th_t, 0.08, 0.92)
 
-                n_fr_nt = max(2, min(len(ntl) - 1, int(round(frust * len(ntl)))))
-                th_nt = rng.uniform(0.26, 0.40, size=len(ntl))
-                fr_nt = rng.choice(len(ntl), size=n_fr_nt, replace=False)
-                th_nt[fr_nt] = rng.uniform(0.62, 0.76, size=n_fr_nt)
-                raw_theta[ntl] = th_nt
+                n_fr_nt = max(1, min(len(ntl) - 1, int(round(frust * len(ntl)))))
+                th_nt = rng.uniform(0.20, 0.34, size=len(ntl)) + coh_bias[node_coh[ntl]]
+                fr_scores_nt = coh_bias[node_coh[ntl]] + rng.normal(0.0, 0.05, size=len(ntl))
+                fr_nt = np.argsort(-fr_scores_nt)[:n_fr_nt]
+                th_nt[fr_nt] = rng.uniform(0.60, 0.74, size=n_fr_nt)
+                raw_theta[ntl] = np.clip(th_nt, 0.08, 0.92)
 
             a = calibrate_critical_modular(add_marg, rem_marg, f0_all, raw_theta, lo=0.08, hi=0.92)
             perm = rng.permutation(n)
@@ -1104,7 +1295,7 @@ def certify_instance(oracle: SFMOracle) -> dict:
             return b, best_v, best_m
 
         f_star, s_star, dual_gap, mnp_iters = _fujishige_wolfe_mnp_certify(
-            oracle, fast_cgjs_greedy, max_iters=3000, tol=1e-8, seed=oracle.seed + 41
+            oracle, fast_cgjs_greedy, max_iters=5000, tol=1e-8, seed=oracle.seed + 41
         )
     else:
         raise ValueError(oracle.family)
