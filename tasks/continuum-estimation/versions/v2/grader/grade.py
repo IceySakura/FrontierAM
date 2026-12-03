@@ -97,9 +97,9 @@ def run_case(case: Path, source: Path, limit: float) -> dict:
         pass
     row['wall_s'] = round(time.monotonic() - start, 3)
     if code is None:
-        return {**row, 'status': 'timeout', 'reason': f'wall limit {limit:g} s'}
+        return {**row, 'status': 'timeout', 'reason': f'timeout: wall limit {limit:g} s'}
     if code != 0:
-        return {**row, 'status': 'crash', 'reason': f'exit {code}: {err.decode(errors="replace").strip()[-200:]}'}
+        return {**row, 'status': 'crash', 'reason': f'nonzero exit {code}: {err.decode(errors="replace").strip()[-200:]}'}
     try:
         estimate = read_estimate(result / 'output.json')
     except Exception as error:  # noqa: BLE001 - every unreadable output is an invalid output
@@ -128,12 +128,15 @@ def main():
             rows.append(run_case(case, args.submission, args.case_limit))
         failed = [r for r in rows if r['status'] != 'ok']
         raw = 12.0 + sum(math.log10(r['loss']) for r in rows if r['loss'] is not None) / len(rows) if rows else None
-        summary = {'status': 'submission_failure' if failed else 'ok', 'scope': args.scope, 'cases': len(rows),
+        summary = {'status': 'submission_failure' if failed else 'ok', 'scope': args.scope,
+                   'partition': 'feedback' if args.scope == 'public-feedback' else 'scored', 'cases': len(rows),
                    'failures': len(failed), 'raw_error': None if failed else raw,
                    'mean_loss': None if failed else sum(r['loss'] for r in rows) / len(rows),
                    'max_wall_s': max((r['wall_s'] for r in rows), default=None),
                    'reason': f'{len(failed)} of {len(rows)} cases failed; first {failed[0]["case"]}: '
-                             f'{failed[0]["status"]} {failed[0]["reason"]}' if failed else None}
+                             f'{failed[0]["status"]} {failed[0]["reason"]}' if failed else None,
+                   'per_case': [{'case_id': r['case'], 'status': r['status'], 'loss': r['loss'], 'reason': r['reason'],
+                                 'elapsed_seconds': r['wall_s']} for r in rows]}
     with (args.out / 'per_case.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=['case', 'status', 'estimate', 'loss', 'wall_s', 'reason'])
         writer.writeheader()

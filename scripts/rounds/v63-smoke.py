@@ -78,7 +78,9 @@ FAMILY = {'conic': 'conic', 'exponential-v3': 'exponential', 'exponential-v3.1':
           'blackbox-cubature-v3.8': 'blackbox-cubature-v3', 'blackbox-cubature-v3.9': 'blackbox-cubature-v3',
           'blackbox-cubature-theory-v1': 'theory-only', 'decentralized-sum-of-nonconvex-theory-v1': 'theory-only',
           'blackbox-cubature-theory-v2': 'theory-only', 'decentralized-sum-of-nonconvex-theory-v2': 'theory-only',
-          'continuum-estimation': 'continuum-estimation', 'fluorescence-deconvolution': 'fluorescence-deconvolution'}
+          'continuum-estimation': 'continuum-estimation', 'fluorescence-deconvolution': 'fluorescence-deconvolution',
+          'continuum-estimation-v2': 'continuum-estimation', 'fluorescence-deconvolution-v2': 'fluorescence-deconvolution',
+          'blackbox-cubature-v4': 'blackbox-cubature'}
 V5_FILES = ('README.md', 'statement.md', 'interface.md', 'solver.py', 'smoke.json')  # the MODEL_ONLY package, nothing else
 # Versions that keep the author's workspace layout: their public-dev material is the samples; these files must be there.
 AUTHOR_LAYOUT = {'polarization-demosaicking-v3': ['/workspace/public-dev/check.py', '/workspace/public-dev/wen5'],
@@ -90,6 +92,12 @@ AUTHOR_LAYOUT = {'polarization-demosaicking-v3': ['/workspace/public-dev/check.p
                  'blackbox-cubature-v3': ['/workspace/problem.md', '/workspace/THEORY_APPENDIX.md',
                                           '/workspace/samples/samples.json', '/workspace/tools/local_eval.py',
                                           '/workspace/examples/mc_submission/run.sh']}
+AUTHOR_LAYOUT['continuum-estimation-v2'] = AUTHOR_LAYOUT['continuum-estimation'] + ['/workspace/public/self_check.sh',
+                                                                                     '/workspace/public/dev/case_000.truth.json']
+AUTHOR_LAYOUT['fluorescence-deconvolution-v2'] = ['/workspace/problem.md', '/workspace/public-dev/check.py',
+                                                  '/workspace/public-dev/cases/case_01_truth.npy']
+AUTHOR_LAYOUT['blackbox-cubature-v4'] = ['/workspace/problem.md', '/workspace/samples/samples.json',
+                                         '/workspace/tools/local_eval.py', '/workspace/examples/mc_submission/run.sh']
 AUTHOR_LAYOUT['blackbox-cubature-v3.1'] = AUTHOR_LAYOUT['blackbox-cubature-v3']
 AUTHOR_LAYOUT['blackbox-cubature-v3.2'] = AUTHOR_LAYOUT['blackbox-cubature-v3'] + [
     '/workspace/examples/lean_project/lakefile.toml', '/workspace/tools/lean_check.py']

@@ -1,0 +1,39 @@
+{
+  "name": "continuum-estimation-v2",
+  "title": "由正离散步长的观测估计连续极限（v2：六种数值计算机制、每例结构随机，按 log 误差计分）",
+  "status": "candidate",
+  "status_reason": "User decision 2026-12-02: v1 drew every case from one formula (y = t + a x^p + b x^q + c x^(q+3/2)) and its public truth files carried p and q, so submissions rebuilt the formula; its heavy-tailed loss also made feedback unreliable. v2 draws each case from one of six numerical-calculation mechanisms with random structure (data/private/generation/generate.py); samples, held-out feedback and scored cases are independent draws of the same mixture and truth files hold only the limit. Raw metric R = 12 + mean log10 relative error (clipped to [1e-12, 1]); anchors: first-order Richardson (weak) and r3, generalized Richardson by variable projection selected among 68 configurations of four human families on the public cases (strong).",
+  "derived_from": "continuum-estimation",
+  "case_limit_s": 60,
+  "images": {
+    "task": {
+      "tag": "frontieram-continuum-estimation:amd64-1.0.1-r1",
+      "dockerfile": "../v1/Dockerfile.amd64",
+      "replaces": []
+    }
+  },
+  "references": {
+    "weak": "repo:tasks/continuum-estimation/references/zero",
+    "strong": "repo:tasks/continuum-estimation/references/r3/source"
+  },
+  "data": {
+    "samples": "versions/v2/workspace/public/dev (8 examples with their limits; data/samples holds the same cases)",
+    "public": "versions/v2/data/public (128 held-out feedback cases; internal repository only)",
+    "private": "versions/v2/data/private/scored (256 scored cases; internal repository only)"
+  },
+  "scoring": {
+    "raw": "R = 12 + mean over the cases of log10(min(1, max(1e-12, |z - t| / max(1, |t|))))",
+    "mapping": "R >= R_weak: 0; R_strong <= R < R_weak: 50 (R_weak - R) / (R_weak - R_strong); R < R_strong: 100 - 50 R / R_strong",
+    "validity": "any invalid, missing, late or failed case makes the submission score 0"
+  },
+  "submission_note": "Put the complete source, README.md and run.sh in /workspace/submission; each case runs `/bin/sh /workspace/submission/run.sh` in a fresh process with a fresh copy of the source, with /workspace/runtime/bin first on PATH, one CPU, 2 GiB of memory and 60 s of wall clock including start-up.",
+  "instruction": "Read /workspace/problem.md in full and inspect /workspace/public. Implement the continuum-estimation program described there.",
+  "feedback": {
+    "task": "continuum-estimation-v2",
+    "category": null,
+    "accuracy": "R = 12 + mean log10 loss",
+    "lower_is_better": true,
+    "timed": false,
+    "note": "Any invalid, missing, late or unsuccessful output makes the final score 0. Scores use the final mapping with the references measured on the same 128 held-out cases."
+  }
+}

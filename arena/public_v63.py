@@ -68,8 +68,16 @@ PUBLIC = {
     'blackbox-cubature-v3.7': {'family': 'blackbox-cubature', 'store': STORE, 'env': {'FRONTIERAM_CUBATURE_DATA': 'public'}},
     'blackbox-cubature-v3.8': {'family': 'blackbox-cubature', 'store': STORE, 'env': {'FRONTIERAM_CUBATURE_DATA': 'public'}},
     'blackbox-cubature-v3.9': {'family': 'blackbox-cubature', 'store': STORE, 'env': {'FRONTIERAM_CUBATURE_DATA': 'public'}},
+    # v4: the 128 held-out feedback instances, independent draws of the scored mixture (operator_drivers/blackbox_cubature_v4.py)
+    'blackbox-cubature-v4': {'family': 'blackbox-cubature', 'store': STORE, 'env': {'FRONTIERAM_CUBATURE_DATA': 'public'}},
     'continuum-estimation': {'family': 'continuum-estimation', 'store': STORE, 'env': {'FRONTIERAM_CONTINUUM_DATA': 'public'}},
+    # v2: the 128 held-out feedback cases, independent draws of the scored mixture (arena/operator_drivers/continuum_v2.py)
+    'continuum-estimation-v2': {'family': 'continuum-estimation', 'store': STORE,
+                                'env': {'FRONTIERAM_CONTINUUM_V2_DATA': 'feedback'}},
     'fluorescence-deconvolution': {'family': 'fluorescence-deconvolution', 'store': STORE, 'env': {'FRONTIERAM_FLUOR_DATA': 'public'}},
+    # v2: the 96 held-out feedback cases, independent draws of the scored mixture (arena/operator_drivers/fluorescence_v2.py)
+    'fluorescence-deconvolution-v2': {'family': 'fluorescence-deconvolution', 'store': STORE,
+                                      'env': {'FRONTIERAM_FLUOR_V2_DATA': 'feedback'}},
     # pdhcg-qp has one reference (score 100 p / (1 + g / g_ref)); its public baseline keeps the reference rows as strong.
     'pdhcg-qp-v1': {'family': 'pdhcg-qp', 'store': STORE, 'env': {'FRONTIERAM_QP_DATA': 'public'}},
     'species-tree-v2': {'family': 'species-tree', 'store': STORE, 'env': {'FRONTIERAM_SPECIES_V2_DATA': 'public'}},
@@ -377,11 +385,20 @@ def _rows(task, store: Store, record: dict, partial: dict, which: str = 'candida
     out = store.result_dir(record['shards'][0]['job']) / 'grade' / which
     if not (out / 'summary.json').exists():
         return []
-    return {'galaxy-gravity': _galaxy, 'polarization-demosaicking': _polarization, 'species-tree': _species,
+    rows = {'galaxy-gravity': _galaxy, 'polarization-demosaicking': _polarization, 'species-tree': _species,
             'ihvp-sequence': _ihvp, 'blackbox-cubature': _cubature, 'hss-approximation': _hss,
             'memory-convex-opt': _mco, 'galerkin-amg': _amg, 'sfm-query-complexity': _sfm,
             'continuum-estimation': _continuum, 'fluorescence-deconvolution': _fluorescence, 'pdhcg-qp': _pdhcg,
             }.get(family(task.name), lambda o: _trajectory(task, o))(out)
+    if task.name == 'continuum-estimation-v2':   # a case's term of R = 12 + mean log10 loss (loss clipped to [1e-12, 1])
+        for r in rows:
+            if r['accuracy'] is not None:
+                r['accuracy'] = 12 + math.log10(min(1.0, max(1e-12, r['accuracy'])))
+    if task.name == 'fluorescence-deconvolution-v2':   # the nMSE capped at 1, as the formal mean
+        for r in rows:
+            if r['accuracy'] is not None:
+                r['accuracy'] = min(1.0, r['accuracy'])
+    return rows
 
 
 # Raw metrics and the final mapping -----------------------------------------------------------------------------

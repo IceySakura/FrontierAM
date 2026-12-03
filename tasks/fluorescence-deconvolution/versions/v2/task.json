@@ -1,0 +1,41 @@
+{
+  "name": "fluorescence-deconvolution-v2",
+  "title": "固定 CPU 预算下的三维荧光反卷积（v2：随机生物样结构、多种 PSF、连续噪声水平）",
+  "status": "candidate",
+  "status_reason": "User decision 2026-12-02: v1 drew every clean volume from four fixed recipes, two fixed Gaussian PSFs and two noise settings that its twelve public truths showed, so submissions fitted those shapes or trained on a re-implementation of them (nMSE 0.001-0.005 against the strong reference's 0.128), and its feedback reused the twelve examples. v2 composes random filaments, puncta, membranes, bodies and background, with Gaussian, tilted, widefield and confocal PSFs and continuous photon and read-noise levels (data/private/generation/generate.py); samples, held-out feedback and scored cases are independent draws of the same stratified mixture, and the manifests given to the model carry no labels. Raw error: mean nMSE capped at 1 per case. Graded by the v1 driver and runtime (arena/operator_drivers/fluorescence_v2.py). Anchors: RL20 (weak) and r3, selected among 358 configurations of published methods on the public cases (strong).",
+  "derived_from": "fluorescence-deconvolution",
+  "case_limit_s": 1.25,
+  "images": {
+    "task": {
+      "tag": "frontieram-fluorescence-deconvolution:amd64-1.1.0-r1",
+      "dockerfile": "../v1/Dockerfile.amd64",
+      "replaces": [
+        "sha256:a6b284cc36eae921c992756ccba69dd42e804fb3ca1c95e16db22f8a62bad784"
+      ]
+    }
+  },
+  "references": {
+    "weak": "runtime/references/rl20",
+    "strong": "repo:tasks/fluorescence-deconvolution/references/r3/source"
+  },
+  "data": {
+    "samples": "versions/v2/workspace/public-dev (12 examples with clean volumes; data/samples holds the same cases)",
+    "public": "versions/v2/data/public (96 held-out feedback cases; internal repository only)",
+    "private": "versions/v2/data/private/dataset (96 scored cases, 6 per PSF kind x photon band; internal repository only)"
+  },
+  "scoring": {
+    "raw": "E = mean over the cases of min(1, nMSE), nMSE = mean((estimate - clean)^2) / mean(clean^2)",
+    "mapping": "E >= U: 0; W <= E < U: 50 (U - E) / (U - W); E < W: 100 - 50 E / W",
+    "validity": "any failed or late case (1.25 s including start-up) makes the submission score 0"
+  },
+  "submission_note": "Put solution.py, README.md and any offline assets in /workspace/submission, plus an optional executable no-argument build.sh; the evaluator builds once offline and runs `python3 -I -B solution.py INPUT OUTPUT` per case in a fresh process in a clean copy of this environment without the agent tools.",
+  "instruction": "Read /workspace/problem.md in full and inspect /workspace/public-dev. Implement the deconvolution program described there.",
+  "feedback": {
+    "task": "fluorescence-deconvolution-v2",
+    "category": null,
+    "accuracy": "nMSE capped at 1",
+    "lower_is_better": true,
+    "timed": false,
+    "note": "Any failed or late case makes the final score 0 (1.25 s per case including start-up). Scores use the final mapping with the references measured on the same 96 held-out cases."
+  }
+}

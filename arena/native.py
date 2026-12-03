@@ -462,6 +462,11 @@ SCORING_DISCLOSURE['blackbox-cubature-v2'] = (
     'of the scale, being 100 times more accurate than it on every instance is the maximum, and plain Monte Carlo '
     'sampling scores zero. Time within the limit earns nothing extra.'
 )
+HARNESS_IMAGES['blackbox-cubature-v4'] = HARNESS_IMAGES['blackbox-cubature-v2']
+SCORING_DISCLOSURE['blackbox-cubature-v4'] = SCORING_DISCLOSURE['blackbox-cubature-v2'].replace(
+    'a frozen reference portfolio measured on the same instance', 'a reference method chosen per dimension, measured on '
+    'the same instance').replace('averaged per function family and dimension, then over dimensions and over the families '
+                                 'with equal weight', 'averaged per dimension, then over the dimensions with equal weight')
 SCORING_DISCLOSURE['blackbox-cubature-v3'] = (
     'This task has two parts, and both are evaluated. The program: every held-out instance runs once in a fresh '
     'process within 30 wall-clock seconds and the 16384-point query budget; a single failed, timed-out or '
@@ -674,6 +679,16 @@ SCORING_DISCLOSURE['continuum-estimation'] = (
     'advanced one is the midpoint of the scale and exact limits are the maximum. Running time does not count beyond '
     'the limit.'
 )
+HARNESS_IMAGES['continuum-estimation-v2'] = HARNESS_IMAGES['continuum-estimation']
+SCORING_DISCLOSURE['continuum-estimation-v2'] = (
+    'Every held-out case runs once in a fresh process within 60 wall-clock seconds (startup included); an invalid, '
+    'missing, late or unsuccessful output on any case makes the whole submission score zero. Given that, the score '
+    'depends only on the mean over all held-out cases of log10 of the loss |estimate - limit| / max(1, |limit|), the '
+    'loss clipped to [1e-12, 1], so every case counts by its number of correct digits; it is compared with two reference '
+    'methods measured on the same cases: matching the classical one scores zero, matching the advanced one is the '
+    'midpoint of the scale and twelve correct digits on every case would be the maximum. Running time does not count '
+    'beyond the limit.'
+)
 SCORING_DISCLOSURE['fluorescence-deconvolution'] = (
     'Every held-out case must finish within its wall-clock limit (startup and imports included), memory limit and '
     'output contract; a single failed or late case makes the whole submission score zero. Given that, the score '
@@ -682,6 +697,10 @@ SCORING_DISCLOSURE['fluorescence-deconvolution'] = (
     'midpoint of the scale and zero error is the maximum. Speed within the limit earns nothing extra, so keep a '
     'safety margin under it.'
 )
+HARNESS_IMAGES['fluorescence-deconvolution-v2'] = HARNESS_IMAGES['fluorescence-deconvolution']
+SCORING_DISCLOSURE['fluorescence-deconvolution-v2'] = SCORING_DISCLOSURE['fluorescence-deconvolution'].replace(
+    'the mean normalized squared error over all held-out cases',
+    'the mean over all held-out cases of the normalized squared error capped at 1 (the error of an all-zero output)')
 SCORING_DISCLOSURE['pdhcg-qp-v1'] = (
     'Each held-out instance is solved three times, each in a fresh process within its time limit; a run counts only '
     'if the independent checker finds all four normalized KKT residuals at most 1e-7, and an instance succeeds only '

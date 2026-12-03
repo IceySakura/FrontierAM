@@ -1,0 +1,39 @@
+{
+  "name": "blackbox-cubature-v4",
+  "title": "固定查询预算下的黑盒多维积分（v4：随机混合函数类，样例只能查询取值）",
+  "status": "candidate",
+  "status_reason": "User decision 2026-12-02: v2 drew every case from three Genz-type families whose public cases carried the family name and every parameter, so submissions detected the family and integrated the fitted closed form (the product-peak gain sat at its cap in most cells). v4 sums 2-10 random components of four kinds (spline ridges with steps and kinks, cosine ridges, separable spline products, peaks; data/private/generation/generate.py) with exact integrals (data/private/grader/oracle.py, checked against RQMC); samples, held-out feedback and scored cases are independent draws, and the samples are answered by a host-side service instead of being shipped as formulas. Graded by the v2 driver and score; anchors: plain Monte Carlo (0) and a per-dimension choice among ten published methods selected on the public cases (references/v4, strong).",
+  "derived_from": "blackbox-cubature-v2",
+  "case_limit_s": 30,
+  "images": {
+    "task": {
+      "tag": "frontieram-blackbox-cubature:amd64-v5-r1",
+      "dockerfile": "../v2/Dockerfile.amd64",
+      "replaces": []
+    }
+  },
+  "references": {
+    "weak": "repo:tasks/blackbox-cubature/references/r1/mc",
+    "strong": "repo:tasks/blackbox-cubature/references/v4/source"
+  },
+  "data": {
+    "samples": "versions/v4/data/private/samples.json (24 samples, served during development; workspace/samples/samples.json has their IDs, seeds and exact integrals only)",
+    "public": "versions/v4/data/public/cases.json (128 held-out feedback cases; internal repository only)",
+    "private": "versions/v4/data/private/cases.json (256 scored cases, 64 per dimension; internal repository only)"
+  },
+  "scoring": {
+    "raw": "G = mean over the dimensions of the mean clipped gain e_reference - e (e = log10 relative error clipped to [-15, 0], gain clipped to [-2, 2])",
+    "mapping": "G >= 0: 50 + 50 G / 2; G < 0: max(0, 50 (G - G0) / -G0), G0 = plain Monte Carlo's gain",
+    "validity": "any failed, timed-out or protocol-violating instance makes the submission score 0"
+  },
+  "submission_note": "Put an executable run.sh and the complete source in /workspace/submission; each instance runs ./run.sh in a fresh process in a clean copy of this environment, speaking the JSON Lines protocol of problem.md on stdin/stdout.",
+  "instruction": "Read /workspace/problem.md in full and look at /workspace/samples, /workspace/tools and /workspace/examples. Implement the cubature program described there.",
+  "feedback": {
+    "task": "blackbox-cubature-v4",
+    "category": null,
+    "accuracy": "relative error",
+    "lower_is_better": true,
+    "timed": false,
+    "note": "Any failed, timed-out or protocol-violating instance makes the final score 0. Scores use the final paired-gain mapping with the references measured on the same 128 held-out instances."
+  }
+}

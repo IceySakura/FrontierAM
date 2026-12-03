@@ -398,6 +398,21 @@ for _polar in ('polarization-demosaicking-v4', 'polarization-demosaicking-v5', '
     if _polar in TASKS:   # its task.json, read by operator_tasks()
         TASKS[_polar] = PolarizationDemosaickingModel(TASKS[_polar].spec)
 
+from .operator_drivers.continuum_v2 import ContinuumEstimationV2  # noqa: E402
+
+if 'continuum-estimation-v2' in TASKS:
+    TASKS['continuum-estimation-v2'] = ContinuumEstimationV2(TASKS['continuum-estimation-v2'].spec)
+
+from .operator_drivers.fluorescence_v2 import FluorescenceDeconvolutionV2  # noqa: E402
+
+if 'fluorescence-deconvolution-v2' in TASKS:
+    TASKS['fluorescence-deconvolution-v2'] = FluorescenceDeconvolutionV2(TASKS['fluorescence-deconvolution-v2'].spec)
+
+from .operator_drivers.blackbox_cubature_v4 import BlackboxCubatureV4  # noqa: E402
+
+if 'blackbox-cubature-v4' in TASKS:
+    TASKS['blackbox-cubature-v4'] = BlackboxCubatureV4(TASKS['blackbox-cubature-v4'].spec)
+
 
 def placement_record(placement: Placement) -> dict[str, Any]:
     return asdict(placement)
