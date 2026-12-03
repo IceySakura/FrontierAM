@@ -1,0 +1,14 @@
+Part 1: CHECKPOINT acquisition and orthogonal-front readout
+  L=4 k=1 h=1 depths=[1, 2, 3] p=1: queries 3081; exact-HSS relative error max 9.3e-16; noisy ||A-S_est||^2/||A-H||^2 mean 2.381 max 2.575
+  L=4 k=1 h=1 depths=[1, 2, 3] p=2: queries 6160; exact-HSS relative error max 1.3e-15; noisy ||A-S_est||^2/||A-H||^2 mean 2.350 max 2.641
+  L=5 k=1 h=2 depths=[2, 3] p=1: queries 2059; exact-HSS relative error max 1.3e-15; noisy ||A-S_est||^2/||A-H||^2 mean 2.083 max 2.224
+  L=5 k=1 h=2 depths=[2, 3] p=2: queries 4112; exact-HSS relative error max 1.6e-15; noisy ||A-S_est||^2/||A-H||^2 mean 2.324 max 2.543
+  L=5 k=1 h=2 depths=[2, 3] p=4: queries 8224; exact-HSS relative error max 1.9e-15; noisy ||A-S_est||^2/||A-H||^2 mean 2.042 max 2.318
+  L=5 k=2 h=2 depths=[2, 3] p=2: queries 4118; exact-HSS relative error max 1.8e-15; noisy ||A-S_est||^2/||A-H||^2 mean 2.078 max 2.248
+  L=5 k=2 h=2 depths=[2, 3] p=4: queries 8224; exact-HSS relative error max 2.0e-15; noisy ||A-S_est||^2/||A-H||^2 mean 2.271 max 2.409
+  L=5 k=2 h=2 depths=[2, 3] p=8: queries 16448; exact-HSS relative error max 2.1e-15; noisy ||A-S_est||^2/||A-H||^2 mean 2.109 max 2.157
+  L=6 k=1 h=2 depths=[2, 4] p=1: queries 2059; exact-HSS relative error max 1.4e-15; noisy ||A-S_est||^2/||A-H||^2 mean 2.219 max 2.360
+  L=6 k=1 h=2 depths=[2, 4] p=2: queries 4112; exact-HSS relative error max 1.6e-15; noisy ||A-S_est||^2/||A-H||^2 mean 2.614 max 2.719
+  L=6 k=1 h=2 depths=[2, 4] p=4: queries 8224; exact-HSS relative error max 2.1e-15; noisy ||A-S_est||^2/||A-H||^2 mean 2.398 max 2.514
+Part 2: section 8 detail maps
+  ||sum P_I P_I^T - I|| = 1.4e-15, ||sum Q_I Q_I^T - I|| = 1.8e-15, max |P_I^T Zhat Q_I| = 2.1e-15 (scale of Zhat 1.9e+00)

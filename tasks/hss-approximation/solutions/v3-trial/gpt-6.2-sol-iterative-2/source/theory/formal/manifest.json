@@ -1,0 +1,93 @@
+{
+  "results": [
+    {
+      "id": "R2",
+      "claim": "THEORY.md Section 8: shared virtual-front pass with fixed-rank square-root depth dependence",
+      "lean": ["HSSApprox.bundled_checkpoint_approximation"],
+      "status": "stated",
+      "kind": "improvement",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "All real matrices, all k,L >= 1, same rank and squared-error comparator."},
+          "B": {"rating": "tradeoff", "reason": "O(kL) queries and O((k+1)*sqrt(L)) factor; binary fallback is depth-linear for all ranks. The square-root gain is pointwise in k."},
+          "C": {"rating": "tradeoff", "reason": "Three adaptive batches, shared inner probes and a larger polynomial computation bound."}
+        },
+        "human": ["Amsel et al., SIMAX 47(2) (2026), Theorem 13"]
+      },
+      "coordinates": {
+        "class": "All real N x N matrices, N=2^(L+1)k",
+        "query_model": "Three batches of forward/transpose matvecs; optional two-batch binary fallback",
+        "arithmetic": "Exact real arithmetic, comparisons, Gaussian draws and SVD",
+        "queries": "1026*p*m+(1026*a+2)*K <= 16500*k*L, a=ceil(sqrt(L)), p=km, K=k+2p",
+        "error_factor": "2^15(k+1)(1+2^175)^2(1+a) in the shared-front branch",
+        "extra_ops": "At most 2^51 N^22 in normalized SVD cost units",
+        "regime": "k,L >= 1; sublinear in L at fixed k, and more generally k=o(sqrt(L))",
+        "hypotheses": "No matrix assumptions. The Gaussian analysis, full construction and integrated inequality are on paper."
+      }
+    },
+    {
+      "id": "R1",
+      "claim": "THEORY.md Section 1: two-batch checkpoint acquisition and binary recompression, with a logarithmic-squared depth improvement at fixed rank",
+      "lean": ["HSSApprox.checkpoint_approximation"],
+      "status": "stated",
+      "kind": "improvement",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "General real matrices, original binary HSS rank k, all k,L >= 1."},
+          "B": {"rating": "tradeoff", "reason": "Same O(kL) queries; o(L) squared factor at each fixed k, with explicit rank dependence and no uniform improvement for growing k."},
+          "C": {"rating": "tradeoff", "reason": "Two oracle batches, but larger polynomial extra arithmetic for explicit rounding."}
+        },
+        "human": ["Amsel et al., SIMAX 47(2) (2026), Theorem 13"]
+      },
+      "coordinates": {
+        "class": "All real N x N matrices, N=2^(L+1)k",
+        "query_model": "Two batches of forward or transposed matvecs with exact answers",
+        "arithmetic": "Exact real arithmetic, comparisons, Gaussian draws and SVD",
+        "queries": "(4s+2p)m+r <= 1028kL in the coarse branch; (1026L+2)k in the binary branch",
+        "error_factor": "min(12(1+2^175 L),512(k+1)(1+2^175 m/h)), where h=max(1,floor(log_2(L)/2))",
+        "extra_ops": "At most 2^50 N^22 in normalized SVD cost units; at most two adaptive query batches",
+        "regime": "k,L >= 1; depth improvement is pointwise in k",
+        "hypotheses": "No matrix assumptions; Gaussian moment, checkpoint aggregation and explicit rounding proof in THEORY.md are not formalized in this statement"
+      }
+    },
+    {
+      "id": "R1-core",
+      "claim": "THEORY.md Sections 3, 4, 6 and 8: signed readout, projected regression, virtual coordinates and exact batch budgets",
+      "lean": [
+        "HSSApprox.mask_cancels_internal",
+        "HSSApprox.signed_front_error",
+        "HSSApprox.signed_front_matrix_bound",
+        "HSSApprox.orthogonal_frame_energy",
+        "HSSApprox.projected_regression_split",
+        "HSSApprox.binary_composition",
+        "HSSApprox.checkpoint_budget",
+        "HSSApprox.front_budget",
+        "HSSApprox.virtual_lift_error",
+        "HSSApprox.virtual_cut_rank"
+      ],
+      "status": "proved",
+      "kind": "lemma",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "Matrix identities valid over all finite real matrices of the indicated compatible dimensions."},
+          "B": {"rating": "tradeoff", "reason": "The readout lemma describes one shared batch with exact mean squared off-block leakage; standalone lemmas do not make an HSS query guarantee."},
+          "C": {"rating": "better", "reason": "The same readout batch handles every disjoint orthogonal detail block once their bases are fixed."}
+        },
+        "human": ["Amsel et al., SIMAX 47(2) (2026), Theorem 13, for the reference query model"]
+      },
+      "coordinates": {
+        "class": "Finite real matrices; binary HSS dimension and rank constraints in binary_composition",
+        "query_model": "Ordinary matvecs with diagonally modulated or multiplexed input columns",
+        "arithmetic": "Exact finite real matrix and Frobenius algebra",
+        "queries": "Two input columns per mask pair; one padded batch in signed_front_error",
+        "error_factor": "Exact finite sign average of the coefficient error, and the stated two-triangle composition inequality",
+        "extra_ops": "Finite block additions, products and masks",
+        "regime": "Any finite compatible dimensions (also variable-sized fronts by zero padding)",
+        "hypotheses": "Labels constant on a target node, orthonormal frames where used, and the explicit recompression guarantee as premise of binary_composition only"
+      }
+    }
+  ]
+}
