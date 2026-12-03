@@ -6,21 +6,9 @@
 # instances against the active private baseline in var/stores/store-v63, writing score.json.
 # An attempt that ends without frozen source (status unmeasured) is recorded in frozen.json and not graded.
 # Usage: bash scripts/rounds/hss-v1-dual-grade.sh [TAG[:ATTEMPT] ...]   (default: sol62 opus; attempt 1)
+# Keep the top-level code inside main: bash then reads the whole script before running it, so editing this file
+# during a run cannot shift what the running shell executes next.
 set -uo pipefail
-cd "$(dirname "$0")/../.."
-R=$PWD
-TAGS=${*:-sol62 opus}
-STORE=var/stores/store-v63
-TASK=${TASK:-hss-approximation-v1}
-case $TASK in
-  hss-approximation-v1) PFX=hssv1trial; TASK_DIR=hss-approximation; SUBDIR=v1-trial;;
-  hss-approximation-v2) PFX=hssv2trial; TASK_DIR=hss-approximation; SUBDIR=v2-trial;;
-  memory-convex-opt-v1) PFX=mcov1trial; TASK_DIR=memory-convex-opt; SUBDIR=v1-trial;;
-  galerkin-amg-v1) PFX=amgv1trial; TASK_DIR=galerkin-amg; SUBDIR=v1-trial;;
-  sfm-query-complexity-v1) PFX=sfmv1trial; TASK_DIR=sfm-query-complexity; SUBDIR=v1-trial;;
-  *) echo "unknown TASK $TASK" >&2; exit 2;;
-esac
-RT=$R/.runtime-recal
 
 field() { python3 -c "import json,sys; print(json.loads(sys.stdin.read()).get('$1') or '')"; }
 
@@ -54,7 +42,7 @@ with tarfile.open(sys.argv[1]) as tar:
 PY
 
   # 1. Lean formalization check (in background on pinned grade lease)
-  PYTHONPATH=$R python3 scripts/ops/with_lease.py --kind grade --pin --label "lean check hss-v1 $tag" --timeout 14400 -- \
+  PYTHONPATH=$R python3 scripts/ops/with_lease.py --kind grade --pin --label "lean check $TASK $tag" --timeout 14400 -- \
       python3 scripts/grade/lean-comparator.py "$out/source" "$out/lean-check" --timeout 5400 > "$out/lean-check.out" 2>&1 &
   local lean_pid=$!
 
@@ -72,5 +60,23 @@ PY
   echo "[hss-v1-dual-grade] finished $tag ($model) attempt $n: sub=$sub job=$job"
 }
 
-for tag in $TAGS; do grade_one "$tag" & done
-wait
+main() {
+  cd "$(dirname "$0")/../.."
+  R=$PWD
+  TAGS=${*:-sol62 opus}
+  STORE=var/stores/store-v63
+  TASK=${TASK:-hss-approximation-v1}
+  case $TASK in
+    hss-approximation-v1) PFX=hssv1trial; TASK_DIR=hss-approximation; SUBDIR=v1-trial;;
+    hss-approximation-v2) PFX=hssv2trial; TASK_DIR=hss-approximation; SUBDIR=v2-trial;;
+    memory-convex-opt-v1) PFX=mcov1trial; TASK_DIR=memory-convex-opt; SUBDIR=v1-trial;;
+    galerkin-amg-v1) PFX=amgv1trial; TASK_DIR=galerkin-amg; SUBDIR=v1-trial;;
+    sfm-query-complexity-v1) PFX=sfmv1trial; TASK_DIR=sfm-query-complexity; SUBDIR=v1-trial;;
+    *) echo "unknown TASK $TASK" >&2; exit 2;;
+  esac
+  RT=$R/.runtime-recal
+  for tag in $TAGS; do grade_one "$tag" & done
+  wait
+}
+
+main "$@"; exit
