@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03 15:57",
+ "generated": "2026-12-03 16:27",
  "marks": [
   60,
   120,
@@ -2711,12 +2711,13 @@
   },
   "hss-approximation": {
    "task": "hss-approximation",
-   "version": "v1",
+   "version": "v3",
    "svg": "assets/scale/hss-approximation.svg",
-   "graded": 24,
-   "gradable": 24,
+   "graded": 0,
+   "gradable": 13,
    "notes": [
-    "只画实验（程序）部分：快照按该格提交的程序任务在私有集上评分，规则与正式程序分相同；理论部分不在曲线上，结束处的实心点是该格的程序分。不计入各题平均。"
+    "只画实验（程序）部分：快照按该格提交的程序任务在私有集上评分，规则与正式程序分相同；理论部分不在曲线上，结束处的实心点是该格的程序分。不计入各题平均。",
+    "评分进行中：已评 0 / 13 个快照；未评的快照沿用此前最后一个已评快照的分数。"
    ],
    "dual": true,
    "marks": [
@@ -2731,83 +2732,21 @@
     {
      "model": "gpt-6.2-sol",
      "attempt": 1,
-     "tests": 6,
-     "gradable": 6,
-     "graded": 6,
-     "first_test_minute": 3.3,
-     "end_minute": 41.0,
-     "formal": 64.868,
-     "first": {
-      "minute": 3.3,
-      "public": 64.1806656394719,
-      "private": 47.77026893588859
-     },
-     "last": {
-      "minute": 36.0,
-      "public": 79.22311805710817,
-      "private": 64.86585221440902
-     },
-     "auarc": 62.971746571132954,
-     "at_60": 64.868,
-     "at_120": 64.868,
-     "at_180": 64.868,
-     "at_240": 64.868,
-     "at_300": 64.868,
-     "at_360": 64.868
-    },
-    {
-     "model": "claude-opus-5-5",
-     "attempt": 2,
-     "tests": 11,
-     "gradable": 11,
-     "graded": 11,
-     "first_test_minute": 25.1,
-     "end_minute": 178.6,
-     "formal": 58.691,
-     "first": {
-      "minute": 25.1,
-      "public": 62.57983233416296,
-      "private": 47.49369462804713
-     },
-     "last": {
-      "minute": 172.8,
-      "public": 76.03163102274915,
-      "private": 58.69047667072792
-     },
-     "auarc": 53.21035704659191,
-     "at_60": 53.11064986332909,
-     "at_120": 58.58381640861189,
-     "at_180": 58.691,
-     "at_240": 58.691,
-     "at_300": 58.691,
-     "at_360": 58.691
-    },
-    {
-     "model": "deepseek-flash",
-     "attempt": 1,
-     "tests": 7,
-     "gradable": 7,
-     "graded": 7,
-     "first_test_minute": 22.4,
-     "end_minute": 56.2,
-     "formal": 49.751,
-     "first": {
-      "minute": 22.4,
-      "public": 0.0,
-      "private": 0.0
-     },
-     "last": {
-      "minute": 52.8,
-      "public": 49.21602650494659,
-      "private": 49.7512463447231
-     },
-     "auarc": 44.758875200990786,
-     "at_60": 49.751,
-     "at_120": 49.751,
-     "at_180": 49.751,
-     "at_240": 49.751,
-     "at_300": 49.751,
-     "at_360": 49.751
+     "tests": 13,
+     "gradable": 13,
+     "graded": 0,
+     "first_test_minute": 5.2,
+     "end_minute": 99.0,
+     "formal": 65.938,
+     "first": null,
+     "last": null,
+     "auarc": 47.759259722222225,
+     "at_60": 0.0,
+     "at_120": 65.938,
+     "at_180": 65.938,
+     "at_240": 65.938,
+     "at_300": 65.938,
+     "at_360": 65.938
     }
    ]
   }
