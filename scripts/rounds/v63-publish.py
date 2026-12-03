@@ -271,6 +271,15 @@ LINEAR = '\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)�
 
 
 # (model, attempt-log tag), roughly in board order (task-page rows follow it); NOTES keys add the model for opus
+# New versions against generator exploitation (user 2026-12-02/03; results/OPEN_ITEMS.md): listed beside the current
+# version until every model has rerun them; GPT-6.2 Sol's first single trial ran on a draw that was hardened after it.
+NEW_VERSIONS = {'continuum-estimation-v2': ('continuum-estimation', 'v2'),
+                'fluorescence-deconvolution-v2': ('fluorescence-deconvolution', 'v2'), 'blackbox-cubature-v4': ('blackbox-cubature', 'v4')}
+for _task, (_family, _folder) in NEW_VERSIONS.items():
+    TASKS[_task], SUBFOLDER[_task] = _family, _folder
+    CANDIDATE[_task] = '新生成器（每例结构随机，样例、留出反馈与计分集同分布），全部模型重跑完成前单列，不替代现行版本'
+    RERUN[(_task, 'single', 'gpt-6.2-sol')] = (2, '第 1 次是在加难前的抽样上做的试跑，已作废；本格为加难重抽后的第 2 次试跑。')
+
 MODELS = [('gpt-6.2-sol', 'sol62'), ('gpt-6-astra', 'astra'), ('gpt-6.1-sol', 'sol'), ('claude-opus-5-5', 'opus'), ('hy4', 'hy4'),
           ('qwen4-max', 'qwen4'), ('qwen3.8-max-0902', 'qwen'), ('minimax-m3.1-flash', 'minimax'), ('glm-5.4', 'glm'),
           ('glm-5.3', 'glm53'), ('intern-s2', 'intern')]
