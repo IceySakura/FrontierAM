@@ -309,6 +309,27 @@
           "folder": "v2/intern-s2-iterative-1"
         }
       ]
+    },
+    {
+      "title": "协议 v6.3（单轮 1 小时 / 迭代 4 小时；2026-11-10 起） · 新生成器（每例结构随机，样例、留出反馈与计分集同分布），全部模型重跑完成前单列，不替代现行版本",
+      "version": "v4",
+      "protocol": "v6.3",
+      "results": [
+        {
+          "model": "gpt-6.2-sol",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 2,
+          "submission": "blackbox-cubature-v4-20261203T071536Z-fdafe2",
+          "store": "var/stores/store-v63",
+          "raw": "增益 \\(G = 0.568\\)，256 例，单例最长 7.0 秒（普通蒙特卡洛 \\(G_0 = -0.927\\)，参照（按维度选定：\\(d=2,3\\) Gauss 张量积，\\(d=5,8\\) 准回归）为 0）",
+          "mapping": "与参照同例配对的 log10 相对误差增益（每例截到 ±2），按维度平均：\\(G \\ge 0\\) 为 \\(50 + 25\\,G\\)；\\(G < 0\\) 为 \\(\\max(0,\\,50\\,(G - G_0)/(-G_0))\\)",
+          "score": 64.188,
+          "notes_md": "第 1 次是在加难前的抽样上做的试跑，已作废；本格为加难重抽后的第 2 次试跑。",
+          "folder": "v4/gpt-6.2-sol-single-2"
+        }
+      ],
+      "candidate": true
     }
   ],
   "current_version": "v2",
