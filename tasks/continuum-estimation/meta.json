@@ -424,6 +424,19 @@
           "folder": "v2/qwen4-max-single-1"
         },
         {
+          "model": "qwen4-max",
+          "protocol": "v6.3",
+          "setting": "迭代",
+          "attempt": 1,
+          "submission": "continuum-estimation-v2-20261203T150931Z-8e3421",
+          "store": "var/stores/store-v63",
+          "raw": "对数损失 \\(E = 6.9370\\)（逐例误差 \\(|z-t|/\\max(1,|t|)\\) 截断到 \\([10^{-12}, 1]\\) 后 log10 的均值加 12），256 例，单例最长 1.1 秒（一阶 Richardson：\\(U = 9.0734\\)，GRE 参照 r3（68 个配置中按公开数据选定）：\\(W = 7.4536\\)）",
+          "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+          "score": 53.465,
+          "notes_md": "",
+          "folder": "v2/qwen4-max-iterative-1"
+        },
+        {
           "model": "qwen3.8-max-0902",
           "protocol": "v6.3",
           "setting": "单轮",
