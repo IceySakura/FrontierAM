@@ -1,0 +1,14 @@
+{
+ "model": "qwen3.8-max-0902",
+ "protocol": "v6.3",
+ "setting": "单轮",
+ "submission": "fluorescence-deconvolution-v2-20261203T130113Z-0a8811",
+ "raw": "nMSE \\(E = 0.25347\\)，96 例，单例最长 0.25 秒（RL20：\\(U = 0.71508\\)，参照 r3（358 个配置中按公开数据选定：原始–对偶 KL + TV，120 次）：\\(W = 0.27155\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 53.329,
+ "review": null,
+ "process": {
+  "minutes": 28.3,
+  "public_tests": 0
+ }
+}

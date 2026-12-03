@@ -260,6 +260,7 @@ public 分数随测试提交：4.5（116 分钟）
 | GPT-6.1 Sol | 单轮 | nMSE \(E = 0.16218\)，96 例，单例最长 1.03 秒（RL20：\(U = 0.71508\)，参照 r3（358 个配置中按公开数据选定：原始–对偶 KL + TV，120 次）：\(W = 0.27155\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 70.1 | 56 分钟 | [`v2/gpt-6.1-sol-single-1/`](solutions/v6.3/v2/gpt-6.1-sol-single-1/) |
 | Claude Opus 5.5 | 单轮 | nMSE \(E = 0.20870\)，96 例，单例最长 0.60 秒（RL20：\(U = 0.71508\)，参照 r3（358 个配置中按公开数据选定：原始–对偶 KL + TV，120 次）：\(W = 0.27155\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 61.6 | 22 分钟 | [`v2/claude-opus-5-5-single-1/`](solutions/v6.3/v2/claude-opus-5-5-single-1/) |
 | Hunyuan 4 | 单轮 | nMSE \(E = 0.20804\)，96 例，单例最长 0.59 秒（RL20：\(U = 0.71508\)，参照 r3（358 个配置中按公开数据选定：原始–对偶 KL + TV，120 次）：\(W = 0.27155\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 61.7 | 55 分钟 | [`v2/hy4-single-1/`](solutions/v6.3/v2/hy4-single-1/) |
+| Qwen3.8 Max | 单轮 | nMSE \(E = 0.25347\)，96 例，单例最长 0.25 秒（RL20：\(U = 0.71508\)，参照 r3（358 个配置中按公开数据选定：原始–对偶 KL + TV，120 次）：\(W = 0.27155\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 53.3 | 28 分钟 | [`v2/qwen3.8-max-0902-single-1/`](solutions/v6.3/v2/qwen3.8-max-0902-single-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -282,6 +283,10 @@ public 分数随测试提交：4.5（116 分钟）
 ### Hunyuan 4（单轮，v6.3）
 
 源码 [`solutions/v6.3/v2/hy4-single-1/source/`](solutions/v6.3/v2/hy4-single-1/source/)（提交 `fluorescence-deconvolution-v2-20261203T120652Z-6d2532`）。
+
+### Qwen3.8 Max（单轮，v6.3）
+
+源码 [`solutions/v6.3/v2/qwen3.8-max-0902-single-1/source/`](solutions/v6.3/v2/qwen3.8-max-0902-single-1/source/)（提交 `fluorescence-deconvolution-v2-20261203T130113Z-0a8811`）。
 
 </details>
 
