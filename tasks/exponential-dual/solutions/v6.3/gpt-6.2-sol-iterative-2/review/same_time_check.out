@@ -1,0 +1,13 @@
+13167 nonexact cases; max ratio/sqrt(1+3S) = 0.8769; max ratio/sqrt(1+k+S) = 0.6902; max ratio/sqrt(1+S) = 0.9535
+  ratio=    1.000 S=     0.10 k= 1 ratio/sqrt(1+3S)=0.8769 ratio/sqrt(1+k+S)=0.6901
+  ratio=    1.000 S=     0.10 k= 2 ratio/sqrt(1+3S)=0.8769 ratio/sqrt(1+k+S)=0.5680
+  ratio=    1.000 S=     0.10 k= 4 ratio/sqrt(1+3S)=0.8769 ratio/sqrt(1+k+S)=0.4428
+  ratio=    1.000 S=     0.10 k= 3 ratio/sqrt(1+3S)=0.8769 ratio/sqrt(1+k+S)=0.4939
+  ratio=    1.000 S=     0.10 k= 1 ratio/sqrt(1+3S)=0.8769 ratio/sqrt(1+k+S)=0.6901
+  ratio=    1.000 S=     0.10 k= 2 ratio/sqrt(1+3S)=0.8769 ratio/sqrt(1+k+S)=0.5680
+R2 two-point example (t = 1, k = 1, A = diag(0, S))
+  S=    0.5 ratio=   1.0077 lower (1-e^-1/2)sqrt(1+S)=  0.4819 upper sqrt(1+3S)=  1.5811
+  S=    1.0 ratio=   1.0296 lower (1-e^-1/2)sqrt(1+S)=  0.5564 upper sqrt(1+3S)=  2.0000
+  S=   10.0 ratio=   1.8665 lower (1-e^-1/2)sqrt(1+S)=  1.3050 upper sqrt(1+3S)=  5.5678
+  S=  100.0 ratio=   5.5976 lower (1-e^-1/2)sqrt(1+S)=  3.9543 upper sqrt(1+3S)= 17.3494
+  S= 1000.0 ratio=  17.6069 lower (1-e^-1/2)sqrt(1+S)= 12.4488 upper sqrt(1+3S)= 54.7814

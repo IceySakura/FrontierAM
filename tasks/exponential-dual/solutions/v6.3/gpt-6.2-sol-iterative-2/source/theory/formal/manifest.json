@@ -1,0 +1,16 @@
+{
+  "results": [
+    {
+      "id": "R1",
+      "claim": "THEORY.md, Result R1: same-time Lanczos-FA upper bounds with no degree discount",
+      "lean": ["LanczosExp.same_time"],
+      "status": "proved"
+    },
+    {
+      "id": "R2",
+      "claim": "THEORY.md, Result R2: matching uniform lower bound from the two-point example (upper from R1)",
+      "lean": ["LanczosExp.matching_lower"],
+      "status": "proved"
+    }
+  ]
+}
