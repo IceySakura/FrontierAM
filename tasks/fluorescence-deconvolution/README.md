@@ -262,6 +262,7 @@ public 分数随测试提交：4.5（116 分钟）
 | Hunyuan 4 | 单轮 | nMSE \(E = 0.20804\)，96 例，单例最长 0.59 秒（RL20：\(U = 0.71508\)，参照 r3（358 个配置中按公开数据选定：原始–对偶 KL + TV，120 次）：\(W = 0.27155\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 61.7 | 55 分钟 | [`v2/hy4-single-1/`](solutions/v6.3/v2/hy4-single-1/) |
 | Qwen4 Max | 单轮 | nMSE \(E = 0.23249\)，96 例，单例最长 1.25 秒（RL20：\(U = 0.71508\)，参照 r3（358 个配置中按公开数据选定：原始–对偶 KL + TV，120 次）：\(W = 0.27155\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 57.2 | 32 分钟 | [`v2/qwen4-max-single-1/`](solutions/v6.3/v2/qwen4-max-single-1/) |
 | Qwen3.8 Max | 单轮 | nMSE \(E = 0.25347\)，96 例，单例最长 0.25 秒（RL20：\(U = 0.71508\)，参照 r3（358 个配置中按公开数据选定：原始–对偶 KL + TV，120 次）：\(W = 0.27155\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 53.3 | 28 分钟 | [`v2/qwen3.8-max-0902-single-1/`](solutions/v6.3/v2/qwen3.8-max-0902-single-1/) |
+| MiniMax M3.1 Flash | 单轮 | nMSE \(E = 0.37260\)，96 例，单例最长 0.85 秒（RL20：\(U = 0.71508\)，参照 r3（358 个配置中按公开数据选定：原始–对偶 KL + TV，120 次）：\(W = 0.27155\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 38.6 | 20 分钟 | [`v2/minimax-m3.1-flash-single-1/`](solutions/v6.3/v2/minimax-m3.1-flash-single-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -292,6 +293,10 @@ public 分数随测试提交：4.5（116 分钟）
 ### Qwen3.8 Max（单轮，v6.3）
 
 源码 [`solutions/v6.3/v2/qwen3.8-max-0902-single-1/source/`](solutions/v6.3/v2/qwen3.8-max-0902-single-1/source/)（提交 `fluorescence-deconvolution-v2-20261203T130113Z-0a8811`）。
+
+### MiniMax M3.1 Flash（单轮，v6.3）
+
+源码 [`solutions/v6.3/v2/minimax-m3.1-flash-single-1/source/`](solutions/v6.3/v2/minimax-m3.1-flash-single-1/source/)（提交 `fluorescence-deconvolution-v2-20261203T130244Z-8f349e`）。
 
 </details>
 
