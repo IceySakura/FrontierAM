@@ -48,6 +48,12 @@
 
 \(100\times1.0=\mathbf{100}\)。
 
+## 程序分与总分
+
+- 程序：66/66 合格（对照例全部通过），逐例规则，\(R=0.724\)；每例 \(100/(1+r_i)\)、嵌套等权平均，程序分 **61.26**（同 exponential，参照 50）。评测：`suite-exponential-dual-v2-20261203T032733Z-a80442`（7 个分片），面板 `suite-exponential-v2-20261109T032227Z-c09381`，见本目录 `score.json`。
+- 理论：\(100\times1.0=100\)。
+- 总分：\((61.26+100)/2=\mathbf{80.63}\) / 100（参照 50）。
+
 ## 新颖性
 
 - DGK 1998 写明能否去掉时间最大化未知；Amsel 等（NeurIPS 2024）、Schweitzer（SIMAX 2025）、Chen–Persson（2026）仍列为开放（题面"已知结果"）。同一模型 12-01 的第 1 次尝试已得到同类结论（见 `solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md`），本次是独立的另一次运行，证明路线不同。

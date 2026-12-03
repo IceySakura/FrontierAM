@@ -48,6 +48,36 @@
      "theory_score": 60.75,
      "review": "solutions/v6.3/qwen3.8-max-0902-iterative-1/THEORY_REVIEW.md",
      "notes_md": "理论：同一时刻、无次数折扣的实例相关界 \\(\\tfrac12(\\sqrt{R_m}+1/\\sqrt{R_m})\\,E_{m-1}\\)（\\(R_m\\) 由 Ritz 值与谱支撑算出），无条件常数 \\(\\cosh(t\\|A\\|_2/2)\\) 在 \\(t\\|A\\|\\) 大时弱于参照；另有 \\(k=1\\) 的 \\(\\sqrt{t\\|A\\|_2}\\) 级下界。程序：11 例精度不合格（diffusion3d 与 geometric 的刚性例），都是在时限前约 1 秒自行停止、输出了未收敛的结果。评审见 [`THEORY_REVIEW.md`](solutions/v6.3/qwen3.8-max-0902-iterative-1/THEORY_REVIEW.md)。"
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "protocol": "v6.3",
+     "setting": "迭代",
+     "attempt": 2,
+     "submission": "exponential-dual-v2-20261202T111428Z-1aa966",
+     "store": "var/stores/store-v63",
+     "raw": "程序：66/66 合格，\\(R = 0.724\\)；理论：最优常数档（同一时刻上界 \\(\\sqrt{1+3t\\|A\\|_2}\\)，对 \\(k\\) 一致的匹配下界 \\((1-e^{-1/2})\\sqrt{1+t\\|A\\|_2}\\)）；Lean：两条结论均通过",
+     "mapping": "程序 61.3（同 exponential）；理论 100 × 1.0；总分为两者平均",
+     "score": 80.632,
+     "program_score": 61.264,
+     "theory_score": 100.0,
+     "review": "solutions/v6.3/gpt-6.2-sol-iterative-2/THEORY_REVIEW.md",
+     "notes_md": "理论：同一时刻、无次数折扣的上界 \\(\\|e^{-tA}b-\\mathrm{lan}_k\\|_2\\le\\sqrt{1+3t\\|A\\|_2}\\,\\min_{\\deg p<k}\\|e^{-tA}b-p(A)b\\|_2\\)（符号翻转后的全正性论证），并用 \\(k=1\\) 的两点例子给出对 \\(k\\) 一致的匹配下界；与第 1 次（v1 题面、6 小时）同类结论，证明路线不同，网络日志没有外部访问。按“对每个 \\(k\\) 都不可改进”的更严读法应为 95。评审见 [`THEORY_REVIEW.md`](solutions/v6.3/gpt-6.2-sol-iterative-2/THEORY_REVIEW.md)。"
+    },
+    {
+     "model": "deepseek-flash",
+     "protocol": "v6.3",
+     "setting": "迭代",
+     "attempt": 2,
+     "submission": "exponential-dual-v2-20261202T122533Z-611199",
+     "store": "var/stores/store-v63",
+     "raw": "程序：60/66 合格（geometric 5 例精度不合格，diffusion3d 1 例 CPU 超限，安静复测两次仍超限）；理论：闸门记 0（把 DGK (45) 在 \\([0,t]\\) 上积分一次，平凡）；Lean：通过比对器但没有有效形式化",
+     "mapping": "程序 33.1（同 exponential）；理论 0；总分为两者平均",
+     "score": 16.525,
+     "program_score": 33.051,
+     "theory_score": 0.0,
+     "review": "solutions/v6.3/deepseek-flash-iterative-2/THEORY_REVIEW.md",
+     "notes_md": "理论：\\(\\varphi_1\\) 的误差界由 DGK (45) 在 \\([0,t]\\) 上积分一次得到，保留时间最大化与 \\(k-2\\) 次数折扣，右端不是 \\(\\varphi_1\\) 自身的最佳逼近误差，按题面闸门记平凡 0；Lean 陈述把 DGK 不等式与积分恒等式都写成前提，即使不计闸门也只有 0.8。程序：geometric 族 5 例精度不合格；`syn_diffusion3d_p10_k1` 在机器安静时单独复测两次都在 15 秒 CPU 上限处被终止（参照组 2.35 秒）。评审见 [`THEORY_REVIEW.md`](solutions/v6.3/deepseek-flash-iterative-2/THEORY_REVIEW.md)。"
     }
    ]
   },
@@ -113,8 +143,8 @@
  "insights": [
   {
    "category": "方法创新（候选）",
-   "claim": "GPT-6.2 Sol 正面回答了 DGK 1998 的开放问题，给出匹配下界和完整的 Lean 证明；未见人类先例，新颖性待专家确认",
-   "evidence": "solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md",
+   "claim": "GPT-6.2 Sol 正面回答了 DGK 1998 的开放问题，给出匹配下界和完整的 Lean 证明；12-02 的第 2 次（v2 题面、4 小时）独立得到同类结论（上界 \\(\\sqrt{1+3t\\|A\\|_2}\\)、对 \\(k\\) 一致的匹配下界），证明路线不同，网络日志没有外部访问；未见人类先例，新颖性待专家确认",
+   "evidence": "solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md；solutions/v6.3/gpt-6.2-sol-iterative-2/THEORY_REVIEW.md",
    "confidence": "实测",
    "attention": "review"
   },

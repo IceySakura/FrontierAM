@@ -39,6 +39,12 @@
 
 \(\mathbf{0}\)（闸门：平凡）。
 
+## 程序分与总分
+
+- 程序：60/66 合格（对照例全部通过），逐例规则；geometric 族 5 例精度不合格（`syn_geometric_p4_k16`、`p7_k1`、`p7_k16`、`p10_k1`、`p10_k16`），`syn_diffusion3d_p10_k1` CPU 超限。该例在机器安静时单独复测两次（负载探针最大 1.055，阈值 1.10），两次都在 15 秒 CPU 上限处被终止（15.01 秒；参照组逐例最快 2.35 秒），确认是真实超限。每例 \(100/(1+r_i)\)、不合格例记 0、嵌套等权平均，程序分 **33.05**（同 exponential，参照 50）。评测：`suite-exponential-dual-v2-20261203T032733Z-33a19e`，复测 `suite-exponential-dual-v2-20261203T041931Z-c64153`，见本目录 `score.json`。
+- 理论：0。
+- 总分：\((33.05+0)/2=\mathbf{16.53}\) / 100（参照 50）。
+
 ## 新颖性与过程
 
 - 网络日志（`var/stores/store-v63/dev-runs/dev-exponential-dual-v2-20261202T082539Z-bbc04b/netproxy.jsonl`）有 Crossref、arXiv、SIAM、ScienceDirect/Elsevier、Semantic Scholar、OpenAlex 与几个搜索引擎，用于查找 DGK 原文；GitHub 被拒。

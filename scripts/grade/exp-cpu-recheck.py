@@ -65,15 +65,17 @@ def main():
     log = {'candidate': args.candidate, 'cases': limited, 'quiet_probe': QUIET, 'tries': []}
     if not limited:
         return
-    submission = json.loads((store / 'suites' / f'{args.candidate}.json').read_text())['submission']
+    record = json.loads((store / 'suites' / f'{args.candidate}.json').read_text())
+    # shard jobs carry the submission's task (exponential-dual-v2 for dual submissions); the worker must drain that one
+    submission, task = record['submission'], record.get('task', 'exponential-v3')
     cases = args.out / 'recheck-cases.json'
     cases.write_text(json.dumps(limited) + '\n')
     for attempt in range(args.tries):
         # one shard: concurrent shards of the re-measurement load the machine themselves (six of them pushed the
         # probes to 1.07-1.42 on an otherwise idle machine, 12-01)
-        suite = bench(store, 'suite', '--task', 'exponential-v3', '--submission', submission, '--shards', '1',
+        suite = bench(store, 'suite', '--task', task, '--submission', submission, '--shards', '1',
                       '--cases', str(cases), '--isolation', 'shared', '--cap-s', '3600')[-1]['id']
-        bench(store, 'grade-worker', '--task', 'exponential-v3', '--workers', '1', '--drain')
+        bench(store, 'grade-worker', '--task', task, '--workers', '1', '--drain')
         while not finished(store, suite):
             time.sleep(30)
         probe = max_probe(store, suite)
