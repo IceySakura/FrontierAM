@@ -210,6 +210,13 @@ CONIC_HISTORY = {
 for _model, _n in CONIC_FEEDBACK_ATTEMPT.items():
     RERUN[('conic', 'iterative', _model)] = (_n, CONIC_HISTORY.get(_model, '') + CONIC_FEEDBACK[0].format(_n))
     PENDING[('conic', 'iterative', _model)] = CONIC_FEEDBACK[1].format(_n)
+# qwen4-max conic iterative 2: one shard's verifier timed out (environment error), so the suite missed 83 cases;
+# scripts/rounds/conic-regrade.sh regrades the frozen submission and keeps the first result as score.incomplete.json
+RERUN[('conic', 'iterative', 'qwen4-max')] = (2, RERUN[('conic', 'iterative', 'qwen4-max')][1] + (
+    '第一次私有评分有 1 个分片的评测器超时（`case0514` 求解阶段 63 秒无返回，判为评测环境错误），83 例缺结果，记未测；'
+    + ('同一冻结提交整套重评，以重评为准。'
+       if (ROOT / 'tasks/conic/solutions/v6.3/qwen4-max-iterative-2/score.incomplete.json').exists()
+       else '同一冻结提交整套重评进行中。')))
 # glm-5.4 (user decisions 2026-12-01): the AI Hub attempts 1 and 2 are unmeasured (upstream rate limits and gateway
 # errors); every cell is attempt 3 on the user's apihy channel. Until attempt 3 has a result, a cell shows unmeasured.
 GLM54_ROUTE = ('经用户 12-01 提供的 API 渠道运行（ATR `glm-5.4-apihy`：Claude Code + Messages，推理强度 max，窗口 100 万，'
@@ -229,6 +236,18 @@ for _task, _quota, _outage in (('conic', 70, 180), ('exponential-v3', 57, 180), 
                                               f'第二次运行在第 {_outage} 分钟因渠道上游暂时没有 glm-5.4 可用（503）中断'
                                               f'（均为基础设施原因，记未测；日志存为 `v63-glm-iterative-{_task}-3.quota.log`、'
                                               f'`…-3.unavailable.log`），本格为第三次同编号运行。')
+# glm-5.4 attempt 4 (user decision 2026-12-03): in attempt 3 the apihy upstream queued requests (time to first byte 13-86 s
+# against 3-7 s) and these cells hit the time limit after losing (minutes, % of the window) to it beyond a 5 s normal
+# wait (results/OPEN_ITEMS.md). Attempt 3 of these cells shows unmeasured until attempt 4 has a result.
+VOID = {}   # (task, setting, model, attempt) -> note; that attempt shows unmeasured
+GLM54_QUEUED = {('conic', 'single'): (22.0, 37), ('species-tree-v3', 'single'): (21.6, 36),
+                ('conic', 'iterative'): (147.6, 62), ('galaxy-gravity-v4', 'iterative'): (53.5, 22)}
+for (_task, _setting), (_minutes, _share) in GLM54_QUEUED.items():
+    _why = (('第 3 次尝试此前两次同编号运行分别因渠道余额耗尽与上游 503 中断（记未测）；' if _setting == 'iterative' else '')
+            + '第 3 次尝试时 apihy 上游排队（12-01 22:00–23:30、12-02 19:00–22:30 首字节等待中位 13–86 秒，平时 3–7 秒），'
+            + f'本格超出正常的等待共 {_minutes} 分钟、占开发时长的 {_share}%，到时限仍未交出有效提交（基础设施原因，记未测；用户 12-03 决定重跑）')
+    RERUN[(_task, _setting, 'glm-5.4')] = (4, GLM54_ROUTE.replace('，本格为新渠道的第 3 次尝试。', '。') + _why + '，本格为第 4 次尝试。')
+    VOID[(_task, _setting, 'glm-5.4', 3)] = _why + '；第 4 次尝试进行中。'
 # gpt-6.2-sol polarization v3: the first gradings ran beside 6 development attempts and other gradings, and scenes
 # timed out at the 1 s limit. As in the 11-14 and 11-17 cases: unmeasured, regraded once no development slot is leased
 # (scripts/rounds/regrade-dev-idle.sh keeps the first result as score.first.json); the regrade stands once it exists.
@@ -436,6 +455,9 @@ def main():
                         reasons = [r for r in reasons if r]
                         score['score'] = 0.0
                         raw, mapping = f'无效提交（{reasons[0] if reasons else "提交失败"}）', '任一用例失败或提交检查未通过记 0'
+                    elif TASKS[task] == 'conic' and score.get('complete') is False and score.get('cases'):
+                        raw = f'未测（评分不完整：{score["cases"]} / 650 例有结果，缺的分片在评测侧出错）'
+                        mapping, score['score'] = '评测方问题，记未测（不记 0）', None
                     elif TASKS[task] == 'conic' and score.get('p') is None:
                         score['score'] = 0.0
                         raw, mapping = '无效提交（提交检查未通过，650 例均未运行）', '无效提交记 0'
@@ -453,6 +475,8 @@ def main():
                 note = rerun_note or NOTES.get((task, setting) if tag == 'sol' else (task, setting, model), '')
                 if (task, setting, model) in UNMEASURED and n == 1 and n < RERUN[(task, setting, model)][0]:
                     raw, mapping, value, note = '未测', '评测方问题，记未测（不记 0）', None, UNMEASURED[(task, setting, model)]
+                if (task, setting, model, n) in VOID:
+                    raw, mapping, value, note = '未测', '评测方问题，记未测（不记 0）', None, VOID[(task, setting, model, n)]
                 if (task, setting, model) in REGRADE and n == 1:   # every regrade concerns a first attempt
                     regraded = (folder / 'score.first.json').exists()
                     if not regraded:

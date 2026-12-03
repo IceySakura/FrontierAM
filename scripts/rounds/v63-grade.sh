@@ -62,16 +62,21 @@ suite() {  # task, submission|--reference -> suite id; grades it now
             >> var/stores/store/reruns/v63-worker.log 2>&1
     fi
     # another loop's worker for the same task may still be grading some of this suite's shards
-    # a shard that is in no queue and not done has failed: give up this suite (the cell is regraded on a later pass)
+    # a shard that is in no queue and not done has failed: give up this suite (the cell is regraded on a later pass);
+    # so has a done shard whose verifier reported an environment error, since it has no case results (qwen4 conic, 12-01)
     local state
     while state=$(python3 -c "
 import json,os
 r=json.load(open('$STORE/suites/$id.json')); q='$STORE/jobs/'
+def env_error(job):
+    try: return json.load(open('$STORE/results/'+job+'/grade/grading_result.json')).get('exit_status')=='runtime_error_by_env'
+    except (OSError, ValueError): return False
 s=[next((k for k in ('done','pending','running','held') if os.path.exists(q+k+'/'+x['job']+'.json')),'lost') for x in r['shards']]
+s=['lost' if k=='done' and env_error(x['job']) else k for k, x in zip(s, r['shards'])]
 print('lost' if 'lost' in s else 'done' if all(k=='done' for k in s) else 'wait')"); [ "$state" = wait ]; do
         sleep 30
     done
-    [ "$state" = done ] || { echo "{\"suite\": \"$id\", \"event\": \"shard_lost\"}" >&2; return 1; }
+    [ "$state" = done ] || { log "\"event\": \"shard_lost\", \"label\": \"${label:-}\", \"suite\": \"$id\""; return 1; }
     echo "$id"
 }
 
@@ -97,6 +102,8 @@ anchors() {  # only for this loop's tasks: a task outside V63_TASKS may have no 
 grade() {  # setting, task
     local setting=$1 task=$2 label="$PFX$1-$2-$N" attempt_log="var/stores/store/reruns/v63-$TAG-$1-$2-$N.log" sub id out
     done_event graded "$label" && return 0
+    # a cell whose suites lost a shard three times is left for a look by hand instead of being queued again
+    [ "$(grep -c "\"event\": \"shard_lost\", \"label\": \"$label\"" "$LOG")" -ge 3 ] && return 1
     sub=$(frozen "$attempt_log")
     [ -z "$sub" ] && return 1                       # attempt still running
     case " $TIMED " in *" $task "*) attempts_running && return 1;; esac
