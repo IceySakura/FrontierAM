@@ -409,6 +409,19 @@
           "score": 53.055,
           "notes_md": "",
           "folder": "v2/glm-5.4-single-1"
+        },
+        {
+          "model": "glm-5.3",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 1,
+          "submission": "fluorescence-deconvolution-v2-20261203T141502Z-e6d353",
+          "store": "var/stores/store-v63",
+          "raw": "nMSE \\(E = 0.29826\\)，96 例，单例最长 0.32 秒（RL20：\\(U = 0.71508\\)，参照 r3（358 个配置中按公开数据选定：原始–对偶 KL + TV，120 次）：\\(W = 0.27155\\)）",
+          "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+          "score": 46.99,
+          "notes_md": "",
+          "folder": "v2/glm-5.3-single-1"
         }
       ],
       "candidate": true
