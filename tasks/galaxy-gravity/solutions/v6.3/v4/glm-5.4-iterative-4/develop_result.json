@@ -1,0 +1,22 @@
+{
+  "harness": "claude",
+  "route": {
+    "provider": "zhipu",
+    "dialect": "anthropic",
+    "context_window": 1000000,
+    "max_output": 131072,
+    "effort": "max"
+  },
+  "protocol": "v6.3",
+  "setting": "iterative",
+  "exit_code": 0,
+  "agent_stop_reason": "turn_completed",
+  "development_seconds": 9224.084160478786,
+  "source_frozen": false,
+  "freeze_error": "empty submission",
+  "evaluations": [],
+  "test_submissions": 0,
+  "task_status": "invalid_submission",
+  "http_attempts": 160,
+  "agent_eligible": true
+}
