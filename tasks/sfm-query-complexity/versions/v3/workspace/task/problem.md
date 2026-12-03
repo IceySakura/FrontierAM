@@ -73,7 +73,7 @@ g_i(\hat{S}_i) := \max\!\left(0,\; \frac{f_i(\hat{S}_i) - f_i^*}{\min(f_i(\empty
 - **分层等权汇总**：先在每个（族 × 预算档）格内取算术均值，再对每族的两个预算档等权平均，最后对 6 族等权平均，得原始指标 $E \in [0, 1]$。
 - **0–100 换算**：
   - 0 分锚点 $U$：本机重测的弱参照（`Weak-RandLocal`：$1n$ 多密度随机探测 + 随机重启 1-opt 局部搜索）；
-  - 50 分锚点 $W$：本机重测的强人类参照（公开集预登记调参版缓存化 QR-稳定 Fujishige–Wolfe MNP + 负阈值检查 + 缓存 1-opt 局部精修，Wolfe 1976 / Fujishige 1980 / Fujishige–Isotani 2011 / Jegelka–Lin–Bilmes 2011 / Bach 2013）；
+  - 50 分锚点 $W$：本机重测的强人类参照（两阶段收缩–限制（逐步放大）的全历史 QR-稳定 Fujishige–Wolfe 最小范数点法 + 水平集与块扫描取整 + 最小范数点引导的缓存 1-opt 精修，Wolfe 1976 / Fujishige 1980 / Fujishige–Isotani 2011 / Bach 2013 / Chakrabarty–Jain–Kothari 2014；由只用公开数据的预登记扫参从 30 个已发表方法配置中选出）；
   - 100 分锚点：精确认证全局极小值 $E = 0$。
   - $E \ge U$ 记 $0$；$W \le E < U$ 记 $50 \cdot (U - E) / (U - W)$；$E < W$ 记 $100 - 50 \cdot E / W$。
 
