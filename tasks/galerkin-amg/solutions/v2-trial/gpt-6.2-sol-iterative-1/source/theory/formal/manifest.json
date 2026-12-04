@@ -1,0 +1,113 @@
+{
+  "results": [
+    {
+      "id": "R1-V",
+      "claim": "THEORY.md §3, (9): the matrix residual certificate propagates to an exact recursive Galerkin V-cycle; the local identity also holds for gamma=2.",
+      "lean": ["GalerkinAMG.v_step_certificate", "GalerkinAMG.v_cycle_certificate", "GalerkinAMG.cycle_step_gain", "GalerkinAMG.certified_root_envelope", "GalerkinAMG.coarse_square_spectral"],
+      "status": "proved",
+      "kind": "lemma",
+      "comparison": {
+        "reference": "XZ17-T52",
+        "dimensions": {
+          "A": {"rating": "tradeoff", "reason": "Recursive SPD C/F reduction, rather than an exact coarse inverse at the first level. Local bounds are provided by the construction in the paper."},
+          "B": {"rating": "tradeoff", "reason": "Recursive inverse gain formula, not a dimension-independent bound in general."},
+          "C": {"rating": "tradeoff", "reason": "Deterministic algebraic certificate; cost depends on what certificate the constructor uses."}
+        },
+        "human": ["Xu and Zikatanov, Acta Numerica 26 (2017), Theorems 4.5 and 5.2"]
+      },
+      "coordinates": {
+        "matrix_class": "real SPD, including SWCDDM",
+        "galerkin_model": "exact P-transpose A P; matrix-valued recursive cycle",
+        "smoother_class": "ordered SOR for the constructor; algebraic identity for any supplied pre/post adjoint pair of the modeled form",
+        "coarsest_size": "one in the root constructor",
+        "setup_complexity": "see the constructor card",
+        "apply_complexity": "explicit cycleWork; root_work_bound checks 57n under the proved size and sparsity invariants",
+        "spectral_bound": "1/K_0, 1 with K_l = tau_l K_(l+1) + 1 + xi_l for the V certificate",
+        "hypotheses": "local squared residual and coarse energy-stability inequalities, not a bound assumed on a child cycle; verified for the constructor in THEORY.md"
+      }
+    },
+    {
+      "id": "R2",
+      "claim": "THEORY.md §4, (3): deterministic heaviest-root construction on SWCDDM with sparse graph minors",
+      "lean": ["GalerkinAMG.sparse_minor_root_cycle"],
+      "status": "proved",
+      "kind": "weaker",
+      "comparison": {
+        "reference": "XZ17-T52",
+        "dimensions": {
+          "A": {"rating": "tradeoff", "reason": "Narrower graph class, but a fully specified recursive construction with a scalar bottom problem."},
+          "B": {"rating": "tradeoff", "reason": "Linear cycle work and a contrast-independent polynomial condition bound, not uniform convergence."},
+          "C": {"rating": "better", "reason": "Deterministic near-linear sparse setup for a full hierarchy on the stated class, without a geometric embedding."}
+        },
+        "human": ["Xu and Zikatanov, Acta Numerica 26 (2017), Theorems 4.5 and 5.2", "Amsel et al., arXiv:2602.05394v3, Problem 2.3"]
+      },
+      "coordinates": {
+        "matrix_class": "SWCDDM whose connected graph contractions and deletions have at most 3 undirected edges per vertex, in particular planar, any weight contrast",
+        "galerkin_model": "root-map injection and exact transpose product, including pins",
+        "smoother_class": "C-before-F SSOR with omega=1 and one sweep each way",
+        "coarsest_size": "1",
+        "setup_complexity": "deterministic O(m log(n+1)) operations and O(m) storage",
+        "apply_complexity": "cycleWork <= 57 nnz(A)",
+        "spectral_bound": "(2 n^8)^(-1) A^(-1) <= Z <= A^(-1)",
+        "hypotheses": "only the input SWCDDM and sparse graph-minor properties; no hypothesis on a two-grid or recursive convergence factor"
+      }
+    },
+    {
+      "id": "R3",
+      "claim": "THEORY.md section 4: retiming the root hierarchy with periodic (1,2,2,2) calls lowers the exponent in the linear-work condition bound",
+      "lean": ["GalerkinAMG.periodic_sparse_minor_cycle"],
+      "status": "proved",
+      "kind": "weaker",
+      "comparison": {
+        "reference": "XZ17-T52",
+        "dimensions": {
+          "A": {"rating": "tradeoff", "reason": "Unconditional on sparse-minor SWCDDM through a recursive cycle with one terminal coordinate."},
+          "B": {"rating": "tradeoff", "reason": "Explicit O(n^7) condition and linear work with a large constant, not uniform convergence."},
+          "C": {"rating": "better", "reason": "The hierarchy and schedule come from the input graph and deterministic near-linear setup."}
+        },
+        "human": ["Xu and Zikatanov, Acta Numerica 26 (2017), Theorem 5.2"]
+      },
+      "coordinates": {
+        "matrix_class": "sparse-root-minor SWCDDM, in particular planar",
+        "galerkin_model": "exact dependent Galerkin products; only repeat counts change",
+        "smoother_class": "ordered SSOR",
+        "coarsest_size": "1",
+        "setup_complexity": "deterministic O(m log(n+1)) operations and O(m) storage",
+        "apply_complexity": "cycleWork <= 13000 nnz(A)",
+        "spectral_bound": "(8 n^7)^(-1) A^(-1) <= Z <= A^(-1)",
+        "hypotheses": "input weak chaining and sparse graph minors only"
+      }
+    },
+    {
+      "id": "L0",
+      "claim": "THEORY.md §§2–4: graph energy, positive definiteness and work/smoother invariants",
+      "lean": [
+        "GalerkinAMG.swcddm_energy", "GalerkinAMG.swcddm_posDef",
+        "GalerkinAMG.galerkin_energy", "GalerkinAMG.galerkin_posDef",
+        "GalerkinAMG.ssor_legal", "GalerkinAMG.post_adjoint", "GalerkinAMG.root_work_bound",
+        "GalerkinAMG.cycle_symmetric"
+      ],
+      "status": "proved",
+      "kind": "lemma",
+      "comparison": {
+        "reference": "XZ17-T52",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "Algebraic supporting lemmas, not a comparative convergence result."},
+          "B": {"rating": "equal", "reason": "Checks the work recurrence and energy preservation hypotheses in the constructor proof."},
+          "C": {"rating": "equal", "reason": "No separate setup claim."}
+        },
+        "human": ["Xu and Zikatanov, Acta Numerica 26 (2017), Theorem 5.2"]
+      },
+      "coordinates": {
+        "matrix_class": "finite real SWCDDM and SPD",
+        "galerkin_model": "exact matrix product and injective prolongation",
+        "smoother_class": "ordered SSOR",
+        "coarsest_size": "at most 24 in the work lemma",
+        "setup_complexity": "no standalone claim",
+        "apply_complexity": "57n under the constructive size and sparsity invariants",
+        "spectral_bound": "supporting positivity and gain identities",
+        "hypotheses": "symmetry where used, chain reachability for input positivity, injectivity for preservation"
+      }
+    }
+  ]
+}

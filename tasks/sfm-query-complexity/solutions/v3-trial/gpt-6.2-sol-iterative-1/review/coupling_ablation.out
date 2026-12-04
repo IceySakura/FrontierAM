@@ -1,0 +1,6 @@
+Public 48 cases, official driver; public anchors U=0.7054, W=0.3731.
+frozen submission     E=0.4010 score=45.80 (0 fails, max wall 1.43 s)
+SFM_NO_ENVELOPE=1     E=0.4044 score=45.29 (0 fails, max wall 1.42 s)
+The switch only disables theory_step (the extra small-window envelope refinement). The main loop's envelope_move
+("Run the analyzed two-sided move after a complete marginal sweep", called at solve.py:219, 308, 504) and
+defect_pair / row_coarsen cannot be removed without dismantling the program: the analyzed algorithm is its skeleton.

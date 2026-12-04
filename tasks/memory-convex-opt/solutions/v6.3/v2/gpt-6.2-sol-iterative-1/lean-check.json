@@ -1,0 +1,139 @@
+{
+ "source": "/data/workspace/FrontierAM/tasks/memory-convex-opt/solutions/v2-trial/gpt-6.2-sol-iterative-1/source",
+ "toolchain": "leanprover/lean4:v4.35.0",
+ "packages": {
+  "cslib": "5b56df99362532c46e1175381fbbdd755bd56030",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+  "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+  "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+  "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+  "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+  "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+  "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+  "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+ },
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "paranoid": false,
+ "manifest_problems": [],
+ "work": "/data/workspace/FrontierAM/var/lean-check/lean-check-e8464b",
+ "fixed": {},
+ "lean_files": [
+  "Theory/Model.lean",
+  "Theory/Proofs.lean",
+  "Theory/Protocol.lean",
+  "Theory/Statements.lean"
+ ],
+ "statement_layer": {
+  "Theory.Statements": [],
+  "Theory.Protocol": [],
+  "Theory.Model": []
+ },
+ "results": [
+  {
+   "id": "FPS",
+   "claim": "THEORY.md Theorem FPS: fixed-plane stratification at 1+K q^2 queries and (5d+2)p+2dl+6d+1 persistent bits",
+   "lean": [
+    "MCO.fps_guarantee"
+   ],
+   "status": "stated",
+   "comparison": {
+    "reference": "WS19",
+    "dimensions": {
+     "A": {
+      "rating": "tradeoff",
+      "reason": "Ridge-hinge sums, randomized with constant success, not all convex Lipschitz objectives"
+     },
+     "B": {
+      "rating": "better",
+      "reason": "T=O(d^(11/12) eps^(-5/3)) vs O(eps^(-2)) at eps=d^-c for c>11/4 and O(d log(d/eps)) bits"
+     },
+     "C": {
+      "rating": "equal",
+      "reason": "Linear arithmetic work per oracle step, with fresh finite randomness and exactly encoded persistent vectors"
+     }
+    },
+    "human": [
+     "Woodworth and Srebro, COLT 2019; near-linear-memory projected subgradient upper bound"
+    ]
+   },
+   "verified": false
+  },
+  {
+   "id": "FPS-core",
+   "claim": "Exact field cardinal, feasibility of the encoded run, tile geometry and variance, and the rounded projected acceleration step",
+   "lean": [
+    "MCO.encodeFPS",
+    "MCO.query_in_ball",
+    "MCO.chart_safe",
+    "MCO.update_safe",
+    "MCO.fps_feasibility",
+    "MCO.rounding_vector",
+    "MCO.legal_grad_bound",
+    "MCO.directional_weight",
+    "MCO.at_most_three_tiles",
+    "MCO.crossing_grid_bound",
+    "MCO.one_ridge_variance",
+    "MCO.energy_rounding",
+    "MCO.finite_expected_step",
+    "MCO.accelerated_energy_with_constraints",
+    "MCO.accelerated_energy"
+   ],
+   "status": "proved",
+   "comparison": {
+    "reference": "WS19",
+    "dimensions": {
+     "A": {
+      "rating": "tradeoff",
+      "reason": "Key lemmas for stratified smoothing rather than an optimization guarantee on all convex functions"
+     },
+     "B": {
+      "rating": "tradeoff",
+      "reason": "Implements the encoding and energy decrease that enter FPS; independent tile count gives variance improvement"
+     },
+     "C": {
+      "rating": "equal",
+      "reason": "Vector operations and componentwise encoding as in the FPS construction"
+     }
+    },
+    "human": [
+     "Woodworth and Srebro, COLT 2019"
+    ]
+   },
+   "verified": true
+  }
+ ],
+ "runs": {
+  "all": {
+   "theorems": [
+    "MCO.encodeFPS",
+    "MCO.query_in_ball",
+    "MCO.chart_safe",
+    "MCO.update_safe",
+    "MCO.fps_feasibility",
+    "MCO.rounding_vector",
+    "MCO.legal_grad_bound",
+    "MCO.directional_weight",
+    "MCO.at_most_three_tiles",
+    "MCO.crossing_grid_bound",
+    "MCO.one_ridge_variance",
+    "MCO.energy_rounding",
+    "MCO.finite_expected_step",
+    "MCO.accelerated_energy_with_constraints",
+    "MCO.accelerated_energy"
+   ],
+   "accepted": true,
+   "exit_code": 0,
+   "seconds": 116.4,
+   "errors": [],
+   "last_line": "Your solution is okay!"
+  }
+ },
+ "verified": [
+  "FPS-core"
+ ]
+}

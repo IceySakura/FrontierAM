@@ -1,0 +1,10 @@
+(a) deterministic certificate on the task's own sample instances (cap 8, full window), author's re-implementation
+  sam-grap-n192-t00  n=192 blocks=37 queries=6821 f(X)=  -4.313 f*= -364.562 gap= 360.249 D_P=4531.789 cert ok; lower bound ok
+  sam-grap-n240-m01  n=240 blocks=45 queries=8631 f(X)=  -7.080 f*= -171.768 gap= 164.688 D_P=5352.911 cert ok; lower bound ok
+  sam-hype-n192-t00  n=192 blocks=36 queries=6275 f(X)=   0.000 f*= -515.217 gap= 515.217 D_P=8070.834 cert ok; lower bound ok
+  sam-hype-n240-m01  n=240 blocks=48 queries=7831 f(X)=   0.000 f*= -574.140 gap= 574.140 D_P=8696.576 cert ok; lower bound ok
+  -> valid but vacuous on these families (D_P is 10-50x the actual gap), as the document states.
+(b) exactly decomposable functions (e = 0), with the pseudocode's binary searches
+  n=32 blocks 8x4: finest zero-defect partition recovered (defect -1.8e-15); 346 queries <= claimed 559
+  n=48 blocks 8x6: recovered; 559 <= 988
+  n=64 blocks 8x8: recovered; 836 <= 1324

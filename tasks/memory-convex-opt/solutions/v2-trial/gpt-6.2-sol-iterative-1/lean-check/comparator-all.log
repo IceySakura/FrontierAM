@@ -1,0 +1,73 @@
+Resolving dependencies
+Building Theory.Statements
+⚠ [3593/3595] Built Theory.Model (3.1s)
+warning: Theory/Model.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Model.lean: imports `Mathlib.Analysis.Convex.Function` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Model.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3594/3595] Built Theory.Protocol (3.2s)
+⚠ [3595/3595] Built Theory.Statements (3.3s)
+warning: Theory/Statements.lean: imports `Mathlib.Probability.Moments.Variance` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean:9:8: declaration uses `sorry`
+warning: Theory/Statements.lean:13:8: declaration uses `sorry`
+warning: Theory/Statements.lean:19:8: declaration uses `sorry`
+warning: Theory/Statements.lean:31:8: declaration uses `sorry`
+warning: Theory/Statements.lean:44:8: declaration uses `sorry`
+warning: Theory/Statements.lean:51:8: declaration uses `sorry`
+warning: Theory/Statements.lean:68:8: declaration uses `sorry`
+warning: Theory/Statements.lean:73:8: declaration uses `sorry`
+warning: Theory/Statements.lean:79:8: declaration uses `sorry`
+warning: Theory/Statements.lean:85:8: declaration uses `sorry`
+warning: Theory/Statements.lean:91:8: declaration uses `sorry`
+warning: Theory/Statements.lean:97:8: declaration uses `sorry`
+warning: Theory/Statements.lean:105:8: declaration uses `sorry`
+warning: Theory/Statements.lean:110:8: declaration uses `sorry`
+warning: Theory/Statements.lean:116:8: declaration uses `sorry`
+warning: Theory/Statements.lean:129:8: declaration uses `sorry`
+Build completed successfully (3595 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, MCO.encodeFPS, MCO.query_in_ball, MCO.chart_safe, MCO.update_safe, MCO.fps_feasibility, MCO.rounding_vector, MCO.legal_grad_bound, MCO.directional_weight, MCO.at_most_three_tiles, MCO.crossing_grid_bound, MCO.one_ridge_variance, MCO.energy_rounding, MCO.finite_expected_step, MCO.accelerated_energy_with_constraints, MCO.accelerated_energy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Statements
+Building Theory.Proofs
+⚠ [3203/3352] Replayed Theory.Model
+warning: Theory/Model.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Model.lean: imports `Mathlib.Analysis.Convex.Function` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Model.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3595/3595] Built Theory.Proofs (17s)
+warning: Theory/Proofs.lean: imports `Mathlib.Probability.Moments.Variance` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean:61:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Theory/Proofs.lean:278:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Theory/Proofs.lean:284:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Theory/Proofs.lean:396:13: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Theory/Proofs.lean:411:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [project, hx]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Theory/Proofs.lean:413:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Theory/Proofs.lean:437:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Theory/Proofs.lean:441:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Build completed successfully (3595 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, MCO.encodeFPS, MCO.query_in_ball, MCO.chart_safe, MCO.update_safe, MCO.fps_feasibility, MCO.rounding_vector, MCO.legal_grad_bound, MCO.directional_weight, MCO.at_most_three_tiles, MCO.crossing_grid_bound, MCO.one_ridge_variance, MCO.energy_rounding, MCO.finite_expected_step, MCO.accelerated_energy_with_constraints, MCO.accelerated_energy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Proofs
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

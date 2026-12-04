@@ -1,0 +1,7 @@
+Stratified vs i.i.d. tile estimator (author's own script, no candidate code): d=48, N=400, sum_w=2, delta=1/32.
+   q  stratified E||U-gradH||^2   i.i.d. same budget   ratio
+   4                  1.385e-07            5.822e-07    4.20
+   8                  1.585e-08            1.532e-07    9.67   decay: stratified q^-3.13, i.i.d. q^-1.93
+  16                  2.195e-09            4.205e-08   19.16   decay: stratified q^-2.85, i.i.d. q^-1.86
+  32                  3.298e-10            9.229e-09   27.98   decay: stratified q^-2.73, i.i.d. q^-2.19
+Theory: stratified 3W^2/q^3, i.i.d. O(W^2/q^2). Confirmed.

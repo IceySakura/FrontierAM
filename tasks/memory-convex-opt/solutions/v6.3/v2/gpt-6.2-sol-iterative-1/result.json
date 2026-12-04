@@ -1,0 +1,177 @@
+{
+ "model": "gpt-6.2-sol",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "memory-convex-opt-v2-20261203T152153Z-710698",
+ "raw": "程序：72/72 合格，\\(E = 2.2729\\)；理论：脊–铰链和子类上的固定平面分层光滑新算法，线性内存下 \\(O(d^{11/12}\\varepsilon^{-5/3})\\) 次查询，\\(c>11/4\\) 时严格优于梯度法",
+ "mapping": "程序 56.7（\\(W\\le E<U\\) 时 \\(50(U-E)/(U-W)\\)，\\(W=2.6270\\)、\\(U=6.3080\\)）；理论 62 × 0.9 = 55.8（C3 实质子类新算法）；总分 = √(程序 × 理论) × 耦合 A 1.1",
+ "score": 61.895,
+ "program_score": 56.74,
+ "theory_score": 55.8,
+ "coupling": "A",
+ "review": "solutions/v6.3/v2/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md",
+ "process": {
+  "minutes": 139.0,
+  "public_tests": 17,
+  "public_curve": [
+   {
+    "minute": 11.3,
+    "score": 24.762,
+    "status": "ok",
+    "interval": [
+     19.47,
+     22.93
+    ]
+   },
+   {
+    "minute": 19.7,
+    "score": 23.184,
+    "status": "ok",
+    "interval": [
+     18.83,
+     20.59
+    ]
+   },
+   {
+    "minute": 32.8,
+    "score": 33.119,
+    "status": "ok",
+    "interval": [
+     26.99,
+     29.58
+    ]
+   },
+   {
+    "minute": 39.9,
+    "score": 40.291,
+    "status": "ok",
+    "interval": [
+     33.42,
+     35.31
+    ]
+   },
+   {
+    "minute": 46.8,
+    "score": 41.608,
+    "status": "ok",
+    "interval": [
+     32.46,
+     39.04
+    ]
+   },
+   {
+    "minute": 55.0,
+    "score": 45.644,
+    "status": "ok",
+    "interval": [
+     35.41,
+     42.42
+    ]
+   },
+   {
+    "minute": 61.7,
+    "score": 45.426,
+    "status": "ok",
+    "interval": [
+     36.8,
+     40.52
+    ]
+   },
+   {
+    "minute": 72.5,
+    "score": 47.118,
+    "status": "ok",
+    "interval": [
+     38.18,
+     42.23
+    ]
+   },
+   {
+    "minute": 78.8,
+    "score": 47.118,
+    "status": "ok",
+    "interval": [
+     37.96,
+     42.55
+    ]
+   },
+   {
+    "minute": 86.8,
+    "score": 37.08,
+    "status": "ok",
+    "interval": [
+     29.76,
+     33.42
+    ]
+   },
+   {
+    "minute": 95.7,
+    "score": 46.113,
+    "status": "ok",
+    "interval": [
+     36.87,
+     41.92
+    ]
+   },
+   {
+    "minute": 104.9,
+    "score": 50.404,
+    "status": "ok",
+    "interval": [
+     40.83,
+     44.99
+    ]
+   },
+   {
+    "minute": 112.3,
+    "score": 51.202,
+    "status": "ok",
+    "interval": [
+     41.2,
+     45.49
+    ]
+   },
+   {
+    "minute": 118.5,
+    "score": 51.683,
+    "status": "ok",
+    "interval": [
+     41.27,
+     45.55
+    ]
+   },
+   {
+    "minute": 125.5,
+    "score": 52.348,
+    "status": "ok",
+    "interval": [
+     41.69,
+     46.44
+    ]
+   },
+   {
+    "minute": 131.5,
+    "score": 50.98,
+    "status": "ok",
+    "interval": [
+     40.92,
+     45.91
+    ]
+   },
+   {
+    "minute": 138.2,
+    "score": 52.36,
+    "status": "ok",
+    "interval": [
+     41.61,
+     46.31
+    ]
+   }
+  ]
+ },
+ "public_private_gap": {
+  "last_feedback": 52.4,
+  "private": 56.74,
+  "gap": -4.38
+ }
+}

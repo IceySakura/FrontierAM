@@ -1,0 +1,65 @@
+Resolving dependencies
+Building Theory.Statements
+⚠ [3137/3137] Built Theory.Statements (3.4s)
+warning: Theory/Statements.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Data.Fintype.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Data.Finset.BooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Data.Finset.Dedup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean:120:8: declaration uses `sorry`
+warning: Theory/Statements.lean:124:8: declaration uses `sorry`
+warning: Theory/Statements.lean:129:8: declaration uses `sorry`
+warning: Theory/Statements.lean:133:8: declaration uses `sorry`
+warning: Theory/Statements.lean:138:8: declaration uses `sorry`
+warning: Theory/Statements.lean:143:8: declaration uses `sorry`
+warning: Theory/Statements.lean:148:8: declaration uses `sorry`
+warning: Theory/Statements.lean:152:8: declaration uses `sorry`
+warning: Theory/Statements.lean:158:8: declaration uses `sorry`
+warning: Theory/Statements.lean:163:8: declaration uses `sorry`
+warning: Theory/Statements.lean:169:8: declaration uses `sorry`
+warning: Theory/Statements.lean:174:8: declaration uses `sorry`
+warning: Theory/Statements.lean:179:8: declaration uses `sorry`
+warning: Theory/Statements.lean:183:8: declaration uses `sorry`
+warning: Theory/Statements.lean:188:8: declaration uses `sorry`
+warning: Theory/Statements.lean:194:8: declaration uses `sorry`
+warning: Theory/Statements.lean:201:8: declaration uses `sorry`
+warning: Theory/Statements.lean:205:8: declaration uses `sorry`
+warning: Theory/Statements.lean:209:8: declaration uses `sorry`
+warning: Theory/Statements.lean:213:8: declaration uses `sorry`
+warning: Theory/Statements.lean:218:8: declaration uses `sorry`
+warning: Theory/Statements.lean:223:8: declaration uses `sorry`
+warning: Theory/Statements.lean:228:8: declaration uses `sorry`
+warning: Theory/Statements.lean:232:8: declaration uses `sorry`
+warning: Theory/Statements.lean:236:8: declaration uses `sorry`
+warning: Theory/Statements.lean:241:8: declaration uses `sorry`
+warning: Theory/Statements.lean:246:8: declaration uses `sorry`
+warning: Theory/Statements.lean:250:8: declaration uses `sorry`
+warning: Theory/Statements.lean:256:8: declaration uses `sorry`
+warning: Theory/Statements.lean:262:8: declaration uses `sorry`
+warning: Theory/Statements.lean:266:8: declaration uses `sorry`
+warning: Theory/Statements.lean:270:8: declaration uses `sorry`
+warning: Theory/Statements.lean:275:8: declaration uses `sorry`
+warning: Theory/Statements.lean:280:8: declaration uses `sorry`
+warning: Theory/Statements.lean:287:8: declaration uses `sorry`
+warning: Theory/Statements.lean:295:8: declaration uses `sorry`
+warning: Theory/Statements.lean:299:8: declaration uses `sorry`
+warning: Theory/Statements.lean:303:8: declaration uses `sorry`
+warning: Theory/Statements.lean:308:8: declaration uses `sorry`
+warning: Theory/Statements.lean:315:8: declaration uses `sorry`
+warning: Theory/Statements.lean:321:8: declaration uses `sorry`
+Build completed successfully (3137 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, SFM.eval_twoSidedTree_value, SFM.two_sided_defect_progress, SFM.envelope_sandwich, SFM.envelope_cost_eq, SFM.assembled_sfm_gap, SFM.exact_on_zero_defect, SFM.mass_nonneg, SFM.mass_eq_defect, SFM.mass_positive_of_defect, SFM.separated_pair_has_no_mass, SFM.trace_refines_zero, SFM.coarsened_exact_and_finest, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Statements
+Building Theory.Proofs
+⚠ [3137/3137] Built Theory.Proofs (6.1s)
+warning: Theory/Proofs.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Data.Fintype.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Data.Finset.BooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Data.Finset.Dedup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (3137 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, SFM.eval_twoSidedTree_value, SFM.two_sided_defect_progress, SFM.envelope_sandwich, SFM.envelope_cost_eq, SFM.assembled_sfm_gap, SFM.exact_on_zero_defect, SFM.mass_nonneg, SFM.mass_eq_defect, SFM.mass_positive_of_defect, SFM.separated_pair_has_no_mass, SFM.trace_refines_zero, SFM.coarsened_exact_and_finest, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Proofs
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

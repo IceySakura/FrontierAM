@@ -1,0 +1,12 @@
+Public 48 cases, official driver; public anchors U=6.2892, W=2.4827.
+full = frozen submission; planar-only = every dispatch target forced to the general fixed-plane (FPS) engine,
+elliptic reduction and packed elimination disabled.
+full        E=2.3656 score=52.36 (0 fails)
+planar-only E=2.6781 score=47.43 (0 fails)
+family              full  planar-only     diff
+hinge_l1_erm       1.593        2.132   +0.539
+ill_cond_quad_l1   0.015        0.015   +0.000
+max_affine_chain   6.122        5.932   -0.190
+max_quadratics     1.412        1.412   +0.000
+memory_trap        3.501        5.038   +1.537
+spectral_pencil    1.550        1.538   -0.012

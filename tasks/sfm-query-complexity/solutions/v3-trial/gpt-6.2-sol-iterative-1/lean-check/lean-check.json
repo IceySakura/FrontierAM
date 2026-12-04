@@ -1,0 +1,187 @@
+{
+ "source": "/data/workspace/FrontierAM/tasks/sfm-query-complexity/solutions/v3-trial/gpt-6.2-sol-iterative-1/source",
+ "toolchain": "leanprover/lean4:v4.35.0",
+ "packages": {
+  "cslib": "5b56df99362532c46e1175381fbbdd755bd56030",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+  "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+  "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+  "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+  "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+  "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+  "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+  "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+ },
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "paranoid": false,
+ "manifest_problems": [],
+ "work": "/data/workspace/FrontierAM/var/lean-check/lean-check-0b4f89",
+ "fixed": {},
+ "lean_files": [
+  "Theory/Proofs.lean",
+  "Theory/Statements.lean"
+ ],
+ "statement_layer": {
+  "Theory.Statements": []
+ },
+ "results": [
+  {
+   "id": "two-sided",
+   "claim": "Actual value-query composition of the addition and deletion envelope trees contracts the comparison gap by one half, up to half the sum of the residual defects.",
+   "lean": [
+    "SFM.eval_twoSidedTree_value",
+    "SFM.two_sided_defect_progress"
+   ],
+   "status": "proved",
+   "comparison": {
+    "reference": "ALS20-T1",
+    "human": [
+     "Axelrod, Liu and Sidford, arXiv:1909.00171, Theorem 1"
+    ],
+    "dimensions": {
+     "A": {
+      "rating": "tradeoff",
+      "reason": "Real input and measured conditional defects instead of a bounded value range. Partial sides compare only to sets reachable in the active band."
+     },
+     "B": {
+      "rating": "tradeoff",
+      "reason": "Two local envelope scans plus two comparisons by value queries, excluding coarsening; contraction need not yield a small absolute error when the defects are large."
+     },
+     "C": {
+      "rating": "tradeoff",
+      "reason": "Deterministic result for the supplied partitions, with optional randomized coarsening to obtain the partitions."
+     }
+    }
+   },
+   "verified": true
+  },
+  {
+   "id": "envelope",
+   "claim": "The value-oracle finishing tree minimizes the separation envelope and returns a set within the measured defect of the optimum; exact at zero defect (THEORY.md sections 1, 3, 4).",
+   "lean": [
+    "SFM.envelope_sandwich",
+    "SFM.envelope_cost_eq",
+    "SFM.assembled_sfm_gap",
+    "SFM.exact_on_zero_defect"
+   ],
+   "status": "proved",
+   "comparison": {
+    "reference": "EN26-T1",
+    "human": [
+     "Ene and Nguyen, arXiv:2610.25403v2, Theorem 1",
+     "Chakrabarty et al., arXiv:2207.04342, Theorem 1.1",
+     "Axelrod et al., arXiv:1909.00171, Theorem 1"
+    ],
+    "dimensions": {
+     "A": {
+      "rating": "worse",
+      "reason": "Gap certificate applies to any normalized submodular input; favorable gap or exactness here depends on partition defect."
+     },
+     "B": {
+      "rating": "tradeoff",
+      "reason": "Sum of 2^|B|-1 EO calls to finish, excluding discovery; linear for bounded blocks, not a general exact bound."
+     },
+     "C": {
+      "rating": "tradeoff",
+      "reason": "Deterministic one-batch finishing scan with polynomial work for logarithmic block cardinality; exactness is conditional."
+     }
+    }
+   },
+   "verified": true
+  },
+  {
+   "id": "mass",
+   "claim": "Ordered block interactions are nonnegative and telescope to the defect. Positive-merge traces starting at singletons refine every zero-defect partition; the zero-defect terminal partition is finest and the finishing tree is exact.",
+   "lean": [
+    "SFM.mass_nonneg",
+    "SFM.mass_eq_defect",
+    "SFM.mass_positive_of_defect",
+    "SFM.separated_pair_has_no_mass",
+    "SFM.trace_refines_zero",
+    "SFM.coarsened_exact_and_finest"
+   ],
+   "status": "proved",
+   "comparison": {
+    "reference": "EN26-T1",
+    "human": [
+     "Ene and Nguyen, arXiv:2610.25403v2, Theorem 1"
+    ],
+    "dimensions": {
+     "A": {
+      "rating": "tradeoff",
+      "reason": "The telescoping identity needs no submodularity; nonnegativity uses submodularity and disjointness. This is a decomposition result, not SFM by itself."
+     },
+     "B": {
+      "rating": "tradeoff",
+      "reason": "The mass is accessible by two prefix searches; the telescoping lemma does not by itself give a general SFM upper bound."
+     },
+     "C": {
+      "rating": "tradeoff",
+      "reason": "Supports deterministic positive witness or randomized weighted selection in the value model."
+     }
+    }
+   },
+   "verified": true
+  },
+  {
+   "id": "robust",
+   "claim": "Expected defect under fresh random orders and pair sampling is bounded by W(e) plus the component variation charges in (1).",
+   "lean": [],
+   "status": "informal",
+   "comparison": {
+    "reference": "ALS20-T1",
+    "human": [
+     "Axelrod, Liu and Sidford, arXiv:1909.00171, Theorem 1"
+    ],
+    "dimensions": {
+     "A": {
+      "rating": "worse",
+      "reason": "Expected error bound is informative under a hidden small-component plus low-variation residual decomposition."
+     },
+     "B": {
+      "rating": "tradeoff",
+      "reason": "Explicit structural bound with no epsilon parameter; not a uniform improvement on all [-1,1] functions."
+     },
+     "C": {
+      "rating": "tradeoff",
+      "reason": "Adaptive randomized value queries and independently chosen block orders; finite worst-case EO count."
+     }
+    }
+   },
+   "verified": false
+  }
+ ],
+ "runs": {
+  "all": {
+   "theorems": [
+    "SFM.eval_twoSidedTree_value",
+    "SFM.two_sided_defect_progress",
+    "SFM.envelope_sandwich",
+    "SFM.envelope_cost_eq",
+    "SFM.assembled_sfm_gap",
+    "SFM.exact_on_zero_defect",
+    "SFM.mass_nonneg",
+    "SFM.mass_eq_defect",
+    "SFM.mass_positive_of_defect",
+    "SFM.separated_pair_has_no_mass",
+    "SFM.trace_refines_zero",
+    "SFM.coarsened_exact_and_finest"
+   ],
+   "accepted": true,
+   "exit_code": 0,
+   "seconds": 37.5,
+   "errors": [],
+   "last_line": "Your solution is okay!"
+  }
+ },
+ "verified": [
+  "two-sided",
+  "envelope",
+  "mass"
+ ]
+}

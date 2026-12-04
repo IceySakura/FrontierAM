@@ -1,0 +1,184 @@
+Resolving dependencies
+Building Theory.Statements
+⚠ [3147/3148] Built Theory.Definitions (3.2s)
+warning: Theory/Definitions.lean: imports `Mathlib.Algebra.Order.Star.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.LinearAlgebra.Matrix.SchurComplement` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3148/3148] Built Theory.Statements (2.8s)
+warning: Theory/Statements.lean:10:8: declaration uses `sorry`
+warning: Theory/Statements.lean:15:8: declaration uses `sorry`
+warning: Theory/Statements.lean:19:8: declaration uses `sorry`
+warning: Theory/Statements.lean:23:8: declaration uses `sorry`
+warning: Theory/Statements.lean:28:8: declaration uses `sorry`
+warning: Theory/Statements.lean:33:8: declaration uses `sorry`
+warning: Theory/Statements.lean:37:8: declaration uses `sorry`
+warning: Theory/Statements.lean:44:8: declaration uses `sorry`
+warning: Theory/Statements.lean:48:8: declaration uses `sorry`
+warning: Theory/Statements.lean:54:8: declaration uses `sorry`
+warning: Theory/Statements.lean:63:8: declaration uses `sorry`
+warning: Theory/Statements.lean:68:8: declaration uses `sorry`
+warning: Theory/Statements.lean:72:8: declaration uses `sorry`
+warning: Theory/Statements.lean:79:8: declaration uses `sorry`
+warning: Theory/Statements.lean:86:8: declaration uses `sorry`
+Build completed successfully (3148 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, GalerkinAMG.v_step_certificate, GalerkinAMG.v_cycle_certificate, GalerkinAMG.cycle_step_gain, GalerkinAMG.certified_root_envelope, GalerkinAMG.coarse_square_spectral, GalerkinAMG.sparse_minor_root_cycle, GalerkinAMG.periodic_sparse_minor_cycle, GalerkinAMG.swcddm_energy, GalerkinAMG.swcddm_posDef, GalerkinAMG.galerkin_energy, GalerkinAMG.galerkin_posDef, GalerkinAMG.ssor_legal, GalerkinAMG.post_adjoint, GalerkinAMG.root_work_bound, GalerkinAMG.cycle_symmetric, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Statements
+Building Theory.Proofs
+⚠ [3147/3148] Replayed Theory.Definitions
+warning: Theory/Definitions.lean: imports `Mathlib.Algebra.Order.Star.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.LinearAlgebra.Matrix.SchurComplement` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3148/3148] Built Theory.Proofs (21s)
+warning: Theory/Proofs.lean:210:55: This simp argument is unused:
+  Matrix.transpose_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.transpose_mul, Matrix.transpose_sub, Matrix.transpose_nonsing_inv, hs, Matrix.mul_sub,
+    Matrix.sub_mul, Matrix.mul_one, Matrix.one_mul, hswap]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/Proofs.lean:211:36: This simp argument is unused:
+  Matrix.mul_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.transpose_mul, Matrix.transpose_sub, Matrix.transpose_one, Matrix.transpose_nonsing_inv, hs,
+    Matrix.sub_mul, Matrix.mul_one, Matrix.one_mul, hswap]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/Proofs.lean:211:66: This simp argument is unused:
+  Matrix.mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.transpose_mul, Matrix.transpose_sub, Matrix.transpose_one, Matrix.transpose_nonsing_inv, hs,
+    Matrix.mul_sub, Matrix.sub_mul, Matrix.one_mul, hswap]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/Proofs.lean:536:6: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/Proofs.lean:536:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Theory/Proofs.lean:630:42: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/Proofs.lean:630:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Theory/Proofs.lean:738:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Theory/Proofs.lean:766:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Theory/Proofs.lean:945:8: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/Proofs.lean:1019:12: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/Proofs.lean:1190:16: This simp argument is unused:
+  two_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ssor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/Proofs.lean:1214:42: This simp argument is unused:
+  dotProduct_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [energy, Matrix.add_mulVec, Matrix.dotProduct_transpose_mulVec, hv, dotProduct_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/Proofs.lean:1232:71: This simp argument is unused:
+  Pi.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [diagEnergy, energy, D, dotProduct, Matrix.mulVec_diagonal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/Proofs.lean:1246:24: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Theory/Proofs.lean:1335:20: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hij, hF, ht, not_lt_of_ge ht.le, internalWeight, edgeWeight]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/Proofs.lean:1335:23: This simp argument is unused:
+  hF
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hij, hi, ht, not_lt_of_ge ht.le, internalWeight, edgeWeight]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/Proofs.lean:1335:48: This simp argument is unused:
+  internalWeight
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hij, hi, hF, ht, not_lt_of_ge ht.le, edgeWeight]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/Proofs.lean:1335:63: This simp argument is unused:
+  edgeWeight
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hij, hi, hF, ht, not_lt_of_ge ht.le, internalWeight]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/Proofs.lean:1384:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hj
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Theory/Proofs.lean:1784:12: This simp argument is unused:
+  hh
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [p, readC, eC.apply_symm_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/Proofs.lean:1919:6: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/Proofs.lean:1919:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Theory/Proofs.lean:1982:8: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/Proofs.lean:1983:8: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/Proofs.lean:1983:12: Unused tactic linter: `simp [hη.ne']` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/Proofs.lean:1983:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Theory/Proofs.lean:1982:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully (3148 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, GalerkinAMG.v_step_certificate, GalerkinAMG.v_cycle_certificate, GalerkinAMG.cycle_step_gain, GalerkinAMG.certified_root_envelope, GalerkinAMG.coarse_square_spectral, GalerkinAMG.sparse_minor_root_cycle, GalerkinAMG.periodic_sparse_minor_cycle, GalerkinAMG.swcddm_energy, GalerkinAMG.swcddm_posDef, GalerkinAMG.galerkin_energy, GalerkinAMG.galerkin_posDef, GalerkinAMG.ssor_legal, GalerkinAMG.post_adjoint, GalerkinAMG.root_work_bound, GalerkinAMG.cycle_symmetric, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Proofs
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

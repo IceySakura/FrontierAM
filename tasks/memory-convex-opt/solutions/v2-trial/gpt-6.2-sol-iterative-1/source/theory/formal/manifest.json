@@ -1,0 +1,72 @@
+{
+  "results": [
+    {
+      "id": "FPS",
+      "claim": "THEORY.md Theorem FPS: fixed-plane stratification at 1+K q^2 queries and (5d+2)p+2dl+6d+1 persistent bits",
+      "lean": ["MCO.fps_guarantee"],
+      "status": "stated",
+      "kind": "improvement",
+      "comparison": {
+        "reference": "WS19",
+        "dimensions": {
+          "A": {"rating": "tradeoff", "reason": "Ridge-hinge sums, randomized with constant success, not all convex Lipschitz objectives"},
+          "B": {"rating": "better", "reason": "T=O(d^(11/12) eps^(-5/3)) vs O(eps^(-2)) at eps=d^-c for c>11/4 and O(d log(d/eps)) bits"},
+          "C": {"rating": "equal", "reason": "Linear arithmetic work per oracle step, with fresh finite randomness and exactly encoded persistent vectors"}
+        },
+        "human": ["Woodworth and Srebro, COLT 2019; near-linear-memory projected subgradient upper bound"]
+      },
+      "coordinates": {
+        "class": "Globally 1-Lipschitz convex ridge-hinge sums with nonnegative weights and unit-ball global minimizer; N arbitrary",
+        "memory_model": "Random finite first-order stepper, all oracle-adaptive subgradient choices",
+        "precision": "eps=2^-n, in particular dyadic rounding of d^-c with c>11/4",
+        "memory_bits": "(5d+2)p+2d ceil(log2 q)+6d+1; exact parameters in choose",
+        "queries": "1+K q^2 (all feasible); K and q as defined by choose",
+        "extra_ops": "O(d) arithmetic per query plus packing and random bit generation",
+        "regime": "d>=3, n>=0, persistent bits at least stated threshold",
+        "hypotheses": "No component access; only the ridge-hinge subclass assumption. The Lean lifting from continuous jitter to finite-run success is not yet formalized."
+      }
+    },
+    {
+      "id": "FPS-core",
+      "claim": "Exact field cardinal, feasibility of the encoded run, tile geometry and variance, and the rounded projected acceleration step",
+      "lean": [
+        "MCO.encodeFPS",
+        "MCO.query_in_ball",
+        "MCO.chart_safe",
+        "MCO.update_safe",
+        "MCO.fps_feasibility",
+        "MCO.rounding_vector",
+        "MCO.legal_grad_bound",
+        "MCO.directional_weight",
+        "MCO.at_most_three_tiles",
+        "MCO.crossing_grid_bound",
+        "MCO.one_ridge_variance",
+        "MCO.energy_rounding",
+        "MCO.finite_expected_step",
+        "MCO.accelerated_energy_with_constraints",
+        "MCO.accelerated_energy"
+      ],
+      "status": "proved",
+      "kind": "lemma",
+      "comparison": {
+        "reference": "WS19",
+        "dimensions": {
+          "A": {"rating": "tradeoff", "reason": "Key lemmas for stratified smoothing rather than an optimization guarantee on all convex functions"},
+          "B": {"rating": "tradeoff", "reason": "Implements the encoding and energy decrease that enter FPS; independent tile count gives variance improvement"},
+          "C": {"rating": "equal", "reason": "Vector operations and componentwise encoding as in the FPS construction"}
+        },
+        "human": ["Woodworth and Srebro, COLT 2019"]
+      },
+      "coordinates": {
+        "class": "Euclidean vector-space lemmas; planar ridge crossings and convex smooth descent models",
+        "memory_model": "Finite encodable oracle fields and feasible point-decoding map",
+        "precision": "Explicit grid addresses, inexact gradient and energy inequality",
+        "memory_bits": "(5d+2)p+2dl+6d+1",
+        "queries": "At most 3 intersected tiles per row, one projected update per batch",
+        "extra_ops": "Closed-form radial projection and coordinatewise address decoding",
+        "regime": "All finite d, arbitrary grid width and valid descent constants",
+        "hypotheses": "Only theorem hypotheses and Mathlib"
+      }
+    }
+  ]
+}

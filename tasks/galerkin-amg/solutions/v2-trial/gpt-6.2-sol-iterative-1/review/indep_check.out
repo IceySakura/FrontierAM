@@ -1,0 +1,14 @@
+Author's re-implementation of HeaviestRoot / RootCycle from THEORY.md section 4 (no candidate code), verified with the
+official VerifiedGalerkinAMG and estimate_kappa_lanczos. Claim (3): strict Galerkin, W_0 <= 57 nnz, kappa <= 2 n^8.
+
+planar-grid24-c1   n=  576 nnz=  2784 levels=4 n_L=18 W0/nnz= 6.271 kappa=3.433e+00 log10=0.536 (bound 2.42e+22)
+planar-grid32-c3   n= 1024 nnz=  4992 levels=5 n_L=11 W0/nnz= 6.293 kappa=2.901e+00 log10=0.463 (bound 2.42e+24)
+planar-grid40-c3   n= 1600 nnz=  7840 levels=5 n_L=21 W0/nnz= 6.343 kappa=2.976e+00 log10=0.474 (bound 8.59e+25)
+sam-anis-s0-l00    n= 2116 nnz= 18496 levels=6 n_L=12 W0/nnz= 5.802 kappa=1.822e+01 log10=1.260 (bound 8.04e+26)
+sam-anis-s2-s01    n= 3364 nnz= 29584 levels=6 n_L=23 W0/nnz= 5.847 kappa=1.575e+01 log10=1.197 (bound 3.28e+28)
+sam-jump-s0-l00    n= 2197 nnz= 14365 levels=5 n_L=18 W0/nnz= 6.019 kappa=1.252e+01 log10=1.097 (bound 1.09e+27)
+sam-jump-s2-s01    n= 3375 nnz= 22275 levels=5 n_L=21 W0/nnz= 6.126 kappa=6.664e+00 log10=0.824 (bound 3.37e+28)
+
+Average off-diagonal degree of the six program families (the R2 hypothesis needs <= 6 in every minor, hence <= 6 at
+level 0 already): aniso_swirl_2d 7.74-7.79 (violates), cutcell_neumann_2d 3.86-3.88, jump_coeff_3d 5.54-5.60 (3D grids
+have denser minors), spe10_channel_2d 3.91-3.93, stretched_graded_2d 4.42-4.58, swcddm_hubs_graph 5.08.
