@@ -9,7 +9,7 @@
  "claimed_utc": "2026-12-03T10:47:18+00:00",
  "worker_pid": 4140918,
  "status": "ok",
- "score": 61.57229823803966,
+ "score": 43.59560861067292,
  "finished_utc": "2026-12-03T10:54:37+00:00",
  "candidate": {
   "status": "ok",
@@ -39,6 +39,14 @@
    "psf3_photons1": 0.18982528710233512,
    "psf3_photons2": 0.13090963844631467,
    "psf3_photons3": 0.15389845861754958
+  }
+ },
+ "rescored": {
+  "baseline": "fluorescence-deconvolution-v2-20261204T032709Z-c6c5f4",
+  "raw_error": 0.20870337497008837,
+  "anchors": {
+   "weak": 0.7150765503331464,
+   "strong": 0.13431487329683878
   }
  }
 }
