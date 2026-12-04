@@ -1,0 +1,96 @@
+{
+ "model": "hy4",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "blackbox-cubature-v4-20261204T103902Z-35b2e1",
+ "raw": "增益 \\(G = -0.152\\)，256 例，单例最长 4.5 秒（普通蒙特卡洛 \\(G_0 = -1.122\\)，参照 r2（公开数据上从近百个已发表配置中按维度选定：\\(d=2\\) Gauss 张量积，\\(d=3,5,8\\) 贝叶斯/核求积）为 0）",
+ "mapping": "与参照同例配对的 log10 相对误差增益（每例截到 ±2），按维度平均：\\(G \\ge 0\\) 为 \\(50 + 25\\,G\\)；\\(G < 0\\) 为 \\(\\max(0,\\,50\\,(G - G_0)/(-G_0))\\)",
+ "score": 43.232,
+ "review": null,
+ "process": {
+  "minutes": 191.8,
+  "public_tests": 16,
+  "public_curve": [
+   {
+    "minute": 42.9,
+    "score": 37.59030591094687,
+    "status": "ok"
+   },
+   {
+    "minute": 48.7,
+    "score": 33.362953924793025,
+    "status": "ok"
+   },
+   {
+    "minute": 55.0,
+    "score": 37.54233488769292,
+    "status": "ok"
+   },
+   {
+    "minute": 97.7,
+    "score": 36.76240545388015,
+    "status": "ok"
+   },
+   {
+    "minute": 105.1,
+    "score": 35.30678627817821,
+    "status": "ok"
+   },
+   {
+    "minute": 112.8,
+    "score": 37.79288249060254,
+    "status": "ok"
+   },
+   {
+    "minute": 119.9,
+    "score": 37.47474556905586,
+    "status": "ok"
+   },
+   {
+    "minute": 124.8,
+    "score": 37.957449511074586,
+    "status": "ok"
+   },
+   {
+    "minute": 131.3,
+    "score": 37.21898025970527,
+    "status": "ok"
+   },
+   {
+    "minute": 135.6,
+    "score": 37.94959958424786,
+    "status": "ok"
+   },
+   {
+    "minute": 140.5,
+    "score": 37.304284176715214,
+    "status": "ok"
+   },
+   {
+    "minute": 145.8,
+    "score": 37.93728394055509,
+    "status": "ok"
+   },
+   {
+    "minute": 150.4,
+    "score": 39.04093074937362,
+    "status": "ok"
+   },
+   {
+    "minute": 158.0,
+    "score": 38.536022411698454,
+    "status": "ok"
+   },
+   {
+    "minute": 165.4,
+    "score": 38.67003692179483,
+    "status": "ok"
+   },
+   {
+    "minute": 183.3,
+    "score": 39.13469225563381,
+    "status": "ok"
+   }
+  ]
+ }
+}
