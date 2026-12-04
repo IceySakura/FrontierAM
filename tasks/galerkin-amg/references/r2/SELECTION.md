@@ -260,3 +260,34 @@
 - `samples`（12 例）：`status = ok`，`raw_error = 0.167256`，`failures = 0`，`max_wall_s = 6.352 s`（与扫描 `0.1673` 完全一致）；
 - `public`（48 例）：`status = ok`，`raw_error = 0.175955`，`failures = 0`，`max_wall_s = 10.758 s`（与扫描 `0.1760` 完全一致）。
 
+
+## 10. 第四轮扩展的预注册（出题人，2026-12-04 16:19 CST，先于任何新配置的实现与扫描）
+
+**为什么还要一轮**：`Port16_All_t14`（私有 \(W=0.1823\)）把模型程序分压到 65.80，距加固计划验收区间上沿 65 只差 0.8 分；按族 模型/参照 \(\ge0.7\) 仍为 3/6，其中 `spe10_channel_2d` 为 0.65（参照 0.172，需降到 0.161）、`stretched_graded_2d` 0.57（需 0.252 → 0.207）、`swcddm_hubs_graph` 0.57（需 0.288 → 0.236）。前三轮的 41 个候选已全部评完，组合从 4 成员扩到 16 成员的收益已饱和（12 成员 0.1777 对 16 成员 0.1742），故本轮引入**第 4 节尚未覆盖的已发表方法族**，而不是继续扩大组合。
+
+**不变的部分**：数据（同一 60 个公开实例）、指标 \(E_{60}\)、全部硬约束（严格 Galerkin、4 类合法光顺子、\(n_L\le24\) 且 \(A_L\succ0\)、\(\gamma_{\mathrm{cycle}}\le\Gamma_{\max}\)、\(Z\) 对称正定、0 失败、单例求解 \(\le15.0\) s）、选择规则（合格候选中取 \(E_{60}\) 最低，\(10^{-4}\) 内并列取更简单、最长单例更短者）。第 1–9 节一律不改。
+
+**新增的已发表方法（4 个单配置）**
+
+| # | 配置名 | 方法与文献 | 参数 |
+| --- | --- | --- | --- |
+| 42 | `RootNode_EM_cf` | 根结点 AMG：先做光滑聚合得到聚合，再在每个聚合内选一个根结点构成 C 点集，延拓子在根结点上为单位阵、其余行由能量极小化拟合（Manteuffel, Olson, Schroder & Southworth, *SIAM J. Sci. Comput.* 39 (2017), A723–A756；Olson, Schroder & Tuminaro, *NLAA* 18, 2011） | 强度阈值 \(\theta=0.08\)（对称强连接口径），`max_agg = 6`，EM \(m=5\)，`max_row`（`lean`/`std`）3 / 5，SSOR \(\omega=1.00\) 配 `cf_strong_rcm`，调度 `w_fine_then_sweeps` |
+| 43 | `RS1_exti_EM10_wide` | 与 #2 相同的 RS1 + `ext+i`，但能量极小化迭代步数加倍、插值支撑放宽（Wan–Chan–Smith 2000；Olson–Schroder–Tuminaro 2011 §3.3） | RS1 \(\theta=0.25\)，`ext+i` \(\tau_{\mathrm{tr}}=0.06\)，EM \(m=10\)，`p_max` 5 / 8，SSOR \(\omega=1.00\) 配 `cf_strong_rcm`，调度 `w_fine_then_sweeps` |
+| 44 | `AMGe_local_energy` | 无元素 AMGe：对每个 F 点，用其邻域的局部刚度子矩阵求解局部能量极小问题得到插值权重（Henson & Vassilevski, *SIAM J. Sci. Comput.* 23 (2001), 629–650；Brezina 等, *SISC* 22, 2000） | PMIS \(\theta=0.25\) 定 C/F，局部邻域取距离 1 的 C 邻居（上限 `p_max` 4 / 6），局部问题用对称半正定伪逆求解并保持常向量重构，SSOR \(\omega=1.00\) 配 `cf_strong_rcm`，调度 `w_fine_then_sweeps` |
+| 45 | `SA_twopass_EM` | 两遍延拓子光滑的光滑聚合：对过滤矩阵做两次阻尼 Jacobi 光滑（而非一次）再做 EM（Vaněk–Mandel–Brezina 1996；Olson–Schroder–Tuminaro 2011） | \(\theta=0.08\)，`max_agg = 6`，两遍阻尼 Jacobi（每遍阻尼 \(4/(3\hat\rho)\)）+ EM \(m=5\)，`max_row` 4 / 7，SSOR \(\omega=1.15\) 配 `strong_rcm`，调度 `w_fine_then_sweeps` |
+
+**新增组合（3 个）**
+
+| # | 配置名 | 成员组成 |
+| --- | --- | --- |
+| 46 | `Port20_New` | #39 `Port16_All` 的 16 个成员加 `{RootNode_EM_cf, RS1_exti_EM10_wide, AMGe_local_energy, SA_twopass_EM}`（20 成员，内部截断阈值 14.0 s） |
+| 47 | `Port20_New_acc` | 同 #46，但单实例内部选择改用更精确的估计：\(A\)-内积全重正交化 Lanczos `max_iters = 80, tol = 1e-3`（种子仍为 12345），截断阈值 14.0 s |
+| 48 | `Port8_Best_acc` | 取第 1–9 节全部单配置中 \(E_{60}\) 最低的 8 个（按已记录的结果确定，不含任何组合），内部选择用 #47 的精确估计，截断阈值 14.0 s |
+
+**单实例内部选择规则**：除 #47、#48 明确写出的估计参数外，与第 4 节 Family P 完全相同。
+
+**评估顺序**：先 4 个单配置（#42、#43、#44、#45），再 3 个组合（#46、#47、#48）；组合中若有成员未实现则该组合放弃。截止 2026-12-04 21:00 CST，到点后完成当前配置即停。
+
+**选择**：在**全部 48 个候选**中按第 2 节规则取 \(E_{60}\) 最低者冻结；若无候选优于 `Port16_All_t14`，保持现有冻结不变。扫描完成后在本文末追加结果。
+
+**校准说明（不影响选择规则）**：私有 \(W\le0.178\) 可使模型程序分回到 \(\le65\)；`spe10_channel_2d` 的参照族均值降到 \(\le0.161\) 可使按族比值达到 4/6。这两点只作记录，选择仍只看 \(E_{60}\)。
