@@ -6,82 +6,46 @@
  "raw": "程序：72/72 合格，\\(E = 0.1247\\)；理论：小子式稀疏（含全部平面）SWCDDM 上的无条件严格 Galerkin V-cycle，\\(W_0\\le57\\operatorname{nnz}\\)、\\(\\kappa\\le2n^8\\)，与权重对比度无关",
  "mapping": "程序 70.9（\\(E<W\\) 时 \\(100-50E/W\\)，\\(W=0.2142\\)、\\(U=1.6061\\)）；理论 40 × 1.0 = 40（有效但较弱，Lean 全证）；总分 = √(程序 × 理论) × 耦合 B 1.0",
  "score": 53.25,
- "program_score": 70.89,
- "theory_score": 40.0,
- "coupling": "B",
  "review": "solutions/v6.3/v2/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md",
  "process": {
   "minutes": 119.9,
   "public_tests": 7,
   "public_curve": [
    {
-    "minute": 20.3,
-    "score": 54.739,
-    "status": "ok",
-    "interval": [
-     49.95,
-     59.09
-    ]
+    "minute": 16.8,
+    "score": 54.73907108033266,
+    "status": "ok"
    },
    {
-    "minute": 30.4,
-    "score": 69.13,
-    "status": "ok",
-    "interval": [
-     64.66,
-     71.54
-    ]
+    "minute": 25.1,
+    "score": 69.12976566259495,
+    "status": "ok"
    },
    {
-    "minute": 60.6,
-    "score": 70.009,
-    "status": "ok",
-    "interval": [
-     65.36,
-     72.88
-    ]
+    "minute": 51.5,
+    "score": 70.00909200379405,
+    "status": "ok"
    },
    {
-    "minute": 75.9,
-    "score": 71.155,
-    "status": "ok",
-    "interval": [
-     67.28,
-     73.38
-    ]
+    "minute": 67.2,
+    "score": 71.15493042326273,
+    "status": "ok"
    },
    {
-    "minute": 92.9,
-    "score": 72.34,
-    "status": "ok",
-    "interval": [
-     69.14,
-     74.73
-    ]
+    "minute": 84.1,
+    "score": 72.33973404523498,
+    "status": "ok"
    },
    {
-    "minute": 105.9,
-    "score": 73.708,
-    "status": "ok",
-    "interval": [
-     70.32,
-     76.11
-    ]
+    "minute": 95.9,
+    "score": 73.70836018764003,
+    "status": "ok"
    },
    {
-    "minute": 117.8,
-    "score": 73.714,
-    "status": "ok",
-    "interval": [
-     70.04,
-     76.19
-    ]
+    "minute": 107.6,
+    "score": 73.71387404064077,
+    "status": "ok"
    }
   ]
- },
- "public_private_gap": {
-  "last_feedback": 73.71,
-  "private": 70.89,
-  "gap": 2.82
  }
 }

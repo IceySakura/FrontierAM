@@ -56,10 +56,10 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [exponential-dual](tasks/exponential-dual/README.md) | 61.3 | 100.0 | **80.6** | 53.6 | 80.0 | **66.8** | 17.7 | 60.8 | **39.2** | 33.1 | 0.0 | **16.5** |
 | [hss-approximation](tasks/hss-approximation/README.md) | 53.6 | 45.0 | **49.1** |  |  |  |  |  |  |  |  |  |
-| [memory-convex-opt](tasks/memory-convex-opt/README.md) | 65.4 | 60.0 | **62.7** |  |  |  |  |  |  |  |  |  |
-| [galerkin-amg](tasks/galerkin-amg/README.md) | 81.5 | 13.5 | **47.5** |  |  |  |  |  |  |  |  |  |
-| [sfm-query-complexity](tasks/sfm-query-complexity/README.md) | 55.4 / 51.7 | 40.0 / 27.5 | **47.7** / **39.6** |  |  |  |  |  |  |  |  |  |
-| **平均** | **62.7** | **49.2** | **55.9** | **53.6** (1/5) | **80.0** (1/5) | **66.8** (1/5) | **17.7** (1/5) | **60.8** (1/5) | **39.2** (1/5) | **33.1** (1/5) | **0.0** (1/5) | **16.5** (1/5) |
+| [memory-convex-opt](tasks/memory-convex-opt/README.md) | 56.7 | 55.8 | **61.9** |  |  |  |  |  |  |  |  |  |
+| [galerkin-amg](tasks/galerkin-amg/README.md) | 70.9 | 40.0 | **53.2** |  |  |  |  |  |  |  |  |  |
+| [sfm-query-complexity](tasks/sfm-query-complexity/README.md) | 41.8 | 34.2 | **41.6** |  |  |  |  |  |  |  |  |  |
+| **平均** | **56.9** | **55.0** | **57.3** | **53.6** (1/5) | **80.0** (1/5) | **66.8** (1/5) | **17.7** (1/5) | **60.8** (1/5) | **39.2** (1/5) | **33.1** (1/5) | **0.0** (1/5) | **16.5** (1/5) |
 
 满分 100，参照 = 50；列按总分平均排序（还缺格的行按缺格记 0 估算位置）；平均为各题分数的简单平均，没有成绩的题不计。
 
@@ -69,9 +69,9 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 | --- | --- | --- | --- | --- |
 | [exponential-dual](tasks/exponential-dual/README.md) | 9 次提交，122 分钟 | 7 次提交，322 分钟（时限 6 小时） | 4 次提交，272 分钟（时限 6 小时） | 13 次提交，135 分钟 |
 | [hss-approximation](tasks/hss-approximation/README.md) | 5 次提交，109 分钟 |  |  |  |
-| [memory-convex-opt](tasks/memory-convex-opt/README.md) | 6 次提交，73 分钟 |  |  |  |
-| [galerkin-amg](tasks/galerkin-amg/README.md) | 6 次提交，83 分钟 |  |  |  |
-| [sfm-query-complexity](tasks/sfm-query-complexity/README.md) | 16 次提交，105 分钟 / 12 次提交，85 分钟 |  |  |  |
+| [memory-convex-opt](tasks/memory-convex-opt/README.md) | 17 次提交，139 分钟 |  |  |  |
+| [galerkin-amg](tasks/galerkin-amg/README.md) | 7 次提交，120 分钟 |  |  |  |
+| [sfm-query-complexity](tasks/sfm-query-complexity/README.md) | 17 次提交，94 分钟 |  |  |  |
 
 实验部分的 test-time scale（只含程序分，不计入上方平均；单击放大，逐模型表格在各题 README）：
 

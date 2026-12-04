@@ -17,8 +17,8 @@
 | [fluorescence-deconvolution](fluorescence-deconvolution/README.md) | 33 |
 | [exponential-dual](exponential-dual/README.md) | 6 |
 | [hss-approximation](hss-approximation/README.md) | 8 |
-| [memory-convex-opt](memory-convex-opt/README.md) | 1 |
-| [galerkin-amg](galerkin-amg/README.md) | 1 |
-| [sfm-query-complexity](sfm-query-complexity/README.md) | 4 |
+| [memory-convex-opt](memory-convex-opt/README.md) | 2 |
+| [galerkin-amg](galerkin-amg/README.md) | 2 |
+| [sfm-query-complexity](sfm-query-complexity/README.md) | 5 |
 
 本文件由 `scripts/site/build_task_pages.py` 生成。

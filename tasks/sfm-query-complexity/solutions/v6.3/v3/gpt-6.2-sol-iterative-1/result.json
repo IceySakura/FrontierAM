@@ -6,172 +6,96 @@
  "raw": "程序：72/72 合格，\\(E = 0.4457\\)；理论：缺陷采样粗化的确定性证书 \\(0\\le f(X)-f^*\\le D_P(f)\\)、\\(O(n\\log n)\\) 次查询发现最细零缺陷划分、双侧减半界",
  "mapping": "程序 41.8（\\(W\\le E<U\\) 时 \\(50(U-E)/(U-W)\\)，\\(W=0.3921\\)、\\(U=0.7197\\)）；理论 38 × 0.9 = 34.2（有效但较弱）；总分 = √(程序 × 理论) × 耦合 A 1.1",
  "score": 41.595,
- "program_score": 41.81,
- "theory_score": 34.2,
- "coupling": "A",
  "review": "solutions/v6.3/v3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md",
  "process": {
   "minutes": 93.8,
   "public_tests": 17,
   "public_curve": [
    {
-    "minute": 16.4,
-    "score": 33.049,
-    "status": "ok",
-    "interval": [
-     24.87,
-     41.75
-    ]
+    "minute": 15.9,
+    "score": 33.04888930093034,
+    "status": "ok"
    },
    {
-    "minute": 28.0,
-    "score": 36.126,
-    "status": "ok",
-    "interval": [
-     26.89,
-     45.07
-    ]
+    "minute": 27.4,
+    "score": 36.12642872842108,
+    "status": "ok"
    },
    {
-    "minute": 35.2,
-    "score": 31.015,
-    "status": "ok",
-    "interval": [
-     20.44,
-     40.79
-    ]
+    "minute": 34.6,
+    "score": 31.015384968293255,
+    "status": "ok"
    },
    {
-    "minute": 46.8,
-    "score": 32.854,
-    "status": "ok",
-    "interval": [
-     24.49,
-     41.14
-    ]
+    "minute": 46.3,
+    "score": 32.85359202122301,
+    "status": "ok"
    },
    {
-    "minute": 51.7,
-    "score": 27.181,
-    "status": "ok",
-    "interval": [
-     16.19,
-     36.6
-    ]
+    "minute": 51.1,
+    "score": 27.180993693180387,
+    "status": "ok"
    },
    {
-    "minute": 55.0,
-    "score": 34.168,
-    "status": "ok",
-    "interval": [
-     24.98,
-     42.81
-    ]
+    "minute": 54.4,
+    "score": 34.16763679533369,
+    "status": "ok"
    },
    {
-    "minute": 58.7,
-    "score": 40.038,
-    "status": "ok",
-    "interval": [
-     31.37,
-     48.86
-    ]
+    "minute": 58.1,
+    "score": 40.038407551915974,
+    "status": "ok"
    },
    {
-    "minute": 63.1,
-    "score": 40.573,
-    "status": "ok",
-    "interval": [
-     31.92,
-     50.16
-    ]
+    "minute": 62.5,
+    "score": 40.57274460506513,
+    "status": "ok"
    },
    {
-    "minute": 67.7,
-    "score": 40.634,
-    "status": "ok",
-    "interval": [
-     32.11,
-     48.88
-    ]
+    "minute": 67.1,
+    "score": 40.63423779599057,
+    "status": "ok"
    },
    {
-    "minute": 71.9,
-    "score": 35.018,
-    "status": "ok",
-    "interval": [
-     25.45,
-     44.34
-    ]
+    "minute": 71.2,
+    "score": 35.01792950895357,
+    "status": "ok"
    },
    {
-    "minute": 74.6,
-    "score": 41.075,
-    "status": "ok",
-    "interval": [
-     32.53,
-     49.31
-    ]
+    "minute": 74.0,
+    "score": 41.07530008147832,
+    "status": "ok"
    },
    {
-    "minute": 80.4,
-    "score": 41.075,
-    "status": "ok",
-    "interval": [
-     32.29,
-     50.06
-    ]
+    "minute": 79.7,
+    "score": 41.07530008147832,
+    "status": "ok"
    },
    {
-    "minute": 83.0,
-    "score": 35.553,
-    "status": "ok",
-    "interval": [
-     26.14,
-     46.12
-    ]
+    "minute": 82.4,
+    "score": 35.553441483326736,
+    "status": "ok"
    },
    {
-    "minute": 84.8,
-    "score": 40.989,
-    "status": "ok",
-    "interval": [
-     32.39,
-     49.71
-    ]
+    "minute": 84.2,
+    "score": 40.98906943557083,
+    "status": "ok"
    },
    {
-    "minute": 87.7,
-    "score": 39.635,
-    "status": "ok",
-    "interval": [
-     29.02,
-     50.04
-    ]
+    "minute": 87.1,
+    "score": 39.635223135733675,
+    "status": "ok"
    },
    {
-    "minute": 89.4,
-    "score": 45.801,
-    "status": "ok",
-    "interval": [
-     35.27,
-     55.24
-    ]
+    "minute": 88.8,
+    "score": 45.800622322787305,
+    "status": "ok"
    },
    {
-    "minute": 93.1,
-    "score": 45.801,
-    "status": "ok",
-    "interval": [
-     36.71,
-     54.84
-    ]
+    "minute": 92.5,
+    "score": 45.800622322787305,
+    "status": "ok"
    }
   ]
- },
- "public_private_gap": {
-  "last_feedback": 45.8,
-  "private": 41.81,
-  "gap": 3.99
  }
 }

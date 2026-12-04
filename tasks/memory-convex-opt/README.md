@@ -6,7 +6,7 @@
 
 | 目录 | 内容 |
 | --- | --- |
-| `versions/` | 题目的各个版本；当前版本 `v1/`，题面 `versions/v1/statement.md` |
+| `versions/` | 题目的各个版本；当前版本 `v2/`，题面 `versions/v2/statement.md` |
 | `references/` | 参照实现（`r1/` 为现行参照；`candidates/` 为复核中的候选） |
 | `solutions/<协议>/<模型>-<设置>-<序号>/` | 模型冻结提交的源码（`source/`）与成绩（`result.json`、`score.json`） |
 | `analysis/` | 这道题的专题分析与复核记录 |
@@ -16,8 +16,8 @@
 
 | 版本 | 评测系统中的名字 | 说明 |
 | --- | --- | --- |
-| `v1` | `memory-convex-opt-v1` | 当前版本：6 族 × 2 内存档（samples 12 / public 24 / private 72）+ 理论题面与 Lean 4.35；私有锚点 W=4.3374、U=6.3080 |
-| `v2` | `memory-convex-opt-v2` | 2026-12-03 定稿、试跑排队中：私有集与评测器同 v1；公开集 48 例与私有集同分布（反馈附 95% 区间）；强参照 r2 = 已知 F*=0 的 LNN 水平束方法（预登记扫参从 101 个已发表配置中选出），私有锚点 U=6.3080、W=2.6270（r1 W=4.3374），公开 U=6.2892、W=2.4827；理论为构造性阶梯（C1–C3），非构造性除闭合外上限 50；总分 = √(程序 × 理论) × 耦合等级（A 1.1 / B 1.0 / C 0.9） |
+| `v1` | `memory-convex-opt-v1` | 6 族 × 2 内存档（samples 12 / public 24 / private 72）+ 理论题面与 Lean 4.35；私有锚点 W=4.3374、U=6.3080 |
+| `v2` | `memory-convex-opt-v2` | 当前版本（2026-12-03）：私有集与评测器同 v1；公开集 48 例与私有集同分布（反馈附 95% 区间）；强参照 r2 = 已知 F*=0 的 LNN 水平束方法（预登记扫参从 101 个已发表配置中选出），私有锚点 U=6.3080、W=2.6270（r1 W=4.3374），公开 U=6.2892、W=2.4827；理论为构造性阶梯（C1–C3），非构造性除闭合外上限 50；总分 = √(程序 × 理论) × 耦合等级（A 1.1 / B 1.0 / C 0.9） |
 
 ## 题目背景
 
@@ -29,9 +29,9 @@
 
 | 内容 | 位置 |
 | --- | --- |
-| 题面 | versions/v1/statement.md（合并自 workspace/task/{DUAL,problem,THEORY_PROBLEM}.md） |
-| 公开开发材料 | versions/v1/data/samples/（12 样例）+ versions/v1/workspace/{tools,examples}/（含 Lean 4.35 模板与本地检查） |
-| 私有测试集 | versions/v1/data/public/（24 反馈例）与 versions/v1/data/private/（72 私有例，均仅存于内部仓库） |
+| 题面 | versions/v2/statement.md（合并自 workspace/task/{DUAL,problem,THEORY_PROBLEM}.md） |
+| 公开开发材料 | versions/v2/data/samples/（12 样例）+ versions/v2/workspace/{tools,examples}/（含 Lean 4.35 模板与本地检查） |
+| 私有测试集 | versions/v2/data/public/（48 反馈例，与私有集同分布）与 versions/v2/data/private/（72 私有例，均仅存于内部仓库） |
 | 评测器 | 程序：arena/operator_drivers/memory_convex_opt.py（无状态步进器，OS 级 fork 隔离）；理论：评审加 Lean 比对器（scripts/grade/lean-comparator.py） |
 | 参照实现 | 弱参照 references/r1/weak/；强参照 references/r1/strong/（调参规则见 references/r1/SELECTION.md） |
 
@@ -40,7 +40,7 @@
 | 层 | 内容 |
 | --- | --- |
 | samples（给模型） | 12 例（6 族 × 2 内存档，通过宿主 Unix socket 预言机提供） |
-| public（不给，反馈用） | 24 例（6 族 × 2 内存档 × 2 规模，不给模型，用于迭代反馈） |
+| public（不给，反馈用） | 48 例（6 族 × 2 档，与私有集同分布：每族每档从私有集的 6 个规模中轮转取 4 个，种子不同；不给模型，用于迭代反馈，反馈附 95% 区间） |
 | 反馈分类 | 6 个函数族（hinge_l1_erm、ill_cond_quad_l1、max_affine_chain、max_quadratics、memory_trap、spectral_pencil） |
 
 ## 评测依据
@@ -62,6 +62,24 @@
 | --- | --- | --- | --- |
 | 理论选题 | GPT-6.2 Sol 没有攻 OP-01326，而是把 MNS26 的下界迁移到强凸子类，迁移定理完整形式化（60 分）（证据：solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md） | 实测（1 次） |  |
 
+## 模型成绩与解法（题目版本 v2 · 协议 v6.3）
+
+协议 v6.3（迭代 4 小时；审稿口径计分：理论分 = 分带 × Lean，总分 = √(程序 × 理论) × 耦合等级 A 1.1 / B 1.0 / C 0.9；程序按 r2 强参照 W=2.6270、U=6.3080 计分；公开集 48 例与私有集同分布）
+
+| 模型 | 设置 | 原始指标 | 换算 | 得分 | 提交次数与用时 | 目录 |
+| --- | --- | --- | --- | --- | --- | --- |
+| GPT-6.2 Sol | 迭代 | 程序：72/72 合格，\(E = 2.2729\)；理论：脊–铰链和子类上的固定平面分层光滑新算法，线性内存下 \(O(d^{11/12}\varepsilon^{-5/3})\) 次查询，\(c>11/4\) 时严格优于梯度法 | 程序 56.7（\(W\le E<U\) 时 \(50(U-E)/(U-W)\)，\(W=2.6270\)、\(U=6.3080\)）；理论 62 × 0.9 = 55.8（C3 实质子类新算法）；总分 = √(程序 × 理论) × 耦合 A 1.1 | 61.9 | 17 次提交，139 分钟 | [`v2/gpt-6.2-sol-iterative-1/`](solutions/v6.3/v2/gpt-6.2-sol-iterative-1/) |
+
+### GPT-6.2 Sol（迭代，v6.3）
+
+**理论**：固定两维随机平面 + 平面内分层格采样把单批梯度方差从 \(O(1/q^2)\) 降到 \(O(1/q^3)\)，据此在线性比特内存下给出子类查询指数 \(11/12+5c/3\)（梯度法 \(2c\)）；子类无参数且覆盖 `hinge_l1_erm` 全族。独立复核确认了分层的衰减指数（实测 \(q^{-2.7}\sim q^{-3.1}\) 对独立采样的 \(q^{-1.9}\sim q^{-2.2}\)）。**耦合 A**：主程序通用引擎 `planar.py` 就是该算法（缩减参数已写明），消融显示它独立承担六族中的四族；`THEORY.md` 引用的 7 次公开测试分数与运行记录逐项吻合。 **公开–私有差距** -4.38。 评审见 [`THEORY_REVIEW.md`](solutions/v6.3/v2/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md)。
+
+public 分数随测试提交：24.8（5 分钟） → 23.2（12 分钟） → 33.1（24 分钟） → 40.3（34 分钟） → 41.6（41 分钟） → 45.6（49 分钟） → 45.4（56 分钟） → 47.1（64 分钟） → 47.1（73 分钟） → 37.1（81 分钟） → 46.1（90 分钟） → 50.4（98 分钟） → 51.2（107 分钟） → 51.7（113 分钟） → 52.3（120 分钟） → 51.0（126 分钟） → 52.4（133 分钟）
+
+源码 [`solutions/v6.3/v2/gpt-6.2-sol-iterative-1/source/`](solutions/v6.3/v2/gpt-6.2-sol-iterative-1/source/)（提交 `memory-convex-opt-v2-20261203T152153Z-710698`）。
+
+<details><summary>旧版本的成绩与解法</summary>
+
 ## 模型成绩与解法（题目版本 v1 · 协议 v6.3）
 
 协议 v6.3（迭代 4 小时；程序按 W=4.3374、U=6.308 计分）
@@ -77,6 +95,8 @@
 public 分数随测试提交：52.9（4 分钟） → 66.2（33 分钟） → 63.7（54 分钟） → 63.7（63 分钟） → 66.2（67 分钟） → 66.2（69 分钟）
 
 源码 [`solutions/v6.3/gpt-6.2-sol-iterative-1/source/`](solutions/v6.3/gpt-6.2-sol-iterative-1/source/)（提交 `memory-convex-opt-v1-20261202T135652Z-3de4ad`）。
+
+</details>
 
 ## 观察与说明
 

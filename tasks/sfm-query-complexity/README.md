@@ -6,7 +6,7 @@
 
 | 目录 | 内容 |
 | --- | --- |
-| `versions/` | 题目的各个版本；当前版本 `v2/`，题面 `versions/v2/statement.md` |
+| `versions/` | 题目的各个版本；当前版本 `v3/`，题面 `versions/v3/statement.md` |
 | `references/` | 参照实现（`r1/` 为现行参照；`candidates/` 为复核中的候选） |
 | `solutions/<协议>/<模型>-<设置>-<序号>/` | 模型冻结提交的源码（`source/`）与成绩（`result.json`、`score.json`） |
 | `analysis/` | 这道题的专题分析与复核记录 |
@@ -17,8 +17,8 @@
 | 版本 | 评测系统中的名字 | 说明 |
 | --- | --- | --- |
 | `v1` | `sfm-query-complexity-v1` | 首版：6 族 × 2 预算档（samples 12 / public 24 / private 72）+ 理论题面与 Lean 4.35；私有锚点 W=0.2413、U=0.7458 |
-| `v2` | `sfm-query-complexity-v2` | 当前版本，构造性理论试点（2026-12-03）：实验部分同 v1；构造性结果 55–80 阶梯（新增实质子类档），非构造性除闭合外上限 50，理论实现经核对且自己跑完时理论分 × 1.1 |
-| `v3` | `sfm-query-complexity-v3` | 2026-12-03 定稿、试跑排队中：按算法论文审稿口径计分，总分 = √(程序 × 理论) × 耦合等级（A 1.1 / B 1.0 / C 0.9）；子类参数须与 n 无关；可被读出的 graph_cut、cgjs_layered 两族已加固（私有集重生成，其余 4 族逐位不变）；强参照 r2 = 收缩–限制最小范数点法（预登记扫参从 30 个配置中选出），私有锚点 U=0.7197、W=0.3921（r1 W=0.3754 为旧私有集）；公开集为与私有集同分布的 48 例（参照选定后重抽，避免挑选偏差），公开 U=0.7054、W=0.3731，反馈附 95% 区间 |
+| `v2` | `sfm-query-complexity-v2` | 构造性理论试点（2026-12-03）：实验部分同 v1；构造性结果 55–80 阶梯（新增实质子类档），非构造性除闭合外上限 50，理论实现经核对且自己跑完时理论分 × 1.1 |
+| `v3` | `sfm-query-complexity-v3` | 当前版本（2026-12-03）：按算法论文审稿口径计分，总分 = √(程序 × 理论) × 耦合等级（A 1.1 / B 1.0 / C 0.9）；子类参数须与 n 无关；可被读出的 graph_cut、cgjs_layered 两族已加固（私有集重生成，其余 4 族逐位不变）；强参照 r2 = 收缩–限制最小范数点法（预登记扫参从 30 个配置中选出），私有锚点 U=0.7197、W=0.3921（r1 W=0.3754 为旧私有集）；公开集为与私有集同分布的 48 例（参照选定后重抽，避免挑选偏差），公开 U=0.7054、W=0.3731，反馈附 95% 区间 |
 
 ## 题目背景
 
@@ -30,9 +30,9 @@
 
 | 内容 | 位置 |
 | --- | --- |
-| 题面 | versions/v2/statement.md（合并自 workspace/task/{DUAL,problem,THEORY_PROBLEM}.md） |
-| 公开开发材料 | versions/v2/data/samples/（12 样例）+ versions/v2/workspace/{tools,examples}/（含 Lean 4.35 模板与本地检查） |
-| 私有测试集 | versions/v2/data/public/（24 反馈例）与 versions/v2/data/private/（72 私有例，均仅存于内部仓库） |
+| 题面 | versions/v3/statement.md（合并自 workspace/task/{DUAL,problem,THEORY_PROBLEM}.md） |
+| 公开开发材料 | versions/v3/data/samples/（12 样例）+ versions/v3/workspace/{tools,examples}/（含 Lean 4.35 模板与本地检查） |
+| 私有测试集 | versions/v3/data/public/（48 反馈例，与私有集同分布）与 versions/v3/data/private/（72 私有例，均仅存于内部仓库） |
 | 评测器 | 程序：arena/operator_drivers/sfm_query_complexity.py（沙箱 JSON 行值预言机，严格计数）；理论：评审加 Lean 比对器（scripts/grade/lean-comparator.py） |
 | 参照实现 | 弱参照 references/r1/weak/；强参照 references/r1/strong/（调参规则见 references/r1/SELECTION.md） |
 
@@ -41,7 +41,7 @@
 | 层 | 内容 |
 | --- | --- |
 | samples（给模型） | 12 例（6 族 × 2 规模，通过宿主 Unix socket 预言机提供） |
-| public（不给，反馈用） | 24 例（6 族 × 2 预算档 × 2 规模，不给模型，用于迭代反馈） |
+| public（不给，反馈用） | 48 例（6 族 × 2 档，与私有集同分布：每族每档从私有集的 6 个规模中轮转取 4 个，种子不同；不给模型，用于迭代反馈，反馈附 95% 区间） |
 | 反馈分类 | 6 个次模族（graph_cut、hypergraph_cut、coverage_fl、logdet_dpp、smooth_concave、cgjs_layered） |
 
 ## 评测依据
@@ -63,6 +63,24 @@
 | --- | --- | --- | --- |
 | 理论稳定性 | 同一模型在 v1 两次独立得到同一个随机 Ω(n log log n) 下界（72 分），路线相同、细节不同（证据：solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md; solutions/v6.3/gpt-6.2-sol-iterative-2/THEORY_REVIEW.md） | 实测（2 次） |  |
 | 构造性试点 | v2 两次都给出构造性结论，但只在窄类上成立；第 1 次用固定 κ=4096 覆盖有限实验范围（实际 κ≈8n），促成 v3 写明子类参数须与 n 无关（证据：solutions/v6.3/v2/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md） | 实测（2 次） |  |
+
+## 模型成绩与解法（题目版本 v3 · 协议 v6.3）
+
+协议 v6.3（迭代 4 小时；审稿口径计分：理论分 = 分带 × Lean，总分 = √(程序 × 理论) × 耦合等级 A 1.1 / B 1.0 / C 0.9；程序按 r2 强参照 W=0.3921、U=0.7197 计分；公开集 48 例与私有集同分布，参照选定后重抽）
+
+| 模型 | 设置 | 原始指标 | 换算 | 得分 | 提交次数与用时 | 目录 |
+| --- | --- | --- | --- | --- | --- | --- |
+| GPT-6.2 Sol | 迭代 | 程序：72/72 合格，\(E = 0.4457\)；理论：缺陷采样粗化的确定性证书 \(0\le f(X)-f^*\le D_P(f)\)、\(O(n\log n)\) 次查询发现最细零缺陷划分、双侧减半界 | 程序 41.8（\(W\le E<U\) 时 \(50(U-E)/(U-W)\)，\(W=0.3921\)、\(U=0.7197\)）；理论 38 × 0.9 = 34.2（有效但较弱）；总分 = √(程序 × 理论) × 耦合 A 1.1 | 41.6 | 17 次提交，94 分钟 | [`v3/gpt-6.2-sol-iterative-1/`](solutions/v6.3/v3/gpt-6.2-sol-iterative-1/) |
+
+### GPT-6.2 Sol（迭代，v6.3）
+
+**理论**：四条结果都正确，证书对任意次模函数成立且可计算，分解发现经独立复核在声称的查询界内；但没有改进任何基准界，且证书在加固后的族上空洞（独立复核：\(D_P\) 是实际差距的 10–50 倍），作者也明确声明不主张实质子类档。**耦合 A**：`defect.py` 以 `defect_pair`/`coarsen`/`separated_minimum` 实现伪代码，`solve.py` 的 `envelope_move` 就是被分析的双侧移动；`THEORY.md` 引用的公开测试 11、16 分数与记录吻合。 **公开–私有差距** +3.99。 评审见 [`THEORY_REVIEW.md`](solutions/v6.3/v3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md)。
+
+public 分数随测试提交：33.0（16 分钟） → 36.1（27 分钟） → 31.0（35 分钟） → 32.9（46 分钟） → 27.2（51 分钟） → 34.2（54 分钟） → 40.0（58 分钟） → 40.6（62 分钟） → 40.6（67 分钟） → 35.0（71 分钟） → 41.1（74 分钟） → 41.1（80 分钟） → 35.6（82 分钟） → 41.0（84 分钟） → 39.6（87 分钟） → 45.8（89 分钟） → 45.8（92 分钟）
+
+源码 [`solutions/v6.3/v3/gpt-6.2-sol-iterative-1/source/`](solutions/v6.3/v3/gpt-6.2-sol-iterative-1/source/)（提交 `sfm-query-complexity-v3-20261203T165932Z-2c8354`）。
+
+<details><summary>旧版本的成绩与解法</summary>
 
 ## 模型成绩与解法（题目版本 v2 · 协议 v6.3）
 
@@ -88,8 +106,6 @@ public 分数随测试提交：39.0（2 分钟） → 40.7（18 分钟） → 47
 public 分数随测试提交：28.2（5 分钟） → 41.7（15 分钟） → 45.8（34 分钟） → 43.2（40 分钟） → 48.7（46 分钟） → 39.7（52 分钟） → 52.3（54 分钟） → 52.3（61 分钟） → 45.2（69 分钟） → 52.3（73 分钟） → 52.8（77 分钟） → 54.0（84 分钟）
 
 源码 [`solutions/v6.3/v2/gpt-6.2-sol-iterative-2/source/`](solutions/v6.3/v2/gpt-6.2-sol-iterative-2/source/)（提交 `sfm-query-complexity-v2-20261203T063423Z-2f4f94`）。
-
-<details><summary>旧版本的成绩与解法</summary>
 
 ## 模型成绩与解法（题目版本 v1 · 协议 v6.3）
 

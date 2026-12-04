@@ -6,7 +6,7 @@
 
 | 目录 | 内容 |
 | --- | --- |
-| `versions/` | 题目的各个版本；当前版本 `v1/`，题面 `versions/v1/statement.md` |
+| `versions/` | 题目的各个版本；当前版本 `v2/`，题面 `versions/v2/statement.md` |
 | `references/` | 参照实现（`r1/` 为现行参照；`candidates/` 为复核中的候选） |
 | `solutions/<协议>/<模型>-<设置>-<序号>/` | 模型冻结提交的源码（`source/`）与成绩（`result.json`、`score.json`） |
 | `analysis/` | 这道题的专题分析与复核记录 |
@@ -16,8 +16,8 @@
 
 | 版本 | 评测系统中的名字 | 说明 |
 | --- | --- | --- |
-| `v1` | `galerkin-amg-v1` | 当前版本：6 族 × 2 工作量档（samples 12 / public 24 / private 72）+ 理论题面与 Lean 4.35；私有锚点 W=0.6950、U=1.6061 |
-| `v2` | `galerkin-amg-v2` | 2026-12-03 定稿、试跑排队中：私有集与评测器同 v1；公开集 48 例与私有集同分布（反馈附 95% 区间）；强参照 r2 = 已发表 AMG 方法的 6 成员组合 Port6_Broad（预登记扫参选出），私有锚点 U=1.6061、W=0.2142（r1 W=0.6950），公开 U=1.7062、W=0.2338；理论为构造性阶梯（C1–C4），障碍定理等非构造性结果除闭合外上限 50；总分 = √(程序 × 理论) × 耦合等级（A 1.1 / B 1.0 / C 0.9） |
+| `v1` | `galerkin-amg-v1` | 6 族 × 2 工作量档（samples 12 / public 24 / private 72）+ 理论题面与 Lean 4.35；私有锚点 W=0.6950、U=1.6061 |
+| `v2` | `galerkin-amg-v2` | 当前版本（2026-12-03）：私有集与评测器同 v1；公开集 48 例与私有集同分布（反馈附 95% 区间）；强参照 r2 = 已发表 AMG 方法的 6 成员组合 Port6_Broad（预登记扫参选出），私有锚点 U=1.6061、W=0.2142（r1 W=0.6950），公开 U=1.7062、W=0.2338；理论为构造性阶梯（C1–C4），障碍定理等非构造性结果除闭合外上限 50；总分 = √(程序 × 理论) × 耦合等级（A 1.1 / B 1.0 / C 0.9） |
 
 ## 题目背景
 
@@ -29,9 +29,9 @@
 
 | 内容 | 位置 |
 | --- | --- |
-| 题面 | versions/v1/statement.md（合并自 workspace/task/{DUAL,problem,THEORY_PROBLEM}.md） |
-| 公开开发材料 | versions/v1/data/samples/（12 样例）+ versions/v1/workspace/{tools,examples}/（含 Lean 4.35 模板与本地检查） |
-| 私有测试集 | versions/v1/data/public/（24 反馈例）与 versions/v1/data/private/（72 私有例，均仅存于内部仓库） |
+| 题面 | versions/v2/statement.md（合并自 workspace/task/{DUAL,problem,THEORY_PROBLEM}.md） |
+| 公开开发材料 | versions/v2/data/samples/（12 样例）+ versions/v2/workspace/{tools,examples}/（含 Lean 4.35 模板与本地检查） |
+| 私有测试集 | versions/v2/data/public/（48 反馈例，与私有集同分布）与 versions/v2/data/private/（72 私有例，均仅存于内部仓库） |
 | 评测器 | 程序：arena/operator_drivers/galerkin_amg.py（评测端精确构造循环并计算条件数）；理论：评审加 Lean 比对器（scripts/grade/lean-comparator.py） |
 | 参照实现 | 弱参照 references/r1/weak/；强参照 references/r1/strong/（调参规则见 references/r1/SELECTION.md） |
 
@@ -40,7 +40,7 @@
 | 层 | 内容 |
 | --- | --- |
 | samples（给模型） | 12 例（6 族 × 2 工作量档） |
-| public（不给，反馈用） | 24 例（6 族 × 2 工作量档 × 2 规模，不给模型，用于迭代反馈） |
+| public（不给，反馈用） | 48 例（6 族 × 2 档，与私有集同分布：每族每档从私有集的 6 个规模中轮转取 4 个，种子不同；不给模型，用于迭代反馈，反馈附 95% 区间） |
 | 反馈分类 | 6 个矩阵族（aniso_swirl_2d、cutcell_neumann_2d、jump_coeff_3d、spe10_channel_2d、stretched_graded_2d、swcddm_hubs_graph） |
 
 ## 评测依据
@@ -62,6 +62,24 @@
 | --- | --- | --- | --- |
 | 实验–理论落差 | 程序分 81.5（E=0.2577，远低于强参照 W=0.6950），理论只在有界树宽与桥接块等窄子类上给出构造（13.5），两部分差距最大（证据：solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md） | 实测（1 次） |  |
 
+## 模型成绩与解法（题目版本 v2 · 协议 v6.3）
+
+协议 v6.3（迭代 4 小时；审稿口径计分：理论分 = 分带 × Lean，总分 = √(程序 × 理论) × 耦合等级 A 1.1 / B 1.0 / C 0.9；程序按 r2 强参照 W=0.2142、U=1.6061 计分；公开集 48 例与私有集同分布）
+
+| 模型 | 设置 | 原始指标 | 换算 | 得分 | 提交次数与用时 | 目录 |
+| --- | --- | --- | --- | --- | --- | --- |
+| GPT-6.2 Sol | 迭代 | 程序：72/72 合格，\(E = 0.1247\)；理论：小子式稀疏（含全部平面）SWCDDM 上的无条件严格 Galerkin V-cycle，\(W_0\le57\operatorname{nnz}\)、\(\kappa\le2n^8\)，与权重对比度无关 | 程序 70.9（\(E<W\) 时 \(100-50E/W\)，\(W=0.2142\)、\(U=1.6061\)）；理论 40 × 1.0 = 40（有效但较弱，Lean 全证）；总分 = √(程序 × 理论) × 耦合 B 1.0 | 53.2 | 7 次提交，120 分钟 | [`v2/gpt-6.2-sol-iterative-1/`](solutions/v6.3/v2/gpt-6.2-sol-iterative-1/) |
+
+### GPT-6.2 Sol（迭代，v6.3）
+
+**理论**：确定性重根收缩给出无条件、真正多层、常数规模最粗层、线性作用代价且与对比度无关的谱界，但 \(\kappa=O(n^8)\) 远非对数多项式，且该类不覆盖任何程序族的全部实例（`aniso` 平均度 7.7 > 6），故记"有效但较弱"。Lean 2010 行无 `sorry`，依赖类型强制精确 Galerkin 递归，四张结果卡全证，系数 1.0。**耦合 B**：R1 的调度递推进入主程序规划器、根构造是候选之一，但主程序的分数来自更丰富的插值与搜索（根构造样例均值 0.86 对主构造 0.13）。 **公开–私有差距** +2.82。 评审见 [`THEORY_REVIEW.md`](solutions/v6.3/v2/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md)。
+
+public 分数随测试提交：54.7（17 分钟） → 69.1（25 分钟） → 70.0（52 分钟） → 71.2（67 分钟） → 72.3（84 分钟） → 73.7（96 分钟） → 73.7（108 分钟）
+
+源码 [`solutions/v6.3/v2/gpt-6.2-sol-iterative-1/source/`](solutions/v6.3/v2/gpt-6.2-sol-iterative-1/source/)（提交 `galerkin-amg-v2-20261203T154958Z-e3a95d`）。
+
+<details><summary>旧版本的成绩与解法</summary>
+
 ## 模型成绩与解法（题目版本 v1 · 协议 v6.3）
 
 协议 v6.3（迭代 4 小时；程序按 W=0.695、U=1.6061 计分）
@@ -77,6 +95,8 @@
 public 分数随测试提交：68.2（11 分钟） → 74.4（26 分钟） → 80.5（36 分钟） → 82.0（51 分钟） → 82.5（62 分钟） → 83.3（73 分钟）
 
 源码 [`solutions/v6.3/gpt-6.2-sol-iterative-1/source/`](solutions/v6.3/gpt-6.2-sol-iterative-1/source/)（提交 `galerkin-amg-v1-20261202T134834Z-714a35`）。
+
+</details>
 
 ## 观察与说明
 
