@@ -107,7 +107,7 @@ def build(family: str, weak: Path, work: Path) -> dict:
         edit(d / 'solve.py', result, "    sys.stdout.write('this is not json\\n')")
         subs['bad_format'] = (d, 'fail_all')
     elif family == 'galerkin-amg':
-        posts = {'over_budget': "m = json.loads(str(z['meta_json']))\nfor lv in m['levels']:\n    lv['nu'] = 400\n"
+        posts = {'over_budget': "m = json.loads(str(z['meta_json']))\nfor lv in m['levels']:\n    lv['nu'] = 40\n"
                                 "z['meta_json'] = np.array(json.dumps(m))\n",
                  'nan_or_invalid': "z['P_0_data'] = np.array(z['P_0_data'], dtype=float)\nz['P_0_data'][0] = np.nan\n",
                  'bad_format': None}
