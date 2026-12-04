@@ -1,0 +1,36 @@
+{
+ "model": "glm-5.4",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "fluorescence-deconvolution-v2-20261204T124003Z-36fc38",
+ "raw": "nMSE \\(E = 0.18100\\)，96 例，单例最长 0.87 秒（RL20：\\(U = 0.71508\\)，参照 r4（公开数据上从若干已发表经典与学习型去卷积法中选定：模型展开去卷积网络，仅用题面模拟数据训练）：\\(W = 0.13431\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 45.981,
+ "review": null,
+ "process": {
+  "minutes": 165.4,
+  "public_tests": 4,
+  "public_curve": [
+   {
+    "minute": 30.7,
+    "score": 34.59233525055233,
+    "status": "ok"
+   },
+   {
+    "minute": 73.1,
+    "score": 43.238479258385794,
+    "status": "ok"
+   },
+   {
+    "minute": 147.2,
+    "score": 44.63029145898923,
+    "status": "ok"
+   },
+   {
+    "minute": 162.6,
+    "score": 45.0663439594961,
+    "status": "ok"
+   }
+  ]
+ }
+}
