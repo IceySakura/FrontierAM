@@ -1,0 +1,31 @@
+{
+ "model": "minimax-m3.1-flash",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "blackbox-cubature-v4-20261204T114920Z-39fb74",
+ "raw": "增益 \\(G = -0.160\\)，256 例，单例最长 2.9 秒（普通蒙特卡洛 \\(G_0 = -1.122\\)，参照 r2（公开数据上从近百个已发表配置中按维度选定：\\(d=2\\) Gauss 张量积，\\(d=3,5,8\\) 贝叶斯/核求积）为 0）",
+ "mapping": "与参照同例配对的 log10 相对误差增益（每例截到 ±2），按维度平均：\\(G \\ge 0\\) 为 \\(50 + 25\\,G\\)；\\(G < 0\\) 为 \\(\\max(0,\\,50\\,(G - G_0)/(-G_0))\\)",
+ "score": 42.876,
+ "review": null,
+ "process": {
+  "minutes": 96.1,
+  "public_tests": 3,
+  "public_curve": [
+   {
+    "minute": 55.3,
+    "score": 38.217442902017,
+    "status": "ok"
+   },
+   {
+    "minute": 69.3,
+    "score": 38.17739980711566,
+    "status": "ok"
+   },
+   {
+    "minute": 85.5,
+    "score": 38.21874335299739,
+    "status": "ok"
+   }
+  ]
+ }
+}
