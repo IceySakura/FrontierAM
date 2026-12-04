@@ -12,7 +12,7 @@
 | [species-tree](species-tree/README.md) | 25 |
 | [ihvp-sequence](ihvp-sequence/README.md) | 30 |
 | [pdhcg-qp](pdhcg-qp/README.md) | 0 |
-| [blackbox-cubature](blackbox-cubature/README.md) | 36 |
+| [blackbox-cubature](blackbox-cubature/README.md) | 37 |
 | [continuum-estimation](continuum-estimation/README.md) | 44 |
 | [fluorescence-deconvolution](fluorescence-deconvolution/README.md) | 38 |
 | [exponential-dual](exponential-dual/README.md) | 6 |

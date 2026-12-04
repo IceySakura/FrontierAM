@@ -1,0 +1,111 @@
+{
+ "model": "qwen4-max",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "blackbox-cubature-v4-20261204T101310Z-7e45c3",
+ "raw": "增益 \\(G = -0.117\\)，256 例，单例最长 9.5 秒（普通蒙特卡洛 \\(G_0 = -1.122\\)，参照 r2（公开数据上从近百个已发表配置中按维度选定：\\(d=2\\) Gauss 张量积，\\(d=3,5,8\\) 贝叶斯/核求积）为 0）",
+ "mapping": "与参照同例配对的 log10 相对误差增益（每例截到 ±2），按维度平均：\\(G \\ge 0\\) 为 \\(50 + 25\\,G\\)；\\(G < 0\\) 为 \\(\\max(0,\\,50\\,(G - G_0)/(-G_0))\\)",
+ "score": 44.797,
+ "review": null,
+ "process": {
+  "minutes": 160.6,
+  "public_tests": 19,
+  "public_curve": [
+   {
+    "minute": 18.6,
+    "score": 37.894504960318535,
+    "status": "ok"
+   },
+   {
+    "minute": 33.4,
+    "score": 37.1095177617716,
+    "status": "ok"
+   },
+   {
+    "minute": 37.8,
+    "score": 36.4230281006401,
+    "status": "ok"
+   },
+   {
+    "minute": 42.5,
+    "score": 35.65517591977863,
+    "status": "ok"
+   },
+   {
+    "minute": 46.4,
+    "score": 38.21662722290252,
+    "status": "ok"
+   },
+   {
+    "minute": 49.4,
+    "score": 38.79720271647993,
+    "status": "ok"
+   },
+   {
+    "minute": 53.4,
+    "score": 35.639801522572895,
+    "status": "ok"
+   },
+   {
+    "minute": 57.4,
+    "score": 40.31062328812479,
+    "status": "ok"
+   },
+   {
+    "minute": 63.1,
+    "score": 40.32891167406954,
+    "status": "ok"
+   },
+   {
+    "minute": 68.8,
+    "score": 39.760999619849144,
+    "status": "ok"
+   },
+   {
+    "minute": 76.9,
+    "score": 38.463581997432215,
+    "status": "ok"
+   },
+   {
+    "minute": 84.9,
+    "score": 41.040390813469756,
+    "status": "ok"
+   },
+   {
+    "minute": 93.5,
+    "score": 40.90988830688531,
+    "status": "ok"
+   },
+   {
+    "minute": 102.1,
+    "score": 40.86305005870509,
+    "status": "ok"
+   },
+   {
+    "minute": 110.8,
+    "score": 41.6054013456988,
+    "status": "ok"
+   },
+   {
+    "minute": 119.3,
+    "score": 41.37942230581212,
+    "status": "ok"
+   },
+   {
+    "minute": 127.8,
+    "score": 40.94632112373104,
+    "status": "ok"
+   },
+   {
+    "minute": 136.3,
+    "score": 41.054172605684194,
+    "status": "ok"
+   },
+   {
+    "minute": 145.1,
+    "score": 41.44615809519255,
+    "status": "ok"
+   }
+  ]
+ }
+}
