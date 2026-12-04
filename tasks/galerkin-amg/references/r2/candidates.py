@@ -2866,13 +2866,13 @@ class CRConfig:
     schedule: str = 'w_fine_then_sweeps'
 
 
-def build_cr_hierarchy(
+def _cr_hierarchy_base(
     A0: sp.csr_matrix,
     n_coarse_max: int,
     gamma_max: float,
     cfg: CRConfig,
-) -> tuple[list[sp.csr_matrix], list[dict[str, Any]], list[np.ndarray | None]]:
-    """Compatible Relaxation AMG (CR-AMG; Family F: #30-32)."""
+) -> tuple[list[sp.csr_matrix], list[sp.csr_matrix], list[np.ndarray | None], bool]:
+    """Build schedule-independent CR-AMG hierarchy base (A_list, P_list, perms, ok)."""
     A = canonicalize_csr(A0)
     nnz0 = float(A.nnz)
     budget_units = gamma_max * nnz0
@@ -2946,12 +2946,24 @@ def build_cr_hierarchy(
         A = A_next
         lv += 1
 
-    if (
-        len(P_list) == 0
-        or A_list[-1].shape[0] > n_coarse_max
-        or (not _check_spd_coarse(A_list[-1]))
-        or work_ratio(A_list, P_list, [1] * len(P_list), [1] * len(P_list)) > gamma_max - 1e-9
-    ):
+    ok = (
+        len(P_list) > 0
+        and A_list[-1].shape[0] <= n_coarse_max
+        and _check_spd_coarse(A_list[-1])
+        and work_ratio(A_list, P_list, [1] * len(P_list), [1] * len(P_list)) <= gamma_max - 1e-9
+    )
+    return A_list, P_list, perms, ok
+
+
+def build_cr_hierarchy(
+    A0: sp.csr_matrix,
+    n_coarse_max: int,
+    gamma_max: float,
+    cfg: CRConfig,
+) -> tuple[list[sp.csr_matrix], list[dict[str, Any]], list[np.ndarray | None]]:
+    """Compatible Relaxation AMG (CR-AMG; Family F: #30-32)."""
+    A_list, P_list, perms, ok = _cr_hierarchy_base(A0, n_coarse_max, gamma_max, cfg)
+    if not ok:
         return _safety_fallback(A0, n_coarse_max, gamma_max, omega=cfg.omega_ssor)
 
     nus, gammas = schedule_cycle(A_list, P_list, gamma_max, strategy=cfg.schedule, max_nu=4)
@@ -3573,6 +3585,57 @@ def build_portfolio_hierarchy(
                             ev_obj.level_ops[lv_i]['nu'] = int(nu)
                     kappa_hat = ev_obj.estimate_kappa(max_iters=cfg.max_iters, tol=cfg.tol, seed=cfg.seed)
                     eval_cache[full_key] = kappa_hat
+            elif isinstance(mcfg, CRConfig):
+                p_max_eff = mcfg.p_max_lean if is_lean else mcfg.p_max_std
+                base_key = (
+                    'cr',
+                    mcfg.f_relax,
+                    mcfg.theta_cr,
+                    mcfg.nu_cr,
+                    mcfg.theta_soc,
+                    mcfg.tau_tr,
+                    mcfg.use_em,
+                    mcfg.em_steps,
+                    p_max_eff,
+                    mcfg.omega_ssor,
+                )
+                if base_key in cf_base_cache:
+                    A_list, P_list, perms, _, ok, ev_obj = cf_base_cache[base_key]
+                else:
+                    A_list, P_list, perms, ok = _cr_hierarchy_base(A, n_coarse_max, gamma_max, mcfg)
+                    ev_obj = None
+                    cf_base_cache[base_key] = (A_list, P_list, perms, None, ok, ev_obj)
+
+                if not ok:
+                    P_list, metas, perms = _safety_fallback(A, n_coarse_max, gamma_max, omega=mcfg.omega_ssor)
+                    ev = _FastPortfolioEvaluator(A, P_list, metas, perms, n_coarse_max=n_coarse_max, gamma_max=gamma_max)
+                    kappa_hat = ev.estimate_kappa(max_iters=cfg.max_iters, tol=cfg.tol, seed=cfg.seed)
+                else:
+                    nus, gammas = schedule_cycle(
+                        A_list, P_list, gamma_max, strategy=mcfg.schedule, max_nu=4
+                    )
+                    sched_sig = (tuple(nus), tuple(gammas))
+                    full_key = (base_key, sched_sig)
+                    if full_key in eval_cache:
+                        continue
+                    metas = [
+                        {'smoother': 'ssor', 'nu': int(nu), 'omega': float(mcfg.omega_ssor), 'gamma': int(g)}
+                        for nu, g in zip(nus, gammas)
+                    ]
+                    if ev_obj is None:
+                        ev_obj = _FastPortfolioEvaluator(
+                            A, P_list, metas, perms, n_coarse_max=n_coarse_max, gamma_max=gamma_max
+                        )
+                        cf_base_cache[base_key] = (A_list, P_list, perms, None, ok, ev_obj)
+                    else:
+                        cc = work_ratio(ev_obj.A_list, ev_obj.P_list, nus, gammas)
+                        if cc > gamma_max + 1e-12:
+                            continue
+                        ev_obj.gammas = [int(g) for g in gammas]
+                        for lv_i, nu in enumerate(nus):
+                            ev_obj.level_ops[lv_i]['nu'] = int(nu)
+                    kappa_hat = ev_obj.estimate_kappa(max_iters=cfg.max_iters, tol=cfg.tol, seed=cfg.seed)
+                    eval_cache[full_key] = kappa_hat
             else:
                 P_list, metas, perms = _build_single_member(member_name, A, n_coarse_max, gamma_max)
                 ev = _FastPortfolioEvaluator(A, P_list, metas, perms, n_coarse_max=n_coarse_max, gamma_max=gamma_max)
@@ -3890,6 +3953,39 @@ GROUP2_PORTFOLIO_CONFIGS: dict[str, PortfolioConfig] = {
     ),
 }
 
+_PORT12_WIDE_MEMBERS = (
+    'RS1_exti_EM_cf_w100',
+    'RS1_exti_EM_cf_sw',
+    'RS1_t35_exti_EM_cf',
+    'PMIS_t25_exti_EM_cf',
+    'PMIS_t50_exti_EM_cf',
+    'Agg2_RS_exti_EM_cf',
+    'Elim4_RS_exti_EM',
+    'Elim6_PMIS_exti_EM',
+    'SA_EM_t08_ssor115',
+    'LAMG_EM_K6_ssor115',
+    'BAMG_LSI_RS1_cf',
+    'CR_gs_exti_EM_sw',
+)
+
+_PORT16_ALL_MEMBERS = _PORT12_WIDE_MEMBERS + (
+    'RS1_exti_cf_w100',
+    'PMIS_t25_exti_cf',
+    'Elim4_PMIS_exti_EM',
+    'CR_gs_exti_EM_cf',
+)
+
+ROUND3_PORTFOLIO_CONFIGS: dict[str, PortfolioConfig] = {
+    # #38
+    'Port12_Wide': PortfolioConfig(members=_PORT12_WIDE_MEMBERS, time_cutoff_s=11.5),
+    # #39
+    'Port16_All': PortfolioConfig(members=_PORT16_ALL_MEMBERS, time_cutoff_s=11.5),
+    # #40
+    'Port12_Wide_t14': PortfolioConfig(members=_PORT12_WIDE_MEMBERS, time_cutoff_s=14.0),
+    # #41
+    'Port16_All_t14': PortfolioConfig(members=_PORT16_ALL_MEMBERS, time_cutoff_s=14.0),
+}
+
 ANCHOR_NAMES = ['Anchor_Weak_UA_L1Jac', 'Anchor_R1_Strong']
 
 TIER_MAP: dict[str, list[str]] = {
@@ -3900,6 +3996,7 @@ TIER_MAP: dict[str, list[str]] = {
     'tier4': list(TIER4_CONFIGS.keys()),
     'group2_singles': list(GROUP2_SINGLES_CONFIGS.keys()),
     'group2_portfolios': list(GROUP2_PORTFOLIO_CONFIGS.keys()),
+    'round3_portfolios': list(ROUND3_PORTFOLIO_CONFIGS.keys()),
 }
 
 
@@ -3912,6 +4009,7 @@ def list_configs() -> list[str]:
         + list(GROUP2_SINGLES_CONFIGS.keys())
         + list(TIER4_CONFIGS.keys())
         + list(GROUP2_PORTFOLIO_CONFIGS.keys())
+        + list(ROUND3_PORTFOLIO_CONFIGS.keys())
     )
 
 
@@ -3922,7 +4020,7 @@ def solve_config(name: str, A: sp.csr_matrix, n_coarse_max: int, gamma_max: floa
     if name == 'Anchor_R1_Strong':
         return _run_anchor_r1_strong(A, n_coarse_max, gamma_max)
 
-    all_port = {**TIER4_CONFIGS, **GROUP2_PORTFOLIO_CONFIGS}
+    all_port = {**TIER4_CONFIGS, **GROUP2_PORTFOLIO_CONFIGS, **ROUND3_PORTFOLIO_CONFIGS}
     if name in all_port:
         P_list, metas, perms = build_portfolio_hierarchy(A, n_coarse_max, gamma_max, all_port[name])
         return pack_output_dict(P_list, metas, perms)

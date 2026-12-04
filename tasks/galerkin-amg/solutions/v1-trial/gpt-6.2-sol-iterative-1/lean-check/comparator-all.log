@@ -1,0 +1,34 @@
+Resolving dependencies
+Building Theory.Statements
+⚠ [1975/1976] Built Theory.Model (25s)
+warning: Theory/Model.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Model.lean: imports `Mathlib.LinearAlgebra.Matrix.Block` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Model.lean: imports `Mathlib.Combinatorics.SimpleGraph.Acyclic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1976/1976] Built Theory.Statements (2.2s)
+warning: Theory/Statements.lean:9:8: declaration uses `sorry`
+warning: Theory/Statements.lean:13:8: declaration uses `sorry`
+warning: Theory/Statements.lean:18:8: declaration uses `sorry`
+warning: Theory/Statements.lean:23:8: declaration uses `sorry`
+warning: Theory/Statements.lean:30:8: declaration uses `sorry`
+warning: Theory/Statements.lean:36:8: declaration uses `sorry`
+warning: Theory/Statements.lean:43:8: declaration uses `sorry`
+warning: Theory/Statements.lean:50:8: declaration uses `sorry`
+warning: Theory/Statements.lean:55:8: declaration uses `sorry`
+warning: Theory/Statements.lean:68:8: declaration uses `sorry`
+warning: Theory/Statements.lean:77:8: declaration uses `sorry`
+warning: Theory/Statements.lean:85:8: declaration uses `sorry`
+Build completed successfully (1976 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, GalerkinAMG.tridiagonal_exact, GalerkinAMG.swcddm_posDef, GalerkinAMG.galerkin_harmonic_posDef, GalerkinAMG.forwardGS_legal, GalerkinAMG.harmonic_range_after_GS, GalerkinAMG.harmonic_schedule_exact, GalerkinAMG.harmonic_galerkin_entry, GalerkinAMG.harmonic_no_extra_fill, GalerkinAMG.harmonic_preserves_SWC, GalerkinAMG.harmonic_work_of_ledger, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Statements
+Building Theory.Proofs
+⚠ [1974/2081] Replayed Theory.Model
+warning: Theory/Model.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Model.lean: imports `Mathlib.LinearAlgebra.Matrix.Block` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Model.lean: imports `Mathlib.Combinatorics.SimpleGraph.Acyclic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3185/3185] Built Theory.Proofs (14s)
+warning: Theory/Proofs.lean: imports `Mathlib.Algebra.Order.Star.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (3185 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, GalerkinAMG.tridiagonal_exact, GalerkinAMG.swcddm_posDef, GalerkinAMG.galerkin_harmonic_posDef, GalerkinAMG.forwardGS_legal, GalerkinAMG.harmonic_range_after_GS, GalerkinAMG.harmonic_schedule_exact, GalerkinAMG.harmonic_galerkin_entry, GalerkinAMG.harmonic_no_extra_fill, GalerkinAMG.harmonic_preserves_SWC, GalerkinAMG.harmonic_work_of_ledger, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Proofs
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
