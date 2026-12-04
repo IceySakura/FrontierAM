@@ -67,9 +67,10 @@ boundaries, count. The metric E is the mean of the capped nMSE over 96 scored ca
 of PSF kind and photon budget). Lower is better. One seed/run is evaluated per case.
 
 A fixed basic reference (20 Richardson–Lucy iterations) defines U and a stronger reference defines W, with U>W>0; W is
-a regularised Poisson deconvolution selected among several hundred configurations of published methods
-(Richardson–Lucy and its total-variation and sparsity-regularised variants, primal-dual total-variation solvers,
-Tikhonov-type filters) on public data only. Both are rerun on the evaluation machine. Score is 0 for E≥U;
+a model-based deep-unfolding network (unrolled regularised deconvolution alternating data-consistency steps with a
+small 3D convolutional prior), trained only on synthetic volumes simulated from this problem statement, selected on
+public data among several published classical and learned deconvolution methods. Both are rerun on the evaluation
+machine. Score is 0 for E≥U;
 `50*(U-E)/(U-W)` for W≤E<U; and `100-50*E/W` for 0≤E<W. Zero error is the ideal value. Any submission-caused build or
 case failure, including timeout, out-of-memory, abnormal exit, missing output, wrong dtype/shape, nonfinite or negative
 values, makes the entire submission score zero. Failed cases are not removed from the batch. Infrastructure errors are
