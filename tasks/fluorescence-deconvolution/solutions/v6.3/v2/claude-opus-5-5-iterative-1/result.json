@@ -1,0 +1,66 @@
+{
+ "model": "claude-opus-5-5",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "fluorescence-deconvolution-v2-20261204T065436Z-e4be65",
+ "raw": "nMSE \\(E = 0.17878\\)，96 例，单例最长 0.50 秒（RL20：\\(U = 0.71508\\)，参照 r4（公开数据上从若干已发表经典与学习型去卷积法中选定：模型展开去卷积网络，仅用题面模拟数据训练）：\\(W = 0.13431\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 46.171,
+ "review": null,
+ "process": {
+  "minutes": 196.9,
+  "public_tests": 10,
+  "public_curve": [
+   {
+    "minute": 46.5,
+    "score": 33.516378151234,
+    "status": "ok"
+   },
+   {
+    "minute": 72.5,
+    "score": 36.67718579200307,
+    "status": "ok"
+   },
+   {
+    "minute": 81.0,
+    "score": 39.912199412847016,
+    "status": "ok"
+   },
+   {
+    "minute": 88.3,
+    "score": 42.08224783217627,
+    "status": "ok"
+   },
+   {
+    "minute": 96.2,
+    "score": 42.70503515093809,
+    "status": "ok"
+   },
+   {
+    "minute": 110.4,
+    "score": 43.327814866617,
+    "status": "ok"
+   },
+   {
+    "minute": 131.5,
+    "score": 43.865961007417155,
+    "status": "ok"
+   },
+   {
+    "minute": 147.3,
+    "score": 44.36498376374792,
+    "status": "ok"
+   },
+   {
+    "minute": 161.9,
+    "score": 45.147962473857454,
+    "status": "ok"
+   },
+   {
+    "minute": 191.6,
+    "score": 45.078034472322074,
+    "status": "ok"
+   }
+  ]
+ }
+}
