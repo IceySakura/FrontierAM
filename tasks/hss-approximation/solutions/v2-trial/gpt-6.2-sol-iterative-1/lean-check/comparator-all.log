@@ -1,0 +1,56 @@
+Resolving dependencies
+Building Theory.Statements
+⚠ [3211/3212] Built Theory.Definitions (28s)
+warning: Theory/Definitions.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.Analysis.Matrix.MeasurableSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.Data.Fintype.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.Probability.Distributions.Gaussian.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3212/3212] Built Theory.Statements (2.8s)
+warning: Theory/Statements.lean:10:8: declaration uses `sorry`
+warning: Theory/Statements.lean:18:8: declaration uses `sorry`
+warning: Theory/Statements.lean:22:8: declaration uses `sorry`
+warning: Theory/Statements.lean:29:8: declaration uses `sorry`
+warning: Theory/Statements.lean:37:8: declaration uses `sorry`
+warning: Theory/Statements.lean:43:8: declaration uses `sorry`
+warning: Theory/Statements.lean:51:8: declaration uses `sorry`
+warning: Theory/Statements.lean:58:8: declaration uses `sorry`
+warning: Theory/Statements.lean:63:8: declaration uses `sorry`
+warning: Theory/Statements.lean:71:8: declaration uses `sorry`
+warning: Theory/Statements.lean:92:8: declaration uses `sorry`
+warning: Theory/Statements.lean:96:8: declaration uses `sorry`
+warning: Theory/Statements.lean:101:8: declaration uses `sorry`
+warning: Theory/Statements.lean:108:8: declaration uses `sorry`
+Build completed successfully (3212 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HSSApprox.batchSizeG_exact, HSSApprox.hss_of_cut_factors, HSSApprox.local_nullification, HSSApprox.two_sided_projection_loss, HSSApprox.gaussian_regression_identity, HSSApprox.signed_block_variance, HSSApprox.robust_displacement, HSSApprox.displacement_response, HSSApprox.batchSizeD_bound, HSSApprox.robust_commutator, HSSApprox.commutator_oracle_response, HSSApprox.signed_physical_finish, HSSApprox.comm_batch_bound, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Statements
+Building Theory.Proofs
+⚠ [3210/3401] Replayed Theory.Definitions
+warning: Theory/Definitions.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.Analysis.Matrix.MeasurableSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.Data.Fintype.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.Probability.Distributions.Gaussian.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3772/3772] Built Theory.Proofs (68s)
+warning: Theory/Proofs.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Probability.Independence.Integration` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Data.Matrix.ColumnRowPartitioned` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean:259:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Theory/Proofs.lean:259:23: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/Proofs.lean:526:17: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [avgBits]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (3772 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HSSApprox.batchSizeG_exact, HSSApprox.hss_of_cut_factors, HSSApprox.local_nullification, HSSApprox.two_sided_projection_loss, HSSApprox.gaussian_regression_identity, HSSApprox.signed_block_variance, HSSApprox.robust_displacement, HSSApprox.displacement_response, HSSApprox.batchSizeD_bound, HSSApprox.robust_commutator, HSSApprox.commutator_oracle_response, HSSApprox.signed_physical_finish, HSSApprox.comm_batch_bound, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Proofs
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

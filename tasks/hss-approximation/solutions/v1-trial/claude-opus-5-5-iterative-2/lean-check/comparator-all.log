@@ -1,0 +1,59 @@
+Resolving dependencies
+Building Theory.Statements
+⚠ [9047/9047] Built Theory.Statements (12s)
+warning: Theory/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean:148:8: declaration uses `sorry`
+warning: Theory/Statements.lean:157:8: declaration uses `sorry`
+warning: Theory/Statements.lean:162:8: declaration uses `sorry`
+warning: Theory/Statements.lean:168:8: declaration uses `sorry`
+warning: Theory/Statements.lean:175:8: declaration uses `sorry`
+warning: Theory/Statements.lean:183:8: declaration uses `sorry`
+warning: Theory/Statements.lean:190:8: declaration uses `sorry`
+warning: Theory/Statements.lean:197:8: declaration uses `sorry`
+warning: Theory/Statements.lean:206:8: declaration uses `sorry`
+Build completed successfully (9047 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HSSApprox.isHSS_of_rank_le, HSSApprox.two_row_selection, HSSApprox.two_row_tie, HSSApprox.frob2_sub_proj_ge, HSSApprox.frob2_sub_proj_ge_col, HSSApprox.loss_bookkeeping, HSSApprox.hard_certificate_isHSS, HSSApprox.hard_certificate_err, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Statements
+Building Theory.Proofs
+⚠ [9047/9047] Built Theory.Proofs (11s)
+warning: Theory/Proofs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean:408:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Theory/Proofs.lean:410:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Theory/Proofs.lean:427:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Theory/Proofs.lean:427:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Theory/Proofs.lean:427:40: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Theory/Proofs.lean:446:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Theory/Proofs.lean:453:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Theory/Proofs.lean:464:42: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Theory/Proofs.lean:470:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Build completed successfully (9047 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HSSApprox.isHSS_of_rank_le, HSSApprox.two_row_selection, HSSApprox.two_row_tie, HSSApprox.frob2_sub_proj_ge, HSSApprox.frob2_sub_proj_ge_col, HSSApprox.loss_bookkeeping, HSSApprox.hard_certificate_isHSS, HSSApprox.hard_certificate_err, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Proofs
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

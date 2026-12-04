@@ -1,0 +1,19 @@
+Resolving dependencies
+Building Theory.Statements
+⚠ [9047/9047] Built Theory.Statements (4.8s)
+warning: Theory/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean:13:8: declaration uses `sorry`
+warning: Theory/Statements.lean:25:8: declaration uses `sorry`
+warning: Theory/Statements.lean:43:8: declaration uses `sorry`
+warning: Theory/Statements.lean:54:8: declaration uses `sorry`
+warning: Theory/Statements.lean:65:8: declaration uses `sorry`
+Build completed successfully (9047 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HSSApprox.block_nullification_identity, HSSApprox.one_level_sss_bound, HSSApprox.recursive_hss_bound, HSSApprox.subgaussian_hss_quasi_optimal, HSSApprox.subgaussian_query_budget, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Statements
+Building Theory.Proofs
+⚠ [9047/9047] Built Theory.Proofs (5.3s)
+warning: Theory/Proofs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (9047 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HSSApprox.block_nullification_identity, HSSApprox.one_level_sss_bound, HSSApprox.recursive_hss_bound, HSSApprox.subgaussian_hss_quasi_optimal, HSSApprox.subgaussian_query_budget, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Proofs
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

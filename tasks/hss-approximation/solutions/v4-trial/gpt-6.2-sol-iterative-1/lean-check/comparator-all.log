@@ -1,0 +1,30 @@
+Resolving dependencies
+Building Theory.Statements
+⚠ [3769/3770] Built Theory.Model (18s)
+warning: Theory/Model.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Model.lean: imports `Mathlib.Probability.Distributions.Gaussian.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Model.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3770/3770] Built Theory.Statements (3.5s)
+warning: Theory/Statements.lean:8:8: declaration uses `sorry`
+warning: Theory/Statements.lean:16:8: declaration uses `sorry`
+warning: Theory/Statements.lean:23:8: declaration uses `sorry`
+warning: Theory/Statements.lean:28:8: declaration uses `sorry`
+warning: Theory/Statements.lean:34:8: declaration uses `sorry`
+warning: Theory/Statements.lean:40:8: declaration uses `sorry`
+warning: Theory/Statements.lean:46:8: declaration uses `sorry`
+warning: Theory/Statements.lean:55:8: declaration uses `sorry`
+warning: Theory/Statements.lean:61:8: declaration uses `sorry`
+warning: Theory/Statements.lean:71:8: declaration uses `sorry`
+Build completed successfully (3770 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HSSApprox.panel_annihilation, HSSApprox.path_regression_noise, HSSApprox.frob_pythagoras, HSSApprox.double_projection_pythagoras, HSSApprox.wavelet_rotate, HSSApprox.wavelet_frob_isometry, HSSApprox.wavelet_average, HSSApprox.signed_rows_covariance, HSSApprox.rank_cut_factors, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Statements
+Building Theory.Proofs
+⚠ [3769/3770] Replayed Theory.Model
+warning: Theory/Model.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Model.lean: imports `Mathlib.Probability.Distributions.Gaussian.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Model.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3770/3770] Built Theory.Proofs (5.0s)
+Build completed successfully (3770 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HSSApprox.panel_annihilation, HSSApprox.path_regression_noise, HSSApprox.frob_pythagoras, HSSApprox.double_projection_pythagoras, HSSApprox.wavelet_rotate, HSSApprox.wavelet_frob_isometry, HSSApprox.wavelet_average, HSSApprox.signed_rows_covariance, HSSApprox.rank_cut_factors, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Proofs
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

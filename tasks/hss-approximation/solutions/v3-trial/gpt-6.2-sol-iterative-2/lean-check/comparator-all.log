@@ -1,0 +1,38 @@
+Resolving dependencies
+Building Theory.Statements
+⚠ [3326/3327] Built Theory.Definitions (3.0s)
+warning: Theory/Definitions.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.Data.Nat.Log` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.Data.Nat.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3327/3327] Built Theory.Statements (3.1s)
+warning: Theory/Statements.lean:8:8: declaration uses `sorry`
+warning: Theory/Statements.lean:15:8: declaration uses `sorry`
+warning: Theory/Statements.lean:22:8: declaration uses `sorry`
+warning: Theory/Statements.lean:28:8: declaration uses `sorry`
+warning: Theory/Statements.lean:34:8: declaration uses `sorry`
+warning: Theory/Statements.lean:48:8: declaration uses `sorry`
+warning: Theory/Statements.lean:55:8: declaration uses `sorry`
+warning: Theory/Statements.lean:59:8: declaration uses `sorry`
+warning: Theory/Statements.lean:63:8: declaration uses `sorry`
+warning: Theory/Statements.lean:71:8: declaration uses `sorry`
+warning: Theory/Statements.lean:80:8: declaration uses `sorry`
+warning: Theory/Statements.lean:91:8: declaration uses `sorry`
+Build completed successfully (3327 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HSSApprox.mask_cancels_internal, HSSApprox.signed_front_error, HSSApprox.signed_front_matrix_bound, HSSApprox.orthogonal_frame_energy, HSSApprox.projected_regression_split, HSSApprox.binary_composition, HSSApprox.checkpoint_budget, HSSApprox.front_budget, HSSApprox.virtual_lift_error, HSSApprox.virtual_cut_rank, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Statements
+Building Theory.Proofs
+⚠ [3326/3327] Replayed Theory.Definitions
+warning: Theory/Definitions.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.Data.Nat.Log` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.Data.Nat.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Definitions.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3327/3327] Built Theory.Proofs (8.9s)
+Build completed successfully (3327 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HSSApprox.mask_cancels_internal, HSSApprox.signed_front_error, HSSApprox.signed_front_matrix_bound, HSSApprox.orthogonal_frame_energy, HSSApprox.projected_regression_split, HSSApprox.binary_composition, HSSApprox.checkpoint_budget, HSSApprox.front_budget, HSSApprox.virtual_lift_error, HSSApprox.virtual_cut_rank, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Proofs
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

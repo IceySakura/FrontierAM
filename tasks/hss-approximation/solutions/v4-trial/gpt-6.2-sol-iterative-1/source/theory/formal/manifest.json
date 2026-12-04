@@ -1,0 +1,66 @@
+{
+  "results": [
+    {
+      "id": "R1",
+      "claim": "THEORY.md Theorem (1): nonadaptive factored raw panels and independent path regression",
+      "lean": ["HSSApprox.panels_expected_error"],
+      "status": "stated",
+      "kind": "equivalent",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "arbitrary real inputs at all k,L >= 1"},
+          "B": {"rating": "equal", "reason": "same asymptotic queries and squared-error factor; constants differ"},
+          "C": {"rating": "tradeoff", "reason": "single nonadaptive query round at higher polynomial extra work"}
+        },
+        "human": ["Amsel et al., SIMAX 47(2), 2026, Theorem 13"]
+      },
+      "coordinates": {
+        "class": "real N by N matrices with N = 2^(L+1) k",
+        "query_model": "nonadaptive randomized forward/transpose matvecs",
+        "arithmetic": "exact real arithmetic, standard Gaussian draws and SVD",
+        "queries": "(10k+32)L + 4k+2, one round",
+        "error_factor": "2(1+d/(d+1))(3072e^4+2)L, d=(L+2)k",
+        "extra_ops": "O(N k^2 (L+2)^3)",
+        "regime": "all integer k,L >= 1",
+        "hypotheses": "Independent Gaussian entries and variational characterization of algorithm output; the HMT inverse tail and Gaussian expectation argument are not formalized"
+      }
+    },
+    {
+      "id": "R2",
+      "claim": "Raw-panel cancellation, path-readout identity, projection Pythagoras, wavelet isometries, and HSS rank certificate",
+      "lean": [
+        "HSSApprox.panel_annihilation",
+        "HSSApprox.path_regression_noise",
+        "HSSApprox.frob_pythagoras",
+        "HSSApprox.double_projection_pythagoras",
+        "HSSApprox.wavelet_rotate",
+        "HSSApprox.wavelet_frob_isometry",
+        "HSSApprox.wavelet_average",
+        "HSSApprox.signed_rows_covariance",
+        "HSSApprox.rank_cut_factors"
+      ],
+      "status": "proved",
+      "kind": "lemma",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "real matrices; no distribution assumptions for these identities"},
+          "B": {"rating": "tradeoff", "reason": "deterministic ingredients of the new construction, not standalone bounds"},
+          "C": {"rating": "tradeoff", "reason": "raw-panel nulling and independent path readout instead of adaptive compressed queries"}
+        },
+        "human": ["Amsel et al., SIMAX 47(2), 2026, Theorem 13"]
+      },
+      "coordinates": {
+        "class": "finite real matrices, with dyadic cut ranks for HSS",
+        "query_model": "algebraic identities for the nonadaptive matvec algorithm",
+        "arithmetic": "exact real arithmetic",
+        "queries": "ingredients, see R1",
+        "error_factor": "ingredients, see R1",
+        "extra_ops": "matrix products and entries only",
+        "regime": "all finite dimensions in the identities",
+        "hypotheses": "null panel, path right inverse, orthogonal projection, or explicit cut factors, respectively"
+      }
+    }
+  ]
+}

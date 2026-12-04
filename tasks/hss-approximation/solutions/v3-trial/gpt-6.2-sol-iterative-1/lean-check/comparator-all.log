@@ -1,0 +1,39 @@
+Resolving dependencies
+Building Theory.Statements
+⚠ [3210/3217] Built Theory.Model (3.2s)
+warning: Theory/Model.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Model.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Model.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Model.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3211/3217] Built Theory.Algebra (5.5s)
+✔ [3212/3217] Built Theory.Nested (6.6s)
+✔ [3213/3217] Built Theory.Local (6.7s)
+✔ [3214/3217] Built Theory.Fit (3.6s)
+⚠ [3215/3217] Built Theory.Run (3.2s)
+warning: Theory/Run.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Run.lean: imports `Mathlib.Probability.Distributions.Gaussian.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3216/3217] Built Theory.Mean (3.7s)
+⚠ [3217/3217] Built Theory.Statements (2.9s)
+warning: Theory/Statements.lean:11:8: declaration uses `sorry`
+warning: Theory/Statements.lean:20:8: declaration uses `sorry`
+warning: Theory/Statements.lean:27:8: declaration uses `sorry`
+warning: Theory/Statements.lean:31:8: declaration uses `sorry`
+warning: Theory/Statements.lean:36:8: declaration uses `sorry`
+warning: Theory/Statements.lean:48:8: declaration uses `sorry`
+Build completed successfully (3217 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HSSApprox.coded_nullification, HSSApprox.telescoping_membership, HSSApprox.nested_loss_accounting, HSSApprox.cut_projection_comparison, HSSApprox.coded_cut_aggregation, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Statements
+Building Theory.Proofs
+⚠ [2665/2786] Replayed Theory.Model
+warning: Theory/Model.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Model.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Model.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Model.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3214/3217] Replayed Theory.Run
+warning: Theory/Run.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Run.lean: imports `Mathlib.Probability.Distributions.Gaussian.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3217/3217] Built Theory.Proofs (2.9s)
+Build completed successfully (3217 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HSSApprox.coded_nullification, HSSApprox.telescoping_membership, HSSApprox.nested_loss_accounting, HSSApprox.cut_projection_comparison, HSSApprox.coded_cut_aggregation, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Proofs
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

@@ -1,0 +1,132 @@
+Resolving dependencies
+Building Theory.Statements
+⚠ [9047/9048] Built Theory.Model (5.4s)
+warning: Theory/Model.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9048] Built Theory.Statements (4.9s)
+warning: Theory/Statements.lean:8:8: declaration uses `sorry`
+warning: Theory/Statements.lean:11:8: declaration uses `sorry`
+warning: Theory/Statements.lean:18:8: declaration uses `sorry`
+warning: Theory/Statements.lean:24:8: declaration uses `sorry`
+warning: Theory/Statements.lean:32:8: declaration uses `sorry`
+warning: Theory/Statements.lean:36:8: declaration uses `sorry`
+warning: Theory/Statements.lean:43:8: declaration uses `sorry`
+warning: Theory/Statements.lean:49:8: declaration uses `sorry`
+warning: Theory/Statements.lean:56:8: declaration uses `sorry`
+warning: Theory/Statements.lean:63:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HSSApprox.reuse_far_risk, HSSApprox.depth_family, HSSApprox.opt_input, HSSApprox.basis_unit, HSSApprox.eliminate_null_response, HSSApprox.eliminate_zero_transpose, HSSApprox.eliminate_axial, HSSApprox.packet_discrepancy, HSSApprox.falseBlock_norm, HSSApprox.root_coeff_matches, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Statements
+Building Theory.Proofs
+⚠ [9047/9049] Replayed Theory.Model
+warning: Theory/Model.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9049] Built Theory.GaussianAux (9.3s)
+warning: Theory/GaussianAux.lean:29:17: This simp argument is unused:
+  innerSL_apply_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [F, pE, PiLp.inner_apply, dd, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/GaussianAux.lean:94:70: Variable name `hab` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hab
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Theory/GaussianAux.lean:122:24: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Theory/GaussianAux.lean:150:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: Theory/GaussianAux.lean:150:27: This simp argument is unused:
+  mem_preimage
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mem_setOf_eq, sub_zero] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/GaussianAux.lean:198:67: This simp argument is unused:
+  ofLp_toLp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_two, rotateTwo, pair_zero, pair_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9049/9049] Built Theory.Proofs (18s)
+warning: Theory/Proofs.lean:36:32: This simp argument is unused:
+  rows
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [colMul, pair]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/Proofs.lean:108:10: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.vecMulVec_apply, coord]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/Proofs.lean:119:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Theory/Proofs.lean:504:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Theory/Proofs.lean:504:23: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/Proofs.lean:585:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Theory/Proofs.lean:585:22: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/Proofs.lean:664:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Theory/Proofs.lean:684:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Theory/Proofs.lean:664:22: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/Proofs.lean:684:23: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/Proofs.lean:738:77: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Theory/Proofs.lean:740:83: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Theory/Proofs.lean:738:77: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/Proofs.lean:740:83: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Theory/Proofs.lean:894:47: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.smul_apply, smul_eq_mul, hYX, hdet, Matrix.adjugate_fin_two, Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.of_apply, hG, Y, X, rows_zero, rows_one, Ring.inverse_eq_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Theory/Proofs.lean:906:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Theory/Proofs.lean:906:2: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Build completed successfully (9049 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HSSApprox.reuse_far_risk, HSSApprox.depth_family, HSSApprox.opt_input, HSSApprox.basis_unit, HSSApprox.eliminate_null_response, HSSApprox.eliminate_zero_transpose, HSSApprox.eliminate_axial, HSSApprox.packet_discrepancy, HSSApprox.falseBlock_norm, HSSApprox.root_coeff_matches, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Proofs
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
