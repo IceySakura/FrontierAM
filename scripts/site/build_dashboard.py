@@ -525,7 +525,6 @@ def dual_html(tasks: list[dict]) -> str:
 def index_page(site: dict, tasks: list[dict]) -> str:
     tasks = [t for t in tasks if t.get('board', True)]   # "board": false keeps a task off the main page (pdhcg-qp)
     dual = [t for t in tasks if t.get('kind') == 'dual']  # dual tasks get their own table, outside the averages
-    cards_of = tasks
     tasks = [t for t in tasks if t.get('kind') != 'dual']
 
     def models_of(groups) -> list[str]:
@@ -575,18 +574,20 @@ def index_page(site: dict, tasks: list[dict]) -> str:
                                 if 0 < means[(m, s)][1] < len(newest_groups) else '')
                              for s in SETTINGS) + '</td>' for m in models) + '</tr>')
     charts = ranking_html(newest_groups, models, {m: model_name(m) for m in models})
-    cards = ''.join(
-        f'<div class="card"><h3><a href="tasks/{t["id"]}.html">{html.escape(t.get("name", t["title"]))}</a></h3>'
-        f'<p>{html.escape(t["category"])}</p><p>{md(t["summary"])[3:-4]}</p>'
-        + ('<p><span class="tag stop">评测暂停</span></p>' if t.get('status') == 'paused' else '')
-        + ('<p><span class="tag">双考题</span></p>' if t.get('kind') == 'dual' else '') + '</div>' for t in cards_of)
+    def card(t: dict) -> str:
+        return (f'<div class="card"><h3><a href="tasks/{t["id"]}.html">{html.escape(t.get("name", t["title"]))}</a></h3>'
+                f'<p>{html.escape(t["category"])}</p><p>{md(t["summary"])[3:-4]}</p>'
+                + ('<p><span class="tag stop">评测暂停</span></p>' if t.get('status') == 'paused' else '') + '</div>')
+    exp_cards = ''.join(card(t) for t in tasks)   # tasks is already the non-dual (program-only) list here
+    dual_cards = ''.join(card(t) for t in dual)
     body = (f'<h1>{html.escape(site["title"])}</h1><p class="lead">{html.escape(site["subtitle"])}</p>{md(site["intro_md"])}'
-            f'<h2>题目</h2><div class="cards">{cards}</div>'
-            '<h2>总榜（满分 100，本机参照实现 = 50）</h2>'
-            f'{charts}'
-            '<p>每道题只列最新版本（题目版本 · 协议）的成绩；同一格多次尝试按次数依次列出。空格表示该模型没有在这道题上尝试；“—”表示尚未评测。'
-            '列按迭代平均分排序（还缺格的行按缺格记 0 估算位置）；最后一行为各题分数的简单平均（没有成绩的题不计）。旧版本的成绩见各题页面。</p>'
-            f'<table class="matrix"><tr><th>题目 / 版本</th>{head}</tr>{"".join(rows)}</table>'
+            f'<h2>实验题（只测程序）</h2><div class="cards">{exp_cards}</div>'
+            + (f'<h2>双考题（实验 + 理论）</h2><div class="cards">{dual_cards}</div>' if dual_cards else '')
+            + '<h2>总榜（满分 100，本机参照实现 = 50）</h2>'
+            + f'{charts}'
+            + '<p>每道题只列最新版本（题目版本 · 协议）的成绩；同一格多次尝试按次数依次列出。空格表示该模型没有在这道题上尝试；“—”表示尚未评测。'
+            + '列按迭代平均分排序（还缺格的行按缺格记 0 估算位置）；最后一行为各题分数的简单平均（没有成绩的题不计）。旧版本的成绩见各题页面。</p>'
+            + f'<table class="matrix"><tr><th>题目 / 版本</th>{head}</tr>{"".join(rows)}</table>'
             + dual_html(dual)
             + scale_index_html(tasks))
     return page(site['title'], body)
