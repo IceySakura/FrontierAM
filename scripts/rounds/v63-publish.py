@@ -320,7 +320,7 @@ def baseline_anchors(task: str) -> dict:
 CUBATURE_FAMILY = {'fourier_ridge': 'fourier', 'kinked_ridge_sum': '折点 ridge', 'product_peak': '乘积峰', 'polynomial_ridge': '多项式'}
 # the 50-point reference of a new version as the board names it; follows the active baseline when a reference changes
 REFERENCE_LABEL = {'fluorescence-deconvolution-v2': '参照 r4（公开数据上从若干已发表经典与学习型去卷积法中选定：模型展开去卷积网络，仅用题面模拟数据训练）',
-                   'blackbox-cubature-v4': '参照（按维度选定：\\(d=2,3\\) Gauss 张量积，\\(d=5,8\\) 准回归）'}
+                   'blackbox-cubature-v4': '参照 r2（公开数据上从近百个已发表配置中按维度选定：\\(d=2\\) Gauss 张量积，\\(d=3,5,8\\) 贝叶斯/核求积）'}
 
 
 def cell(task: str, score: dict) -> tuple[str, str]:
