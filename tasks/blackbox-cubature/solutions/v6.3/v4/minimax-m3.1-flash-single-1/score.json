@@ -9,7 +9,7 @@
  "claimed_utc": "2026-12-03T13:52:19+00:00",
  "worker_pid": 1422808,
  "status": "ok",
- "score": 51.039854100376715,
+ "score": 41.994341506403956,
  "finished_utc": "2026-12-03T13:57:54+00:00",
  "candidate": {
   "status": "ok",
@@ -2326,5 +2326,13 @@
    }
   ],
   "data": "private"
+ },
+ "rescored": {
+  "baseline": "blackbox-cubature-v4-20261204T034522Z-55f510",
+  "raw_error": -0.17963178012865982,
+  "anchors": {
+   "weak": -1.1219050892087916,
+   "strong": 0.0
+  }
  }
 }
