@@ -1,0 +1,61 @@
+{
+ "model": "claude-opus-5-5",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "blackbox-cubature-v4-20261204T070115Z-52379a",
+ "raw": "增益 \\(G = 0.281\\)，256 例，单例最长 11.5 秒（普通蒙特卡洛 \\(G_0 = -1.122\\)，参照 r2（公开数据上从近百个已发表配置中按维度选定：\\(d=2\\) Gauss 张量积，\\(d=3,5,8\\) 贝叶斯/核求积）为 0）",
+ "mapping": "与参照同例配对的 log10 相对误差增益（每例截到 ±2），按维度平均：\\(G \\ge 0\\) 为 \\(50 + 25\\,G\\)；\\(G < 0\\) 为 \\(\\max(0,\\,50\\,(G - G_0)/(-G_0))\\)",
+ "score": 57.014,
+ "review": null,
+ "process": {
+  "minutes": 167.9,
+  "public_tests": 9,
+  "public_curve": [
+   {
+    "minute": 6.0,
+    "score": 37.10957469576949,
+    "status": "ok"
+   },
+   {
+    "minute": 34.9,
+    "score": 51.327834287366336,
+    "status": "ok"
+   },
+   {
+    "minute": 63.4,
+    "score": 52.58994819729267,
+    "status": "ok"
+   },
+   {
+    "minute": 78.5,
+    "score": 52.158446620868986,
+    "status": "ok"
+   },
+   {
+    "minute": 92.0,
+    "score": 53.45513526618022,
+    "status": "ok"
+   },
+   {
+    "minute": 105.4,
+    "score": 54.38437880413629,
+    "status": "ok"
+   },
+   {
+    "minute": 118.2,
+    "score": 49.62224494998942,
+    "status": "ok"
+   },
+   {
+    "minute": 139.0,
+    "score": 53.8765852116919,
+    "status": "ok"
+   },
+   {
+    "minute": 153.6,
+    "score": 53.8765852116919,
+    "status": "ok"
+   }
+  ]
+ }
+}
