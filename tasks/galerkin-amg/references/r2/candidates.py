@@ -1150,6 +1150,108 @@ def schedule_cycle(
     return nus, gammas
 
 
+def make_chebyshev_meta(A: sp.csr_matrix, degree: int, nu: int, gamma: int) -> dict[str, Any]:
+    """Chebyshev polynomial smoother spec (Adams et al. JCP 2003; SELECTION.md §3.3).
+
+    Uses 25-step power iteration for lambda_max(D^{-1/2} A D^{-1/2}), interval [0.08, 1.06] * lmax_hat,
+    and guarantees strict stability against the 20-step evaluator lower bound.
+    """
+    lam25 = estimate_rho_dinv_a(A, n_steps=25, seed=7777)
+    lam20 = estimate_rho_dinv_a(A, n_steps=20, seed=7777)
+    lam_hat = max(lam25, lam20, 1e-6)
+    lmin = 0.08 * lam_hat
+    lmax = 1.06 * lam_hat
+    k = int(degree)
+    theta = (2.0 * np.arange(k, dtype=np.float64) + 1.0) * math.pi / (2.0 * k)
+    for _ in range(5):
+        roots = 0.5 * (lmax + lmin) + 0.5 * (lmax - lmin) * np.cos(theta)
+        poly_val = abs(float(np.prod(1.0 - lam_hat / roots)))
+        if poly_val < 0.98:
+            break
+        lmax *= 1.10
+        lmin = min(lmin, 0.08 * lmax)
+    return {
+        'smoother': 'chebyshev',
+        'degree': k,
+        'nu': int(nu),
+        'lmin': float(lmin),
+        'lmax': float(lmax),
+        'gamma': int(gamma),
+    }
+
+
+def schedule_cycle_cheb(
+    A_list: list[sp.csr_matrix],
+    P_list: list[sp.csr_matrix],
+    degrees: list[int],
+    gamma_max: float,
+    strategy: str = 'w_fine_then_sweeps',
+    max_eff: int = 4,
+) -> tuple[list[int], list[int], list[int]]:
+    """Schedule (degrees, nus, gammas) for Chebyshev smoother with effective sweeps = nu * degree <= max_eff."""
+    L = len(P_list)
+    degs = list(degrees)
+    nus = [1] * L
+    gammas = [1] * L
+
+    def _eff() -> list[int]:
+        return [int(n_l * d_l) for n_l, d_l in zip(nus, degs)]
+
+    def _fits() -> bool:
+        return work_ratio(A_list, P_list, _eff(), gammas) <= gamma_max - 1e-9
+
+    # If initial degree=2 exceeds budget, downgrade coarse-to-fine to degree=1 until legal
+    if not _fits():
+        for lv in range(L - 1, -1, -1):
+            if degs[lv] > 1:
+                degs[lv] = 1
+                if _fits():
+                    break
+
+    if strategy == 'sweeps_fine_then_w':
+        if L > 0 and (nus[0] + 1) * degs[0] <= max_eff:
+            nus[0] += 1
+            if not _fits():
+                nus[0] -= 1
+        for lv in range(1, L - 1):
+            gammas[lv] = 2
+            if not _fits():
+                gammas[lv] = 1
+        if L >= 2:
+            gammas[0] = 2
+            if not _fits():
+                gammas[0] = 1
+        for target_eff in range(2, max_eff + 1):
+            for lv in range(L):
+                if nus[lv] * degs[lv] >= target_eff:
+                    continue
+                if (nus[lv] + 1) * degs[lv] > max_eff:
+                    continue
+                nus[lv] += 1
+                if not _fits():
+                    nus[lv] -= 1
+    else:
+        for lv in range(1, L - 1):
+            gammas[lv] = 2
+            if not _fits():
+                gammas[lv] = 1
+        if L >= 2:
+            gammas[0] = 2
+            if not _fits():
+                gammas[0] = 1
+        for target_eff in range(2, max_eff + 1):
+            for lv in range(L):
+                if nus[lv] * degs[lv] >= target_eff:
+                    continue
+                if (nus[lv] + 1) * degs[lv] > max_eff:
+                    continue
+                nus[lv] += 1
+                if not _fits():
+                    nus[lv] -= 1
+
+    return degs, nus, gammas
+
+
 def _pairwise_pass(A: sp.csr_matrix, theta: float = 0.25, quality_metric: bool = True) -> sp.csr_matrix:
     n = A.shape[0]
     indptr, indices, data = A.indptr, A.indices, A.data
@@ -1285,6 +1387,7 @@ class CFConfig:
     omega_ssor: float = 1.00
     ordering: str = 'cf_strong_rcm'  # 'cf_strong_rcm' or 'strong_rcm'
     schedule: str = 'w_fine_then_sweeps'
+    smoother: str = 'ssor'  # 'ssor', 'chebyshev', 'l1_jacobi'
 
 
 def build_cf_hierarchy(
@@ -1377,12 +1480,15 @@ def build_cf_hierarchy(
         A_next = symmetrize_galerkin(P_cand, A)
 
         # Budget-aware per-level tightening (SELECTION.md §3.4)
+        base_mult_lv = 5.0 if (cfg.smoother == 'chebyshev' and ((not is_lean) or lv >= 1)) else 3.0
+        tail_mult = 5.0 if cfg.smoother == 'chebyshev' else 3.0
+
         def _est_total(P_try: sp.csr_matrix, An_try: sp.csr_matrix) -> float:
-            lv_w = 3.0 * float(A.nnz) + 2.0 * float(P_try.nnz)
+            lv_w = base_mult_lv * float(A.nnz) + 2.0 * float(P_try.nnz)
             if An_try.shape[0] <= n_coarse_max:
                 return work_so_far + lv_w + float(An_try.shape[0] ** 2)
             # Conservative V(1,1) remaining-levels tail estimate
-            return work_so_far + lv_w + 1.35 * (3.0 * float(An_try.nnz) + 2.0 * float(An_try.shape[0]))
+            return work_so_far + lv_w + 1.35 * (tail_mult * float(An_try.nnz) + 2.0 * float(An_try.shape[0]))
 
         valid_diag = bool(np.all(A_next.diagonal() > 0.0)) and bool(np.all(np.isfinite(A_next.data)))
         tight_trigger = (not valid_diag) or (_est_total(P_cand, A_next) > budget_units * 0.96)
@@ -1416,15 +1522,18 @@ def build_cf_hierarchy(
                 A_next = An_dp
                 is_c = None  # aggregation level -> use strong_rcm
 
-        if is_c is not None and cfg.ordering == 'cf_strong_rcm':
-            perms.append(cf_strong_rcm(A, is_c))
+        if cfg.smoother == 'ssor':
+            if is_c is not None and cfg.ordering == 'cf_strong_rcm':
+                perms.append(cf_strong_rcm(A, is_c))
+            else:
+                perms.append(strong_rcm(A))
         else:
-            perms.append(strong_rcm(A))
+            perms.append(None)
 
         P_list.append(P_cand)
         A_list.append(A_next)
         is_exact_elim.append(False)
-        work_so_far += 3.0 * float(A.nnz) + 2.0 * float(P_cand.nnz)
+        work_so_far += base_mult_lv * float(A.nnz) + 2.0 * float(P_cand.nnz)
         A = A_next
         lv += 1
 
@@ -1437,6 +1546,17 @@ def build_cf_hierarchy(
     ):
         return _safety_fallback(A0, n_coarse_max, gamma_max, omega=cfg.omega_ssor)
 
+    if cfg.smoother == 'chebyshev':
+        init_degs = [1 if (is_lean and lv_i == 0) else 2 for lv_i in range(len(P_list))]
+        degs, nus, gammas = schedule_cycle_cheb(
+            A_list, P_list, init_degs, gamma_max, strategy=cfg.schedule, max_eff=4
+        )
+        metas = [
+            make_chebyshev_meta(A_list[lv_i], deg, nu, g)
+            for lv_i, (deg, nu, g) in enumerate(zip(degs, nus, gammas))
+        ]
+        return P_list, metas, perms
+
     nus, gammas = schedule_cycle(
         A_list,
         P_list,
@@ -1445,7 +1565,11 @@ def build_cf_hierarchy(
         is_exact_elim=is_exact_elim,
         max_nu=4,
     )
-    metas: list[dict[str, Any]] = []
+    if cfg.smoother == 'l1_jacobi':
+        metas = [{'smoother': 'l1_jacobi', 'nu': int(nu), 'gamma': int(g)} for nu, g in zip(nus, gammas)]
+        return P_list, metas, perms
+
+    metas = []
     for lv_idx, (nu, g) in enumerate(zip(nus, gammas)):
         om = 1.00 if is_exact_elim[lv_idx] else cfg.omega_ssor
         metas.append({'smoother': 'ssor', 'nu': int(nu), 'omega': float(om), 'gamma': int(g)})
@@ -1462,6 +1586,7 @@ class SAConfig:
     max_row_std: int = 5
     omega_ssor: float = 1.15
     schedule: str = 'w_fine_then_sweeps'
+    smoother: str = 'ssor'  # 'ssor', 'chebyshev', 'l1_jacobi'
 
 
 def build_sa_hierarchy(
@@ -1490,11 +1615,14 @@ def build_sa_hierarchy(
         P_cand = energy_minimize_prolongator(A, P_raw, m_steps=cfg.em_steps, seed=8888 + 23 * lv) if (cfg.use_em and mr_base >= 2) else P_raw
         A_next = symmetrize_galerkin(P_cand, A)
 
+        base_mult_lv = 5.0 if (cfg.smoother == 'chebyshev' and ((not is_lean) or lv >= 1)) else 3.0
+        tail_mult = 5.0 if cfg.smoother == 'chebyshev' else 3.0
+
         def _est_total(P_try: sp.csr_matrix, An_try: sp.csr_matrix) -> float:
-            lv_w = 3.0 * float(A.nnz) + 2.0 * float(P_try.nnz)
+            lv_w = base_mult_lv * float(A.nnz) + 2.0 * float(P_try.nnz)
             if An_try.shape[0] <= n_coarse_max:
                 return work_so_far + lv_w + float(An_try.shape[0] ** 2)
-            return work_so_far + lv_w + 1.35 * (3.0 * float(An_try.nnz) + 2.0 * float(An_try.shape[0]))
+            return work_so_far + lv_w + 1.35 * (tail_mult * float(An_try.nnz) + 2.0 * float(An_try.shape[0]))
 
         valid_diag = bool(np.all(A_next.diagonal() > 0.0)) and bool(np.all(np.isfinite(A_next.data)))
         if (not valid_diag) or (_est_total(P_cand, A_next) > budget_units * 0.96):
@@ -1526,10 +1654,10 @@ def build_sa_hierarchy(
                 P_cand = P_dp
                 A_next = An_dp
 
-        perms.append(strong_rcm(A))
+        perms.append(strong_rcm(A) if cfg.smoother == 'ssor' else None)
         P_list.append(P_cand)
         A_list.append(A_next)
-        work_so_far += 3.0 * float(A.nnz) + 2.0 * float(P_cand.nnz)
+        work_so_far += base_mult_lv * float(A.nnz) + 2.0 * float(P_cand.nnz)
         A = A_next
         lv += 1
 
@@ -1541,6 +1669,17 @@ def build_sa_hierarchy(
     ):
         return _safety_fallback(A0, n_coarse_max, gamma_max, omega=cfg.omega_ssor)
 
+    if cfg.smoother == 'chebyshev':
+        init_degs = [1 if (is_lean and lv_i == 0) else 2 for lv_i in range(len(P_list))]
+        degs, nus, gammas = schedule_cycle_cheb(
+            A_list, P_list, init_degs, gamma_max, strategy=cfg.schedule, max_eff=4
+        )
+        metas = [
+            make_chebyshev_meta(A_list[lv_i], deg, nu, g)
+            for lv_i, (deg, nu, g) in enumerate(zip(degs, nus, gammas))
+        ]
+        return P_list, metas, perms
+
     nus, gammas = schedule_cycle(
         A_list,
         P_list,
@@ -1548,6 +1687,10 @@ def build_sa_hierarchy(
         strategy=cfg.schedule,
         max_nu=4,
     )
+    if cfg.smoother == 'l1_jacobi':
+        metas = [{'smoother': 'l1_jacobi', 'nu': int(nu), 'gamma': int(g)} for nu, g in zip(nus, gammas)]
+        return P_list, metas, perms
+
     metas = [
         {'smoother': 'ssor', 'nu': int(nu), 'omega': float(cfg.omega_ssor), 'gamma': int(g)}
         for nu, g in zip(nus, gammas)
@@ -2014,6 +2157,812 @@ def build_bamg_hierarchy(
 
 
 # ============================================================================
+# 10b. Remaining Pre-Registered Single Methods: AlphaSA (#26), Notay QC (#27-29), CR-AMG (#30-32)
+# ============================================================================
+
+
+def alphasa_aggregate(
+    A: sp.csr_matrix,
+    S: sp.csr_matrix,
+    X: np.ndarray,
+    max_agg: int = 5,
+) -> tuple[sp.csr_matrix, np.ndarray]:
+    """Hub-safe size-bounded MIS aggregation combining SA strength with test-vector affinity."""
+    n = A.shape[0]
+    diag = np.maximum(A.diagonal(), 1e-30)
+    sqrt_d = np.sqrt(diag)
+    x_norm_sq = np.sum(X * X, axis=1) + 1e-30
+
+    deg_a = np.diff(A.indptr) - 1
+    med_deg = float(np.median(deg_a)) if n > 0 else 0.0
+    is_hub = (deg_a > 4.0 * med_deg) & (deg_a >= 16)
+
+    A_S = A.multiply(S.tocsr()).tocsr()
+    A_S.sort_indices()
+    s_indptr, s_indices, s_data = A_S.indptr, A_S.indices, A_S.data
+    s_deg = np.diff(s_indptr)
+
+    order = np.argsort(s_deg, kind='mergesort')
+    agg = -np.ones(n, dtype=np.int32)
+    agg_size: list[int] = []
+    agg_is_hub: list[bool] = []
+    n_c = 0
+
+    for u in np.flatnonzero(is_hub):
+        agg[int(u)] = n_c
+        agg_size.append(1)
+        agg_is_hub.append(True)
+        n_c += 1
+
+    def _edge_score(u: int, v: int, neg_a_uv: float) -> float:
+        st = neg_a_uv / (float(sqrt_d[u]) * float(sqrt_d[v]))
+        dot = float(np.dot(X[u], X[v]))
+        aff = (dot * dot) / (float(x_norm_sq[u]) * float(x_norm_sq[v]))
+        return st * (0.25 + 0.75 * aff)
+
+    # Pass 1: MIS seeding in ascending strong degree
+    for u_np in order:
+        u = int(u_np)
+        if agg[u] >= 0:
+            continue
+        s0, s1 = int(s_indptr[u]), int(s_indptr[u + 1])
+        blocked = False
+        cands: list[tuple[float, int]] = []
+        for k in range(s0, s1):
+            v = int(s_indices[k])
+            if v == u or is_hub[v]:
+                continue
+            if agg[v] >= 0:
+                blocked = True
+                break
+            cands.append((_edge_score(u, v, -float(s_data[k])), v))
+        if blocked:
+            continue
+        a_id = n_c
+        agg[u] = a_id
+        sz = 1
+        if len(cands) > max_agg - 1:
+            cands.sort(key=lambda x: -x[0])
+            cands = cands[: max_agg - 1]
+        for _, v in cands:
+            agg[v] = a_id
+            sz += 1
+        agg_size.append(sz)
+        agg_is_hub.append(False)
+        n_c += 1
+
+    # Pass 2: Absorb remaining non-hub nodes into highest-scoring neighbor aggregate (< max_agg)
+    for u_np in order:
+        u = int(u_np)
+        if agg[u] >= 0:
+            continue
+        s0, s1 = int(s_indptr[u]), int(s_indptr[u + 1])
+        best_a = -1
+        best_sc = -1.0
+        for k in range(s0, s1):
+            v = int(s_indices[k])
+            if v == u:
+                continue
+            av = int(agg[v])
+            if av >= 0 and (not agg_is_hub[av]) and agg_size[av] < max_agg:
+                sc = _edge_score(u, v, -float(s_data[k]))
+                if sc > best_sc:
+                    best_sc = sc
+                    best_a = av
+        if best_a >= 0:
+            agg[u] = best_a
+            agg_size[best_a] += 1
+
+    # Pass 3: New size-bounded aggregates from remaining unaggregated nodes
+    for u_np in order:
+        u = int(u_np)
+        if agg[u] >= 0:
+            continue
+        a_id = n_c
+        agg[u] = a_id
+        sz = 1
+        s0, s1 = int(s_indptr[u]), int(s_indptr[u + 1])
+        cands2: list[tuple[float, int]] = []
+        for k in range(s0, s1):
+            v = int(s_indices[k])
+            if v != u and agg[v] < 0:
+                cands2.append((_edge_score(u, v, -float(s_data[k])), v))
+        if len(cands2) > max_agg - 1:
+            cands2.sort(key=lambda x: -x[0])
+            cands2 = cands2[: max_agg - 1]
+        for _, v in cands2:
+            agg[v] = a_id
+            sz += 1
+        agg_size.append(sz)
+        agg_is_hub.append(False)
+        n_c += 1
+
+    # Pass 4: Merge stranded non-hub singletons if coarsening is slow
+    if n_c > int(0.65 * n):
+        A_indptr, A_indices, A_data = A.indptr, A.indices, A.data
+        for u_np in order:
+            u = int(u_np)
+            au = int(agg[u])
+            if agg_is_hub[au] or agg_size[au] > 1:
+                continue
+            best_a = -1
+            best_sc = -1.0
+            for k in range(A_indptr[u], A_indptr[u + 1]):
+                v = int(A_indices[k])
+                if v == u:
+                    continue
+                av = int(agg[v])
+                if av == au or agg_is_hub[av] or agg_size[av] >= max_agg:
+                    continue
+                w = -float(A_data[k])
+                if w > 0.0:
+                    sc = _edge_score(u, v, w)
+                    if sc > best_sc:
+                        best_sc = sc
+                        best_a = av
+            if best_a >= 0:
+                agg[u] = best_a
+                agg_size[au] -= 1
+                agg_size[best_a] += 1
+
+    uniq, inv = np.unique(agg, return_inverse=True)
+    n_c = len(uniq)
+    if n_c >= n:
+        inv = (np.arange(n, dtype=np.int32) // 2)
+        n_c = int(inv.max()) + 1
+
+    own_col = inv.astype(np.int32, copy=False)
+    P0 = canonicalize_csr(
+        sp.csr_matrix((np.ones(n, dtype=np.float64), (np.arange(n, dtype=np.int32), own_col)), shape=(n, n_c))
+    )
+    return P0, own_col
+
+
+@dataclass
+class AlphaSAConfig:
+    theta: float = 0.08
+    max_agg: int = 5
+    n_slow: int = 4
+    n_smooth: int = 3
+    v_steps: int = 2
+    em_steps: int = 5
+    max_row_lean: int = 3
+    max_row_std: int = 5
+    omega_ssor: float = 1.15
+    schedule: str = 'w_fine_then_sweeps'
+
+
+def build_alphasa_hierarchy(
+    A0: sp.csr_matrix,
+    n_coarse_max: int,
+    gamma_max: float,
+    cfg: AlphaSAConfig,
+) -> tuple[list[sp.csr_matrix], list[dict[str, Any]], list[np.ndarray | None]]:
+    """Adaptive Smoothed Aggregation (alphaSA; Brezina et al. SIAM Rev. 2005; SELECTION.md #26)."""
+    A_init = canonicalize_csr(A0)
+    n0 = A_init.shape[0]
+
+    # Step 1: Initial SA V(1,1) hierarchy to expose slowest-converging error modes
+    init_cfg = SAConfig(
+        theta=cfg.theta,
+        max_agg=cfg.max_agg,
+        use_em=False,
+        max_row_lean=cfg.max_row_lean,
+        max_row_std=cfg.max_row_std,
+        omega_ssor=cfg.omega_ssor,
+        schedule='w_fine_then_sweeps',
+    )
+    P_init, m_init, perm_init = build_sa_hierarchy(A_init, n_coarse_max, gamma_max, init_cfg)
+    # Use V(1,1) cycle for fast error-mode exposure
+    m_v11 = [{'smoother': m['smoother'], 'nu': 1, 'omega': m.get('omega', cfg.omega_ssor), 'gamma': 1} for m in m_init]
+
+    rng_slow = np.random.default_rng(131)
+    X_slow = rng_slow.standard_normal((n0, cfg.n_slow))
+    try:
+        ev_init = _FastPortfolioEvaluator(
+            A_init, P_init, m_v11, perm_init, n_coarse_max=n_coarse_max, gamma_max=1e9
+        )
+        for col in range(cfg.n_slow):
+            x = X_slow[:, col]
+            for _ in range(cfg.v_steps):
+                x = x - ev_init.apply(A_init @ x)
+            nrm = float(np.linalg.norm(x))
+            X_slow[:, col] = x / max(nrm, 1e-15)
+    except Exception:
+        perm0_fb = strong_rcm(A_init)
+        X_slow = _ssor_relaxed_test_vectors(A_init, perm0_fb, K=cfg.n_slow, nu=5, seed=131)
+
+    perm0 = strong_rcm(A_init)
+    X_sm = _ssor_relaxed_test_vectors(A_init, perm0, K=cfg.n_smooth, nu=4, include_const=False, seed=137)
+    X = np.hstack([X_slow, X_sm])
+
+    # Step 2: Re-aggregate level-by-level combining affinity + strength, then filtered Jacobi + EM
+    A = A_init
+    nnz0 = float(A.nnz)
+    budget_units = gamma_max * nnz0
+    is_lean = gamma_max <= 9.0
+    mr_base = cfg.max_row_lean if is_lean else cfg.max_row_std
+
+    A_list: list[sp.csr_matrix] = [A]
+    P_list: list[sp.csr_matrix] = []
+    perms: list[np.ndarray | None] = []
+    work_so_far = 0.0
+    lv = 0
+
+    while A.shape[0] > n_coarse_max and len(P_list) < 25:
+        perm = perm0 if lv == 0 else strong_rcm(A)
+        S = symmetric_sa_soc_graph(A, cfg.theta)
+        P0, own_col = alphasa_aggregate(A, S, X, max_agg=cfg.max_agg)
+        P_raw = filtered_jacobi_smooth_P(A, S, P0, own_col, max_row=mr_base, seed=7777 + 37 * lv)
+        P_cand = (
+            energy_minimize_prolongator(A, P_raw, m_steps=cfg.em_steps, seed=8888 + 37 * lv)
+            if (cfg.em_steps > 0 and mr_base >= 2)
+            else P_raw
+        )
+        A_next = symmetrize_galerkin(P_cand, A)
+
+        def _est_total(P_try: sp.csr_matrix, An_try: sp.csr_matrix) -> float:
+            lv_w = 3.0 * float(A.nnz) + 2.0 * float(P_try.nnz)
+            if An_try.shape[0] <= n_coarse_max:
+                return work_so_far + lv_w + float(An_try.shape[0] ** 2)
+            return work_so_far + lv_w + 1.35 * (3.0 * float(An_try.nnz) + 2.0 * float(An_try.shape[0]))
+
+        valid_diag = bool(np.all(A_next.diagonal() > 0.0)) and bool(np.all(np.isfinite(A_next.data)))
+        if (not valid_diag) or (_est_total(P_cand, A_next) > budget_units * 0.96):
+            for mr_try in [mr for mr in (4, 3, 2, 1) if mr < mr_base]:
+                if mr_try == 1:
+                    P_try = P0
+                else:
+                    P_try = safe_truncate_sa_prolongator(P_raw, own_col, max_per_row=mr_try)
+                    if cfg.em_steps > 0:
+                        P_try = energy_minimize_prolongator(A, P_try, m_steps=cfg.em_steps, seed=8888 + 37 * lv)
+                An_try = symmetrize_galerkin(P_try, A)
+                if np.all(An_try.diagonal() > 0.0) and np.all(np.isfinite(An_try.data)):
+                    P_cand = P_try
+                    A_next = An_try
+                    valid_diag = True
+                    if _est_total(P_cand, A_next) <= budget_units * 0.96:
+                        break
+
+        used_p0 = P0
+        if (
+            (not valid_diag)
+            or (_est_total(P_cand, A_next) > budget_units * 0.98)
+            or (A_next.shape[0] > int(0.80 * A.shape[0]) and A_next.shape[0] > n_coarse_max)
+        ):
+            P_dp = _double_pairwise(A, n_coarse_max=n_coarse_max, theta=0.25, quality_metric=True)
+            An_dp = symmetrize_galerkin(P_dp, A)
+            if np.all(An_dp.diagonal() > 0.0) and (
+                (not valid_diag) or _est_total(P_dp, An_dp) < _est_total(P_cand, A_next)
+            ):
+                P_cand = P_dp
+                A_next = An_dp
+                used_p0 = P_dp
+
+        perms.append(perm)
+        P_list.append(P_cand)
+        A_list.append(A_next)
+        work_so_far += 3.0 * float(A.nnz) + 2.0 * float(P_cand.nnz)
+
+        # Restrict test vectors to coarse level and smooth briefly
+        if A_next.shape[0] > n_coarse_max:
+            col_cnt = np.maximum(np.asarray(used_p0.sum(axis=0)).ravel(), 1.0)
+            X_c = (used_p0.T @ X) / col_cnt[:, None]
+            # 2 SSOR sweeps on A_next to keep test vectors algebraically smooth
+            perm_c = strong_rcm(A_next)
+            P_ord = sp.csr_matrix(
+                (np.ones(A_next.shape[0], dtype=np.float64), (np.arange(A_next.shape[0], dtype=np.int32), perm_c)),
+                shape=A_next.shape,
+            )
+            Ao_c = canonicalize_csr(P_ord @ A_next @ P_ord.T)
+            L_c = sp.tril(Ao_c, format='csr')
+            L_c.sort_indices()
+            U_c = L_c.T.tocsr()
+            U_c.sort_indices()
+            Xo_c = X_c[perm_c].copy()
+            for _ in range(2):
+                Xo_c = Xo_c + spla.spsolve_triangular(L_c, -(Ao_c @ Xo_c), lower=True)
+                Xo_c = Xo_c + spla.spsolve_triangular(U_c, -(Ao_c @ Xo_c), lower=False)
+            X_next = np.empty_like(Xo_c)
+            X_next[perm_c] = Xo_c
+            X_next /= np.maximum(np.linalg.norm(X_next, axis=0, keepdims=True), 1e-15)
+            X = X_next
+
+        A = A_next
+        lv += 1
+
+    if (
+        len(P_list) == 0
+        or A_list[-1].shape[0] > n_coarse_max
+        or (not _check_spd_coarse(A_list[-1]))
+        or work_ratio(A_list, P_list, [1] * len(P_list), [1] * len(P_list)) > gamma_max - 1e-9
+    ):
+        return _safety_fallback(A0, n_coarse_max, gamma_max, omega=cfg.omega_ssor)
+
+    nus, gammas = schedule_cycle(A_list, P_list, gamma_max, strategy=cfg.schedule, max_nu=4)
+    metas = [
+        {'smoother': 'ssor', 'nu': int(nu), 'omega': float(cfg.omega_ssor), 'gamma': int(g)}
+        for nu, g in zip(nus, gammas)
+    ]
+    return P_list, metas, perms
+
+
+def notay_qc_pairwise_pass(
+    A: sp.csr_matrix,
+    beta: float = 8.0,
+    theta_soc: float = 0.08,
+) -> sp.csr_matrix:
+    """Napov & Notay (SISC 34, 2012, Eq. 3.2 & Alg. 4.1) quality-controlled pairwise pass.
+
+    Two-grid quality factor:
+        mu(i, j) = [ (1/a_ii + 1/a_jj) * (w_ij + s_i*s_j/(s_i + s_j)) ]^{-1} <= beta,
+    with hub protection and symmetric SOC filtering.
+    """
+    n = A.shape[0]
+    diag = np.maximum(A.diagonal(), 1e-30)
+    sqrt_d = np.sqrt(diag)
+    inv_d = 1.0 / diag
+    # Diagonal surplus s_i = max(0, a_ii - sum_{k != i} |a_ik|) (= exact row sum on SWCDDM)
+    abs_row_sum = np.asarray(np.abs(A).sum(axis=1)).ravel()
+    s_vec = np.maximum(0.0, 2.0 * diag - abs_row_sum)
+
+    deg = np.diff(A.indptr) - 1
+    med_deg = float(np.median(deg)) if n > 0 else 0.0
+    is_hub = (deg > 4.0 * med_deg) & (deg >= 16)
+
+    # Vectorized computation of quality factor mu(i, j) on SOC-filtered non-hub negative edges
+    r, c, w, _ = _neg_offdiag_coo(A)
+    if len(r) > 0:
+        soc_ok = (w >= theta_soc * sqrt_d[r] * sqrt_d[c]) & (~is_hub[r]) & (~is_hub[c])
+        r_f = r[soc_ok]
+        c_f = c[soc_ok]
+        w_f = w[soc_ok]
+        if len(r_f) > 0:
+            si = s_vec[r_f]
+            sj = s_vec[c_f]
+            s_sum = si + sj
+            s_harm = np.where(s_sum > 1e-30, (si * sj) / np.maximum(s_sum, 1e-30), 0.0)
+            inv_mu = (inv_d[r_f] + inv_d[c_f]) * (w_f + s_harm)
+            mu_vals = np.where(inv_mu > 1e-30, 1.0 / np.maximum(inv_mu, 1e-30), np.inf)
+            qual_ok = mu_vals <= beta
+            MU = sp.csr_matrix((mu_vals[qual_ok], (r_f[qual_ok], c_f[qual_ok])), shape=(n, n), dtype=np.float64)
+            MU.sort_indices()
+        else:
+            MU = sp.csr_matrix((n, n), dtype=np.float64)
+    else:
+        MU = sp.csr_matrix((n, n), dtype=np.float64)
+
+    mu_indptr, mu_indices, mu_data = MU.indptr, MU.indices, MU.data
+    elig_deg = np.diff(mu_indptr)
+    order = np.argsort(elig_deg, kind='mergesort')
+
+    agg = -np.ones(n, dtype=np.int32)
+    n_c = 0
+
+    # Hubs stay singleton aggregates
+    for u in np.flatnonzero(is_hub):
+        agg[int(u)] = n_c
+        n_c += 1
+
+    for u_np in order:
+        u = int(u_np)
+        if agg[u] >= 0:
+            continue
+        best_v = -1
+        best_mu = float('inf')
+        for k in range(mu_indptr[u], mu_indptr[u + 1]):
+            v = int(mu_indices[k])
+            if agg[v] >= 0:
+                continue
+            mv = float(mu_data[k])
+            if mv < best_mu:
+                best_mu = mv
+                best_v = v
+        agg[u] = n_c
+        if best_v >= 0:
+            agg[best_v] = n_c
+        n_c += 1
+
+    # If quality threshold left too many singletons (> 0.85*n), relax once on remaining non-hub singletons
+    if n_c > int(0.85 * n) and n > 2:
+        agg_cnt = np.bincount(agg, minlength=n_c)
+        A_indptr, A_indices, A_data = A.indptr, A.indices, A.data
+        for u_np in order:
+            u = int(u_np)
+            au = int(agg[u])
+            if is_hub[u] or agg_cnt[au] > 1:
+                continue
+            best_v = -1
+            best_sc = -1.0
+            su = float(sqrt_d[u])
+            for k in range(A_indptr[u], A_indptr[u + 1]):
+                v = int(A_indices[k])
+                if v == u or is_hub[v]:
+                    continue
+                av = int(agg[v])
+                if av == au or agg_cnt[av] > 1:
+                    continue
+                wv = -float(A_data[k])
+                if wv > 0.0:
+                    sc = wv / (su * float(sqrt_d[v]))
+                    if sc > best_sc:
+                        best_sc = sc
+                        best_v = v
+            if best_v >= 0:
+                av = int(agg[best_v])
+                agg[best_v] = au
+                agg_cnt[au] += 1
+                agg_cnt[av] -= 1
+
+    uniq, inv = np.unique(agg, return_inverse=True)
+    n_c = len(uniq)
+    if n_c >= n:
+        inv = np.arange(n, dtype=np.int32) // 2
+        n_c = int(inv.max()) + 1
+
+    return canonicalize_csr(
+        sp.csr_matrix((np.ones(n, dtype=np.float64), (np.arange(n, dtype=np.int32), inv.astype(np.int32))), shape=(n, n_c))
+    )
+
+
+def notay_qc_double_pairwise(
+    A: sp.csr_matrix,
+    n_coarse_max: int,
+    beta: float = 8.0,
+    theta_soc: float = 0.08,
+) -> tuple[sp.csr_matrix, np.ndarray]:
+    P1 = notay_qc_pairwise_pass(A, beta=beta, theta_soc=theta_soc)
+    if P1.shape[1] <= n_coarse_max:
+        return P1, P1.indices.astype(np.int32, copy=True)
+    A1 = symmetrize_galerkin(P1, A)
+    P2 = notay_qc_pairwise_pass(A1, beta=beta, theta_soc=theta_soc)
+    P0 = canonicalize_csr((P1 @ P2).tocsr())
+    return P0, P0.indices.astype(np.int32, copy=True)
+
+
+@dataclass
+class NotayQCConfig:
+    beta: float = 8.0
+    theta_soc: float = 0.08
+    use_smooth: bool = False
+    use_em: bool = False
+    em_steps: int = 5
+    max_row_lean: int = 1
+    max_row_std: int = 1
+    omega_ssor: float = 1.15
+    schedule: str = 'w_fine_then_sweeps'
+
+
+def build_notay_qc_hierarchy(
+    A0: sp.csr_matrix,
+    n_coarse_max: int,
+    gamma_max: float,
+    cfg: NotayQCConfig,
+) -> tuple[list[sp.csr_matrix], list[dict[str, Any]], list[np.ndarray | None]]:
+    """Quality-controlled double-pairwise aggregation / Notay AGMG (Family E: #27-29)."""
+    A = canonicalize_csr(A0)
+    nnz0 = float(A.nnz)
+    budget_units = gamma_max * nnz0
+    is_lean = gamma_max <= 9.0
+    mr_base = cfg.max_row_lean if is_lean else cfg.max_row_std
+
+    A_list: list[sp.csr_matrix] = [A]
+    P_list: list[sp.csr_matrix] = []
+    perms: list[np.ndarray | None] = []
+    work_so_far = 0.0
+    lv = 0
+
+    while A.shape[0] > n_coarse_max and len(P_list) < 25:
+        P0, own_col = notay_qc_double_pairwise(A, n_coarse_max=n_coarse_max, beta=cfg.beta, theta_soc=cfg.theta_soc)
+        if cfg.use_smooth and mr_base >= 2:
+            S_filt = symmetric_sa_soc_graph(A, cfg.theta_soc)
+            P_raw = filtered_jacobi_smooth_P(A, S_filt, P0, own_col, max_row=mr_base, seed=7777 + 41 * lv)
+            P_cand = (
+                energy_minimize_prolongator(A, P_raw, m_steps=cfg.em_steps, seed=8888 + 41 * lv)
+                if cfg.use_em
+                else P_raw
+            )
+        else:
+            P_raw = P0
+            P_cand = P0
+
+        A_next = symmetrize_galerkin(P_cand, A)
+
+        def _est_total(P_try: sp.csr_matrix, An_try: sp.csr_matrix) -> float:
+            lv_w = 3.0 * float(A.nnz) + 2.0 * float(P_try.nnz)
+            if An_try.shape[0] <= n_coarse_max:
+                return work_so_far + lv_w + float(An_try.shape[0] ** 2)
+            return work_so_far + lv_w + 1.35 * (3.0 * float(An_try.nnz) + 2.0 * float(An_try.shape[0]))
+
+        valid_diag = bool(np.all(A_next.diagonal() > 0.0)) and bool(np.all(np.isfinite(A_next.data)))
+        if cfg.use_smooth and ((not valid_diag) or (_est_total(P_cand, A_next) > budget_units * 0.96)):
+            for mr_try in [mr for mr in (4, 3, 2, 1) if mr < mr_base]:
+                if mr_try == 1:
+                    P_try = P0
+                else:
+                    P_try = safe_truncate_sa_prolongator(P_raw, own_col, max_per_row=mr_try)
+                    if cfg.use_em:
+                        P_try = energy_minimize_prolongator(A, P_try, m_steps=cfg.em_steps, seed=8888 + 41 * lv)
+                An_try = symmetrize_galerkin(P_try, A)
+                if np.all(An_try.diagonal() > 0.0) and np.all(np.isfinite(An_try.data)):
+                    P_cand = P_try
+                    A_next = An_try
+                    valid_diag = True
+                    if _est_total(P_cand, A_next) <= budget_units * 0.96:
+                        break
+
+        if (
+            (not valid_diag)
+            or (_est_total(P_cand, A_next) > budget_units * 0.98)
+            or (A_next.shape[0] > int(0.80 * A.shape[0]) and A_next.shape[0] > n_coarse_max)
+        ):
+            P_dp = _double_pairwise(A, n_coarse_max=n_coarse_max, theta=0.25, quality_metric=True)
+            An_dp = symmetrize_galerkin(P_dp, A)
+            if np.all(An_dp.diagonal() > 0.0) and (
+                (not valid_diag) or _est_total(P_dp, An_dp) < _est_total(P_cand, A_next)
+            ):
+                P_cand = P_dp
+                A_next = An_dp
+
+        perms.append(strong_rcm(A))
+        P_list.append(P_cand)
+        A_list.append(A_next)
+        work_so_far += 3.0 * float(A.nnz) + 2.0 * float(P_cand.nnz)
+        A = A_next
+        lv += 1
+
+    if (
+        len(P_list) == 0
+        or A_list[-1].shape[0] > n_coarse_max
+        or (not _check_spd_coarse(A_list[-1]))
+        or work_ratio(A_list, P_list, [1] * len(P_list), [1] * len(P_list)) > gamma_max - 1e-9
+    ):
+        return _safety_fallback(A0, n_coarse_max, gamma_max, omega=cfg.omega_ssor)
+
+    nus, gammas = schedule_cycle(A_list, P_list, gamma_max, strategy=cfg.schedule, max_nu=4)
+    metas = [
+        {'smoother': 'ssor', 'nu': int(nu), 'omega': float(cfg.omega_ssor), 'gamma': int(g)}
+        for nu, g in zip(nus, gammas)
+    ]
+    return P_list, metas, perms
+
+
+def coarsen_cr(
+    A: sp.csr_matrix,
+    S: sp.csr_matrix,
+    f_relax: str = 'gs',
+    theta_cr: float = 0.55,
+    nu_cr: int = 4,
+    rcm: np.ndarray | None = None,
+    seed: int = 303,
+) -> np.ndarray:
+    """Multi-stage Compatible Relaxation C/F coarsening (Brannick & Falgout SISC 32, 2010).
+
+    Pre-seeds hubs into C, relaxes A_FF e_F = 0 from e_F^(0) = 1_F with l1-Jacobi or strong_rcm
+    Gauss-Seidel, and extracts maximal independent sets of slow-converging nodes in S U S^T into C
+    until convergence factor rho <= theta_cr.
+    """
+    n = A.shape[0]
+    deg = np.diff(A.indptr) - 1
+    med_deg = float(np.median(deg)) if n > 0 else 0.0
+    is_c = (deg > 4.0 * med_deg) & (deg >= 16)
+
+    # Symmetric strong graph G = S U S^T (binary, no self-loops)
+    G = (S + S.T).tocsr()
+    G.setdiag(0)
+    G.eliminate_zeros()
+    G.data[:] = 1
+    G_coo = G.tocoo()
+    g_rows = G_coo.row
+    g_cols = G_coo.col
+    g_deg = np.diff(G.indptr).astype(np.float64)
+
+    if f_relax == 'gs' and rcm is None:
+        rcm = strong_rcm(A)
+
+    rng = np.random.default_rng(seed + n)
+    jitter = rng.uniform(0.01, 0.99, size=n)
+
+    max_stages = 8
+    for _stage in range(max_stages):
+        n_c = int(np.count_nonzero(is_c))
+        if n_c >= int(0.65 * n):
+            break
+        if f_relax == 'gs':
+            assert rcm is not None
+            f_nodes = rcm[~is_c[rcm]]
+        else:
+            f_nodes = np.flatnonzero(~is_c)
+        n_f = len(f_nodes)
+        if n_f == 0:
+            break
+
+        A_ff = A[f_nodes, :][:, f_nodes].tocsr()
+        e = np.ones(n_f, dtype=np.float64)
+        e_prev = e
+
+        if f_relax == 'l1':
+            l1_ff = np.maximum(np.asarray(np.abs(A_ff).sum(axis=1)).ravel(), 1e-30)
+            inv_l1 = 1.0 / l1_ff
+            for _ in range(nu_cr):
+                e_prev = e
+                e = e - inv_l1 * (A_ff @ e)
+        else:
+            L_ff = sp.tril(A_ff, format='csr')
+            L_ff.sort_indices()
+            for _ in range(nu_cr):
+                e_prev = e
+                e = e - spla.spsolve_triangular(L_ff, A_ff @ e, lower=True)
+
+        norm_prev = float(np.linalg.norm(e_prev))
+        norm_cur = float(np.linalg.norm(e))
+        rho = norm_cur / max(norm_prev, 1e-30)
+
+        if n_c > 0 and (norm_prev <= 1e-30 or rho <= theta_cr):
+            break
+
+        e_abs = np.abs(e)
+        e_max = float(e_abs.max()) if n_f > 0 else 0.0
+        if e_max <= 1e-30:
+            if n_c > 0:
+                break
+            u_nodes = f_nodes
+            e_u_norm = np.ones(n_f, dtype=np.float64)
+        else:
+            thr = (1.0 - theta_cr) * e_max
+            slow_mask = e_abs >= thr
+            if not np.any(slow_mask):
+                break
+            u_nodes = f_nodes[slow_mask]
+            e_u_norm = e_abs[slow_mask] / e_max
+
+        # Maximal independent set of slow candidate set U in G = S U S^T
+        state = np.full(n, -1, dtype=np.int8)  # -1=excluded, 0=U_active, 1=selected C
+        state[u_nodes] = 0
+        w = np.full(n, -1.0, dtype=np.float64)
+        w[u_nodes] = 10.0 * e_u_norm + g_deg[u_nodes] + jitter[u_nodes]
+
+        added_any = False
+        while True:
+            u_mask = state == 0
+            if not np.any(u_mask):
+                break
+            w_act = np.where(u_mask, w, -1.0)
+            max_nbr = np.full(n, -1.0, dtype=np.float64)
+            if len(g_rows) > 0:
+                np.maximum.at(max_nbr, g_rows, w_act[g_cols])
+            new_c = u_mask & (w > max_nbr)
+            if not np.any(new_c):
+                idx = int(np.argmax(w_act))
+                new_c[idx] = True
+            state[new_c] = 1
+            is_c[new_c] = True
+            added_any = True
+            adj = (G @ new_c.astype(np.int8)) > 0
+            state[u_mask & (~new_c) & adj] = -1
+
+        if not added_any:
+            break
+
+    n_c = int(np.count_nonzero(is_c))
+    if n_c == 0 or n_c >= n:
+        is_c = np.zeros(n, dtype=bool)
+        is_c[::2] = True
+    return is_c
+
+
+@dataclass
+class CRConfig:
+    f_relax: str = 'gs'  # 'l1' or 'gs'
+    theta_cr: float = 0.55
+    nu_cr: int = 4
+    theta_soc: float = 0.25
+    tau_tr: float = 0.10
+    use_em: bool = True
+    em_steps: int = 5
+    p_max_lean: int = 3
+    p_max_std: int = 5
+    omega_ssor: float = 1.00
+    schedule: str = 'w_fine_then_sweeps'
+
+
+def build_cr_hierarchy(
+    A0: sp.csr_matrix,
+    n_coarse_max: int,
+    gamma_max: float,
+    cfg: CRConfig,
+) -> tuple[list[sp.csr_matrix], list[dict[str, Any]], list[np.ndarray | None]]:
+    """Compatible Relaxation AMG (CR-AMG; Family F: #30-32)."""
+    A = canonicalize_csr(A0)
+    nnz0 = float(A.nnz)
+    budget_units = gamma_max * nnz0
+    is_lean = gamma_max <= 9.0
+    p_max_base = cfg.p_max_lean if is_lean else cfg.p_max_std
+
+    A_list: list[sp.csr_matrix] = [A]
+    P_list: list[sp.csr_matrix] = []
+    perms: list[np.ndarray | None] = []
+    work_so_far = 0.0
+    lv = 0
+
+    while A.shape[0] > n_coarse_max and len(P_list) < 25:
+        rcm = strong_rcm(A)
+        S = classical_soc_graph(A, cfg.theta_soc)
+        is_c = coarsen_cr(
+            A, S, f_relax=cfg.f_relax, theta_cr=cfg.theta_cr, nu_cr=cfg.nu_cr, rcm=rcm, seed=303 + 29 * lv
+        )
+        P_raw = build_exti_prolongator(A, S, is_c, tau_tr=cfg.tau_tr, p_max=p_max_base)
+        P_cand = (
+            energy_minimize_prolongator(A, P_raw, m_steps=cfg.em_steps, seed=7777 + 29 * lv)
+            if (cfg.use_em and p_max_base >= 2)
+            else P_raw
+        )
+        A_next = symmetrize_galerkin(P_cand, A)
+
+        def _est_total(P_try: sp.csr_matrix, An_try: sp.csr_matrix) -> float:
+            lv_w = 3.0 * float(A.nnz) + 2.0 * float(P_try.nnz)
+            if An_try.shape[0] <= n_coarse_max:
+                return work_so_far + lv_w + float(An_try.shape[0] ** 2)
+            return work_so_far + lv_w + 1.35 * (3.0 * float(An_try.nnz) + 2.0 * float(An_try.shape[0]))
+
+        valid_diag = bool(np.all(A_next.diagonal() > 0.0)) and bool(np.all(np.isfinite(A_next.data)))
+        if (not valid_diag) or (_est_total(P_cand, A_next) > budget_units * 0.96):
+            for pm_try in [pm for pm in (4, 3, 2, 1) if pm < p_max_base]:
+                P_try = truncate_prolongator_cf(P_raw, is_c, tau_tr=cfg.tau_tr, p_max=pm_try)
+                if cfg.use_em and pm_try >= 2:
+                    P_try = energy_minimize_prolongator(A, P_try, m_steps=cfg.em_steps, seed=7777 + 29 * lv)
+                An_try = symmetrize_galerkin(P_try, A)
+                if np.all(An_try.diagonal() > 0.0) and np.all(np.isfinite(An_try.data)):
+                    P_cand = P_try
+                    A_next = An_try
+                    valid_diag = True
+                    if _est_total(P_cand, A_next) <= budget_units * 0.96:
+                        break
+
+        used_cf = True
+        if (
+            (not valid_diag)
+            or (_est_total(P_cand, A_next) > budget_units * 0.98)
+            or (A_next.shape[0] > int(0.80 * A.shape[0]) and A_next.shape[0] > n_coarse_max)
+        ):
+            P_dp = _double_pairwise(A, n_coarse_max=n_coarse_max, theta=0.25, quality_metric=True)
+            An_dp = symmetrize_galerkin(P_dp, A)
+            if np.all(An_dp.diagonal() > 0.0) and (
+                (not valid_diag) or _est_total(P_dp, An_dp) < _est_total(P_cand, A_next)
+            ):
+                P_cand = P_dp
+                A_next = An_dp
+                used_cf = False
+
+        if used_cf:
+            mask_c = is_c[rcm]
+            perms.append(np.concatenate([rcm[mask_c], rcm[~mask_c]]).astype(np.int32, copy=False))
+        else:
+            perms.append(rcm)
+
+        P_list.append(P_cand)
+        A_list.append(A_next)
+        work_so_far += 3.0 * float(A.nnz) + 2.0 * float(P_cand.nnz)
+        A = A_next
+        lv += 1
+
+    if (
+        len(P_list) == 0
+        or A_list[-1].shape[0] > n_coarse_max
+        or (not _check_spd_coarse(A_list[-1]))
+        or work_ratio(A_list, P_list, [1] * len(P_list), [1] * len(P_list)) > gamma_max - 1e-9
+    ):
+        return _safety_fallback(A0, n_coarse_max, gamma_max, omega=cfg.omega_ssor)
+
+    nus, gammas = schedule_cycle(A_list, P_list, gamma_max, strategy=cfg.schedule, max_nu=4)
+    metas = [
+        {'smoother': 'ssor', 'nu': int(nu), 'omega': float(cfg.omega_ssor), 'gamma': int(g)}
+        for nu, g in zip(nus, gammas)
+    ]
+    return P_list, metas, perms
+
+
+# ============================================================================
 # 11. Tier 4: Pre-Registered Human-Literature Portfolios (Family P)
 # ============================================================================
 
@@ -2329,11 +3278,153 @@ class _FastPortfolioEvaluator:
 
 @dataclass
 class PortfolioConfig:
-    members: tuple[str, ...]
+    members: tuple[str, ...] = ()
+    members_lean: tuple[str, ...] | None = None
+    members_std: tuple[str, ...] | None = None
     max_iters: int = 50
     tol: float = 2e-3
     seed: int = 12345
     time_cutoff_s: float = 11.5
+
+
+def _cf_hierarchy_base(
+    A0: sp.csr_matrix,
+    n_coarse_max: int,
+    gamma_max: float,
+    cfg: CFConfig,
+    precomputed_elim: tuple[sp.csr_matrix, sp.csr_matrix, np.ndarray] | None = None,
+    elim_checked: bool = False,
+) -> tuple[list[sp.csr_matrix], list[sp.csr_matrix], list[np.ndarray | None], list[bool], bool]:
+    """Build the schedule-independent C/F hierarchy base (A_list, P_list, perms, is_exact_elim, ok)."""
+    A = canonicalize_csr(A0)
+    nnz0 = float(A.nnz)
+    budget_units = gamma_max * nnz0
+    is_lean = gamma_max <= 9.0
+    p_max_base = cfg.p_max_lean if is_lean else cfg.p_max_std
+
+    A_list: list[sp.csr_matrix] = [A]
+    P_list: list[sp.csr_matrix] = []
+    perms: list[np.ndarray | None] = []
+    is_exact_elim: list[bool] = []
+    work_so_far = 0.0
+    lv = 0
+
+    def _coarsen_step(Mat: sp.csr_matrix, lvl: int) -> tuple[sp.csr_matrix, np.ndarray]:
+        S = classical_soc_graph(Mat, cfg.theta)
+        if cfg.coarsening == 'rs1':
+            is_c = coarsen_rs1(S)
+        else:
+            is_c = coarsen_pmis(S, seed=101 + 31 * lvl)
+        return S, is_c
+
+    def _build_agg2_lv0(Mat: sp.csr_matrix, p_max_cur: int) -> tuple[sp.csr_matrix, np.ndarray]:
+        S1, is_c1 = _coarsen_step(Mat, 0)
+        P1 = build_exti_prolongator(Mat, S1, is_c1, tau_tr=cfg.tau_tr, p_max=p_max_cur)
+        if P1.shape[1] <= n_coarse_max:
+            return P1, is_c1
+        A_mid = symmetrize_galerkin(P1, Mat)
+        if not np.all(A_mid.diagonal() > 0.0):
+            return P1, is_c1
+        S2, is_c2 = _coarsen_step(A_mid, 100)
+        P2 = build_exti_prolongator(A_mid, S2, is_c2, tau_tr=cfg.tau_tr, p_max=p_max_cur)
+        c1_nodes = np.flatnonzero(is_c1)
+        is_c_comb = np.zeros(Mat.shape[0], dtype=bool)
+        is_c_comb[c1_nodes[is_c2]] = True
+        P_raw = canonicalize_csr((P1 @ P2).tocsr())
+        P_tr = truncate_prolongator_cf(P_raw, is_c_comb, tau_tr=cfg.tau_tr, p_max=p_max_cur)
+        return P_tr, is_c_comb
+
+    while A.shape[0] > n_coarse_max and len(P_list) < 25:
+        if lv == 0 and cfg.elim_dmax is not None:
+            elim = precomputed_elim if elim_checked else try_exact_elimination(
+                A,
+                d_max=cfg.elim_dmax,
+                rho_fill=cfg.elim_rho_fill,
+                gamma_max=gamma_max,
+                n_coarse_max=n_coarse_max,
+            )
+            if elim is not None:
+                P_el, A_next, is_c_el = elim
+                perms.append(cf_strong_rcm(A, is_c_el))
+                P_list.append(P_el)
+                A_list.append(A_next)
+                is_exact_elim.append(True)
+                work_so_far += 3.0 * float(A.nnz) + 2.0 * float(P_el.nnz)
+                A = A_next
+                lv += 1
+                continue
+
+        if lv == 0 and cfg.agg2_lv0:
+            P_raw, is_c = _build_agg2_lv0(A, p_max_base)
+            P_cand = (
+                energy_minimize_prolongator(A, P_raw, m_steps=cfg.em_steps, seed=7777)
+                if (cfg.use_em and p_max_base >= 2)
+                else P_raw
+            )
+        else:
+            S_cur, is_c = _coarsen_step(A, lv)
+            P_raw = build_exti_prolongator(A, S_cur, is_c, tau_tr=cfg.tau_tr, p_max=p_max_base)
+            P_cand = (
+                energy_minimize_prolongator(A, P_raw, m_steps=cfg.em_steps, seed=7777 + 17 * lv)
+                if (cfg.use_em and p_max_base >= 2)
+                else P_raw
+            )
+
+        A_next = symmetrize_galerkin(P_cand, A)
+
+        def _est_total(P_try: sp.csr_matrix, An_try: sp.csr_matrix) -> float:
+            lv_w = 3.0 * float(A.nnz) + 2.0 * float(P_try.nnz)
+            if An_try.shape[0] <= n_coarse_max:
+                return work_so_far + lv_w + float(An_try.shape[0] ** 2)
+            return work_so_far + lv_w + 1.35 * (3.0 * float(An_try.nnz) + 2.0 * float(An_try.shape[0]))
+
+        valid_diag = bool(np.all(A_next.diagonal() > 0.0)) and bool(np.all(np.isfinite(A_next.data)))
+        if (not valid_diag) or (_est_total(P_cand, A_next) > budget_units * 0.96):
+            for pm_try in [pm for pm in (5, 4, 3, 2, 1) if pm < p_max_base]:
+                P_try = truncate_prolongator_cf(P_raw, is_c, tau_tr=cfg.tau_tr, p_max=pm_try)
+                if cfg.use_em and pm_try >= 2:
+                    P_try = energy_minimize_prolongator(A, P_try, m_steps=cfg.em_steps, seed=7777 + 17 * lv)
+                An_try = symmetrize_galerkin(P_try, A)
+                if np.all(An_try.diagonal() > 0.0) and np.all(np.isfinite(An_try.data)):
+                    P_cand = P_try
+                    A_next = An_try
+                    valid_diag = True
+                    if _est_total(P_cand, A_next) <= budget_units * 0.96:
+                        break
+
+        if (
+            (not valid_diag)
+            or (_est_total(P_cand, A_next) > budget_units * 0.98)
+            or (A_next.shape[0] > int(0.80 * A.shape[0]) and A_next.shape[0] > n_coarse_max)
+        ):
+            P_dp = _double_pairwise(A, n_coarse_max=n_coarse_max, theta=0.25, quality_metric=True)
+            An_dp = symmetrize_galerkin(P_dp, A)
+            if np.all(An_dp.diagonal() > 0.0) and (
+                (not valid_diag) or _est_total(P_dp, An_dp) < _est_total(P_cand, A_next)
+            ):
+                P_cand = P_dp
+                A_next = An_dp
+                is_c = None
+
+        if is_c is not None and cfg.ordering == 'cf_strong_rcm':
+            perms.append(cf_strong_rcm(A, is_c))
+        else:
+            perms.append(strong_rcm(A))
+
+        P_list.append(P_cand)
+        A_list.append(A_next)
+        is_exact_elim.append(False)
+        work_so_far += 3.0 * float(A.nnz) + 2.0 * float(P_cand.nnz)
+        A = A_next
+        lv += 1
+
+    ok = (
+        len(P_list) > 0
+        and A_list[-1].shape[0] <= n_coarse_max
+        and _check_spd_coarse(A_list[-1])
+        and work_ratio(A_list, P_list, [1] * len(P_list), [1] * len(P_list)) <= gamma_max - 1e-9
+    )
+    return A_list, P_list, perms, is_exact_elim, ok
 
 
 def _build_single_member(
@@ -2342,7 +3433,12 @@ def _build_single_member(
     n_coarse_max: int,
     gamma_max: float,
 ) -> tuple[list[sp.csr_matrix], list[dict[str, Any]], list[np.ndarray | None]]:
-    all_single: dict[str, Any] = {**TIER1_CONFIGS, **TIER2_CONFIGS, **TIER3_CONFIGS}
+    all_single: dict[str, Any] = {
+        **TIER1_CONFIGS,
+        **TIER2_CONFIGS,
+        **TIER3_CONFIGS,
+        **GROUP2_SINGLES_CONFIGS,
+    }
     cfg = all_single[name]
     if isinstance(cfg, CFConfig):
         return build_cf_hierarchy(A, n_coarse_max, gamma_max, cfg)
@@ -2352,6 +3448,12 @@ def _build_single_member(
         return build_lamg_hierarchy(A, n_coarse_max, gamma_max, cfg)
     if isinstance(cfg, BAMGConfig):
         return build_bamg_hierarchy(A, n_coarse_max, gamma_max, cfg)
+    if isinstance(cfg, AlphaSAConfig):
+        return build_alphasa_hierarchy(A, n_coarse_max, gamma_max, cfg)
+    if isinstance(cfg, NotayQCConfig):
+        return build_notay_qc_hierarchy(A, n_coarse_max, gamma_max, cfg)
+    if isinstance(cfg, CRConfig):
+        return build_cr_hierarchy(A, n_coarse_max, gamma_max, cfg)
     raise TypeError(f'Unsupported single-member config: {name!r}')
 
 
@@ -2361,19 +3463,121 @@ def build_portfolio_hierarchy(
     gamma_max: float,
     cfg: PortfolioConfig,
 ) -> tuple[list[sp.csr_matrix], list[dict[str, Any]], list[np.ndarray | None]]:
-    """Evaluate pre-registered portfolio members via internal Lanczos and return minimum-kappa hierarchy."""
+    """Evaluate pre-registered portfolio members via internal Lanczos and return minimum-kappa hierarchy.
+
+    Reuses identical schedule-independent C/F hierarchies and prepared smoother operators (SELECTION.md §4 Family P)
+    when two members differ only in cycle scheduling (or when lv0 elimination does not trigger).
+    """
     t0 = time.perf_counter()
     A = canonicalize_csr(A0)
+    is_lean = gamma_max <= 9.0
+    if cfg.members_lean is not None and cfg.members_std is not None:
+        member_list = cfg.members_lean if is_lean else cfg.members_std
+    else:
+        member_list = cfg.members
+
+    all_single: dict[str, Any] = {
+        **TIER1_CONFIGS,
+        **TIER2_CONFIGS,
+        **TIER3_CONFIGS,
+        **GROUP2_SINGLES_CONFIGS,
+    }
+
+    # Cache keyed by structural C/F hierarchy signature -> (A_list, P_list, perms, is_exact_elim, ok, ev_cache)
+    cf_base_cache: dict[tuple[Any, ...], tuple[Any, ...]] = {}
+    # Cache keyed by (base_key, schedule_sig) -> kappa_hat to skip exact duplicate evaluations
+    eval_cache: dict[tuple[Any, ...], float] = {}
+
     best_hier: tuple[list[sp.csr_matrix], list[dict[str, Any]], list[np.ndarray | None]] | None = None
     best_kappa = float('inf')
 
-    for member_name in cfg.members:
+    for member_name in member_list:
         if best_hier is not None and (time.perf_counter() - t0) > cfg.time_cutoff_s:
             break
         try:
-            P_list, metas, perms = _build_single_member(member_name, A, n_coarse_max, gamma_max)
-            ev = _FastPortfolioEvaluator(A, P_list, metas, perms, n_coarse_max=n_coarse_max, gamma_max=gamma_max)
-            kappa_hat = ev.estimate_kappa(max_iters=cfg.max_iters, tol=cfg.tol, seed=cfg.seed)
+            mcfg = all_single[member_name]
+            if isinstance(mcfg, CFConfig) and mcfg.smoother == 'ssor':
+                p_max_eff = mcfg.p_max_lean if is_lean else mcfg.p_max_std
+                elim_res = None
+                elim_triggered = False
+                if mcfg.elim_dmax is not None:
+                    elim_res = try_exact_elimination(
+                        A,
+                        d_max=mcfg.elim_dmax,
+                        rho_fill=mcfg.elim_rho_fill,
+                        gamma_max=gamma_max,
+                        n_coarse_max=n_coarse_max,
+                    )
+                    elim_triggered = elim_res is not None
+                base_key = (
+                    'cf',
+                    mcfg.coarsening,
+                    mcfg.theta,
+                    mcfg.tau_tr,
+                    mcfg.use_em,
+                    mcfg.em_steps,
+                    p_max_eff,
+                    mcfg.agg2_lv0,
+                    (mcfg.elim_dmax, mcfg.elim_rho_fill) if elim_triggered else None,
+                    mcfg.omega_ssor,
+                    mcfg.ordering,
+                )
+                if base_key in cf_base_cache:
+                    A_list, P_list, perms, is_exact_elim, ok, ev_obj = cf_base_cache[base_key]
+                else:
+                    A_list, P_list, perms, is_exact_elim, ok = _cf_hierarchy_base(
+                        A, n_coarse_max, gamma_max, mcfg, precomputed_elim=elim_res, elim_checked=True
+                    )
+                    ev_obj = None
+                    cf_base_cache[base_key] = (A_list, P_list, perms, is_exact_elim, ok, ev_obj)
+
+                if not ok:
+                    P_list, metas, perms = _safety_fallback(A, n_coarse_max, gamma_max, omega=mcfg.omega_ssor)
+                    ev = _FastPortfolioEvaluator(A, P_list, metas, perms, n_coarse_max=n_coarse_max, gamma_max=gamma_max)
+                    kappa_hat = ev.estimate_kappa(max_iters=cfg.max_iters, tol=cfg.tol, seed=cfg.seed)
+                else:
+                    nus, gammas = schedule_cycle(
+                        A_list,
+                        P_list,
+                        gamma_max,
+                        strategy=mcfg.schedule,
+                        is_exact_elim=is_exact_elim,
+                        max_nu=4,
+                    )
+                    sched_sig = (tuple(nus), tuple(gammas))
+                    full_key = (base_key, sched_sig)
+                    if full_key in eval_cache:
+                        # Exact same hierarchy & schedule already evaluated
+                        continue
+                    metas = [
+                        {
+                            'smoother': 'ssor',
+                            'nu': int(nu),
+                            'omega': float(1.00 if is_exact_elim[lv_i] else mcfg.omega_ssor),
+                            'gamma': int(g),
+                        }
+                        for lv_i, (nu, g) in enumerate(zip(nus, gammas))
+                    ]
+                    if ev_obj is None:
+                        ev_obj = _FastPortfolioEvaluator(
+                            A, P_list, metas, perms, n_coarse_max=n_coarse_max, gamma_max=gamma_max
+                        )
+                        cf_base_cache[base_key] = (A_list, P_list, perms, is_exact_elim, ok, ev_obj)
+                    else:
+                        # Reuse precomputed A_list, P_list, PT_list, Ac_inv, L/U/L_inv/U_inv; update nu & gamma only
+                        cc = work_ratio(ev_obj.A_list, ev_obj.P_list, nus, gammas)
+                        if cc > gamma_max + 1e-12:
+                            continue
+                        ev_obj.gammas = [int(g) for g in gammas]
+                        for lv_i, nu in enumerate(nus):
+                            ev_obj.level_ops[lv_i]['nu'] = int(nu)
+                    kappa_hat = ev_obj.estimate_kappa(max_iters=cfg.max_iters, tol=cfg.tol, seed=cfg.seed)
+                    eval_cache[full_key] = kappa_hat
+            else:
+                P_list, metas, perms = _build_single_member(member_name, A, n_coarse_max, gamma_max)
+                ev = _FastPortfolioEvaluator(A, P_list, metas, perms, n_coarse_max=n_coarse_max, gamma_max=gamma_max)
+                kappa_hat = ev.estimate_kappa(max_iters=cfg.max_iters, tol=cfg.tol, seed=cfg.seed)
+
             if math.isfinite(kappa_hat) and kappa_hat >= 1.0 - 1e-6 and kappa_hat < best_kappa:
                 best_kappa = kappa_hat
                 best_hier = (P_list, metas, perms)
@@ -2548,6 +3752,144 @@ TIER4_CONFIGS: dict[str, PortfolioConfig] = {
     ),
 }
 
+GROUP2_SINGLES_CONFIGS: dict[str, Any] = {
+    # #11
+    'Agg2_PMIS_exti_EM_w': CFConfig(
+        coarsening='pmis', theta=0.25, use_em=True, em_steps=5, p_max_lean=4, p_max_std=6,
+        agg2_lv0=True, omega_ssor=1.00, ordering='cf_strong_rcm', schedule='w_fine_then_sweeps',
+    ),
+    # #12
+    'PMIS_exti_EM_cheb': CFConfig(
+        coarsening='pmis', theta=0.25, use_em=True, em_steps=5, p_max_lean=3, p_max_std=5,
+        smoother='chebyshev', schedule='w_fine_then_sweeps',
+    ),
+    # #15
+    'Elim6_PMIS_exti_EM': CFConfig(
+        coarsening='pmis', theta=0.25, use_em=True, em_steps=5, p_max_lean=3, p_max_std=6,
+        elim_dmax=6, elim_rho_fill=1.55, omega_ssor=1.00, ordering='cf_strong_rcm',
+        schedule='w_fine_then_sweeps',
+    ),
+    # #20
+    'SA_EM_t08_cheb': SAConfig(
+        theta=0.08, max_agg=6, use_em=True, em_steps=5, max_row_lean=3, max_row_std=5,
+        smoother='chebyshev', schedule='w_fine_then_sweeps',
+    ),
+    # #21
+    'SA_EM_t08_l1jac': SAConfig(
+        theta=0.08, max_agg=6, use_em=True, em_steps=5, max_row_lean=3, max_row_std=5,
+        smoother='l1_jacobi', schedule='w_fine_then_sweeps',
+    ),
+    # #25
+    'BAMG_LSI_RS1_cf': BAMGConfig(
+        coarsening='rs1', theta=0.25, tau_tr=0.10, K=8, nu_tv=6, ridge=1e-10,
+        p_max_lean=3, p_max_std=5, omega_ssor=1.00, schedule='w_fine_then_sweeps',
+    ),
+    # #26
+    'AlphaSA_EM_ssor115': AlphaSAConfig(
+        theta=0.08, max_agg=5, n_slow=4, n_smooth=3, v_steps=2, em_steps=5,
+        max_row_lean=3, max_row_std=5, omega_ssor=1.15, schedule='w_fine_then_sweeps',
+    ),
+    # #27
+    'Notay_QC_b8_W': NotayQCConfig(
+        beta=8.0, theta_soc=0.08, use_smooth=False, use_em=False,
+        max_row_lean=1, max_row_std=1, omega_ssor=1.15, schedule='w_fine_then_sweeps',
+    ),
+    # #28
+    'Notay_QC_b6_EM': NotayQCConfig(
+        beta=6.0, theta_soc=0.08, use_smooth=True, use_em=True, em_steps=5,
+        max_row_lean=3, max_row_std=5, omega_ssor=1.15, schedule='w_fine_then_sweeps',
+    ),
+    # #29
+    'Notay_QC_b8_EM_sw': NotayQCConfig(
+        beta=8.0, theta_soc=0.08, use_smooth=True, use_em=True, em_steps=5,
+        max_row_lean=3, max_row_std=5, omega_ssor=1.15, schedule='sweeps_fine_then_w',
+    ),
+    # #30
+    'CR_l1_exti_EM_cf': CRConfig(
+        f_relax='l1', theta_cr=0.60, nu_cr=5, theta_soc=0.25, tau_tr=0.10,
+        use_em=True, em_steps=5, p_max_lean=3, p_max_std=5, omega_ssor=1.00,
+        schedule='w_fine_then_sweeps',
+    ),
+    # #31
+    'CR_gs_exti_EM_cf': CRConfig(
+        f_relax='gs', theta_cr=0.55, nu_cr=4, theta_soc=0.25, tau_tr=0.10,
+        use_em=True, em_steps=5, p_max_lean=3, p_max_std=5, omega_ssor=1.00,
+        schedule='w_fine_then_sweeps',
+    ),
+    # #32
+    'CR_gs_exti_EM_sw': CRConfig(
+        f_relax='gs', theta_cr=0.55, nu_cr=4, theta_soc=0.25, tau_tr=0.10,
+        use_em=True, em_steps=5, p_max_lean=3, p_max_std=5, omega_ssor=1.00,
+        schedule='sweeps_fine_then_w',
+    ),
+}
+
+GROUP2_PORTFOLIO_CONFIGS: dict[str, PortfolioConfig] = {
+    # #35
+    'Port8_Full': PortfolioConfig(
+        members=(
+            'RS1_exti_EM_cf_w100',
+            'RS1_exti_EM_cf_sw',
+            'PMIS_t25_exti_EM_cf',
+            'PMIS_t50_exti_EM_cf',
+            'Agg2_RS_exti_EM_cf',
+            'Elim4_PMIS_exti_EM',
+            'SA_EM_t08_ssor115',
+            'CR_gs_exti_EM_cf',
+        ),
+    ),
+    # #36
+    'Port8_Regime': PortfolioConfig(
+        members_lean=(
+            'RS1_exti_EM_cf_w100',
+            'RS1_exti_EM_cf_sw',
+            'PMIS_t25_exti_EM_cf',
+            'PMIS_t25_exti_EM_sw',
+            'Agg2_RS_exti_EM_cf',
+            'Agg2_PMIS_exti_EM_w',
+            'SA_EM_t08_ssor115',
+            'LAMG_EM_K6_ssor115',
+        ),
+        members_std=(
+            'RS1_exti_EM_cf_w100',
+            'PMIS_t25_exti_EM_cf',
+            'PMIS_t50_exti_EM_cf',
+            'Elim4_RS_exti_EM',
+            'Elim6_PMIS_exti_EM',
+            'Agg2_RS_exti_EM_cf',
+            'SA_EM_t08_ssor115',
+            'CR_gs_exti_EM_cf',
+        ),
+    ),
+    # #37
+    'Port10_AllFam': PortfolioConfig(
+        members_lean=(
+            'RS1_exti_EM_cf_w100',
+            'RS1_exti_EM_cf_sw',
+            'PMIS_t25_exti_EM_cf',
+            'PMIS_t25_exti_EM_sw',
+            'Agg2_RS_exti_EM_cf',
+            'Agg2_PMIS_exti_EM_w',
+            'SA_EM_t08_ssor115',
+            'LAMG_EM_K6_ssor115',
+            'Notay_QC_b6_EM',
+            'CR_gs_exti_EM_cf',
+        ),
+        members_std=(
+            'RS1_exti_EM_cf_w100',
+            'RS1_exti_EM_cf_sw',
+            'PMIS_t25_exti_EM_cf',
+            'PMIS_t50_exti_EM_cf',
+            'Elim4_RS_exti_EM',
+            'Elim6_PMIS_exti_EM',
+            'Agg2_RS_exti_EM_cf',
+            'SA_EM_t08_ssor115',
+            'LAMG_EM_K6_ssor115',
+            'BAMG_LSI_PMIS_cf',
+        ),
+    ),
+}
+
 ANCHOR_NAMES = ['Anchor_Weak_UA_L1Jac', 'Anchor_R1_Strong']
 
 TIER_MAP: dict[str, list[str]] = {
@@ -2556,6 +3898,8 @@ TIER_MAP: dict[str, list[str]] = {
     'tier2': list(TIER2_CONFIGS.keys()),
     'tier3': list(TIER3_CONFIGS.keys()),
     'tier4': list(TIER4_CONFIGS.keys()),
+    'group2_singles': list(GROUP2_SINGLES_CONFIGS.keys()),
+    'group2_portfolios': list(GROUP2_PORTFOLIO_CONFIGS.keys()),
 }
 
 
@@ -2565,7 +3909,9 @@ def list_configs() -> list[str]:
         + list(TIER1_CONFIGS.keys())
         + list(TIER2_CONFIGS.keys())
         + list(TIER3_CONFIGS.keys())
+        + list(GROUP2_SINGLES_CONFIGS.keys())
         + list(TIER4_CONFIGS.keys())
+        + list(GROUP2_PORTFOLIO_CONFIGS.keys())
     )
 
 
@@ -2576,11 +3922,17 @@ def solve_config(name: str, A: sp.csr_matrix, n_coarse_max: int, gamma_max: floa
     if name == 'Anchor_R1_Strong':
         return _run_anchor_r1_strong(A, n_coarse_max, gamma_max)
 
-    if name in TIER4_CONFIGS:
-        P_list, metas, perms = build_portfolio_hierarchy(A, n_coarse_max, gamma_max, TIER4_CONFIGS[name])
+    all_port = {**TIER4_CONFIGS, **GROUP2_PORTFOLIO_CONFIGS}
+    if name in all_port:
+        P_list, metas, perms = build_portfolio_hierarchy(A, n_coarse_max, gamma_max, all_port[name])
         return pack_output_dict(P_list, metas, perms)
 
-    all_single: dict[str, Any] = {**TIER1_CONFIGS, **TIER2_CONFIGS, **TIER3_CONFIGS}
+    all_single: dict[str, Any] = {
+        **TIER1_CONFIGS,
+        **TIER2_CONFIGS,
+        **TIER3_CONFIGS,
+        **GROUP2_SINGLES_CONFIGS,
+    }
     if name in all_single:
         P_list, metas, perms = _build_single_member(name, A, n_coarse_max, gamma_max)
         return pack_output_dict(P_list, metas, perms)

@@ -4,8 +4,8 @@
  "setting": "迭代",
  "submission": "galerkin-amg-v2-20261203T154958Z-e3a95d",
  "raw": "程序：72/72 合格，\\(E = 0.1247\\)；理论：小子式稀疏（含全部平面）SWCDDM 上的无条件严格 Galerkin V-cycle，\\(W_0\\le57\\operatorname{nnz}\\)、\\(\\kappa\\le2n^8\\)，与权重对比度无关",
- "mapping": "程序 70.9（\\(E<W\\) 时 \\(100-50E/W\\)，\\(W=0.2142\\)、\\(U=1.6061\\)）；理论 40 × 1.0 = 40（有效但较弱，Lean 全证）；总分 = √(程序 × 理论) × 耦合 B 1.0",
- "score": 53.25,
+ "mapping": "程序 67.2（\\(E<W\\) 时 \\(100-50E/W\\)，\\(W=0.1903\\)、\\(U=1.6061\\)）；理论 40 × 1.0 = 40（有效但较弱，Lean 全证）；总分 = √(程序 × 理论) × 耦合 B 1.0",
+ "score": 51.86,
  "review": "solutions/v6.3/v2/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md",
  "process": {
   "minutes": 119.9,
@@ -47,5 +47,14 @@
     "status": "ok"
    }
   ]
+ },
+ "program_score": 67.24,
+ "theory_score": 40.0,
+ "coupling": "B",
+ "public_private_gap": {
+  "last_feedback": 73.71,
+  "note": "最后一次反馈按旧的 Port6_Broad 公开锚点（W=0.2338）计；换用 Port8_Full 锚点（公开 W=0.1820、私有 W=0.1903）后，冻结提交公开 69.7、私有 67.24",
+  "private": 67.24,
+  "gap": 2.5
  }
 }
