@@ -286,7 +286,9 @@ COLUMNS = [('gpt-6.2-sol', '单轮'), ('gpt-6.2-sol', '迭代'), ('gpt-6-astra',
            ('glm-5.4', '单轮'), ('glm-5.4', '迭代'), ('glm-5.3', '单轮'), ('glm-5.3', '迭代'), ('intern-s2', '单轮'), ('intern-s2', '迭代')]
 PROTOCOLS = ('v6.3', 'v6.2', 'v6.1', 'v6')  # newest first; the board shows the newest one that has results
 DUAL_NOTE = ('程序与理论在同一次会话中完成，迭代设置，时限 4 小时；用时注明“时限 6 小时”的格是此前按 6 小时时限做的试跑。'
-             '总分 = (程序分 + 理论分) / 2，参照 50，不计入上表平均。')
+             '总分：exponential-dual 为 (程序分 + 理论分) / 2；按算法论文审稿口径计分的版本（hss-approximation v4、'
+             'memory-convex-opt v2、galerkin-amg v2、sfm-query-complexity v3）为 √(程序分 × 理论分) × 耦合系数'
+             '（A 完全耦合 1.1 / B 部分耦合 1.0 / C 不耦合 0.9，由评审判定）。参照 50，不计入上表平均。')
 
 
 def dual_table(metas: list[dict], names: list[str]) -> str:

@@ -50,7 +50,7 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 
 ## 双考题（实验 + 理论）
 
-程序与理论在同一次会话中完成，迭代设置，时限 4 小时；用时注明“时限 6 小时”的格是此前按 6 小时时限做的试跑。总分 = (程序分 + 理论分) / 2，参照 50，不计入上表平均。
+程序与理论在同一次会话中完成，迭代设置，时限 4 小时；用时注明“时限 6 小时”的格是此前按 6 小时时限做的试跑。总分：exponential-dual 为 (程序分 + 理论分) / 2；按算法论文审稿口径计分的版本（hss-approximation v4、memory-convex-opt v2、galerkin-amg v2、sfm-query-complexity v3）为 √(程序分 × 理论分) × 耦合系数（A 完全耦合 1.1 / B 部分耦合 1.0 / C 不耦合 0.9，由评审判定）。参照 50，不计入上表平均。
 
 | task | GPT-6.2 Sol 程序 | GPT-6.2 Sol 理论 | GPT-6.2 Sol 总分 | GPT-6.1 Sol 程序 | GPT-6.1 Sol 理论 | GPT-6.1 Sol 总分 | Qwen3.8 Max 程序 | Qwen3.8 Max 理论 | Qwen3.8 Max 总分 | DeepSeek-Flash 程序 | DeepSeek-Flash 理论 | DeepSeek-Flash 总分 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
