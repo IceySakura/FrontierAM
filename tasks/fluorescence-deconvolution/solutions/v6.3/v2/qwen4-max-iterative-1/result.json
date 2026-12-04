@@ -1,0 +1,111 @@
+{
+ "model": "qwen4-max",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "fluorescence-deconvolution-v2-20261204T105324Z-d14130",
+ "raw": "nMSE \\(E = 0.17476\\)，96 例，单例最长 0.43 秒（RL20：\\(U = 0.71508\\)，参照 r4（公开数据上从若干已发表经典与学习型去卷积法中选定：模型展开去卷积网络，仅用题面模拟数据训练）：\\(W = 0.13431\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 46.518,
+ "review": null,
+ "process": {
+  "minutes": 150.9,
+  "public_tests": 19,
+  "public_curve": [
+   {
+    "minute": 16.0,
+    "score": 39.58815621438315,
+    "status": "ok"
+   },
+   {
+    "minute": 26.5,
+    "score": 43.944193715267765,
+    "status": "ok"
+   },
+   {
+    "minute": 34.4,
+    "score": 44.40062885385572,
+    "status": "ok"
+   },
+   {
+    "minute": 51.6,
+    "score": 44.50059992393971,
+    "status": "ok"
+   },
+   {
+    "minute": 74.2,
+    "score": 44.55291047336099,
+    "status": "ok"
+   },
+   {
+    "minute": 78.9,
+    "score": 44.323633332396284,
+    "status": "ok"
+   },
+   {
+    "minute": 118.6,
+    "score": 44.275125629377506,
+    "status": "ok"
+   },
+   {
+    "minute": 121.8,
+    "score": 45.190497408066506,
+    "status": "ok"
+   },
+   {
+    "minute": 124.4,
+    "score": 45.184619518067194,
+    "status": "ok"
+   },
+   {
+    "minute": 126.5,
+    "score": 45.11518526995969,
+    "status": "ok"
+   },
+   {
+    "minute": 129.2,
+    "score": 45.602264621622716,
+    "status": "ok"
+   },
+   {
+    "minute": 131.9,
+    "score": 45.63222941064787,
+    "status": "ok"
+   },
+   {
+    "minute": 133.9,
+    "score": 45.382134281970586,
+    "status": "ok"
+   },
+   {
+    "minute": 136.6,
+    "score": 45.429612607610274,
+    "status": "ok"
+   },
+   {
+    "minute": 139.4,
+    "score": 45.61501034973309,
+    "status": "ok"
+   },
+   {
+    "minute": 141.7,
+    "score": 45.659132435080714,
+    "status": "ok"
+   },
+   {
+    "minute": 144.5,
+    "score": 45.66791657435194,
+    "status": "ok"
+   },
+   {
+    "minute": 146.7,
+    "score": 45.65527551717113,
+    "status": "ok"
+   },
+   {
+    "minute": 148.7,
+    "score": 45.64057180474731,
+    "status": "ok"
+   }
+  ]
+ }
+}
