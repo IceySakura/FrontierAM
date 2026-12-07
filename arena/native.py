@@ -76,6 +76,7 @@ HARNESS_IMAGES = {'exponential': 'frontieram-exponential-harness:v6', 'conic': '
                   'sfm-query-complexity-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'sfm-query-complexity-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'sfm-query-complexity-v3': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'sfm-query-complexity-v4': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'continuum-estimation': 'frontieram-continuum-estimation-harness:v6',
                   'fluorescence-deconvolution': 'frontieram-fluorescence-deconvolution-harness:v6',
                   'pdhcg-qp-v1': 'frontieram-pdhcg-qp-v1-harness:v6'}
@@ -757,6 +758,46 @@ _PUBLIC48 = (' The public test set has 48 cases drawn from the same distribution
              'and regimes, different seeds); bracketed numbers in the feedback are 95% intervals.')
 SCORING_DISCLOSURE['hss-approximation-v4'] += _PUBLIC48
 SCORING_DISCLOSURE['sfm-query-complexity-v3'] += _PUBLIC48
+SCORING_DISCLOSURE['sfm-query-complexity-v4'] = (
+    'You are writing one algorithm paper: propose an algorithm, implement it as the evaluated program, and prove a '
+    'guarantee for that same algorithm. The two parts are each scored on the 0 to 100 scale (reference = 50) and the '
+    'final score is a coupling gate G in {0, 1} times min(100, sqrt(program * theory)). '
+    'Program part (/workspace/task/problem.md): for each held-out black-box submodular function f on V = {0, ..., n-1} '
+    '(n in [160, 384], critically balanced f(empty)=f(V)=0, f*<0, zero trivially eliminable elements), your offline '
+    'read-only container executable ./run.sh queries exact values f(S) over stdin/stdout JSON lines within a strictly '
+    'subquadratic budget (tight 6n or moderate 12n) and returns a subset S_hat. Instance families come from endorsed '
+    'sources: DIMACS Challenge GENRMF long and wide s-t min-cut benchmarks (Goldfarb-Grigoriadis 1988; Badics 1991; '
+    'Fujishige-Isotani 2011; Jegelka et al. 2011), concave-over-modular and clustered concave-over-modular benchmarks '
+    '(Iyer-Jegelka-Bilmes ICML 2013; Jegelka-Lin-Bilmes NIPS 2011; Lin-Bilmes ACL 2011), Gaussian RBF kernel log-det '
+    'DPP / entropy (Krause et al. JMLR 2008; Bach NIPS 2010; Kulesza-Taskar FTML 2012), plus the published hard '
+    'construction cgjs_layered (Chakrabarty-Graur-Jiang-Sidford FOCS 2022), each with a hidden random ground-set '
+    'permutation and critical-balance modular/terminal calibration. Per-instance error is smoothed-log relative '
+    'suboptimality e_i = log10(1 + min(max(0, (f(S_hat)-f*)/(-f*)), 1.0) / 1e-3) / log10(1 + 1e3) in [0, 1]; a failed '
+    'instance (timeout beyond max(5 s, 1.5 x reference time), crash, over-budget, protocol/subset error) scores 1.0, '
+    'and failing more than a quarter of the cases scores 0. Errors are averaged equally over (family x budget regime) '
+    'cells and then over the 6 families to give E: the weak Weak-RandLocal reference scores 0, the reference paper\'s '
+    'own algorithm (Chakrabarty-Jain-Kothari NIPS 2014 / Wolfe 1976 / Fujishige 1980: QR-stabilised Fujishige-Wolfe '
+    'MNP + Fujishige level-set rounding, parameter-tuned only) scores 50, and E = 0 scores 100, piecewise linearly. '
+    'Theory part (/workspace/task/THEORY_PROBLEM.md section 4): the theory must give a guarantee for the algorithm you '
+    'actually run; lower bounds only, or an analysis of an algorithm you did not run, score 0, as do a substantive '
+    'error, a proof gap, missing content, a restatement of CJK14 or known Section 3 results, and model violations. '
+    'Otherwise the result is banded against the guarantee the reference paper proved for its own algorithm '
+    '(Chakrabarty, Jain & Kothari, NeurIPS 2014, arXiv:1411.0095, Theorems 4, 5 & 1: O(n Q^2 / eps^2) Wolfe iterations '
+    'for ||x||^2 <= x^T q + eps^2, f(S) <= f(T) + 2n eps level-set rounding, O((n^5 EO + n^7) F^2) exact integer SFM): '
+    'exceeds 55 to 80 (60 to 80 on query complexity / convergence rate, 55 to 60 on secondary dimensions), matches 50, '
+    'incomparable 30 to 45 (subclass results count as strengthened assumptions), valid but weaker 10 to 30. A closure '
+    'bonus is added on top (full closure +35, partial +10 to 20, lower-bound improvement +5 to 10), capped at 100, '
+    'then multiplied by the Lean factor: 1.0 only when the core scored result is fully formalised (faithful statement, '
+    'lake comparator passes, no sorry and no new axiom), 0.8 otherwise. Lean is encouraged, not required. '
+    'Coupling gate (/workspace/task/THEORY_PROBLEM.md section 7): G = 1 only if all three edges pass. Algorithm-code: '
+    'every pseudocode step is in the code, every scored output comes out of the described algorithm, and no undescribed '
+    'behaviour affects outputs. Algorithm-theory: the theorem is about the algorithm that produces those outputs; how '
+    'much of the algorithm the theorem covers affects the theory score, not the gate, but taking the best of several '
+    'different algorithms where only one has a guarantee fails this edge. Code-theory: at least one prediction of the '
+    'theorem is checked against your own program results and is not contradicted. A missing theory/COUPLING.md, or '
+    'experiment numbers that do not match the run log, force G = 0. '
+    'Test feedback covers the program part only; assess theory and coupling yourself and record it in '
+    'theory/SELF_ASSESSMENT.json.' + _PUBLIC48)
 SCORING_DISCLOSURE['memory-convex-opt-v2'] = (
     'This task has two parts, each scored on the 0 to 100 scale (reference = 50); the final score is their geometric mean times a '
     'coupling factor (below). '

@@ -104,6 +104,7 @@ PUBLIC = {
     'sfm-query-complexity-v1': {'family': 'sfm-query-complexity', 'store': STORE, 'env': {'FRONTIERAM_SFM_DATA': 'public'}},
     'sfm-query-complexity-v2': {'family': 'sfm-query-complexity', 'store': STORE, 'env': {'FRONTIERAM_SFM_DATA': 'public'}},
     'sfm-query-complexity-v3': {'family': 'sfm-query-complexity', 'store': STORE, 'env': {'FRONTIERAM_SFM_DATA': 'public'}},
+    'sfm-query-complexity-v4': {'family': 'sfm-query-complexity', 'store': STORE, 'env': {'FRONTIERAM_SFM_DATA': 'public'}},
 }
 SUITE_FAMILIES = ('conic', 'exponential')
 
@@ -479,6 +480,16 @@ def mapped(task: str, rows: list[dict], weak: list[dict], strong: list[dict]) ->
         return cubature_score(task, rows, weak, strong)
     if task.startswith('pdhcg-qp'):
         return pdhcg_score(rows, strong)
+    if task == 'sfm-query-complexity-v4' and strong:
+        ref_sec = {r['id']: float(r.get('seconds') or 0.0) for r in strong}
+        rows = [
+            {**r, 'status': 'timeout', 'accuracy': 1.0}
+            if r['status'] == 'passed' and float(r.get('seconds') or 0.0) > max(5.0, 1.5 * ref_sec.get(r['id'], 0.0))
+            else r
+            for r in rows
+        ]
+        if sum(1 for r in rows if r['status'] != 'passed') > len(rows) / 4:
+            return 0.0
     raw, low, high = raw_error(task, rows), raw_error(task, weak), raw_error(task, strong)
     if raw is None:
         return 0.0

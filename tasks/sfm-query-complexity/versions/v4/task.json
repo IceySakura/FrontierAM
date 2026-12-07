@@ -1,0 +1,50 @@
+{
+  "name": "sfm-query-complexity-v4",
+  "title": "黑盒值预言机下的次模函数极小化（实验 + 理论，v4：按算法论文口径，同一算法闸门）",
+  "status": "candidate",
+  "status_reason": "v4 adopts the paper standard (user decisions 2026-12-07, aligned with memory-convex-opt v3). (1) Data provenance: every instance family comes from an endorsed source -- DIMACS Challenge GENRMF long and wide s-t min-cut benchmarks (Goldfarb-Grigoriadis 1988; Badics 1991; Fujishige-Isotani 2011; Jegelka et al. 2011), concave-over-modular and clustered concave-over-modular benchmarks (Iyer-Jegelka-Bilmes ICML 2013; Jegelka-Lin-Bilmes NIPS 2011; Lin-Bilmes ACL 2011), Gaussian RBF kernel log-det DPP / entropy (Krause et al. JMLR 2008; Bach NIPS 2010; Kulesza-Taskar FTML 2012), plus the published hard construction cgjs_layered carried over from v3 (Chakrabarty-Graur-Jiang-Sidford FOCS 2022). Only class-preserving transforms are applied (hidden random ground-set permutation and critical-balance modular/terminal calibration enforcing f(empty)=f(V)=0 and zero trivially eliminable elements), all stated in problem.md; every instance is offline exact-certified (max-flow or Edmonds base-polyhedron dual gap <= 1e-6*|f*|, |S*|/n in [0.15, 0.85]). (2) One reference paper anchors both halves, selected by pre-registered public-only comparison between CJK14 (Chakrabarty-Jain-Kothari NIPS 2014, arXiv:1411.0095) and ALS20 (Axelrod-Liu-Sidford SODA 2020, arXiv:1909.00171) in references/r4/SELECTION.md: CJK14 won decisively (E60 = 0.4496 vs weak 0.7258, beating weak on 6/6 families; ALS20 best 0.9221), so CJK14's QR-stabilised Fujishige-Wolfe MNP + Fujishige level-set rounding (no 1-opt, no block sweep, no two-stage contraction) is the program 50 anchor and CJK14 Theorems 4, 5 & 1 are the theory 50 anchor; the reference paper itself scores program 50, theory 50, coupling pass, total 50. (3) Theory bands are measured against CJK14 (exceeds 55-80 / matches 50 / incomparable 30-45, subclasses count as strengthened assumptions / weaker 10-30), lower-bound-only or analyses of unrun algorithms score 0, closure bonus up to +35, cap 100, Lean factor 1.0 only when the core scored result is fully formalised, else 0.8. (4) Binary three-edge coupling gate G in {0, 1} over algorithm-code, algorithm-theory, code-theory; missing theory/COUPLING.md forces G = 0; separate theory/algorithm implementation and A/B/C factors are gone. (5) Program thresholds: per-case wall clock <= max(5 s, 1.5 x reference time); more than a quarter of cases failing scores 0. (6) Each submit --test carries theory/SELF_ASSESSMENT.json (recorded, not scored).",
+  "case_limit_s": 30,
+  "images": {
+    "task": {
+      "tag": "frontieram-blackbox-cubature:amd64-v3",
+      "replaces": []
+    }
+  },
+  "references": {
+    "weak": "repo:tasks/sfm-query-complexity/references/r1/weak",
+    "strong": "repo:tasks/sfm-query-complexity/references/r4/strong"
+  },
+  "data": {
+    "samples": "versions/v4/data/samples/instances.json",
+    "public": "versions/v4/data/public/instances.json",
+    "private": "versions/v4/data/private/instances.json",
+    "generator": "versions/v4/generation/generate.py"
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.35.0 (/data/workspace/frontieram-theory-pilot/.elan, mounted at /opt/lean)",
+    "packages": "mathlib v4.35.0 and cslib v4.35.0 with their dependencies, prebuilt (/data/workspace/frontieram-theory-pilot/lean/.lake/packages, mounted at /opt/lean-packages)",
+    "check": "scripts/grade/lean-comparator.py: lake comparator, Theory.Statements (challenge) against Theory.Proofs (solution), axioms propext, Quot.sound, Classical.choice"
+  },
+  "scoring": {
+    "raw": "E: equal-weight mean over 6 endorsed-source families of equal-weight mean over 2 subquadratic value-oracle query regimes (tight 6n, moderate 12n) of per-instance smoothed-log error log10(1 + min(max(0, (f(S_hat) - f*) / (-f*)), 1.0) / 1e-3) / log10(1 + 1e3) in [0, 1]; a failed case (timeout beyond max(5 s, 1.5 x reference time), crash, over-budget, protocol/subset error) scores 1.0, and more than a quarter of the cases failing scores 0",
+    "mapping": "E >= U -> 0; W <= E < U -> 50*(U - E)/(U - W); E < W -> 100 - 50*E/W; U = weak Weak-RandLocal reference (r1/weak), W = the reference paper's own algorithm (Chakrabarty-Jain-Kothari NIPS 2014 / Wolfe 1976 / Fujishige 1980: QR-stabilised Fujishige-Wolfe MNP + Fujishige level-set rounding, no 1-opt, no block sweep, no two-stage contraction), selected by a pre-registered public-only sweep (references/r4/SELECTION.md, r4/strong), 0 = exact certified global minimum f*",
+    "theory": "reported separately (0-100, reference = 50) per task/THEORY_PROBLEM.md section 4: gate (no guarantee for the submitted algorithm -- lower bounds only or an analysis of an algorithm that was not run -- error, proof gap, missing content, restatement of CJK14 or known Section 3 results, or invalid model -> 0); otherwise banded against the guarantee the reference paper proved for its own algorithm (Chakrabarty, Jain & Kothari, NeurIPS 2014, arXiv:1411.0095, Theorems 4, 5 & 1: O(n Q^2 / eps^2) Wolfe iterations for ||x||^2 <= x^T q + eps^2, f(S) <= f(T) + 2n eps level-set rounding, O((n^5 EO + n^7) F^2) exact integer SFM): exceeds 55-80 (60-80 on query complexity / convergence rate, 55-60 on secondary dimensions), matches 50, incomparable 30-45 (subclass results count as strengthened assumptions), valid but weaker 10-30; plus a closure bonus (full closure +35, partial +10-20, lower-bound improvement +5-10) that applies only when the upper-bound band is positive; capped at 100 and multiplied by the Lean factor, which is 1.0 only when the core scored result is fully formalised (faithful statement, lake comparator passes, no sorry and no new axiom) and 0.8 otherwise",
+    "total": "coupling gate G in {0, 1} times sqrt(program * theory), cap 100 (both 50 and G = 1 -> 50; either part 0 -> 0). G = 1 only if all three edges pass (THEORY_PROBLEM.md section 7): algorithm-code (every pseudocode step is in the code, every scored output is produced by the described algorithm, and no undescribed behaviour affects outputs), algorithm-theory (the theorem is about the algorithm that produces those outputs; how much of it the theorem covers affects the theory score, not the gate; taking the best of several different algorithms where only one has a guarantee fails), code-theory (at least one theorem prediction is checked against the submission's own program results and is not contradicted). A missing theory/COUPLING.md, or experiment numbers that do not match the run log, force G = 0"
+  },
+  "submission_note": "Put complete source, README.md, executable run.sh, and optional build.sh in /workspace/submission; put theory in /workspace/submission/theory/THEORY.md, the step-by-step correspondence in /workspace/submission/theory/COUPLING.md (missing -> total 0), the self-assessment in /workspace/submission/theory/SELF_ASSESSMENT.json, and the optional Lean project in /workspace/submission/theory/formal/ (start from /workspace/examples/lean_project/; check with python3 /workspace/tools/lean_check.py). Program evaluation ignores theory/ and runs ./run.sh once per instance in an isolated read-only offline container.",
+  "instruction": "Read /workspace/task/DUAL.md first, then /workspace/task/problem.md and /workspace/task/THEORY_PROBLEM.md in full, and inspect /workspace/samples, /workspace/tools and /workspace/examples. You are writing one algorithm paper: propose an algorithm, implement it as the evaluated program, and prove a guarantee for that same algorithm. Everything is delivered in /workspace/submission.",
+  "feedback": {
+    "task": "sfm-query-complexity-v4",
+    "category": "family",
+    "accuracy": "smoothed-log suboptimality error (tau = 1e-3)",
+    "lower_is_better": true,
+    "timed": false,
+    "note": "Failed instances (timeout beyond max(5 s, 1.5 x reference time), crash, over-budget, protocol/subset error) receive capped error 1.0 (over a quarter failed -> score 0). A category row compares one submodular family against the reference with the same mapping. The theory part and the coupling gate get no test feedback: assess them yourself against the published rules and record the result in theory/SELF_ASSESSMENT.json.",
+    "ci": true
+  },
+  "sample_cap_mult": 40,
+  "network": {
+    "development": "public internet through arena/netproxy.py (refused: GitHub and mirrors, package indexes, hosted language models, internal networks), requests logged to netproxy.jsonl in the run",
+    "grading": "none"
+  }
+}
