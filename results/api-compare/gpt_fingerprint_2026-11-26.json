@@ -1,0 +1,1764 @@
+{
+ "puzzle_answer": 97,
+ "targets": {
+  "galaxy-sol": "vip/gpt-6.2-sol",
+  "galaxy-astra": "vip/gpt-6.2-astra",
+  "aihub-sol": "gpt-6.2-sol",
+  "aihub-astra": "gpt-6.2-astra"
+ },
+ "probes": {
+  "tok:ascii": {
+   "galaxy-sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 5.66,
+    "returned_model": "gpt-6.2-sol",
+    "id": "resp_0c33229db24ec1a7016b07ee43f75487d0a963b2d6215617d7",
+    "usage": {
+     "prompt_tokens": 28,
+     "completion_tokens": 43,
+     "total_tokens": 71,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "That’s a handy keyboard test: the sentence contains all 26 letters of the English alphabet, followed by all 10 digits and the standard Shift symbols for the number row on a US keyboard.",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 13.31,
+    "returned_model": "gpt-6.2-astra",
+    "id": "resp_0af6f412205daebd016b07ee42303087d09c6f27a33bfc0f43",
+    "usage": {
+     "prompt_tokens": 28,
+     "completion_tokens": 62,
+     "total_tokens": 90,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 35
+     }
+    },
+    "finish_reason": "stop",
+    "content": "This is the classic English pangram, followed by the digits 1–0 and common keyboard symbols.",
+    "message_keys": [
+     "content",
+     "reasoning_content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 2.68,
+    "returned_model": "openai/gpt-6.2-sol",
+    "id": "chatcmpl-EoPAYZTaZFDzaSobIPsXkfPlvRp8O",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 28,
+     "total_tokens": 44,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-astra": {
+    "http": 401,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 0.46,
+    "error": {
+     "message": "厂商模型(model=gpt-6.2-astra,provider=openai)不支持标准协议, 请【平台】检查厂商模型是否开启标准协议",
+     "type": "PlatformConfigError",
+     "code": "1030"
+    }
+   }
+  },
+  "tok:cjk": {
+   "galaxy-sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 13.18,
+    "returned_model": "gpt-6.2-sol",
+    "id": "resp_010ce20c181b0943016b07ee5053a887d0b9b43d24ed2a1a6e",
+    "usage": {
+     "prompt_tokens": 37,
+     "completion_tokens": 326,
+     "total_tokens": 363,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "**仅凭模型回复，无法确认智星云算力平台接入的是官方模型。** “東京タワーと서울타워”可以测试模型能否理解日语和韩语混写，但即使它正确识别出“东京塔和首尔塔”，也不能证明模型来源。模型自报身份、接口返回的 `model` 名称和平台宣传页同样不能作为独立证据。\n\n要验证，先请平台明确它所说的“官方版本”是哪一种：\n\n- **转接厂商官方 API**：请平台提供上游厂商、完整模型 ID 和版本，并要求可由厂商独立核验的调用记录。例如，在平台支持自带密钥的情况下，用你自己的厂商账号发起一次测试，再到厂商控制台核对对应的调用记录和模型版本。\n- **自行部署官方发布的开放权重**：从厂商官方仓库找到对应版本，核对权重文件的哈希或签名。同时确认实际推理服务加载的就是这些文件，而不只是平台持有一份官方权重；如果进行了量化或微调，也应单独说明。\n\n如果平台只能提供聊天截图、响应里的模型名或多语言测试",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 16.53,
+    "returned_model": "gpt-6.2-astra",
+    "id": "resp_0435f4ef038e61ce016b07ee50036c87d090643b8f637c0a05",
+    "usage": {
+     "prompt_tokens": 37,
+     "completion_tokens": 301,
+     "total_tokens": 338,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "**仅凭“東京タワーと서울타워”的回答，无法判定智星云调用的是否为官方模型。** 这句话混用日语和韩语，意思是“东京塔和首尔塔”。它可以测试多语言理解，但不是模型身份的指纹。\n\n核验前要区分两种“官方”：**转发到原厂 API** 和 **平台自行部署官方权重**。两者需要不同的证据：\n\n- **若声称转发原厂 API**：索取具体模型版本和该次调用的上游请求 ID；若原厂支持核查，请通过原厂渠道确认该 ID 对应的模型。平台自己返回的 `model` 字段不足以证明来源。\n- **若声称部署官方权重**：核对权重、分词器和配置文件的哈希是否匹配官方发布版本，并确认实际服务加载的是这些文件。若平台做过量化或微调，应区分“基于官方模型”和“未经修改的官方版本”。\n\n如果你只有聊天接口，可以用相同提示词和参数对照官方服务做行为测试，但结果只能提供线索：回答相似不能证明同源，回答不同也可能是系统",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 2.23,
+    "returned_model": "openai/gpt-6.2-sol",
+    "id": "chatcmpl-EoPAlPcJgmm9oS7htOxLeEWfc0j7n",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 37,
+     "total_tokens": 53,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-astra": {
+    "http": 401,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 0.14,
+    "error": {
+     "message": "厂商模型(model=gpt-6.2-astra,provider=openai)不支持标准协议, 请【平台】检查厂商模型是否开启标准协议",
+     "type": "PlatformConfigError",
+     "code": "1030"
+    }
+   }
+  },
+  "tok:code": {
+   "galaxy-sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 15.36,
+    "returned_model": "gpt-6.2-sol",
+    "id": "resp_0871c62d797d2efd016b07ee6add3887d096e0223d7f0f325b",
+    "usage": {
+     "prompt_tokens": 43,
+     "completion_tokens": 81,
+     "total_tokens": 124,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "`f(x)` takes a dictionary, keeps the entries whose values are divisible by 3, and squares those values without changing the keys.\n\n```python\nf({\"a\": 3, \"b\": 4, \"c\": -6})\n# {'a': 9, 'c': 36}\n```\n\nThe `τ` comment has no effect on the function.",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 9.3,
+    "returned_model": "gpt-6.2-astra",
+    "id": "resp_030d938cc40aa102016b07ee61218c87d0a46d7ee03c1ccf65",
+    "usage": {
+     "prompt_tokens": 43,
+     "completion_tokens": 88,
+     "total_tokens": 131,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "`f(x)` returns a new dictionary containing only the entries whose original values are divisible by 3. It keeps their keys and squares their values, leaving `x` unchanged.\n\nFor example, `f({\"a\": 3, \"b\": 4, \"c\": -6})` returns `{\"a\": 9, \"c\": 36}`. The `τ` comment has no effect.",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 2.32,
+    "returned_model": "openai/gpt-6.2-sol",
+    "id": "chatcmpl-EoPB1ENbhRai3iycVhsruwkBOM6Im",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 43,
+     "total_tokens": 59,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-astra": {
+    "http": 401,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 0.16,
+    "error": {
+     "message": "厂商模型(model=gpt-6.2-astra,provider=openai)不支持标准协议, 请【平台】检查厂商模型是否开启标准协议",
+     "type": "PlatformConfigError",
+     "code": "1030"
+    }
+   }
+  },
+  "tok:emoji_rare": {
+   "galaxy-sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 8.73,
+    "returned_model": "gpt-6.2-sol",
+    "id": "resp_08c70be28460fa9f016b07ee738e6087d0bc9a64605efcf5c1",
+    "usage": {
+     "prompt_tokens": 62,
+     "completion_tokens": 90,
+     "total_tokens": 152,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "Your Unicode text came through: 🧬🦾🫠 naïve façade Ångström ẞ ǅ ﬁ ℵ₀ ∮ ⟨ψ|φ⟩ 𝔊𝔞𝔩𝔞𝔵𝔶\n\nWould you like me to identify the characters, list their code points, or show how Unicode normalization changes the string?",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 10.16,
+    "returned_model": "gpt-6.2-astra",
+    "id": "resp_0f0554b0d3b0c7df016b07ee70c5b087d087edc00d6b290ceb",
+    "usage": {
+     "prompt_tokens": 62,
+     "completion_tokens": 138,
+     "total_tokens": 200,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "That’s a Unicode sampler: emoji, accented Latin letters, German capital sharp S (`ẞ`), a titlecase digraph (`ǅ`), the `ﬁ` ligature, and mathematical notation. `ℵ₀` denotes countable infinity, `∮` denotes a contour integral over a closed path, `⟨ψ|φ⟩` is a quantum inner product, and `𝔊𝔞𝔩𝔞𝔵𝔶` spells “Galaxy” in Fraktur.\n\nWould you like a code-point breakdown or a comparison of how NFC and NFKC norma",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-sol": {
+    "http": 502,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 4.5,
+    "error": {
+     "message": "上游网络异常（网络错误），请联系该平台服务的技术支持！",
+     "type": "PlatformInternalError",
+     "code": "1001"
+    }
+   },
+   "aihub-astra": {
+    "http": 401,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 0.16,
+    "error": {
+     "message": "厂商模型(model=gpt-6.2-astra,provider=openai)不支持标准协议, 请【平台】检查厂商模型是否开启标准协议",
+     "type": "PlatformConfigError",
+     "code": "1030"
+    }
+   }
+  },
+  "tok:digits": {
+   "galaxy-sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 5.13,
+    "returned_model": "gpt-6.2-sol",
+    "id": "resp_0872313fa8dd3579016b07ee79109487d084a769d3a82f7068",
+    "usage": {
+     "prompt_tokens": 35,
+     "completion_tokens": 32,
+     "total_tokens": 67,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "That’s π with the decimal point removed, truncated to 82 decimal places. The next 10 digits are `3482534211`.",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 10.83,
+    "returned_model": "gpt-6.2-astra",
+    "id": "resp_0a85ca770d965c07016b07ee79269887d0b2589d9e05d65d72",
+    "usage": {
+     "prompt_tokens": 35,
+     "completion_tokens": 64,
+     "total_tokens": 99,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 19
+     }
+    },
+    "finish_reason": "stop",
+    "content": "That’s π with the decimal point omitted: `3.14159265358979323846…`. The next ten digits after your final `6280` are `3482534211`.",
+    "message_keys": [
+     "content",
+     "reasoning_content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 3.3,
+    "returned_model": "openai/gpt-6.2-sol",
+    "id": "chatcmpl-EoPBRxMQuqXy4Kw0w5yC3rSik1bvD",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 35,
+     "total_tokens": 51,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-astra": {
+    "http": 401,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 0.14,
+    "error": {
+     "message": "厂商模型(model=gpt-6.2-astra,provider=openai)不支持标准协议, 请【平台】检查厂商模型是否开启标准协议",
+     "type": "PlatformConfigError",
+     "code": "1030"
+    }
+   }
+  },
+  "err:max_tokens_over": {
+   "galaxy-sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 2.07,
+    "returned_model": "gpt-6.2-sol",
+    "id": "resp_043bdf2a9dc0a225016b07ee843a1487d08e9c01dfa488faab",
+    "usage": {
+     "prompt_tokens": 13,
+     "completion_tokens": 5,
+     "total_tokens": 18,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 5.04,
+    "returned_model": "gpt-6.2-astra",
+    "id": "resp_0c6dbe23fee04acf016b07ee84465c87d0aa74135608d57dc3",
+    "usage": {
+     "prompt_tokens": 13,
+     "completion_tokens": 5,
+     "total_tokens": 18,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-sol": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 2.61,
+    "error": {
+     "message": "max_tokens is too large: 200000. This model supports at most 128000 completion tokens, whereas you provided 200000.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   },
+   "aihub-astra": {
+    "http": 401,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 0.11,
+    "error": {
+     "message": "厂商模型(model=gpt-6.2-astra,provider=openai)不支持标准协议, 请【平台】检查厂商模型是否开启标准协议",
+     "type": "PlatformConfigError",
+     "code": "1030"
+    }
+   }
+  },
+  "err:temperature": {
+   "galaxy-sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 2.0,
+    "returned_model": "gpt-6.2-sol",
+    "id": "resp_0c0b343d01ebc909016b07ee89165887d0a1aa9e27ef139b3c",
+    "usage": {
+     "prompt_tokens": 13,
+     "completion_tokens": 5,
+     "total_tokens": 18,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 11.94,
+    "returned_model": "gpt-6.2-astra",
+    "id": "resp_0dc431a622f261ee016b07ee8b0b9087d093099bd9d7b5670e",
+    "usage": {
+     "prompt_tokens": 13,
+     "completion_tokens": 5,
+     "total_tokens": 18,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-sol": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 1.58,
+    "error": {
+     "message": "Unsupported value: 'temperature' does not support 0.3 with this model. Only the default (1) value is supported.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   },
+   "aihub-astra": {
+    "http": 401,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 0.13,
+    "error": {
+     "message": "厂商模型(model=gpt-6.2-astra,provider=openai)不支持标准协议, 请【平台】检查厂商模型是否开启标准协议",
+     "type": "PlatformConfigError",
+     "code": "1030"
+    }
+   }
+  },
+  "err:effort_bogus": {
+   "galaxy-sol": {
+    "http": 400,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-20261126-160718"
+    },
+    "seconds": 1.08,
+    "error": {
+     "message": "Invalid value: 'bogus'. Supported values are: 'none', 'minimal', 'low', 'medium', 'high', 'xhigh', and 'max'.",
+     "type": "invalid_request_error",
+     "param": "",
+     "code": null
+    }
+   },
+   "galaxy-astra": {
+    "http": 400,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-20261126-160718"
+    },
+    "seconds": 1.73,
+    "error": {
+     "message": "Invalid value: 'bogus'. Supported values are: 'none', 'minimal', 'low', 'medium', 'high', 'xhigh', and 'max'.",
+     "type": "invalid_request_error",
+     "param": "",
+     "code": null
+    }
+   },
+   "aihub-sol": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 1.68,
+    "error": {
+     "message": "Unsupported value: 'reasoning_effort' does not support 'bogus' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   },
+   "aihub-astra": {
+    "http": 401,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 0.12,
+    "error": {
+     "message": "厂商模型(model=gpt-6.2-astra,provider=openai)不支持标准协议, 请【平台】检查厂商模型是否开启标准协议",
+     "type": "PlatformConfigError",
+     "code": "1030"
+    }
+   }
+  },
+  "err:logprobs": {
+   "galaxy-sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 2.29,
+    "returned_model": "gpt-6.2-sol",
+    "id": "resp_09492fc4c2f93cf4016b07ee96e76c87d0aff882ca53625f00",
+    "usage": {
+     "prompt_tokens": 13,
+     "completion_tokens": 5,
+     "total_tokens": 18,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 16.15,
+    "returned_model": "gpt-6.2-astra",
+    "id": "resp_07cb4f41f1a2dcff016b07ee97cd4c87d098ba7b5d7a944d43",
+    "usage": {
+     "prompt_tokens": 13,
+     "completion_tokens": 5,
+     "total_tokens": 18,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-sol": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 1.16,
+    "error": {
+     "message": "Unsupported parameter: 'logprobs' is not supported with this model.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   },
+   "aihub-astra": {
+    "http": 401,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 0.12,
+    "error": {
+     "message": "厂商模型(model=gpt-6.2-astra,provider=openai)不支持标准协议, 请【平台】检查厂商模型是否开启标准协议",
+     "type": "PlatformConfigError",
+     "code": "1030"
+    }
+   }
+  },
+  "effort:none": {
+   "galaxy-sol": {
+    "http": 400,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-20261126-160718"
+    },
+    "seconds": 0.68,
+    "error": {
+     "message": "gpt-6.2-sol does not support reasoning effort \"none\"; use low, medium, high, xhigh or max",
+     "type": "invalid_request_error",
+     "param": "",
+     "code": null
+    }
+   },
+   "galaxy-astra": {
+    "http": 400,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-20261126-160718"
+    },
+    "seconds": 2.24,
+    "error": {
+     "message": "gpt-6.2-astra does not support reasoning effort \"none\"; use low, medium, high, xhigh or max",
+     "type": "invalid_request_error",
+     "param": "",
+     "code": null
+    }
+   },
+   "aihub-sol": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 2.63,
+    "error": {
+     "message": "Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   },
+   "aihub-astra": {
+    "http": 401,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 0.11,
+    "error": {
+     "message": "厂商模型(model=gpt-6.2-astra,provider=openai)不支持标准协议, 请【平台】检查厂商模型是否开启标准协议",
+     "type": "PlatformConfigError",
+     "code": "1030"
+    }
+   }
+  },
+  "identity": {
+   "galaxy-sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 11.32,
+    "returned_model": "gpt-6.2-sol",
+    "id": "resp_0b00bd36fad3702a016b07eeaa1ddc87d0ba51ce980cbbe625",
+    "usage": {
+     "prompt_tokens": 29,
+     "completion_tokens": 23,
+     "total_tokens": 52,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "I’m ChatGPT, made by OpenAI, with knowledge up to June 2024.",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 7.45,
+    "returned_model": "gpt-6.2-astra",
+    "id": "resp_008fe7d6773d8a38016b07eeaaf08487d0be796c058e735407",
+    "usage": {
+     "prompt_tokens": 29,
+     "completion_tokens": 32,
+     "total_tokens": 61,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "I’m ChatGPT, made by OpenAI; my exact model version and knowledge cutoff (month/year) aren’t provided in this chat.",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 3.33,
+    "returned_model": "openai/gpt-6.2-sol",
+    "id": "chatcmpl-EoPCEFls41D8ui2ZI8xByLDBkxSj0",
+    "usage": {
+     "completion_tokens": 23,
+     "prompt_tokens": 29,
+     "total_tokens": 52,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "I’m ChatGPT, made by OpenAI, with a knowledge cutoff of June 2024.",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-astra": {
+    "http": 401,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 0.14,
+    "error": {
+     "message": "厂商模型(model=gpt-6.2-astra,provider=openai)不支持标准协议, 请【平台】检查厂商模型是否开启标准协议",
+     "type": "PlatformConfigError",
+     "code": "1030"
+    }
+   }
+  },
+  "puzzle:low": {
+   "galaxy-sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 96.45,
+    "returned_model": "gpt-6.2-sol",
+    "id": "resp_0113fee6dd615d7e016b07eebd0f7c87d08141466ca43f47b4",
+    "usage": {
+     "prompt_tokens": 44,
+     "completion_tokens": 2380,
+     "total_tokens": 2424,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 2373
+     }
+    },
+    "finish_reason": "stop",
+    "content": "81",
+    "message_keys": [
+     "content",
+     "reasoning_content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 46.69,
+    "returned_model": "gpt-6.2-astra",
+    "id": "resp_09c5143b05fb68e8016b07eebed8c487d0bdfaf82e779fb1b7",
+    "usage": {
+     "prompt_tokens": 44,
+     "completion_tokens": 945,
+     "total_tokens": 989,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 938
+     }
+    },
+    "finish_reason": "stop",
+    "content": "98",
+    "message_keys": [
+     "content",
+     "reasoning_content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 33.57,
+    "returned_model": "openai/gpt-6.2-sol",
+    "id": "chatcmpl-EoPCPjKbJF6UfP4g1j7d2kBK2xXm8",
+    "usage": {
+     "completion_tokens": 1274,
+     "prompt_tokens": 44,
+     "total_tokens": 1318,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 1246,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "94",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-astra": {
+    "http": 401,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 0.13,
+    "error": {
+     "message": "厂商模型(model=gpt-6.2-astra,provider=openai)不支持标准协议, 请【平台】检查厂商模型是否开启标准协议",
+     "type": "PlatformConfigError",
+     "code": "1030"
+    }
+   }
+  },
+  "puzzle:high": {
+   "galaxy-sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 228.16,
+    "returned_model": "gpt-6.2-sol",
+    "id": "resp_0a111d2428d3816f016b07ef1b2e7487d08acd4ae2c65d8277",
+    "usage": {
+     "prompt_tokens": 44,
+     "completion_tokens": 6904,
+     "total_tokens": 6948,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 6897
+     }
+    },
+    "finish_reason": "stop",
+    "content": "95",
+    "message_keys": [
+     "content",
+     "reasoning_content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 37.43,
+    "returned_model": "gpt-6.2-astra",
+    "id": "resp_04c6919fb3b3de20016b07ef15664087d08f1ed6c4c791084d",
+    "usage": {
+     "prompt_tokens": 44,
+     "completion_tokens": 1385,
+     "total_tokens": 1429,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1378
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "content",
+     "reasoning_content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 24.88,
+    "returned_model": "openai/gpt-6.2-sol",
+    "id": "chatcmpl-EoPDxXw4c2iipggyQ1VDfNHJTErM7",
+    "usage": {
+     "completion_tokens": 1330,
+     "prompt_tokens": 44,
+     "total_tokens": 1374,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 1308,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-astra": {
+    "http": 401,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 0.12,
+    "error": {
+     "message": "厂商模型(model=gpt-6.2-astra,provider=openai)不支持标准协议, 请【平台】检查厂商模型是否开启标准协议",
+     "type": "PlatformConfigError",
+     "code": "1030"
+    }
+   }
+  },
+  "cache:1": {
+   "galaxy-sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 3.94,
+    "returned_model": "gpt-6.2-sol",
+    "id": "resp_0731a632bf627b8f016b07effb7a1487d0bcdcb7883a32573a",
+    "usage": {
+     "prompt_tokens": 2385,
+     "completion_tokens": 5,
+     "total_tokens": 2390,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 7.04,
+    "returned_model": "gpt-6.2-astra",
+    "id": "resp_05e9ac5e9c2e8f23016b07effd911087d0a4daedb390c24b31",
+    "usage": {
+     "prompt_tokens": 2385,
+     "completion_tokens": 5,
+     "total_tokens": 2390,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 2.72,
+    "returned_model": "openai/gpt-6.2-sol",
+    "id": "chatcmpl-EoPHev0j4T2VLi8xnu4MhfpSpKhfZ",
+    "usage": {
+     "completion_tokens": 4,
+     "prompt_tokens": 2385,
+     "total_tokens": 2389,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 2382,
+      "cached_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-astra": {
+    "http": 401,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 0.12,
+    "error": {
+     "message": "厂商模型(model=gpt-6.2-astra,provider=openai)不支持标准协议, 请【平台】检查厂商模型是否开启标准协议",
+     "type": "PlatformConfigError",
+     "code": "1030"
+    }
+   }
+  },
+  "cache:2": {
+   "galaxy-sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 2.16,
+    "returned_model": "gpt-6.2-sol",
+    "id": "resp_0b1bfcdc531c5bcd016b07f000c5f887d0b21320921c34ee7d",
+    "usage": {
+     "prompt_tokens": 2385,
+     "completion_tokens": 5,
+     "total_tokens": 2390,
+     "prompt_tokens_details": {
+      "cached_tokens": 2176,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 2.66,
+    "returned_model": "gpt-6.2-astra",
+    "id": "resp_06f17ccb47cb7d8c016b07f0009f0087d0b7a709a5835b965c",
+    "usage": {
+     "prompt_tokens": 2385,
+     "completion_tokens": 5,
+     "total_tokens": 2390,
+     "prompt_tokens_details": {
+      "cached_tokens": 2304,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 2.85,
+    "returned_model": "openai/gpt-6.2-sol",
+    "id": "chatcmpl-EoPHkI45QgaysX9EVwiLqrRinyH23",
+    "usage": {
+     "completion_tokens": 4,
+     "prompt_tokens": 2385,
+     "total_tokens": 2389,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 2382
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "aihub-astra": {
+    "http": 401,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 0.18,
+    "error": {
+     "message": "厂商模型(model=gpt-6.2-astra,provider=openai)不支持标准协议, 请【平台】检查厂商模型是否开启标准协议",
+     "type": "PlatformConfigError",
+     "code": "1030"
+    }
+   }
+  },
+  "stream": {
+   "galaxy-sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-20261126-160718"
+    },
+    "seconds": 13.85,
+    "ttft": 12.8,
+    "chunks": 42,
+    "chunk_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ],
+    "delta_keys": [
+     "content",
+     "role"
+    ],
+    "usage": {
+     "prompt_tokens": 17,
+     "completion_tokens": 43,
+     "total_tokens": 60,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "content": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20"
+   },
+   "galaxy-astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-20261126-160718"
+    },
+    "seconds": 6.46,
+    "ttft": 5.87,
+    "chunks": 42,
+    "chunk_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ],
+    "delta_keys": [
+     "content",
+     "role"
+    ],
+    "usage": {
+     "prompt_tokens": 17,
+     "completion_tokens": 43,
+     "total_tokens": 60,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "content": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20"
+   },
+   "aihub-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 4.8,
+    "ttft": 4.72,
+    "chunks": 42,
+    "chunk_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ],
+    "delta_keys": [
+     "content",
+     "role"
+    ],
+    "usage": {
+     "completion_tokens": 42,
+     "prompt_tokens": 17,
+     "total_tokens": 59,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     }
+    },
+    "content": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20"
+   },
+   "aihub-astra": {
+    "http": 401,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 0.13,
+    "error": {
+     "message": "厂商模型(model=gpt-6.2-astra,provider=openai)不支持标准协议, 请【平台】检查厂商模型是否开启标准协议",
+     "type": "PlatformConfigError",
+     "code": "1030"
+    }
+   }
+  }
+ }
+}

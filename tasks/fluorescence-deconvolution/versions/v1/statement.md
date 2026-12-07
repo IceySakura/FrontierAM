@@ -38,7 +38,7 @@ The evaluator computes each case's nMSE using float64 arithmetic:
 
 All voxels, including boundaries, count. The metric E is the equal-weight mean over 96 cases, comprising 16 equally populated structure/PSF/noise strata. Lower is better. One seed/run is evaluated per case.
 
-A fixed basic reference defines U and a fixed independently implemented accelerated reference defines W, with U>W>0. Score is 0 for E≥U; `5*(U-E)/(U-W)` for W≤E<U; and `10-5*E/W` for 0≤E<W. Zero error is the ideal value. Any submission-caused build or case failure, including timeout, out-of-memory, abnormal exit, missing output, wrong dtype/shape, nonfinite or negative values, makes the entire submission score zero. Failed cases are not removed from the batch. Infrastructure errors are reported without a score.
+A fixed basic reference defines U and a fixed stronger reference defines W, with U>W>0. Since 2026-11-30 the W reference is Poisson deconvolution with total-variation and l1 regularisation, solved by a primal-dual method and tuned on the public examples only (before, an accelerated Richardson-Lucy reference). Score is 0 for E≥U; `5*(U-E)/(U-W)` for W≤E<U; and `10-5*E/W` for 0≤E<W. Zero error is the ideal value. Any submission-caused build or case failure, including timeout, out-of-memory, abnormal exit, missing output, wrong dtype/shape, nonfinite or negative values, makes the entire submission score zero. Failed cases are not removed from the batch. Infrastructure errors are reported without a score.
 
 # Development materials and data entry
 

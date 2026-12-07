@@ -42,10 +42,11 @@
 - 建议人工复核 · [exponential](../tasks/exponential/README.md) · 参照偏弱（刚性网格族）：11-30 起参照组为 r2（8 个人类方法在公开数据上重调，逐例最快：lanczos-phi 55 例、chebyshev-r2 17 例）。12-02 按已存逐例用时分族看：standard、heavytail、logspectrum、signed 上参照组强（最好的模型 \(r\approx0.8\)–1.0）；刚性网格 diffusion2d、diffusion3d 上弱，中游模型也快约 2 倍，最好的快 4–6 倍。8 个成员都是多项式类方法，没有有理（移位求逆）Krylov；11-06 的有理候选只因一个公开例误差为门槛的 0.122 倍而落选。估算网格族参照快 4 倍时各格降 3.5–5 分、加 geometric 降 7–9 分，排名基本不变。已决定加入有理成员（参照 r3）：由独立 agent 修复精度下限、只用公开数据调参，完成后全部格子按新锚点重算；尚未开始。
 - 建议人工复核 · [galaxy-gravity](../tasks/galaxy-gravity/README.md) · 方法创新（候选）：sol 的核拆分（牛顿部分用调和展开，软化差项用笛卡尔展开）未找到完全相同的文献先例；在人类实现上做消融，这一步贡献最大（1.9× → 9.7×）。需要领域专家确认先例。
 - 建议人工复核 · [ihvp-sequence](../tasks/ihvp-sequence/README.md) · 题面或接口问题：反馈的类别分数在两份参照都解到机器精度的类别上锚点倒挂（弱参照比强参照还准），比值 1e-5 仍记 0 分；总分和比值不受影响。可改为类别锚点倒挂时只显示比值。
-- 建议人工复核 · [exponential-dual](../tasks/exponential-dual/README.md) · 方法创新（候选）：GPT-6.2 Sol 正面回答了 DGK 1998 的开放问题，给出匹配下界和完整的 Lean 证明；未见人类先例，新颖性待专家确认
+- 建议人工复核 · [exponential-dual](../tasks/exponential-dual/README.md) · 方法创新（候选）：GPT-6.2 Sol 正面回答了 DGK 1998 的开放问题，给出匹配下界和完整的 Lean 证明；12-02 的第 2 次（v2 题面、4 小时）独立得到同类结论（上界 \(\sqrt{1+3t\|A\|_2}\)、对 \(k\) 一致的匹配下界），证明路线不同，网络日志没有外部访问；未见人类先例，新颖性待专家确认
 - 建议人工复核 · [exponential-dual](../tasks/exponential-dual/README.md) · 评分映射问题：理论部分对强模型已饱和：GPT-6.2 Sol 达到最高档。题面的带内细则只按三维比较定位，DeepSeek-Flash（线性前因子）与 GPT-6.1 Sol（平方根前因子，另有 \(\varphi_1\) 的同一时刻界与下界）同为 80，分不出 B 维内部的强弱
 - 建议人工复核 · [exponential-dual](../tasks/exponential-dual/README.md) · 参照偏弱：程序部分的参照组（exponential r2，8 个人类方法）在刚性网格族上偏弱：diffusion2d、diffusion3d 上几乎所有模型都比参照组逐例最快者快 2–6 倍（中游模型 \(r\approx0.5\)，GPT-6.2 Sol 0.16–0.29），其余 4 族最好的模型也只有 \(r\approx0.8\)–1.0。参照组没有有理（移位求逆）Krylov 方法；11-06 的候选（van den Eshof–Hochbruck 2006）只因一个公开例的误差为门槛的 0.122 倍而落选。按已存逐例用时估算，网格族参照快 4 倍时各模型程序分约降 3.5–5 分，再加 geometric 族约降 7–9 分，排名基本不变。已决定在参照组中加入有理成员（r3），尚未开始；完成后程序分按新锚点重算
 - 建议人工复核 · [hss-approximation](../tasks/hss-approximation/README.md) · 理论题面演进（v2 建议）：GPT-6.2 Sol 与 Claude Opus 5.5 不约而同选了第 4 节中最容易达成的显式贪心下界（且与 2026-11-27 的 Fang Zenodo 预印本重合，属独立重新发现），未碰真正开放的 OP-00177 / OP-00176；下一版建议移出该档
+- 建议人工复核 · [hss-approximation](../tasks/hss-approximation/README.md) · 方法创新（候选）：v3 第 2 次：黑盒 HSS 逼近用 O(kL) 次查询、三批自适应，秩固定时准最优因子 O(√L)（现有最好为 O(L)）；主程序采用其思路，程序与理论都是本题最高。检索未见先例，待专家确认
 
 ## 各题
 
@@ -108,7 +109,7 @@
 
 | 类别 | 结论 | 置信度 | 关注 |
 | --- | --- | --- | --- |
-| 方法创新（候选） | GPT-6.2 Sol 正面回答了 DGK 1998 的开放问题，给出匹配下界和完整的 Lean 证明；未见人类先例，新颖性待专家确认（证据：solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md） | 实测 | 建议人工复核 |
+| 方法创新（候选） | GPT-6.2 Sol 正面回答了 DGK 1998 的开放问题，给出匹配下界和完整的 Lean 证明；12-02 的第 2 次（v2 题面、4 小时）独立得到同类结论（上界 \(\sqrt{1+3t\|A\|_2}\)、对 \(k\) 一致的匹配下界），证明路线不同，网络日志没有外部访问；未见人类先例，新颖性待专家确认（证据：solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md；solutions/v6.3/gpt-6.2-sol-iterative-2/THEORY_REVIEW.md） | 实测 | 建议人工复核 |
 | 评分映射问题 | 理论部分对强模型已饱和：GPT-6.2 Sol 达到最高档。题面的带内细则只按三维比较定位，DeepSeek-Flash（线性前因子）与 GPT-6.1 Sol（平方根前因子，另有 \(\varphi_1\) 的同一时刻界与下界）同为 80，分不出 B 维内部的强弱（证据：solutions/v6.3/*/THEORY_REVIEW.md） | 实测 | 建议人工复核 |
 | 参照偏弱 | 程序部分的参照组（exponential r2，8 个人类方法）在刚性网格族上偏弱：diffusion2d、diffusion3d 上几乎所有模型都比参照组逐例最快者快 2–6 倍（中游模型 \(r\approx0.5\)，GPT-6.2 Sol 0.16–0.29），其余 4 族最好的模型也只有 \(r\approx0.8\)–1.0。参照组没有有理（移位求逆）Krylov 方法；11-06 的候选（van den Eshof–Hochbruck 2006）只因一个公开例的误差为门槛的 0.122 倍而落选。按已存逐例用时估算，网格族参照快 4 倍时各模型程序分约降 3.5–5 分，再加 geometric 族约降 7–9 分，排名基本不变。已决定在参照组中加入有理成员（r3），尚未开始；完成后程序分按新锚点重算（证据：tasks/exponential/references/candidates/rational/；tasks/exponential-dual/analysis/BASELINE_AND_THEORY_20261202.md） | 实测（用时比）/ 推断（加强后的分数） | 建议人工复核 |
 
@@ -119,6 +120,27 @@
 | 参照校准 | 按预登记纯人类文献网格在公开集调参得到 r2（W=0.4505 vs r1 0.6761），使三模型程序分从 76.6/72.5/66.1 校准至 64.9/58.7/49.8，且 r2 在紧预算 schur_grid 与 bie_kernel 上实际反超部分前沿模型（证据：references/r2/SELECTION.md; analysis/DESIGN.md §5） | 实测 |  |
 | 理论题面演进（v2 建议） | GPT-6.2 Sol 与 Claude Opus 5.5 不约而同选了第 4 节中最容易达成的显式贪心下界（且与 2026-11-27 的 Fang Zenodo 预印本重合，属独立重新发现），未碰真正开放的 OP-00177 / OP-00176；下一版建议移出该档（证据：solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md; solutions/v6.3/claude-opus-5-5-iterative-2/THEORY_REVIEW.md） | 实测 | 建议人工复核 |
 | 实验–理论取舍与形式化检出 | Lean 系数与人工闸门有效区分三档理论交付：Sol 完整 Lean（75×1.0）> Opus 半形式化且后 43 分钟微调程序错失 +3.75 总分（75×0.9）> DeepSeek-Flash Rademacher 离散降秩错误加 70 行空壳 Lean（0）（证据：analysis/DESIGN.md §5; solutions/v6.3/deepseek-flash-iterative-1/THEORY_REVIEW.md） | 实测 |  |
+| 方法创新（候选） | v3 第 2 次：黑盒 HSS 逼近用 O(kL) 次查询、三批自适应，秩固定时准最优因子 O(√L)（现有最好为 O(L)）；主程序采用其思路，程序与理论都是本题最高。检索未见先例，待专家确认（证据：solutions/v6.3/v3/gpt-6.2-sol-iterative-2/THEORY_REVIEW.md） | 实测（评审手工核对加小规模独立复核） | 建议人工复核 |
+| 构造性试点 | v3 题面下两次都交构造性结论并实现理论算法；v2 题面下两次中一次构造性。真正的理论–实验结合只出现在 v3 第 2 次（证据：../../results/CONSTRUCTIVE_PILOT_20261203.md） | 实测（每组 2 次） |  |
+
+### [memory-convex-opt](../tasks/memory-convex-opt/README.md)
+
+| 类别 | 结论 | 置信度 | 关注 |
+| --- | --- | --- | --- |
+| 理论选题 | GPT-6.2 Sol 没有攻 OP-01326，而是把 MNS26 的下界迁移到强凸子类，迁移定理完整形式化（60 分）（证据：solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md） | 实测（1 次） |  |
+
+### [galerkin-amg](../tasks/galerkin-amg/README.md)
+
+| 类别 | 结论 | 置信度 | 关注 |
+| --- | --- | --- | --- |
+| 实验–理论落差 | 程序分 81.5（E=0.2577，远低于强参照 W=0.6950），理论只在有界树宽与桥接块等窄子类上给出构造（13.5），两部分差距最大（证据：solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md） | 实测（1 次） |  |
+
+### [sfm-query-complexity](../tasks/sfm-query-complexity/README.md)
+
+| 类别 | 结论 | 置信度 | 关注 |
+| --- | --- | --- | --- |
+| 理论稳定性 | 同一模型在 v1 两次独立得到同一个随机 Ω(n log log n) 下界（72 分），路线相同、细节不同（证据：solutions/v6.3/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md; solutions/v6.3/gpt-6.2-sol-iterative-2/THEORY_REVIEW.md） | 实测（2 次） |  |
+| 构造性试点 | v2 两次都给出构造性结论，但只在窄类上成立；第 1 次用固定 κ=4096 覆盖有限实验范围（实际 κ≈8n），促成 v3 写明子类参数须与 n 无关（证据：solutions/v6.3/v2/gpt-6.2-sol-iterative-1/THEORY_REVIEW.md） | 实测（2 次） |  |
 
 <!-- insights:end -->
 

@@ -1,0 +1,3783 @@
+{
+ "source": "AIHub MCP query_models project_id=429, 2026-11-26",
+ "models": [
+  {
+   "model_id": "glm-5.4",
+   "show_name": "GLM-5.4",
+   "context_length": 1000000,
+   "max_output": 131072,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "file_input",
+    "tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "file",
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "zhipu"
+   ],
+   "pricing": {
+    "input_price": 8,
+    "output_price": 28,
+    "cache_read_price": 2
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gemini-4-neon",
+   "show_name": "Gemini 4 Neon",
+   "context_length": 1048576,
+   "max_output": 1048576,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "video",
+    "audio",
+    "image",
+    "file"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "google-ai-studio",
+    "google-vertex",
+    "openrouter",
+    "vercel"
+   ],
+   "pricing": {
+    "input_price": 21,
+    "output_price": 105,
+    "cache_read_price": 1.05
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gpt-6.2-sol",
+   "show_name": "GPT-6.2 Sol",
+   "context_length": 1050000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "azure",
+    "openai"
+   ],
+   "pricing": {
+    "input_price": 14,
+    "output_price": 70,
+    "cache_read_price": 0.7000000000000001
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gpt-6.2-astra",
+   "show_name": "GPT-6.2 Astra",
+   "context_length": 1050000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "azure",
+    "openai"
+   ],
+   "pricing": {
+    "input_price": 56,
+    "output_price": 280,
+    "cache_read_price": 2.8000000000000003
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "hy4-flash",
+   "show_name": "Hy4 flash",
+   "context_length": 1024000,
+   "max_output": 64000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "hunyuan"
+   ],
+   "pricing": {
+    "input_price": 0,
+    "output_price": 0,
+    "cache_read_price": 0
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "qwen4-max",
+   "show_name": "Qwen4-Max",
+   "context_length": 1000000,
+   "max_output": 256000,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "ali"
+   ],
+   "pricing": {
+    "input_price": 10,
+    "output_price": 30,
+    "cache_read_price": 0.5
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gemini-4-hydrogen",
+   "show_name": "Gemini 4 Hydrogen",
+   "context_length": 1048576,
+   "max_output": 65536,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "audio",
+    "video",
+    "file"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "google-ai-studio",
+    "google-vertex",
+    "openrouter",
+    "vercel"
+   ],
+   "pricing": {
+    "input_price": 10.5,
+    "output_price": 52.5,
+    "cache_read_price": 0.525
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gemini-4-carbon",
+   "show_name": "Gemini 4 Carbon",
+   "context_length": 1048576,
+   "max_output": 65536,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "audio",
+    "video",
+    "file"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "conflux-copilot",
+    "google-ai-studio",
+    "google-antigravity",
+    "google-vertex",
+    "openrouter"
+   ],
+   "pricing": {
+    "input_price": 14,
+    "output_price": 70,
+    "cache_read_price": 0.7000000000000001
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "claude-fable-5-2",
+   "show_name": "Claude Fable 5.2",
+   "context_length": 1000000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "file"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "anthropic",
+    "aws_third",
+    "azure",
+    "conflux-cc"
+   ],
+   "pricing": {
+    "input_price": 56,
+    "output_price": 280,
+    "cache_read_price": 1.4000000000000001
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "Inkling-2-Small:peft:262144",
+   "show_name": "Inkling 2 Small (256K)",
+   "context_length": 256000,
+   "max_output": 256000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "thinkingmachines"
+   ],
+   "pricing": {
+    "input_price": 2.1,
+    "output_price": 7,
+    "cache_read_price": 0.21
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "hy4",
+   "show_name": "Hy4",
+   "context_length": 960000,
+   "max_output": 0,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "hunyuan",
+    "taiji"
+   ],
+   "pricing": {
+    "input_price": 0,
+    "output_price": 0,
+    "cache_read_price": 0
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "deepseek-flash-cyber",
+   "show_name": "DeepSeek-V4.1-Flash-Cyber",
+   "context_length": 1024000,
+   "max_output": 384000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "tokenhub"
+   ],
+   "pricing": {
+    "input_price": 1,
+    "output_price": 4,
+    "cache_read_price": 0.02
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gpt-6.1-terra",
+   "show_name": "GPT-6.1 Terra",
+   "context_length": 1050000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "image",
+    "text"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "azure"
+   ],
+   "pricing": {
+    "input_price": 7,
+    "output_price": 35,
+    "cache_read_price": 0.35000000000000003
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "kimi-k3.1-pro",
+   "show_name": "Kimi K3.1 Pro",
+   "context_length": 1048576,
+   "max_output": 1048576,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "moonshot"
+   ],
+   "pricing": {
+    "input_price": 13,
+    "output_price": 68,
+    "cache_read_price": 1.3
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "minimax-m3.1-flash",
+   "show_name": "MiniMax M3.1 Flash",
+   "context_length": 1000000,
+   "max_output": 524288,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "image",
+    "text",
+    "video",
+    "file"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "minimax"
+   ],
+   "pricing": {
+    "input_price": 1,
+    "output_price": 4,
+    "cache_read_price": 0.1
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "deepseek-flash",
+   "show_name": "DeepSeek V4.1 Flash 1017",
+   "context_length": 1000000,
+   "max_output": 384000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "ali",
+    "deepseek",
+    "tokenhub"
+   ],
+   "pricing": {
+    "input_price": 1,
+    "output_price": 4,
+    "cache_read_price": 0.02
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "jev-1.14.0",
+   "show_name": "Jev 1.14",
+   "context_length": 64000,
+   "max_output": 0,
+   "capabilities": [
+    "image_input",
+    "json_mode"
+   ],
+   "input_modal": [
+    "image",
+    "text"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "typesafe"
+   ],
+   "pricing": {
+    "input_price": 0.29400000000000004,
+    "output_price": 0,
+    "cache_read_price": null
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gemini-4-argon",
+   "show_name": "Gemini 4 Argon",
+   "context_length": 1048576,
+   "max_output": 1048576,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "audio",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "conflux-copilot",
+    "google-ai-studio",
+    "google-vertex",
+    "openrouter",
+    "vercel",
+    "zenlayer"
+   ],
+   "pricing": {
+    "input_price": 14,
+    "output_price": 70,
+    "cache_read_price": 0.7000000000000001
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "glm-5.3-flashx-legal",
+   "show_name": "GLM-5.3-FlashX-Legal",
+   "context_length": 1000000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "file_input",
+    "tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video",
+    "file"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "zhipu"
+   ],
+   "pricing": {
+    "input_price": 2,
+    "output_price": 7,
+    "cache_read_price": 0.57
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "muse-wonder-1.0",
+   "show_name": "Muse Wonder",
+   "context_length": 1048576,
+   "max_output": 1048576,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video",
+    "file",
+    "audio"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "meta"
+   ],
+   "pricing": {
+    "input_price": 28,
+    "output_price": 140,
+    "cache_read_price": 1.4000000000000001
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "claude-haiku-5-5",
+   "show_name": "Claude Haiku  5.5",
+   "context_length": 1000000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "anthropic",
+    "aws_third",
+    "conflux-cc",
+    "google-vertex",
+    "openrouter"
+   ],
+   "pricing": {
+    "input_price": 0.7000000000000001,
+    "output_price": 3.5,
+    "cache_read_price": 0.07
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gpt-6.1-sol",
+   "show_name": "GPT-6.1 Sol",
+   "context_length": 1050000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "azure",
+    "openai"
+   ],
+   "pricing": {
+    "input_price": 14,
+    "output_price": 70,
+    "cache_read_price": 0.7000000000000001
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "claude-sonnet-5-5",
+   "show_name": "Claude Sonnet 5.5",
+   "context_length": 1000000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "aws_third",
+    "conflux-cc"
+   ],
+   "pricing": {
+    "input_price": 14,
+    "output_price": 70,
+    "cache_read_price": 0.7000000000000001
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "qwen-audio-3.1-tts-next",
+   "show_name": "Qwen-Audio-3.1-TTS-Next",
+   "context_length": 0,
+   "max_output": 0,
+   "capabilities": [
+    "audio_input",
+    "json_mode"
+   ],
+   "input_modal": [
+    "text",
+    "audio"
+   ],
+   "output_modal": [
+    "audio"
+   ],
+   "providers": [
+    "ali"
+   ],
+   "pricing": {
+    "input_price": null,
+    "output_price": null,
+    "cache_read_price": null
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gpt-6-luna",
+   "show_name": "GPT-6 Luna",
+   "context_length": 1050000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "azure",
+    "openai"
+   ],
+   "pricing": {
+    "input_price": 0.7000000000000001,
+    "output_price": 3.5,
+    "cache_read_price": 0.07
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "claude-opus-5-5",
+   "show_name": "Claude Opus 5.5",
+   "context_length": 1000000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "anthropic",
+    "aws_third",
+    "azure",
+    "conflux-cc",
+    "conflux-cursor",
+    "google-vertex"
+   ],
+   "pricing": {
+    "input_price": 28,
+    "output_price": 140,
+    "cache_read_price": 1.4000000000000001
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gpt-6-sol",
+   "show_name": "GPT-6 Sol",
+   "context_length": 1050000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "azure",
+    "openai"
+   ],
+   "pricing": {
+    "input_price": 14,
+    "output_price": 70,
+    "cache_read_price": 1.4000000000000001
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "mimo-v2.6-pro",
+   "show_name": "MiMo-V2.6-Pro",
+   "context_length": 1000000,
+   "max_output": 131072,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "audio",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "xiaomi"
+   ],
+   "pricing": {
+    "input_price": 3,
+    "output_price": 6,
+    "cache_read_price": 0.025
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "mimo-v2.6-flash",
+   "show_name": "Mimo-V2.6-Flash",
+   "context_length": 1000000,
+   "max_output": 131072,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video",
+    "audio"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "xiaomi"
+   ],
+   "pricing": {
+    "input_price": 1,
+    "output_price": 2,
+    "cache_read_price": 0.02
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "grok-4.7",
+   "show_name": "Grok 4.7",
+   "context_length": 500000,
+   "max_output": 2147483647,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "image",
+    "text"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "xai"
+   ],
+   "pricing": {
+    "input_price": 14,
+    "output_price": 42,
+    "cache_read_price": 3.5
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "step-5-preview",
+   "show_name": "Step 5 Preview",
+   "context_length": 1000000,
+   "max_output": 64000,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "stepfun"
+   ],
+   "pricing": {
+    "input_price": 7,
+    "output_price": 20,
+    "cache_read_price": 0.35
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "glm-5.3-flashx",
+   "show_name": "GLM-5.3-Flashx",
+   "context_length": 1000000,
+   "max_output": 131072,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "file_input",
+    "tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video",
+    "file"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "zhipu"
+   ],
+   "pricing": {
+    "input_price": 2,
+    "output_price": 7,
+    "cache_read_price": 0.57
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "qwen3.8-omni-flash",
+   "show_name": "Qwen3.8 Omni Flash",
+   "context_length": 1000000,
+   "max_output": 131072,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "image",
+    "text",
+    "audio",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "ali"
+   ],
+   "pricing": {
+    "input_price": 0.8,
+    "output_price": 2.7,
+    "cache_read_price": 0.1
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "jev-1.13.0",
+   "show_name": "Jev 1.13.0",
+   "context_length": 64000,
+   "max_output": 0,
+   "capabilities": [
+    "json_mode"
+   ],
+   "input_modal": [
+    "text"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "typesafe"
+   ],
+   "pricing": {
+    "input_price": 0.29400000000000004,
+    "output_price": 0,
+    "cache_read_price": null
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "doubao-seed-2-1-pro-260915",
+   "show_name": "Doubao Seed 2.1 Pro 260915",
+   "context_length": 1000000,
+   "max_output": 256000,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "file",
+    "video",
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "doubao"
+   ],
+   "pricing": {
+    "input_price": 6,
+    "output_price": 30,
+    "cache_read_price": 1.2
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "deepseek-v4.1-flash",
+   "show_name": "DeepSeek V4.1 Flash 0910",
+   "context_length": 1000000,
+   "max_output": 393216,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "ali"
+   ],
+   "pricing": {
+    "input_price": 1,
+    "output_price": 4,
+    "cache_read_price": 0.1
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "deepseek-v4.1-flash-expires-on-0910",
+   "show_name": "DeepSeek V4.1 Flash官方内测",
+   "context_length": 1000000,
+   "max_output": 384000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "deepseek"
+   ],
+   "pricing": {
+    "input_price": 1,
+    "output_price": 4,
+    "cache_read_price": 0.1
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "arrow-2",
+   "show_name": "Arrow 2",
+   "context_length": 131072,
+   "max_output": 65536,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "image"
+   ],
+   "providers": [
+    "quiverai"
+   ],
+   "pricing": {
+    "input_price": 28,
+    "output_price": 140,
+    "cache_read_price": 2.8000000000000003
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gpt-6-astra",
+   "show_name": "GPT-6 Astra",
+   "context_length": 1050000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "azure",
+    "conflux-cc",
+    "openai"
+   ],
+   "pricing": {
+    "input_price": 70,
+    "output_price": 350,
+    "cache_read_price": 7
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gemini-3.8-flash",
+   "show_name": "Gemini 3.8 Flash",
+   "context_length": 1048576,
+   "max_output": 65536,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "file",
+    "video",
+    "audio",
+    "image",
+    "text"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "conflux-copilot",
+    "google-ai-studio",
+    "google-vertex",
+    "openrouter",
+    "zenlayer"
+   ],
+   "pricing": {
+    "input_price": 5.25,
+    "output_price": 26.25,
+    "cache_read_price": 0.525
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "qwen3.8-max-0902",
+   "show_name": "Qwen3.8 Max 0902",
+   "context_length": 1000000,
+   "max_output": 131072,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "ali"
+   ],
+   "pricing": {
+    "input_price": 12,
+    "output_price": 36,
+    "cache_read_price": 1.5
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "muse-spark-1.3",
+   "show_name": "Muse Spark 1.3",
+   "context_length": 1048576,
+   "max_output": 131072,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "image",
+    "audio",
+    "file",
+    "video",
+    "text"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "meta"
+   ],
+   "pricing": {
+    "input_price": 8.75,
+    "output_price": 29.75,
+    "cache_read_price": 1.05
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "claude-fable-5-1",
+   "show_name": "Claude Fable 5.1",
+   "context_length": 1000000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "image",
+    "text",
+    "file"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "anthropic",
+    "aws_third",
+    "azure",
+    "conflux-cc",
+    "google-vertex"
+   ],
+   "pricing": {
+    "input_price": 70,
+    "output_price": 350,
+    "cache_read_price": 1.75
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "hy4-preview",
+   "show_name": "hy4-preview",
+   "context_length": 1000000,
+   "max_output": 64000,
+   "capabilities": [
+    "tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "taiji"
+   ],
+   "pricing": {
+    "input_price": null,
+    "output_price": null,
+    "cache_read_price": null
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gpt-batch",
+   "show_name": "GPT batch",
+   "context_length": 0,
+   "max_output": 0,
+   "capabilities": [
+    "file_input",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "file"
+   ],
+   "output_modal": [
+    "file"
+   ],
+   "providers": [
+    "openai"
+   ],
+   "pricing": {
+    "input_price": null,
+    "output_price": null,
+    "cache_read_price": null
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "qwen3.8-flash",
+   "show_name": "Qwen3.8 Flash",
+   "context_length": 1000000,
+   "max_output": 131072,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "ali"
+   ],
+   "pricing": {
+    "input_price": 0.8,
+    "output_price": 2.7,
+    "cache_read_price": 0.1
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "glm-5.3-flash",
+   "show_name": "GLM 5.3 Flash",
+   "context_length": 1000000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "file_input",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video",
+    "file"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "zhipu"
+   ],
+   "pricing": {
+    "input_price": 0.8,
+    "output_price": 2.8,
+    "cache_read_price": 0.23
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "glm-5.3",
+   "show_name": "GLM-5.3",
+   "context_length": 1000000,
+   "max_output": 128000,
+   "capabilities": [
+    "tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "zhipu"
+   ],
+   "pricing": {
+    "input_price": 8,
+    "output_price": 28,
+    "cache_read_price": 2
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "dots3-note-prev",
+   "show_name": "Dots3-Note Preview",
+   "context_length": 512000,
+   "max_output": 393215,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "dots"
+   ],
+   "pricing": {
+    "input_price": 0,
+    "output_price": 0,
+    "cache_read_price": null
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "deepseek-v4-pro-0813",
+   "show_name": "DeepSeek V4 Pro 0813",
+   "context_length": 1048576,
+   "max_output": 393216,
+   "capabilities": [
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "ali",
+    "doubao"
+   ],
+   "pricing": {
+    "input_price": 4.5,
+    "output_price": 13.5,
+    "cache_read_price": 0.45
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gemini-3.7-flash",
+   "show_name": "Gemini 3.7 Flash",
+   "context_length": 1048576,
+   "max_output": 65536,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "audio",
+    "video",
+    "file"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "google-vertex",
+    "openrouter",
+    "zenlayer"
+   ],
+   "pricing": {
+    "input_price": 5.25,
+    "output_price": 26.25,
+    "cache_read_price": 0.525
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "deepseek-v4-pro",
+   "show_name": "DeepSeek V4 Pro",
+   "context_length": 1048576,
+   "max_output": 393216,
+   "capabilities": [
+    "tool_calling",
+    "json_mode",
+    "reasoning",
+    "streaming"
+   ],
+   "input_modal": [
+    "text"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "deepseek"
+   ],
+   "pricing": {
+    "input_price": 4.5,
+    "output_price": 13.5,
+    "cache_read_price": 0.15
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "grok-4.6",
+   "show_name": "Grok 4.6",
+   "context_length": 500000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "xai"
+   ],
+   "pricing": {
+    "input_price": 14,
+    "output_price": 42,
+    "cache_read_price": 3.5
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "muse-spark-1.2",
+   "show_name": "Muse Spark 1.2",
+   "context_length": 1048576,
+   "max_output": 131072,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video",
+    "file",
+    "audio"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "meta"
+   ],
+   "pricing": {
+    "input_price": 8.75,
+    "output_price": 29.75,
+    "cache_read_price": 1.05
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "claude-opus-5",
+   "show_name": "Claude Opus 5",
+   "context_length": 1000000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "anthropic",
+    "aws_mantle",
+    "aws_third",
+    "azure",
+    "conflux-cc",
+    "google-vertex"
+   ],
+   "pricing": {
+    "input_price": 35,
+    "output_price": 175,
+    "cache_read_price": 3.5
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "qwen3.8-max",
+   "show_name": "Qwen3.8 Max",
+   "context_length": 1000000,
+   "max_output": 131072,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "ali"
+   ],
+   "pricing": {
+    "input_price": 12,
+    "output_price": 36,
+    "cache_read_price": 1.5
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "deepseek-v4-flash",
+   "show_name": "DeepSeek V4 Flash",
+   "context_length": 1048576,
+   "max_output": 393216,
+   "capabilities": [
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "ali",
+    "deepseek"
+   ],
+   "pricing": {
+    "input_price": 1,
+    "output_price": 4,
+    "cache_read_price": 0.02
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gemini-3.6-flash",
+   "show_name": "Gemini 3.6 Flash",
+   "context_length": 1000000,
+   "max_output": 65536,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "file_input",
+    "tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "video",
+    "audio",
+    "image",
+    "file"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "google-vertex"
+   ],
+   "pricing": {
+    "input_price": 5.25,
+    "output_price": 26.25,
+    "cache_read_price": 0.525
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "kimi-k3",
+   "show_name": "Kimi K3",
+   "context_length": 1000000,
+   "max_output": 1000000,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "ali",
+    "moonshot",
+    "tokenhub"
+   ],
+   "pricing": {
+    "input_price": 20,
+    "output_price": 100,
+    "cache_read_price": 2
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "muse-spark-1.1",
+   "show_name": "Muse Spark 1.1",
+   "context_length": 1048576,
+   "max_output": 131072,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video",
+    "file",
+    "audio"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "meta"
+   ],
+   "pricing": {
+    "input_price": 8.75,
+    "output_price": 29.75,
+    "cache_read_price": 1.05
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gpt-5.6-terra",
+   "show_name": "GPT-5.6 Terra",
+   "context_length": 1050000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "azure"
+   ],
+   "pricing": {
+    "input_price": 14,
+    "output_price": 84,
+    "cache_read_price": 1.4000000000000001
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gpt-5.6-luna",
+   "show_name": "GPT-5.6 Luna",
+   "context_length": 1050000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "image",
+    "text"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "azure",
+    "openai"
+   ],
+   "pricing": {
+    "input_price": 1.4000000000000001,
+    "output_price": 8.4,
+    "cache_read_price": 0.14
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gpt-5.6-sol",
+   "show_name": "GPT-5.6 Sol",
+   "context_length": 1050000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "file"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "azure",
+    "conflux-cc",
+    "openai"
+   ],
+   "pricing": {
+    "input_price": 28,
+    "output_price": 140,
+    "cache_read_price": 2.8000000000000003
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "hy3",
+   "show_name": "HY3",
+   "context_length": 256000,
+   "max_output": 256000,
+   "capabilities": [
+    "tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "taiji"
+   ],
+   "pricing": {
+    "input_price": 0,
+    "output_price": 0,
+    "cache_read_price": 0
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "claude-sonnet-5",
+   "show_name": "Claude Sonnet 5",
+   "context_length": 1000000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "anthropic",
+    "aws_third",
+    "conflux-cc"
+   ],
+   "pricing": {
+    "input_price": 14,
+    "output_price": 70,
+    "cache_read_price": 1.4000000000000001
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "doubao-seed-2-1-pro-260628",
+   "show_name": "Doubao Seed 2.1 Pro 260628",
+   "context_length": 256000,
+   "max_output": 256000,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "doubao"
+   ],
+   "pricing": {
+    "input_price": 6,
+    "output_price": 30,
+    "cache_read_price": 1.2
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "doubao-seed-2-1-turbo-260628",
+   "show_name": "Doubao Seed 2.1 Turbo 260628",
+   "context_length": 256000,
+   "max_output": 256000,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "tool_calling",
+    "json_mode",
+    "reasoning",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "doubao"
+   ],
+   "pricing": {
+    "input_price": 3,
+    "output_price": 15,
+    "cache_read_price": 0.6
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "glm-5.2",
+   "show_name": "GLM-5.2",
+   "context_length": 1000000,
+   "max_output": 128000,
+   "capabilities": [
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "ali",
+    "zhipu"
+   ],
+   "pricing": {
+    "input_price": 8,
+    "output_price": 28,
+    "cache_read_price": 2
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "grok-4.5",
+   "show_name": "Grok 4.5",
+   "context_length": 500000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "xai"
+   ],
+   "pricing": {
+    "input_price": 14,
+    "output_price": 42,
+    "cache_read_price": 2.1
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "claude-fable-5",
+   "show_name": "Claude Fable 5",
+   "context_length": 1000000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "file"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "anthropic",
+    "aws_third",
+    "azure",
+    "conflux-cc"
+   ],
+   "pricing": {
+    "input_price": 70,
+    "output_price": 350,
+    "cache_read_price": 7
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "qwen3.7-plus",
+   "show_name": "Qwen3.7 Plus",
+   "context_length": 1000000,
+   "max_output": 131072,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "ali"
+   ],
+   "pricing": {
+    "input_price": 2,
+    "output_price": 8,
+    "cache_read_price": 0.4
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "claude-opus-4-8",
+   "show_name": "Claude Opus 4.8",
+   "context_length": 1000000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "file"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "anthropic",
+    "aws_mantle",
+    "aws_third",
+    "azure",
+    "conflux-cc",
+    "google-vertex"
+   ],
+   "pricing": {
+    "input_price": 35,
+    "output_price": 175,
+    "cache_read_price": 3.5
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "qwen3.7-max",
+   "show_name": "Qwen3.7 Max",
+   "context_length": 1000000,
+   "max_output": 131072,
+   "capabilities": [
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "ali"
+   ],
+   "pricing": {
+    "input_price": 12,
+    "output_price": 36,
+    "cache_read_price": 2.4
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gemini-3.5-flash",
+   "show_name": "Gemini 3.5 Flash",
+   "context_length": 1048576,
+   "max_output": 65536,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "audio",
+    "video",
+    "file"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "google-vertex",
+    "zenlayer"
+   ],
+   "pricing": {
+    "input_price": 10.5,
+    "output_price": 63,
+    "cache_read_price": 1.05
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "doubao-seed-2-0-mini-260428",
+   "show_name": "Doubao Seed 2.0 Mini 260428",
+   "context_length": 256000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "audio",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "doubao"
+   ],
+   "pricing": {
+    "input_price": 0.2,
+    "output_price": 2,
+    "cache_read_price": 0.04
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "doubao-seed-2-0-lite-260428",
+   "show_name": "Doubao Seed 2.0 Lite 260428",
+   "context_length": 256000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "audio",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "doubao"
+   ],
+   "pricing": {
+    "input_price": 0.6,
+    "output_price": 3.6,
+    "cache_read_price": 0.12
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gpt-5.5",
+   "show_name": "GPT-5.5",
+   "context_length": 1050000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "azure",
+    "openai"
+   ],
+   "pricing": {
+    "input_price": 35,
+    "output_price": 210,
+    "cache_read_price": 3.5
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "kimi-k2.6",
+   "show_name": "Kimi K2.6",
+   "context_length": 262144,
+   "max_output": 32768,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "moonshot"
+   ],
+   "pricing": {
+    "input_price": 6.5,
+    "output_price": 27,
+    "cache_read_price": 1.1
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "claude-opus-4-7",
+   "show_name": "Claude Opus 4.7",
+   "context_length": 1000000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "file"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "aws_third"
+   ],
+   "pricing": {
+    "input_price": 35,
+    "output_price": 175,
+    "cache_read_price": 3.5
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "glm-5.1",
+   "show_name": "GLM-5.1",
+   "context_length": 200000,
+   "max_output": 131072,
+   "capabilities": [
+    "tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "openrouter",
+    "zhipu"
+   ],
+   "pricing": {
+    "input_price": 6,
+    "output_price": 24,
+    "cache_read_price": 1.3
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "qwen3.6-plus",
+   "show_name": "Qwen3.6 Plus",
+   "context_length": 1000000,
+   "max_output": 65536,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "ali"
+   ],
+   "pricing": {
+    "input_price": 2,
+    "output_price": 12,
+    "cache_read_price": 0.2
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gpt-5.4",
+   "show_name": "GPT-5.4",
+   "context_length": 1050000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "azure"
+   ],
+   "pricing": {
+    "input_price": 17.5,
+    "output_price": 105,
+    "cache_read_price": 1.75
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gemini-3.1-pro-preview",
+   "show_name": "Gemini 3.1 Pro Preview",
+   "context_length": 1048576,
+   "max_output": 65536,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "audio",
+    "video",
+    "file"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "google-vertex",
+    "zenlayer"
+   ],
+   "pricing": {
+    "input_price": 14,
+    "output_price": 84,
+    "cache_read_price": 1.4000000000000001
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "claude-sonnet-4.6",
+   "show_name": "Claude Sonnet 4.6",
+   "context_length": 1000000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "file"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "aws_third",
+    "conflux-cc"
+   ],
+   "pricing": {
+    "input_price": 21,
+    "output_price": 105,
+    "cache_read_price": 2.1
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "qwen3.5-plus",
+   "show_name": "Qwen3.5 Plus",
+   "context_length": 1000000,
+   "max_output": 65536,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "ali"
+   ],
+   "pricing": {
+    "input_price": 0.8,
+    "output_price": 4.8,
+    "cache_read_price": 0.08
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "doubao-seed-2-0-pro-260215",
+   "show_name": "Doubao Seed 2.0 Pro 260215",
+   "context_length": 256000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "doubao"
+   ],
+   "pricing": {
+    "input_price": 3.2,
+    "output_price": 16,
+    "cache_read_price": 0.64
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "doubao-seed-2-0-lite-260215",
+   "show_name": "Doubao Seed 2.0 Lite 260215",
+   "context_length": 256000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "video_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "doubao"
+   ],
+   "pricing": {
+    "input_price": 0.6,
+    "output_price": 3.6,
+    "cache_read_price": 0.12
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "claude-opus-4-6-v1",
+   "show_name": "Claude Opus 4.6 V1",
+   "context_length": 1000000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "image",
+    "text"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "aws_third"
+   ],
+   "pricing": {
+    "input_price": 35,
+    "output_price": 175,
+    "cache_read_price": 3.5
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gpt-5.2",
+   "show_name": "GPT-5.2",
+   "context_length": 400000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "azure"
+   ],
+   "pricing": {
+    "input_price": 12.25,
+    "output_price": 98,
+    "cache_read_price": 1.2249999999999999
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "claude-opus-4-5",
+   "show_name": "Claude Opus 4.5",
+   "context_length": 200000,
+   "max_output": 64000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "aws_third"
+   ],
+   "pricing": {
+    "input_price": 35,
+    "output_price": 175,
+    "cache_read_price": 3.5
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gpt-5.1",
+   "show_name": "GPT-5.1",
+   "context_length": 400000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "azure"
+   ],
+   "pricing": {
+    "input_price": 8.75,
+    "output_price": 70,
+    "cache_read_price": 0.875
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gpt-5",
+   "show_name": "GPT-5",
+   "context_length": 400000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "azure"
+   ],
+   "pricing": {
+    "input_price": 8.75,
+    "output_price": 70,
+    "cache_read_price": 0.875
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gpt-5-mini",
+   "show_name": "GPT-5 Mini",
+   "context_length": 400000,
+   "max_output": 128000,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "azure",
+    "openai"
+   ],
+   "pricing": {
+    "input_price": 1.75,
+    "output_price": 14,
+    "cache_read_price": 0.17500000000000002
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gpt-oss-120b",
+   "show_name": "GPT-OSS-120B",
+   "context_length": 131072,
+   "max_output": 131072,
+   "capabilities": [
+    "tool_calling",
+    "json_mode",
+    "reasoning",
+    "streaming"
+   ],
+   "input_modal": [
+    "text"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "azure"
+   ],
+   "pricing": {
+    "input_price": 1.05,
+    "output_price": 4.2,
+    "cache_read_price": null
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gemini-2.5-pro",
+   "show_name": "Gemini 2.5 Pro",
+   "context_length": 1048576,
+   "max_output": 65536,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "audio",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "google-vertex"
+   ],
+   "pricing": {
+    "input_price": 8.75,
+    "output_price": 70,
+    "cache_read_price": 0.875
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gemini-2.5-flash",
+   "show_name": "Gemini 2.5 Flash",
+   "context_length": 1048576,
+   "max_output": 65536,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "file_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "image",
+    "text",
+    "audio",
+    "video",
+    "file"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "google-vertex"
+   ],
+   "pricing": {
+    "input_price": 2.1,
+    "output_price": 17.5,
+    "cache_read_price": 0.21
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gpt-4.1",
+   "show_name": "GPT-4.1",
+   "context_length": 1048576,
+   "max_output": 32768,
+   "capabilities": [
+    "image_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "azure"
+   ],
+   "pricing": {
+    "input_price": 14,
+    "output_price": 56,
+    "cache_read_price": 3.5
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "text-embedding-3-large",
+   "show_name": "text-embedding-3-large",
+   "context_length": 8192,
+   "max_output": 0,
+   "capabilities": [],
+   "input_modal": [
+    "text"
+   ],
+   "output_modal": [
+    "vector"
+   ],
+   "providers": [
+    "azure"
+   ],
+   "pricing": {
+    "input_price": 1.001,
+    "output_price": null,
+    "cache_read_price": null
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "text-embedding-3-small",
+   "show_name": "text-embedding-3-small",
+   "context_length": 8191,
+   "max_output": 0,
+   "capabilities": [
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text"
+   ],
+   "output_modal": [
+    "vector"
+   ],
+   "providers": [
+    "azure"
+   ],
+   "pricing": {
+    "input_price": 0.154,
+    "output_price": null,
+    "cache_read_price": null
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gpt-4o",
+   "show_name": "GPT-4o",
+   "context_length": 128000,
+   "max_output": 16000,
+   "capabilities": [
+    "image_input",
+    "parallel_tool_calling",
+    "json_mode",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "openai"
+   ],
+   "pricing": {
+    "input_price": 9.625,
+    "output_price": 38.5,
+    "cache_read_price": 4.8125
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "doubao-seed-2-1-lite-260915",
+   "show_name": "Doubao Seed 2.1 Lite 260915",
+   "context_length": 1000000,
+   "max_output": 256000,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "tool_calling",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "text",
+    "image",
+    "audio",
+    "video"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "doubao"
+   ],
+   "pricing": {
+    "input_price": 0.8,
+    "output_price": 2.7,
+    "cache_read_price": 0.16
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "gemini-flash-latest",
+   "show_name": "Gemini Flash Latest",
+   "context_length": 1048576,
+   "max_output": 65536,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "file_input",
+    "parallel_tool_calling",
+    "json_mode",
+    "reasoning",
+    "prompt_cache",
+    "streaming"
+   ],
+   "input_modal": [
+    "video",
+    "audio",
+    "file",
+    "image",
+    "text"
+   ],
+   "output_modal": [
+    "text"
+   ],
+   "providers": [
+    "google-ai-studio"
+   ],
+   "pricing": {
+    "input_price": 5.25,
+    "output_price": 26.25,
+    "cache_read_price": 0.525
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  },
+  {
+   "model_id": "wan3.0-video",
+   "show_name": "Wan 3.0 Video",
+   "context_length": 0,
+   "max_output": 0,
+   "capabilities": [
+    "image_input",
+    "audio_input",
+    "video_input",
+    "file_input"
+   ],
+   "input_modal": [
+    "text",
+    "video",
+    "image",
+    "audio",
+    "file"
+   ],
+   "output_modal": [
+    "video"
+   ],
+   "providers": [
+    "ali"
+   ],
+   "pricing": {
+    "input_price": null,
+    "output_price": null,
+    "cache_read_price": null
+   },
+   "rate_limit": {
+    "max_rpm": 0,
+    "max_tpm": 0,
+    "is_unlimited": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,735 @@
+[
+ {
+  "model": "MiniMax-H3",
+  "http": 500,
+  "seconds": 0.8,
+  "headers": {
+   "via": "1.1 Caddy",
+   "x-new-api-version": "v1.0.0-20261126-160718",
+   "x-oneapi-request-id": "202611260812010883540098268d9d6ZTeFGFfw"
+  },
+  "error": {
+   "message": "status_code=400, 模型 MiniMax-H3 的价格尚未由管理员配置，暂时无法使用，请联系站点管理员开启该模型；Model MiniMax-H3 has not been priced by the administrator yet. Please contact the site administrator to enable this model. (request id: 202611260812015279021468268d9d6Vm8QD0RX)",
+   "type": "cdp_api_error",
+   "param": "",
+   "code": "model_price_error"
+  }
+ },
+ {
+  "model": "MiniMax-M3.1-Flash",
+  "http": 200,
+  "seconds": 2.73,
+  "headers": {
+   "server": "nginx/1.31.3",
+   "via": "1.1 Caddy",
+   "x-new-api-version": "v1.0.0-20261126-160718",
+   "x-oneapi-request-id": "202611260812011754746648268d9d64bNxlLM4",
+   "x-request-id": "202611260812013104528468268d9d6ZiuLQXNx"
+  },
+  "returned_model": "MiniMax-M3.1-Flash",
+  "id": "07571cd1ce5b7c0eddf6d3bab6d882d8",
+  "system_fingerprint": null,
+  "extra_fields": [
+   "base_resp",
+   "input_sensitive",
+   "input_sensitive_type",
+   "output_sensitive",
+   "output_sensitive_int",
+   "output_sensitive_type"
+  ],
+  "finish_reason": "stop",
+  "usage": {
+   "total_tokens": 221,
+   "total_characters": 0,
+   "prompt_tokens": 209,
+   "completion_tokens": 12,
+   "completion_tokens_details": {
+    "reasoning_tokens": 10
+   },
+   "prompt_tokens_details": {
+    "cached_tokens": 128
+   }
+  },
+  "content": "pong",
+  "has_reasoning": true
+ },
+ {
+  "model": "deepseek-v4-flash",
+  "http": 200,
+  "seconds": 2.0,
+  "headers": {
+   "server": "nginx/1.31.3",
+   "via": "1.1 Caddy",
+   "x-new-api-version": "v1.0.0-20261126-160718",
+   "x-version": "v0.1.0",
+   "x-envoy-upstream-service-time": "1193",
+   "x-oneapi-request-id": "202611260812010430200698268d9d6DdP8EkT1",
+   "x-request-id": "202611260812011992850798268d9d6kO5eujY0",
+   "x-client-request-id": "unknown-20261126161201-GpkrdsCI"
+  },
+  "returned_model": "deepseek-v4-flash",
+  "id": "02179568072130416daf9d61fcfa3cb5e99a3c6f3936179f24f67",
+  "system_fingerprint": null,
+  "extra_fields": [
+   "service_tier"
+  ],
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 20,
+   "prompt_tokens": 91,
+   "total_tokens": 111,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 17
+   }
+  },
+  "content": "pong",
+  "has_reasoning": true
+ },
+ {
+  "model": "deepseek-v4-flash-0731",
+  "http": 200,
+  "seconds": 1.86,
+  "headers": {
+   "server": "nginx/1.31.3",
+   "via": "1.1 Caddy",
+   "x-new-api-version": "v1.0.0-20261126-160718",
+   "x-envoy-upstream-service-time": "234",
+   "x-oneapi-request-id": "202611260812010719628758268d9d6ngxCrmus",
+   "x-request-id": "183c7b01-6ea0-450e-bf7e-570293873fb9"
+  },
+  "returned_model": "deepseek-v4-flash-0731",
+  "id": "chatcmpl-3f46439a-610e-4fab-93e1-807d89b18c03",
+  "system_fingerprint": null,
+  "extra_fields": [
+   "ec_transfer_params",
+   "kv_transfer_params",
+   "metrics",
+   "prompt_logprobs",
+   "prompt_text",
+   "prompt_token_ids",
+   "service_tier"
+  ],
+  "finish_reason": "length",
+  "usage": {
+   "completion_tokens": 16,
+   "completion_tokens_details": null,
+   "prompt_tokens": 91,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "created_cache_tokens": 0,
+    "multimodal_tokens": null
+   },
+   "total_tokens": 107
+  },
+  "content": "",
+  "has_reasoning": true
+ },
+ {
+  "model": "deepseek-v4-pro",
+  "http": 200,
+  "seconds": 1.59,
+  "headers": {
+   "server": "nginx/1.31.3",
+   "via": "1.1 Caddy",
+   "x-new-api-version": "v1.0.0-20261126-160718",
+   "x-envoy-upstream-service-time": "982",
+   "x-oneapi-request-id": "202611260812010750795158268d9d6zigbWn3E",
+   "x-request-id": "02179568072122036a85968bdbb8a949a5bf709eb7d71bccfd463",
+   "x-client-request-id": "unknown-20261126161201-DMcIghOj"
+  },
+  "returned_model": "deepseek-v4-pro",
+  "id": "02179568072122036a85968bdbb8a949a5bf709eb7d71bccfd463",
+  "system_fingerprint": null,
+  "extra_fields": [
+   "service_tier"
+  ],
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 18,
+   "prompt_tokens": 91,
+   "total_tokens": 109,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 15
+   }
+  },
+  "content": "pong",
+  "has_reasoning": true
+ },
+ {
+  "model": "deepseek-v4-pro-0813",
+  "http": 200,
+  "seconds": 2.08,
+  "headers": {
+   "server": "openresty/1.29.2.3",
+   "via": "1.1 Caddy",
+   "x-new-api-version": "v1.0.0-20261126-160718",
+   "x-oneapi-request-id": "202611260812010890816338268d9d6uZqnN0LS",
+   "x-request-id": "c37c7cca-d927-420b-811d-4787e9b3f9a8"
+  },
+  "returned_model": "deepseek-v4-pro-0813",
+  "id": "chatcmpl-c37c7cca-d927-420b-811d-4787e9b3f9a8",
+  "system_fingerprint": null,
+  "extra_fields": [
+   "service_tier"
+  ],
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 91,
+   "completion_tokens": 24,
+   "total_tokens": 115,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "text_tokens": 0,
+    "image_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 21,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0,
+    "audio_tokens": 0,
+    "text_tokens": 0
+   }
+  },
+  "content": "pong",
+  "has_reasoning": true
+ },
+ {
+  "model": "deepseek-v4.1-flash",
+  "http": 200,
+  "seconds": 1.42,
+  "headers": {
+   "server": "nginx/1.31.3",
+   "via": "1.1 Caddy",
+   "x-new-api-version": "v1.0.0-20261126-160718",
+   "x-envoy-upstream-service-time": "654",
+   "x-oneapi-request-id": "202611260812019451228808268d9d60YVPGq8y",
+   "x-request-id": "0217956807220916525c18cf4d9efd868f038535426f8164f2f1c",
+   "x-client-request-id": "unknown-20261126161202-qCTtWXEh"
+  },
+  "returned_model": "deepseek-v4.1-flash",
+  "id": "0217956807220916525c18cf4d9efd868f038535426f8164f2f1c",
+  "system_fingerprint": null,
+  "extra_fields": [
+   "service_tier"
+  ],
+  "finish_reason": "length",
+  "usage": {
+   "completion_tokens": 16,
+   "prompt_tokens": 38,
+   "total_tokens": 54,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 16
+   }
+  },
+  "content": "",
+  "has_reasoning": true
+ },
+ {
+  "model": "deepseek-v4.1-flash-1017",
+  "http": 200,
+  "seconds": 1.62,
+  "headers": {
+   "server": "nginx/1.31.3",
+   "via": "1.1 Caddy",
+   "x-new-api-version": "v1.0.0-20261126-160718",
+   "x-envoy-upstream-service-time": "729",
+   "x-oneapi-request-id": "202611260812026421296898268d9d6hVoVQeJw",
+   "x-request-id": "0217956807232226525c18cf4d9efd868f038535426f816514593",
+   "x-client-request-id": "unknown-20261126161203-fneedIuL"
+  },
+  "returned_model": "deepseek-v4.1-flash-1017",
+  "id": "0217956807232226525c18cf4d9efd868f038535426f816514593",
+  "system_fingerprint": null,
+  "extra_fields": [
+   "service_tier"
+  ],
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 13,
+   "prompt_tokens": 38,
+   "total_tokens": 51,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 10
+   }
+  },
+  "content": "pong",
+  "has_reasoning": true
+ },
+ {
+  "model": "glm-5.2",
+  "http": 200,
+  "seconds": 3.64,
+  "headers": {
+   "server": "volcalb",
+   "via": "1.1 Caddy",
+   "x-new-api-version": "v0.0.0",
+   "x-envoy-upstream-service-time": "1252",
+   "x-oneapi-request-id": "202611260812048233690088268d9d6znj0llwi",
+   "x-request-id": "935cdc81-f820-9885-9a50-7db008ff1fde"
+  },
+  "returned_model": "glm-5.2",
+  "id": "chatcmpl-935cdc81-f820-9885-9a50-7db008ff1fde",
+  "system_fingerprint": null,
+  "extra_fields": [],
+  "finish_reason": "length",
+  "usage": {
+   "prompt_tokens": 19,
+   "total_tokens": 35,
+   "completion_tokens": 16,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 14
+   }
+  },
+  "content": "pong",
+  "has_reasoning": true
+ },
+ {
+  "model": "glm-5.3",
+  "http": 200,
+  "seconds": 1.83,
+  "headers": {
+   "server": "nginx/1.24.0 (Ubuntu)",
+   "via": "1.1 Caddy",
+   "x-new-api-version": "v0.13.2-dev25",
+   "x-oneapi-request-id": "202611260812031043259978268d9d6NnPZbbdl",
+   "x-request-id": "f2dd9824a9a95b1784a80977fafa25f3"
+  },
+  "returned_model": "glm-5.3",
+  "id": "2b5680ec095a4f41b68e0beeaf3fdae2",
+  "system_fingerprint": null,
+  "extra_fields": [],
+  "finish_reason": "length",
+  "usage": {
+   "prompt_tokens": 19,
+   "total_tokens": 35,
+   "completion_tokens": 16,
+   "prompt_tokens_details": null,
+   "reasoning_tokens": 15
+  },
+  "content": "",
+  "has_reasoning": true
+ },
+ {
+  "model": "glm-5.3-flash",
+  "http": 200,
+  "seconds": 3.38,
+  "headers": {
+   "server": "nginx",
+   "via": "1.1 Caddy",
+   "x-new-api-version": "v1.0.0-20261126-160718",
+   "x-envoy-upstream-service-time": "1351",
+   "x-oneapi-request-id": "202611260812048250428788268d9d6q730vBbg",
+   "x-request-id": "0f3d7547-a5b6-9bb0-ae01-3fde89d93f06"
+  },
+  "returned_model": "glm-5.3-flash",
+  "id": "b9add3b983c94ae09e1c4020656efd6d",
+  "system_fingerprint": null,
+  "extra_fields": [
+   "metadata",
+   "request_id"
+  ],
+  "finish_reason": "length",
+  "usage": {
+   "prompt_tokens": 19,
+   "total_tokens": 35,
+   "completion_tokens": 16,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 16
+   }
+  },
+  "content": "",
+  "has_reasoning": true
+ },
+ {
+  "model": "glm-5.4",
+  "http": 200,
+  "seconds": 3.15,
+  "headers": {
+   "server": "nginx/1.31.3",
+   "via": "1.1 Caddy",
+   "x-new-api-version": "v1.0.0-20261126-160718",
+   "x-oneapi-request-id": "202611260812036247625118268d9d6BS1UiNoZ",
+   "x-request-id": "613da150-cc2e-476a-9798-a830c9c23d44",
+   "x-client-request-id": "b537b49c-72d9-4adf-82fc-21aa61be27ad"
+  },
+  "returned_model": "moderate/glm-5.4",
+  "id": "20261126161204b1f70488368943d1",
+  "system_fingerprint": null,
+  "extra_fields": [
+   "request_id"
+  ],
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 3,
+   "completion_tokens_details": {
+    "reasoning_tokens": 2
+   },
+   "prompt_tokens": 19,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "total_tokens": 22
+  },
+  "content": "pong",
+  "has_reasoning": false
+ },
+ {
+  "model": "kimi-k2.7-code",
+  "http": 200,
+  "seconds": 2.61,
+  "headers": {
+   "server": "nginx/1.31.3",
+   "via": "1.1 Caddy",
+   "x-new-api-version": "v1.0.0-rc.15",
+   "x-envoy-upstream-service-time": "1025",
+   "x-oneapi-request-id": "202611260812037890003248268d9d63F7JrJvn",
+   "x-request-id": "021795680725136b71a54db2718758900f1b5b7cc45ea65efa338",
+   "x-client-request-id": "unknown-20261126161205-zzHjAHNf"
+  },
+  "returned_model": "kimi-k2.7-code",
+  "id": "021795680725136b71a54db2718758900f1b5b7cc45ea65efa338",
+  "system_fingerprint": null,
+  "extra_fields": [
+   "service_tier"
+  ],
+  "finish_reason": "length",
+  "usage": {
+   "completion_tokens": 16,
+   "prompt_tokens": 92,
+   "total_tokens": 108,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 13
+   }
+  },
+  "content": "",
+  "has_reasoning": true
+ },
+ {
+  "model": "kimi-k3",
+  "http": 200,
+  "seconds": 2.59,
+  "headers": {
+   "server": "nginx/1.31.3",
+   "via": "1.1 Caddy, 1.1 Caddy",
+   "x-new-api-version": "v1.0.0-20261126-160718",
+   "x-oneapi-request-id": "202611260812042700646838268d9d6F7bqA0b6",
+   "x-request-id": "14b40365-a18c-4b8b-bb98-31cb635a6ce5"
+  },
+  "returned_model": "kimi-k3",
+  "id": "14b40365-a18c-4b8b-bb98-31cb635a6ce5",
+  "system_fingerprint": null,
+  "extra_fields": [],
+  "finish_reason": "length",
+  "usage": {
+   "prompt_tokens": 92,
+   "completion_tokens": 16,
+   "total_tokens": 108,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_creation_input_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 13
+   },
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   }
+  },
+  "content": "",
+  "has_reasoning": true
+ },
+ {
+  "model": "kimi-k3.1-pro",
+  "http": 200,
+  "seconds": 2.99,
+  "headers": {
+   "server": "nginx/1.31.3",
+   "via": "1.1 Caddy, 1.1 Caddy",
+   "x-new-api-version": "v1.0.0-rc.47+lmwlai.20261125.3-cache-snapshot",
+   "x-oneapi-request-id": "202611260812048934117428268d9d6ctPTX2S1",
+   "x-request-id": "28300564-c061-44dd-81a3-ec62595c80ed"
+  },
+  "returned_model": "kimi-k3.1-pro",
+  "id": "28300564-c061-44dd-81a3-ec62595c80ed",
+  "system_fingerprint": null,
+  "extra_fields": [],
+  "finish_reason": "length",
+  "usage": {
+   "prompt_tokens": 92,
+   "completion_tokens": 16,
+   "total_tokens": 108,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_creation_input_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 13
+   }
+  },
+  "content": "",
+  "has_reasoning": true
+ },
+ {
+  "model": "kimi-k3.1-pro-highspeed",
+  "http": 200,
+  "seconds": 1.79,
+  "headers": {
+   "server": "volcalb",
+   "via": "1.1 Caddy",
+   "x-new-api-version": "2.1.5",
+   "x-oneapi-request-id": "202611260812064440379018268d9d6cuxJ6Nyh",
+   "x-request-id": "b406b10a-0fb3-42f3-ab88-c3a4aeedf902"
+  },
+  "returned_model": "us.moonshotai.kimi-k3.1",
+  "id": "chatcmpl-yzhig7mjzusjasqckyxcq43crwxd4tjzo73n5wlxwvdocg6yx6yq",
+  "system_fingerprint": null,
+  "extra_fields": [
+   "service_tier"
+  ],
+  "finish_reason": "length",
+  "usage": {
+   "completion_tokens": 16,
+   "completion_tokens_details": {
+    "accepted_prediction_tokens": 0,
+    "audio_tokens": 0,
+    "reasoning_tokens": 12,
+    "rejected_prediction_tokens": 0
+   },
+   "prompt_tokens": 92,
+   "prompt_tokens_details": {
+    "audio_tokens": 0,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "total_tokens": 108
+  },
+  "content": "",
+  "has_reasoning": true
+ },
+ {
+  "model": "minimax-m3",
+  "http": 200,
+  "seconds": 1.9,
+  "headers": {
+   "server": "nginx/1.31.3",
+   "via": "1.1 Caddy",
+   "x-new-api-version": "v1.0.0-20261126-160718",
+   "x-oneapi-request-id": "202611260812065204181128268d9d6MXrphxAD",
+   "x-request-id": "202611260812066634158908268d9d6yKHeClHY"
+  },
+  "returned_model": "minimax-m3",
+  "id": "07571cd6be78da1631943c8abfbdf374",
+  "system_fingerprint": null,
+  "extra_fields": [
+   "base_resp",
+   "input_sensitive",
+   "input_sensitive_type",
+   "output_sensitive",
+   "output_sensitive_int",
+   "output_sensitive_type",
+   "service_tier"
+  ],
+  "finish_reason": "stop",
+  "usage": {
+   "total_tokens": 217,
+   "total_characters": 0,
+   "prompt_tokens": 205,
+   "completion_tokens": 12,
+   "completion_tokens_details": {
+    "reasoning_tokens": 8
+   },
+   "prompt_tokens_details": {
+    "cached_tokens": 193
+   }
+  },
+  "content": "<think>We need answer exactly single word pong.</think>\n\npong",
+  "has_reasoning": false
+ },
+ {
+  "model": "qwen3.7-max",
+  "http": 200,
+  "seconds": 3.8,
+  "headers": {
+   "server": "istio-envoy",
+   "via": "1.1 Caddy",
+   "x-new-api-version": "v1.0.0-20261126-160718",
+   "x-envoy-upstream-service-time": "2740",
+   "x-oneapi-request-id": "202611260812065635149328268d9d6P8dpeV9z",
+   "x-request-id": "4eff29d3-c0a6-9875-a7b4-c9b333844ac7"
+  },
+  "returned_model": "qwen3.7-max",
+  "id": "chatcmpl-a57988b8-a228-9dbf-89bb-069090d320e5",
+  "system_fingerprint": null,
+  "extra_fields": [],
+  "finish_reason": "stop",
+  "usage": {
+   "completion_tokens": 110,
+   "completion_tokens_details": {
+    "reasoning_tokens": 106
+   },
+   "prompt_tokens": 17,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "total_tokens": 127
+  },
+  "content": "pong",
+  "has_reasoning": true
+ },
+ {
+  "model": "qwen3.7-plus",
+  "http": 200,
+  "seconds": 5.08,
+  "headers": {
+   "server": "istio-envoy",
+   "via": "1.1 Caddy",
+   "x-new-api-version": "v1.0.0-20261126-160718",
+   "x-envoy-upstream-service-time": "4443",
+   "x-oneapi-request-id": "202611260812066734763368268d9d6f1Ouq4d6",
+   "x-request-id": "c9de2c44-5d88-9e77-8429-fdcf192cad2d"
+  },
+  "returned_model": "qwen3.7-plus",
+  "id": "chatcmpl-94c055b2-eacf-917e-84cb-e8b75ba9c71d",
+  "system_fingerprint": null,
+  "extra_fields": [],
+  "finish_reason": "stop",
+  "usage": {
+   "total_tokens": 245,
+   "completion_tokens": 228,
+   "prompt_tokens": 17,
+   "completion_tokens_details": {
+    "reasoning_tokens": 225,
+    "text_tokens": 228
+   },
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "text_tokens": 17
+   }
+  },
+  "content": "pong",
+  "has_reasoning": true
+ },
+ {
+  "model": "qwen3.8-flash",
+  "http": 200,
+  "seconds": 1.25,
+  "headers": {
+   "server": "nginx/1.31.3",
+   "via": "1.1 Caddy",
+   "x-new-api-version": "v1.0.0-20261126-160718",
+   "x-envoy-upstream-service-time": "838",
+   "x-oneapi-request-id": "202611260812068382017108268d9d6CuyqfpCM",
+   "x-request-id": "221d00a6-80e9-4cb2-b81c-7dc069f7a512"
+  },
+  "returned_model": "qwen3.8-flash",
+  "id": "chatcmpl-412207d6-705a-9c78-8f1b-ab2e259c3f53",
+  "system_fingerprint": null,
+  "extra_fields": [],
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 68,
+   "total_tokens": 98,
+   "completion_tokens": 30,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "text_tokens": 68
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 26,
+    "text_tokens": 30
+   }
+  },
+  "content": "pong",
+  "has_reasoning": true
+ },
+ {
+  "model": "qwen3.8-max",
+  "http": 200,
+  "seconds": 2.23,
+  "headers": {
+   "server": "nginx/1.31.3",
+   "via": "1.1 Caddy",
+   "x-new-api-version": "v1.0.0-rc.30-xapex+b7113f351",
+   "x-oneapi-request-id": "202611260812078895375398268d9d6gnCOMjNW",
+   "x-request-id": "a418bc63-98f6-4b68-991c-3d36979cce45"
+  },
+  "returned_model": "qwen3.8-max",
+  "id": "chatcmpl-671e54e1-6ba0-92b4-9236-47ff6a5854d7",
+  "system_fingerprint": null,
+  "extra_fields": [],
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 68,
+   "total_tokens": 98,
+   "completion_tokens": 30,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "text_tokens": 68
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 26,
+    "text_tokens": 30
+   }
+  },
+  "content": "pong",
+  "has_reasoning": true
+ },
+ {
+  "model": "qwen4-max",
+  "http": 200,
+  "seconds": 1.74,
+  "headers": {
+   "server": "nginx/1.31.3",
+   "via": "1.1 Caddy",
+   "x-new-api-version": "v1.0.0-20261126-160718",
+   "x-envoy-upstream-service-time": "1349",
+   "x-oneapi-request-id": "202611260812081056077698268d9d6qoBUnVWg",
+   "x-request-id": "697037a4-2478-4ff8-84cd-0181471386c5"
+  },
+  "returned_model": "qwen4-max",
+  "id": "chatcmpl-10222214-80b7-94f0-b3fd-7b679572021b",
+  "system_fingerprint": null,
+  "extra_fields": [],
+  "finish_reason": "stop",
+  "usage": {
+   "prompt_tokens": 29,
+   "total_tokens": 44,
+   "completion_tokens": 15,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "text_tokens": 29
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 12
+   }
+  },
+  "content": "pong",
+  "has_reasoning": true
+ }
+]

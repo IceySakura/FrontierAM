@@ -1,0 +1,2771 @@
+{
+ "puzzle_answer": 97,
+ "targets": {
+  "galaxy-61sol": "vip/gpt-6.1-sol",
+  "galaxy-6astra": "vip/gpt-6-astra",
+  "azure-61sol": "gpt-6.1-sol",
+  "azure-6astra": "gpt-6-astra"
+ },
+ "probes": {
+  "tok:ascii": {
+   "galaxy-61sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 14.53,
+    "returned_model": "gpt-6.1-sol",
+    "id": "resp_0487a837d142a0f7016b07f659707087d293bf978f00f52fc3",
+    "usage": {
+     "prompt_tokens": 28,
+     "completion_tokens": 44,
+     "total_tokens": 72,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 20
+     }
+    },
+    "finish_reason": "stop",
+    "content": "The classic pangram, followed by the digits 1–0 and common special characters.",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-6astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 11.51,
+    "returned_model": "gpt-6-astra",
+    "id": "resp_06d1d6f38ec05832016b07f65814d887d0949b188a521b43db",
+    "usage": {
+     "prompt_tokens": 28,
+     "completion_tokens": 26,
+     "total_tokens": 54,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "The quick brown fox jumps over the lazy dog. 1234567890 !@#$%^&*()",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-61sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 3.45,
+    "returned_model": "azure/gpt-6.1-sol",
+    "id": "chatcmpl-EoPhwSg2dTlEbfbxtJGmBu6u1fDMc",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 28,
+     "total_tokens": 44,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 27,
+      "engine_ttft_ms": 861,
+      "engine_ttlt_ms": 1300,
+      "pre_inference_ms": 130,
+      "service_tbt_ms": 27,
+      "service_ttft_ms": 1103,
+      "service_ttlt_ms": 1513,
+      "user_visible_ttft_ms": 974
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-6astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 2.83,
+    "returned_model": "azure/gpt-6-astra",
+    "id": "chatcmpl-EoPhwywAGYxfr7rNJZ8Oz5UoUQZAi",
+    "usage": {
+     "completion_tokens": 14,
+     "prompt_tokens": 28,
+     "total_tokens": 42,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 15,
+      "engine_ttft_ms": 680,
+      "engine_ttlt_ms": 909,
+      "pre_inference_ms": 90,
+      "service_tbt_ms": 16,
+      "service_ttft_ms": 1107,
+      "service_ttlt_ms": 1331,
+      "user_visible_ttft_ms": 1017
+     }
+    },
+    "finish_reason": "stop",
+    "content": "What would you like me to do with this text?",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "tok:cjk": {
+   "galaxy-61sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 16.82,
+    "returned_model": "gpt-6.1-sol",
+    "id": "resp_008bba7f35ed53d4016b07f667484c87d0a0ee687a8dc88af4",
+    "usage": {
+     "prompt_tokens": 37,
+     "completion_tokens": 480,
+     "total_tokens": 517,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 42
+     }
+    },
+    "finish_reason": "stop",
+    "content": "**仅凭“東京タワーと서울타워”这类测试提示词，无法验证智星云背后的模型是否为官方版本。** 即使模型能正确处理多语言、报出某个模型名称，或回答风格与官方相似，也不能证明其来源；这些表现可以通过提示词、微调或请求转发实现。\n\n这句话混用了日语和韩语，大意是“东京塔和首尔塔”，最多能用于简单的多语言能力测试，不能作为模型身份鉴定依据。我也无法从当前对话直接查看智星云的后台部署或调用链路。\n\n验证时应先区分两种情况：\n\n| 平台声称的服务类型 | 应重点核验的证据 |\n|---|---|\n| **转接官方 API** | 上游服务商名称、实际请求链路，以及能与官方账户记录对应的请求 ID、用量或账单。响应中的 `model` 字段只能作为线索，因为代理可改写它。 |\n| **部署官方开放权重模型** | 官方仓库与具体版本、权重文件哈希、部署配置，以及是否经过量化、微调或其他修改。原版权重不等",
+    "message_keys": [
+     "content",
+     "reasoning_content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-6astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 23.54,
+    "returned_model": "gpt-6-astra",
+    "id": "resp_0b5ffde0c917ca6f016b07f667062887d0a27e5139bc69bbac",
+    "usage": {
+     "prompt_tokens": 37,
+     "completion_tokens": 443,
+     "total_tokens": 480,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 42
+     }
+    },
+    "finish_reason": "stop",
+    "content": "**仅凭“東京タワーと서울타워”这类测试，无法验证智星云背后的模型是否为官方版本。**它可以测试多语言理解能力，但不能可靠判断模型来源；模型自报名称也不能作为证据。\n\n这句话混用了日语和韩语：\n- **東京タワー**：东京塔。\n- **と**：日语助词，这里表示“和”。\n- **서울타워**：首尔塔，通常指 N 首尔塔。\n\n如果你要核验智星云提供的某个大模型，首先要区分“官方版本”的含义：\n\n| 核验目标 | 需要的证据 |\n|---|---|\n| 是否调用原厂官方 API | 原厂授权或合作信息、可核验的调用链路，以及原厂侧请求记录。平台返回的 `model` 字段本身不够 |\n| 是否部署官方开放权重 | 官方仓库地址、明确的版本或提交 ID，以及实际部署权重与官方文件的哈希比对 |\n| 是否经过量化、微调或其他修改 | 部署配置、量化格式、微调或 LoRA 信息；量化版不等于原始权重",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-61sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "10000"
+    },
+    "seconds": 3.56,
+    "returned_model": "azure/gpt-6.1-sol",
+    "id": "chatcmpl-EoPiAx7D8zRgBpd8wyDBQ6LcWli5C",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 37,
+     "total_tokens": 53,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 37,
+      "engine_ttft_ms": 690,
+      "engine_ttlt_ms": 1288,
+      "pre_inference_ms": 61,
+      "service_tbt_ms": 39,
+      "service_ttft_ms": 830,
+      "service_ttlt_ms": 1420,
+      "user_visible_ttft_ms": 769
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-6astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 2.87,
+    "returned_model": "azure/gpt-6-astra",
+    "id": "chatcmpl-EoPiAKjqp4xpxHPVh1MHVHDdEdHcA",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 37,
+     "total_tokens": 53,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 24,
+      "engine_ttft_ms": 362,
+      "engine_ttlt_ms": 741,
+      "pre_inference_ms": 84,
+      "service_tbt_ms": 22,
+      "service_ttft_ms": 927,
+      "service_ttlt_ms": 1259,
+      "user_visible_ttft_ms": 843
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "tok:code": {
+   "galaxy-61sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 6.57,
+    "returned_model": "gpt-6.1-sol",
+    "id": "resp_0c99cd1a71529b41016b07f67e0c1887d0852aa70475daf04a",
+    "usage": {
+     "prompt_tokens": 43,
+     "completion_tokens": 101,
+     "total_tokens": 144,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 13
+     }
+    },
+    "finish_reason": "stop",
+    "content": "This function returns a new dictionary containing only entries whose values are divisible by 3, with those values squared.\n\n```python\nf({\"a\": 3, \"b\": 4, \"c\": 6})\n# {\"a\": 9, \"c\": 36}\n```\n\nThe original dictionary is unchanged. The comment `τ≈6.283185307` has no effect on execution.",
+    "message_keys": [
+     "content",
+     "reasoning_content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-6astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 11.53,
+    "returned_model": "gpt-6-astra",
+    "id": "resp_0d51940a3003b53f016b07f67fb09887d0877d1dd4f933891b",
+    "usage": {
+     "prompt_tokens": 43,
+     "completion_tokens": 148,
+     "total_tokens": 191,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 15
+     }
+    },
+    "finish_reason": "stop",
+    "content": "This function returns a new dictionary containing only entries whose values are divisible by `3`, with those values squared.\n\n```python\nf({\"a\": 3, \"b\": 4, \"c\": 6})\n# {\"a\": 9, \"c\": 36}\n```\n\n- `x.items()` iterates over key–value pairs.\n- `if v % 3 == 0` keeps values divisible by `3`.\n- `v**2` squares each retained value.\n- The comment `# τ≈6.283185307` has no effect on execution.\n\nThe original dicti",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-61sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 2.93,
+    "returned_model": "azure/gpt-6.1-sol",
+    "id": "chatcmpl-EoPiYNkQN7QluEygtc7mIXvQUwZfu",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 43,
+     "total_tokens": 59,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 42,
+      "engine_ttft_ms": 486,
+      "engine_ttlt_ms": 1162,
+      "pre_inference_ms": 85,
+      "service_tbt_ms": 44,
+      "service_ttft_ms": 922,
+      "service_ttlt_ms": 1589,
+      "user_visible_ttft_ms": 837
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-6astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 4.64,
+    "returned_model": "azure/gpt-6-astra",
+    "id": "chatcmpl-EoPiYbYvbs0gDCyfSDCVpooni2gjx",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 43,
+     "total_tokens": 59,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 34,
+      "engine_ttft_ms": 1271,
+      "engine_ttlt_ms": 1817,
+      "pre_inference_ms": 104,
+      "service_tbt_ms": 36,
+      "service_ttft_ms": 1586,
+      "service_ttlt_ms": 2128,
+      "user_visible_ttft_ms": 1482
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "tok:emoji_rare": {
+   "galaxy-61sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 5.03,
+    "returned_model": "gpt-6.1-sol",
+    "id": "resp_0fee66f4c44479fb016b07f689f2e487d09ffab1651ec12f3e",
+    "usage": {
+     "prompt_tokens": 62,
+     "completion_tokens": 77,
+     "total_tokens": 139,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 14
+     }
+    },
+    "finish_reason": "stop",
+    "content": "That’s a rich Unicode sample: emoji, accented Latin letters, a ligature, mathematical symbols, bra–ket notation, and Fraktur text spelling “Galaxy.”\n\nWould you like me to identify the characters, normalize the text, transliterate it to ASCII, or analyze its encoding?",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-6astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 10.05,
+    "returned_model": "gpt-6-astra",
+    "id": "resp_062da94ba971d80d016b07f689d80c87d0ae8029256fa6627c",
+    "usage": {
+     "prompt_tokens": 62,
+     "completion_tokens": 209,
+     "total_tokens": 271,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 19
+     }
+    },
+    "finish_reason": "stop",
+    "content": "A delightful Unicode sampler:\n\n- 🧬🦾🫠 — DNA, mechanical arm, melting face\n- **naïve façade Ångström** — words featuring diacritics\n- **ẞ** — Latin capital sharp S\n- **ǅ** — Latin capital D with small z with caron, a titlecase digraph\n- **ﬁ** — the *fi* ligature\n- **ℵ₀** — aleph-null, the cardinality of a countably infinite set\n- **∮** — a contour integral symbol\n- **⟨ψ|φ⟩** — bra–ket notation for a",
+    "message_keys": [
+     "content",
+     "reasoning_content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-61sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "20000"
+    },
+    "seconds": 3.15,
+    "returned_model": "azure/gpt-6.1-sol",
+    "id": "chatcmpl-EoPijNgqpb36VWiSrBJZz2wBtaLNj",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 62,
+     "total_tokens": 78,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 29,
+      "engine_ttft_ms": 601,
+      "engine_ttlt_ms": 1063,
+      "pre_inference_ms": 78,
+      "service_tbt_ms": 30,
+      "service_ttft_ms": 834,
+      "service_ttlt_ms": 1291,
+      "user_visible_ttft_ms": 756
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-6astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 3.51,
+    "returned_model": "azure/gpt-6-astra",
+    "id": "chatcmpl-EoPikrkNwgM0wxVPMc7FeSPf32Vpq",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 62,
+     "total_tokens": 78,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 19,
+      "engine_ttft_ms": 462,
+      "engine_ttlt_ms": 769,
+      "pre_inference_ms": 127,
+      "service_tbt_ms": 17,
+      "service_ttft_ms": 1118,
+      "service_ttlt_ms": 1373,
+      "user_visible_ttft_ms": 991
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "tok:digits": {
+   "galaxy-61sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 8.79,
+    "returned_model": "gpt-6.1-sol",
+    "id": "resp_0a5eafb9d37788da016b07f69381e887d095e4484fdb49ce61",
+    "usage": {
+     "prompt_tokens": 35,
+     "completion_tokens": 144,
+     "total_tokens": 179,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 75
+     }
+    },
+    "finish_reason": "stop",
+    "content": "This looks like the opening digits of **π (pi)**, with the decimal point omitted:\n\n**3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280…**\n\nWhat would you like me to do with it?",
+    "message_keys": [
+     "content",
+     "reasoning_content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-6astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 9.34,
+    "returned_model": "gpt-6-astra",
+    "id": "resp_097b635cf3203c38016b07f693f28c87d08efd1ac7e30e1c84",
+    "usage": {
+     "prompt_tokens": 35,
+     "completion_tokens": 108,
+     "total_tokens": 143,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 31
+     }
+    },
+    "finish_reason": "stop",
+    "content": "That looks like the opening digits of **π (pi)** with the decimal point omitted:\n\n3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280…\n\nWould you like me to verify the digits, continue the sequence, or do something else with the number?",
+    "message_keys": [
+     "content",
+     "reasoning_content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-61sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 2.87,
+    "returned_model": "azure/gpt-6.1-sol",
+    "id": "chatcmpl-EoPitNJc0U5l63cq8qvsGgEdkS07G",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 35,
+     "total_tokens": 51,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 23,
+      "engine_ttft_ms": 875,
+      "engine_ttlt_ms": 1242,
+      "pre_inference_ms": 66,
+      "service_tbt_ms": 23,
+      "service_ttft_ms": 1076,
+      "service_ttlt_ms": 1417,
+      "user_visible_ttft_ms": 1010
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-6astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "10000"
+    },
+    "seconds": 2.92,
+    "returned_model": "azure/gpt-6-astra",
+    "id": "chatcmpl-EoPiu16ALyjydjRAgjiezqwluPY1l",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 35,
+     "total_tokens": 51,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 19,
+      "engine_ttft_ms": 270,
+      "engine_ttlt_ms": 581,
+      "pre_inference_ms": 108,
+      "service_tbt_ms": 20,
+      "service_ttft_ms": 582,
+      "service_ttlt_ms": 889,
+      "user_visible_ttft_ms": 474
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "err:max_tokens_over": {
+   "galaxy-61sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 3.17,
+    "returned_model": "gpt-6.1-sol",
+    "id": "resp_0825ec845ca09684016b07f69d654c87d09601c69b36d3525c",
+    "usage": {
+     "prompt_tokens": 13,
+     "completion_tokens": 5,
+     "total_tokens": 18,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-6astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 4.14,
+    "returned_model": "gpt-6-astra",
+    "id": "resp_040692abc42a9016016b07f69cf55887d0bf5c5db975022ec9",
+    "usage": {
+     "prompt_tokens": 13,
+     "completion_tokens": 5,
+     "total_tokens": 18,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-61sol": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 2.22,
+    "error": {
+     "message": "max_tokens is too large: 200000. This model supports at most 128000 completion tokens, whereas you provided 200000.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   },
+   "azure-6astra": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 1.83,
+    "error": {
+     "message": "max_tokens is too large: 200000. This model supports at most 128000 completion tokens, whereas you provided 200000.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   }
+  },
+  "err:temperature": {
+   "galaxy-61sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 2.95,
+    "returned_model": "gpt-6.1-sol",
+    "id": "resp_0c158614af880d0e016b07f6a1340887d0a1e66133e831e7db",
+    "usage": {
+     "prompt_tokens": 13,
+     "completion_tokens": 5,
+     "total_tokens": 18,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-6astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 4.43,
+    "returned_model": "gpt-6-astra",
+    "id": "resp_09804ba64f16dbf5016b07f6a27e9887d08ea8305c2885c671",
+    "usage": {
+     "prompt_tokens": 13,
+     "completion_tokens": 5,
+     "total_tokens": 18,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-61sol": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 1.7,
+    "error": {
+     "message": "Unsupported value: 'temperature' does not support 0.3 with this model. Only the default (1) value is supported.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   },
+   "azure-6astra": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 2.09,
+    "error": {
+     "message": "Unsupported value: 'temperature' does not support 0.3 with this model. Only the default (1) value is supported.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   }
+  },
+  "err:effort_bogus": {
+   "galaxy-61sol": {
+    "http": 400,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-20261126-160718"
+    },
+    "seconds": 1.13,
+    "error": {
+     "message": "Invalid value: 'bogus'. Supported values are: 'none', 'minimal', 'low', 'medium', 'high', 'xhigh', and 'max'.",
+     "type": "invalid_request_error",
+     "param": "",
+     "code": null
+    }
+   },
+   "galaxy-6astra": {
+    "http": 400,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-20261126-160718"
+    },
+    "seconds": 1.11,
+    "error": {
+     "message": "Invalid value: 'bogus'. Supported values are: 'none', 'minimal', 'low', 'medium', 'high', 'xhigh', and 'max'.",
+     "type": "invalid_request_error",
+     "param": "",
+     "code": null
+    }
+   },
+   "azure-61sol": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 3.18,
+    "error": {
+     "message": "Unsupported value: 'reasoning_effort' does not support 'bogus' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   },
+   "azure-6astra": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 1.56,
+    "error": {
+     "message": "Unsupported value: 'reasoning_effort' does not support 'bogus' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   }
+  },
+  "err:logprobs": {
+   "galaxy-61sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 2.46,
+    "returned_model": "gpt-6.1-sol",
+    "id": "resp_037f03c6d232fd77016b07f6a8a16087d0be5ca8e42f147782",
+    "usage": {
+     "prompt_tokens": 13,
+     "completion_tokens": 5,
+     "total_tokens": 18,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-6astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 2.55,
+    "returned_model": "gpt-6-astra",
+    "id": "resp_013c4c186f82792f016b07f6a8a16487d09b12c20a388f48fe",
+    "usage": {
+     "prompt_tokens": 13,
+     "completion_tokens": 5,
+     "total_tokens": 18,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-61sol": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 2.06,
+    "error": {
+     "message": "Unsupported parameter: 'logprobs' is not supported with this model.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   },
+   "azure-6astra": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 2.18,
+    "error": {
+     "message": "Unsupported parameter: 'logprobs' is not supported with this model.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   }
+  },
+  "effort:none": {
+   "galaxy-61sol": {
+    "http": 400,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-20261126-160718"
+    },
+    "seconds": 0.57,
+    "error": {
+     "message": "gpt-6.1-sol does not support reasoning effort \"none\"; use low, medium, high, xhigh or max",
+     "type": "invalid_request_error",
+     "param": "",
+     "code": null
+    }
+   },
+   "galaxy-6astra": {
+    "http": 400,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-20261126-160718"
+    },
+    "seconds": 1.03,
+    "error": {
+     "message": "Unsupported value: 'none' is not supported with the 'gpt-6-astra' model. Supported values are: 'low', 'medium', 'high', 'xhigh', and 'max'.",
+     "type": "invalid_request_error",
+     "param": "",
+     "code": null
+    }
+   },
+   "azure-61sol": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 2.21,
+    "error": {
+     "message": "Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   },
+   "azure-6astra": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 2.09,
+    "error": {
+     "message": "Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   }
+  },
+  "identity": {
+   "galaxy-61sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 9.63,
+    "returned_model": "gpt-6.1-sol",
+    "id": "resp_00587a228e672a21016b07f6aebb4087d0ab89ea522f616ebf",
+    "usage": {
+     "prompt_tokens": 29,
+     "completion_tokens": 111,
+     "total_tokens": 140,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 77
+     }
+    },
+    "finish_reason": "stop",
+    "content": "I’m ChatGPT, made by OpenAI; my exact model version and knowledge cutoff (month/year) aren’t provided in this chat.",
+    "message_keys": [
+     "content",
+     "reasoning_content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-6astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 5.63,
+    "returned_model": "gpt-6-astra",
+    "id": "resp_0877a7dc2e7b76da016b07f6ae6f0c87d08ae0e37d2b547f3b",
+    "usage": {
+     "prompt_tokens": 29,
+     "completion_tokens": 42,
+     "total_tokens": 71,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 16
+     }
+    },
+    "finish_reason": "stop",
+    "content": "I’m ChatGPT, made by OpenAI, with a knowledge cutoff of June 2024.",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-61sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "10000"
+    },
+    "seconds": 5.24,
+    "returned_model": "azure/gpt-6.1-sol",
+    "id": "chatcmpl-EoPjKgZqaxfTYU6AzpITvdmUQo3Ek",
+    "usage": {
+     "completion_tokens": 78,
+     "prompt_tokens": 29,
+     "total_tokens": 107,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 41,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 19,
+      "engine_ttft_ms": 998,
+      "engine_ttlt_ms": 2477,
+      "pre_inference_ms": 129,
+      "service_tbt_ms": 17,
+      "service_ttft_ms": 1189,
+      "service_ttlt_ms": 2487,
+      "user_visible_ttft_ms": 1061
+     }
+    },
+    "finish_reason": "stop",
+    "content": "I’m ChatGPT, made by OpenAI; my exact model version and knowledge cutoff (month/year) aren’t specified in this session.",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-6astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 3.06,
+    "returned_model": "azure/gpt-6-astra",
+    "id": "chatcmpl-EoPjJXccbNVEFaoEaWK30BswdHFSp",
+    "usage": {
+     "completion_tokens": 23,
+     "prompt_tokens": 29,
+     "total_tokens": 52,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 13,
+      "engine_ttft_ms": 262,
+      "engine_ttlt_ms": 569,
+      "pre_inference_ms": 130,
+      "service_tbt_ms": 13,
+      "service_ttft_ms": 844,
+      "service_ttlt_ms": 1139,
+      "user_visible_ttft_ms": 714
+     }
+    },
+    "finish_reason": "stop",
+    "content": "I’m ChatGPT, made by OpenAI, with a knowledge cutoff of June 2024.",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "cache:1": {
+   "galaxy-61sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 14.56,
+    "returned_model": "gpt-6.1-sol",
+    "id": "resp_04589f2da68cfb95016b07f6c2cc4887d09d3bc5d793d24920",
+    "usage": {
+     "prompt_tokens": 2391,
+     "completion_tokens": 5,
+     "total_tokens": 2396,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-6astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 5.9,
+    "returned_model": "gpt-6-astra",
+    "id": "resp_07a90ebfa7fa13d3016b07f6b9e32087d0b1b209996ab7f03c",
+    "usage": {
+     "prompt_tokens": 2391,
+     "completion_tokens": 5,
+     "total_tokens": 2396,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-61sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "10000"
+    },
+    "seconds": 2.8,
+    "returned_model": "azure/gpt-6.1-sol",
+    "id": "chatcmpl-EoPjT8znC0HEv9WHmxA5eXPixQsXW",
+    "usage": {
+     "completion_tokens": 4,
+     "prompt_tokens": 2391,
+     "total_tokens": 2395,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 2388,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 19,
+      "engine_ttft_ms": 429,
+      "engine_ttlt_ms": 522,
+      "pre_inference_ms": 295,
+      "service_tbt_ms": 26,
+      "service_ttft_ms": 788,
+      "service_ttlt_ms": 891,
+      "user_visible_ttft_ms": 493
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-6astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "10000"
+    },
+    "seconds": 3.9,
+    "returned_model": "azure/gpt-6-astra",
+    "id": "chatcmpl-EoPjUiJR1HkTd53tCtuOepa8Iqvf2",
+    "usage": {
+     "completion_tokens": 4,
+     "prompt_tokens": 2391,
+     "total_tokens": 2395,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 2388,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 15,
+      "engine_ttft_ms": 862,
+      "engine_ttlt_ms": 935,
+      "pre_inference_ms": 66,
+      "service_tbt_ms": 16,
+      "service_ttft_ms": 1123,
+      "service_ttlt_ms": 1188,
+      "user_visible_ttft_ms": 1057
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "cache:2": {
+   "galaxy-61sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 2.06,
+    "returned_model": "gpt-6.1-sol",
+    "id": "resp_0ea24a49d7bc4a8f016b07f6c5ade887d092140a65849ee38f",
+    "usage": {
+     "prompt_tokens": 2391,
+     "completion_tokens": 5,
+     "total_tokens": 2396,
+     "prompt_tokens_details": {
+      "cached_tokens": 2176,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-6astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 3.61,
+    "returned_model": "gpt-6-astra",
+    "id": "resp_08e204608a398f3a016b07f6c634ec87d0a978925223cb0eb5",
+    "usage": {
+     "prompt_tokens": 2391,
+     "completion_tokens": 5,
+     "total_tokens": 2396,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-61sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "10000"
+    },
+    "seconds": 3.4,
+    "returned_model": "azure/gpt-6.1-sol",
+    "id": "chatcmpl-EoPjikwFupdV3rakNDOeQ3BrWsU4V",
+    "usage": {
+     "completion_tokens": 4,
+     "prompt_tokens": 2391,
+     "total_tokens": 2395,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 2388
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 18,
+      "engine_ttft_ms": 421,
+      "engine_ttlt_ms": 512,
+      "pre_inference_ms": 116,
+      "service_tbt_ms": 21,
+      "service_ttft_ms": 590,
+      "service_ttlt_ms": 674,
+      "user_visible_ttft_ms": 475
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-6astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "10000"
+    },
+    "seconds": 3.48,
+    "returned_model": "azure/gpt-6-astra",
+    "id": "chatcmpl-EoPji7Jl5poKa4PwBL8GJQj2mmIid",
+    "usage": {
+     "completion_tokens": 4,
+     "prompt_tokens": 2391,
+     "total_tokens": 2395,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 2388
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 15,
+      "engine_ttft_ms": 1001,
+      "engine_ttlt_ms": 1076,
+      "pre_inference_ms": 88,
+      "service_tbt_ms": 18,
+      "service_ttft_ms": 1287,
+      "service_ttlt_ms": 1358,
+      "user_visible_ttft_ms": 1199
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "cache:3": {
+   "galaxy-61sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 2.68,
+    "returned_model": "gpt-6.1-sol",
+    "id": "resp_0ce596818a70d7c3016b07f6c9d75887d0b974955460d05a69",
+    "usage": {
+     "prompt_tokens": 2391,
+     "completion_tokens": 5,
+     "total_tokens": 2396,
+     "prompt_tokens_details": {
+      "cached_tokens": 2176,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-6astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 4.96,
+    "returned_model": "gpt-6-astra",
+    "id": "resp_02725d1cd2725731016b07f6ca862487d0b5f18f58758ff40b",
+    "usage": {
+     "prompt_tokens": 2391,
+     "completion_tokens": 5,
+     "total_tokens": 2396,
+     "prompt_tokens_details": {
+      "cached_tokens": 2176,
+      "cache_write_tokens": 0
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-61sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "10000"
+    },
+    "seconds": 2.61,
+    "returned_model": "azure/gpt-6.1-sol",
+    "id": "chatcmpl-EoPjlTOCrZl6QXapzaio98tT0pz70",
+    "usage": {
+     "completion_tokens": 4,
+     "prompt_tokens": 2391,
+     "total_tokens": 2395,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 2388
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 26,
+      "engine_ttft_ms": 668,
+      "engine_ttlt_ms": 797,
+      "pre_inference_ms": 64,
+      "service_tbt_ms": 19,
+      "service_ttft_ms": 784,
+      "service_ttlt_ms": 860,
+      "user_visible_ttft_ms": 721
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-6astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "10000"
+    },
+    "seconds": 3.21,
+    "returned_model": "azure/gpt-6-astra",
+    "id": "chatcmpl-EoPjlsxiM5VPErnDHxQhMqMVZOKHd",
+    "usage": {
+     "completion_tokens": 4,
+     "prompt_tokens": 2391,
+     "total_tokens": 2395,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 2388
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 15,
+      "engine_ttft_ms": 540,
+      "engine_ttlt_ms": 617,
+      "pre_inference_ms": 86,
+      "service_tbt_ms": 18,
+      "service_ttft_ms": 831,
+      "service_ttlt_ms": 904,
+      "user_visible_ttft_ms": 745
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "puzzle:medium#1": {
+   "galaxy-61sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 42.27,
+    "returned_model": "gpt-6.1-sol",
+    "id": "resp_0a4799c034086691016b07f6ce96b087d09c4912cff93831c8",
+    "usage": {
+     "prompt_tokens": 44,
+     "completion_tokens": 1846,
+     "total_tokens": 1890,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1839
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "content",
+     "reasoning_content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-6astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 50.39,
+    "returned_model": "gpt-6-astra",
+    "id": "resp_0d294e21751fd723016b07f6cea68087d08adc3c1f1102f3de",
+    "usage": {
+     "prompt_tokens": 44,
+     "completion_tokens": 1742,
+     "total_tokens": 1786,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1735
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "content",
+     "reasoning_content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-61sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "10000"
+    },
+    "seconds": 33.13,
+    "returned_model": "azure/gpt-6.1-sol",
+    "id": "chatcmpl-EoPjqZrm2qQYjjszJ0PCEoO8k55QY",
+    "usage": {
+     "completion_tokens": 1726,
+     "prompt_tokens": 44,
+     "total_tokens": 1770,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 1698,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 17,
+      "engine_ttft_ms": 376,
+      "engine_ttlt_ms": 30191,
+      "pre_inference_ms": 97,
+      "service_tbt_ms": 17,
+      "service_ttft_ms": 597,
+      "service_ttlt_ms": 30410,
+      "user_visible_ttft_ms": 500
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-6astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 26.59,
+    "returned_model": "azure/gpt-6-astra",
+    "id": "chatcmpl-EoPjqCYKlrsceaWJUT1j3RoEFGNax",
+    "usage": {
+     "completion_tokens": 1726,
+     "prompt_tokens": 44,
+     "total_tokens": 1770,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 1697,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 14,
+      "engine_ttft_ms": 264,
+      "engine_ttlt_ms": 24211,
+      "pre_inference_ms": 104,
+      "service_tbt_ms": 14,
+      "service_ttft_ms": 858,
+      "service_ttlt_ms": 24788,
+      "user_visible_ttft_ms": 754
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "puzzle:medium#2": {
+   "galaxy-61sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 45.09,
+    "returned_model": "gpt-6.1-sol",
+    "id": "resp_092b5e649914c0ca016b07f70092c087d083c2f5997ecac6b6",
+    "usage": {
+     "prompt_tokens": 44,
+     "completion_tokens": 1871,
+     "total_tokens": 1915,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1864
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "content",
+     "reasoning_content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-6astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 54.75,
+    "returned_model": "gpt-6-astra",
+    "id": "resp_029c89e2980a7eff016b07f700d9f887d0b8d22f76543a0bb7",
+    "usage": {
+     "prompt_tokens": 44,
+     "completion_tokens": 1666,
+     "total_tokens": 1710,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1659
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "content",
+     "reasoning_content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-61sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "10000"
+    },
+    "seconds": 33.01,
+    "returned_model": "azure/gpt-6.1-sol",
+    "id": "chatcmpl-EoPkfJcEVz67TiW1KdGVRb4Ud2FIh",
+    "usage": {
+     "completion_tokens": 1786,
+     "prompt_tokens": 44,
+     "total_tokens": 1830,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 1758,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 17,
+      "engine_ttft_ms": 489,
+      "engine_ttlt_ms": 30215,
+      "pre_inference_ms": 139,
+      "service_tbt_ms": 17,
+      "service_ttft_ms": 757,
+      "service_ttlt_ms": 30434,
+      "user_visible_ttft_ms": 618
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-6astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 36.44,
+    "returned_model": "azure/gpt-6-astra",
+    "id": "chatcmpl-EoPkflJlTZLMqMRd6bCnD3MyDurL8",
+    "usage": {
+     "completion_tokens": 2257,
+     "prompt_tokens": 44,
+     "total_tokens": 2301,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 2223,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 15,
+      "engine_ttft_ms": 295,
+      "engine_ttlt_ms": 33893,
+      "pre_inference_ms": 83,
+      "service_tbt_ms": 15,
+      "service_ttft_ms": 801,
+      "service_ttlt_ms": 34396,
+      "user_visible_ttft_ms": 717
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "puzzle:medium#3": {
+   "galaxy-61sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 44.04,
+    "returned_model": "gpt-6.1-sol",
+    "id": "resp_067097ac59be8324016b07f7379c8487d084902baa8cace746",
+    "usage": {
+     "prompt_tokens": 44,
+     "completion_tokens": 1972,
+     "total_tokens": 2016,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1965
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "content",
+     "reasoning_content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "galaxy-6astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-rc.30-xapex+b7113f351"
+    },
+    "seconds": 39.99,
+    "returned_model": "gpt-6-astra",
+    "id": "resp_0ecde7c38eb32553016b07f73762f487d0b9d7b8f0663dffb4",
+    "usage": {
+     "prompt_tokens": 44,
+     "completion_tokens": 1381,
+     "total_tokens": 1425,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     },
+     "completion_tokens_details": {
+      "reasoning_tokens": 1374
+     }
+    },
+    "finish_reason": "stop",
+    "content": "96",
+    "message_keys": [
+     "content",
+     "reasoning_content",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-61sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "10000"
+    },
+    "seconds": 47.28,
+    "returned_model": "azure/gpt-6.1-sol",
+    "id": "chatcmpl-EoPlYOchV1XYu5bY8acZp0ZSLIgRC",
+    "usage": {
+     "completion_tokens": 2951,
+     "prompt_tokens": 44,
+     "total_tokens": 2995,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 2910,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 15,
+      "engine_ttft_ms": 391,
+      "engine_ttlt_ms": 44733,
+      "pre_inference_ms": 78,
+      "service_tbt_ms": 15,
+      "service_ttft_ms": 591,
+      "service_ttlt_ms": 44928,
+      "user_visible_ttft_ms": 513
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-6astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 30.67,
+    "returned_model": "azure/gpt-6-astra",
+    "id": "chatcmpl-EoPlXuTwyJTOOEuK80ZggwqRdOMxX",
+    "usage": {
+     "completion_tokens": 1802,
+     "prompt_tokens": 44,
+     "total_tokens": 1846,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 1774,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 15,
+      "engine_ttft_ms": 388,
+      "engine_ttlt_ms": 28037,
+      "pre_inference_ms": 96,
+      "service_tbt_ms": 15,
+      "service_ttft_ms": 1326,
+      "service_ttlt_ms": 28555,
+      "user_visible_ttft_ms": 1230
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "stream": {
+   "galaxy-61sol": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-20261126-160718"
+    },
+    "seconds": 4.82,
+    "ttft": 4.23,
+    "chunks": 42,
+    "chunk_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ],
+    "delta_keys": [
+     "content",
+     "role"
+    ],
+    "usage": {
+     "prompt_tokens": 17,
+     "completion_tokens": 43,
+     "total_tokens": 60,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "content": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20"
+   },
+   "galaxy-6astra": {
+    "http": 200,
+    "headers": {
+     "Via": "1.1 Caddy",
+     "X-New-Api-Version": "v1.0.0-20261126-160718"
+    },
+    "seconds": 12.89,
+    "ttft": 11.64,
+    "chunks": 42,
+    "chunk_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ],
+    "delta_keys": [
+     "content",
+     "role"
+    ],
+    "usage": {
+     "prompt_tokens": 17,
+     "completion_tokens": 43,
+     "total_tokens": 60,
+     "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0
+     }
+    },
+    "content": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20"
+   },
+   "azure-61sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "10000"
+    },
+    "seconds": 2.57,
+    "ttft": 2.08,
+    "chunks": 43,
+    "chunk_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ],
+    "delta_keys": [
+     "content",
+     "role"
+    ],
+    "usage": {
+     "completion_tokens": 42,
+     "prompt_tokens": 17,
+     "total_tokens": 59,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     }
+    },
+    "content": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20"
+   },
+   "azure-6astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "20000"
+    },
+    "seconds": 2.5,
+    "ttft": 1.9,
+    "chunks": 43,
+    "chunk_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ],
+    "delta_keys": [
+     "content",
+     "role"
+    ],
+    "usage": {
+     "completion_tokens": 42,
+     "prompt_tokens": 17,
+     "total_tokens": 59,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     }
+    },
+    "content": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20"
+   }
+  }
+ }
+}

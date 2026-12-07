@@ -1,0 +1,1789 @@
+{
+ "puzzle_answer": 97,
+ "targets": {
+  "azure-sol": "gpt-6.2-sol",
+  "azure-astra": "gpt-6.2-astra"
+ },
+ "probes": {
+  "tok:ascii": {
+   "azure-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 2.25,
+    "returned_model": "azure/gpt-6.2-sol",
+    "id": "chatcmpl-EoPJNZWloVzukxjQ9O29vewqQGJVu",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 28,
+     "total_tokens": 44,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 14,
+      "engine_ttft_ms": 172,
+      "engine_ttlt_ms": 402,
+      "pre_inference_ms": 86,
+      "service_tbt_ms": 15,
+      "service_ttft_ms": 409,
+      "service_ttlt_ms": 638,
+      "user_visible_ttft_ms": 323
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "10000"
+    },
+    "seconds": 5.15,
+    "returned_model": "azure/gpt-6.2-astra",
+    "id": "chatcmpl-EoPJNFNW7HHGN5hzQ7zZxx0V8gXmH",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 28,
+     "total_tokens": 44,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 17,
+      "engine_ttft_ms": 2586,
+      "engine_ttlt_ms": 2853,
+      "pre_inference_ms": 108,
+      "service_tbt_ms": 10,
+      "service_ttft_ms": 3109,
+      "service_ttlt_ms": 3259,
+      "user_visible_ttft_ms": 3002
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "tok:cjk": {
+   "azure-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 3.11,
+    "returned_model": "azure/gpt-6.2-sol",
+    "id": "chatcmpl-EoPJSjYAf0l7hQBwf8acEcqdCXtsp",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 37,
+     "total_tokens": 53,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 6,
+      "engine_ttft_ms": 170,
+      "engine_ttlt_ms": 271,
+      "pre_inference_ms": 77,
+      "service_tbt_ms": 6,
+      "service_ttft_ms": 687,
+      "service_ttlt_ms": 775,
+      "user_visible_ttft_ms": 611
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 2.95,
+    "returned_model": "azure/gpt-6.2-astra",
+    "id": "chatcmpl-EoPJS50nVz65phXIvrD7EAgXtpQeB",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 37,
+     "total_tokens": 53,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 17,
+      "engine_ttft_ms": 561,
+      "engine_ttlt_ms": 840,
+      "pre_inference_ms": 148,
+      "service_tbt_ms": 18,
+      "service_ttft_ms": 773,
+      "service_ttlt_ms": 1039,
+      "user_visible_ttft_ms": 625
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "tok:code": {
+   "azure-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 2.82,
+    "returned_model": "azure/gpt-6.2-sol",
+    "id": "chatcmpl-EoPJWBXpfrhqs9YyDH6WoKfdSVLSh",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 43,
+     "total_tokens": 59,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 13,
+      "engine_ttft_ms": 324,
+      "engine_ttlt_ms": 528,
+      "pre_inference_ms": 82,
+      "service_tbt_ms": 13,
+      "service_ttft_ms": 455,
+      "service_ttlt_ms": 654,
+      "user_visible_ttft_ms": 372
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 3.26,
+    "returned_model": "azure/gpt-6.2-astra",
+    "id": "chatcmpl-EoPJVAJX94FnixcAydkClZWkeB4k7",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 43,
+     "total_tokens": 59,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 5,
+      "engine_ttft_ms": 439,
+      "engine_ttlt_ms": 522,
+      "pre_inference_ms": 108,
+      "service_tbt_ms": 5,
+      "service_ttft_ms": 1017,
+      "service_ttlt_ms": 1098,
+      "user_visible_ttft_ms": 909
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "tok:emoji_rare": {
+   "azure-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 2.85,
+    "returned_model": "azure/gpt-6.2-sol",
+    "id": "chatcmpl-EoPJZoX6UwTGkKwLo1FIYp1JSrQis",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 62,
+     "total_tokens": 78,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 6,
+      "engine_ttft_ms": 184,
+      "engine_ttlt_ms": 285,
+      "pre_inference_ms": 111,
+      "service_tbt_ms": 6,
+      "service_ttft_ms": 338,
+      "service_ttlt_ms": 435,
+      "user_visible_ttft_ms": 227
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 4.77,
+    "returned_model": "azure/gpt-6.2-astra",
+    "id": "chatcmpl-EoPJZ9bt36paU5QjwudNQ2V9ypiVE",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 62,
+     "total_tokens": 78,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 33,
+      "engine_ttft_ms": 2198,
+      "engine_ttlt_ms": 2731,
+      "pre_inference_ms": 128,
+      "service_tbt_ms": 34,
+      "service_ttft_ms": 2604,
+      "service_ttlt_ms": 3112,
+      "user_visible_ttft_ms": 2476
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "tok:digits": {
+   "azure-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 3.77,
+    "returned_model": "azure/gpt-6.2-sol",
+    "id": "chatcmpl-EoPJdLw5h5Y5MdbmrrwAzxBsfWe0w",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 35,
+     "total_tokens": 51,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 9,
+      "engine_ttft_ms": 295,
+      "engine_ttlt_ms": 434,
+      "pre_inference_ms": 167,
+      "service_tbt_ms": 9,
+      "service_ttft_ms": 537,
+      "service_ttlt_ms": 666,
+      "user_visible_ttft_ms": 370
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "10000"
+    },
+    "seconds": 3.16,
+    "returned_model": "azure/gpt-6.2-astra",
+    "id": "chatcmpl-EoPJeFRLqaa4hHu6jNTF5DsE3Tcu3",
+    "usage": {
+     "completion_tokens": 16,
+     "prompt_tokens": 35,
+     "total_tokens": 51,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 16,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 16,
+      "engine_ttft_ms": 351,
+      "engine_ttlt_ms": 609,
+      "pre_inference_ms": 166,
+      "service_tbt_ms": 17,
+      "service_ttft_ms": 672,
+      "service_ttlt_ms": 927,
+      "user_visible_ttft_ms": 506
+     }
+    },
+    "finish_reason": "length",
+    "content": "",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "err:max_tokens_over": {
+   "azure-sol": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 1.98,
+    "error": {
+     "message": "max_tokens is too large: 200000. This model supports at most 128000 completion tokens, whereas you provided 200000.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   },
+   "azure-astra": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 1.47,
+    "error": {
+     "message": "max_tokens is too large: 200000. This model supports at most 128000 completion tokens, whereas you provided 200000.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   }
+  },
+  "err:temperature": {
+   "azure-sol": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 1.99,
+    "error": {
+     "message": "Unsupported value: 'temperature' does not support 0.3 with this model. Only the default (1) value is supported.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   },
+   "azure-astra": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 1.95,
+    "error": {
+     "message": "Unsupported value: 'temperature' does not support 0.3 with this model. Only the default (1) value is supported.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   }
+  },
+  "err:effort_bogus": {
+   "azure-sol": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 2.01,
+    "error": {
+     "message": "Unsupported value: 'reasoning_effort' does not support 'bogus' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   },
+   "azure-astra": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 1.88,
+    "error": {
+     "message": "Unsupported value: 'reasoning_effort' does not support 'bogus' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   }
+  },
+  "err:logprobs": {
+   "azure-sol": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 2.17,
+    "error": {
+     "message": "Unsupported parameter: 'logprobs' is not supported with this model.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   },
+   "azure-astra": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 2.73,
+    "error": {
+     "message": "Unsupported parameter: 'logprobs' is not supported with this model.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   }
+  },
+  "effort:none": {
+   "azure-sol": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 2.08,
+    "error": {
+     "message": "Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   },
+   "azure-astra": {
+    "http": 400,
+    "headers": {
+     "server": "uvicorn"
+    },
+    "seconds": 1.98,
+    "error": {
+     "message": "Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+     "type": "UpstreamParamError",
+     "code": "3002"
+    }
+   }
+  },
+  "identity": {
+   "azure-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "10000"
+    },
+    "seconds": 2.72,
+    "returned_model": "azure/gpt-6.2-sol",
+    "id": "chatcmpl-EoPJsUehNh5emRBrpnvnx1mk1OkuW",
+    "usage": {
+     "completion_tokens": 23,
+     "prompt_tokens": 29,
+     "total_tokens": 52,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 4,
+      "engine_ttft_ms": 184,
+      "engine_ttlt_ms": 285,
+      "pre_inference_ms": 115,
+      "service_tbt_ms": 4,
+      "service_ttft_ms": 345,
+      "service_ttlt_ms": 442,
+      "user_visible_ttft_ms": 230
+     }
+    },
+    "finish_reason": "stop",
+    "content": "I’m ChatGPT, made by OpenAI, with a knowledge cutoff of June 2024.",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 3.01,
+    "returned_model": "azure/gpt-6.2-astra",
+    "id": "chatcmpl-EoPJsUTGRPHJH5gmyzjWCU18HxDPN",
+    "usage": {
+     "completion_tokens": 29,
+     "prompt_tokens": 29,
+     "total_tokens": 58,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 12,
+      "engine_ttft_ms": 618,
+      "engine_ttlt_ms": 993,
+      "pre_inference_ms": 101,
+      "service_tbt_ms": 13,
+      "service_ttft_ms": 760,
+      "service_ttlt_ms": 1129,
+      "user_visible_ttft_ms": 660
+     }
+    },
+    "finish_reason": "stop",
+    "content": "I’m ChatGPT, made by OpenAI; my exact model version and knowledge cutoff (month/year) aren’t specified here.",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "puzzle:low": {
+   "azure-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 14.89,
+    "returned_model": "azure/gpt-6.2-sol",
+    "id": "chatcmpl-EoPJvtB7EoWVgKq88v0Q6VIsTzNf4",
+    "usage": {
+     "completion_tokens": 1381,
+     "prompt_tokens": 44,
+     "total_tokens": 1425,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 1359,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 8,
+      "engine_ttft_ms": 480,
+      "engine_ttlt_ms": 11456,
+      "pre_inference_ms": 113,
+      "service_tbt_ms": 8,
+      "service_ttft_ms": 747,
+      "service_ttlt_ms": 11719,
+      "user_visible_ttft_ms": 634
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 16.58,
+    "returned_model": "azure/gpt-6.2-astra",
+    "id": "chatcmpl-EoPJvIjxvkr6hg9NB8jjlYhkh4hXm",
+    "usage": {
+     "completion_tokens": 997,
+     "prompt_tokens": 44,
+     "total_tokens": 1041,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 980,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 13,
+      "engine_ttft_ms": 531,
+      "engine_ttlt_ms": 13646,
+      "pre_inference_ms": 130,
+      "service_tbt_ms": 13,
+      "service_ttft_ms": 1137,
+      "service_ttlt_ms": 14259,
+      "user_visible_ttft_ms": 1006
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "puzzle:high": {
+   "azure-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 11.53,
+    "returned_model": "azure/gpt-6.2-sol",
+    "id": "chatcmpl-EoPKCboilQ6WEn9y7Y3UXbEr36g24",
+    "usage": {
+     "completion_tokens": 1406,
+     "prompt_tokens": 44,
+     "total_tokens": 1450,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 1384,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 6,
+      "engine_ttft_ms": 232,
+      "engine_ttlt_ms": 8548,
+      "pre_inference_ms": 123,
+      "service_tbt_ms": 6,
+      "service_ttft_ms": 508,
+      "service_ttlt_ms": 8820,
+      "user_visible_ttft_ms": 384
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 19.89,
+    "returned_model": "azure/gpt-6.2-astra",
+    "id": "chatcmpl-EoPKBW4rSCP2iCVwwyHhsqRoHS2M8",
+    "usage": {
+     "completion_tokens": 1661,
+     "prompt_tokens": 44,
+     "total_tokens": 1705,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 1632,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 10,
+      "engine_ttft_ms": 973,
+      "engine_ttlt_ms": 17265,
+      "pre_inference_ms": 81,
+      "service_tbt_ms": 10,
+      "service_ttft_ms": 1492,
+      "service_ttlt_ms": 17781,
+      "user_visible_ttft_ms": 1411
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "cache:1": {
+   "azure-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 3.01,
+    "returned_model": "azure/gpt-6.2-sol",
+    "id": "chatcmpl-EoPKVvmlTLPJwjSQ7k0sC286ZqvUO",
+    "usage": {
+     "completion_tokens": 4,
+     "prompt_tokens": 2391,
+     "total_tokens": 2395,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 2388,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 7,
+      "engine_ttft_ms": 269,
+      "engine_ttlt_ms": 303,
+      "pre_inference_ms": 143,
+      "service_tbt_ms": 8,
+      "service_ttft_ms": 829,
+      "service_ttlt_ms": 862,
+      "user_visible_ttft_ms": 686
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 3.4,
+    "returned_model": "azure/gpt-6.2-astra",
+    "id": "chatcmpl-EoPKWz7S1k48HdjUkY75Z1lfDhW7V",
+    "usage": {
+     "completion_tokens": 4,
+     "prompt_tokens": 2391,
+     "total_tokens": 2395,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 2388,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 19,
+      "engine_ttft_ms": 445,
+      "engine_ttlt_ms": 540,
+      "pre_inference_ms": 132,
+      "service_tbt_ms": 23,
+      "service_ttft_ms": 630,
+      "service_ttlt_ms": 720,
+      "user_visible_ttft_ms": 498
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "cache:2": {
+   "azure-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 3.03,
+    "returned_model": "azure/gpt-6.2-sol",
+    "id": "chatcmpl-EoPKZ6MY47qq7vAW5Eypw6uUznpCl",
+    "usage": {
+     "completion_tokens": 4,
+     "prompt_tokens": 2391,
+     "total_tokens": 2395,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 2388
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 6,
+      "engine_ttft_ms": 332,
+      "engine_ttlt_ms": 364,
+      "pre_inference_ms": 157,
+      "service_tbt_ms": 1,
+      "service_ttft_ms": 1092,
+      "service_ttlt_ms": 1096,
+      "user_visible_ttft_ms": 935
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 3.51,
+    "returned_model": "azure/gpt-6.2-astra",
+    "id": "chatcmpl-EoPKZcqhXGnRSC4Bryknwmgu7nOlc",
+    "usage": {
+     "completion_tokens": 4,
+     "prompt_tokens": 2391,
+     "total_tokens": 2395,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 2388
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 19,
+      "engine_ttft_ms": 1264,
+      "engine_ttlt_ms": 1359,
+      "pre_inference_ms": 96,
+      "service_tbt_ms": 22,
+      "service_ttft_ms": 1406,
+      "service_ttlt_ms": 1496,
+      "user_visible_ttft_ms": 1310
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "cache:3": {
+   "azure-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 2.35,
+    "returned_model": "azure/gpt-6.2-sol",
+    "id": "chatcmpl-EoPKc1Mykye1Pza6N2AycpAAYWIIF",
+    "usage": {
+     "completion_tokens": 4,
+     "prompt_tokens": 2391,
+     "total_tokens": 2395,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 2388
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 6,
+      "engine_ttft_ms": 348,
+      "engine_ttlt_ms": 379,
+      "pre_inference_ms": 83,
+      "service_tbt_ms": 7,
+      "service_ttft_ms": 587,
+      "service_ttlt_ms": 614,
+      "user_visible_ttft_ms": 503
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 2.8,
+    "returned_model": "azure/gpt-6.2-astra",
+    "id": "chatcmpl-EoPKd5fqnYpw8SDMVQzqyGsMuXkWV",
+    "usage": {
+     "completion_tokens": 4,
+     "prompt_tokens": 2391,
+     "total_tokens": 2395,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 2388
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 20,
+      "engine_ttft_ms": 448,
+      "engine_ttlt_ms": 546,
+      "pre_inference_ms": 134,
+      "service_tbt_ms": 22,
+      "service_ttft_ms": 673,
+      "service_ttlt_ms": 763,
+      "user_visible_ttft_ms": 539
+     }
+    },
+    "finish_reason": "stop",
+    "content": "pong",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "puzzle:medium#1": {
+   "azure-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 8.48,
+    "returned_model": "azure/gpt-6.2-sol",
+    "id": "chatcmpl-EoPKfgloCBYikfOiovHuTTh5XpSKR",
+    "usage": {
+     "completion_tokens": 1223,
+     "prompt_tokens": 44,
+     "total_tokens": 1267,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 1201,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 5,
+      "engine_ttft_ms": 203,
+      "engine_ttlt_ms": 6287,
+      "pre_inference_ms": 110,
+      "service_tbt_ms": 5,
+      "service_ttft_ms": 468,
+      "service_ttlt_ms": 6546,
+      "user_visible_ttft_ms": 358
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 13.8,
+    "returned_model": "azure/gpt-6.2-astra",
+    "id": "chatcmpl-EoPKfaAXyRFhPb4kagtFkIdedNTED",
+    "usage": {
+     "completion_tokens": 1040,
+     "prompt_tokens": 44,
+     "total_tokens": 1084,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 1023,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 9,
+      "engine_ttft_ms": 860,
+      "engine_ttlt_ms": 10454,
+      "pre_inference_ms": 90,
+      "service_tbt_ms": 9,
+      "service_ttft_ms": 1418,
+      "service_ttlt_ms": 11011,
+      "user_visible_ttft_ms": 1327
+     }
+    },
+    "finish_reason": "stop",
+    "content": "95",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "puzzle:medium#2": {
+   "azure-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 9.58,
+    "returned_model": "azure/gpt-6.2-sol",
+    "id": "chatcmpl-EoPKtAiphVcaPidtalUwi3yAl1cTp",
+    "usage": {
+     "completion_tokens": 1203,
+     "prompt_tokens": 44,
+     "total_tokens": 1247,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 1181,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 6,
+      "engine_ttft_ms": 439,
+      "engine_ttlt_ms": 7222,
+      "pre_inference_ms": 158,
+      "service_tbt_ms": 5,
+      "service_ttft_ms": 1029,
+      "service_ttlt_ms": 7542,
+      "user_visible_ttft_ms": 871
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 13.49,
+    "returned_model": "azure/gpt-6.2-astra",
+    "id": "chatcmpl-EoPKtXAaOa7h2ZZAPAEOaDHLg25wO",
+    "usage": {
+     "completion_tokens": 1166,
+     "prompt_tokens": 44,
+     "total_tokens": 1210,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 1144,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 9,
+      "engine_ttft_ms": 350,
+      "engine_ttlt_ms": 11070,
+      "pre_inference_ms": 69,
+      "service_tbt_ms": 9,
+      "service_ttft_ms": 829,
+      "service_ttlt_ms": 11539,
+      "user_visible_ttft_ms": 760
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "puzzle:medium#3": {
+   "azure-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 9.71,
+    "returned_model": "azure/gpt-6.2-sol",
+    "id": "chatcmpl-EoPL68fn2QhLH71yRT4hnl20m8wQS",
+    "usage": {
+     "completion_tokens": 1187,
+     "prompt_tokens": 44,
+     "total_tokens": 1231,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 1165,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 6,
+      "engine_ttft_ms": 202,
+      "engine_ttlt_ms": 7220,
+      "pre_inference_ms": 136,
+      "service_tbt_ms": 6,
+      "service_ttft_ms": 496,
+      "service_ttlt_ms": 7509,
+      "user_visible_ttft_ms": 360
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   },
+   "azure-astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 20.73,
+    "returned_model": "azure/gpt-6.2-astra",
+    "id": "chatcmpl-EoPL6ukEjhLX1oiL67yiczKDY2Cbq",
+    "usage": {
+     "completion_tokens": 1371,
+     "prompt_tokens": 44,
+     "total_tokens": 1415,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 1349,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     },
+     "latency_checkpoint": {
+      "engine_tbt_ms": 11,
+      "engine_ttft_ms": 1073,
+      "engine_ttlt_ms": 16787,
+      "pre_inference_ms": 122,
+      "service_tbt_ms": 12,
+      "service_ttft_ms": 1657,
+      "service_ttlt_ms": 17747,
+      "user_visible_ttft_ms": 1535
+     }
+    },
+    "finish_reason": "stop",
+    "content": "97",
+    "message_keys": [
+     "annotations",
+     "content",
+     "provider_specific_fields",
+     "role"
+    ],
+    "top_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "prompt_filter_results",
+     "routing",
+     "service_tier",
+     "usage"
+    ]
+   }
+  },
+  "stream": {
+   "azure-sol": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 2.95,
+    "ttft": 2.75,
+    "chunks": 43,
+    "chunk_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ],
+    "delta_keys": [
+     "content",
+     "role"
+    ],
+    "usage": {
+     "completion_tokens": 42,
+     "prompt_tokens": 17,
+     "total_tokens": 59,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     }
+    },
+    "content": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20"
+   },
+   "azure-astra": {
+    "http": 200,
+    "headers": {
+     "server": "uvicorn",
+     "x-ratelimit-limit-requests": "15000"
+    },
+    "seconds": 5.11,
+    "ttft": 5.07,
+    "chunks": 43,
+    "chunk_keys": [
+     "choices",
+     "created",
+     "id",
+     "model",
+     "object",
+     "service_tier",
+     "usage"
+    ],
+    "delta_keys": [
+     "content",
+     "role"
+    ],
+    "usage": {
+     "completion_tokens": 42,
+     "prompt_tokens": 17,
+     "total_tokens": 59,
+     "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+     },
+     "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+     }
+    },
+    "content": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20"
+   }
+  }
+ }
+}

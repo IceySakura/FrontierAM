@@ -1,0 +1,158 @@
+[
+ {
+  "try": 1,
+  "events": {
+   "message_start": 1,
+   "content_block_start": 2,
+   "content_block_delta": 8,
+   "text_delta": 5,
+   "content_block_stop": 2,
+   "input_json_delta": 3,
+   "message_delta": 1,
+   "message_stop": 1
+  },
+  "shape": [
+   [
+    "text",
+    0,
+    0
+   ],
+   [
+    "tool_use",
+    0,
+    0
+   ]
+  ],
+  "turn": {
+   "http": 200,
+   "events": {
+    "message_start": 1,
+    "content_block_start": 2,
+    "content_block_delta": 8,
+    "text_delta": 5,
+    "content_block_stop": 2,
+    "input_json_delta": 3,
+    "message_delta": 1,
+    "message_stop": 1
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "Alphabetically the order is alpha (a), beta (b), gamma (g), so \"gamma\" comes last."
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_01KDkqkuaZf1JaZhboQUZoT3",
+     "name": "lookup",
+     "input": {
+      "key": "gamma"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "try": 2,
+  "events": {
+   "message_start": 1,
+   "content_block_start": 2,
+   "content_block_delta": 11,
+   "text_delta": 8,
+   "content_block_stop": 2,
+   "input_json_delta": 3,
+   "message_delta": 1,
+   "message_stop": 1
+  },
+  "shape": [
+   [
+    "text",
+    0,
+    0
+   ],
+   [
+    "tool_use",
+    0,
+    0
+   ]
+  ],
+  "turn": {
+   "http": 200,
+   "events": {
+    "message_start": 1,
+    "content_block_start": 2,
+    "content_block_delta": 11,
+    "text_delta": 8,
+    "content_block_stop": 2,
+    "input_json_delta": 3,
+    "message_delta": 1,
+    "message_stop": 1
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "Comparing the first letters: a (alpha), b (beta), g (gamma). \"g\" comes last, so the key is \"gamma\"."
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_01CsuatT9FwHK9buth8MxKCS",
+     "name": "lookup",
+     "input": {
+      "key": "gamma"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "try": 3,
+  "events": {
+   "message_start": 1,
+   "content_block_start": 2,
+   "content_block_delta": 10,
+   "text_delta": 7,
+   "content_block_stop": 2,
+   "input_json_delta": 3,
+   "message_delta": 1,
+   "message_stop": 1
+  },
+  "shape": [
+   [
+    "text",
+    0,
+    0
+   ],
+   [
+    "tool_use",
+    0,
+    0
+   ]
+  ],
+  "turn": {
+   "http": 200,
+   "events": {
+    "message_start": 1,
+    "content_block_start": 2,
+    "content_block_delta": 10,
+    "text_delta": 7,
+    "content_block_stop": 2,
+    "input_json_delta": 3,
+    "message_delta": 1,
+    "message_stop": 1
+   },
+   "content": [
+    {
+     "type": "text",
+     "text": "The first letters are a, b and g. \"gamma\" starts with g, so it comes last alphabetically."
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_01NNxYU2kWQFnL2yET6qthmr",
+     "name": "lookup",
+     "input": {
+      "key": "gamma"
+     }
+    }
+   ]
+  }
+ }
+]

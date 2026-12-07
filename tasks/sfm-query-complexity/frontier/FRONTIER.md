@@ -2,7 +2,7 @@
 
 The [topic and comparison regime](TOPIC.md) fix the objective and resource. This is a literature freeze for review; a practical anchor is not certified merely by listing it here.
 
-## TRIVIAL-BOUND (mandatory)
+## TRIVIAL-BOUND (mandatory, zero-resource end)
 
 **Premise tags: \(\varnothing\)**, relative to the base problem. No integrality, known scale, graph representation, sparsity, success parameter, or prior query transcript. At \(Q=0\) return \(\varnothing\); the gap is exactly \(f(\varnothing)-f^*=-f^*\). At \(Q\ge1\) query \(f(V)\), compare to the known \(f(\varnothing)=0\), and return the better endpoint; the gap is exactly \(\min\{f(\varnothing),f(V)\}-f^*\). Use one extra query if the oracle is supplied unnormalized and neither endpoint value is known. In v4 both endpoints are known equal, so returning either costs zero queries and has gap \(-f^*\).
 
@@ -15,6 +15,14 @@ return ∅
 In terms of magnitude parameters (not assumed given to the algorithm), its uniform gap bound is \(\min(M,nF)\) at \(Q=0\), and \(\min(M,\lfloor n/2\rfloor F)\) at \(Q\ge1\): telescope the marginal bound along the paths between a minimizer and each endpoint. Also, by submodularity on \(S^*,V\setminus S^*\), the **average** endpoint gap is at most \((\max_S f(S)-f^*)/2\). Thus the best endpoint inherits this bound, and if expectation is permitted (`R,E`), the same no-query endpoint rule with a fair coin has exactly that **average** gap in expectation; this is the endpoint observation in [Balkanski–Singer 2017](https://proceedings.neurips.cc/paper/2017/hash/c75b6f114c23a4d7ea11331e7c00e73c-Abstract.html). The expected profile does not entail a deterministic guarantee of the same size without a query.
 
 Without a scale there is no finite absolute uniform gap. In v4 the endpoint has normalized gap \(1\), hence per-case raw error \(1\), **not** the empirical 0-score anchor. Compare endpoint certificates at equal specificity (instance-relative or uniform); do not compare a uniform bound numerically to a particular instance's \(-f^*\). In comparisons use the `∅` entry at its zero-query point and as a legal fallback at larger budgets. All nontrivial literature guarantees below require some positive query budget, so none covers its zero-query domain. A purported theorem with extra promises, at the same or higher budget, that proves no better gap than the endpoint is dominated. No separate penalty is needed.
+
+## The full-resource end (checked 2026-12-08; no trivial entry needed)
+
+The first graded round on `galerkin-amg` exposed a gap there: `TRIVIAL-BOUND` guarded the zero-resource end, nothing guarded the other end, and a theorem of the form *"at a large enough budget this is exact, under no assumption"* — i.e. brute force — had nothing to be compared against and formally dominated every member carrying a premise tag. That topic needed a dense-Cholesky entry. **This topic does not**, and the reason is worth recording so the absence does not read as an oversight.
+
+The full-resource endpoint here is exhaustive search: query all \(2^n\) subsets, return the best, premises \(\varnothing\), gap exactly \(0\). It is admissible — [TOPIC.md §one resource](TOPIC.md) does not charge arithmetic, so the pure \(\mathrm{EO}\) model permits it — but it is **strictly dominated by `EXACT`**, which reaches the same gap under the same empty premises at \(O(n^2\log 2n)\) queries. That is the entire content of polynomial-time SFM, and it means the full-resource end of this frontier is already held by a real theorem, strictly better than the trivial one. Listing the endpoint as a surviving profile would contradict the ledger below; it is recorded here as the definition of the axis end and nothing more.
+
+Consequence for scoring, identical to AMG's: an unconditional-exactness claim whose budget is superpolynomial is **dominated** (band 20), here by `EXACT` rather than by a trivial entry.
 
 ## Premise tag dictionary
 
@@ -96,7 +104,7 @@ Use premise inclusion and no larger sufficient budget for the same (or stronger)
 | `ST-R` → RSW18 and JNS26 terminal random bounds; `ST-R` ↔ `ST-D` | Same pinned unit structure and high-probability contract in the random comparison, \(n^{3/2}<n^{8/5}<n^{5/3}\) up to \(n\)-logs only. ASW25 has no permitted failure and also covers bounded integral weights. Its larger exponent does not dominate the probabilistic faster point. Neither direction subsumes `QUAD` on arbitrary real weights. | Delete older randomized terminal rates; keep `ST-R` and `ST-D`. |
 | `QUAD-A` ↔ `QUAD`, `ST-R`, `ALS-A` | At fixed relative cut precision the sparsifier works with \(\widetilde O(n)\) queries, so neither the weighted exact reconstruction rate nor the unit exact rate dominates it. Arbitrarily fine accuracy reverses the query order, and it has a failure allowance. ALS uses its known full range and a different logarithmic/accuracy profile; it does not supply the same guarantee in the intrinsic shifted-cut scale. | Keep the randomized weighted approximate profile; the unit sparsifier is a specialization in the same profile. |
 | `TRIVIAL-BOUND` ↔ remaining rows | No remaining guarantee improves it **at zero queries** on unrestricted real inputs. Conversely the endpoint has positive gap for functions with strict interior minima where those results certify a smaller gap. Endpoint-optimal subclasses (e.g. symmetric unconstrained) supply no extra upper-bound algorithm. | Retain `TRIVIAL-BOUND`. |
-| `EXHAUSTIVE` (trivial, full-resource end) | none | queries every one of the \(2^n\) subsets and returns the best | gap \(0\); \(2^n\) value calls |
+| `EXACT` → exhaustive search over all \(2^n\) subsets | Same empty premises, same zero gap, \(n^2\log 2n \ll 2^n\). | Delete the full-resource endpoint. Unlike `TRIVIAL-BOUND` at the other end, it is not retained: a real theorem already holds that end. |
 
 The remaining cross-groups can be ruled out without comparing exponents: `I,Mknown` does not subsume real unrestricted or `K(k)` bounds; `K(k)`, `QUAD`, `EDGE(m)`, `MOD` and `UNIT-ST` only have the inclusions in the dictionary; loss in the guarantee contract (`Pρ` or `E`) cannot dominate a pathwise statement. For weaker-premise exact vs restricted exact with a smaller bound on some slice, the smaller-budget slice defeats dominance even if the inequalities reverse elsewhere.
 
