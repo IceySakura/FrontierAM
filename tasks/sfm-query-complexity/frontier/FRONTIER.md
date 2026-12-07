@@ -626,8 +626,8 @@ trivially eliminable. Nothing is supplied beyond the value oracle.
 
 | family | `I` integer-valued | `QUAD` | `MOD` | `SYM` | `K(k)` sparse minimiser | `BAL` | `NO-ELIM` |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `genrmf_long` | ✅ capacities in $[1,100]$ | ✅ s–t cut | ✗ | ✗ | ✗ | ✅ | ✅ |
-| `genrmf_wide` | ✅ | ✅ | ✗ | ✗ | ✗ | ✅ | ✅ |
+| `genrmf_long` | ✅ **after scaling**: $h = 10^{-3}$ lattice | ✅ s–t cut | ✗ | ✗ | ✗ | ✅ | ✅ |
+| `genrmf_wide` | ✅ **after scaling**: $h = 10^{-3}$ | ✅ | ✗ | ✗ | ✗ | ✅ | ✅ |
 | `concave_over_modular` | ✗ lognormal weights | ✗ | ✗ | ✗ | ✗ | ✅ | ✅ |
 | `clustered_concave` | ✗ | ✗ | ✗ | ✗ | ✗ | ✅ | ✅ |
 | `logdet_dpp` | ✗ log-determinant | ✗ | ✗ | ✗ | ✗ | ✅ | ✅ |
@@ -655,9 +655,17 @@ So the correct reading is a split, not a gate:
 The same distinction applies to any `SIDEINFO`-flavoured tag. Instance tags (`I`, `QUAD`, `MOD`,
 `SYM`, `K(k)`, `EDGE(m)`, `UNIT-ST`) are what the zero-coverage gate reads.
 
-**`I` covers 2 / 6.** Only the two GENRMF cut families are integer-valued. So every exact
-integer-valued guarantee -- the archival Wolfe endpoints, `LSW15` Thm. 66 and Cor. 70,
-`ALS-KI` -- reaches at most a third of the instances. The gate passes and the band is reduced.
+**`I` covers 2 / 6, and only after a rescaling that costs three orders of magnitude.** The
+GENRMF generator takes integer interior arc capacities but balances the terminal modular term
+to three decimals (`versions/v4/generation/sfm_core.py`, `round_decimals=3`), so in the original
+units these families satisfy `I_h` at $h = 10^{-3}$, not `I`. Measured on the sample oracles,
+the two GENRMF families lie on the $10^{-3}$ lattice to $3\times10^{-7}$ while the other four
+have residue $\approx 0.5$ at every scale tried, so the split itself is right.
+
+An integer-valued theorem therefore applies to $1000f$. Coverage is unchanged at 2 / 6, but any
+bound that depends on a magnitude -- $M$, $F$, the pseudopolynomial Wolfe endpoints, `LSW15`
+Thm. 66 and Cor. 70, `ALS-KI` -- must be read with that factor carried through. The gate passes
+and the band is reduced.
 
 **`QUAD` covers 2 / 6, and they are the same two.** The quadratic and cut-structure track
 (`QUAD`, `QUAD-m`, `QUAD-A`, `MOD`, `ST-D`, `ST-R`) lives entirely on the GENRMF families.
