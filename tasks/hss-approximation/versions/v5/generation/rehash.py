@@ -1,22 +1,23 @@
 #!/usr/bin/env python3
-"""Rewrite the v5 instance manifests' matrix_sha256 under the runtime that will grade them.
+"""Check, and if genuinely necessary rewrite, the v5 manifests' matrix_sha256.
 
-Four of the six families (suitesparse_schur, convdiff_exp, frac_laplacian, adversarial_coupled)
-build A through a dense factorisation, so their last bits move with the NumPy/LAPACK build while
-the matrix itself stays the same to machine precision. The grading driver regenerates A on the
-host and compares the byte hash, so a host upgrade turns into a hard OracleFault on exactly
-those families. Measured on 2026-12-07: 60/60 reproduce under NumPy 2.2.6 and 2.3.5, 50/60 under
-2.1.3 (frac_laplacian fails), 20/60 under 2.4.6.
+RUN THIS WITH .venv-ops/bin/python, THE INTERPRETER THAT GRADES. Nothing else is meaningful.
+The driver regenerates A with that interpreter and compares the byte hash, and four of the six
+families (suitesparse_schur, convdiff_exp, frac_laplacian, adversarial_coupled) build A through
+a dense factorisation, so their last bits follow the NumPy/LAPACK build. Measured 2026-12-07 on
+the 60 public instances: 60/60 under 2.2.6 and 2.3.5, 50/60 under 2.1.3, 20/60 under 2.4.6. The
+ops venv runs 2.3.5 and the system python runs 2.4.6, so checking with the system python reports
+a failure that grading will never see. That mistake was made once already.
 
 The comparison cannot be loosened instead. Every instance is normalised to ||A||_F^2 = N, so a
-norm tolerance accepts another family's matrix outright.
+norm tolerance accepts another family's matrix outright at a relative difference of 8e-15.
 
-Run with --check first. Only rewrite after confirming the generator itself is unchanged: this
-redefines the instances at the 1e-16 level, which is far below scoring noise but should still be
-a deliberate act. Each manifest records the runtime it was written under in gen_numpy/gen_scipy.
+--write redefines the instances at the 1e-16 level, below scoring noise but still a deliberate
+act, and is only correct when the grading interpreter has really changed. Each manifest then
+records the runtime it was written under in gen_numpy/gen_scipy.
 
-    python3 rehash.py --check            # report, change nothing
-    python3 rehash.py --write            # rewrite the hashes and stamp the runtime
+    .venv-ops/bin/python rehash.py --check
+    .venv-ops/bin/python rehash.py --write
 """
 from __future__ import annotations
 
@@ -33,6 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hss_core import make_matrix  # noqa: E402
 
 DATA = Path(__file__).resolve().parents[1] / 'data'
+OPS_PYTHON = Path(__file__).resolve().parents[5] / '.venv-ops/bin/python'
 SPLITS = ('samples', 'public', 'private')
 FROB2_TOL = 1e-10
 
@@ -49,7 +51,13 @@ def main() -> int:
     g.add_argument('--write', action='store_true', help='rewrite hashes and stamp the runtime')
     args = ap.parse_args()
 
-    print(f'runtime: numpy {np.__version__}, scipy {scipy.__version__}')
+    print(f'runtime: {sys.executable}, numpy {np.__version__}, scipy {scipy.__version__}')
+    if OPS_PYTHON.exists() and Path(sys.executable).resolve() != OPS_PYTHON.resolve():
+        print(f'  this is not the interpreter that grades ({OPS_PYTHON}); results below say '
+              f'nothing about whether grading will fault', file=sys.stderr)
+        if args.write:
+            print('  refusing to write from here', file=sys.stderr)
+            return 2
     drifted = 0
     for split in SPLITS:
         path = DATA / split / 'instances.json'

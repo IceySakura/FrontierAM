@@ -30,9 +30,13 @@ import hashlib
 import json
 import math
 import os
-os.environ.setdefault('OMP_NUM_THREADS', '1')
-os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
-os.environ.setdefault('MKL_NUM_THREADS', '1')
+# Pinned, not setdefault: the manifest's matrix_sha256 is a function of the BLAS thread count
+# as well as the LAPACK build, so an ambient OPENBLAS_NUM_THREADS=8 would fault every family
+# that goes through a dense factorisation. Measured: one sample instance hashes 629bdb1e at one
+# thread and 824c3ed2 at eight, same interpreter.
+os.environ['OMP_NUM_THREADS'] = '1'
+os.environ['OPENBLAS_NUM_THREADS'] = '1'
+os.environ['MKL_NUM_THREADS'] = '1'
 import secrets
 import selectors
 import shutil
