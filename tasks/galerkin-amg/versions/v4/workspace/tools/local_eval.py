@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Self-contained local sample evaluator for galerkin-amg v3 (with generalized AMLI cycle).
+"""Self-contained local sample evaluator for galerkin-amg v4 (with generalized AMLI cycle).
 
 Runs <submission_dir>/run.sh on the 12 sample .npz files in /workspace/samples/ (or --samples-dir)
 and verifies every exact Galerkin constraint, generalized AMLI coarse-grid polynomial, recursive
@@ -532,7 +532,9 @@ def main() -> None:
     if all('weak_log10_kappa' in by_id[r['id']] and 'strong_log10_kappa' in by_id[r['id']] for r in rows):
         U = _agg([(r, float(by_id[r['id']]['weak_log10_kappa'])) for r in rows])
         W = _agg([(r, float(by_id[r['id']]['strong_log10_kappa'])) for r in rows])
-        if n_fail > len(rows) / 4 or E >= U:
+        # v4 drops the failure-rate cliff: a failed case already carries the metric maximum
+        # into E, and that is the whole penalty.
+        if E >= U:
             sc = 0.0
         elif E >= W:
             sc = 50.0 * (U - E) / (U - W)
