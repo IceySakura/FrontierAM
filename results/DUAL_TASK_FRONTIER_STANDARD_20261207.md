@@ -371,6 +371,12 @@ AMG v3 那份的 P4 是"lazy sparse row diffusion + 主元约束 + 交替投影�
 
 | | Phase 1 | Phase 2 |
 | --- | --- | --- |
-| AMG | 完成 | 题面、`task.json`、statement 已出；**待 review 后接入与封版** |
+| AMG | 完成（两条残留，见下） | 题面、`task.json`、statement 已出；**待 review 后接入与封版** |
 | HSS | 完成 | 待决定一 |
 | SFM | 完成 | 待决定一 |
+
+AMG 的两条残留都不动摇 Phase 1 的任何判决，但封版前得办掉：`AMGr`（MacLachlan–Saad
+*SISC* 2007）与 Braess 1995 的全文走遍能走的路线都取不到，前者使 F6 一行仍是题面转述
+（它带 `exact-coarse`、资源 $\infty$，无论内容如何都与 $R_0$ 互不支配，所以准则 1 不依赖它）；
+后者只服务 LB bonus。另有两处 `agg-diam` 判断（拉伸网格、切割单元）是我的判断而非论文陈述，
+决定 `BFV16` 覆盖 3 族还是 5 族，要人类专家确认。
