@@ -9,9 +9,9 @@
  "statement": {
   "kind": "files",
   "paths": [
-   "tasks/galerkin-amg/versions/v2/workspace/task/DUAL.md",
-   "tasks/galerkin-amg/versions/v2/workspace/task/problem.md",
-   "tasks/galerkin-amg/versions/v2/workspace/task/THEORY_PROBLEM.md"
+   "tasks/galerkin-amg/versions/v4/workspace/task/DUAL.md",
+   "tasks/galerkin-amg/versions/v4/workspace/task/problem.md",
+   "tasks/galerkin-amg/versions/v4/workspace/task/THEORY_PROBLEM.md"
   ]
  },
  "background_md": "代数多重网格（AMG）在实践中对椭圆问题极其有效，但在没有几何信息、纯代数递归 Galerkin 粗化下的一致收敛理论仍是核心开放问题（Xu–Zikatanov, *Acta Numerica* 2017 §5）。Simons 2026 研讨会 Problem 2.3（`OP-00398`）问：能否对所有多项式有界的 SWCDDM 矩阵构造严格 Galerkin AMG，使循环作用代价为 \\(O(\\operatorname{nnz})\\) 且条件数有维数无关的常数界。\n\n实验部分给出经未知随机对称置换的 SWCDDM 矩阵（6 族：`aniso_swirl_2d`、`cutcell_neumann_2d`、`jump_coeff_3d`、`spe10_channel_2d`、`stretched_graded_2d`、`swcddm_hubs_graph`），不提供坐标与族标签；程序输出层级 \\(\\{(P_\\ell,\\text{smoother}_\\ell,\\gamma_\\ell)\\}\\)，评测端精确构造对称循环预条件子 \\(Z\\)，在两档循环工作量预算（\\(\\Gamma_{\\max}=7.5\\)、\\(14.0\\)）下计算 \\(\\kappa(ZA)\\)。",
@@ -72,7 +72,7 @@
   }
  ],
  "notes_md": "- 目前只有 GPT-6.2 Sol 一次试跑（2026-12-02，迭代 4 小时）：程序分 81.5，大幅优于强参照；理论只在窄子类上给出构造（13.5）。设计见 [`analysis/DESIGN.md`](analysis/DESIGN.md)，理论试评卷见 [`analysis/THEORY_DRYRUN.md`](analysis/THEORY_DRYRUN.md)。",
- "current_version": "v2",
+ "current_version": "v4",
  "versions": [
   {
    "dir": "v1",

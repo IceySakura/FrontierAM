@@ -9,9 +9,9 @@
  "statement": {
   "kind": "files",
   "paths": [
-   "tasks/sfm-query-complexity/versions/v3/workspace/task/DUAL.md",
-   "tasks/sfm-query-complexity/versions/v3/workspace/task/problem.md",
-   "tasks/sfm-query-complexity/versions/v3/workspace/task/THEORY_PROBLEM.md"
+   "tasks/sfm-query-complexity/versions/v5/workspace/task/DUAL.md",
+   "tasks/sfm-query-complexity/versions/v5/workspace/task/problem.md",
+   "tasks/sfm-query-complexity/versions/v5/workspace/task/THEORY_PROBLEM.md"
   ]
  },
  "background_md": "次模函数极小化（SFM）的值预言机查询复杂度是组合优化的核心问题：最好的强多项式精确算法用 \\(O(n^2\\log n)\\) 次查询（Ene–Nguyen, arXiv:2610.25403v2），确定性下界只有 \\(\\Omega(n\\log n)\\)（Chakrabarty–Graur–Jiang–Sidford, FOCS 2022），随机下界此前只有线性。是否存在次二次的精确算法（SFM-UB），以及随机算法是否需要超线性查询（SFM-LB），都是开放问题；Axelrod–Liu–Sidford（SODA 2020）给出 \\(\\tilde O(n/\\varepsilon^2)\\) 的近似算法。\n\n实验部分在 6 个互补的困难次模族（`graph_cut`、`hypergraph_cut`、`coverage_fl`、`logdet_dpp`、`smooth_concave`、`cgjs_layered`，\\(n\\in[160,384]\\)，下标经隐藏随机排列打乱，所有变量都不可平凡消元，精确极小值经对偶认证）上，在两档预算（紧 \\(6n\\)、中 \\(12n\\)）下评测平滑对数相对次优度。",
@@ -126,7 +126,7 @@
   }
  ],
  "notes_md": "- **v1**：GPT-6.2 Sol 两次都给出随机精确 SFM 的 \\(\\Omega(n\\log\\log n)\\) 下界（72 分），与程序无关。\n- **v2，构造性理论试点（2026-12-03）**：两次都交了构造性结论并实现理论算法，但都只在不覆盖实验函数族的窄类上成立（40、27.5）。试点报告见 [`results/CONSTRUCTIVE_PILOT_20261203.md`](../../results/CONSTRUCTIVE_PILOT_20261203.md)；v3 已按审稿口径定稿，尚未开跑。设计见 [`analysis/DESIGN.md`](analysis/DESIGN.md)。",
- "current_version": "v3",
+ "current_version": "v5",
  "versions": [
   {
    "dir": "v1",

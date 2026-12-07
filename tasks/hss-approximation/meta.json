@@ -9,9 +9,9 @@
  "statement": {
   "kind": "files",
   "paths": [
-   "tasks/hss-approximation/versions/v4/workspace/task/DUAL.md",
-   "tasks/hss-approximation/versions/v4/workspace/task/problem.md",
-   "tasks/hss-approximation/versions/v4/workspace/task/THEORY_PROBLEM.md"
+   "tasks/hss-approximation/versions/v6/workspace/task/DUAL.md",
+   "tasks/hss-approximation/versions/v6/workspace/task/problem.md",
+   "tasks/hss-approximation/versions/v6/workspace/task/THEORY_PROBLEM.md"
   ]
  },
  "background_md": "层次半可分矩阵（HSS / HBS）是边界积分方程、椭圆 PDE 嵌套剖分 Schur 补与核矩阵快速直接求解的核心结构。给定隐式矩阵 \\(A\\in\\mathbb R^{N\\times N}\\)（\\(N=2^{L+1}k\\)，叶大小 \\(2k\\)），只允许查询 \\(Ax\\) 与 \\(A^\\top y\\)，构造秩-\\(k\\) HSS 逼近时存在实验与理论共享的核心张力：Levitt & Martinsson（SISC 2024）跨层复用同一批素描，仅需 \\(O(k)\\) 次查询但在非精确 HSS 矩阵上尚无最坏情形准最优保证；Amsel 等（SIMAX 47(2), 2026，arXiv:2505.16937）每层重抽独立素描，以 \\(O(kL)\\) 次查询给出 \\(O(L)\\) 准最优保证（定理 13），并留下两大开放问题：能否在一般矩阵上实现深度无关 \\(O(k)\\) 查询（`OP-00177`）以及常数因子 \\(O(1)\\) 准最优（`OP-00176`），外加显式贪心算法 1（定理 6 的 \\(2L\\) 上界 vs 定理 12 的 \\(2-\\varepsilon\\) 下界）的深度依赖缺口。\n\n实验部分涵盖 6 类结构族（`banded_inv`、`schur_grid`、`bie_kernel`、`matern_kernel`、`noisy_hss`、`adversarial_coupled`）与两档查询预算（紧预算 \\(O(k)\\)、中预算 \\(O(kL)\\)），以数学严格的逐例下界 \\(E_{\\mathrm{LB}}(A)\\le E_{L,k}(A)\\) 锚定 100 分。",
@@ -180,7 +180,7 @@
   }
  ],
  "notes_md": "- **参照校准与区分度**：将强人类参照从教材版 `r1`（\\(W=0.6761\\)）按预登记纯文献调参升至 `r2`（\\(W=0.4505\\)）后，三模型程序分拉开 64.9 / 58.7 / 49.8、理论分拉开 75.0 / 67.5 / 0.0、总分拉开 69.9 / 63.1 / 24.9，无高分饱和（即使读全矩阵的显式贪心标尺也仅 74.2）。\n- **后续 v2 改进方向**：(1) 理论侧将 Fang 2026-11-27 预印本纳入已知背景并移出第 4 节贪心下界“避风港”，迫使模型直接攻关 `OP-00177` / `OP-00176` 或 Levitt–Martinsson 复用失效；(2) 实验侧在 `banded_inv` 引入微弱非带状扰动防止专用逆回归捷径，并将 `generate.py` 中的 public/private 基础种子移出可同步代码。详见 [`analysis/DESIGN.md`](analysis/DESIGN.md)。\n- **构造性理论试点（2026-12-03）**：v3 题面鼓励构造新算法，两次 GPT-6.2 Sol 都交了构造性结论并实现理论算法（49.5、67.32）；v2 题面两次中一次构造性（45）、一次非构造性（65）。第 2 次 v3 给出了秩固定时 \\(O(\\sqrt L)\\) 的黑盒因子，主程序也采用其思路。试点报告见 [`results/CONSTRUCTIVE_PILOT_20261203.md`](../../results/CONSTRUCTIVE_PILOT_20261203.md)；v4 已按审稿口径定稿，尚未开跑。",
- "current_version": "v4",
+ "current_version": "v6",
  "versions": [
   {
    "dir": "v1",
