@@ -107,6 +107,9 @@ PUBLIC = {
     'sfm-query-complexity-v2': {'family': 'sfm-query-complexity', 'store': STORE, 'env': {'FRONTIERAM_SFM_DATA': 'public'}},
     'sfm-query-complexity-v3': {'family': 'sfm-query-complexity', 'store': STORE, 'env': {'FRONTIERAM_SFM_DATA': 'public'}},
     'sfm-query-complexity-v4': {'family': 'sfm-query-complexity', 'store': STORE, 'env': {'FRONTIERAM_SFM_DATA': 'public'}},
+    'galerkin-amg-v4': {'family': 'galerkin-amg', 'store': STORE, 'env': {'FRONTIERAM_AMG_DATA': 'public'}},
+    'hss-approximation-v6': {'family': 'hss-approximation', 'store': STORE, 'env': {'FRONTIERAM_HSS_DATA': 'public'}},
+    'sfm-query-complexity-v5': {'family': 'sfm-query-complexity', 'store': STORE, 'env': {'FRONTIERAM_SFM_DATA': 'public'}},
 }
 SUITE_FAMILIES = ('conic', 'exponential')
 
@@ -512,6 +515,19 @@ def mapped(task: str, rows: list[dict], weak: list[dict], strong: list[dict]) ->
         ]
         if sum(1 for r in rows if r['status'] != 'passed') > len(rows) / 4:
             return 0.0
+    # Frontier-standard versions: same wall-clock conversion as their donors, no failure cliff.
+    # A failed case takes the per-case error cap and that is the whole penalty, so it joins the
+    # mean instead of zeroing the submission.
+    FRONTIER_CAP = {'galerkin-amg-v4': 5.0, 'hss-approximation-v6': 3.0, 'sfm-query-complexity-v5': 1.0}
+    if task in FRONTIER_CAP and strong:
+        cap = FRONTIER_CAP[task]
+        ref_sec = {r['id']: float(r.get('seconds') or 0.0) for r in strong}
+        rows = [
+            {**r, 'status': 'timeout', 'accuracy': cap}
+            if r['status'] == 'passed' and float(r.get('seconds') or 0.0) > max(5.0, 1.5 * ref_sec.get(r['id'], 0.0))
+            else r
+            for r in rows
+        ]
     raw, low, high = raw_error(task, rows), raw_error(task, weak), raw_error(task, strong)
     if raw is None:
         return 0.0

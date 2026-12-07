@@ -79,6 +79,9 @@ HARNESS_IMAGES = {'exponential': 'frontieram-exponential-harness:v6', 'conic': '
                   'sfm-query-complexity-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'sfm-query-complexity-v3': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'sfm-query-complexity-v4': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'galerkin-amg-v4': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'hss-approximation-v6': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'sfm-query-complexity-v5': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'continuum-estimation': 'frontieram-continuum-estimation-harness:v6',
                   'fluorescence-deconvolution': 'frontieram-fluorescence-deconvolution-harness:v6',
                   'pdhcg-qp-v1': 'frontieram-pdhcg-qp-v1-harness:v6'}
@@ -1181,6 +1184,23 @@ def prompt(task_name: str, runtime: dict, protocol: str = 'v6', setting: str = '
             else getattr(task, 'timing_note', TIMING_NOTE))
            if protocol in ('v6.1', 'v6.2', 'v6.3') else '')
     )
+# The frontier-standard versions tell the model what their own task.json says, rather than a
+# fourth hand-written copy that can drift from it. Theory is position on a frozen human Pareto
+# frontier, and a failed case takes the per-case cap with no failure-rate cliff.
+for _tid, _fam, _ver in (('galerkin-amg-v4', 'galerkin-amg', 'v4'),
+                         ('hss-approximation-v6', 'hss-approximation', 'v6'),
+                         ('sfm-query-complexity-v5', 'sfm-query-complexity', 'v5')):
+    _spec = json.loads((ROOT / 'tasks' / _fam / 'versions' / _ver / 'task.json').read_text())['scoring']
+    SCORING_DISCLOSURE[_tid] = (
+        'You are writing one algorithm paper: propose an algorithm, implement it as the evaluated program, and '
+        'prove a guarantee for that same algorithm. '
+        'Program raw metric: ' + _spec['raw'] + ' '
+        'Program mapping: ' + _spec['mapping'] + ' '
+        'Theory: ' + _spec['theory'] + ' '
+        'Total: ' + _spec['total'] + ' '
+        'Test feedback covers the program part only; assess theory and coupling yourself and record it in '
+        'theory/SELF_ASSESSMENT.json.' + _PUBLIC48)
+
 
 
 class EvalService:
