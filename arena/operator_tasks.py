@@ -1374,6 +1374,14 @@ class MemoryConvexOptV2(MemoryConvexOptV1):
     VERSION = ROOT / 'tasks/memory-convex-opt/versions/v2'
 
 
+class MemoryConvexOptV3(MemoryConvexOptV1):
+    """memory-convex-opt v3: the paper standard (2026-12-07). Instance families come from endorsed sources
+    (the five convex problems of the Haarala-Miettinen-Makela / Karmitsa large-scale nonsmooth collection plus
+    the published memory lower-bound barrier); both anchors come from one reference paper (Lemarechal-
+    Nemirovskii-Nesterov, Math. Program. 69 (1995)); total = coupling gate x sqrt(program x theory)."""
+    VERSION = ROOT / 'tasks/memory-convex-opt/versions/v3'
+
+
 class GalerkinAmgV1(PublicInternetDev, OperatorTask):
     """Strict Galerkin Algebraic Multigrid for SWCDDM & elliptic PDEs (Simons Problem 2.3 / OP-00398).
     Driver arena/operator_drivers/galerkin_amg.py computes exact Galerkin A_{l+1} = P_l^T A_l P_l, enforces
@@ -1633,6 +1641,7 @@ CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2
            'hss-approximation-v4': HssApproximationV4,
            'memory-convex-opt-v1': MemoryConvexOptV1,
            'memory-convex-opt-v2': MemoryConvexOptV2,
+           'memory-convex-opt-v3': MemoryConvexOptV3,
            'galerkin-amg-v1': GalerkinAmgV1,
            'galerkin-amg-v2': GalerkinAmgV2,
            'sfm-query-complexity-v1': SfmQueryComplexityV1,

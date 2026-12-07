@@ -99,7 +99,7 @@ def workspace_tar(destination: Path) -> int:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--version', default='v1', choices=('v1', 'v2'))
+    ap.add_argument('--version', default='v1', choices=('v1', 'v2', 'v3'))
     ap.add_argument('--force', action='store_true')
     ap.add_argument('--remeasure-samples', action='store_true')
     args = ap.parse_args()

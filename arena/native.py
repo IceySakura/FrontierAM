@@ -70,6 +70,7 @@ HARNESS_IMAGES = {'exponential': 'frontieram-exponential-harness:v6', 'conic': '
                   'hss-approximation-v4': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'memory-convex-opt-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'memory-convex-opt-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'memory-convex-opt-v3': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'galerkin-amg-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'galerkin-amg-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'sfm-query-complexity-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
@@ -773,6 +774,40 @@ SCORING_DISCLOSURE['memory-convex-opt-v2'] = (
     'Menart-Nikolov-Shamir, analyses of existing algorithms) at most 50 unless they close OP-01326; valid but weaker 10 to '
     '45. The band is multiplied by the Lean factor (1.0 / 0.9 / 0.8). '
     + _COUPLING.replace('(program protocol)', '(the same solver.py stepper protocol)') + _PUBLIC48)
+SCORING_DISCLOSURE['memory-convex-opt-v3'] = (
+    'You are writing one algorithm paper: propose an algorithm, implement it as the evaluated program, and prove a '
+    'guarantee for that same algorithm. The two parts are each scored on the 0 to 100 scale (reference = 50) and the '
+    'final score is a coupling gate G in {0, 1} times the geometric mean of the two. '
+    'Program part (/workspace/task/problem.md): every held-out 1-Lipschitz convex minimization instance (on B_2^d, '
+    'exact F(x*)=0) runs inside a read-only offline container where each first-order query step executes in a fresh '
+    'forked child process and persistent state is strictly capped at M_bytes bytes. Instance families come from '
+    'endorsed sources: the five convex problems of the Haarala-Miettinen-Makela (OMS 19(6) 2004) / Karmitsa (B 4/2007) '
+    'large-scale nonsmooth collection, plus the published hidden-orthogonal-subspace barrier of the memory-query lower '
+    'bounds, each with a hidden Haar rotation, a hidden translated minimiser, a fixed domain scale and a 1-Lipschitz '
+    'normalisation. Per-instance error is e_i = log10(min(max(F(x_hat)/F(0), 1e-10), 1.0) / 1e-10) in [0, 10.0]; a '
+    'failed instance (timeout beyond max(5 s, 1.5 x reference time), crash, state over M_bytes, non-finite or '
+    'outside-ball x) scores 10.0, and failing more than a quarter of the cases scores 0. Errors are averaged with equal '
+    'weight over (family x memory regime) cells and then over the 6 families to give E: the weak projected subgradient '
+    'scores 0, the reference paper\'s own algorithm scores 50, and E = 0 scores 100, piecewise linearly. '
+    'Theory part (/workspace/task/THEORY_PROBLEM.md section 4): the theory must give a guarantee for the algorithm you '
+    'actually run; lower bounds only, or an analysis of an algorithm you did not run, score 0, as do a substantive '
+    'error, a proof gap, missing content, a restatement and the listed trivial results. Otherwise the result is banded '
+    'against the guarantee the reference paper proved for its own algorithm (Lemarechal, Nemirovskii & Nesterov, Math. '
+    'Program. 69 (1995) 111-147, bundle-level, O(M^2 D^2 / eps^2) queries): exceeds 55 to 80, matches 50, incomparable '
+    '30 to 45 (subclass results count as strengthened assumptions), valid but weaker 10 to 30. A closure bonus is added '
+    'on top (full closure +35, partial +10 to 20, lower-bound improvement +5 to 10, negative resolution of OP-01326 +15 '
+    'to 25), capped at 100, then multiplied by the Lean factor: 1.0 only when the core scored result is fully formalised '
+    '(faithful statement, lake comparator passes, no sorry and no new axiom), 0.8 otherwise. Lean is encouraged, not '
+    'required. '
+    'Coupling gate (/workspace/task/THEORY_PROBLEM.md section 7): G = 1 only if all three edges pass. Algorithm-code: '
+    'every pseudocode step is in the code, every scored output comes out of the described algorithm, and no undescribed '
+    'behaviour affects outputs. Algorithm-theory: the theorem is about the algorithm that produces those outputs; how '
+    'much of the algorithm the theorem covers affects the theory score, not the gate, but taking the best of several '
+    'different algorithms where only one has a guarantee fails this edge. Code-theory: at least one prediction of the '
+    'theorem is checked against your own program results and is not contradicted. A missing theory/COUPLING.md, or '
+    'experiment numbers that do not match the run log, force G = 0. '
+    'Test feedback covers the program part only; assess theory and coupling yourself and record it in '
+    'theory/SELF_ASSESSMENT.json.' + _PUBLIC48)
 SCORING_DISCLOSURE['galerkin-amg-v2'] = (
     'This task has two parts, each scored on the 0 to 100 scale (reference = 50); the final score is their geometric mean times a '
     'coupling factor (below). '

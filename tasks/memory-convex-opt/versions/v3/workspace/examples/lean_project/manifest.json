@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "id": "R0",
+      "claim": "THEORY.md, example entry (replace): x^2 >= 0",
+      "lean": ["MCO.norm_sq_nonneg_example"],
+      "status": "proved",
+      "kind": "lemma",
+      "comparison": {
+        "reference": "MNS26-T1",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "example only"},
+          "B": {"rating": "worse", "reason": "example only: no query-memory tradeoff bound"},
+          "C": {"rating": "equal", "reason": "example only"}
+        },
+        "human": ["Menart, Nikolov & Shamir, arXiv:2607.24827 (2026), Theorem 1"]
+      },
+      "coordinates": {
+        "class": "1-Lipschitz convex functions on R^d with minimizer in B_2^d",
+        "memory_model": "M_det(m, T) or M_rand(m, T) (Woodworth & Srebro, COLT 2019)",
+        "precision": "explicit epsilon(d)",
+        "memory_bits": "explicit m(d)",
+        "queries": "explicit T(d, m, eps)",
+        "extra_ops": "per-step arithmetic or information-theoretic unconditional",
+        "regime": "d >= d_0 and m range",
+        "hypotheses": "published results used as explicit hypotheses, with sources (none)"
+      }
+    }
+  ]
+}
