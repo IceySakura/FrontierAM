@@ -11,21 +11,26 @@
 从各篇论文自己怎么刻画问题读出来。**不是**前提的：严格 Galerkin、合法局部光顺子、$n_L = O(1)$、
 不用几何坐标——那些是题目设定的计算模型，对所有参赛者一视同仁。
 
-| tag | 含义 | 谁需要它 |
-| --- | --- | --- |
-| `spd` | $A$ 对称正定 | 全体（基本问题的一部分） |
-| `swcddm` | 非奇异对称非负行和 M-矩阵 | `NN12` |
-| `fe-origin` | $A$ 是某个模型 PDE 的有限元离散 | `BVV12`、`BFV16` |
-| `mesh-h` | 存在网格尺度 $h$ 与几何区域 $\Omega$ | `BVV12`、`BFV16` |
-| `agg-diam` | 聚合直径受几何约束（$\le C_A(2\nu+1)^{k+1}h$ 或 $\le C3^{l-1}h$），重叠数有界 | `BVV12`、`BFV16` |
-| `exact-coarse` | 最粗层精确求逆（$B_1 = A_1^{-1}$），即两网格 | `XZ17`、`BCKZ13`、`AMGr` |
-| `k-bounded` | 粗空间常数 $K(V_c)$ 一致有界——**由别的手段保证，不由算法强制** | `XZ17` |
-| `graph-laplacian` | $A$ 是图拉普拉斯 | `BCKZ13` |
-| `matching` | 粗化由图匹配给出 | `BCKZ13` |
-| `spectral-equiv` | 光顺子与粗层求解器的谱等价常数 $\kappa_s$、$\eta$ **假定有界** | `BCKZ13` |
-| `tau-gt-gamma` | 每层平均粗化比 $\tau > \gamma$（一般 SWCDDM 上未证） | `NN12` 的**工作量**部分 |
-| `quality-thr` | 聚合满足局部质量度量 $\mu(G) \le \bar\kappa_{\mathrm{TG}}$ | `NN12` |
-| `amli-deg` | $\sqrt{\bar\kappa_{\mathrm{TG}}} < \gamma$ | `NN12` |
+**哪些 tag 进零覆盖判定**：只有**实例 tag**（描述 $A$ 是什么）——`spd`、`swcddm`、
+`graph-laplacian`、`fe-origin`、`mesh-h`、`agg-diam` 以及各子类 tag。
+其余几条（`matching`、`exact-coarse`、`tau-gt-gamma`、`k-bounded`、`spectral-equiv`）描述的是**算法或协议**，不是矩阵；它们走普通的算法↔理论边，不走零覆盖。
+第 7 节的逐族表因此只打实例 tag。
+
+| tag | 类别 | 含义 | 谁需要它 |
+| --- | :---: | --- | --- |
+| `spd` | 实例 | $A$ 对称正定 | 全体（基本问题的一部分） |
+| `swcddm` | 实例 | 非奇异对称非负行和 M-矩阵 | `NN12` |
+| `fe-origin` | 实例 | $A$ 是某个模型 PDE 的有限元离散 | `BVV12`、`BFV16` |
+| `mesh-h` | 实例 | 存在网格尺度 $h$ 与几何区域 $\Omega$ | `BVV12`、`BFV16` |
+| `agg-diam` | 实例 | 聚合直径受几何约束（$\le C_A(2\nu+1)^{k+1}h$ 或 $\le C3^{l-1}h$），重叠数有界 | `BVV12`、`BFV16` |
+| `exact-coarse` | 算法 | 最粗层精确求逆（$B_1 = A_1^{-1}$），即两网格 | `XZ17`、`BCKZ13`、`AMGr` |
+| `k-bounded` | 算法 | 粗空间常数 $K(V_c)$ 一致有界——**由别的手段保证，不由算法强制** | `XZ17` |
+| `graph-laplacian` | 实例 | $A$ 是图拉普拉斯 | `BCKZ13` |
+| `matching` | 算法 | 粗化由图匹配给出 | `BCKZ13` |
+| `spectral-equiv` | 算法 | 光顺子与粗层求解器的谱等价常数 $\kappa_s$、$\eta$ **假定有界** | `BCKZ13` |
+| `tau-gt-gamma` | 算法 | 每层平均粗化比 $\tau > \gamma$（一般 SWCDDM 上未证） | `NN12` 的**工作量**部分 |
+| `quality-thr` | 算法 | 聚合满足局部质量度量 $\mu(G) \le \bar\kappa_{\mathrm{TG}}$ | `NN12` |
+| `amli-deg` | 算法 | $\sqrt{\bar\kappa_{\mathrm{TG}}} < \gamma$ | `NN12` |
 
 `tau-gt-gamma` 单独拎出来说：`NN12` 的 $\kappa$ 界是**无条件**的（定理 3.2，对一般 SWCDDM），
 但它的**工作量最优性**依赖 $\tau > \gamma$，而 Proposition 5.1 只对"unit square 上均匀网格
