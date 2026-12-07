@@ -247,14 +247,14 @@ $\kappa_s$、$\eta$），再给出 $(\hat Bv,v)/(\hat Av,v) \in [1,(\kappa_s+\si
 
 族定义取自 `versions/v3/workspace/task/problem.md` 第 4 节。
 
-| 族 | `swcddm` | `graph-laplacian` | `fe-origin` | `mesh-h` + `agg-diam` |
-| --- | :---: | :---: | :---: | :---: |
-| `spe10_channel_2d` | ✅ 构造保证 | ✗ | ✅ TPFA 离散椭圆问题 | ✅ 真实均匀网格 $\Delta x, \Delta y$ |
-| `aniso_swirl_2d` | ✅ | ✗ | ✅ 9 点 M-矩阵模板，旋转各向异性扩散 | ✅ 均匀网格 |
-| `jump_coeff_3d` | ✅ | ✗ | ✅ 3D 跳变系数椭圆 PDE | ✅ 均匀网格 |
-| `stretched_graded_2d` | ✅ | ✗ | ✅ 5 点单元中心 FV Poisson | **✗**（见下） |
-| `cutcell_neumann_2d` | ✅ | ✗ | ✅ 切割单元 FV Poisson | **✗**（见下） |
-| `suitesparse_graph` | ✅ | ✅ | **✗** 真实图，无 PDE 来源 | **✗** 无几何嵌入 |
+| 族 | `swcddm` | `graph-laplacian` | `planar` | `fe-origin` | `mesh-h` + `agg-diam` |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| `spe10_channel_2d` | ✅ 构造保证 | ✗ | ✅ | ✅ TPFA 离散椭圆问题 | ✅ 真实均匀网格 |
+| `aniso_swirl_2d` | ✅ | ✗ | **✗** 九点模板有对角连边 | ✅ 旋转各向异性扩散 | ✅ 均匀网格 |
+| `jump_coeff_3d` | ✅ | ✗ | **✗** 三维 | ✅ 3D 跳变系数椭圆 PDE | ✅ 均匀网格 |
+| `stretched_graded_2d` | ✅ | ✗ | ✅ | ✅ 5 点单元中心 FV Poisson | **✗** 长宽比 50:1–500:1 |
+| `cutcell_neumann_2d` | ✅ | ✗ | ✅ | ✅ 切割单元 FV Poisson | **✗** 最小面权 $10^{-4}$ |
+| `suitesparse_graph` | ✅ | ✅ | **混合** 8 例中 7 例平面 | ✗ 真实图，无 PDE 来源 | ✗ 无几何嵌入 |
 
 ### 两处需要说明的判断
 
