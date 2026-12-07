@@ -1,0 +1,39 @@
+{
+  "description": "Unlimited EO, 60 process-CPU seconds per case; measured incumbent, not a certificate",
+  "instances": 60,
+  "normal_terminations": 0,
+  "completed_schedule_E60": null,
+  "cpu_censored": 60,
+  "incumbent_E60": 0.1524952153075145,
+  "task_budget_E60": 0.7919782462004702,
+  "observed_error_reduction": 0.6394830308929557,
+  "zero_measured_error": 33,
+  "fresh_queries_total": 15349152,
+  "cpu_seconds_total": 3602.1082915820007,
+  "ranges": {
+    "queried": [
+      147456,
+      297344
+    ],
+    "wide": [
+      588,
+      1589
+    ],
+    "cpu_s": [
+      60.00378269200007,
+      60.08246695099999
+    ],
+    "wall_s": [
+      61.27192169986665,
+      97.01168178394437
+    ]
+  },
+  "incumbent_family_means": {
+    "cgjs_layered": 0.054315845759368604,
+    "clustered_concave": 0.1080669631385674,
+    "concave_over_modular": 0.10338492748415715,
+    "genrmf_long": 0.06553956054545221,
+    "genrmf_wide": 0.2556693258327452,
+    "logdet_dpp": 0.3279946690847963
+  }
+}

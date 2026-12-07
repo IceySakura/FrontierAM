@@ -108,9 +108,11 @@ The endpoint entry is transcribed above. Below, a paper's named subroutine stays
 ### EXACT — EN26 v2 §8, numbered procedures; §7 Algorithms 1–3
 
 ```text
-Initialize the empty implication graph, m and its witness Xout, the sliding
-    parameter t, and the cache of calibration-set values.
-Initialize P = [−1,1]^n with center 0. Calibrate DAG via (3), updating m, Xout, t.
+Initialize the empty implication graph. Query h(∅), h(U); m=h(Xout)=min of the two.
+    On every new record (including partial chains and arc searches) update Xout,m,
+    t=h(∅)+1−m (§4.1 pp. 8–9). Cache original h values, not slid values.
+Initialize P = [−1,1]^n with center 0. Calibrate DAG via (3), updating m, Xout, t:
+    A_z=V\Anc(z), B_z=A_z∪{z}; query uncached proper lifts (§4.1 pp. 9–10).
 1. After an SCC contraction:
    Reaggregate compressed oracle vectors and their isometric vectors.
    Keep the old rows and offsets and the incoming basis/center.
@@ -119,7 +121,8 @@ Initialize P = [−1,1]^n with center 0. Calibrate DAG via (3), updating m, Xout
 2. If the DAG has only one block: return Xout.
    Query the separation oracle on compressed center weights:
    return a graph vector if the weights violate a known implication;
-   otherwise return the greedy vector of the slid function on the DAG.
+   otherwise sort by decreasing weight, descendants first within ties; evaluate
+   the original prefixes, then difference H_t at the final t, with both endpoints 0.
    If the vector is zero: return Xout.
    Retain the candidate row with greedy order, partition, DAG and timestamp.
 3. Lift the unit isometric direction b. Compute υ = sqrt(bᵀ H_fl(z)^−1 b / γ).
@@ -136,29 +139,31 @@ Initialize P = [−1,1]^n with center 0. Calibrate DAG via (3), updating m, Xout
 ```text
 Recenter(x_in):
   Construct orthonormal J′ spanning ker Γ. x ← x_in.
-  c ← 400/λ; τ ← τ/8; τ̃ ← τ/(32(3+λ)); κ ← log(τ/(8n)); ϑ₀ ← 1/(64√c).
+  c ← 400/λ; τ̄ ← τ/8; τ̃ ← τ/(32(3+λ)); κ ← log(τ/(8n)); ϑ₀ ← 1/(64√c).
   repeat:
     x ← RecenterPhase(κ,x)
-    (ok,x) ← ProjectAndCheck(x)
+    (ok,x̄) ← ProjectAndCheck(x)
     if ok: break
     μ ← exp(κ/2) ||Γx||₂; ϑ ← ϑ₀/max(1,μ); κ ← κ+log(1+ϑ)
-  J_new ← JJ′; x_new ← J′ᵀx; z_new ← J_new x_new
+  J_new ← JJ′; x_new ← J′ᵀx̄; z_new ← J_new x_new
   return (J_new,x_new,z_new)
 
 RecenterPhase(κ,x):
   repeat:
     Evaluate grad Ψ_κ(x), Hessian Ψ_κ(x), K_κ(x)=H_S(x)+exp(κ) ΓᵀΓ/λ.
-    If ||grad Ψ_κ(x)||²_(K_κ^-1) ≤ τ²: return x.
+    If ||grad Ψ_κ(x)||²_(K_κ^-1) ≤ τ̄²: return x.
     x ← x − Hessian Ψ_κ(x)^−1 grad Ψ_κ(x)
 
 ProjectAndCheck(x):
-  u ← −ΓᵀΓx; x ← x+u
+  u ← −ΓᵀΓx; x̄ ← x+u
   q ← Σ_i (v_iᵀJu/s_i(Jx))²
-  if q > τ̃²: return (false,x)
-  return (true,x)
+  if q > τ̃²: return (false,x̄)
+  return (true,x̄)
 ```
 
-This is the deterministic version of the paper's cutting-plane/arc framework, not the variant with randomized leverage-score maintenance. The per-row greedy and arc-search queries, not the Newton solves, are charged.
+Page concordance (printed/PDF pages, arXiv v2): initialization and steps 1–5 are §8 p. 41. Step 1: historical sums/zero greedy §4.2 Lemma 4 pp. 11–12, compressed/isometric distinction and permanent original-space rows §5.1 pp. 16–17; §7 Alg. 1 p. 29 and Algs. 2–3 p. 30. The PDF draws the overbars as rules: `τ̄` is a *separate* phase tolerance; the projection test uses slacks at **unprojected** `x` and returns `x̄`. A failed test leaves the next warm start and penalty update at `x`, not `x̄`. Step 2: §4.2 pp. 10–11. Step 3: constants §5.2 p. 17; full-space leverage, gradient, Hessian and restricted residual (11)–(12) pp. 18–19; §5.4 and Lemma 11 pp. 21–23. Step 4: §6 Lemmas 15–16 pp. 26–28 (remove cube and zero-projection rows; convert `p_i` to `α_i ∝ p_i/σ_i`). Step 5: §4.3 Lemmas 6–8 pp. 13–15; guard uses original `n−1`; keep historical timestamp and binary-search threshold fixed during a search. §9 Lemma 26 pp. 42–43 accelerates the same arc computations. Calibration, greedy and arc-search value queries and the initial two endpoints are charged, but Newton solves are not.
+
+The deterministic guarantee is Proposition 25 (§8) plus its query proof and the §9 deterministic time bound; the literal statement of Theorem 1 (p. 2) and the §10 leverage-score implementation are randomized. §5.2 gives fixed constants; Theorem 14's `Q_n` is an upper bound on separation calls, not a practical EO schedule. No guarantee for early budget truncation follows.
 
 ### EXACT — Jia23 journal §4 Algorithm 2; §6 SFM reduction
 

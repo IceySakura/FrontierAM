@@ -1,0 +1,13 @@
+# Yesypenko weak-admissibility HSS recovery candidate
+
+This directory is a self-contained v5 submission. `run.sh` launches a fresh JSON-lines solver with NumPy, SciPy (LAPACK), and the Python standard library. The solver receives `N,L,k,budget`; it does not read manifests, generators, the repository, or lower bounds. It uses no symmetry information. Each column in a forward or adjoint request costs one query.
+
+**Frozen candidate: `reduced_160`.** On all 60 public instances the target \(p=160\) forces one fresh pair at the leaf level, actual width \(s=\lfloor(Q-2k)/2\rfloor\) and actual oversampling \(p'=s-3k\). The coarser levels all carry; the final \(2k\) forward columns read the exact root. This is not the literal all-level resketched theorem, nor B.4's fitted-root endpoint. Public \(E_{60}=0.7838578844\), worse than frozen r3's \(0.7603209698\).
+
+The source is Anna Yesypenko, *Quasi-Optimal Randomized Recovery of H² Matrices*, arXiv:2610.04574v1: PDF Algorithm B.2 (p. 27) is one-level recovery; B.3 (p. 28) resketches every level and reads the exact root; B.4 on the same page carries sketches instead. See `../SELECTION.md` for the transcription and the distinction between the certified and budget-reduced runs. This artifact is an experimental candidate, not an installed task anchor.
+
+`_side` uses LAPACK QR reflectors of the transpose of the local test matrix. Applying them to the transpose of the sample simultaneously yields (i) the range-orthogonal nullified sample for a leading-left-SVD basis, and (ii) an upper-triangular solve for the Moore–Penrose extraction. One-level recovery keeps the forward RR coefficient and the adjoint SR coefficient, never estimates SS there, and unrotates the retained detail into the task's diagonal block. `projected` applies the exact nested core directly and does not peel fitted finer blocks.
+
+The public comparison uses seed `20261207+17*N+13*k+budget`. New banks are standard real independent Gaussian forward/adjoint tests. When all levels fit, `reduced` becomes the paper's B.3. When they do not, the number of refreshes is fixed from the supplied budget *before any probes*, B.4 transports the intervening samples, and the terminal core is still queried exactly. The paper does not prove a global relative-error guarantee for this adaptation.
+
+Verification: all 60 factor digests, query counts and per-case errors matched the sweep exactly in two fresh-process JSONL replays (pinned host runtime and the stock offline task image). Aggregate binary64 `0x1.9155d21492f9bp-1`; maximum wall 0.980 s on host, 1.677 s in the task image. To reproduce the public check, see `../SELECTION.md` §4 and `../sweep.py --verify`; those files are not needed by `run.sh`.
