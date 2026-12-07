@@ -30,7 +30,7 @@
 | `k-bounded` | 算法 | 粗空间常数 $K(V_c)$ 一致有界——**由别的手段保证，不由算法强制** | `XZ17` |
 | `graph-laplacian` | 实例 | $A$ 是图拉普拉斯 | 前沿无成员；提交可用（`suitesparse_graph` 一族满足） |
 | `matching` | 算法 | 粗化由图匹配给出 | 前沿无成员；提交可用 |
-| `spectral-equiv` | 算法 | 光顺子与粗层求解器的谱等价常数 $\kappa_s$、$\eta$ **假定有界** | 前沿无成员；提交可用 |
+| `spectral-equiv` | 算法 | 光顺子与粗层块的谱等价常数**假定有界** | `AMGr`（$D_{ff}$ 对 $A_{ff}$） |
 | `tau-gt-gamma` | 算法 | 每层平均粗化比 $\tau > \gamma$（一般 SWCDDM 上未证） | `NN12` 的**工作量**部分 |
 | `quality-thr` | 算法 | 聚合满足局部质量度量 $\mu(G) \le \bar\kappa_{\mathrm{TG}}$ | `NN12` |
 | `amli-deg` | 算法 | $\sqrt{\bar\kappa_{\mathrm{TG}}} < \gamma$ | `NN12` |
@@ -56,7 +56,7 @@ $0$ 是平凡界、其余记"有界"。按规格第 1.2 节，**推导出来的�
 | **F2** | `BVV12` 光顺聚合（NLAA 19 (2012) 441–469，定理 5.1） | `spd`,`fe-origin`,`mesh-h`,`agg-diam` | 多层 SA 收敛界（弱逼近常数随 $\nu$ 线性增长） | 有界 | ✅ 全文 |
 | **F3** | `BFV16` 光顺聚合改进分析（Czech. Math. J. 66(3) 2016，定理 5.8） | `spd`,`fe-origin`,`mesh-h`,`agg-diam` | $\mathrm{cond}(A,P) \le (1+C)^2(L-1) = O(L)$ | 有界 | ✅ 全文 |
 | **F4** | 两网格 Galerkin **刻画**（`XZ17-T45/T52`；`arXiv:1611.01917`） | `spd`,`exact-coarse`,`k-bounded` | 恒等式 $\|E\|_A^2 = 1 - 1/K(V_c)$；$O(1)$ 仅在 `k-bounded` 下 | $\infty$（精确粗解） | ✅ 全文 |
-| **F6** | `AMGr`（MacLachlan–Saad *SISC* 2007） | `spd`,`exact-coarse`,(?) | 两网格界 | $\infty$ | ⚠️ 未核原文 |
+| **F6** | `AMGr`（MacLachlan–Saad，UMSI 2006-17 / *SISC* 2007，定理 1） | `spd`,`exact-coarse`,`spectral-equiv`（$\lambda_{\min}(D_{ff}^{-1}A_{ff}) \ge 1$ 且块半正定） | **条件界** $\kappa \le \bigl(1+\sqrt{1-\lambda_M^{-1}}\bigr)^2\lambda_M^2\nu_M/\min(\lambda_m,\nu_m)$ | $\infty$ | ✅ 全文 |
 
 ### 支配计算
 
@@ -356,23 +356,25 @@ $N$ 与层数无关。在强各向异性拉伸网格上，沿细方向拉长的�
 
 这是第三条读原文后改掉的前沿条目（前两条：`XZ17` 是恒等式不是界；`BCKZ13` 整条越界）。
 
-### F6：全文取不到，但不影响任何现有判决
+### F6 `AMGr`：已核原文，在类内，但定理是转述的条件界
 
-两条都试过能走通的全部路线（作者主页、OpenAlex、osti.gov、dml.cz、Semantic Scholar）：
+取法同 Braess：Saad 主页链出 `reports.html`，论文在 `PDF/umsi-2006-17.pdf`，编号无从猜起。26 页，已归档。
 
-| | 著录 | 全文 |
-| --- | --- | --- |
-| F6 `AMGr`（MacLachlan–Saad *SISC* 2007） | 题面转述 | **取不到**。SIAM 403；`math.mun.ca` 主页不通；`cs.umn.edu/~saad/PDF/` 403 |
-| L2 Braess 1995 | 已确认：*Towards algebraic multigrid for elliptic problems of second order*, **Computing 55, 379–393 (1995)** | **已取到**（见下节），原文不含我们记的那条下界 |
+**先核 BCKZ13 栽的那一条，AMGr 过了。** 第 2 节由变分原理直接导出
+$P^\top APw_c = P^\top Ae$，于是 $R = P^\top$、$A_C = P^\top AP$——**是 Galerkin 乘积**，在本题算法类内。
 
-**影响范围（逐条核过）**：
+**但它的保证比原先记的弱，两处：**
 
-- **F6 不影响任何支配判决。** 它带 `exact-coarse` 而 F1 不带，前提不被包含，所以支配不了 F1；
-  反向 F1 要 `swcddm`、F6 不要，F1 也支配不了它。**两边都只用前提就判完了**——不依赖资源列，
-  符合第 2 节开头那条（推导出来的资源不能单独作为支配依据）。**无论它的确切内容是什么，
-  结论都是互不支配。** 准则 1 的结论不依赖它。
-- **L2 只服务 LB bonus。** 它不进上界前沿，不参与任何准则核验。
+1. **定理 1 是条件界**，要求 $\lambda_{\min}(D_{ff}^{-1}A_{ff}) \ge 1$ 且
+   $\begin{psmallmatrix} D_{ff} & -A_{fc} \\ -A_{cf} & A_{cc}\end{psmallmatrix}$ 半正定——
+   这是和 `BCKZ13` 同形的谱等价前提。
+2. **两个定理都不是该文自己的**：定理 1 "Paraphrasing Theorem 9 of [27]"，
+   定理 2 "Paraphrasing [15, Theorem 5.1]"。而且定理 2 界的是
+   $k^\star = \min_P \max_e \mu(P,e)$，即**同一粗集上最优插值**能达到的水平，
+   不是算法实际构造的那个 $P$——与 `XZ17` 同一类落差。
 
-**因此 Phase 1 的全部判决（五准则、$R_0$、$U$）都不依赖这两条。** 但：
-**在 F6 被用进任何一次支配计算之前、或在任何一份提交据 L2 申领 LB bonus 之前，必须先核原文。**
-到时可走的路线是请人类专家提供 PDF，或通过机构访问。
+**准则 1 的结论不变，现在是核过的而非推定的**：AMGr 带 `exact-coarse` 与 `spectral-equiv`，
+$R_0$（`NN12`）两者都不带；而 `NN12` 要 `swcddm`、AMGr 不要。互不支配。
+
+至此**前沿每一个成员都读过原文**。六条里有四条读后改了：`XZ17` 是恒等式不是界、
+`BCKZ13` 整条越界、L2 误归属给 Braess、AMGr 的前提不全。
