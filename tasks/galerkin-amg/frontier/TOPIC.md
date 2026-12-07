@@ -17,11 +17,14 @@
 
 **质量目标**：预条件后的条件数 $\kappa(ZA)$，越小越强。
 
-**资源预算**：一次循环的作用代价 $W_0 / \operatorname{nnz}(A)$，上限 $\Gamma_{\max}$。
+**资源预算**：一次循环的作用代价 $W_0 / \operatorname{nnz}(A)$。
 
 这个配对不是我们的选择，是程序侧已经这么度量的：实验把工作量预算**钉死**在
 $\Gamma_{\max} = 7.5$（lean）与 $14.0$（standard），然后**测量** $\kappa(Z_iA_i)$。按规格第 1.2 节
 "主要轴 = 程序分实际度量的那组量"，目标就是 $\kappa$，资源就是循环工作量。
+
+**但在前沿上这根轴是自由的，$\Gamma_{\max}$ 只属于程序侧。** 成员各自落在不同的资源处，
+F4 与 F6 就取 $\infty$。轴上按单调读：小代价上证到的界在大代价上都成立。
 
 文献的框法一致：AMG 理论的标准追求是"optimal"——$\kappa$ 与 $n$、$L$ 无关，同时每次循环
 $O(\operatorname{nnz})$。`NN12` 的标题就是 *An Algebraic Multigrid Method with **Guaranteed
