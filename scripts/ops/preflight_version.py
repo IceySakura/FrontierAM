@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Check that every asset a task version needs actually resolves, before a round burns hours.
+
+A version that inherits its instances owns only a statement, and seven separate places in the
+pipeline assumed a version owns everything: the sealing scripts, the task class's cases(), the
+three graders, the sample services, the Lean wrapper mounts, the local evaluator and the judge
+packet. Six of those were found by starting a run and watching it die four minutes later, each
+time with the reason truncated out of the stored error.
+
+This walks the same path without spending the hours. It does not grade anything; it answers
+"would a round get as far as the agent" and "would the reviewer have what the statement asks
+them to use".
+
+    python3 scripts/ops/preflight_version.py galerkin-amg-v4 hss-approximation-v6
+"""
+from __future__ import annotations
+
+import argparse
+import importlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OPS_PYTHON = ROOT / '.venv-ops/bin/python'
+DRIVERS = {'galerkin-amg': ('galerkin_amg', 'FRONTIERAM_AMG_VERSION', 'FRONTIERAM_AMG_DATA'),
+           'hss-approximation': ('hss_approximation', 'FRONTIERAM_HSS_VERSION', 'FRONTIERAM_HSS_DATA'),
+           'sfm-query-complexity': ('sfm_query_complexity', 'FRONTIERAM_SFM_VERSION', 'FRONTIERAM_SFM_DATA')}
+
+
+def check(name: str, ok: bool, detail: str = '') -> bool:
+    print(f"  {'PASS' if ok else 'FAIL'}  {name}" + (f'  — {detail}' if detail else ''))
+    return ok
+
+
+def preflight(task: str) -> bool:
+    family, version = task.rsplit('-', 1)
+    vdir = ROOT / 'tasks' / family / 'versions' / version
+    print(f'\n{task}')
+    good = True
+
+    good &= check('version directory', vdir.is_dir(), str(vdir))
+    if not vdir.is_dir():
+        return False
+
+    spec = json.loads((vdir / 'task.json').read_text())
+    for key, rel in spec.get('data', {}).items():
+        good &= check(f'data.{key}', (ROOT / 'tasks' / family / rel).exists(), rel)
+
+    for part in ('workspace/task', 'workspace/tools', 'workspace/examples', 'lean'):
+        good &= check(part, (vdir / part).is_dir())
+
+    sep = '\n---\n\n'
+    parts = [vdir / 'workspace/task' / n for n in ('DUAL.md', 'problem.md', 'THEORY_PROBLEM.md')]
+    if all(p.exists() for p in parts):
+        want = sep.join(p.read_text() for p in parts)
+        good &= check('statement.md regenerates', want == (vdir / 'statement.md').read_text())
+
+    good &= check('no TODO in task.json', 'TODO' not in json.dumps(spec, ensure_ascii=False))
+
+    sealed = ROOT / '.runtime-ops' / task
+    good &= check('sealed package', (sealed / 'lock.json').exists() and (sealed / 'public.tar').exists())
+
+    sys.path.insert(0, str(ROOT))
+    from arena.tasks import TASKS  # noqa: E402
+    from arena.native import HARNESS_IMAGES, SCORING_DISCLOSURE  # noqa: E402
+
+    good &= check('registered in arena.tasks', task in TASKS)
+    good &= check('harness image', task in HARNESS_IMAGES)
+    good &= check('scoring disclosure', bool(SCORING_DISCLOSURE.get(task)))
+
+    mod, env_version, env_data = DRIVERS.get(family, (None, None, None))
+    if mod:
+        obj = TASKS.get(task)
+        for split in ('samples', 'public', 'private'):
+            os.environ[env_data] = split
+            try:
+                n = len(obj.cases()) if split != 'samples' else -1
+                good &= check(f'cases() {split}', split == 'samples' or n > 0, '' if split == 'samples' else f'{n} cases')
+            except Exception as exc:
+                good &= check(f'cases() {split}', False, f'{type(exc).__name__}: {exc}')
+        os.environ[env_version] = version
+        done = subprocess.run([str(OPS_PYTHON), '-c', f'import sys; sys.path.insert(0, {str(ROOT)!r});'
+                               f' import arena.operator_drivers.{mod}'],
+                              capture_output=True, text=True, env={**os.environ, env_version: version})
+        good &= check(f'driver {mod} imports', done.returncode == 0, done.stderr.strip().splitlines()[-1:][0]
+                      if done.returncode else '')
+
+    baseline = ROOT / 'var/stores/store-public-v63/baselines' / task
+    alt = list((ROOT / 'var/stores/store-public-v63').glob(f'**/{task}-*'))
+    good &= check('public v6.3 baseline', baseline.exists() or bool(alt))
+
+    dossier = ROOT / 'tasks' / family / 'frontier'
+    good &= check('frontier dossier for the judge', dossier.is_dir() and any(dossier.glob('*.md')))
+    return bool(good)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('tasks', nargs='+')
+    args = ap.parse_args()
+    return 0 if all([preflight(t) for t in args.tasks]) else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

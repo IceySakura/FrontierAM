@@ -12,7 +12,6 @@
 
 提示中的时限是实验与理论合计的墙钟时间。开发容器有 1 个物理核、8 GiB 内存，预装 Lean 4.35、Mathlib 与 CSLib。开发时可通过 `HTTPS_PROXY` 查阅公共学术网站；GitHub 及其镜像、包索引、在线大模型服务与内网不可访问，请求均有记录。程序评测在单核、4 GiB 的离线容器中进行。
 
-
 ---
 
 # 实验部分：黑盒值预言机下的次模函数极小化（SFM）
@@ -102,7 +101,6 @@ g_i(\hat{S}_i) := \max\!\left(0,\; \frac{f_i(\hat{S}_i) - f_i^*}{\min(f_i(\empty
 样例元数据与两份参照的样例误差位于 `/workspace/samples/samples.json`。运行 `python3 /workspace/tools/local_eval.py /workspace/submission` 可通过样例预言机（`/run/sfm-samples/oracle.sock`）验证协议并计算 12 个样例的误差与得分。
 
 `/opt/frontieram/bin/submit --test` 只反馈程序分。隐藏公开集有 48 例，与最终私有集的规模、族和预算档同分布，种子不同；反馈列出程序总分及按族得分，方括号内是按族与预算档分层自助抽样得到的 95% 区间。
-
 
 ---
 
