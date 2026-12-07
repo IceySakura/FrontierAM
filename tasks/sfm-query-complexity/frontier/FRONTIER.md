@@ -203,6 +203,25 @@ return the minimum-valued threshold set of that recorded point
 
 The stated integer routine sets a tolerance strictly below one quantum. In the volume proof, the cube at a minimizing vertex with side length \(r=\delta/(6\,\mathrm{scale})\) has all Lovász values at most \(f^*+4r\,\mathrm{scale}\); it cannot remain in a body of smaller volume. This is the real-additive reading of LSW15's proof, not a second algorithm. The faster-arithmetic Vaidya/LSW logarithmic algorithm keeps a volumetric barrier, drops rows of low leverage, inserts shallow separation cuts when none can be dropped, and recenters; it must not be assigned Cor. 70's accuracy log while using the distinct main Theorem 66 implementation.
 
+### `WOLFE` 已核原文：`CJK2` 的修正是什么，以及 `r4` 为什么被它覆盖
+
+`CJK2_author_revision.pdf`（9 页，作者主页）。**Theorem 5 原文**：若 $x \in B_f$ 满足
+$\|x\|^2 \le x^\top q + \varepsilon$ 对一切 $q \in B_f$，按 $x$ 升序重排下标后
+**存在** $1 \le k \le n$ 使 $f(\{1,\dots,k\}) \le \min_S f(S) + 2\sqrt{n\varepsilon}$。
+
+**档案此前所说的"修正"即此**：紧随定理的一句 remark——"in a previous version of the paper we had
+a weaker result – $n$ instead of $\sqrt n$. We thank Francis Bach"。存档版的因子是 $n$，修订版是 $\sqrt n$。
+
+**不需要整数前提。** 整数只出现在 Theorem 1（精确、伪多项式 $O((n^3EO+n^4)F^2)$）里，本题不用那一条；
+本题度量的是实值加性间隙，正是 Theorem 5 的契约。
+
+**`r4` 的舍入被覆盖。** Theorem 5 是对前缀的**存在性**陈述，所以舍入必须扫前缀并取最优——
+`r4` 正是沿 `argsort(x)` 做层集扫描。它额外评估存档版的间隙候选，而在**超集**上取最小不会大于
+在前缀集上取最小，故界不受影响。
+
+**一处如实记下的限制**：`r4` 的前缀扫描跑在**剩余预算**上，可能看不全 $n$ 个前缀，
+此时"存在某个 $k$"的保证未被完整兑现。这与另两题参照所用的参数缩减同类，此处写明而非默认。
+
 ### WOLFE — CJK2 Algorithm 1 and Theorem 5; LJ15 Algorithms 3–5
 
 ```text
