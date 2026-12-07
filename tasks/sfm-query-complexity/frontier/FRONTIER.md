@@ -608,3 +608,47 @@ Scope check against the [six v4 families](../versions/v4/workspace/task/problem.
 5. **Practically genuinely strong R₀ — FAIL for CJK14; UNSETTLED for any replacement.** The [pre-registered v4 head-to-head](../references/r4/SELECTION.md) chose CJK14 on the 60 public/sample cases (raw \(E_{60}=0.4496\), ALS20 \(0.9221\), weak \(0.7258\)). It did not test a Lovász cutting-plane solver. The [graded score](../../../var/stores/store-v63/results/job-20261207T115803Z-fb9126/score.json) has raw \(E=0.1243982196\) for the [shaved-face solver](../../../var/stores/store-v63/results/job-20261207T115803Z-fb9126/grade/source/README.md), against local \(W=0.4323107393\) and \(U=0.7053193424\); ratio \(E/W=0.28775\), \(0/72\) failures. Under v4's same-run below-reference mapping \(100-50E/W\), that is **85.61 / 100** versus reference **50 / 100**. The solver maintains primal incumbents and an affine lower model, prices star/chain/fractional faces, and is not Fujishige–Wolfe. Its submitted theorem gives \(O(n+nW_{\rm width}^2/\delta^2)\), not a claim of small error at \(6n\) on every instance; it is not a new published human anchor. Independently, [Bach §12.1](https://arxiv.org/abs/1111.6453) found the analytic-center cutting-plane method stronger than MNP across five examples including GENRMF, but in greedy iterations on different inputs, not under this head-to-head or with a verified sharper query guarantee for that concrete implementation. EN26-det and LSW have their own theorems; neither inherits the shaved-face result or Bach's measurements. A coupled finite-budget comparison with an eligible paper implementation is still needed before criterion 5 can pass. The frontier standard permits tuning only within the candidate paper's published grid; r4's benchmark pre-registration does not replace that grid. No new runs were made in Phase 1.
 
 Consequently this topic is **not ready to freeze** under all five criteria. Keep the existing v4 reference as historical evidence, not as the rebuilt \(R_0\).
+
+## Per-family tags for the zero-coverage gate
+
+Standard section 3.2: premise tags satisfied by **no** scored family means the theorem is not
+about this problem, so $G = 0$; partial coverage passes the gate and only reduces the band.
+Family definitions from `versions/v4/workspace/task/problem.md` section 3.
+
+Two tags hold on all six by construction (`problem.md` lines 9 and 60): the instances are
+normalised to the critically balanced form $f(\varnothing) = f(V) = 0$, and no variable is
+trivially eliminable. Nothing is supplied beyond the value oracle.
+
+| family | `I` integer-valued | `QUAD` | `MOD` | `SYM` | `K(k)` sparse minimiser | `BAL` | `NO-ELIM` | `Mknown`/`Fknown` |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `genrmf_long` | ✅ capacities in $[1,100]$ | ✅ s–t cut | ✗ | ✗ | ✗ | ✅ | ✅ | ✗ |
+| `genrmf_wide` | ✅ | ✅ | ✗ | ✗ | ✗ | ✅ | ✅ | ✗ |
+| `concave_over_modular` | ✗ lognormal weights | ✗ | ✗ | ✗ | ✗ | ✅ | ✅ | ✗ |
+| `clustered_concave` | ✗ | ✗ | ✗ | ✗ | ✗ | ✅ | ✅ | ✗ |
+| `logdet_dpp` | ✗ log-determinant | ✗ | ✗ | ✗ | ✗ | ✅ | ✅ | ✗ |
+| `cgjs_layered` | ✗ | ✗ | ✗ | ✗ asymmetric gating | ✗ | ✅ | ✅ | ✗ |
+
+### What this decides
+
+**`Mknown` / `Fknown` cover 0 / 6.** The program gets a black-box value oracle and nothing else
+(`problem.md` line 11); no range is supplied. So every guarantee that needs a supplied range --
+`PG-M`, the `Mknown` branch of `CP-LOG`, `ALS-A` as proven, `CLSW-I`/`CLSW-IK`, `ALS-KI`,
+`CGJS23-Parallel` -- **covers no scored instance**. A submission resting on one of those
+premises gets $G = 0$, not a low band. An algorithm may of course *measure* a range inside its
+budget and charge the queries, but then the premise is discharged rather than assumed.
+
+**`I` covers 2 / 6.** Only the two GENRMF cut families are integer-valued. So every exact
+integer-valued guarantee -- the archival Wolfe endpoints, `LSW15` Thm. 66 and Cor. 70,
+`ALS-KI` -- reaches at most a third of the instances. The gate passes and the band is reduced.
+
+**`QUAD` covers 2 / 6, and they are the same two.** The quadratic and cut-structure track
+(`QUAD`, `QUAD-m`, `QUAD-A`, `MOD`, `ST-D`, `ST-R`) lives entirely on the GENRMF families.
+That whole branch of the frontier is reachable on exactly one third of this task.
+
+**`K(k)` covers 0 / 6.** `problem.md` certifies $|S^*|/n \in [0.15, 0.85]$ offline, so minimisers
+are strictly central and never sparse. Every sparse-minimiser guarantee -- `CLSW-IK`, `CGJS-KW`,
+`CGJS-KS`, `ALS20` Thm. 2 -- **covers no scored instance** and scores $G = 0$ if relied on.
+
+**Only the general real deterministic track reaches all six**: `EXACT`, `CP-LOG`, `WOLFE`, `PG`,
+`HRRS-A` and the general `ALS-A` contract. That is where a submission has to live to avoid the
+gate, and it is the same track `TRIVIAL-BOUND` sits on.
