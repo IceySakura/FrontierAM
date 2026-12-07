@@ -30,7 +30,20 @@ os.environ.setdefault('MKL_NUM_THREADS', '1')
 ROOT = Path(__file__).resolve().parents[2]
 VERSION_NAME = os.environ.get('FRONTIERAM_AMG_VERSION', 'v1')
 VERSION = ROOT / 'tasks/galerkin-amg/versions' / VERSION_NAME
-sys.path.insert(0, str(VERSION / 'generation'))
+def _generation_dir(version_dir: Path) -> Path:
+    """Where this version's generator lives.
+
+    A version that inherits its instances has no generation/ of its own and points at the
+    donor through task.json, so follow that rather than assuming the directory is adjacent.
+    """
+    own = version_dir / 'generation'
+    if own.is_dir():
+        return own
+    spec = json.loads((version_dir / 'task.json').read_text())
+    return (version_dir.parents[1] / spec['data']['generator']).resolve().parent
+
+
+sys.path.insert(0, str(_generation_dir(VERSION)))
 from amg_core import (  # noqa: E402
     ERROR_CAP,
     aggregate,
