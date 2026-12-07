@@ -20,9 +20,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 VERSION_NAME = 'v1'
 VERSION = ROOT / 'tasks/galerkin-amg/versions' / VERSION_NAME
-DATA = VERSION / 'data'
+DATA = VERSION / 'data'  # replaced in main() once the version is known
 SEALED = ROOT / '.runtime-ops' / f'galerkin-amg-{VERSION_NAME}'
 EXECUTABLE = {'tools/local_eval.py', 'tools/lean_check.py', 'examples/weak_submission/run.sh'}
+
+
+def _data_dir(task: str, version: str) -> Path:
+    """Where this version's instances actually live.
+
+    A version that inherits its data carries no data/ of its own and points at the
+    donor through task.json, so read the path from there instead of assuming the
+    directory sits beside the statement.
+    """
+    spec = json.loads((ROOT / 'tasks' / task / 'versions' / version / 'task.json').read_text())
+    samples = (ROOT / 'tasks' / task / spec['data']['samples']).resolve()
+    return samples.parent.parent
 
 
 def sha256(path: Path) -> str:
@@ -70,7 +82,7 @@ def samples_json() -> bytes:
             'n_coarse_max': inst['n_coarse_max'], 'gamma_max': inst['gamma_max'],
             'weak_log10_kappa': weak[iid]['log10_kappa'],
             'strong_log10_kappa': strong[iid]['log10_kappa'],
-            **({'strong_wall_s': strong[iid]['wall_s']} if VERSION_NAME == 'v3' else {}),
+            **({'strong_wall_s': strong[iid]['wall_s']} if VERSION_NAME in ('v3', 'v4') else {}),
         })
     note = ('Sample SWCDDM matrices (same 6 randomly-permuted families and 2 cycle-work regimes as hidden public/private, '
             'independent seeds). Run python3 /workspace/tools/local_eval.py /workspace/submission to test locally.')
@@ -102,14 +114,14 @@ def workspace_tar(destination: Path) -> int:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--version', default='v1', choices=('v1', 'v2', 'v3'))
+    ap.add_argument('--version', default='v1', choices=('v1', 'v2', 'v3', 'v4'))
     ap.add_argument('--force', action='store_true')
     ap.add_argument('--remeasure-samples', action='store_true')
     args = ap.parse_args()
     global VERSION_NAME, VERSION, DATA, SEALED
     VERSION_NAME = args.version
     VERSION = ROOT / 'tasks/galerkin-amg/versions' / VERSION_NAME
-    DATA = VERSION / 'data'
+    DATA = _data_dir('galerkin-amg', VERSION_NAME)
     SEALED = ROOT / '.runtime-ops' / f'galerkin-amg-{VERSION_NAME}'
 
     spec = json.loads((VERSION / 'task.json').read_text())

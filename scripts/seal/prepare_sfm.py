@@ -20,9 +20,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 VERSION_NAME = 'v1'
 VERSION = ROOT / 'tasks/sfm-query-complexity/versions/v1'
-DATA = VERSION / 'data'
+DATA = VERSION / 'data'  # replaced in main() once the version is known
 SEALED = ROOT / '.runtime-ops/sfm-query-complexity-v1'
 EXECUTABLE = {'tools/local_eval.py', 'tools/lean_check.py', 'examples/weak_submission/run.sh'}
+
+
+def _data_dir(task: str, version: str) -> Path:
+    """Where this version's instances actually live.
+
+    A version that inherits its data carries no data/ of its own and points at the
+    donor through task.json, so read the path from there instead of assuming the
+    directory sits beside the statement.
+    """
+    spec = json.loads((ROOT / 'tasks' / task / 'versions' / version / 'task.json').read_text())
+    samples = (ROOT / 'tasks' / task / spec['data']['samples']).resolve()
+    return samples.parent.parent
 
 
 def sha256(path: Path) -> str:
@@ -100,13 +112,13 @@ def workspace_tar(destination: Path) -> int:
 def main() -> None:
     global VERSION_NAME, VERSION, DATA, SEALED
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--version', default='v1', choices=('v1', 'v2', 'v3', 'v4'))
+    ap.add_argument('--version', default='v1', choices=('v1', 'v2', 'v3', 'v4', 'v5'))
     ap.add_argument('--force', action='store_true')
     ap.add_argument('--remeasure-samples', action='store_true')
     args = ap.parse_args()
     VERSION_NAME = args.version
     VERSION = ROOT / 'tasks/sfm-query-complexity/versions' / VERSION_NAME
-    DATA = VERSION / 'data'
+    DATA = _data_dir('sfm-query-complexity', VERSION_NAME)
     SEALED = ROOT / '.runtime-ops' / f'sfm-query-complexity-{VERSION_NAME}'
 
     spec = json.loads((VERSION / 'task.json').read_text())

@@ -10,6 +10,7 @@
 
 **开发与测试。** 提示给出的时限为两部分合计的墙钟时间。开发容器有 1 个物理核、8 GiB 内存，预装离线 Lean 4.35、Mathlib 与 CSLib。开发时可通过 `HTTPS_PROXY` 查阅公开文献；代理拒绝访问 GitHub 及其镜像、包索引、在线大模型服务与内网，并记录请求。程序评测离线运行。
 
+
 ---
 
 # 实验部分：黑盒矩阵向量乘下的层次半可分矩阵（HSS）逼近
@@ -95,6 +96,7 @@ $U$ 是全局秩-$k$ 随机 SVD 加粗略叶对角估计（`r1/weak`）的本机
 将完整源码、`README.md` 和可执行 `run.sh` 放在 `/workspace/submission`；需要编译时可附 `build.sh`，评测前在离线容器内执行一次。评测容器不挂载 `/workspace/tools`，使用 `hss_client.py` 时请把它随源码提交。
 
 `/workspace/samples/samples.json` 含 12 个样例及两份参照的误差。运行 `python3 /workspace/tools/local_eval.py /workspace/submission` 可通过样例预言机（`/run/hss-samples/oracle.sock`）核对交互协议与逐例误差。`/opt/frontieram/bin/submit --test` 在与私有集同分布的 48 个隐藏公开实例上反馈程序分及按族得分，方括号内是按族与预算档分层自助抽样的 95% 区间。理论与耦合由最后的评审判定。
+
 
 ---
 
