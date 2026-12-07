@@ -1,0 +1,43 @@
+{
+  "theory_band": "dominated",
+  "theory_band_score": 20,
+  "nearest_frontier_member": "T0",
+  "placement_by_axis": {
+    "premises": "superset - T0 has spd; C2 adds swcddm and uses graph-matching coarsening (matching).",
+    "objective_vs_resource": "worse - wherever a C2 cycle is returned and affordable, the zero-work T0 guarantee kappa(A) is strictly better than C2's certified 2*kappa(A)/(eta_f*(2-eta_f)); T0 is also available below C2's work threshold."
+  },
+  "lean_factor": 0.8,
+  "lean_reason": "There is no Lean theorem or comparator verdict in the packet; the scored proposition was checked in prose.",
+  "lb_bonus": 0,
+  "lb_reason": "No lower-bound improvement or matching lower bound is claimed or proved.",
+  "families_covered": 6,
+  "theory_score": 16.0,
+  "coupling": {
+    "algo_code": true,
+    "algo_theory": true,
+    "code_theory": true,
+    "gate": 1
+  },
+  "coupling_evidence": {
+    "algo_code": "run.sh invokes solve.py, which builds the first feasible hierarchy with one coarsening routine outside the candidate loop, varies only the two Jacobi damping parameters, and saves the earliest minimum-Ritz candidate's Galerkin prolongators and V-cycle metadata; error exits supply no alternate output.",
+    "algo_theory": "The exact-arithmetic proof covers every successfully built hierarchy and each of the 24 weighted-Jacobi V-cycles individually, so it covers the returned candidate without assuming that short Ritz estimates rank true condition numbers correctly.",
+    "code_theory": "Both cited records are present by filename in test_feedback; all 60 selected outputs have 0 < lmin <= lmax <= 1 (maximum lmax 0.9999829275998361), and the quoted errors, pass count, winners, Ritz values, evaluated condition numbers and audit tolerances reconcile."
+  },
+  "program_score": 46.95,
+  "total": 27.40802802100144,
+  "proof_steps_checked": [
+    "Composed matching indicators have full column rank; the 0.95/g_l prolongator smoother is invertible, so each exact Galerkin matrix is SPD.",
+    "Weighted Jacobi is self-adjoint and strictly contractive in the level energy norm for all candidate dampings. The exact coarse correction is an energy projection; an inexact recursive correction bounded by the exact inverse gives a middle error factor between zero and the identity.",
+    "Induction from the terminal exact solve puts the spectrum of each candidate ZA in (0,1] and proves the coarse inverse bounds needed at the next finer level.",
+    "At the finest SWCDDM level g_0 <= 2; the diagonal Rayleigh bound and the inequality 1-(1-t)^(2*nu) >= t*(2-t) give the stated factor, uniformly at most 50/9.",
+    "Successful output uses the exact prescribed V-cycle work recurrence and a terminal dimension at most 24; the bound is independent of the Ritz ordering.",
+    "All 60 stored traces contain the complete damping grid and select its first short-Ritz minimum; the spectral prediction and numeric quotations reconcile with the packet records."
+  ],
+  "proof_steps_unverified": [
+    "Construction success on every SWCDDM matrix at every budget, a uniform sparsity bound for the coarse hierarchy, and a floating-point spectral theorem are not claimed or proved.",
+    "The packet has no input/output NPZ files or original condition numbers kappa(A), so the raw witness CSR/damping comparisons and the multiplicative condition-number inequality were not independently replayed on the recorded inputs.",
+    "F6's full pseudocode is marked as not transcribed in the dossier, so only its supplied two-grid method description and assumptions were available for the reproduction check."
+  ],
+  "confidence": "high",
+  "notes": "T1 exactness is not attained by the proved envelope; no frontier member is dominated by C2. The supplied 46.95 is used unchanged: program_score.json explicitly labels its underlying run as the 12-case sample, despite the private_set key. The differently calibrated feedback scores are not substituted."
+}
