@@ -458,6 +458,10 @@ def _eval_cfg(cfg: dict) -> dict:
         'tight': agg_all['tight'], 'moderate': agg_all['moderate'],
         'families': agg_all['families'],
         'failures': failures, 'max_case_s': round(max_case_s, 3),
+        # Archived so a later reader can pair the winner against a rival case by case.
+        # Without this the selection's 1e-4 tie threshold cannot be checked against the
+        # roughly 0.03 spread the comparison actually has.
+        'rows': rows,
     }
 
 
