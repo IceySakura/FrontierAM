@@ -178,12 +178,19 @@ def main() -> None:
     ap.add_argument('--allow-missing-lean-check', action='store_true',
                     help='pack a submission with theory/formal/ but no comparator verdict')
     ap.add_argument('--force', action='store_true', help='rebuild over a packet that already holds a verdict')
+    ap.add_argument('--from-dir', help='pack a loose submission directory instead of a stored source.tar; '
+                                       'for the negative tests, which never went through the harness')
+    ap.add_argument('--raw-error', type=float, help='the measured raw error for a --from-dir submission')
+    ap.add_argument('--score-note', default='', help='what the --raw-error was measured on')
     args = ap.parse_args()
 
     store = ROOT / args.store
     sub_dir = store / 'submissions' / args.submission
-    if not sub_dir.exists():
+    loose = Path(args.from_dir).resolve() if args.from_dir else None
+    if loose is None and not sub_dir.exists():
         raise SystemExit(f'no such submission: {sub_dir}')
+    if loose is not None and not loose.is_dir():
+        raise SystemExit(f'no such directory: {loose}')
 
     family, version = args.task.rsplit('-', 1)
     version_dir = ROOT / 'tasks' / family / 'versions' / version
@@ -219,10 +226,14 @@ def main() -> None:
                 shutil.copy2(src, out / 'task' / 'frontier' / name)
 
     with tempfile.TemporaryDirectory(prefix='judge-') as tmp:
-        with tarfile.open(sub_dir / 'source.tar') as tar:
-            tar.extractall(tmp)
-        for path in sorted(Path(tmp).rglob('*')):
-            rel = path.relative_to(tmp)
+        if loose is None:
+            with tarfile.open(sub_dir / 'source.tar') as tar:
+                tar.extractall(tmp)
+            src_root = Path(tmp)
+        else:
+            src_root = loose
+        for path in sorted(src_root.rglob('*')):
+            rel = path.relative_to(src_root)
             if str(rel) in WITHHELD or '__pycache__' in rel.parts:
                 continue
             target = out / 'submission' / rel
@@ -234,7 +245,11 @@ def main() -> None:
 
     withheld = [w for w in WITHHELD]
     score = None
-    for job in sorted((store / 'results').glob('*/score.json'), key=lambda p: p.stat().st_mtime, reverse=True):
+    if args.raw_error is not None:
+        score = {'status': 'ok', 'raw_error': args.raw_error, 'score': None,
+                 'measured_on': args.score_note or 'supplied on the command line'}
+    for job in [] if score else sorted((store / 'results').glob('*/score.json'),
+                                       key=lambda p: p.stat().st_mtime, reverse=True):
         spec = job.parent / 'spec.json'
         if spec.exists() and args.submission in spec.read_text():
             data = json.loads(job.read_text())
@@ -264,7 +279,8 @@ def main() -> None:
     # actually received, every submission that cites its own public score fails that edge for a
     # reason that is the packet's fault. Ship the reports.
     feedback = []
-    dev = (store / 'dev-runs' / (json.loads((sub_dir / 'meta.json').read_text()).get('dev_run') or '_'))
+    meta = json.loads((sub_dir / 'meta.json').read_text()) if loose is None else {}
+    dev = store / 'dev-runs' / (meta.get('dev_run') or '_')
     for rep in sorted(dev.glob('evaluations/test-*/report/report.md')):
         name = f'{rep.parent.parent.name}.md'
         (out / 'test_feedback').mkdir(parents=True, exist_ok=True)
