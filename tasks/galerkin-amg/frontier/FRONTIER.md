@@ -112,7 +112,8 @@ Galerkin 乘积。**
 | id | 结果 | 内容 | 证据 |
 | --- | --- | --- | --- |
 | L1 | 平凡工作量下界 | 任何读完 $A$ 的方法至少 $\Omega(\operatorname{nnz}(A))$ | ✅ 定义 |
-| L2 | Braess 1995；Notay–Vassilevski (*NLAA* 2008) | caliber-1 未光顺聚合 V-cycle 的条件数退化 | ⚠️ 未核原文 |
+| L2 | Notay–Vassilevski (*NLAA* 2008) | caliber-1 未光顺聚合 V-cycle 的条件数退化 | ⚠️ **未核原文；在核实前不得据此申领 LB bonus** |
+| ~~L2b~~ | ~~Braess 1995~~ | **删除**：核原文后确认该文不含此结果 | ✅ 全文（见下） |
 
 LB bonus 的判法（规格第 3.3 节）：**固定提交自己算法依赖的前提**，看它有没有严格收紧这组前提下
 已知的（或可平凡推出的）下界。算法类由题目第 1 节的计算模型固定，不可议价。
@@ -334,14 +335,35 @@ $N$ 与层数无关。在强各向异性拉伸网格上，沿细方向拉长的�
 3. **转写粒度请人类专家签字**（T0、F1、F3 已转写，F4 与原 F5 无算法可转写，F6 待核）。
    它决定负面测试 B3 与此后所有光顺聚合类提交的复现判定。
 
-### F6 与 L2：全文取不到，但不影响任何现有判决
+
+### Braess 1995：全文已取到，原文不含我们记的那条下界
+
+取法记一笔，因为之前所有路线都失败在同一个地方：全文就挂在作者主页
+`homepage.ruhr-uni-bochum.de/Dietrich.Braess/AMG.ps`，从出版物列表 `brlit.html` 的第 89 条旁边链出，
+但那个 href 写成了 `http:AMG.ps`（少两个斜杠），所以按链接走一律取不到。
+文件是 1990 年 dvips 生成的 PostScript，本机没有 ghostscript、`pymupdf` 也读不了 PS，
+但 dvips 把文字原样留在 `show` 串里，按出现顺序抽出即可重建（断词处会分开，不影响阅读）。
+已归档 `BRAESS_1995_Computing.ps` 与重建的 `.txt`（31827 字符）。
+
+**读后的判决**：该文是一篇**方法论文**——提出一个面向 SPD 矩阵的 AMG 预条件子并报实验。
+全文**没有任何编号的定理、引理或命题**，没有 caliber-1 分析，没有"未光顺聚合"，也没有任何退化结论；
+"aggregation" 只出现两次且都是引用他人（Chatelin–Miranker）；关于 V-cycle 的话是"W-cycle 未必更好"
+这类实验观察。
+
+所以把"caliber-1 未光顺聚合 V-cycle 条件数退化"记在 Braess 名下是错的，已删。
+这一条服务 LB bonus，而 LB bonus 要求"在同一前提下严格收紧已知下界"——
+基准本身不存在的话，这个加分无从谈起。该结果现在只挂 Notay–Vassilevski，**仍未核**。
+
+这是第三条读原文后改掉的前沿条目（前两条：`XZ17` 是恒等式不是界；`BCKZ13` 整条越界）。
+
+### F6：全文取不到，但不影响任何现有判决
 
 两条都试过能走通的全部路线（作者主页、OpenAlex、osti.gov、dml.cz、Semantic Scholar）：
 
 | | 著录 | 全文 |
 | --- | --- | --- |
 | F6 `AMGr`（MacLachlan–Saad *SISC* 2007） | 题面转述 | **取不到**。SIAM 403；`math.mun.ca` 主页不通；`cs.umn.edu/~saad/PDF/` 403 |
-| L2 Braess 1995 | **已确认**：*Towards algebraic multigrid for elliptic problems of second order*, **Computing 55, 379–393 (1995)**，见作者主页出版物列表 | **取不到**。该列表无 PDF 链接；Springer 不可达 |
+| L2 Braess 1995 | 已确认：*Towards algebraic multigrid for elliptic problems of second order*, **Computing 55, 379–393 (1995)** | **已取到**（见下节），原文不含我们记的那条下界 |
 
 **影响范围（逐条核过）**：
 
