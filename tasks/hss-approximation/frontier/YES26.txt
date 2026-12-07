@@ -1,0 +1,2306 @@
+QUASI-OPTIMAL RANDOMIZED RECOVERY OF H2 MATRICES
+ANNA YESYPENKO∗
+Abstract.
+An H2 matrix represents well-separated interactions using nested low-rank bases
+while retaining nearby interactions explicitly. We consider the problem of constructing an explicit,
+strongly admissible H2 approximation using only products with the matrix and its adjoint, and
+develop two randomized recovery algorithms on an adaptive geometric hierarchy.
+Carried recovery begins with a single pair of dense Gaussian test matrices, without hierarchy-
+specific probing, and updates the resulting forward–adjoint sketches across levels.
+All operator
+samples can therefore be acquired in one batch.
+Resketched recovery applies the same recovery
+procedure using fresh Gaussian test matrices at each level.
+For this variant, we prove a global
+quasi-optimal bound on the expected Frobenius error relative to the best approximation with the
+prescribed hierarchy, rank bounds, and retained near-neighbor pattern.
+Carried recovery requires only O(k+p) applications of the matrix and its adjoint, independent of
+tree depth, whereas resketched recovery requires O((k + p) log(N/k)) on trees of logarithmic depth.
+Here N is the matrix dimension, k the maximum prescribed box rank, and p the oversampling
+parameter. These bounds assume bounded near-neighbor counts and O(k) local dimensions. Ex-
+periments on Laplace, Dirichlet-to-Neumann, and Helmholtz operators in two and three dimensions
+with up to 1.28 million unknowns show that, with sufficient oversampling, carried recovery achieves
+nearly refinement-independent error and accuracy comparable to resketched recovery while using
+many fewer operator applications. Its compressed application cost scales linearly for a fixed rank.
+Key words. hierarchical matrices, randomized numerical linear algebra, matrix-free recovery,
+strong admissibility
+1. Introduction. Large dense matrices arise throughout scientific computing,
+particularly from discretizations of nonlocal operators. Although dense, many such
+matrices inherit structure that admits efficient approximate representations. Parti-
+tioning the degrees of freedom geometrically exposes numerically low-rank interactions
+between well-separated groups, while the comparatively few nearby interactions are
+stored densely. The fast multipole method [13, 14] and hierarchical matrix represen-
+tations [5, 15, 16] exploit this distinction. Hierarchical matrix formats can reduce
+storage and matrix–vector application costs to nearly linear complexity.
+For suit-
+able problems, the H2 format further exploits nested low-rank structure across scales,
+enabling linear storage and matrix–vector product cost [3, 4, 17].
+In many applications, however, the matrix is not explicitly available. Instead,
+one has access only to routines for applying A and A∗, for example through partial
+differential equation (PDE) or integral-equation solvers, or other implicit operator
+evaluations. Individual matrix entries may be expensive to obtain or unavailable al-
+together. This motivates the matrix-free recovery problem considered here: construct
+an explicit H2 approximation using only matrix–vector products with A and A∗,
+while minimizing the number of such products.
+The difficulty is that hierarchical structure is local and multiscale, whereas a
+matrix–vector product is global. Multiplication by a dense test matrix simultaneously
+mixes interactions across multiple spatial scales.
+Multilevel recovery methods can
+separate these interactions by processing the hierarchy one level at a time. However,
+forming fresh sketches at successive levels makes the required number of matrix–vector
+products grow with the depth of the hierarchy. This cost is particularly important
+when each application of A or A∗requires an expensive numerical solve.
+∗The Department of Mathematics, The Ohio State University (yesypenko.1@osu.edu).
+1
+arXiv:2610.04574v1  [math.NA]  3 Oct 2026
+2
+A. YESYPENKO
+We develop two closely related randomized algorithms for matrix-free H2 recovery
+on an adaptive geometric hierarchy. Our contributions are:
+C1. Carried randomized recovery. We introduce carried recovery, which con-
+structs an explicit H2 representation from one forward–adjoint sketch pair.
+The initial test matrices are fully dense Gaussian matrices and require no
+hierarchy-specific probing pattern.
+Under the geometric assumptions and
+rank conditions in Subsection 4.3, the method requires O(k + p) queries to
+each of A and A∗, independent of tree depth. Here k is the maximum pre-
+scribed box rank and p is the oversampling parameter.
+C2. Resketched recovery with a global quasi-optimal guarantee. Res-
+ketched recovery draws fresh Gaussian test matrices at each level.
+For a
+prescribed hierarchy, rank bounds, and nearby interactions, we prove
+E
+A −eA
+
+F ≤
+p
+2(L −ℓ0 + 1) β OPT,
+where OPT is the best Frobenius-norm approximation error in the prescribed
+H2 class and β is an explicit local recovery factor. Under fixed geometric
+bounds and oversampling proportional to rank, β remains bounded. On trees
+of logarithmic depth, resketched recovery uses O((k + p) log(N/k)) queries of
+A and A∗. Here, L −ℓ0 + 1 is the number of processed levels and N is the
+matrix dimension.
+C3. A controlled numerical comparison of sample reuse. We evaluate the
+two algorithms on Laplace, Dirichlet-to-Neumann, and Helmholtz operators
+with up to 1.28 million unknowns. The methods share the same multilevel
+recovery procedure and differ primarily in how samples are supplied across
+levels, so the experiments directly compare fresh and reused sampling. With
+sufficient oversampling, carried recovery attains accuracy comparable to res-
+ketched recovery while using fewer operator applications.
+C4. A telescoping multilevel approximation on adaptive trees. We re-
+organize the hierarchical approximation into a telescoping form in which the
+same one-level recovery problem appears at every scale, including on adaptive
+trees with leaves at different depths. With nested orthonormal bases, the re-
+sulting levelwise contributions are mutually orthogonal in the Frobenius inner
+product. At each level, only neighboring interactions are retained explicitly,
+while long-range interactions are represented on coarser levels through the
+nested bases. For fixed box bases, we prove that this representation is an
+exact regrouping of the conventional adaptive H2 representation.
+L
+L −1
+...
+ℓ0
+Geometric
+hierarchy
+Hierarchical block partition
+A
+≈
++
++ · · · +
+Multilevel approximation
+Resketched:
+(ΩL, ΨL)
+(ΩL−1, ΨL−1) · · ·
+(Ωℓ0, Ψℓ0)
+Carried:
+(Ω, Ψ)
+Fig. 1.1: The geometric hierarchy induces the recovered hierarchical approximation.
+Resketched recovery uses new Gaussian sketches at successive levels, while carried
+recovery updates one initial forward–adjoint sketch pair throughout the hierarchy.
+QUASI-OPTIMAL RANDOMIZED RECOVERY OF H2 MATRICES
+3
+1.1. Related work. Hierarchical low-rank formats differ in both basis struc-
+ture and admissibility. An H-matrix approximates admissible blocks independently,
+whereas an H2-matrix uses bases shared across interactions and nested across lev-
+els. Weak admissibility treats off-diagonal interactions as compressible, while strong
+admissibility compresses only well-separated pairs and stores nearby interactions ex-
+plicitly [3, 4, 15, 17]. In two and three dimensions, weakly admissible ranks typically
+grow under refinement, whereas strongly admissible well-separated ranks can remain
+bounded for many nonoscillatory problems and fixed-frequency Helmholtz problems
+[24, 37]. We focus on strong admissibility, with weak admissibility as a special case.
+Randomized hierarchical reconstruction using matrix products includes level-
+wise peeling for strongly admissible matrices [22] and its graph-colored extension
+[21], methods for HSS/HODLR representations [23, 25, 26], and adaptive or GPU-
+accelerated hierarchical constructions [6, 7, 12].
+Other operator-recovery methods
+exploit additional PDE structure, including ellipticity and localization [8, 30].
+Strongly admissible peeling methods have the same O(k log(N/k))-type query
+complexity as resketched recovery under comparable rank assumptions.
+In these
+methods, interactions recovered at earlier levels are subtracted before later levels are
+sampled, so earlier approximation errors can enter subsequent sketches. Resketched
+recovery instead samples each current projected problem directly, producing an exact
+sketch of that problem conditional on the previously recovered bases.
+Two lines of work are particularly close to the present work: randomized recov-
+ery for hierarchically semiseparable matrices (HSS) and randomized strong recursive
+skeletonization (RSRS). For weakly admissible HSS matrices, Levitt and Martinsson
+carry a global forward–adjoint sketch pair through the hierarchy [20]. Amsel et al. an-
+alyze a levelwise-resketched variation of this method and prove a global quasi-optimal
+guarantee in the Frobenius norm [2].
+More broadly, quasi-optimal approximation
+guarantees have been established for HODLR recovery and for recovery with a pre-
+scribed sparsity pattern [1, 10]. To our knowledge, the present work provides the first
+global quasi-optimal expected Frobenius-error guarantee for matrix-free recovery of a
+strongly admissible H2 approximation.
+RSRS [36] is a black-box extension of recursive skeletonization for strongly ad-
+missible H2 matrices [27]. Like the carried algorithm, it uses one dense Gaussian
+forward-adjoint sketch pair throughout the hierarchy.
+From these sketches, RSRS
+constructs an approximate invertible factorization, whereas the present work con-
+structs an explicit H2 approximation in orthonormal box coordinates.
+Related telescoping decompositions appear in dual-space kernel splitting [19], are
+implicit in the simplified kernel-independent FMM [34], and are made explicit for
+weakly admissible HSS matrices in [9]. Our formulation combines near-neighbor co-
+efficient storage at each level with Frobenius orthogonality across levels.
+1.2. Organization. Section 2 develops the one-level decomposition and recov-
+ery procedure. Section 3 constructs the multilevel representation, and Section 4 de-
+scribes the two recovery algorithms, their query complexity, and the resketched error
+guarantee. Section 5 presents the numerical experiments. Appendix A provides sup-
+porting estimates and recovery proofs. Appendix B provides the H2 equivalence proof,
+matrix–vector application details, and pseudocode.
+Notation. Bold capitals denote matrices, and sans-serif capitals denote local box
+or coordinate index sets. For index sets I, J, AI,J denotes the submatrix of A with rows
+in I and columns in J. We write ∥·∥for the Euclidean norm of vectors, and ∥·∥2 and
+4
+A. YESYPENKO
+∥·∥F for the spectral and Frobenius norms of matrices, respectively. We use range(M),
+null(M), and M† for the column space, nullspace, and Moore–Penrose pseudoinverse
+of M.
+All Gaussian test matrices introduced below have independent entries. Over
+R, the entries are standard real Gaussians; over C, each entry is (g1 + ig2)/
+√
+2, where
+g1 and g2 are independent standard real Gaussians.
+2. One-Level Decomposition and Recovery. We begin with a fixed partition
+of the degrees of freedom into boxes. The aim is to compress interactions between
+well-separated boxes while retaining nearby interactions explicitly. We first describe
+this approximation for given local bases, then show how to recover the bases and the
+required coefficients using only products with the matrix and its adjoint.
+2.1. One-level coordinate split. To motivate the construction, consider a dis-
+cretization of the two-dimensional logarithmic kernel
+Aij = −(2π)−1 log ∥xi −xj∥,
+i̸ = j,
+with the diagonal supplied by a local quadrature rule that treats the singularity at i =
+j. This is the free-space Green’s function for the Laplace equation in two dimensions.
+Partitioning the physical points into boxes induces a block partition of the matrix. For
+sufficiently well-separated boxes, the kernel is smooth and the corresponding matrix
+subblocks are numerically low rank.
+To make this approximation precise, consider a general matrix A ∈FN×N, with
+F ∈{R, C}, whose row and column indices are partitioned into boxes. For each box
+τ, let N(τ) contain τ and its nearby boxes. For an axis-aligned spatial partition with
+strong admissibility, these are the boxes that touch τ along a face, edge, or corner, as
+shown in Figure 2.1. Fix a box τ. Relative to τ, write
+B := τ,
+N := N(τ) \ {τ},
+F := all remaining boxes.
+We refer to B, N, and F as the box, its near neighbors, and its far field, respectively,
+and use their corresponding index sets in matrix subscripts.
+For each box τ, fix a rank 1 ≤kτ ≤mτ := |τ|, and choose orthonormal target
+and source bases USτ , VSτ ∈Fmτ ×kτ such that
+(2.1)
+USτ U∗
+Sτ AB,F ≈AB,F,
+AF,BVSτ V∗
+Sτ ≈AF,B.
+Thus the Sτ coordinates capture the far-field block row and column of τ.
+To separate the coordinates that capture far-field interactions from the remaining
+coordinates, complete the target and source bases with orthonormal complements
+URτ and VRτ :
+Uτ = [USτ
+URτ ] ,
+Vτ = [VSτ
+VRτ ] .
+Here Sτ and Rτ index the coordinates in the chosen bases and their orthogonal com-
+plements, respectively. For a pair of boxes τ, σ, the corresponding interaction in these
+local coordinates is
+(2.2)
+Cτ,σ := U∗
+τAτ,σVσ =
+CSτ ,Sσ
+CSτ ,Rσ
+CRτ ,Sσ
+CRτ ,Rσ
+
+≈
+CSτ ,Sσ
+0
+0
+0
+
+, if τ and σ are well separated.
+If τ and σ are neighbors, all four blocks are retained. If they are well separated,
+only CSτ ,Sσ is retained. Accurate far-field bases make the discarded SR, RS, and RR
+QUASI-OPTIMAL RANDOMIZED RECOVERY OF H2 MATRICES
+5
+A
+S
+R
+S
+R
+CS,S
+CS,R
+CR,S
+CR,R
+C = U∗AV
+U = diagτ Uτ
+V = diagτ Vτ
+U∗( · )V
+SS blocks
+pass to next level
+Near field: retain
+SR, RS, RR
+Far field: discard
+SR, RS, RR
+F
+N
+B
+N
+F
+Physical points
+S coordinates (schematic)
+Fig. 2.1: The one-level coordinate split, regrouped into S/R coordinates. Colors within
+the SS core indicate the next coarser partition. The lower-right panel schematically
+represents coordinates in the retained orthonormal bases.
+blocks small. Collecting the SS blocks over all current box pairs gives a smaller matrix
+which is resolved at the next coarser level. The retained R-containing blocks record
+the nearby interactions resolved at the current level; see Figure 2.1.
+2.2. One-Level Recovery. Recovery has two tasks: first find the box bases,
+then recover the neighboring R-containing coefficients, using only matrix–vector prod-
+ucts. Sketches formed with dense Gaussian test matrices mix nearby and far-field
+interactions.
+We describe linear transformations on the test matrix that separate these inter-
+actions. Block nullification cancels the nearby contributions to identify the far-field
+bases.
+Block extraction then recovers the required neighboring coefficients in the
+resulting coordinates. We first describe these operations separately, then show how
+both can use the same forward–adjoint sketch pair.
+2.2.1. Block Nullification and Basis Recovery. Fix a box τ and use the
+decomposition B, N, F above.
+Randomized range finding uses a sketch of AB,F to
+recover the target basis. However, a dense sketch also has contributions from the box
+itself and its near neighbors. Block nullification transforms the test matrix so that its
+B ∪N rows vanish.
+Fix p ≥2. Draw independent Gaussian test matrices Ω, Ψ ∈FN×s and form
+Y = AΩand Z = A∗Ψ. For the current box,
+YB = AB,BΩB + AB,NΩN + AB,FΩF.
+To remove the B ∪N contribution, define
+(2.3)
+GΩ:=
+ΩB
+ΩN
+
+∈Fnτ ×s,
+nτ := P
+σ∈N (τ) mσ.
+If s ≥nτ + kτ + p, then the nullspace of GΩhas dimension at least kτ + p. Choose
+KΩ∈Fs×(kτ +p) with orthonormal columns in null(GΩ), using only GΩ. Multiplying
+YB by KΩgives
+(2.4)
+YBKΩ= AB,FΩFKΩ.
+6
+A. YESYPENKO
+=
+shaded: YjKj
+j=2,5,8
+ΩKj
+j=2,5,8
+=
+Y
+A
+Ω
+block
+nullification
+1
+2
+3
+4
+5
+6
+7
+8
+Fig. 2.2: Block nullification. The same dense sketch Y = AΩis used for each box τj.
+The matrix Kj annihilates the rows of Ωassociated with τj and its near neighbors,
+so the shaded block YjKj samples only its far field.
+The matrix ΩF is independent of GΩ, and KΩhas orthonormal columns. Therefore
+ΩFKΩis standard Gaussian with kτ + p columns. Retain the top kτ left singular
+vectors of YBKΩas USτ . Applying the same construction to Z = A∗Ψ, with the
+nearby rows of Ψ nullified, recovers the source basis VSτ . The resulting basis error is
+bounded by Lemma A.1. Applying this construction to every box uses only the two
+dense sketches Y and Z. Thus s ≥maxτ(nτ + kτ + p) suffices for all boxes.
+2.2.2. Block Extraction. Once the target and source bases have been recov-
+ered, the remaining task is to recover the R-containing coefficients between neighbor-
+ing boxes. Let U = diagτ Uτ, V = diagτ Vτ, and C = U∗AV. Fix a box τ and
+abbreviate Sτ, Rτ by S, R.
+The recovered target basis makes CR,F small. Block extraction isolates the neigh-
+boring coefficients CR,B and CR,N from the sketches, up to an error from the remain-
+ing far-field contribution. Assume that Gaussian test matrices and sketches of C are
+available in the transformed coordinates:
+bY := CbΩ,
+bZ := C∗bΨ.
+The relevant R block row is
+bYR = CR,B bΩB + CR,N bΩN + CR,F bΩF.
+Define bGΩ:= [bΩ∗
+B bΩ∗
+N]∗. With the stated number of columns, bGΩhas full row rank
+with probability one. Thus the B ∪N rows of the effective test matrix bΩbG†
+Ωform the
+identity, while its F rows are nonzero. Multiplying the equation for bYR on the right
+by bG†
+Ωgives
+(2.5)
+[eCR,B
+eCR,N] := bYR bG†
+Ω= [CR,B
+CR,N] + CR,F bΩF bG†
+Ω.
+The second term is the extraction error: contamination of the recovered near-field
+coefficients by the small far-field residual. The analogous adjoint calculation with bZ
+and bΨ defines eCB,R and eCN,R. Both the forward and adjoint calculations estimate
+the RR blocks. We use the forward estimates when assembling the approximation.
+2.2.3. Sketch Reuse and the One-Level Guarantee. Block extraction re-
+quires no additional operator applications. After recovering the box bases by nulli-
+fication, we obtain the required sketches by rotating the original test matrices and
+QUASI-OPTIMAL RANDOMIZED RECOVERY OF H2 MATRICES
+7
+=
+b
+Y
+C
+bΩ
+block extraction
+b
+Y b
+G†
+Ω
+=
+C
+I
+I
+I
+∗
+∗
+∗
+∗
+∗
+bΩb
+G†
+Ω
+Fig. 2.3: Block extraction for one box, with coordinates displayed boxwise. From left
+to right, the three identity blocks of the effective test select the left neighbor, the box
+itself, and the right neighbor, while the rows marked ∗produce the additive far-field
+term. The selected R row of the product gives (2.5).
+sketches into the recovered coordinates:
+(2.6)
+bY := U∗Y = CbΩ,
+bΩ:= V∗Ω,
+bZ := V∗Z = C∗bΨ,
+bΨ := U∗Ψ.
+The rotated test matrices remain Gaussian. The source basis V is recovered from the
+adjoint sketch Z = A∗Ψ and is therefore independent of Ω; similarly, U is independent
+of Ψ.
+For a fixed box, the recovered target basis and the subsequent row extraction
+both depend on Ω. To control the extraction error, we use the fact that nullification
+and extraction involve orthogonal components of the test matrix. Nullification uses
+kτ + p directions in null(GΩ) to sample the far field, whereas extraction uses the
+orthogonal component in range(G∗
+Ω). Conditional on GΩ, the corresponding projec-
+tions of the independent far-field Gaussian matrix onto these orthogonal subspaces
+are independent. The analogous statement holds for the adjoint sketch.
+We compare the recovered approximation with the best one-level approximation
+having the same box partition, rank bounds, and neighbor relation. Let M denote
+the class of matrices having the one-level structure described in Subsection 2.1. For
+each box τ, allow target and source spaces of dimension at most kτ. For completed
+box bases U, V, assembled with columns ordered as (S, R), write
+A = U
+CS,S
+CS,R
+CR,S
+CR,R
+
+V
+∗,
+where the coefficients containing an R index satisfy
+ 0
+CS,R
+CR,S
+CR,R
+
+=
+
+0
+CS,R
+CR,S
+CR,R
+
+N
+.
+Here N denotes the neighboring box pairs, and [·]N retains their coefficient blocks
+and sets all other blocks to zero. There are no restrictions on the block CS,S. Define
+the best approximation error in this class as
+(2.7)
+opt(A) := inf
+A∈M
+A −A
+
+F .
+Lemma 2.1 (One-level recovery estimate). Suppose s ≥maxτ(nτ +kτ +p). Form
+the Gaussian sketches
+Y = AΩ,
+Z = A∗Ψ
+8
+A. YESYPENKO
+using s applications of each operator. Using the same sketch pair, recover the box
+bases and neighboring R-containing coefficients. Let eA ∈M denote the approxima-
+tion obtained by completing these recovered coefficients with the exact SS block in the
+recovered coordinates. Then
+(2.8)
+E
+A −eA
+
+F ≤
+√
+2
+
+max
+τ
+βτ
+
+opt(A),
+where βτ := αkτ ,p
+p
+1 + nτ/(kτ + p −1) and αk,p is the Gaussian range-recovery fac-
+tor from (A.1).
+After randomized recovery of the box bases and neighboring R-containing coef-
+ficients, the approximation in the lemma is completed with the exact SS block in
+the recovered coordinates.
+This isolates the error introduced at the current level,
+and the surviving block forms the smaller problem passed to the next coarser level.
+The expected recovery error is within an explicit factor of the best error in the pre-
+scribed one-level class. The lemma adapts the fresh-sketch estimate of Amsel et al. [2,
+Appendix C] to the reused-sketch setting. The proof is given in Appendix A.2.
+3. Multilevel Approximation. Section 2 describes the approximation at a
+single scale. We now extend the same coordinate split across an adaptive hierarchy.
+The tree determines the box partition and neighbor relation at each level; the repeated
+splits produce nested coordinate spaces and a telescoping decomposition, from which
+the stored H2 approximation is assembled.
+3.1. Adaptive Tree and Level Partitions. Starting from a root box on level
+0, boxes are partitioned into children until every leaf contains at most mleaf points.
+Let L denote the set of leaves and let L be the maximum leaf depth. Because the
+refinement is adaptive, leaves may occur on different levels, so the level-ℓboxes alone
+do not necessarily partition the physical points. At level ℓ, we define
+Tℓ:= {τ : lev(τ) = ℓ},
+Bℓ:= Tℓ∪{λ ∈L : lev(λ) < ℓ}.
+Every point belongs either to a level-ℓbox or to a leaf whose branch terminated at
+a coarser level, so Bℓis a partition. Moreover, Bℓrefines Bℓ−1: each box is either an
+unchanged leaf or a child of a nonleaf in Tℓ−1. Since L is the maximum leaf depth,
+BL = L.
+For strong admissibility, let Nℓ(τ) denote the boxes in Bℓthat are adjacent to
+τ, including τ itself. We assume adjacent leaves differ by at most one level, as in a
+standard 2:1 balanced adaptive tree [24, Sec. 2.2]. Thus a box may have both same-
+level neighbors and neighboring coarser leaves. Figure 3.1 illustrates this partition.
+λ
+coarser leaf
+τ
+σ
+Tℓ: level-ℓboxes
+Bℓ\ Tℓ: coarser leaves
+Bℓ: box partition at level ℓ
+Fig. 3.1: An adaptive partition Bℓat level ℓ. Boxes in Tℓare processed at this level,
+while coarser leaves remain unchanged. Highlighted are τ, its same-level neighbor σ,
+and a neighboring coarser leaf λ.
+QUASI-OPTIMAL RANDOMIZED RECOVERY OF H2 MATRICES
+9
+3.2. Nested Coordinates and Telescoping Decomposition. The one-level
+split leaves a smaller matrix on the surviving coordinates. To represent this remaining
+matrix at coarser scales, we use nested bases: each parent basis is expressed in the
+surviving bases of its children. The local factors USτ and VSτ are bases in physical
+coordinates at leaves and transfer matrices at nonleaves.
+The maps Uτ and Vτ express the coordinates entering the local split in physical
+space. At a leaf, these maps are identities; at a nonleaf, they collect the surviving
+bases of the children:
+Uτ := diagν∈ch(τ) USν,
+Vτ := diagν∈ch(τ) VSν.
+The corresponding surviving bases in physical coordinates are
+USτ := UτUSτ ,
+VSτ := VτVSτ .
+Let Sℓindex the retained coordinates on Bℓ. The corresponding maps into physical
+space, USℓand VSℓ, are block diagonal, with surviving box bases on Tℓand identity
+blocks on coarser leaves. The corresponding coefficient matrix is
+(3.1)
+CSℓ,Sℓ:= U∗
+SℓAVSℓ.
+For the initial physical coordinates, set USL+1 = VSL+1 = I. Successive coefficient
+matrices act on different coordinate spaces. To compare them, we express them in
+physical coordinates:
+(3.2)
+Wℓ:= USℓCSℓ,SℓV∗
+Sℓ,
+WL+1 := A.
+The contribution associated with level ℓis the successive difference
+(3.3)
+Dℓ:= Wℓ+1 −Wℓ.
+Let ℓ0 denote the coarsest transformed level. Summing these differences gives a tele-
+scoping decomposition
+(3.4)
+A = Wℓ0 +
+L
+X
+ℓ=ℓ0
+Dℓ.
+For strong admissibility, we take ℓ0 = 2 and, for simplicity, assume B2 = T2. For weak
+admissibility, we take ℓ0 = 1.
+3.3. Levelwise coefficients and the stored representation. We express
+each level contribution in completed box coordinates to identify the coefficients re-
+tained in the approximation. To compare adjacent levels, complete the box basis or
+transfer matrix for τ ∈Tℓto a unitary transform,
+(3.5)
+Uτ = [USτ URτ ],
+[USτ URτ ] := UτUτ,
+Vτ = [VSτ VRτ ],
+[VSτ VRτ ] := VτVτ.
+For τ, σ ∈Tℓ, (3.1) and (3.2) give
+(3.6)
+(Wℓ)τσ = USτ CSτ ,SσV∗
+Sσ,
+CSτ ,Sσ = U∗
+Sτ AτσVSσ.
+10
+A. YESYPENKO
+In the completed coordinates, (Wℓ)τσ has only an SS block:
+USτ
+URτ
+∗(Wℓ)τσ
+VSσ
+VRσ
+
+=
+
+CSτ ,Sσ
+0
+0
+0
+
+.
+To identify Dℓ, we express (Wℓ+1)τσ on the finer level in the same coordinates. By
+nestedness, its SS block agrees with that of (Wℓ)τσ:
+USτ
+URτ
+∗(Wℓ+1)τσ
+VSσ
+VRσ
+
+=
+CSτ ,Sσ
+CSτ ,Rσ
+CRτ ,Sσ
+CRτ ,Rσ
+
+.
+Subtracting cancels the common SS block. The remaining blocks are small for well-
+separated boxes because the local bases are chosen to capture the far-field block rows
+and columns of the incoming coefficient matrix, as in Section 2:
+(3.7)
+USτ
+URτ
+∗(Dℓ)τσ
+VSσ
+VRσ
+
+=
+
+0
+CSτ ,Rσ
+CRτ ,Sσ
+CRτ ,Rσ
+
+≈0
+when τ and σ are well-separated.
+For neighboring box pairs these coefficients are retained. For well-separated pairs
+they are discarded, using the approximation in (3.7).
+If λ ∈Nℓ(τ) ∩(Bℓ\ Tℓ), then λ remains in physical coordinates, and only the τ
+side is split:
+(3.8)
+USτ
+URτ
+∗(Dℓ)τλ =
+
+0
+CRτ ,λ
+
+,
+(Dℓ)λτ
+VSτ
+VRτ
+
+=
+0
+Cλ,Rτ
+
+.
+To express the approximation over the full partition, combine the local transforms
+on Tℓwith identities on coarser leaves. These transforms split Sℓ+1 into surviving
+coordinates Sℓand complementary coordinates Rℓ. Let URℓand VRℓcollect the cor-
+responding complementary bases in physical coordinates. Retaining the neighboring
+coefficient blocks and summing as in (3.4) gives
+(3.9)
+A ≈USℓ0CSℓ0,Sℓ0V∗
+Sℓ0 +
+L
+X
+ℓ=ℓ0
+USℓ
+URℓ
+ 
+0
+CSℓ,Rℓ
+CRℓ,Sℓ
+CRℓ,Rℓ
+
+Nℓ
+VSℓ
+VRℓ
+∗.
+Here the restriction to Nℓretains only neighboring box-pair blocks in each coefficient
+submatrix and sets all other blocks to zero. See Figure 3.2.
+Only the local leaf bases and transfer matrices, the retained neighboring coeffi-
+cient blocks, and the terminal coefficient matrix are stored. The calligraphic maps
+in (3.9) are applied recursively and never formed explicitly. Appendix B.2 gives the
+corresponding matrix–vector multiplication algorithm.
+The following algebraic equivalence holds without assuming nestedness or orthog-
+onality of the box bases. The conventional form stores near interactions at the leaves
+and far interactions at their first well-separated level.
+Proposition 3.1 (Equivalence with the conventional hierarchical form).
+For
+fixed box bases, the levelwise approximation (3.9) is an exact algebraic regrouping of
+the corresponding conventional adaptive hierarchical approximation.
+The nested orthonormal bases also give the cross-level orthogonality used in the
+multilevel error analysis.
+QUASI-OPTIMAL RANDOMIZED RECOVERY OF H2 MATRICES
+11
+(a)
+S2
+(S2, R2)
+(S3, R3)
+A
+≈
+[US3 UR3]
+[VS3 VR3]∗
+0
++
+[US2 UR2]
+[VS2 VR2]∗
+0
++
+US2
+V∗
+S2
+CS2,S2
+(b)
+S2
+(S2, R2)
+(S3, R3)
+A
+≈
+[US3 UR3]
+[VS3 VR3]∗
+0
++
+[US2 UR2]
+[VS2 VR2]∗
+0
++
+US2
+V∗
+S2
+CS2,S2
+Fig. 3.2: The multilevel approximation for L = 3 on a uniform binary tree and
+quadtree. Red and green show the neighboring R-containing coefficient blocks retained
+at levels 3 and 2; cyan shows the terminal Sℓ0Sℓ0 coefficient matrix. Each level matrix
+is ordered as (Sℓ, Rℓ), with a zero SS block because that interaction is represented at
+coarser levels.
+Proposition 3.2 (Orthogonality across levels).
+The terminal component Wℓ0
+and the exact level contributions Dℓare mutually orthogonal in the Frobenius inner
+product. The same cross-level orthogonality holds for levelwise retained or recovered
+contributions having the same incoming coordinate spaces and zero SS block.
+The equivalence proof is given in Appendix B.1. The orthogonality proof is given
+in Appendix A.3.
+4. Randomized Multilevel Recovery. To recover the representation in Sec-
+tion 3, we apply the one-level procedure of Section 2 to the incoming coefficient matrix
+CSℓ+1,Sℓ+1 at levels ℓ= L, . . . , ℓ0. At each level, the procedure recovers the local box
+transforms and neighboring Rℓ-containing coefficients, leaving the surviving matrix
+for the next coarser level.
+In this section, we present two closely related algorithms that differ in how they
+obtain sketches of these coefficient matrices.
+Both reuse the same sketch pair for
+basis recovery and coefficient extraction within each level. Resketched recovery forms
+fresh sketches at every level using new Gaussian tests and products with A and A∗.
+Carried recovery instead forms one forward–adjoint sketch pair in physical coordinates
+and updates it through the hierarchy. Pseudocode for the one-level routine and both
+multilevel variants is given in Appendix B.3.
+4.1. Resketched Recovery. At level ℓ, resketched recovery draws fresh Gauss-
+ian test matrices bΩSℓ+1 and bΨSℓ+1 in the incoming coefficient coordinates. The for-
+12
+A. YESYPENKO
+ward sketch is obtained by mapping the test to physical coordinates, applying A, and
+mapping the result back:
+(4.1)
+bYSℓ+1 := U∗
+Sℓ+1A
+ VSℓ+1 bΩSℓ+1
+
+= CSℓ+1,Sℓ+1 bΩSℓ+1.
+The adjoint sketch is obtained analogously using A∗, with the target and source
+coordinate maps interchanged. These sketches sample the exact incoming coefficient
+matrix.
+Conditional on the bases recovered at finer levels, the new test matrices
+are independent standard Gaussians in the incoming coordinates. Consequently, the
+one-level estimate applies at every level.
+After level ℓ0 has been processed, the terminal coefficient matrix CSℓ0,Sℓ0 is re-
+covered exactly using one forward application of A with |Sℓ0| right-hand sides.
+4.2. Carried Recovery. Carried recovery draws one pair of dense Gaussian test
+matrices Ω, Ψ in physical coordinates and forms
+Y = AΩ,
+Z = A∗Ψ.
+These are the only operator applications used to sample the hierarchy. At each level,
+the one-level procedure acts on the tests and sketches in the incoming Sℓ+1 coor-
+dinates.
+To obtain the sketches for the next coarser level, subtract the recovered
+neighboring contribution and retain the surviving rows. For each box τ ∈Bℓ, the
+forward update is
+(4.2)
+bYSτ ←bYSτ −
+X
+σ∈Nℓ(τ)
+eCSτ ,Rσ bΩRσ.
+The adjoint update is analogous, with target and source coordinates interchanged.
+The subtraction removes only the recovered neighboring contribution. To describe
+what remains, let eDj denote the physical-coordinate contribution assembled from the
+recovered SR, RS, and RR coefficients at level j, and define
+Ej := Dj −eDj.
+The error Ej contains both the discarded far-field contribution and the error in the
+recovered neighboring coefficients.
+After levels j = ℓ+ 1, . . . , L have been processed, the forward test matrix and
+sketch entering level ℓsatisfy
+(4.3)
+bΩSℓ+1 = V∗
+Sℓ+1Ω,
+bYSℓ+1 = CSℓ+1,Sℓ+1 bΩSℓ+1 + U∗
+Sℓ+1
+PL
+j=ℓ+1Ej
+
+Ω.
+The corresponding adjoint identities are analogous. Therefore carried recovery sam-
+ples the exact incoming coefficient matrix together with accumulated unrecovered
+errors from finer levels.
+After level ℓ0 has been processed, the terminal coefficient matrix is estimated
+from the surviving forward sketch by
+(4.4)
+eCSℓ0,Sℓ0 := bYSℓ0
+ bΩSℓ0
+†.
+Provided bΩSℓ0 has full row rank, this estimate is exact when the accumulated carried
+error is zero; otherwise, that error perturbs the estimate.
+QUASI-OPTIMAL RANDOMIZED RECOVERY OF H2 MATRICES
+13
+The incoming coordinate maps, accumulated errors, and carried tests depend on
+the same original Gaussian draws. Consequently, the conditional Gaussian argument
+used for resketched recovery does not directly apply.
+Figure 4.1 illustrates why a
+finer-level recovery error is absent from a fresh resketched sample but remains in a
+carried sketch.
+Remark 4.1 (Carried test matrices). At coarser levels, the carried test blocks are
+obtained by applying V∗
+σ and U∗
+σ to the original Gaussian test blocks Ωσ and Ψσ,
+respectively. These maps have orthonormal rows but depend on the original tests,
+so the usual Gaussian invariance argument does not apply. We therefore check the
+numerical row rank of each local test matrix when computing its pseudoinverse. All
+checks passed in our experiments. If a rank deficiency is detected, one can resketch
+the affected level and resume carried recovery.
+geometric
+hierarchy
+S2
+(S2, R2)
+(S3, R3)
+=
+CS3,S3
+×
+b
+ΩS3
+0
+(a) resketched recovery
+bYS3
+S3
+R3
+=
+CS3,S3
+×
+b
+ΩS3
+b
+ΩR3
+(b) carried recovery
+bYS3
+S3
+R3
+Fig. 4.1: After level-3 recovery, we sample the remaining matrix CS3,S3 for recovery
+at level 2. The resketched test has components only on the surviving coordinates
+S3. The carried test also has components on R3, allowing unrecovered level-3 errors
+(shown in faded red) to enter the sketch.
+4.3. Query Counts and Complexity. We count each right-hand-side column
+in an application of A or A∗as one query. At level ℓ, all boxes share the same test
+columns, so the sample width is determined by the largest local requirement. Let mσ
+denote the number of incoming coordinates for a box σ at level ℓ, and set
+nτ := P
+σ∈Nℓ(τ)mσ,
+sℓ:= max
+τ∈Tℓ(nτ + kτ + p).
+This choice leaves at least kτ + p null directions for each processed box at level ℓ.
+Resketched recovery draws new tests at every level, while carried recovery uses
+one initial sketch pair wide enough for all levels. Set dℓ0 := |Sℓ0|. With sℓcolumns at
+level ℓ, the forward-query count for resketched recovery is
+(4.5)
+sresketch :=
+L
+X
+ℓ=ℓ0
+sℓ+ dℓ0.
+14
+A. YESYPENKO
+The final dℓ0-column application is needed only for A. The adjoint-query count is
+sresketch −dℓ0.
+Provided the local row-rank checks in Remark 4.1 pass, carried recovery uses the
+same query count for A and A∗:
+(4.6)
+scarried := max
+
+dℓ0 + p, max
+ℓ0≤ℓ≤L sℓ
+
+.
+The term dℓ0 +p provides oversampling for recovery of the terminal coefficient matrix.
+To bound the sample widths, let k := maxℓ,τ∈Tℓkτ. Assume there are at most
+cleafk coordinates in a leaf. A nonleaf receives at most k surviving coordinates from
+each child, so at most bk if it has at most b children. Thus every box σ ∈Bℓ, including
+a coarser leaf, satisfies mσ ≤max{cleaf, b}k. Let ν bound |Nℓ(τ)| for every processed
+box τ ∈Tℓ, including τ itself. These neighbors belong to Bℓ: they are level-ℓboxes or
+coarser leaves. Therefore nτ ≤ν max{cleaf, b}k, and
+(4.7)
+sℓ≤cgeom k + p,
+cgeom := ν max{cleaf, b} + 1.
+For fixed geometric constants and ℓ0, dℓ0 = O(k). Combining (4.5) and (4.6) with
+L = O(log(N/k)) and p = O(k) gives the total query complexity
+carried:
+O(k + p)
+resketched:
+O
+ L(k + p)
+
+= O
+ k log(N/k)
+
+.
+If the tree has O(N/k) boxes, the representation uses O(Nk) storage and applies in
+O(Nk) work per right-hand side. Excluding applications of A and A∗, the postpro-
+cessing costs are
+carried:
+O
+ N(k + p)2
+= O(Nk2),
+resketched:
+O
+ N(k + p)2 + Nk(k + p)L
+
+= O
+ Nk2 log(N/k)
+
+.
+The second term in resketched recovery is the cost of mapping fresh test matrices to
+physical coordinates and the resulting sketches back at every level.
+Remark 4.2 (Geometry-dependent query counts).
+For a quadtree (d = 2) or
+octree (d = 3), assume leaf size at most 2dk and 2:1 balance between adjacent leaves.
+Because the number of near neighbors in Bℓis bounded by 3d, one may take cgeom =
+6d + 1. Actual neighborhood sizes can give smaller sample widths, particularly for
+lower-dimensional point sets.
+The wiggly-torus experiment in subsection 5.3 uses
+approximately 120k + p samples rather than the three-dimensional bound 217k + p.
+For weak admissibility on a binary tree with leaf size at most 2k, one may take
+cgeom = 3, without a balance assumption.
+4.4. Resketched Recovery Guarantee. For a prescribed tree T , rank bounds
+(kτ), and neighbor relations N = (Nℓ), let H2 denote the class of matrices represented
+exactly by the right-hand side of (3.9), with nested orthonormal box bases of ranks
+at most kτ and arbitrary coefficients. The best approximation error in this class is
+(4.8)
+OPT :=
+inf
+A∈H2
+A −A
+
+F .
+For p ≥2, collect the one-level recovery factors into
+(4.9)
+β := max
+ℓ0≤ℓ≤L max
+τ∈Tℓαkτ ,p
+p
+1 + nτ/(kτ + p −1).
+QUASI-OPTIMAL RANDOMIZED RECOVERY OF H2 MATRICES
+15
+Here αkτ ,p is defined in (A.1). By Lemma 2.1, β bounds the one-level factor for every
+box and level.
+Theorem 4.3 (Quasi-optimal resketched recovery).
+Suppose p ≥2. The res-
+ketched algorithm of Subsection 4.1 produces an approximation eA satisfying
+(4.10)
+E
+A −eA
+
+F ≤
+p
+2(L −ℓ0 + 1) β OPT.
+The numbers of queries to A and A∗are given in Subsection 4.3.
+The proof is in Subsection A.3.
+Corollary 4.4 (Weak admissibility).
+Consider a binary tree.
+Take ℓ0 = 1
+and Nℓ(τ) = {τ}, and assume L = O(log(N/k)).
+In the uniform-rank case, leaf
+dimensions at most 2k give
+E
+A −eA
+
+F ≤
+√
+2L αk,p
+p
+1 + 2k/(k + p −1) OPT.
+Here OPT uses the corresponding weak-admissibility representation. The query counts
+are at most L(3k + p) + 2k for A and L(3k + p) for A∗. With p = O(k), both counts
+are O(k log(N/k)).
+Remark 4.5 (Uniform bound on β). Suppose the rank is at most k. Set p−1 = γk
+with fixed γ > 0. Then αk,p is bounded independently of k, and
+β ≤αk,p
+q
+1 + (cgeom −1)/(1 + γ).
+For fixed cgeom and γ, β is bounded independently of N and k. For trees of logarithmic
+depth, the factor multiplying OPT in (4.10) is therefore O(
+p
+log(N/k)).
+5. Numerical Experiments. We compare carried and resketched recovery on
+three discretized operators to assess how reusing sketches across levels affects accu-
+racy and reduces operator queries. The three test problems differ in how products
+with A and A∗are obtained. The first is an explicit Laplace kernel matrix, for which
+inexpensive operator applications permit controlled studies of oversampling and ad-
+missibility. The second is a matrix-free Dirichlet-to-Neumann map, where each op-
+erator application requires two interior volume solves.
+The third is an oscillatory
+Helmholtz boundary-integral operator on a curved surface, applied through a fast
+multipole method.
+For carried recovery, we report its reconstruction time Trec, compressed applica-
+tion time per right-hand side Tapply, and stored-representation size M. Reconstruction
+timings exclude sketch generation and applications of A and A∗. All timings were
+obtained on Cardinal at the Ohio Supercomputer Center using Intel Xeon CPU Max
+9470 nodes (2.0 GHz), with numerical-library thread pools limited to one thread.
+For both recovery methods, we estimate relative Frobenius error using
+relerrF := ∥(A −eA)G∥F / ∥AG∥F ,
+where G has 20 Gaussian columns independent of the recovery sketches. Accuracy
+results use a single randomized realization with prescribed random seeds.
+In the numerical comparisons, resketched recovery uses scarried columns at every
+processed level. Its forward-query count is therefore
+sresketch = (L −ℓ0 + 1)scarried + dℓ0.
+16
+A. YESYPENKO
+105
+106
+102
+103
+104
+scarried
+▲1,230
+■820
+• 410
+N
+O(N)
+Trec (s)
+reconstruction time
+105
+106
+10−2
+10−1
+100
+101
+0.08
+0.18
+0.22
+0.32
+0.75
+0.93
+1.30
+3.05
+3.83
+5.25
+12.30
+15.50
+M (GB)
+N
+O(N)
+Tapply (s)
+application time
+and storage
+104
+105
+106
+10−10
+10−9
+10−8
+10−7
+10−6
+10−5
+10−4
+10−3
+410
+410
+410
+410
+820
+820
+820
+820
+1,230
+1,230
+1,230
+1,230
+1,800
+2,210
+2,620
+3,030
+3,600
+4,420
+5,240
+6,060
+4,170
+5,400
+6,630
+7,860
+scarried
+sresketch
+N
+relerrF
+relative error
+2D Laplace Kernel on Square Grid
+p = 4k,
+β = 10.65
+k = 10
+k = 20
+k = 30
+carried
+resketched
+scarried = 37k + p, sresketch = (L −1)scarried + 16k
+Fig. 5.1: Laplace kernel recovery with strong admissibility, for k = 10, 20, 30 and
+p = 4k. The first two panels show carried reconstruction and compressed application
+timings; the third compares carried (solid) and resketched (dotted) errors.
+In Figures 5.1, 5.5 and 5.7, colored annotations give storage in GB in the application-
+time panels and forward-query counts in the error panels (upright for carried, italic
+for resketched recovery). The reconstruction panels list the maximum carried query
+count over problem sizes for each rank. All query counts exclude the independent
+validation probes. Each reported β is the maximum over the corresponding ranks
+and problem sizes.
+5.1. Laplace Kernel on a Square Grid. For points xi on a uniform grid in
+the unit square, the Laplace kernel matrix has off-diagonal entries
+Aij = −(2πN)−1 log ∥xi −xj∥.
+The diagonal entries are local cell integrals evaluated using QUADPACK [29]. Op-
+erator products are evaluated using FFTs. The strong-admissibility experiments use
+k = 10, 20, 30, p = 4k, and a maximum leaf size of 4k.
+As N grows from approximately 20 thousand to 1.28 million, carried reconstruc-
+tion time, compressed application time, and storage scale approximately linearly (Fig-
+ure 5.1). At k = 20, carried recovery uses 820 forward queries throughout, while its
+error increases from 2.38 × 10−7 to 4.65 × 10−7. On the largest grid, resketched re-
+covery attains an error of 1.72 × 10−7 using 6060 forward queries. The query savings
+from carried recovery grow as the hierarchy deepens.
+QUASI-OPTIMAL RANDOMIZED RECOVERY OF H2 MATRICES
+17
+5.1.1. Effect of Oversampling. We next vary the oversampling parameter p
+at fixed rank k = 20 and maximum leaf size 4k (Figure 5.2), beginning with resketched
+recovery. Increasing p from 10 to 160 reduces β from 31.94 to 7.59, a factor of 4.2.
+At each fixed problem size, the approximation class and OPT remain unchanged,
+so the theoretical upper bound on the expected error decreases by the same factor.
+The observed resketched error decreases by factors of 3.3–4.1 across the tested sizes,
+consistent with the bound in Theorem 4.3. For carried recovery, larger p reduces the
+observed error growth with N and brings its accuracy closer to that of resketched
+recovery.
+104
+105
+106
+10−7
+10−6
+10−5
+750
+750
+750
+750
+780
+780
+780
+780
+900
+900
+900
+900
+3,320
+4,070
+4,820
+5,570
+3,440
+4,220
+5,000
+5,780
+3,920
+4,820
+5,720
+6,620
+scarried
+sresketch
+N
+relerrF
+relative error of carried and
+resketched recovery
+β ≈31.94
+β ≈15.15
+β ≈7.59
+p = 10
+p = 40
+p = 160
+carried
+resketched
+scarried = 37k + p
+sresketch = (L −1)scarried + 16k
+2D Laplace kernel
+on a square grid
+strong admissibility
+varying p at fixed k = 20
+Fig. 5.2: Effect of oversampling on Laplace kernel recovery at k = 20. Colors distin-
+guish p = 10, 40, 160; solid and dotted curves denote carried and resketched recovery.
+5.1.2. Comparison to Weak Admissibility. We compare weak and strong
+admissibility at two fixed sampling budgets, s = 410 and s = 820, using the same
+quadtree within each comparison.
+For these trees, the carried sample counts are
+s = 5k + p for weak admissibility and s = 37k + p for strong admissibility. With the
+same oversampling parameter p, weak admissibility therefore permits a much larger
+rank at each budget.
+Weakly admissible bases must also approximate interactions with neighboring
+boxes, so fixed-rank recovery can lose accuracy as the grid is refined, as observed at
+the larger sampling budget. Despite its larger geometric sampling constant, strongly
+admissible recovery gives smaller errors at both budgets (Figure 5.3), with errors that
+remain nearly independent of problem size.
+5.2. Dirichlet-to-Neumann (DtN) Map. We consider a diffusion–reaction
+problem in two subdomains with different diffusion coefficients. After discretization,
+eliminating the interior unknowns leaves a system on their shared interface.
+We
+recover the resulting interface operator from matrix–vector products, each of which
+requires an interior solve in both subdomains.
+The domain is the cube Ω= [−1, 1]3, divided by the curved interface
+Γ = {(x, y, z) ∈Ω: x = γ(y, z)},
+where γ(y, z) = 0.16 sin(1.35πy) cos(1.15πz). The subdomains Ω1 and Ω2 lie on either
+18
+A. YESYPENKO
+weak admissibility
+strong admissibility
+2D Laplace Kernel on Square Grid
+βweak = 11.51,
+βstrong = 10.65
+comparison of weak and strong admissibility
+at fixed carried sample counts
+105
+106
+10−7
+10−6
+10−5
+10−4
+10−3
+weak
+strong
+scarried = 5k + p
+scarried = 37k + p
+410 (k=74, p=40)
+410 (k=10, p=40)
+820 (k=148, p=80)
+820 (k=20, p=80)
+N
+relerrF
+relative error of
+carried recovery
+Fig. 5.3: Laplace kernel weak and strong carried recovery at matched query budgets.
+Left: far fields and representative points; right: recovery errors. Here B, N, and F
+denote the box, its near neighbors, and its far field.
+side of Γ. We discretize the diffusion–reaction equation
+−∇· (a∇u) + 0.25u = f,
+a|Ω1 = 1,
+a|Ω2 = 4,
+using quadratic DOLFINx elements on a conforming mapped tetrahedral mesh.
+Let I collect the interior unknowns of both subdomains, and define KII =
+diag(K11, K22). Block elimination gives
+KII
+KIΓ
+KΓI
+KΓΓ
+
+=
+
+I
+0
+KΓIK−1
+II
+I
+ KII
+0
+0
+SΓ
+ 
+I
+K−1
+II KIΓ
+0
+I
+
+where
+A := SΓ = KΓΓ −KΓIK−1
+II KIΓ.
+The discrete DtN map SΓ maps interface Dirichlet data on Γ to the sum of the outward
+fluxes from the two subdomains. The map is defined for f = 0 and homogeneous
+outer Dirichlet conditions. Body forcing and nonzero outer boundary data enter the
+reduced right-hand side. For this elliptic problem, interactions between well-separated
+portions of the interface are numerically low rank.
+The dense interface operator can be applied through sparse matrix products and
+interior solves, without forming its entries. Interface Schur complements of this type
+arise in structured multifrontal and slab-based sparse direct solvers [33, 32, 35]. The
+largest DtN matrix has 1.28 million interface unknowns and arises from a volume
+discretization with 42.4 million unknowns. The sparse interior factorization was dis-
+tributed across four compute nodes. Once constructed, the compressed operator can
+be applied without further volume solves.
+The randomized recovery experiments use ranks k = 5, 10, 15, oversampling p =
+5k, and maximum leaf size 6k. Across four matrix dimensions from 20 thousand to
+1.28 million unknowns, the error decreases with rank and remains nearly independent
+of size. On the largest interface at k = 15, carried recovery uses 1175 forward queries,
+compared with 7290 for resketched recovery, with errors of 2.40×10−6 and 1.45×10−6,
+respectively (Figure 5.5).
+QUASI-OPTIMAL RANDOMIZED RECOVERY OF H2 MATRICES
+19
+volume mesh Ω
+Ω1
+Ω2
+Γ
+eliminate I1, I2
+DtN map SΓ on Γ
+(a) Volume mesh and the resulting DtN map.
+NΓ
+NΩ
+PDE err.
+20K
+675K 3.49 × 10−6
+80K 2.64M 4.66 × 10−7
+320K 10.6M 6.67 × 10−8
+1.28M 42.4M 1.18 × 10−8
+(b) Validation.
+Fig. 5.4: DtN map construction and validation: (a) volume elimination forming SΓ;
+(b) relative L2(Ω) error of the full-volume manufactured-solution solve.
+104
+105
+106
+102
+103
+104
+scarried
+▲1,175
+■720
+• 395
+N
+O(N)
+Trec (s)
+reconstruction time
+104
+105
+106
+10−1
+100
+101
+0.06
+0.11
+0.17
+0.23
+0.46
+0.72
+0.93
+1.92
+3.01
+3.76
+7.76
+12.21
+M (GB)
+N
+O(N)
+Tapply (s)
+application time
+and storage
+104
+105
+106
+10−6
+10−5
+10−4
+350 365
+390
+395
+670
+670
+715
+720
+905
+990
+1,090
+1,175
+1,480
+1,905 2,420 2,845
+2,840 3,510
+4,450 5,200
+2,955 4,200
+5,690 7,290
+scarried
+sresketch
+N
+relerrF
+relative error
+DtN Map on Curved Interface
+p = 5k,
+β = 12.95
+k = 5
+k = 10
+k = 15
+carried
+resketched
+scarried ≈74k + p,
+sresketch ≈(L −1)scarried + 16k
+Fig. 5.5: DtN map recovery with k = 5, 10, 15 and p = 5k. Timings and storage use
+carried recovery; errors compare carried (solid) and resketched (dotted) recovery.
+The volume discretization was validated using the manufactured solution
+uξ(x, y, z) = (x −γ(y, z)) / aξ,
+ξ ∈{1, 2},
+with corresponding forcing and boundary data. This choice preserves continuity of the
+solution and normal flux across Γ despite the jump in diffusion coefficient. Multigrid
+solves yield the relative L2(Ω) errors in Figure 5.4(b), with observed convergence or-
+ders of approximately 2.5–2.9, which is consistent with the expected rate for quadratic
+elements.
+5.3. Helmholtz Boundary Integral Equation (BIE) on a Wiggly Torus.
+The final example concerns time-harmonic wave propagation in a bounded domain
+Ω⊂R3, whose boundary Γ is a five-oscillation torus scaled to a unit bounding box.
+20
+A. YESYPENKO
+κ = 25.1
+κ = 50.3
+(a) Surface-density renderings.
+N
+κ = 25.1
+κ = 50.3
+20K 8.78 × 10−4
+3.55 × 10−3
+80K 9.72 × 10−5
+4.33 × 10−5
+320K 1.29 × 10−5
+4.70 × 10−6
+1.28M 1.77 × 10−6
+6.15 × 10−7
+(b) Validation.
+Fig. 5.6: Helmholtz BIE on a wiggly torus. The wavenumbers κ = 25.1 and 50.3
+correspond to approximately four and eight wavelengths across the largest bounding
+box dimension, respectively. (a) Six-source illustration: surface colors show Re σ, and
+the plane shows the real part of the layer potential evaluated outside Ω, with separate
+color scales. (b) Relative target-point errors for two-source manufactured solutions.
+105
+106
+103
+104
+105
+scarried
+♦6,360
+▲5,100
+■3,835
+• 2,560
+N
+O(N)
+Trec (s)
+reconstruction time
+105
+106
+10−1
+100
+101
+0.7
+0.6
+0.4
+0.3
+2.6
+2.2
+1.6
+1.0
+10.2
+8.2
+6.2
+3.9
+40.0
+32.4
+24.6
+16.0
+M (GB)
+N
+O(N)
+Tapply (s)
+application time
+and storage
+104
+105
+106
+10−5
+10−4
+10−3
+2,370
+2,480
+2,540
+2,560
+3,490
+3,660
+3,790
+3,835
+7,716
+10,555
+13,340
+16,000
+11,376
+15,579
+19,910
+23,970
+scarried
+sresketch
+N
+relerrF
+relative error (κ = 25.1)
+104
+105
+106
+10−4
+10−3
+4,600
+4,830
+5,030
+5,100
+5,700
+6,000
+6,270
+6,360
+15,003
+20,559
+26,430
+31,880
+12,893
+25,539
+32,950
+39,760
+scarried
+sresketch
+N
+relerrF
+relative error (κ = 50.3)
+Helmholtz BIE on Wiggly Torus
+p = 8k,
+β = 12.81
+(κ = 25.1)
+k = 20
+k = 30
+(κ = 50.3)
+k = 40
+k = 50
+carried
+resketched
+scarried ≈120k + p,
+sresketch ≈(L −1)scarried + 32k
+Fig. 5.7: Helmholtz BIE recovery. The cases are κ = 25.1 with ranks k = 20, 30 and
+κ = 50.3 with ranks k = 40, 50, with p = 8k.
+QUASI-OPTIMAL RANDOMIZED RECOVERY OF H2 MATRICES
+21
+We consider the Helmholtz Dirichlet problem
+(∆+ κ2)u = 0
+in Ω,
+u = g
+on Γ,
+where κ is the wavenumber and g is prescribed boundary data. With Gκ(x, y) =
+eiκ∥x−y∥/(4π∥x −y∥), we represent the solution by
+(5.1)
+u(x) =
+Z
+Γ
+∂Gκ(x, y)
+∂ny
++ iκGκ(x, y)
+
+σ(y) dSy,
+x ∈Ω,
+where ny is the outward normal and σ is an unknown surface density. Taking the
+interior boundary trace and imposing u = g gives
+(5.2)
+
+−1
+2I + iκSκ + Dκ
+
+σ = g,
+where Sκ and Dκ are the single- and double-layer boundary operators. Once σ is
+computed, evaluating (5.1) recovers u at interior points. The matrix A to be recovered
+is the dense matrix obtained by corrected Nystr¨om discretization of the boundary
+operator in (5.2) on curved triangular patches. It maps discrete surface densities to
+Dirichlet boundary data. Products with A and A∗are evaluated using a Helmholtz
+FMM with local quadrature corrections [31].
+We use ranks k = 20, 30 for κ = 25.1 and ranks k = 40, 50 for κ = 50.3. All
+recovery runs use oversampling p = 8k and maximum leaf size 6k. Recovery samples
+are converted to complex single precision; held-out samples remain in complex double
+precision.
+The larger ranks used at the higher frequency are consistent with the
+frequency dependence of nondirectional hierarchical compression for Helmholtz kernels
+[11]. On the largest problem, with 1.28 million unknowns, carried and resketched
+errors differ by at most 6%, while resketched recovery uses approximately 6.25 times
+as many forward queries.
+For validation, we prescribe g as the boundary trace of a Helmholtz field gener-
+ated by two exterior point sources. We solve the original FMM-based system using
+unrestarted, unpreconditioned GMRES and compare the resulting potential with the
+analytic field at interior target points. The relative target-point errors for both fre-
+quencies appear in Figure 5.6. On the finer meshes, the target-point errors exhibit
+approximately third-order convergence under mesh refinement.
+6. Conclusion. We developed two randomized algorithms for recovering ex-
+plicit, strongly admissible H2 approximations using only products with a matrix and
+its adjoint. Carried recovery requires one initial forward–adjoint sketch pair and up-
+dates it throughout the hierarchy. The samples can be acquired in a single batch and
+require no hierarchy-specific probing. Under the stated geometric and rank condi-
+tions, the required sample count is independent of tree depth. Resketched recovery
+draws fresh Gaussian tests at each level and satisfies a global quasi-optimal bound on
+the expected Frobenius error relative to the prescribed approximation class.
+Experiments on Laplace, Dirichlet-to-Neumann, and Helmholtz operators with up
+to 1.28 million unknowns show approximately linear storage and compressed applica-
+tion cost at fixed rank. With sufficient oversampling, carried recovery attains accuracy
+comparable to resketched recovery while using many fewer operator queries. Devel-
+oping a global error analysis for carried recovery is a direction for future work.
+Appendix A. Proofs and Supporting Estimates.
+We first establish a
+fixed-rank Gaussian range estimate and the one-level recovery bound with sketch
+22
+A. YESYPENKO
+reuse. We then combine the one-level bound with orthogonality across levels to prove
+the multilevel guarantee.
+A.1. Fixed-Rank One-Sided Sketch Range Estimate. The following proof
+adapts the one-sided sketch argument of [2, Theorem 4.2], building on the Gaussian
+range-finding analysis of [18, Sections 9–10].
+Lemma A.1. Let F ∈{R, C}, let A ∈Fm×n, and let 1 ≤k ≤m and p ≥2. Draw
+a standard Gaussian matrix Ω∈Fn×(k+p), and let Q contain the top k left singular
+vectors of AΩ. Define
+(A.1)
+α2
+k,p := 1 +
+p
+p min {e2(k + p)/(p2 −1), k/(p −1)} +
+p
+k/(p −1)
+2
+.
+Then
+(A.2)
+E ∥(I −QQ∗)A∥2
+F ≤α2
+k,p
+min
+rank(M)≤k ∥A −M∥2
+F .
+Proof. If n ≤k, then range(AΩ) = range(A) with probability one, and both
+sides of (A.2) vanish. Now assume k < n. Let A1 = U1Σ1V∗
+1 be a best rank-k
+approximation to A, and let A2 = U2Σ2V∗
+2 = A −A1. Then
+(A.3)
+∥(I −QQ∗)A∥2
+F = ∥(I −QQ∗)A1∥2
+F + ∥(I −QQ∗)A2∥2
+F
+≤∥(I −QQ∗)A1∥2
+F + ∥Σ2∥2
+F .
+It remains to bound the first term in (A.3), which measures the part of A1
+missed by the recovered basis. Set Ωi = V∗
+i Ωfor i = 1, 2. These are independent
+standard Gaussian matrices, and Ω1Ω†
+1 = I with probability one. Right-multiplying
+the identity AΩ= U1Σ1Ω1 + U2Σ2Ω2 by Ω†
+1V∗
+1 and rearranging gives
+A1 = AΩΩ†
+1V∗
+1 −U2Σ2Ω2Ω†
+1V∗
+1.
+Therefore
+(A.4)
+∥(I −QQ∗)A1∥F ≤∥(I −QQ∗)AΩ∥F
+Ω†
+1
+
+2 +
+Σ2Ω2Ω†
+1
+
+F .
+Let Π = Ω†
+1Ω1. This is the orthogonal projector onto range(Ω∗
+1) and has rank k.
+Since AΩΠ has rank at most k, the truncated SVD QQ∗AΩhas no larger Frobenius
+approximation error than this competitor. Additionally, Ω1(I −Π) = 0, and the
+competitor’s residual contains only trailing components. This gives
+(A.5)
+∥(I −QQ∗)AΩ∥F ≤∥AΩ(I −Π)∥F = ∥Σ2Ω2(I −Π)∥F .
+Since Ω2 is independent of Ω1, we can apply the fixed-matrix Gaussian identity [18,
+Proposition A.1]. Additionally, the matrix (I −Π) has rank p.
+EΩ2 ∥Σ2Ω2(I −Π)∥2
+F = ∥Σ2∥2
+F ∥I −Π∥2
+F = p ∥Σ2∥2
+F ,
+EΩ2
+Σ2Ω2Ω†
+1
+
+2
+F = ∥Σ2∥2
+F
+Ω†
+1
+
+2
+F .
+The pseudoinverse of a Gaussian matrix has the following bounds
+E
+Ω†
+1
+
+2
+F ≤k/(p −1),
+E
+Ω†
+1
+
+2
+2 ≤e2(k + p)/(p2 −1),
+where the Frobenius norm bound is in [18, Proposition A.6], and the spectral norm
+bound is in [28, Lemma 3.1] for k ≥2. For k = 1, the spectral norm bound is true as
+well, since the spectral and Frobenius norms coincide. Using Minkowski’s inequality
+in L2, applied to (A.4) and (A.5) and combined with (A.3), gives the result.
+QUASI-OPTIMAL RANDOMIZED RECOVERY OF H2 MATRICES
+23
+A.2. One-Level Recovery with Sketch Reuse. The preceding estimate con-
+trols the far-field residual left by basis recovery. We now account for the additional
+error from extracting nearby coefficients with the same sketches. The one-level recov-
+ery estimate also holds when only a subset T of boxes is compressed. In this case, for
+τ /∈T , we choose Uτ = Vτ = I and set Rτ to the empty set. The maxima in both
+the sample-size condition and the error bound are then taken over τ ∈T .
+Proof of Lemma 2.1. To compare recovery with an arbitrary admissible approx-
+imation, fix A ∈M and, for each box τ, set
+ητ,row :=
+AB,F −AB,F
+
+F ,
+ητ,col :=
+AF,B −AF,B
+
+F .
+The corresponding far-field blocks of A have rank at most kτ.
+Using unitary invariance, we work with transformed coordinates C = U∗AV. Fix
+a box τ and consider [CR,B
+CR,N
+CR,F]. The first two blocks are recovered by block
+extraction, while CR,F is discarded. Let G := ΩB∪N and bG := bΩB∪N. Let H1 contain
+the kτ + p orthonormal nullspace vectors of G used in block nullification, and let H2
+have orthonormal columns spanning range(G∗). Conditional on G and V,
+ΩF,1 := ΩFH1,
+ΩF,2 := ΩFH2
+are independent standard Gaussian matrices. Block nullification uses ΩF,1 as its test
+matrix. By Lemma A.1, the discarded far-field block satisfies
+(A.6)
+E
+h
+∥CR,F∥2
+F | G, V
+i
+≤α2
+kτ ,pη2
+τ,row.
+It remains to account for the error introduced by block extraction. By (2.5),
+[eCR,B
+eCR,N] −[CR,B
+CR,N] = CR,F bΩF bG†.
+Since range(G†) = range(G∗) = range(H2),
+bΩF bG† = V∗
+FΩFH2H∗
+2G†VB∪N.
+With G, V, and ΩF,1 fixed, CR,F is fixed, and the remaining randomness in the
+extraction term enters only through the independent Gaussian matrix ΩF,2.
+We
+take expectations first over ΩF,2, then apply the conditional range estimate and take
+expectations over G, V. The identities [18, Propositions A.1 and A.6] give
+E
+
+∥CR,F∥2
+F +
+CR,F bΩF bG†
+2
+F
+
+≤β2
+τη2
+τ,row.
+The adjoint argument gives the bound β2
+τη2
+τ,col for the residual block column.
+Using the forward estimate on overlapping RR blocks, every error block is con-
+trolled by at least one of the row or column estimates. Summing these estimates
+counts each corresponding competitor block at most twice; therefore
+E
+A −eA
+
+2
+F ≤2
+
+max
+τ
+β2
+τ
+ A −A
+2
+F .
+Taking the infimum over all A ∈M, then taking the square root, and applying
+Jensen’s inequality gives the result.
+24
+A. YESYPENKO
+A.3. Multilevel Recovery and Orthogonality. We first establish orthogo-
+nality of the exact level contributions and the levelwise recovery errors.
+We then
+combine this identity with the one-level estimate to prove Theorem 4.3.
+Proof of Proposition 3.2. For distinct levels ℓ, ℓ′, assume ℓ′ < ℓ. By nestedness,
+the coarser contribution Dℓ′ is supported entirely in the Sℓ, Sℓblock when expressed
+in level-ℓcoordinates as
+Dℓ′ =
+USℓ
+URℓ
+ B
+0
+0
+0
+ VSℓ
+VRℓ
+∗,
+Dℓ=
+USℓ
+URℓ
+ 
+0
+CSℓ,Rℓ
+CRℓ,Sℓ
+CRℓ,Rℓ
+ VSℓ
+VRℓ
+∗.
+The coefficient matrices have disjoint block support, and the common basis matrices
+have orthonormal columns. Hence ⟨Dℓ, Dℓ′⟩F = 0. The terminal component Wℓ0
+likewise occupies only the SS block at every level and is therefore orthogonal to each
+level contribution. The same argument applies to the recovered contributions and
+their errors.
+Proof of Theorem 4.3. Fix a level ℓ, and condition on all test matrices drawn
+at finer levels. Then the current core matrix C := CSℓ+1,Sℓ+1 is fixed. Resketched
+recovery uses bY = CbΩand bZ = C∗bΨ with fresh independent Gaussian test matrices.
+The one-level procedure produces completed transforms U, V and neighboring SR,
+RS, and RR coefficients, which assemble the physical-coordinate contribution eDℓ.
+Completing the recovered coefficients with the exact SS block, as in Lemma 2.1,
+gives
+Eℓ= Dℓ−eDℓ= USℓ+1
+ 
+C −U
+"
+CSℓ,Sℓ
+eCSℓ,Rℓ
+eCRℓ,Sℓ
+eCRℓ,Rℓ
+#
+V∗
+!
+V∗
+Sℓ+1,
+where the recovered blocks vanish on nonneighboring pairs. Let optℓ:= opt(C) as
+defined in (2.7) for the current partition, with prescribed ranks on Tℓand coarser leaves
+in Bℓ\ Tℓleft uncompressed. Since the surviving coordinate maps have orthonormal
+columns, the squared estimate in the proof of Lemma 2.1 gives
+E ∥Eℓ∥2
+F ≤2β2 opt2
+ℓ.
+For any A ∈H2, set C := U∗
+Sℓ+1AVSℓ+1. Because these transforms act boxwise,
+they preserve neighbor support and rank bounds on each far-field block row and
+column, so C is an admissible one-level competitor. Therefore,
+optℓ≤
+C −C
+
+F ≤
+A −A
+
+F ,
+and taking the infimum gives optℓ≤OPT. Orthogonality holds for every realization,
+and the terminal block CSℓ0,Sℓ0 is recovered exactly. Taking expectations over all test
+matrices therefore gives
+E
+A −eA
+
+2
+F = PL
+ℓ=ℓ0 E ∥Eℓ∥2
+F ≤2(L −ℓ0 + 1)β2OPT2.
+Applying Jensen’s inequality proves the claim.
+Appendix B. Supplementary Proofs and Algorithms.
+This appendix
+provides the algebraic equivalence proof and detailed algorithms. We first regroup the
+telescoping representation into the conventional interaction-list form, then describe
+matrix–vector multiplication with nested bases and give pseudocode for one-level,
+resketched, and carried recovery.
+QUASI-OPTIMAL RANDOMIZED RECOVERY OF H2 MATRICES
+25
+B.1. Equivalence with the Conventional Hierarchical Form.
+Proof of Proposition 3.1. Fix the box bases of bounded rank, and let eA denote
+the approximation in (3.9). The regrouping below uses only the near-neighbor sparsity
+pattern of the retained level contributions and the identity Dℓ= Wℓ+1 −Wℓ. No
+orthogonality or nestedness of the box bases is used in this regrouping.
+Because the coordinate maps act boxwise, restriction to neighboring coefficient
+blocks commutes with their embedding in physical coordinates. Thus
+(B.1)
+eA = Wℓ0 +
+XL
+ℓ=ℓ0 [Dℓ]Nℓ.
+Here Nℓdenotes the full near-neighbor mask on Bℓ, identified with the corresponding
+physical matrix entries. Pairs of coarser leaves contribute zero, since Wℓ+1 and Wℓ
+both equal A on those blocks.
+To compare this telescoping representation with the conventional representation,
+we identify the level at which each pair first becomes well separated. The near masks
+are nested, NL ⊆NL−1 ⊆· · · ⊆Nℓ0, since descendants of a well-separated pair
+remain well separated. For ℓ> ℓ0, Iℓconsists of the pairs that are still near on the
+preceding level but become well separated on level ℓ,
+(B.2)
+Iℓ:= Nℓ−1 \ Nℓ
+for ℓ0 < ℓ≤L,
+and
+Iℓ0 := (Nℓ0)c.
+The masks Iℓ0, . . . , IL, NL form a disjoint partition of the physical matrix entries.
+With the same box bases, the conventional approximation retains A on neighbor-
+ing leaf pairs and uses Wℓon pairs first separated at level ℓ. Therefore
+(B.3)
+AH :=
+XL
+ℓ=ℓ0 [Wℓ]Iℓ+ [A]NL .
+On the 2:1-balanced trees used here, this is the standard U-, V-, W-, and X-list or-
+ganization [37, Sec. 3.3.1]: the U-list contains the retained leaf-neighbor interactions,
+while the V-, W-, and X-lists assign each well-separated pair to the first level at which
+it becomes admissible.
+To show that AH = eA, we regroup this interaction-list expression into the tele-
+scoping form above. Expanding each interaction mask as a difference of near masks
+and collecting terms restricted to the same mask gives
+AH = Wℓ0 + [Wℓ0+1 −Wℓ0]Nℓ0 + · · · + [WL −WL−1]NL−1 + [A −WL]NL .
+Using Dℓ= Wℓ+1 −Wℓand WL+1 = A, we conclude that AH = eA.
+B.2. Matrix–Vector Multiplication with Nested Bases. For each retained
+ordered pair (ρ, σ), let Cρσ denote its coefficient block in the completed coordinates
+of (3.9).
+These are the stored coefficients of the telescoping representation.
+The
+interaction pass in Algorithm B.1 lists the same-level (colleague), coarse, and fine
+pair types explicitly. Here ℓ0 is the coarsest transformed level: ℓ0 = 2 for strong
+admissibility and ℓ0 = 1 for weak admissibility. For simplicity, assume Bℓ0 = Tℓ0, so
+no coarser leaves occur in the coarsest partition. For weak admissibility, there are no
+coarse or fine neighbor interactions. The upward pass gathers each child’s surviving
+coefficients at its parent. The downward pass distributes the parent contribution to
+its children’s surviving coordinates. At level ℓ0, this contribution is zero.
+26
+A. YESYPENKO
+Algorithm B.1 Boxwise matrix–vector multiplication
+Require: Vector q; tree; box bases Uτ = [USτ URτ ] and Vτ = [VSτ VRτ ]; stored ordered-
+pair blocks Cρσ
+Ensure: Vector u = eAq produced by the stored representation
+1: For every leaf λ, set qλ to its entries in q and uλ = 0; for every processed box τ, set
+buSτ = buRτ = 0
+2: for ℓ= L, L −1, . . . , ℓ0 do
+▷upward pass
+3:
+for all τ ∈Tℓdo
+4:
+bqSτ
+bqRτ
+
+←V∗
+τqτ if τ ∈L, and V∗
+τ bqτ otherwise
+5:
+end for
+6:
+for all nonleaf ρ ∈Tℓ−1 do
+7:
+bqρ ←[bqSτ ]τ∈ch(ρ)
+8:
+end for
+9: end for
+10: for all stored ordered same-level pair (ρ, σ) do
+▷interaction pass
+11:
+buSρ
+buRρ
+
++=
+
+0
+CSρ,Rσ
+CRρ,Sσ
+CRρ,Rσ
+ bqSσ
+bqRσ
+
+12: end for
+13: for all stored ordered coarse pair (ρ, λ), with λ a coarser leaf do
+14:
+buSρ
+buRρ
+
++=
+
+0
+CRρ,λ
+
+qλ
+15: end for
+16: for all stored ordered fine pair (λ, ρ), with λ a coarser leaf do
+17:
+uλ +=
+
+0
+Cλ,Rρ
+ bqSρ
+bqRρ
+
+18: end for
+19: for all ρ, σ ∈Tℓ0 do
+▷coarsest coefficient matrix
+20:
+buSρ += CSρ,Sσ bqSσ
+21: end for
+22: for ℓ= ℓ0, . . . , L do
+▷downward pass
+23:
+for all τ ∈Tℓdo
+24:
+buSτ += (bupar(τ))τ
+25:
+uτ += Uτ
+buSτ
+buRτ
+
+if τ ∈L, and buτ ←Uτ
+buSτ
+buRτ
+
+otherwise
+26:
+end for
+27: end for
+28: return u = [uλ]λ∈L
+Remark B.1 (Matvec storage). Only the coarse and fine interactions require both
+physical and transformed box vectors, because the coarser leaf remains in physical
+coordinates. Same-level interactions and the coarsest coefficient matrix use trans-
+formed coordinates throughout. To avoid storing both versions of the charge and
+potential vectors, the local basis factors can instead be absorbed into the coarse and
+fine interaction blocks.
+B.3. Randomized Recovery Algorithms. This section gives the one-level
+procedure and the two multilevel variants in Sections 2 and 4. Each multilevel method
+supplies the one-level routine with boxwise test matrices and sketches in the incoming
+coordinates. In Algorithm B.2, inputs are written without hats; hats denote their val-
+ues after the recovered box transforms are applied. We write single level recovery
+QUASI-OPTIMAL RANDOMIZED RECOVERY OF H2 MATRICES
+27
+Algorithm B.2 One-level boxwise recovery
+Require: Boxes B with dimensions mτ and neighbor lists N(τ) ∋τ; compressed subset T
+with ranks 1 ≤kτ ≤mτ
+Require: p ≥2 and s ≥maxτ∈T (nτ + kτ + p), where nτ := P
+σ∈N (τ) mσ
+Require: Test matrices Ωτ, Ψτ and sketches Yτ, Zτ, all with s columns
+For exact sketches and τ ∈B, Yτ = P
+σ∈B Cτ,σΩσ and Zτ = P
+σ∈B C∗
+σ,τΨσ.
+For τ ∈T , write B = {τ}, N = N(τ) \ {τ}, S = Sτ, and R = Rτ.
+1: for all τ ∈T do
+▷parallel block nullification
+2:
+GΩ←ΩB∪N, KΩ←nullkτ +p(GΩ); define GΨ, KΨ analogously
+3:
+US ←orthkτ (YBKΩ), VS ←orthkτ (ZBKΨ)
+4:
+Complete to unitary transforms Uτ = [US UR], Vτ = [VS VR]
+5: end for
+6: Set Uτ = Vτ = I, Sτ = τ, and Rτ = ∅for τ ∈B \ T
+7: U ←diagτ∈B Uτ and V ←diagτ∈B Vτ
+8: for all τ ∈B do
+▷rotate test and sketch matrices in place
+9:
+ "
+bYSτ
+bYRτ
+#
+,
+"
+bΨSτ
+bΨRτ
+#!
+←U∗
+τ(Yτ, Ψτ)
+10:
+Apply the analogous overwrite with V∗
+τ to (Zτ, Ωτ)
+11: end for
+12: for all τ ∈T do
+▷parallel block extraction
+13:
+bGΩ←bΩB∪N and bGΨ ←bΨB∪N
+14:
+[ eCR,B
+eCR,N ] ←bYR bG†
+Ω
+15:
+[ eC∗
+B,R
+eC∗
+N,R ] ←bZR bG†
+Ψ
+16: end for
+17: Store these extracted subblocks, using the bY estimate on overlapping RR blocks
+18: return recovered box transforms and neighboring coefficient blocks.
+for this routine.
+At the finest level, its inputs are the physical test matrices and
+sketches. Carried test matrices are reused across levels, while resketched tests are
+redrawn at each level. Here nullr(G) denotes a matrix with r orthonormal columns
+in the nullspace of G, and orthr(M) denotes the leading r left singular vectors of M;
+kτ + p null vectors suffice. The one-level routine stores the recovered row and column
+subblocks in eC.
+For the multilevel routines, a τ subscript denotes the coordinates entering the
+current box transform; Sτ and Rτ denote its output blocks. Algorithm B.2 overwrites
+the hatted arrays on Tℓwith these rotated blocks; boxes not compressed at that level
+retain their τ coordinates. The box maps Uτ, Vτ are defined in Subsection 3.2. They
+are applied recursively, and only the local factors Uτ, Vτ are stored. At level ℓ, the
+one-level routine uses (B, T , N) = (Bℓ, Tℓ, Nℓ). The Rℓcoefficient blocks refer to the
+recovered neighboring SR, RS, and RR blocks at level ℓ.
+28
+A. YESYPENKO
+Algorithm B.3 Resketched multilevel recovery
+Require: A, A∗; current box partitions BL, . . . , Bℓ0; compressed sets TL, . . . , Tℓ0; neighbor
+lists; ranks kτ; oversampling p; levelwise sample counts sℓ≥maxτ∈Tℓ(nτ + kτ + p)
+1: for ℓ= L, L −1, . . . , ℓ0 do
+2:
+For τ ∈Bℓ, draw Gaussian bΩτ, bΨτ with sℓcolumns
+3:
+For τ ∈Bℓ, set Ωτ ←Vτ bΩτ and Ψτ ←Uτ bΨτ
+4:
+Form sketches Yτ = P
+σ∈BℓAτσΩσ and Zτ = P
+σ∈BℓA∗
+στΨσ
+5:
+For τ ∈Bℓ, set bYτ ←U ∗
+τ Yτ and bZτ ←V∗
+τ Zτ
+6:
+Call single level recovery(Bℓ, Tℓ, Nℓ, bYτ, bZτ, bΩτ, bΨτ)
+7:
+Store {Uτ, Vτ}τ∈Tℓand the retained Rℓcoefficients of eC
+8: end for
+9: Compute and store CSℓ0 ,Sℓ0 ←U ∗
+Sℓ0 (AVSℓ0 )
+10: return recovered factors Uτ, Vτ for τ ∈Tℓat each level and stored coefficient blocks eC
+Carried recovery subtracts the recovered neighboring SR and RS contributions
+from the surviving forward and adjoint sketch rows, respectively, and passes these
+rows to the next level. See Algorithm B.4.
+Algorithm B.4 Carried-sketch multilevel recovery
+Require: A, A∗; current box partitions BL, . . . , Bℓ0−1; compressed sets TL, . . . , Tℓ0; neigh-
+bor lists; ranks kτ; oversampling p; sample count scarried from (4.6)
+1: For τ ∈L, draw Gaussian Ωτ, Ψτ with scarried columns
+Yτ =
+X
+σ∈L
+AτσΩσ,
+Zτ =
+X
+σ∈L
+A∗
+στΨσ,
+τ ∈L.
+2: For τ ∈L, initialize ( bYτ, bZτ, bΩτ, bΨτ) ←(Yτ, Zτ, Ωτ, Ψτ)
+3: for ℓ= L, L −1, . . . , ℓ0 do
+4:
+Call single level recovery with (Bℓ, Tℓ, Nℓ, bYτ, bZτ, bΩτ, bΨτ)
+5:
+Store {Uτ, Vτ}τ∈Tℓ, Rℓcoefficients of eC
+The call overwrites the hatted arrays on Tℓby their Sτ/Rτ row blocks
+6:
+for all τ ∈Bℓdo
+7:
+bYSτ −=
+X
+ρ∈Nℓ(τ)
+eCSτ ,Rρ bΩRρ
+8:
+bZSτ −=
+X
+ρ∈Nℓ(τ)
+eC∗
+Rρ,Sτ bΨRρ
+9:
+end for
+10:
+for all nonleaf τ ∈Bℓ−1 do
+11:
+( bYτ, bZτ, bΩτ, bΨτ) ←[( bYSν , bZSν , bΩSν , bΨSν )]ν∈ch(τ)
+12:
+end for
+13: end for
+14: Collect the surviving rows and store eCSℓ0 ,Sℓ0 ←bYSℓ0 (bΩSℓ0 )†
+15: return recovered factors Uτ, Vτ for τ ∈Tℓat each level and stored coefficient blocks eC
+QUASI-OPTIMAL RANDOMIZED RECOVERY OF H2 MATRICES
+29
+REFERENCES
+[1] N. Amsel, T. Chen, F. Duman Keles, D. Halikias, C. Musco, and C. Musco, Fixed-sparsity
+matrix approximation from matrix-vector products, SIAM Journal on Matrix Analysis and
+Applications, 47 (2026), pp. 483–511, https://doi.org/10.1137/25M1742710.
+[2] N. Amsel, T. Chen, F. Duman Keles, D. Halikias, C. Musco, C. Musco, and D. Pers-
+son, Quasi-optimal hierarchically semi-separable matrix approximation, SIAM Journal
+on Matrix Analysis and Applications, 47 (2026), pp. 586–621, https://doi.org/10.1137/
+25M176622X.
+[3] J. Ballani and D. Kressner, Matrices with hierarchical low-rank structures, in Exploiting
+Hidden Structure in Matrix Computations: Algorithms and Applications, M. Benzi and
+V. Simoncini, eds., vol. 2173 of Lecture Notes in Mathematics, Springer, Cham, 2016,
+pp. 161–209, https://doi.org/10.1007/978-3-319-49887-4 3.
+[4] S. B¨orm, Efficient Numerical Methods for Non-local Operators: H2-Matrix Compression, Al-
+gorithms and Analysis, vol. 14 of EMS Tracts in Mathematics, European Mathematical
+Society, 2010.
+[5] S. B¨orm, L. Grasedyck, and W. Hackbusch, Introduction to hierarchical matrices with
+applications, Engineering Analysis with Boundary Elements, 27 (2003), pp. 405–422, https:
+//doi.org/10.1016/S0955-7997(02)00152-2.
+[6] W. H. Boukaram, Y. Liu, P. Ghysels, and X. S. Li, Adaptive sketching based construc-
+tion of H2 matrices on GPUs, in 2025 IEEE International Parallel and Distributed Pro-
+cessing Symposium Workshops (IPDPSW), 2025, pp. 433–442, https://doi.org/10.1109/
+IPDPSW66978.2025.00069.
+[7] W. H. Boukaram, G. Turkiyyah, and D. E. Keyes, Randomized GPU algorithms for the
+construction of hierarchical matrices from matrix-vector operations, SIAM Journal on Sci-
+entific Computing, 41 (2019), pp. C339–C366, https://doi.org/10.1137/18M1210101.
+[8] N. Boull´e, D. Halikias, and A. Townsend, Elliptic PDE learning is provably data-efficient,
+Proceedings of the National Academy of Sciences, 120 (2023), p. e2303904120, https://doi.
+org/10.1073/pnas.2303904120.
+[9] A. A. Casulli, D. Kressner, and L. Robol, Computing functions of symmetric hierarchically
+semiseparable matrices, SIAM Journal on Matrix Analysis and Applications, 45 (2024),
+pp. 2314–2338, https://doi.org/10.1137/24M1642354.
+[10] T. Chen, F. Duman Keles, D. Halikias, C. Musco, C. Musco, and D. Persson, Near-
+optimal hierarchical matrix approximation from matrix-vector products, in Proceedings of
+the 2025 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA), 2025, pp. 2656–
+2692, https://doi.org/10.1137/1.9781611978322.87.
+[11] B. Engquist and L. Ying, Fast directional multilevel algorithms for oscillatory kernels,
+SIAM Journal on Scientific Computing, 29 (2007), pp. 1710–1737, https://doi.org/10.1137/
+07068583X.
+[12] C. Gorman, G. Ch´avez, P. Ghysels, T. Mary, F.-H. Rouet, and X. S. Li, Robust and
+accurate stopping criteria for adaptive randomized sampling in matrix-free hierarchically
+semiseparable construction, SIAM Journal on Scientific Computing, 41 (2019), pp. S61–
+S85, https://doi.org/10.1137/18M1194961.
+[13] L. Greengard and V. Rokhlin, A fast algorithm for particle simulations, Journal of Compu-
+tational Physics, 73 (1987), pp. 325–348, https://doi.org/10.1016/0021-9991(87)90140-9.
+[14] L. Greengard and V. Rokhlin, A new version of the fast multipole method for the Laplace
+equation in three dimensions, Acta Numerica, 6 (1997), pp. 229–269, https://doi.org/10.
+1017/S0962492900002725.
+[15] W. Hackbusch, A sparse matrix arithmetic based on H-matrices. Part I: Introduction to
+H-matrices, Computing, 62 (1999), pp. 89–108, https://doi.org/10.1007/s006070050015.
+[16] W. Hackbusch, Hierarchical Matrices: Algorithms and Analysis, vol. 49 of Springer Series in
+Computational Mathematics, Springer, 2015, https://doi.org/10.1007/978-3-662-47324-5.
+[17] W. Hackbusch and S. B¨orm, Data-sparse approximation by adaptive H2-matrices, Comput-
+ing, 69 (2002), pp. 1–35, https://doi.org/10.1007/s00607-002-1450-4.
+[18] N. Halko, P.-G. Martinsson, and J. A. Tropp, Finding structure with randomness: Proba-
+bilistic algorithms for constructing approximate matrix decompositions, SIAM Review, 53
+(2011), pp. 217–288, https://doi.org/10.1137/090771806.
+[19] S. Jiang and L. Greengard, A dual-space multilevel kernel-splitting framework for dis-
+crete and continuous convolution, Communications on Pure and Applied Mathematics,
+78 (2025), pp. 1086–1143, https://doi.org/10.1002/cpa.22240. arXiv:2308.00292.
+[20] J. Levitt and P.-G. Martinsson, Linear-complexity black-box randomized compression of
+rank-structured matrices, SIAM Journal on Scientific Computing, 46 (2024), pp. A1747–
+30
+A. YESYPENKO
+A1763, https://doi.org/10.1137/22M1528574.
+[21] J. Levitt and P.-G. Martinsson, Randomized compression of rank-structured matrices ac-
+celerated with graph coloring, Journal of Computational and Applied Mathematics, 451
+(2024), p. 116044, https://doi.org/10.1016/j.cam.2024.116044.
+[22] L. Lin, J. Lu, and L. Ying, Fast construction of hierarchical matrix representation from
+matrix-vector multiplication, Journal of Computational Physics, 230 (2011), pp. 4071–
+4087, https://doi.org/10.1016/j.jcp.2011.02.033.
+[23] X. Liu, J. Xia, and M. V. de Hoop, Parallel randomized and matrix-free direct solvers for
+large structured dense linear systems, SIAM Journal on Scientific Computing, 38 (2016),
+pp. S508–S538, https://doi.org/10.1137/15M1023774.
+[24] D. Malhotra and G. Biros, PVFMM: A parallel kernel independent FMM for particle and
+volume potentials, Communications in Computational Physics, 18 (2015), pp. 808–830,
+https://doi.org/10.4208/CICP.020215.150515SW.
+[25] P.-G. Martinsson, A fast randomized algorithm for computing a hierarchically semiseparable
+representation of a matrix, SIAM Journal on Matrix Analysis and Applications, 32 (2011),
+pp. 1251–1274, https://doi.org/10.1137/100786617.
+[26] P.-G. Martinsson, Compressing rank-structured matrices via randomized sampling, SIAM
+Journal on Scientific Computing, 38 (2016), pp. A1959–A1986, https://doi.org/10.1137/
+15M1016679.
+[27] V. Minden, K. L. Ho, A. Damle, and L. Ying, A recursive skeletonization factorization
+based on strong admissibility, Multiscale Modeling & Simulation, 15 (2017), pp. 768–796,
+https://doi.org/10.1137/16M1095949.
+[28] Y. Nakatsukasa, Fast and stable randomized low-rank matrix approximation, arXiv preprint
+arXiv:2009.11392, (2020).
+[29] R. Piessens, E. de Doncker-Kapenga, C. W. ¨Uberhuber, and D. K. Kahaner, QUAD-
+PACK: A Subroutine Package for Automatic Integration, vol. 1 of Springer Series in
+Computational Mathematics, Springer, Berlin, Heidelberg, 1983, https://doi.org/10.1007/
+978-3-642-61786-7.
+[30] F. Sch¨afer and H. Owhadi, Sparse recovery of elliptic solvers from matrix-vector products,
+SIAM Journal on Scientific Computing, 46 (2024), pp. A998–A1025, https://doi.org/10.
+1137/22M154226X.
+[31] D. Sushnikova, L. Greengard, M. O’Neil, and M. Rachh, FMM-LU: A fast direct solver
+for multiscale boundary integral equations in three dimensions, Multiscale Modeling &
+Simulation, 21 (2023), pp. 1570–1601, https://doi.org/10.1137/22M1514040.
+[32] J. Xia, Randomized sparse direct solvers, SIAM Journal on Matrix Analysis and Applications,
+34 (2013), pp. 197–227, https://doi.org/10.1137/12087116X.
+[33] J. Xia, S. Chandrasekaran, M. Gu, and X. S. Li, Superfast multifrontal method for large
+structured linear systems of equations, SIAM Journal on Matrix Analysis and Applications,
+31 (2010), pp. 1382–1411.
+[34] A. Yesypenko, C. Chen, and P.-G. Martinsson, A simplified fast multipole method based on
+strong recursive skeletonization, Journal of Computational Physics, 524 (2025), p. 113707,
+https://doi.org/10.1016/j.jcp.2024.113707.
+[35] A. Yesypenko and P.-G. Martinsson, SlabLU: A two-level sparse direct solver for elliptic
+PDEs, Advances in Computational Mathematics, 50 (2024), p. 90, https://doi.org/10.
+1007/s10444-024-10176-x.
+[36] A. Yesypenko and P.-G. Martinsson, Randomized strong recursive skeletonization: Simul-
+taneous compression and LU factorization of hierarchical matrices using matrix-vector
+products, Journal of Scientific Computing, 106 (2026), p. 63, https://doi.org/10.1007/
+s10915-025-03157-9.
+[37] L. Ying, G. Biros, and D. Zorin, A kernel-independent adaptive fast multipole algorithm
+in two and three dimensions, Journal of Computational Physics, 196 (2004), pp. 591–626,
+https://doi.org/10.1016/j.jcp.2003.11.021.

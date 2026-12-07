@@ -1,0 +1,3686 @@
+A Faster Strongly Polynomial Time Algorithm for Submodular
+Function Minimization
+Alina Ene∗
+Huy L. Nguyen†
+Abstract
+We give a strongly polynomial time algorithm for submodular function minimization with
+overall running time eO(n2EO + n3), where EO is the running time of a single evaluation of the
+function. Our algorithm improves upon the previously fastest strongly polynomial algorithms of
+Lee, Sidford, and Wong (FOCS 2015), Dadush, Végh, and Zambelli (SODA 2018), and Jiang,
+Lee, Song, and Zhang (SODA 2024) that run in time eO(n3EO + n4). Similarly to prior works,
+our work combines a cutting plane algorithm with the combinatorial arc-finding framework of
+Iwata, Fleischer, and Fujishige (JACM 2001). We achieve our faster running time by developing
+an algorithm that runs the cutting plane method end to end, without restarting after discovering
+arcs and contracting strongly connected components.
+1
+Introduction
+Submodular functions are a general class of functions that capture objective functions in a wide range
+of applications from graph and hypergraph cuts to coverage and entropy functions, among many others.
+Both submodular minimization and maximization are extensively studied and they have led to the
+development of many classical techniques in combinatorial optimization. Developments in algorithms
+for submodular optimization continue to inspire progress in optimization algorithms more broadly. In
+this work, we focus on the classical problem of minimizing a submodular function given as input via an
+evaluation oracle. A fundamental result is that submodular functions can be minimized in polynomial
+time: the Lovász extension of a submodular function is a convex function and minimizing it over the
+unit hypercube gives an optimal solution to the discrete problem via a simple rounding strategy
+[Lov83]. This connection naturally leads to algorithms with weakly polynomial running times via
+convex optimization techniques. Remarkably, submodular functions can also be minimized in strongly
+polynomial time. The first strongly polynomial algorithm for submodular minimization was developed
+by Grötschel, Lovász and Schrijver [GLS88] in a pioneering work with many classical techniques
+powering a vast number of modern algorithms. Following this work, there has been a significant
+line of work with many developments, including the first combinatorial algorithms and progressive
+improvements in the running time [Sch00, IFF01, FI03, Iwa03, Orl09, LSW15, DVZ21, Jia23, JLSZ24].
+The currently fastest strongly polynomial time algorithm was developed by Jiang, Lee, Song, and
+Zhang [JLSZ24]. They give an algorithm with O(n3 log n) function evaluations and O(n4 log n)
+∗Department of Computer Science, Boston University, aene@bu.edu. This work was supported in part by a grant
+of access to OpenAI models through the ChatGPT for Academic Researchers program.
+†Khoury College of Computer Sciences, Northeastern University, hu.nguyen@northeastern.edu. This work was
+supported in part by NSF CCF 2311649 and a gift from Apple Inc.
+1
+arXiv:2610.25403v2  [cs.DS]  11 Nov 2026
+additional time, which improved over the previously fastest algorithms due to Lee, Sidford, and
+Wong [LSW15] in the logarithmic factors.
+Jiang [Jia23] gives an algorithm with an improved
+number of O(n2 log n) function evaluations but with an exponential additional time of 2O(n). On
+the hardness side, the currently best lower bound is Ω(n log n) function evaluations for deterministic
+algorithms [CGJS22]. In this work, we make progress toward bridging the remaining gap and provide
+a faster strongly polynomial time algorithm with O(n2 log n) function evaluations and O(n3 logO(1) n)
+additional time. To achieve a more efficient implementation, our algorithm uses the approach based
+on inverse maintenance [LS15] and leverage score maintenance [JLSW20], leading to a randomized
+algorithm. We also give a simpler implementation of the algorithm that is deterministic and it has
+the same O(n2 log n) function evaluations but with a higher additional time of O(nω+1 logO(1) n),
+where ω is the matrix multiplication exponent. The algorithm assumes exact real arithmetic.
+Theorem 1. Let h be a submodular function on a ground set of size n represented via a function
+value oracle. Let EO be an upper bound on the running time of a single call to the value oracle.
+There is a randomized algorithm that, with high probability, returns an exact minimizer of h using
+O(n2 log n) value oracle calls and total running time O(n2 log nEO + n3 logO(1) n).
+Our work is most related to the work of Lee, Sidford, and Wong [LSW15] and Dadush, Végh,
+and Zambelli [DVZ21] that developed strongly polynomial time algorithms with O(n3 log2 nEO +
+n4 logO(1) n) time. Similarly to these works, our work combines a cutting plane algorithm with the
+combinatorial arc-finding framework of Iwata, Fleischer, and Fujishige [IFF01, FI02, Fuj05]. We
+achieve our faster running time by developing an algorithm that runs the cutting plane method end
+to end, without restarting after discovering arcs and contracting strongly connected components.
+We give an overview of our algorithm and comparison with prior work in Section 3.
+Paper organization. The rest of the paper is organized as follows. Section 2 gives preliminary
+definitions and results. Section 3 gives an overview of the algorithm and comparison with prior work.
+Section 4 describes the combinatorial part of the algorithm that identifies arcs from a certificate
+constructed by the geometric part of the algorithm. Sections 5, 6, and 7 describe the geometric
+part of the algorithm: Section 5 describes and analyzes the cutting plane method, Section 6 shows
+how to map a thin direction to a certificate used by the combinatorial part for identifying arcs,
+and Section 7 shows how to update the center of the barrier after contracting a strongly connected
+component. Section 8 describes the overall algorithm. Section 9 gives a deterministic implementation
+of the algorithm with eO(nω+1) arithmetic operations, where ω is the matrix multiplication exponent.
+Section 10 gives a randomized implementation of the algorithm with eO(n3) arithmetic operations.
+Section 11 discusses the AI tools used.
+2
+Preliminaries
+Let U be a finite ground set of size n := |U|. We refer to ∅and U as endpoints. The function
+h: 2U →R is submodular if it satisfies h(X) + h(Y ) ≥h(X ∩Y ) + h(X ∪Y ) for any two sets
+X, Y ⊆U. We assume that h is given as input via a value oracle that, on input X ⊆U, returns
+the value h(X). We let EO denote an upper bound on the running time of a single call to the value
+oracle. We consider the problem minX⊆U h(X) of finding an exact minimizer of h.
+For a given vector a, let a−be the vector such that a−
+i = min(ai, 0). Let [x]+ = max(x, 0). For
+a positive definite matrix M, we let ∥x∥M =
+√
+x⊤Mx. We let ⟨u, v⟩= u⊤v denote the standard
+Euclidean inner product. We let ∥u∥p = (P
+i |ui|p)1/p denote the ℓp norm. For a matrix A, we let
+2
+∥A∥2 = max∥x∥2=1 ∥Ax∥2 denote its spectral norm and ∥A∥F =
+qP
+i,j A2
+ij its Frobenius norm. For
+two matrices A and B, we let A ◦B be the Hadamard product: (A ◦B)ij = AijBij for all i, j. The
+eO (·) notation suppresses factors that are poly-logarithmic in n.
+2.1
+Base polytopes and greedy vectors
+Let f : 2V →R be a submodular function on a ground set V of size N that is normalized, i.e., it
+satisfies f(∅) = 0. The base polytope of f is
+B(f) = {a ∈RV : a(V ) = f(V ), a(X) ≤f(X) for all X},
+where we view a vector a ∈RV as the set function a(X) = P
+i∈X ai for all X ⊆V .
+Every ordering (i.e., permutation) π of V defines a vector in the base polytope as follows. For
+each i, set gπ(i) = f(Pi) −f(Pi−1) where the sets Pj = {π(1), . . . , π(j)} are the prefixes of the
+permutation. Submodularity can be used to show that g ∈B(f). The vector g is a vertex of the
+base polytope. We refer to g as the greedy vector for the ordering π.
+Our algorithm will use the following types of greedy vectors. Let w ∈RV be a given weight
+vector and let π be the permutation arising by sorting the weights in non-increasing order:
+wπ(1) ≥wπ(2) ≥· · · ≥wπ(N).
+As before, for every 1 ≤i ≤N, set gπ(i) = f(Pi) −f(Pi−1) where Pj = {π(1), . . . , π(j)} for every
+0 ≤j ≤N. The greedy vector g maximizes the linear function ⟨w, a⟩over the base polytope, i.e. it
+is an optimal solution to maxa∈B(f) ⟨w, a⟩[Edm03].
+The Lovász extension bf : RV →R is the support function of the base polytope:
+bf(x) = max
+a∈B(f) ⟨x, a⟩.
+While the Lovász extension is more commonly defined on the domain [0, 1]V , the above definition
+is valid for RV . A fundamental result that enables the application of cutting plane methods to
+submodular function minimization [GLS81, GLS88] is that greedy vectors are subgradients of the
+Lovász extension [Lov83].
+We will also use Edmonds’ min–max theorem that states that minX f(X) = max{a−(V ) : a ∈
+B(f)}. In particular, for a function f that is equal to 0 at both endpoints ∅and V , f ≥0 exactly
+when 0 ∈B(f).
+2.2
+Self-concordant functions and Newton’s method
+Here we present the definitions and properties of self-concordant functions and Newton’s method
+that we will use in our cutting plane method.
+Let X ⊂Rn be a closed convex domain.
+A
+function f : int X →R is self-concordant ([NT08, Definition 2.1]) if (1) f is three times continuously
+differentiable, convex, and f(xk) →∞if xk →x ∈∂X and (2) for every x ∈dom(f) and u ∈Rn,
+we have
+D3f(x) [u, u, u]
+ ≤2
+ D2f(x) [u, u]
+3/2. We note that the constant 2 is arbitrary, and it can
+be changed to any constant without changing the class of self-concordant functions up to a rescaling
+of the function. On the other hand, the constant 3/2 in the exponent is not arbitrary. Next, we
+state the properties of self-concordant functions that we will use in our cutting plane method.
+3
+Restriction to a subspace. Let S ⊆Rn be a subspace of dimension N, and let J ∈Rn×N
+be a matrix whose columns are a basis for S. Then we can write the restriction f|S of f to S
+as g(y) = f(Jy). The derivatives of g are ∇g(y) = J⊤∇f(Jy), ∇2g(y) = J⊤∇2f(Jy)J, and
+D3g(y) [u, u, u] = D3f(Jy) [Ju, Ju, Ju]. Thus, if f is self-concordant, then so is g.
+Local Newton’s method for self-concordant functions. We use Newton’s method to
+approximately minimize a self-concordant function f. The algorithm starts with an initial solution
+and iteratively updates it via the following update. Let x be the current iterate satisfying ∇2f(x) ≻0.
+The next iterate is
+x+ = x −
+ ∇2f(x)
+−1 ∇f(x).
+We refer to the above update as a full Newton step. The Newton decrement at x is defined as follows:
+df(x) =
+q
+∇f(x)⊤(∇2f(x))−1∇f(x) = ∥∇f(x)∥(∇2f(x))−1
+The following properties hold if r = df(x) < 1:
+1. Hessian comparison [NT08, Section 2.1.1]: (1 −r)2∇2f(x) ⪯∇2f(x+) ⪯(1 −r)−2∇2f(x)
+2. Decrement bounds distance to the minimum [NT08, Equation 2.6c]: Let x∗be the minimizer
+of f and H = ∇2f(x). We have ∥x∗−x∥H ≤
+df(x)
+1−df(x).
+3. Decrement bounds objective value [NT08, Equation 2.6b]: f(x) −f(x∗) ≤ρ(r) where ρ(s) =
+−ln(1 −s) −s.
+4. Full Newton steps converge quadratically [BV04, Section 9.6.4, Equation 9.55]:
+df(x+) ≤
+
+df(x)
+1 −df(x)
+2
+.
+3
+Overview of the algorithm
+Figure 1 shows an overview of the algorithm to minimize a submodular function h(·). At a high
+level, the algorithm follows the cutting plane method for strongly polynomial submodular function
+minimization (SFM) initiated by Grötschel, Lovász and Schrijver [GLS88].
+Our method most
+closely follows the more recent works by Lee, Sidford and Wong [LSW15] and by Dadush, Végh
+and Zambelli [DVZ21]. The algorithm has two components: a cutting plane method to find the
+minimum of the Lovász extension over the hypercube [−1, 1]n and a combinatorial method tracking
+the implications that hold for all minimizers. As in the framework of [IFF01], the combinatorial
+method keeps track of a graph where the ground set items are vertices. We have an arc u →z if
+it holds for every minimizer that if u is included then z also must be included. The cutting plane
+method maintains a convex body, and repeatedly queries the combinatorial method for a cutting
+plane separating the query point from all minimizers. The cutting planes are used to reduce the
+size of the convex body until it is sufficiently small. As in [LSW15, DVZ21], the convex body is
+sufficiently small when we can identify a direction such that the width of the body in this direction
+is inverse-polynomially small. The algorithm produces a certificate for this thinness in the form of a
+linear combination of normal vectors of the cutting planes that is nearly zero but the total coefficient
+is large. As we are minimizing the Lovász extension, the normal vectors returned by the oracle are
+4
+Calibrate the implication DAG
+using O(n2) queries over the whole run (Sec. 4.1)
+Compute center z of the barrier Ψfl on
+the current subspace S (Secs. 5.4, 7.1)
+Query oracle at z: receive graph vector (no query)
+or greedy vector (at most N −1 queries) (Sec. 4.2)
+Branch on υ
+=
+p
+b⊤Hfl(z)−1b/γ
+Wide step (υ ≥δ):
+insert vector as new
+constraint; Φ rises by
+at least γ/8 (Sec. 5.4)
+Thin event (υ < δ): the convex body is thin;
+create a certificate from gra-
+dient of Ψfl at z (Secs. 5.4, 6)
+Add arcs: find head of arc,
+find tail using binary search;
+one arc per O(log n) queries; re-
+peat while acyclic (Sec. 4.3)
+Contract an SCC: same barrier, smaller subspace,
+so Φ can only rise
+Stop and return the
+witness: zero greedy
+vector, ∆≥β, or N = 1
+υ ≥δ
+υ < δ
+SCC formed
+Figure 1: Overview of the algorithm. Φ = minP∩S Ψfl is the potential of Theorem 14.
+vectors from the base polytope of the submodular function. Thus, we obtain a linear combination
+of (normalized) base vectors with large total coefficients that is close to zero. Using combinatorial
+arguments, one can find a new arc u →z satisfied by every minimizer. Each new arc shrinks the
+family of sets satisfying all the arcs, and arcs forming a cycle reduce the dimension of the family.
+Either all or none of the ground set items in the same strongly connected component are present in
+the minimizer. Thus, we can contract each strongly connected component into a single item and
+restart the method with a smaller ground set. The cutting plane method also now operates in a
+lower dimension because its dimension is exactly the number of ground set items. This process is
+repeated until the dimension is reduced to 1, or we obtain a certificate showing that the minimizer
+is already found.
+Improving the number of oracle queries for arc extraction. The first key idea to improve
+the number of oracle queries is to develop a more efficient arc extraction. [DVZ21] has a more
+efficient method that extracts many arcs in one go but to develop an even more efficient method,
+one can go back to their simpler method that extracts just one arc u →z at a time. Let Az be
+the set of items that cannot reach z in the implication graph. Their framework shows that the
+certificate from the cutting plane method can be converted to a set X and a base vector y such
+that h(X) ≤−∥y∥1 /2 + δLh where Lh = maxz∈B(h) ∥z∥1. By the minimax theorem of Edmonds,
+if h(∅) = h(U) = 0 then −miny∈B(h) ∥y∥1 /2 = minS h(S) so y and X form a pair of approximate
+5
+solutions whose approximation error is δLh, which is proportional to the maximum value of h. Using
+this certificate, they show that one can find z such that h(Az) is large, which can be shown to be the
+head of some arc to be identified later. The issue is that after we find an arc, the sets Az change, the
+range of the function changes (we only care about function values on sets that respect the implication
+graph), so the previous approximation guarantee might be too loose. Here is an instructive example.
+Consider the directed cut function on a graph with 6 vertices, two undirected edges {1, 2}, {3, 4}
+of weight 1 each and one directed edge (5, 6) of weight 1000. The initial implication graph is
+empty. The vector y = (1, −1, 1, −1, 0, 0) is the base vector for the ordering 1, 2, 3, 4, 6, 5. With
+X = ∅we have h(X) ≤−∥y∥1 /2 + 2 i.e. the approximation error is 2 ≤Lh
+3n3 = 2004
+3·63 , satisfying the
+condition in [DVZ21]. Thus the algorithm finds the large value h(A6) = 1000 and the arc’s head
+z = 6 and then the arc 5 →6. However, now that the implication graph has changed, we have
+h(A1) = h(A2) = h(A3) = h(A4) = 1 and h(A5) = h(A6) = 0. They are all small compared with
+the approximation error 2 so a new certificate is required before we can extract more arcs.
+Instead, one can sharpen the guarantee, which is implicit in the proof of [DVZ21], that the base
+vector y obtained from the cutting plane method has a stronger guarantee independent of Lh, which
+is proportional to the maximum function value. Specifically, if y = P
+i αiai is a linear combination
+of greedy base vectors ai then one can show ∥y∥1 ≪P
+i αi ∥ai∥1. A new argument shows that this
+property directly implies the existence of z such that h(Az) is large, leading to an arc pointing to
+z. The nice thing about this condition is that after adding a new arc, ∥y∥1 , αi, ∥ai∥1 remain the
+same so the condition still holds and we can keep using the same certificate to extract more arcs,
+until a strongly connected component is formed. In [DVZ21], an arc extraction requires “pushing”
+all terms ai (moving the set Az in the ordering of the base vector) but in our method, we require a
+stronger condition so that it suffices to “push” only one term ai with the maximum contribution. A
+polynomial factor change in the condition only affects the constant in the big-Oh of the number
+of cutting planes. Locating the tail of the arc can be done using binary search over prefixes of the
+ordering of the term ai. Thus, our method only uses O(log n) queries per extracted arc. The number
+of arcs is at most O(n2) so the total cost of arc extraction is O(n2 log n) queries.
+Improving the number of oracle queries for the cutting plane method. In prior works,
+after each (batch of) arc extraction, the algorithm starts a fresh run of the cutting plane method.
+With the improvement above, we still need a fresh run of the cutting plane method every time a
+new strongly connected component is formed in the implication graph, forcing us to contract the
+component. If the contracted graph has m vertices, we need at least m cutting planes to reduce the
+volume of the convex body substantially in the worst case and producing one cutting plane requires
+m value oracle queries (to create a greedy ordering and evaluate the value of all prefixes). Thus, we
+need Pn
+m=1 m2 = Θ(n3) queries, the same as prior works. The next idea is to keep all cutting planes
+from the previous run to start the next one and introduce a potential function based on the barrier
+function to bound the total number of cutting planes across all runs. As in [LSW15], our cutting
+plane method uses a barrier function Ψfl consisting of Vaidya’s volumetric barrier and the standard
+log barrier. In fact, our barrier is simpler than [LSW15] with a fixed coefficient on the log barrier and
+without the ∥x∥2
+2 term. The minimizer of the barrier is called the (analytic) center and it is inside
+the convex body. The algorithm gives the center to the separation oracle, gets back a cutting plane,
+updates the body and the center of the new body, and repeats. Unlike prior works that operate
+in the contracted space, we always operate in the original space. After contraction, we restrict the
+domain to a subspace S of the original space. In this subspace, the coordinates corresponding to
+items in the same strongly connected component are required to be the same. This allows us to
+6
+have the same barrier function and the same body P that we update through all the contractions of
+strongly connected components. We use the potential function Φ(S, P) = minP∩S Ψfl. We make sure
+that the origin is always inside P ∩S and can bound minP∩S Ψfl ≤Ψfl(0). This can be used to show
+that the potential is bounded in a range of size O(n log(number of cutting planes)). Every time a
+new cutting plane with its normal vector is produced, there are two cases. First, if the normal vector
+has a very small leverage score with respect to the current body (thin event) then one can show
+that the body is very thin in this direction and a certificate for arc extraction can be created. The
+certificate eventually reduces the dimension of the subspace S, which cannot decrease the value of
+minP∩S Ψfl. Second, if the normal vector has a reasonably large leverage score (wide step) then we
+can add it to the body. We can show that the new cutting plane increases Ψfl at the old center by a
+constant, and that the old center is nearly optimal for the new barrier, thus, showing that min Ψfl
+increases by a constant. Since the potential is bounded by O(n log(number of cutting planes)) and
+each cutting plane increases it by a constant, this bounds the number of cutting planes by O(n log n)
+throughout the algorithm.
+Combining the two improvements above, the number of oracle queries is now bounded by
+O(n2 log n).
+Improving the number of arithmetic operations using warm-start. After each con-
+traction, the subspace S changes and we need to compute the new center arg minP∩S Ψfl. We
+warm-start from the center of the old subspace and use a path following method to get to the new
+center. For a parameter κ, let Ψκ(y) = Ψfl(Jy) + eκ
+2 ∥Γy∥2
+2 where J is an orthonormal basis of the
+old subspace and Γ is a matrix with orthonormal rows such that the new subspace is J ker Γ. For
+κ →−∞, the minimizer is the old center and for κ →+∞, the minimizer is the new center. We
+start from a negative κ (κ = −Θ(log n) suffices for the old center to be an approximate minimizer),
+compute the approximate minimizer of Ψκ, increase κ, and repeat these phases until κ is sufficiently
+large (κ = Θ(log n) suffices). The number of phases can be bounded by O(log n) plus how much
+minP∩S Ψfl increases due to the subspace change. The bounded range of the potential, thus, also
+bounds the arithmetic cost of recentering after subspace changes. Each phase costs eO(nω) time
+using Newton’s method so combining with the bound eO(n) on the number of phases across all
+contractions, we obtain the bound of eO(nω+1) on the number of arithmetic operations. We also need
+to recompute the center using Newton’s method every time we add a new cutting plane to the body
+but it contributes at most the same amount to the total runtime.
+Further improvement using leverage score maintenance and inverse maintenance.
+We replace the applications of exact Newton’s method with preconditioned gradient descent. The
+gradient of the barrier function involves leverage scores of the normal vectors of the cutting planes.
+We use leverage score maintenance [JLSW20] to maintain an approximate gradient.
+We use
+inverse maintenance [LS15] to reduce the amortized cost of multiplying by an inverse matrix
+(the preconditioning step) to eO(n2). These changes reduce the number of arithmetic operations to
+eO(n3).
+As mentioned in the overview, the one quantity that is used to bound both the number of cutting
+planes and the cost of recentering after contraction is the potential
+Φ(S, P) = min
+P∩S Ψfl,
+the minimum of a single barrier Ψfl over the current section of the cutting plane body P. Wide
+steps raise it by a constant, contractions never lower it, and it never exceeds O(n log n). The same
+potential is used to bound the number of separation oracle calls and the cost of updating the center
+7
+after contractions.
+4
+Inferring arcs from the cutting plane certificates
+Similarly to previous work, we build on the combinatorial framework first introduced by Iwata,
+Fleischer, and Fujishige [IFF01] and subsequently used in the works [IO09, LSW15, DVZ21]. In this
+framework, we maintain a directed graph in which every arc u →v represents the implication that
+any minimizer containing u must also contain v. We refer to this graph as the implication graph.
+Initially, the implication graph has vertex set U and an empty arc set, and new arcs are added as the
+algorithm proceeds. Before describing how the algorithm identifies new arcs, we first introduce some
+notation that we will use throughout. We define the quotient DAG to be the acyclic graph obtained
+by contracting each strongly connected component of the implication graph to a single vertex. The
+N vertices of the quotient DAG correspond to sets C1, C2, . . . , CN ⊆U of original elements; we refer
+to C1, C2, . . . , CN as blocks and we identify the DAG vertices with the blocks, i.e., we view the DAG
+as having vertex set {C1, . . . , CN}. A set S ⊆U is closed if u ∈S and u →v is in the graph imply
+v ∈S. Note that a closed set is a union of SCCs in the implication graph, and thus a union of blocks.
+The family of closed sets is a ring family, i.e., it is closed under union and intersection. For a set
+X ⊆V (D) of vertices of the quotient DAG D, the closure of X, denoted by clD(X), is the smallest
+set containing X that is closed. The lift of X ⊆V (D), denoted by lift(X), is a subset of U that is
+the union of the elements in the blocks in X. We refer to ∅and U as the endpoints, and likewise for
+∅and V (D).
+In the remainder of this section, we describe the combinatorial component of our algorithm that
+identifies new arcs from a certificate returned by our cutting plane method.
+4.1
+Algorithm invariant and calibration
+The algorithm maintains a value m and a set Xout satisfying h(Xout) = m. The set Xout is the set
+with smallest h(·) value that the algorithm has evaluated so far and m := h(Xout) is its value. We
+refer to Xout as the witness for the value m. The algorithm initializes m and Xout by querying h(∅)
+and h(U) and setting
+Xout = arg
+min
+X∈{∅,U} h(X)
+m = h(Xout).
+The sliding parameter. The value m decreases as the algorithm progresses. It is convenient to
+reparameterize m so that we work with a parameter t that increases as the algorithm progresses.
+The parameter t is defined as follows:
+t := h(∅) + 1 −m.
+We refer to the parameter t as the sliding parameter. The maximum possible value of t is
+t∗:= h(∅) + 1 −min
+X h(X).
+Every time the algorithm evaluates a new set X with h(X) < m, it immediately updates m = h(X),
+t = h(∅) + 1 −m, and Xout = X. Thus, throughout the algorithm, m is the minimum h(·) value
+among all of the sets evaluated by the algorithm so far and t = h(∅) + 1 −m.
+Algorithm invariant. Next, we define an invariant that the algorithm will maintain. For a
+parameter s, let hs : 2U →R be the function such that hs(X) = h(X) −h(∅) −1 + s for every
+8
+X ⊆U. Note that, at the current parameter, we have ht(X) = h(X) −m. The algorithm maintains
+the following invariant:
+For every s ≥t, every set X ⊆U with hs(X) ≤0
+is a closed set in the current implication graph.
+(1)
+Note that, if X is a minimizer of h, for every t ≤s ≤t∗, we have hs(X) ≤ht∗(X) = 0 where the
+first inequality follows from s ≤t∗and the definition of hs′ for every s′, and the equality follows
+from ht∗(X) = h(X) −m∗where m∗is the minimum h(·) value. Thus the invariant implies that
+every minimizer is a closed set in the current implication graph.
+The slided submodular function. Following previous work [Fuj05, DVZ21], for a parameter
+t, we define a function Ht as follows. Recall that we contract each SCC of the implication graph to
+obtain the current quotient DAG D, with N vertices corresponding to N blocks of elements. For a
+parameter t, we define the following function Ht : 2V (D) →R on the vertex set of the quotient DAG:
+Ht(X) =
+(
+0,
+X = ∅or X = V (D),
+h(lift(X)) −h(∅) −1 + t,
+otherwise.
+(2)
+The function X 7→h(lift(X)) −m is submodular on all subsets of V (D). Its endpoint values are
+non-negative, since h(∅), h(U) ≥m, and replacing those values by zero preserves submodularity.
+Hence Ht is submodular and vanishes at both endpoints. The same argument applies to Hs for every
+s ≥t.
+For s ≥t, we have Hs = Ht +(s−t)F, where F(X) = 1 for every ∅⊊X ⊊V (D) and F(X) = 0
+for X ∈{∅, V (D)}. Thus F ≥0. Over time, the value of m only decreases and as a consequence, the
+parameter t and Ht only increase. The algorithm terminates when we can certify that Ht(X) ≥0 for
+all closed sets X. Together with invariant (1), this shows that the witness for the current parameter
+t is a minimizer of h.
+Calibration. For a block z, let AncD(z) be the set of vertices that can reach z in the quotient
+DAG, including z itself. Let
+Az = V (D) \ AncD(z),
+Bz = Az ∪{z},
+cz = Ht(Az).
+Both Az and Bz are closed sets.
+The function Ht is called calibrated if
+Ht(Az) ≥0,
+Ht(Bz) ≥0
+for every z.
+(3)
+Before using the current DAG, the algorithm enforces these calibration constraints by increasing
+the parameter t as necessary. Evaluate any uncached h(·) value of lift(Az), lift(Bz). If any value is
+smaller than m, we update m and increase t accordingly. All other cached values can be updated to
+the current Ht(·) without additional function evaluations because Ht(·) is an affine function of t.
+The sets ∅and V (D) get value 0 by definition and need no query. Both constraints in (3) are used
+below: Ht(Bz) ≥0 gives the marginal lower bound in Fact 3(a), and Ht(Az) ≥0 makes every cz
+non-negative, as Lemma 5 requires.
+Lemma 2 (Calibration running time). All calibration steps can be implemented using O(n2) function
+evaluations and O(n3) additional time.
+9
+Proof. We maintain the reachability relation on original elements as new arcs are added to the graph.
+By the data structure of [Ita86], this takes O(n) amortized time per arc insertion and O(n3) overall.
+Here we describe a simple method to get within our time bound. On inserting x →y, scan the at
+most n known predecessors u of x and enqueue each new pair (u, y). When a once-only new pair
+(u, v) is processed, scan the original outgoing edges v →w and enqueue each new (u, w). There are
+at most n2 inserted edges and n2 successful pair insertions, each scanning O(n) entries. This gives
+O(n3) work and O(n2) space. Rebuilding SCC/quotient metadata in O(n2) after each merge also
+costs O(n3) in total.
+For an original representative z, the two lifted sets lift(Az) and lift(Bz) are exactly
+U \ Anc(z),
+U \
+ Anc(z) \ SCC(z)
+
+,
+where Anc(z) := lift(AncD(z)) is the lift of the ancestors of z (i.e. the set of original elements that
+can reach z) and SCC(z) is the strongly connected component containing z. The first set changes
+only when z obtains a new ancestor u. The second set can lose u on that event or gain u when u, z
+first become mutually reachable. Each of these two kinds of event occurs at most once. Including
+initialization, the total number of changed calibration sets is therefore O(n2). Building a changed
+lift explicitly costs O(n). Parameter changes alone do not change these original sets.
+The key properties of the calibrated function are the following. An ordering π of V (D) is
+descendant-first if, for every u →v arc in D, v appears before u in π.
+Fact 3 (Calibration facts). Let D be calibrated at parameter t and let s ≥t (calibration persists,
+since F ≥0).
+(a) If T and T ∪{v} are closed and v /∈T, then Hs(T ∪{v}) −Hs(T) ≥−cv, where now
+cv = Hs(Av).
+(b) If ∅= T0 ⊂T1 ⊂· · · ⊂TN = V (D) are the prefixes of a descendant-first order π, then
+Hs(Tj) ≤P
+k>j cπ(k) ≤P
+z cz.
+Proof. (a) A closed T with v /∈T contains no ancestor of v, so T ⊆Av. Diminishing returns gives
+Hs(T ∪{v}) −Hs(T) ≥Hs(Bv) −Hs(Av) ≥−cv. (b) By construction, all Ti are closed. Telescope
+(a) backwards from Hs(V (D)) = 0 and use c ≥0.
+4.2
+Implementation of the separation oracle for the cutting plane method
+Next, we describe the separation oracle that we will use to implement our cutting plane method.
+Let Di be the current quotient DAG. Let t be the current sliding parameter and assume that
+Ht is calibrated (as in Section 4.1). The cutting plane method queries the oracle using a point
+w ∈RV (Di) with coordinates corresponding to the vertices of Di. Given w, the oracle constructs a
+vector as we describe below. For intuition, the returned vector v specifies a homogeneous hyperplane
+
+x ∈RV (Di) : ⟨v, x⟩= 0
+	
+that weakly separates w from the indicator vectors of all Di-closed sets
+with non-positive Ht values: we have ⟨v, w⟩≥0 and ⟨v, 1X⟩≤0 for every Di-closed set X ⊆V (Di)
+with Ht(X) ≤0. However, this property is not necessary for the subsequent analysis.
+We now describe how to construct the vector returned by the oracle on query w. First test
+wu ≤wv for every arc u →v in Di. If there is an arc u →v with wu > wv, we return the vector
+guv = eu −ev, which satisfies ⟨guv, w⟩> 0. This costs no function evaluations and O(n|V (Di)|)
+arithmetic operations. We refer to this vector guv as a graph vector.
+10
+If there are no violated arcs, we return a vector a constructed as follows. Let π be the ordering
+of the vertices of Di by decreasing weight
+wπ(1) ≥wπ(2) ≥· · · ≥wπ(|V (Di)|),
+breaking ties as follows: if v is a descendant of u in Di, we place v before u in the ordering.
+Let P0 = ∅, P1, . . . , PN = V (Di) be the prefixes of the ordering. We query the values h(lift(Pj))
+for all Pj that have not been evaluated previously. With each evaluation, we update the minimum
+value m and its witness set if h(lift(Pj)) < m, and update t. This costs at most |V (Di)| −1 function
+evaluations and O(n|V (Di)|) arithmetic operations. Note that, after the update, we have Ht(Pj) ≥0
+for all j. After performing the evaluations and the updates, we define the vector a as follows:
+aπ(j) = Ht(Pj) −Ht(Pj−1) for every j. The vector a is an optimal solution to maxa′∈B(Ht) ⟨w, a′⟩,
+where B(Ht) is the base polytope of Ht (Section 2.1). Note that we have
+⟨a, w⟩=
+|V (Di)|−1
+X
+j=1
+(wπ(j) −wπ(j+1))Ht(Pj).
+Since wπ(j) −wπ(j+1) ≥0 and Ht(Pj) ≥0 for all j, we have ⟨a, w⟩≥0. If a = 0 then 0 ∈B(Ht),
+which certifies that Ht is non-negative and the algorithm terminates as the witness set is a minimizer
+of h. Otherwise the algorithm returns a together with the ordering π, DAG Di, partition of the
+ground set into blocks given by Di, and timestamp ti = t where t is the value of the sliding parameter
+after the update above. The ordering, the DAG, the partition into blocks, and the timestamp are
+stored with a and are never changed. We refer to this vector a as the greedy vector (for the ordering
+π), and we refer to π as the historical ordering for a. The vertices of the DAG and the blocks
+will change as we perform contractions, and the historical ordering refers to the fact that it is the
+ordering with respect to the DAG vertices at the time the vector was defined.
+In both cases, the oracle returns a vector v (v = guv or v = a) such that ⟨v, w⟩≥0, and its
+homogeneous halfspace is {x : ⟨v, x⟩≤0}. For a greedy vector, this halfspace contains the indicator
+vector of every closed set X with Ht(X) < 0, since a(X) ≤Ht(X) < 0.
+We conclude this section with the following key lemma that shows that greedy and graph vectors
+constructed by prior oracle calls can be made valid after parameter updates and SCC contractions
+by summing up the values on the vertices that were merged during contractions.
+Lemma 4 (Historical cuts remain valid). Let ea be a stored greedy vector constructed by a prior
+oracle call, mapped to the vertices of the current DAG by summing the values on the vertices that
+were merged during contractions. Let et be ea’s timestamp. For every proper nonempty Di-closed set
+X, we have
+ea(X) ≤Hti(X) −(ti −et).
+If ea = 0 then Hti is non-negative on all Di-closed sets and the algorithm can terminate since a
+minimum has been found.
+For a stored graph vector eguv mapped to the current DAG by summing the values on the vertices
+that were merged during contractions, we have eguv(X) ≤0 for every Di-closed set X.
+Proof. Since we only add arcs over time, each SCC in the current DAG Di is a union of SCCs in
+the DAG eD when ea was constructed. Thus, if X is Di-closed now, its representation as a union
+11
+of vertices of eD is a eD-closed set and has the same lift as X. The stored greedy vector belongs to
+B(Het), and thus
+ea(X) ≤Het(X) = Hti(X) −(ti −et).
+If ea = 0, for every proper non-empty Di-closed set X, we have
+0 = ea(X) ≤Hti(X) −(ti −et).
+Since ti ≥et, it follows that Hti(X) ≥0 for every Di-closed set X, and the algorithm can terminate
+since a minimum has been found.
+Suppose eguv is a graph vector. There are two possibilities: either u →v is an arc of Di or its
+endpoints have been merged in a contraction. In the latter case, eguv = 0 since we obtained eguv by
+summing the entries of guv = eu −ev. In the former case, eguv(X) ≤0 for every Di-closed set X
+since any closed set that contains u also contains v.
+4.3
+Deriving arcs from the cutting plane certificate
+As in Lemma 4, we map each stored vector output by the separation oracle to a vector on the vertices
+of the current DAG by summing the values on the vertices that were merged during contractions.
+A certificate is a convex combination of nonzero stored vectors mapped to the current DAG,
+both greedy vectors and graph vectors, with coefficients αi summing to one. Every stored vector
+returned by the separation oracle defined in Section 4.2 sums to zero, since greedy vectors lie in base
+polytopes and guv = eu −ev; the mapping to the current DAG preserves these sums. Let
+y =
+X
+i
+αiai,
+L =
+X
+i
+αi∥ai∥1 > 0,
+βX =
+X
+v∈X
+[−yv]+,
+β = βV (D) = ∥y∥1/2,
+where the last equality uses y(V (D)) = 0. Define the following quantities that only concern greedy
+vectors:
+θ =
+X
+i greedy
+αi,
+∆=
+X
+i greedy
+αi(t −ti),
+where t is the current sliding parameter and ti is the timestamp of ai (the value of the sliding
+parameter at the time ai was constructed, which was stored with ai).
+Let r be the number of terms αi > 0. All coordinates are known. The certificate, its coefficients,
+and its stored vectors stay fixed until the next SCC contraction. Only t and ∆change. By Lemma 4,
+y(X) ≤θHt(X) −∆
+for proper nonempty current closed X.
+(4)
+The following lemmata show that intuitively, if ∥y∥1 is small compared with the weighted average
+length of the terms then some calibration value θcz must be large, and hence we can identify a new
+arc.
+Lemma 5 (Acyclic no-cancellation). For a calibrated current DAG with N blocks and c = P
+z cz,
+L ≤4Nθc + 4Nβ.
+(5)
+Proof. Choose a descendant-first order with closed prefixes Tj, and set dj = Ht(Tj) −Ht(Tj−1). By
+Fact 3, calibration gives dj ≥−cπ(j) and Ht(Tj) ≤c. Consider a term ai and let pj = ai(Tj). If ai
+12
+is a greedy vector then by Lemma 4, pj ≤Ht(Tj) ≤c. If ai is a graph vector then by Lemma 4,
+pj = ai(Tj) ≤0. Use ci = c for greedy terms and ci = 0 for graph terms. We have
+∥ai∥1 =
+N
+X
+j=1
+|pj −pj−1| ≤|p0| + |pN|
+|
+{z
+}
+0
++2
+X
+j<N
+|pj| ≤4(N −1)ci −2
+X
+j<N
+pj.
+The last inequality uses the identity |x| = 2[x]+ −x. After averaging with coefficient αi, we have
+L =
+X
+i
+αi∥ai∥1 ≤4(N −1)θc −2
+X
+j<N
+y(Tj).
+The sum P
+j<N y(Tj) is a linear function of coordinates of y with coefficients between zero and
+N −1, hence bounded by N∥y∥1 = 2Nβ in absolute value. This proves (5).
+If θ > 0 and ∆≥β, then (4) implies Ht(X) ≥0 on all proper closed sets, which certifies that the
+current witness is an optimal solution, and the algorithm terminates. Otherwise define the uniform
+historical extraction guard
+G = [r(n −1) −1](β −∆),
+0 ≤∆< β.
+(6)
+The formula uses the original n −1 and not the current N because some historical order may have
+up to n blocks.
+Lemma 6 (A block containing the head of a new arc). If θ > 0, ∆< β, and
+L > 4N2G + 4Nβ,
+(7)
+there is a block z with θcz > G. Its Az is nonempty and a proper subset of the ground set.
+Proof. If every θcz ≤G, then (5) gives L ≤4N2G + 4Nβ, a contradiction. An empty Az has cz = 0.
+Az always excludes z so it does not contain all blocks.
+Lemma 7 (One new arc from the certificate). Given θcz > G, one can find a block u ∈Az such
+that every closed set X containing u but not containing z has Ht(X) > 0 (i.e. we can add the arc
+u →z to the graph) using O(log(n + 2)) EO and O(rn + n2 + n log(n + 2)) arithmetic operations.
+This leaves the certificate unchanged.
+Proof. Let A = Az and y+(A) = P
+v∈A[yv]+, so that y(A) = y+(A) −βA. All closed sets not
+containing z are exactly the closed subsets of A.
+If ∆> βA, then every nonempty closed X ⊆A has θHt(X) ≥−βA + ∆> 0, so any u ∈A works.
+Otherwise 0 ≤∆≤βA ≤β. Define the following gap for each term in the convex combination of
+the certificate:
+gapi = αi[Hti(A) −ai(A)]
+(greedy),
+gapi = −αigi(A)
+(graph).
+For each greedy term i, every set A that is closed now was also closed at time ti when the greedy
+vector was created (after mapping it to the vertices of the DAG at that time). The greedy gap value
+can be computed without evaluations because Hti(A) = cz −(t −ti) is computable from the current
+13
+cz, t, ti. The graph gap value can also be computed without EO since it only depends on whether
+the end points are in A. The sum of the gaps is θcz −∆−y(A).
+Choose the term j with the largest gap so that gapj ≥θcz−∆−y(A)
+r
+. If the maximum gap is
+0, select a greedy term with gap 0. First consider the case term j is a greedy term. Let aj be
+the corresponding greedy vector, and let Dj, πj, and tj be the DAG, ordering, and timestamp at
+the time aj was constructed (recall that they are stored with aj). Thus aj ∈RV (Dj) is a greedy
+vector in the base polytope of Htj with ordering πj. Create a new vector a′
+j in the base polytope
+of Htj by pushing as follows. Map the current set A to the set A′ = {C ∈V (Dj): C ⊆lift(A)} of
+k := |A′| ≤n −1 old blocks in Dj. Create a new ordering π′
+j from πj where all blocks in A′ come
+first, preserving their relative order in πj, and then all remaining blocks, preserving the relative order
+in πj. Every prefix of π′
+j is the intersection or union of A′ with a prefix of πj, so it is closed in Dj.
+Let a′
+j be the greedy vector of Htj for this new ordering π′
+j. Both aj and a′
+j belong to the same base
+polytope B(Htj). The increment ζ = αj(a′
+j −aj) is non-negative on every old block in A′ since these
+blocks are moved earlier in the ordering and Htj is submodular and thus it has diminishing returns.
+Since A′ is a prefix of π′
+j, we also have a′
+j(A′) = Htj(A′) and ζ(A′) = gapj. For the proof, map a′
+j
+and ζ to the blocks of the current DAG by summing the coordinates that merged, and replace aj in
+the convex combination with the mapped vector a′
+j.
+Second, consider the case term j is a graph term. A positive gap means its edge crosses from
+outside A into A. Deleting term j from the convex combination gives the increment ζ = −αjgj,
+which is αj at its head and negative only at its tail outside A. Thus, ζ(A) = gapj.
+In either case we have ζ(A) = gapj. The vector y + ζ is still a combination of greedy and graph
+vectors with the same coefficients on the greedy vectors so y + ζ still satisfies (4). Furthermore,
+y+(A) + ζ(A) ≥y+(A) + θcz −∆−y(A)
+r
+≥θcz −∆+ βA
+r
+> (n −1)(βA −∆).
+The middle step uses y(A) = y+(A) −βA and r ≥1; the last uses (6), βA ≤β, and the nonnegativity
+of r(n −1) −1.
+For each block v in the current DAG, we define the score pv = [yv]+ + ζv.
+First consider the case term j is a greedy term, and let Dj be the DAG at the time the vector
+was created. Let ∅= T0 ⊂T1 ⊂· · · ⊂Tk be the first k + 1 prefixes of π′
+j, which are exactly the
+intersections of A′ with the prefixes of πj ending in a block in A′. For each block v in the current
+DAG, assign the mass [yv]+ to one old block of Dj that is part of v. Let P0 be the non-negative
+vector whose coordinates are the assignments from current blocks to the old blocks (old blocks not
+assigned anything get zero). Each old block receives a score from P0 and a score from its coordinate
+of ζ = αj(a′
+j −aj). The cumulative score of each prefix is
+P(Tℓ) = P0(Tℓ) + αj[a′
+j(Tℓ) −aj(Tℓ)] = P0(Tℓ) + αj[Htj(Tℓ) −aj(Tℓ)].
+(8)
+The sets Tℓare closed in the old graph Dj: each is the intersection of a closed prefix of πj with A′,
+which is also closed. Evaluate Htj(Tℓ) using (2) on the saved partition. A prefix score costs one
+evaluation, plus known sums; P(T0) = 0 and P(Tk) = y+(A) + gapj need none. The score for each
+old block is non-negative because P0 is non-negative and ζ = αj(a′
+j −aj) is non-negative on old
+blocks in A′. The total is P(Tk) > k(βA −∆) so there exists a vertex of Dj with score exceeding
+βA −∆, which we can find quickly using binary search. Binary interval search keeps indices ℓ−< ℓ+
+14
+with P(Tℓ+) −P(Tℓ−) > (ℓ+ −ℓ−)(βA −∆), starting from ℓ−= 0 and ℓ+ = k. For ℓ−< ℓ< ℓ+, we
+have P(Tℓ+) −P(Tℓ−) = (P(Tℓ+) −P(Tℓ)) + (P(Tℓ) −P(Tℓ−)) so one of them still exceeds its length
+times βA −∆; one evaluation to evaluate P(Tℓ) decides which half to keep. When ℓ+ = ℓ−+ 1, the
+old block {v} = Tℓ+ \ Tℓ−has score exceeding βA −∆. This takes O(log n) calls. Because the score
+of every old block is non-negative, if the old block v is part of the current block u then the score
+pu = (yu)+ + ζu is at least the score of v and it exceeds βA −∆.
+Second, consider the case term j is a graph term. In this case, P
+v∈A pv = y+(A) + ζ(A) >
+(n −1)(βA −∆). By averaging over at most n −1 blocks in A, there exists a block u ∈A with
+pu = [yu]+ + ζu > βA −∆. The scores are all known and need no EO.
+In either case, we identify a block u ∈A such that pu > βA −∆. For any closed X containing u
+and omitting z, X ⊆A, and
+θHt(X) ≥y(X) + ζ(X) + ∆≥pu −βA + ∆> 0.
+Thus adding the arc u →z preserves (1). Since u ∈Az, this arc is new. Every value query during
+this search can only reduce m, which increases ∆further. The scores in (8) use the fixed historical
+timestamp tj and do not change. Keep the binary search threshold chosen at its start; increasing ∆
+only makes the final test easier. If ∆≥β is reached, Ht is non-negative on every closed set, which
+certifies that the current witness is optimal and the algorithm can terminate. Report just one arc at
+a time and repeat with a new graph. The pushed vector is only used in the proof and it is never
+stored. Selecting the term with large gap involves processing r known vectors, which takes O(rn)
+time. A faster implementation is discussed in Section 9.
+Lemma 8 (One certificate suffices until an SCC is formed). If (7) remains true, keep the fixed
+certificate, recalibrate after each new arc, and repeat Lemma 7 until the first SCC contraction or the
+algorithm terminates since a minimum was found. This always reaches one of those events. There
+are at most n −1 nonterminal certificate episodes that end in an SCC contraction.
+Proof. During acyclic updates N, L, β, y, θ are fixed and ∆only increases. Either ∆≥β proves
+that the current witness is optimal or G decreases, so the condition (7) persists. Lemma 5 holds for
+every calibrated DAG with the same vertices and the certificate does not change, so we can keep
+identifying new arcs. Each new arc adds a new ordered reachability pair, of which there are fewer
+than n2 globally. Each nonterminal episode ends with a contraction, which reduces the number of
+vertices by at least 1.
+5
+Cutting plane method with center warm-starting
+In this section, we describe the cutting plane method driving the overall algorithm. The method
+maintains a convex body in Rn approximated by a barrier function, and a potential function that
+bounds the number of calls to the separation oracle. We refer to the point minimizing the barrier
+function as the (analytic) center. The potential function is the minimum value of the barrier function.
+In each iteration, the method queries the oracle with an approximate center for the current barrier
+function. Each oracle call can produce a cutting plane, consisting of a normal vector in Rn plus an
+offset, which is added to the barrier function. The method re-optimizes the modified barrier function
+to find the new center and repeats. When the method notices that the body is thin in the direction
+provided by the oracle, it produces a certificate, which is used by the combinatorial component to
+15
+produce arcs, eventually leading to a contraction/dimension reduction. A contraction reduces the
+dimension of the subspace on which the barrier is minimized. A minimum over a smaller set can only
+be larger, so contractions never decrease the potential. After the subspace changes, the algorithm
+finds the new center, using the previous center as a warm-start. The fact that contractions never
+decrease the potential allows one to bound the total number of oracle calls (Theorem 14), and the
+same bounded potential later pays for the work needed to update the center (Section 7).
+5.1
+The cutting plane body and the current subspace
+In this section, we define the convex body maintained by the cutting plane method and the current
+subspace obtained after contracting SCCs of the implication graph.
+Conversion between full space representation and subspace representation. The
+cutting plane body P is maintained as a subset of the original space Rn. We also consider a subspace
+S ⊆Rn whose N coordinates correspond to the N blocks of the current quotient DAG as follows.
+Let C be the set of all blocks in the current DAG and for each C ∈C, let
+ξC =
+1C
+p
+|C|
+∈Rn.
+The blocks are disjoint, so these vectors are orthonormal. The matrix J = (ξC)C ∈Rn×N therefore
+has orthonormal columns, and its column space
+S = {x ∈Rn : x is constant on every block}
+is a subspace of dimension N, the number of blocks. A compressed vector a ∈RN is a greedy or
+graph vector indexed by the vertices of the DAG returned by the separation oracle described in
+Section 4.2. Recall that in Lemma 4, an old compressed vector can be made current by summing up
+the coordinates that are merged during contractions. However, in the geometric representation using
+the basis J, multiplying with J⊤means adding up items in each block C and then dividing by
+p
+|C|.
+This motivates the definition of isometric vector ea ∈RN where eaC =
+aC
+√
+|C|. The compressed vector
+is used in the combinatorial method and the corresponding isometric vector is used in the cutting
+plane method. For a weight/query w ∈RN that the cutting plane method sends to the separation
+oracle, the cutting plane method also uses the corresponding vector y ∈RN where yC =
+p
+|C|wC.
+We have the preservation of dot product between the compressed representation and the isometric
+representation: ⟨a, w⟩= ⟨ea, y⟩. We can view y as the coordinates of the vector x = Jy ∈Rn using
+the basis J in the subspace S.
+When strongly connected components merge, every new block is a union of old blocks, and
+the new subspace S′ is a subspace of S. Suppose we have an old oracle vector a with isometric
+vector ea in the old subspace S with basis J (with blocks C) and we want to move to the new
+subspace S′ with basis J′ (with blocks D). The new oracle vector a′ has coordinates a′
+D = P
+C⊆D aC.
+The corresponding isometric vector ea′ has coordinates ea′
+D = P
+C⊆D aC/
+p
+|D|. Another way to
+compute this is by projecting the old (expanded) isometric vector Jea ∈Rn onto the span of J′ and
+obtain the new coordinates J′⊤Jea. Because ξ⊤
+CξD =
+p
+|C|/|D| · I[C ⊆D], we have
+ J′⊤Jea
+
+D =
+P
+C⊆D
+aC
+√
+|C| ·
+p
+|C|/|D| = ea′
+D. Thus, when using isometric vectors and we need to process an SCC
+merge, we can simply project the old vector onto the new subspace.
+16
+Inserted rows. Suppose the oracle returns a nonzero vector ai at the time when the basis is Ji
+and the vector has isometric vector eacr
+i . We store its norm σcr
+i = ∥eacr
+i ∥2 at insertion time and the
+vector
+vi = Jieacr
+i /σcr
+i ∈Rn.
+We refer to vi as an inserted row. The vector vi is a unit vector in the subspace at the time it was
+inserted. The vector vi is stored in Rn and never changes. As the subspace S and the matrix J
+change over time, we also maintain σi = σcr
+i
+J⊤vi
+
+2, which can become different from σcr
+i . The
+value σi is used in Section 6 to construct the certificate for extracting arcs.
+The cutting plane body. The convex body is specified by rows of linear constraints of the
+form ⟨vi, x⟩≤ρi where vi is a normal unit vector and the offset ρi satisfies ρi ≥δ. Initially, the rows
+are given by the 2n constraints of the original cube [−1, 1]n, (v, ρ) = (±ej, 1) for j = 1, . . . , n. Every
+other row comes from the answers of the separation oracle from Section 4.2, as described in Section
+5.4. For each row apart from the cube rows, the vector vi is one of the inserted rows as above. Rows
+are kept permanently even when their projection onto the current subspace becomes zero. Let M be
+the current number of rows, and let the cutting plane body P and its corresponding section PS be
+the sets
+P = {x ∈Rn : ⟨vi, x⟩≤ρi (1 ≤i ≤M)},
+PS = P ∩S.
+(9)
+Every normal vector satisfies ∥vi∥2 ≤1 and every offset is at least δ, so points in δBn
+2 satisfy every
+constraint, where Bn
+2 is the Euclidean unit ball. The cube rows confine P to the cube. Hence
+δBn
+2 ⊆P ⊆[−1, 1]n ⊆RBn
+2 ,
+R = √n.
+In particular the origin is an interior point of P and a relative interior point of every section PS,
+and every section is bounded.
+5.2
+Parameter definitions
+Before proceeding, we introduce the following parameters that we will use throughout. Fix the
+universal constants
+λ = 2−10,
+γ = 2−28,
+τ = λ√γ/16 = 2−28,
+K = 2100.
+The constants λ, γ, τ will be used in Section 5.3: λ is the weight of the logarithmic terms in the
+barrier (equation 11), γ determines the leverage score of a newly inserted row (it is γ/(1 + γ) right
+after insertion), and τ is used to define an approximate center (equation 12). Recall that n = |U|
+and it is fixed throughout. Let
+pn = n + 1,
+δ = (Kpn)−20,
+kn = 8n
+γ log
+1 + 2/γ
+δ2
+
+,
+Qn = kn + n,
+χn = Qnδ.
+(10)
+We will use δ as both the smallest offset ever given to a row and the threshold that separates wide
+steps from thin events. We will use χn to bound the width of the body at a thin event. We show
+in Lemma 13 that the number of inserted rows is at most kn. We show in Theorem 14 that the
+number of calls to the separation oracle is at most Qn. Note that both kn and Qn are at most
+O(n log(n + 2)). We will use the following numerical facts repeatedly:
+8√γ
+λ
+= 1
+2,
+40√γ < 1
+8,
+γ ≤λ√γ
+10 ,
+λ ≤1
+32,
+χn = Qnδ ≤K−19p−18
+n
+< 1.
+17
+The constants are generous on purpose; they affect only the constant factors hidden in the final
+bounds.
+5.3
+The barrier, certified centers, and potential function
+Next, we define the barrier and the approximation to its center used by the cutting plane algorithm.
+Throughout, we use the subscript fl to denote the full space Rn and we use the subscript S to denote
+the subspace S. For x ∈int P write
+si(x) = ρi −v⊤
+i x,
+Afl(x)i,: = v⊤
+i /si(x),
+Hfl(x) = Afl(x)⊤Afl(x) =
+X
+i
+viv⊤
+i
+si(x)2 ,
+Πfl(x) = Afl(x)Hfl(x)−1Afl(x)⊤,
+ℓi(x) = (Πfl(x))ii.
+The matrix Hfl(x) is n × n and positive definite. Inside the cube, the two rows ±ej contribute
+eje⊤
+j [(1 −xj)−2 + (1 + xj)−2] ⪰2eje⊤
+j , because the even convex function (1 −t)−2 + (1 + t)−2 has
+minimum 2 on (−1, 1), at t = 0. Hence Hfl(x) ⪰2I. The leverage scores satisfy 0 ≤ℓi ≤1 and
+P
+i ℓi = tr Πfl = n, because Πfl is the orthogonal projection onto the n-dimensional column space of
+Afl. The barrier and its restriction to the current subspace are
+Ψfl(x) = 1
+2 log det Hfl(x) −λ
+X
+i
+log(si(x)/ρi),
+ΨS(y) = Ψfl(Jy),
+HS(y) = J⊤Hfl(Jy)J.
+(11)
+The first term is Vaidya’s volumetric barrier; the second is a logarithmic barrier with the fixed weight
+λ defined in Section 5.2. This is similar to the barrier in [LSW15] but simpler: the coefficient on
+the logarithmic barrier is fixed and we do not have the term ∥x∥2
+2. Three features of this definition
+matter later:
+• The determinant always has dimension n, whatever the current dimension N of S, and the
+identity P
+i ℓi = n always refers to full-space leverage scores.
+• A row with J⊤vi = 0 stays in Hfl and in the leverage scores. On S its slack is the constant ρi,
+because v⊤
+i Jy = (J⊤vi)⊤y = 0, so it contributes nothing to restricted derivatives.
+• Dividing by the offsets makes every logarithmic term vanish at the origin, so Ψfl(0) =
+1
+2 log det Hfl(0).
+The gradients are
+∇Ψfl(x) =
+X
+i
+(ℓi(x) + λ) vi
+si(x) = A⊤
+fl (ℓ+ λ1),
+∇ΨS(y) = J⊤∇Ψfl(Jy).
+The Hessians are
+∇2Ψfl(x) = A⊤
+fl
+
+3 Diag(ℓ) −2(Πfl ◦Πfl) + λIM
+
+Afl
+∇2ΨS(y) = J⊤A⊤
+fl
+
+3 Diag(ℓ) −2(Πfl ◦Πfl) + λIM
+
+AflJ
+where ◦denotes the Hadamard product.
+18
+Certified center. A point z = Jy is a certified center if all its slacks are positive and
+∥∇ΨS(y)∥HS(y)−1 ≤τ,
+(12)
+where ∥g∥H−1 = (g⊤H−1g)1/2. Both conditions are checked exactly in the arithmetic model. The
+separation oracle is called only at certified centers. The first center is the origin: the cube rows
+make Ψfl even and strictly convex, so 0 is its exact minimizer. After a wide step, Lemma 11 restores
+certification with a constant number of Newton steps. After a contraction, we use the algorithm in
+Section 7 to update the center.
+Potential function. We use the following potential function to bound the number of separation
+oracle queries and the number of iterations of the algorithm for updating the center described in
+Section 7:
+Φ(S, P) = min
+x∈P∩S Ψfl(x).
+(13)
+The potential is well defined by Lemma 9. Initially the paired cube rows make the barrier even and
+strictly convex, so its minimum is at the origin, with value n
+2 log 2. In general for any P, S, the origin
+is always feasible so Φ(S, P) ≤Ψfl(0). With M rows, Hfl(0) = PM
+i=1
+viv⊤
+i
+ρ2
+i
+⪯M
+δ2 I so Ψfl(0) ≤n
+2 log M
+δ2 .
+One barrier on every section. Recall that we refer to PS := P ∩S as a section. The next
+lemma shows that the full-space barrier behaves like a standard self-concordant barrier on every
+section, with constants that do not depend on the number of rows.
+Lemma 9 (One barrier on every section). Let c = 400/λ and W = n + λM. For every linear
+subspace S the restriction cΨS is a standard self-concordant function on the relative interior of PS.
+More precisely, fix x ∈int P and a direction u ∈S, and let
+ηi = −v⊤
+i u
+si
+, ∥u∥2
+x = u⊤Hfl(x)u =
+X
+i
+η2
+i ,
+Q =
+X
+i
+ℓi(x)η2
+i .
+Then
+Q + λ∥u∥2
+x ≤D2Ψfl[u, u] ≤3Q + λ∥u∥2
+x ≤(3 + λ)∥u∥2
+x,
+|D3Ψfl[u, u, u]| ≤40
+√
+λ
+(D2Ψfl[u, u])3/2,
+|DΨfl[u]|2 ≤WD2Ψfl[u, u].
+In particular λHS ⪯∇2ΨS ⪯(3 + λ)HS, and Ψfl has a unique minimizer on every section PS,
+attained in its relative interior.
+Proof. Let A = Afl(x), H = Hfl(x), and si = si(x), V = 1
+2 log det Hfl and L = −λ P
+i log(si/ρi).
+Estimates for the volumetric term. The bound Q ≤D2V [u, u] ≤3Q is shown by [Ans96, Theorem
+A.4]. The bound |D3V [u, u, u]| ≤30 maxi |ηi| Q is shown by [Ans00, Theorem 5.1].
+We also note the following useful formulas. Along a direction u the slacks move as si(x + tu) =
+si(x) · (1 + tηi). Expanding (1 + tηi)−2 gives
+Hfl(x + tu) = H −2t A⊤Diag(η)A + 3t2A⊤Diag(η2)A −4t3A⊤Diag(η3)A + O(t4),
+so the first three derivatives of H along u are
+˙H = −2A⊤Diag(η)A, ¨H = 6A⊤Diag(η2)A and
+...
+H = −24A⊤Diag(η3)A. Let Tj = H−1/2A⊤Diag(ηj)AH−1/2 for j = 1, 2, 3. Along any curve of
+positive definite matrices, by Jacobi’s formula for the derivative of the determinant,
+(log det H)· = tr(H−1 ˙H),
+(log det H)·· = tr(H−1 ¨H) −tr
+ (H−1 ˙H)2
+,
+19
+(log det H)··· = tr(H−1 ...
+H) −3 tr(H−1 ˙HH−1 ¨H) + 2 tr
+ (H−1 ˙H)3
+.
+Substituting and halving, the volumetric term V = 1
+2 log det Hfl satisfies
+DV [u] = −
+X
+i
+ℓiηi,
+D2V [u, u] = 3 tr T2 −2 tr T 2
+1
+D3V [u, u, u] = −12 tr T3 + 18 tr(T1T2) −8 tr T 3
+1
+The logarithmic term. We have
+DL[u] = −λ
+X
+i
+ηi
+D2L[u, u] = λ
+X
+i
+η2
+i = λ∥u∥2
+x
+|D3L[u, u, u]| = 2λ
+
+X
+i
+η3
+i
+ ≤2λ ∥η∥3
+3 ≤2λ ∥η∥3
+2 = 2λ∥u∥3
+x.
+Combining. Note that the formulas for DV [u] and DL[u] hold for all u, and they give the formula
+for ∇Ψfl above. Similarly for ∇2Ψfl. Adding the bounds for V and L gives the two-sided bound on
+D2Ψfl[u, u], and Q ≤P
+i η2
+i = ∥u∥2
+x (since ℓi ≤1) gives the last inequality of the first display. For
+the third derivative, use ∥u∥x ≤λ−1/2(Q + λ∥u∥2
+x)1/2 and Q ≤Q + λ∥u∥2
+x ≤D2Ψfl[u, u]:
+|D3Ψfl[u, u, u]| ≤30∥u∥xQ + 2λ∥u∥3
+x ≤30 + 2
+√
+λ
+(Q + λ∥u∥2
+x)3/2 ≤40
+√
+λ
+(D2Ψfl[u, u])3/2.
+For the scaled function cΨfl this becomes |D3(cΨfl)| ≤
+40
+√
+λc(D2(cΨfl))3/2 = 2(D2(cΨfl))3/2, which is
+standard self-concordance.
+The gradient bound. The first derivative is DΨfl[u] = −P
+i(ℓi + λ)ηi. The weights ℓi + λ are
+positive and add up to n + λM = W, so Cauchy–Schwarz gives
+|DΨfl[u]|2 =
+
+X
+i
+(ℓi + λ)ηi
+
+2
+≤W
+X
+i
+(ℓi + λ)η2
+i = W(Q + λ∥u∥2
+x) ≤W D2Ψfl[u, u].
+Restriction to S. The fact that cΨS is self-concordant follows from the fact that cΨfl is self-concordant
+and [NT08, Section 2.4 rule D]. We include an explanation for completeness. All the inequalities above
+hold for every direction u ∈S. Writing u = Jk, the derivatives of ΨS(y) = Ψfl(Jy) in direction k are
+the derivatives of Ψfl in direction u, and k⊤HSk = ∥u∥2
+x. So cΨS is standard self-concordant, and the
+second-derivative bounds λ∥u∥2
+x ≤D2ΨS[k, k] ≤(3 + λ)∥u∥2
+x ∀k give λHS ⪯∇2ΨS ⪯(3 + λ)HS.
+The section minimum. The section PS is bounded. Rows with J⊤vi = 0 have the constant slack
+ρi > 0 on S, so at a relative boundary point of PS some row with nonzero projection has zero slack,
+and its term −λ log(si/ρi) tends to +∞there. The other logarithmic terms are bounded below on
+the bounded section, and 1
+2 log det Hfl ≥n
+2 log 2 because Hfl ⪰2I (due to the cube rows). Hence
+ΨS tends to +∞at the relative boundary and attains its minimum in the relative interior. Since
+∇2ΨS ⪰λHS ⪰2λI, it is strictly convex, and the minimizer is unique.
+We also have the following lemma that will be used in the analysis of the wide steps and thin
+events (Section 5.4).
+20
+Lemma 10 (Full-space and restricted inverse comparison). Let H ∈Rn×n be positive definite. For
+every b ∈S,
+b⊤J(J⊤HJ)−1J⊤b ≤b⊤H−1b.
+Moreover, at any x ∈int P put AS = Afl(x)J, so that A⊤
+S AS = HS. Then for every vector e ∈RM,
+∥A⊤
+S e∥H−1
+S
+≤∥e∥2.
+Proof. For a positive definite matrix G and a vector g, g⊤G−1g = maxk{g⊤G−1g−(k−G−1g)⊤G(k−
+G−1g)} = maxk{2g⊤k −k⊤Gk}, with the maximum attained at k = G−1g. Take G = J⊤HJ and
+g = J⊤b. Substituting u = Jk shows that
+b⊤J(J⊤HJ)−1J⊤b = max
+k∈RN{2b⊤Jk −k⊤J⊤HJk} = max
+u∈S {2b⊤u −u⊤Hu}
+On the other hand, b⊤H−1b = maxu∈Rn{2b⊤u −u⊤Hu} is the same maximum over all u ∈Rn, so it
+is at least as large. For the second claim, ASH−1
+S A⊤
+S is the orthogonal projection onto the column
+space of AS, so ∥A⊤
+S e∥2
+H−1
+S
+= e⊤ASH−1
+S A⊤
+S e ≤∥e∥2
+2.
+5.4
+Wide steps and thin events
+In this section, we discuss and analyze the wide steps and thin events in the algorithm overview
+(Figure 1). At a certified center z = Jy ∈Rn with compressed weights w ∈RN, the separation
+oracle returns a vector a ∈RN. Assume it is nonzero; a zero greedy vector ends the algorithm, and
+a returned graph vector eu −ev is never zero. Let eb = ea/σ be its current unit isometric direction,
+with σ = ∥ea∥2, and let b = Jeb ∈S be the corresponding unit normal vector of the cutting plane
+in Rn. This b is exactly the inserted row of the new cutting plane. By construction of the oracle,
+⟨a, w⟩≥0 at the query weights w. In the full-space coordinates
+⟨b, z⟩= eb⊤J⊤Jy = ea · y
+σ
+= a · w
+σ
+≥0.
+So the homogeneous cutting plane {x : ⟨b, x⟩≤0} does not contain the center in its interior. The
+algorithm does not insert this cutting plane itself. It inserts the weaker parallel cutting plane
+⟨b, x⟩≤ρ, whose offset is chosen so that the center keeps the following slack υ:
+υ =
+q
+b⊤Hfl(z)−1b/γ,
+ρ = υ + b⊤z ≥υ.
+The slack υ is computed with the full-space inverse and makes the leverage score of the new row a
+fixed constant. The call is a wide step if υ ≥δ, and the row (b, ρ) is then inserted. It is a thin event
+if υ < δ, and then nothing is inserted.
+Wide step. The following lemma shows that a wide step increases the potential by a constant.
+Lemma 11 (Row insertion makes fixed progress). At a certified center z = Jy ∈PS, let the
+separation oracle return a nonzero vector, with lifted unit normal b ∈S and b⊤z ≥0, and define υ
+and ρ as above. If υ ≥δ, append (b, ρ) to the original-space rows. The new body P+ still contains
+δBn
+2 , and the new barrier Ψfl,+ satisfies
+min
+P+∩S Ψfl,+ ≥min
+P∩S Ψfl + γ/8.
+A constant number of exact full Newton steps restores (12).
+21
+Proof. The new row is admissible. Since b⊤z ≥0, the offset satisfies ρ ≥υ ≥δ. As ∥b∥2 = 1, every
+x with ∥x∥2 ≤δ has ρ −b⊤x ≥δ −δ = 0, so δBn
+2 ⊆P+. The new slack at z is ρ −b⊤z = υ > 0, so
+z stays strictly feasible.
+The barrier increases at z. At z the new row adds bb
+⊤to Hfl(z), where b = b/υ, and b
+⊤Hfl(z)−1b =
+γ by the choice of υ. The matrix determinant lemma gives det Hfl,+(z) = (1 + γ) det Hfl(z). The old
+logarithmic terms do not change at z, and the new one equals −λ log(υ/ρ) = λ log(ρ/υ) ≥0. Hence
+Ψfl,+(z) −Ψfl(z) = 1
+2 log(1 + γ) + λ log(ρ/υ) ≥1
+2 log(1 + γ) ≥γ/4,
+using log(1 + γ) ≥γ/2 for γ ≤1.
+The leverage scores barely move. Write vi = vi/si(z) for the old scaled rows and H = Hfl(z). Let
+ℓ+
+i be the new leverage score of row i and di = ℓi −ℓ+
+i be the difference between the old leverage
+score and the new one. Let ℓ+
+new be the leverage score of the new row. By the Sherman-Morrison
+formula, Hfl,+(z)−1 = H−1 −H−1bb
+⊤H−1/(1 + γ), so
+di = v⊤
+i
+ H−1 −Hfl,+(z)−1
+vi = (v⊤
+i H−1b)2
+1 + γ
+≥0,
+ℓ+
+new = b
+⊤Hfl,+(z)−1b = γ −
+γ2
+1 + γ =
+γ
+1 + γ
+The leverage scores add up to n both before and after the insertion, so P
+i di = γ/(1 + γ). As every
+di ≥0, this gives ∥d∥2 ≤∥d∥1 ≤γ.
+The old center is nearly central for the new barrier. Recall the formula for the gradient ∇Ψfl(z) =
+P
+i(ℓi + λ)
+vi
+si(z) = A⊤
+fl (ℓ+ λ1) and by the chain rule, ∇ΨS(y) = J⊤A⊤
+fl (ℓ+ λ1). The new restricted
+gradient at y is
+∇ΨS,+(y) = ∇ΨS(y) −J⊤Afl(z)⊤d +
+
+γ
+1 + γ + λ
+
+J⊤b.
+Measure all three terms in the old restricted norm ∥· ∥HS(y)−1. The first is at most τ because z is
+certified. The second is at most ∥d∥2 ≤γ by the second part of Lemma 10. For the third, the first
+part of that lemma gives ∥J⊤b∥HS(y)−1 ≤(b
+⊤H−1b)1/2 = √γ. Using τ = λ√γ/16 and γ ≤λ√γ/10,
+∥∇ΨS,+(y)∥HS(y)−1 ≤τ + γ + (γ + λ)√γ ≤2λ√γ.
+Adding a row makes HS,+(y) ⪰HS(y), so ∇2ΨS,+(y) ⪰λHS,+(y) ⪰λHS(y) by Lemma 9. The
+Newton decrement d of the standard self-concordant function cΨS,+ at y therefore satisfies
+d2 = c ∇Ψ⊤
+S,+(∇2ΨS,+)−1∇ΨS,+ ≤c
+λ∥∇ΨS,+(y)∥2
+HS(y)−1 ≤400
+λ2 · 4λ2γ = 1600γ,
+so d ≤40√γ < 1/8.
+Net progress. For a standard self-concordant function with Newton decrement d < 1 at a point,
+the gap to the minimum is at most ρ(d) = −d −log(1 −d) [NT08, Section 2.1], and ρ(u) ≤u2 for
+u ≤1/2. Dividing by c,
+Ψfl,+(z) −min
+P+∩S Ψfl,+ ≤1600γ
+c
+= 4λγ.
+Combining with the increase at z and with Ψfl(z) ≥minP∩S Ψfl,
+min
+P+∩S Ψfl,+ ≥Ψfl(z) + γ
+4 −4λγ ≥min
+P∩S Ψfl + γ
+8,
+22
+because λ ≤1/32.
+Recentering. From decrement below 1/8, full Newton steps for cΨS,+ stay feasible and converge
+quadratically, dk+1 ≤(dk/(1 −dk))2, by [BV04, Section 9.6.4, Equation 9.55]. Since ∇2ΨS,+ ⪯
+(3 + λ)HS,+, the restricted residual satisfies ∥∇ΨS,+∥H−1
+S,+ ≤
+p
+(3 + λ)/c d, so a decrement below the
+fixed constant τ
+p
+c/(3 + λ) restores (12). Reaching it takes a number of steps that depends only on
+the fixed constants.
+Thin event. Recall that at a thin event we have υ < δ. The next lemma shows that, in this
+case, the section is then very thin in the direction b. Let
+widthb(PS) = max
+x∈PS b⊤x −min
+x∈PS b⊤x.
+Lemma 15 shows that this thin direction gives a certificate that can be used to identify new arcs as
+described in Section 4.3.
+Lemma 12 (A thin event identifies a thin direction). At a certified center z = Jy, with W = n+λM,
+let the oracle return a nonzero vector, with lifted unit normal b ∈S and b⊤z ≥0. The current section
+is contained in the following ellipsoid:
+PS ⊆z + {u ∈S : u⊤Hfl(z)u ≤(4W/λ)2}.
+If υ =
+p
+b⊤Hfl(z)−1b/γ < δ then widthb(PS) ≤8W√γ δ/λ < 1 and the current set of inserted rows
+contains one whose normal vector has nonzero projection onto S.
+Proof. Containment. Let x ∈PS and let u = x −z ∈S, ηi = −v⊤
+i u/si(z) and ∥u∥2
+z = u⊤Hfl(z)u =
+P
+i η2
+i . Since si(x) = si(z)(1 + ηi) ≥0, every ηi ≥−1. Because u ∈S, the restricted gradient
+controls the first-order change of Ψfl along u:
+
+X
+i
+(ℓi + λ)ηi
+ = |∇Ψfl(z)⊤u| = |∇Ψfl(z)⊤(JJ⊤u)| = |∇ΨS(y)⊤(J⊤u)|
+≤∥∇ΨS(y)∥HS(y)−1∥J⊤u∥HS(y) ≤τ∥u∥z,
+where ∥J⊤u∥HS(y) = ∥u∥z because JJ⊤u = u. The terms with ηi < 0 have |ηi| ≤1, and the weights
+ℓi + λ add up to W. Splitting the sum into positive and negative parts therefore gives
+X
+ηi>0
+(ℓi + λ)ηi ≤τ∥u∥z +
+X
+ηi<0
+(ℓi + λ)|ηi| ≤τ∥u∥z + W.
+There are at most M terms with ηi < 0, each of them has |ηi| ≤1, so they contribute at most
+√
+M
+to ∥η∥2, and the weights ℓi + λ ≥λ, so
+∥u∥z = ∥η∥2 ≤
+√
+M +
+X
+ηi>0
+ηi ≤
+√
+M + τ∥u∥z + W
+λ
+≤2W/λ + ∥u∥z/2,
+using
+√
+M ≤M ≤W/λ and τ/λ = √γ/16 ≤1/2. Hence ∥u∥z ≤4W/λ, i.e. x −z ∈{u ∈S :
+u⊤Hfl(z)u ≤(4W/λ)2}.
+Width.
+For a unit b ∈S, the largest value of b⊤u over the restricted ellipsoid {u ∈S :
+u⊤Hfl(z)u ≤(4W/λ)2} can be computed as follows. Since b, u ∈S, let u = Ja and b = Jq i.e.
+23
+q = J⊤b. We can rewrite the constraint u⊤Hfl(z)u = a⊤J⊤Hfl(z)Ja = a⊤HS(y)a ≤(4W/λ)2. Thus,
+by Cauchy-Schwarz,
+b⊤u = q⊤a
+= (HS(y)−1/2q)⊤(HS(y)1/2a)
+≤
+HS(y)−1/2q
+
+2 ·
+HS(y)1/2a
+
+2
+≤(4W/λ)
+q
+(J⊤b)⊤HS(y)−1J⊤b.
+Because the ellipsoid is symmetric, the minimum is the negation of the maximum and we have
+widthb(PS) ≤8W
+λ
+q
+(J⊤b)⊤HS(y)−1J⊤b.
+If υ < δ, then b⊤Hfl(z)−1b = γυ2 < γδ2, and the first part of Lemma 10 gives
+(J⊤b)⊤HS(y)−1(J⊤b) ≤b⊤Hfl(z)−1b < γδ2.
+Together these give widthb(PS) ≤8W√γ δ/λ. By Lemma 13, we have M ≤M∗= 2n + kn =
+2n + O(n log(n + 2)), so W = n + λM ≤2Qn.
+With 8√γ/λ = 1/2, the width is at most
+Qnδ = χn < 1.
+Constraints whose normal vectors have zero projection onto S have constant slack for all of S. If
+the normal vectors of all inserted constraints have zero projection onto S, PS would be the section
+[−1, 1]n ∩S of the cube, which contains the unit ball of S and so has width at least 2 in the unit
+direction b ∈S. This contradicts the width bound χn < 1.
+5.5
+Upper bound on the number of inserted rows
+In the following lemma, we use the values defined in Section 5.2.
+Lemma 13 (Inserted and cutting plane row bounds). Consider any point in the algorithm and let k
+be the number of rows inserted so far. We have
+k ≤kn,
+M = 2n + k ≤M∗:= 2n + kn.
+(14)
+Moreover,
+kn = O(n log(n + 2)),
+Qn = kn + n < Kp2
+n,
+χn = Qnδ < 1.
+Proof. Each insertion raises Φ by at least γ/8 by Lemma 11. An SCC contraction restricts the same
+barrier to a smaller subspace, so it cannot decrease Φ. Witness slides, acyclic implication updates,
+and thin events change neither the body nor its subspace and hence leave Φ unchanged.
+The origin belongs to every section, and all logarithmic terms vanish there. Since every row has
+∥vi∥2 ≤1 and ρi ≥δ,
+Φ(S, P) ≤Ψfl(0) = 1
+2 log det
+X
+i
+viv⊤
+i
+ρ2
+i
+≤1
+2 log
+tr Hfl(0)
+n
+n
+≤n
+2 log
+ M
+nδ2
+
+.
+Substitute the exact row count M = 2n + k. For every finite prefix,
+k γ
+8 ≤n
+2 log 2n + k
+2nδ2 ,
+k ≤4n
+γ
+
+log(δ−2) + log
+
+1 + k
+2n
+
+.
+24
+Put A = 4n/γ, t = k/A, and c = A/(2n) = 2/γ. For t ≥0,
+log(1 + ct) ≤log(1 + c) + t/2,
+because 1 + ct ≤(1 + c) max{1, t} and log t ≤t/2 for t ≥1. Thus t ≤log(δ−2) + log(1 + c) + t/2,
+which gives
+k ≤2A log
+1 + c
+δ2
+
+= kn.
+This bound applies to every prefix independently of certificate validity. Every certificate used below
+draws only from inserted rows, so its support size is at most k.
+For the fixed constants, the explicit expression is
+kn = 231n[40 log K + 40 log pn + log(1 + 229)] = O(n log(n + 2)).
+Using log K < 70, log pn ≤n, and log(1 + 229) < 21,
+kn ≤231n(2821 + 40n) < 243p2
+n,
+Qn = kn + n < 244p2
+n < Kp2
+n.
+Hence χn = Qnδ ≤K−19p−18
+n
+< 1.
+5.6
+Upper bound on the number of calls to the separation oracle
+We conclude this section by upper bounding the total number of calls to the separation oracle and
+the potential. In the following, we use the values defined in Section 5.2.
+Theorem 14 (Bound on oracle calls). The cutting plane method makes at most Qn = kn + n =
+O(n log(n + 2)) separation oracle calls over all contractions.
+Proof. Lemma 13 already bounds the number of constraints inserted into the constraint set, indepen-
+dently of the number of thin events. Each oracle call leads to either a new constraint being inserted
+into the constraint set, a thin event, or termination due to a zero greedy vector. In a thin event,
+Lemma 12 shows that the current body is thin in the direction provided by the oracle and Lemma 15
+supplies a certificate using the current set of constraints, and Lemma 16 proves the conditions needed
+to extract arcs from the certificate.
+By Lemma 8, after a thin event, the algorithm keeps that certificate and extracts arcs, making
+no further calls to the separation oracle until certifying that the function is non-negative or the first
+SCC contraction (steps 4 and 5 of Section 8). There are at most n −1 nonterminal thin events and
+at most one terminal call, either a thin event or termination due to a zero greedy vector. Every
+other call is a wide step and inserts one constraint row. If q is the total number of separation oracle
+calls and k the number of insertions, it follows that
+q ≤k + n ≤kn + n = Qn = O(n log(n + 2)).
+The same argument bounds every finite execution prefix. The count includes graph-only calls, even
+though these use no EO.
+25
+The potential budget.
+The same bookkeeping bounds the total increase of the potential, which
+is what pays for the center updates in Section 7. Let
+M∗= 2n + kn,
+W∗= n + λM∗,
+B∗= n
+2 log(M∗/δ2) −n
+2 log 2.
+(15)
+The potential starts at n
+2 log 2, never decreases, and never exceeds n
+2 log(M/δ2) ≤n
+2 log(M∗/δ2). If
+∆Φj denotes the increase of Φ caused by the jth SCC contraction, then, since all other increases are
+non-negative,
+∆Φj ≥0,
+X
+j
+∆Φj ≤B∗= O(n log(n + 2)).
+6
+Turning a thin direction into a certificate
+In this section, we describe the method to get from a thin direction to a certificate that can be used
+to identify arcs as outlined in Section 4.3. Recall that a certificate is a linear combination of inserted
+rows with large total coefficients but the length of the sum is very small. We start from a certified
+center z = Jy with small gradient in the H−1
+S
+restricted norm and a thin direction q, showing that
+∥HS(y)∥2 is large. The small gradient ∇ΨS(y) is already a linear combination of projected rows
+that nearly cancel. We project the coefficients from ∇ΨS(y) to the space of linear combinations that
+exactly cancel. It can be shown that the total change in the coefficients is small, bounded by the
+original gradient length. All coefficients in the linear combination ∇ΨS(y) are much larger, so the
+modified coefficients are within a factor 2 of the original. We need to remove the cube rows from the
+linear combination and show that the contribution of the cube rows has small length and the total
+remaining coefficient is large. The fact that ∥HS(y)∥2 is large forces the sum of coefficients to be
+large.
+In the following, we use the parameters defined in Sections 4.3 and 5.2.
+Lemma 15 (Certificate from center). Let y ∈RN with Jy ∈S satisfy ∥∇ΨS(y)∥HS(y)−1 ≤τ, and
+suppose a thin event supplies a unit vector b = Jq ∈S with q⊤HS(y)−1q < γδ2. Let R be the set of
+inserted rows. One can compute positive simplex coefficients pi on the inserted rows vi with non-zero
+projection J⊤vi such that P
+i∈R pi = 1 and
+
+P
+i∈R pi
+J⊤vi
+∥J⊤vi∥2
+
+2
+≤χn/1024. The algorithm takes
+eO(nω) arithmetic operations and no value-oracle calls.
+Proof. Let Z = Afl(Jy)J so HS(y) = Z⊤Z. Recall that ∇ΨS(y) = Z⊤(ℓ+ λ1). We solve for
+d = H−1
+S ∇ΨS(y). Let w = ℓ+ λ1 −Zd and set φi =
+wi
+si(Jy). The assumption on y gives
+∥Zd∥2 = ∥∇ΨS(y)∥H−1
+S
+≤τ.
+Consequently maxi
+v⊤
+i Jd
+si(Jy) ≤∥Zd∥∞≤τ. For all i, we have ℓi(Jy) ≥0 so wi ≥λ −τ ≥λ/2.
+Furthermore,
+X
+i
+φiJ⊤vi = J⊤X
+i
+
+(φisi(Jy))
+vi
+si(Jy)
+
+= Z⊤w
+= Z⊤(ℓ+ λ1) −HSd = 0.
+26
+Thus, we have obtained a linear combination of projected rows that cancel exactly. We need to remove
+the cube rows from this linear combination and show that the sum of the remaining coefficients is
+large. We have
+X
+i
+φiρi =
+X
+i
+wi
+si(Jy)(si(Jy) + v⊤
+i Jy)
+=
+X
+i
+wi + w⊤Zy
+≤
+X
+i
+(ℓi + λ) + ∥Zd∥1
+≤n + λM +
+√
+Mτ ≤4λQn.
+For the last bound we use M ≤2Qn, n ≤λQn and τ ≤λ/2. The thin event gives q⊤HS(y)−1q < γδ2
+for unit vector q so
+tr HS(y) ≥∥HS(y)∥2 ≥1/(γδ2).
+(16)
+Let C be the set of original cube rows and R the set of inserted rows (greedy and graph vectors).
+Cube rows have offsets ρi = 1 and
+J⊤vi
+
+2 ≤∥vi∥2 ≤1 so
+X
+i∈C
+φi
+J⊤vi
+
+2 ≤
+X
+i∈C
+φiρi ≤4λQn.
+For inserted rows, let νR = P
+i∈R φi∥J⊤vi∥2. We have
+X
+i∈R
+φi∥J⊤vi∥2 =
+X
+i
+φi∥J⊤vi∥2 −
+X
+i∈C
+φi∥J⊤vi∥2
+≥λ
+2
+X
+i
+∥J⊤vi∥2
+si(Jy) −4λQn
+≥λ
+2
+sX
+i
+∥J⊤vi∥2
+2
+si(Jy)2 −4λQn
+= λ
+2
+p
+tr HS(y) −4λQn
+by (16)
+≥
+λ
+2√γδ −4λQn.
+The constants make this bound for νR positive. We have 16√γ Qnδ < 1, so νR ≥
+λ
+4√γδ.
+Thus, by setting pi = φi∥J⊤vi∥2/νR for all nonzero J⊤vi, we have P
+i∈R pi = 1 and
+
+X
+R
+pi
+J⊤vi
+∥J⊤vi∥2
+
+2
+= ∥P
+R φiJ⊤vi∥2
+νR
+≤
+4λQn
+λ/(4√γ δ) ≤16√γ Qnδ = χn/1024.
+For a stored nonzero current compressed row ai ∈RN, let eai,C = ai,C/
+p
+|C| and σi = ∥eai∥2 in
+the isometric coordinates of Section 5. Let bi = eai/σi so that ∥bi∥2 = 1. Lemma 15 gives simplex
+27
+coefficients pi ≥0, P
+i pi = 1 such that
+
+X
+i
+pibi
+
+2
+≤2χn,
+χn = Qnδ.
+(17)
+Convert them to coefficients for compressed rows by letting
+Z =
+X
+i
+pi
+σi
+,
+αi = pi/σi
+Z
+.
+Every current σi is recomputed after a contraction. Otherwise, the certificate retains each term’s
+graph/greedy label and original timestamp.
+Lemma 16 (Accuracy and the full-certificate guard). For a certificate drawn from the inserted rows,
+the converted certificate has
+∥y∥1
+L
+≤√n
+
+X
+i
+pibi
+
+2
+≤en := 2√n Qnδ.
+(18)
+The sum θ of the greedy coefficients is positive. Either ∆≥β, which certifies optimality of the
+witness set, or the condition (7) holds, enabling arc extraction.
+Proof. In isometric coordinates, ey = P
+i αieai = (P
+i pibi)/Z. When we convert to the compressed
+coordinates for the combinatorial part, yC =
+p
+|C|eyC and ai,C =
+p
+|C|eai,C. Since P
+C |C| = n,
+weighted Cauchy–Schwarz gives
+∥y∥1 =
+X
+C
+p
+|C||eyC| ≤√n∥ey∥2.
+We have ∥ai∥1 ≥∥eai∥2 = σi, so L = P
+i αi ∥ai∥1 ≥P
+i αiσi = 1/Z > 0. Therefore,
+∥y∥1
+L
+≤√n
+
+X
+i
+pibi
+
+2
+≤2√n Qnδ
+If the total greedy coefficients θ = 0, Lemma 5 gives L ≤4Nβ, contradicting β = ∥y∥1 /2 ≤enL/2
+and 4Nβ ≤2LNen ≤4LKp7/2
+n δ < L.
+For ∆< β, since the support has size r ≤kn ≤Qn < Kp2
+n by Lemma 13 and N ≤n, we have
+4N2G + 4Nβ
+L
+≤(2n3r + 2n)en ≤(2n3Qn + 2n) 2√n Qnδ ≤8K2p15/2
+n
+δ = 8K−18p−25/2
+n
+< 1
+2.
+The first inequality used G ≤rnβ ≤rn ∥y∥1 /2 ≤rnLen/2. Since the condition (7) holds, we can
+identify new arcs as described in Section 4.3. Every size bound used here follows from Lemma 13.
+28
+Algorithm 1 Recentering algorithm
+Recenter(xin):
+1: Construct J′ with orthonormal columns spanning ker Γ, so that JJ′ has orthonormal columns
+spanning S′.
+2: x ←xin
+3: c ←400/λ, τ ←τ/8, eτ ←τ/(32(3 + λ)), κ ←log(τ/(8n)), ϑ0 ←1/(64√c)
+4: while true do
+5:
+x ←RecenterPhase(κ, x)
+6:
+(ok, x) ←ProjectAndCheck(x)
+7:
+if ok = true then
+8:
+break
+9:
+end if
+10:
+µ ←eκ/2∥Γx∥2, ϑ ←ϑ0/ max{1, µ}
+11:
+κ ←κ + log(1 + ϑ)
+12: end while
+13: Jnew ←JJ′, xnew ←J′⊤x, znew ←Jnewxnew
+14: return (Jnew, xnew, znew).
+7
+Updating the center after contractions with warm-start
+Recall from Section 5.3 that the algorithm maintains a certified center for the barrier on the current
+section. As before, a center is certified if it is in the current subspace, all of its slacks are positive,
+and it satisfies (12). In this section, we describe how to efficiently construct the new certified center
+of the barrier after contracting an SCC formed after adding arcs. We warm-start the starting point
+using the previous certified center. Let S be the subspace before the contraction and let J ∈Rn×N
+be the matrix whose columns are the basis vectors ξC for S as defined in Section 5. Let S′ be the
+new subspace after the contraction, and let N −r be its dimension. Let Γ ∈Rr×N be a matrix with
+orthonormal rows that span the r coordinates removed by the contraction. Then ΓΓ⊤= Ir, Γ⊤Γ is
+the orthogonal projection onto the removed directions, and
+S′ = {Jx: x ∈ker(Γ)} = J ker Γ.
+In the following, we work in the domain before the contraction, i.e., the domain
+
+x ∈RN : si(Jx) > 0 for every cutting-plane row i
+	
+and we capture the contraction via the additional constraints Γx = 0. For notational convenience, in
+this section, we use x to denote a vector in RN instead of the vector y used in Section 5.
+We give the recentering algorithm in the following section. The algorithm warm-starts with the
+certified center for P ∩S and it returns a certified center for P ∩S′.
+7.1
+A path-following algorithm for computing the new center
+The algorithm is shown in Algorithm 1. The algorithm constructs the new center using the
+following path-following approach. For a parameter κ ∈R, consider the following function:
+Ψκ(x) := Ψfl(Jx) + eκ
+2 ∥Γx∥2
+2.
+29
+Algorithm 2 Algorithm for a single phase
+RecenterPhase(κ, x):
+1: while true do
+2:
+Evaluate ∇Ψκ(x), ∇2Ψκ(x), and Kκ(x) := HS(x) + eκ
+λ Γ⊤Γ
+3:
+if ∥∇Ψκ(x)∥2
+Kκ(x)−1 ≤τ 2 then
+4:
+return x
+5:
+end if
+6:
+Update x ←x −
+ ∇2Ψκ(x)
+−1 ∇Ψκ(x). {Newton step.}
+7: end while
+Algorithm 3 Projection test
+ProjectAndCheck(x):
+1: u ←−Γ⊤Γx, x ←x + u.
+2: Compute q ←PM
+i=1
+ v⊤
+i Ju/si(Jx)
+2 = ∥u∥2
+HS(x).
+3: if q > eτ 2 then
+4:
+return (false, x).
+5: end if
+6: return (true, x).
+The function Ψκ adds a penalty term eκ
+2 ∥Γx∥2
+2 to encourage its minimizer to get closer to satisfying
+the contraction equalities Γx = 0. We refer to eκ as the penalty weight.
+The algorithm starts with an initial penalty weight eκ0 = τ/(8n), and it increases it in phases by
+a factor of 1 + ϑ. In each phase, κ is fixed and the algorithm approximately minimizes Ψκ using
+Newton’s method, starting with the point output by the previous phase. Let x be the final iterate
+constructed by Newton’s method during the current phase. To get a point that exactly satisfies the
+contraction equalities Γx = 0, we let x := x −Γ⊤Γx which satisfies Γx = 0 since ΓΓ⊤= Ir. The
+algorithm accepts x when the projection displacement u = −Γ⊤Γx satisfies
+∥u∥2
+HS(x) ≤eτ 2,
+eτ =
+τ
+32(3 + λ).
+As we show in Lemma 20, this suffices to show that x is a certified center for P ∩S′.
+7.2
+Analysis of RecenterPhase
+Let fκ := cΨκ where c := 400/λ. The function fκ is self-concordant. The Newton update steps with
+respect to fκ are the same as those with respect to Ψκ. We let dκ(x) be the Newton decrement of
+fκ at x, i.e.
+dκ(x) :=
+q
+∇fκ(x)⊤(∇2fκ(x))−1 ∇fκ(x) =
+q
+c∇Ψκ(x)⊤(∇2Ψκ(x))−1 ∇Ψκ(x)
+The penalty derivatives are
+∇Ψκ(x) = J⊤∇Ψfl(Jx) + eκΓ⊤Γx,
+∇2Ψκ(x) = J⊤∇2Ψfl(Jx)J + eκΓ⊤Γ.
+30
+Let Kκ(x) := HS(x) + eκ
+λ Γ⊤Γ. By Lemma 9, we have
+λKκ(x) ⪯∇2Ψκ(x) ⪯(3 + λ)Kκ(x).
+(19)
+In particular, ∇2Ψκ(x) is positive definite and thus it is invertible. Since the domain is bounded
+and the base barrier tends to infinity at its relative boundary, Ψκ has a unique minimizer zκ in the
+interior for every finite real κ.
+We first show that the starting point of the algorithm has sufficiently small Newton decrement,
+and thus the algorithm starts in the region of quadratic convergence.
+Lemma 17 (Initial Newton decrement). We have dκ0(xin) ≤1/8.
+Proof. Since ∇2Ψκ0(xin) ⪰λHS, we have
+dκ0(xin) = √c∥∇Ψκ0(xin)∥∇2Ψκ0(xin)−1
+≤
+r c
+λ∥∇Ψκ0(xin)∥HS(xin)−1
+≤
+r c
+λ
+
+∥J⊤∇Ψfl(Jxin)∥HS(xin)−1 + eκ0∥Γ⊤Γxin∥HS(xin)−1
+
+.
+Since xin is a certified center for the barrier on P ∩S,
+∥J⊤∇Ψfl(Jxin)∥HS(xin)−1 ≤τ.
+Since Γ⊤Γ is an orthogonal projection and Jxin ∈[−1, 1]n, we have
+∥Γ⊤Γxin∥2 ≤∥xin∥2 = ∥Jxin∥2 ≤√n =: R.
+Since HS(xin) ⪰I/(4R2), we have
+eκ0∥Γ⊤Γxin∥HS(xin)−1 ≤2eκ0R2 = τ/4.
+Combining all inequalities, we obtain
+dκ0(xin) ≤
+r c
+λ
+
+τ + τ
+4
+
+= 25τ
+λ
+< 1
+8.
+The following lemma shows that, if each phase starts with a sufficiently small Newton decrement,
+then the phase terminates in a constant number of Newton steps. The lemma also records additional
+properties of the point returned by the phase that will be used later in the analysis.
+Lemma 18 (Newton steps during a phase). Consider a phase with parameter κ, and let zκ be
+the unique minimizer of Ψκ and thus fκ. Let x0 be the initial point at the start of the phase. If
+dκ(x0) ≤1/8, RecenterPhase(κ, x0) terminates in at most 4 iterations of Newton’s method and
+it returns a vector x with the following properties:
+1. Decrement guarantee: Let κ+ = κ + log(1 + ϑ) be the parameter of the next phase. We have
+dκ+(x) ≤1/8.
+31
+2. Slack guarantee: For every inserted or cube row, 1
+2si(Jzκ) ≤si(Jx) ≤3
+2si(Jzκ).
+3. Penalty guarantee: Let ∆Φ := Φ(S′, P) −Φ(S, P) and ε := τ 2/λ. We have eκ
+2 ∥Γx∥2
+2 ≤∆Φ + ε.
+Proof. Quadratic convergence. Let xk be the Newton method iterates in the current phase, including
+the initial solution x0. To simplify notation, let us define dk := dκ(xk). We can show by induction
+that, for all k ≥0, we have dk ≤1/8 and
+2dk ≤(2d0)2k ≤2−2k+1.
+(20)
+We have d0 ≤1/8 and thus the base case k = 0 follows. For the inductive step, suppose that
+dk ≤1/8 and 2dk ≤(2d0)2k. By [BV04, Section 9.6.4, Equation 9.55], we have
+dk+1 ≤
+
+dk
+1 −dk
+2
+≤2d2
+k.
+Since dk ≤1/8, we have 2d2
+k ≤dk/4 and thus dk+1 ≤1/8. Since 2dk ≤(2d0)2k, we have 2dk+1 ≤
+(2d0)2k+1, as needed. This completes the induction.
+Number of iterations. Next, we show that the algorithm terminates in at most 4 iterations. The
+algorithm terminates when ∥∇Ψκ(xk)∥Kκ(xk)−1 ≤τ. The Hessian comparisons in (19) imply
+r
+c
+3 + λ ∥∇Ψκ(x)∥Kκ(x)−1 ≤dκ(x) ≤
+r c
+λ ∥∇Ψκ(x)∥Kκ(x)−1.
+Thus it suffices to reach dk ≤τ
+p
+c/(3 + λ). By (20) and the fact that τ = 2−31 and √c = 640, we
+have
+d4 ≤2−33 < τ
+r
+c
+3 + λ,
+and thus the algorithm terminates in at most 4 iterations.
+Decrement guarantee. We have
+∇Ψκ+(x) = ∇Ψκ(x) + ϑeκΓ⊤Γx
+∇2Ψκ+(x) ⪰∇2Ψκ(x)
+∇2Ψκ+(x) ⪰eκΓ⊤Γ,
+because eκ+ = (1 + ϑ)eκ.
+The last inequality and ΓΓ⊤= Ir give ∥eκΓ⊤Γx∥(∇2Ψκ+(x))−1 ≤
+eκ/2∥Γx∥2 = µ.
+Together with the return condition and ϑµ ≤ϑ0 = 1/(64√c), these imply
+that
+dκ+(x) ≤dκ(x) + √cϑµ ≤
+r c
+λτ + 1
+64 < 1
+32 < 1
+8.
+Slack guarantee. Using the definition of the slacks and HS(zκ) = P
+i
+J⊤viv⊤
+i J
+si(Jzκ)2 , we obtain
+|si(Jx) −si(Jzκ)|
+si(Jzκ)
+=
+v⊤
+i J(x −zκ)
+
+si(Jzκ)
+≤∥x −zκ∥HS(zκ)
+32
+Since ∇2fκ(zκ) ⪰cλHS(zκ) = 400HS(zκ), we have
+∥x −zκ∥HS(zκ) ≤1
+20∥x −zκ∥∇2fκ(zκ).
+Since dκ(x) ≤1/64, by [NT08, Equation 2.6c] we have
+r := ∥x −zκ∥∇2fκ(x) ≤
+dκ(x)
+1 −dκ(x) ≤1
+63.
+Additionally,
+(1 −r)2∇2fκ(x) ⪯∇2fκ(zκ) ⪯
+1
+(1 −r)2 ∇2fκ(x),
+and thus
+∥x −zκ∥∇2fκ(zκ) ≤
+r
+1 −r ≤1
+62.
+Combining all the inequalities, we obtain
+|si(Jx) −si(Jzκ)|
+si(Jzκ)
+≤1
+20 · 1
+62 =
+1
+1240 < 1
+2.
+Penalty guarantee. We have
+eκ
+2 ∥Γx∥2
+2 = Ψκ(x) −Ψfl(Jx) ≤Ψκ(x) −Φ(S, P).
+Next, we show that Ψκ(x) ≤Ψκ(zκ) + ε. Let ρ(s) = −ln(1 −s) −s. Since dκ(x) < 1, by [NT08,
+Equation 2.6b], we have
+fκ(x) −fκ(zκ) ≤ρ(dκ(x)).
+Since ρ(s) ≤s2 for s ≤1/2, we obtain
+fκ(x) −fκ(zκ) ≤dκ(x)2
+and thus
+Ψκ(x) −Ψκ(zκ) ≤dκ(x)2
+c
+≤τ 2
+λ = ε.
+(21)
+Plugging into the previous inequality, we obtain
+eκ
+2 ∥Γx∥2
+2 ≤Ψκ(zκ) −Φ(S, P) + ε.
+Since the exact center for the barrier on P ∩S′ has zero penalty and is a candidate for zκ, we have
+Ψκ(zκ) ≤Φ(S′, P), and thus
+eκ
+2 ∥Γx∥2
+2 ≤Φ(S′, P) −Φ(S, P) + ε = ∆Φ + ε.
+33
+7.3
+Analysis of ProjectAndCheck
+By the above lemmas, the Newton decrement is at most 1/8 at the start of each phase and thus
+each phase terminates in at most 4 iterations. Next, we show that, when the algorithm terminates,
+the returned point is a certified center. Additionally, we show that the algorithm terminates once
+the parameter becomes sufficiently large.
+We first show the following lemma that will be used to show that the slacks remain positive after
+projecting x to x on line 1 of ProjectAndCheck. As before, we let W = n + λM.
+Lemma 19 (Slack lower bounds). Consider a phase with parameter κ. Let zκ be the unique minimizer
+of Ψκ, and let x be the vector returned by RecenterPhase in that phase. For every inserted or
+cube row, we have si(Jzκ) ≥λρi
+W and si(Jx) ≥λρi
+2W ≥
+λδ
+2W . Additionally, HS(x) ⪯4MW 2
+λ2δ2 IN.
+Proof. Let ℓi := ℓi(Jzκ) be the i-th leverage score evaluated at Jzκ in the full original space. We
+have P
+i ℓi = n. Since zκ is the minimizer of Ψκ, we have
+0 = ∇Ψκ(zκ) =
+X
+i
+(ℓi + λ) J⊤vi
+si(Jzκ) + eκΓ⊤Γzκ.
+By taking the inner product with zκ and using that P
+i ℓi = n and there are M inserted or cube
+rows, we obtain
+0 =
+X
+i
+(ℓi + λ) v⊤
+i Jzκ
+si(Jzκ) + eκ ∥Γzκ∥2
+2
+=
+X
+i
+(ℓi + λ)ρi −si(Jzκ)
+si(Jzκ)
++ eκ ∥Γzκ∥2
+2
+=
+X
+i
+(ℓi + λ)
+ρi
+si(Jzκ) −
+X
+i
+(ℓi + λ) + eκ ∥Γzκ∥2
+2
+=
+X
+i
+(ℓi + λ)
+ρi
+si(Jzκ) −(n + λM) + eκ ∥Γzκ∥2
+2
+=
+X
+i
+(ℓi + λ)
+ρi
+si(Jzκ) −W + eκ ∥Γzκ∥2
+2 .
+Thus
+X
+i
+(ℓi + λ)
+ρi
+si(Jzκ) ≤W.
+Since each term in the sum is positive, it follows that, for every i,
+(ℓi + λ)
+ρi
+si(Jzκ) ≤W
+and thus
+si(Jzκ) ≥(ℓi + λ)ρi
+W
+≥λρi
+W .
+The slack guarantee in Lemma 18 gives
+si(Jx) ≥1
+2si(Jzκ) ≥1
+2
+λρi
+W ≥1
+2
+λδ
+W .
+34
+As noted above, Lemmas 17 and 18 guarantee that the Newton decrement is at most 1/8 at the
+beginning of each phase.
+Since J is an isometry and ∥vi∥2 ≤1, we have
+HS(x) =
+X
+i
+(J⊤vi)(J⊤vi)⊤
+si(Jx)2
+⪯4MW 2
+λ2δ2 IN.
+Let ε = τ 2/λ as in Lemma 18, and let
+eτ :=
+τ
+32(3 + λ),
+κ∗:= max
+
+κ0, log
+8M∗W 2
+∗(B∗+ ε)
+λ2δ2eτ 2
+
+,
+where M∗, W∗, B∗are the values defined in (15). Note that we have κ∗−κ0 = O(log(n+2)). Indeed,
+eκ0 = τ/(8n) and the expression inside the logarithm defining κ∗is at most polynomial in n.
+Recall that Algorithm 1 constructs a matrix J′ with orthonormal columns that span ker Γ. Thus
+the matrix Jnew := JJ′ has orthonormal columns that span S′. For any point y in the old-coordinate
+domain, let
+G(y) := J′⊤J⊤∇Ψfl(Jy),
+H′(y) = J′⊤HS(y)J′.
+At y = x these are the gradient and normal matrix in the new section P ∩S′. They are used only in
+the analysis of the projection test; ProjectAndCheck does not evaluate them.
+Lemma 20 (Projection certification and termination). Consider a phase with parameter κ. Let
+x be the vector returned by RecenterPhase, u = −Γ⊤Γx, and x = x + u. If ∥u∥2
+HS(x) ≤eτ 2,
+ProjectAndCheck returns (true, x) at line 6 and x satisfies Γx = 0, si(Jx) > 0 for every inserted
+or cube row i, and ∥G(x)∥H′(x)−1 < τ. Furthermore, if κ ≥κ∗then ∥u∥2
+HS(x) ≤eτ 2.
+Proof. Let us now show that the guarantee ∥u∥2
+HS(x) ≤eτ 2 implies that x satisfies the desired
+conditions. Since ΓΓ⊤= Ir, we have Γx = 0 and ∥u∥2 = ∥Γx∥2. The entire segment xt = x + tu,
+0 ≤t ≤1, is strictly feasible (i.e., the slacks are strictly positive). Indeed, we have
+|v⊤
+i Ju|
+si(Jx) ≤∥u∥HS(x) ≤eτ < 1,
+and thus we have
+(1 −teτ)si(Jx) ≤si(Jxt) ≤(1 + teτ)si(Jx),
+(1 + teτ)−2HS(x) ⪯HS(xt) ⪯(1 −teτ)−2HS(x).
+(22)
+Since ΓJ′ = 0, we have G(x) = J′⊤∇Ψκ(x) and J′⊤Kκ(x)J′ = H′(x). The variational formula for
+an inverse quadratic form therefore yields
+∥G(x)∥2
+H′(x)−1 = max
+v∈ker Γ{2∇Ψκ(x)⊤v −v⊤Kκ(x)v}
+≤max
+v∈RN{2∇Ψκ(x)⊤v −v⊤Kκ(x)v}
+= ∥∇Ψκ(x)∥2
+Kκ(x)−1 ≤τ 2,
+35
+where the last inequality follows from the terminating condition on line 3 of RecenterPhase.
+To bound ∥G(x)∥H′(x)−1, we bound the change in G along the projection segment. Let BS(y) =
+J⊤∇2Ψfl(Jy)J. The fundamental theorem of calculus gives
+G(x) −G(x) =
+Z 1
+0
+J′⊤BS(xt)u dt
+and thus
+∥G(x)∥H′(x)−1 ≤∥G(x)∥H′(x)−1 +
+Z 1
+0
+∥J′⊤BS(xt)u∥H′(x)−1 dt.
+By Lemma 9 and (22),
+0 ⪯BS(xt) ⪯
+3 + λ
+(1 −eτ)2 HS(x).
+Thus
+0 ⪯HS(x)−1/2BS(xt)HS(x)−1/2 ⪯
+3 + λ
+(1 −eτ)2 I
+and therefore
+∥BS(xt)u∥HS(x)−1 = ∥HS(x)−1/2BS(xt)u∥2
+≤∥HS(x)−1/2BS(xt)HS(x)−1/2∥2∥HS(x)1/2u∥2
+≤
+3 + λ
+(1 −eτ)2 ∥u∥HS(x) ≤
+3 + λ
+(1 −eτ)2 eτ.
+For any vector q, since H′(x) = J′⊤HS(x)J′, we have
+∥J′⊤q∥H′(x)−1 = sup
+v̸=0
+q⊤J′v
+
+∥v∥H′(x)
+= sup
+v̸=0
+q⊤J′v
+
+∥J′v∥HS(x)
+≤sup
+w̸=0
+q⊤w
+
+∥w∥HS(x)
+= ∥q∥HS(x)−1.
+Thus
+∥J′⊤BS(xt)u∥H′(x)−1 ≤∥BS(xt)u∥HS(x)−1 ≤
+3 + λ
+(1 −eτ)2 eτ,
+and therefore
+∥G(x)∥H′(x)−1 ≤τ +
+3 + λ
+(1 −eτ)2 eτ.
+The Hessian comparison in (22) gives H′(x) ⪰(1 + eτ)−2H′(x), and thus
+∥G(x)∥H′(x)−1 ≤(1 + eτ)∥G(x)∥H′(x)−1 ≤(1 + eτ)
+
+τ +
+3 + λ
+(1 −eτ)2 eτ
+
+< 65
+288τ < τ,
+where we used that τ = τ
+8 and eτ =
+τ
+32(3+λ) < 1
+4.
+Finally, we verify that κ ≥κ∗implies that ∥u∥HS(x) ≤eτ. Using Lemma 19, the fact that
+∥u∥2 = ∥Γx∥2, and the penalty guarantee in Lemma 18, we obtain
+∥u∥2
+HS(x) ≤4MW 2
+λ2δ2
+∥u∥2
+2 = 4MW 2
+λ2δ2 ∥Γx∥2
+2 ≤8MW 2(∆Φ + ε)
+λ2δ2eκ
+.
+Suppose that κ ≥κ∗. The upper bound M ≤M∗given by Lemma 13, the upper bound ∆Φ ≤B∗
+shown in (15), and the definition of κ∗imply that the last expression above is at most eτ 2. Thus we
+have ∥u∥2
+HS(x) ≤eτ 2.
+36
+7.4
+Charging all phases to the potential
+In this section, we upper bound the number of phases, i.e., the number of times line 5 in Recenter
+is executed. Lemma 20 bounds the range of the penalty parameter κ, but the relative increments at
+line 10 can be small when µκ is large. We therefore count parameter increases in two ways. Increases
+with µκ ≥1 consume a fixed amount of the potential; the remaining increases advance κ by a fixed
+amount. For a fixed body and contraction, define
+F(κ) = Ψκ(zκ),
+E(κ) = eκ∥Γzκ∥2
+2.
+The exact centers zκ are as in Lemma 18. The functions F and E are used only in the analysis.
+As before, we let Φ denote the potential defined in (13), ∆Φ := Φ(S′, P)−Φ(S, P), and ε := τ 2/λ.
+Lemma 21 (Energy along the exact penalty path). For finite κ, the functions F and E satisfy
+Φ(S, P) ≤F(κ) ≤Φ(S′, P),
+dF
+dκ = E(κ)
+2
+,
+E′(κ) ≥−E(κ).
+In particular F is nondecreasing, and for every ϑ ≥0 its increase satisfies
+F(κ + log(1 + ϑ)) −F(κ) ≥E(κ)
+2
+·
+ϑ
+1 + ϑ.
+(23)
+Additionally, let x be the point returned by RecenterPhase and µκ = eκ/2∥Γx∥2. We have
+|µκ −
+p
+E(κ)| ≤
+√
+2ε.
+Proof. The exact penalty minima lie between the two section minima. The penalty is non-negative,
+so F(κ) ≥Φ(S, P). The exact center of the new section is a candidate with zero penalty, so
+F(κ) ≤Φ(S′, P). Hence
+Φ(S, P) ≤F(κ) ≤Φ(S′, P)
+for every finite κ.
+(24)
+All these exact centers and values appear only in the analysis.
+Differentiating the exact path. The first-order optimality condition for zκ gives
+J⊤∇Ψfl(Jzκ) + eκΓ⊤Γzκ = 0.
+Let Jκ = ∇2Ψκ(zκ). Differentiating the above equation with respect to κ gives:
+
+J⊤∇2Ψfl(Jzκ)J + eκΓ⊤Γ
+
+|
+{z
+}
+Jκ
+z′
+κ(κ) = −eκΓ⊤Γzκ
+z′
+κ(κ) = −eκJ−1
+κ Γ⊤Γzκ
+We have
+dF
+dκ =
+
+J⊤∇Ψfl(Jzκ) + eκΓ⊤Γzκ
+⊤
+|
+{z
+}
+0
+z′
+κ(κ) + eκ
+2 ∥Γzκ∥2
+2
+= E(κ)/2 ≥0
+37
+Thus F is nondecreasing. Differentiating E(κ) gives
+dE
+dκ = E(κ) + 2eκ(Γzκ)⊤Γz′
+κ(κ)
+= E(κ) −2e2κ(Γzκ)⊤ΓJ−1
+κ Γ⊤Γzκ
+Because Jκ ⪰eκΓ⊤Γ and Jκ ≻0, we have I ⪰eκJ−1/2
+κ
+Γ⊤ΓJ−1/2
+κ
+. Thus, I ⪰eκΓJ−1
+κ Γ⊤. Substitut-
+ing this inequality into the expression for dE
+dκ , we obtain
+dE
+dκ ≥−E(κ)
+Energy yields an increase in the exact minimum. The inequality dE
+dκ ≥−E(κ) means
+d
+dκ(eκE(κ)) =
+eκ   dE
+dκ + E(κ)
+
+≥0 so eκE(κ) is nondecreasing.
+Therefore, for s ≥0, E(κ + s) ≥e−sE(κ).
+Integrating the identity for dF
+dκ over one parameter increase gives
+F(κ + log(1 + ϑ)) −F(κ) = 1
+2
+Z log(1+ϑ)
+0
+E(κ + s) ds
+≥E(κ)
+2
+Z log(1+ϑ)
+0
+e−s ds.
+Evaluating the last integral proves (23).
+The computed energy approximates the exact energy. Line 10 uses µκ = eκ/2∥Γx∥2 at the point
+returned by RecenterPhase. Its return condition supplies the gap estimate of Lemma 18. The
+base barrier ΨS is convex.
+ΨS(x) −ΨS(zκ) ≥∇ΨS(zκ)⊤(x −zκ)
+We also have
+∥Γx∥2
+2 −∥Γzκ∥2
+2 = 2 (Γzκ)⊤Γ(x −zκ) + ∥Γ(x −zκ)∥2
+2
+Combining the above two equations yields
+Ψκ(x) −Ψκ(zκ) ≥
+
+∇ΨS(zκ) + eκΓ⊤Γzκ
+⊤
+|
+{z
+}
+0
+(x −zκ) + eκ
+2 ∥Γ(x −zκ)∥2
+2
+= eκ
+2 ∥Γ(x −zκ)∥2
+2
+Combining this inequality with the outgoing gap (21), and then using the reverse triangle inequality,
+proves
+eκ
+2 ∥Γ(x −zκ)∥2
+2 ≤ε,
+|µκ −
+p
+E(κ)| ≤eκ/2∥Γ(x −zκ)∥2 ≤
+√
+2ε.
+(25)
+Lemma 22 (Penalty energy pays for the warm paths). Recenter executes O(log(n + 2) + ∆Φ)
+phases for one contraction and O(n log(n + 2)) phases over all contractions. The total number of
+Newton steps has the same respective bounds. Here a phase is one call to RecenterPhase at line 5.
+38
+Proof. The procedure initializes κ at line 3, and each execution of the outer loop makes one call
+to RecenterPhase and one call to ProjectAndCheck. Every failed projection is followed
+by exactly one parameter update at line 11, while a successful projection exits at line 8. Thus
+the number of stages is one plus the number of executed updates. We bound these updates using
+Lemma 21.
+Counting increases with µκ ≥1. Since ε < 1/8, we have
+√
+2ε < 1/2. For µκ ≥1, (25) implies
+p
+E(κ) ≥µκ −1/2 ≥µκ/2, so E(κ) ≥µ2
+κ/4. Line 10 chooses ϑ = ϑ0/µκ ≤ϑ0 < 1. Equation (23)
+consequently gives
+F(κ+) −F(κ) ≥
+E(κ)ϑ0/µκ
+2(1 + ϑ0/µκ) ≥ϑ0µκ
+16
+≥ϑ0
+16.
+The parameter intervals for successive increases are disjoint and F is nondecreasing. The sum of
+their increases is at most Φ(S′, P) −Φ(S, P) = ∆Φ by (24). Thus there are at most 16∆Φ/ϑ0
+parameter increases of this type, even when other increases occur between them.
+Counting increases with µκ < 1. At every remaining execution of line 10, log(1+ϑ) = log(1+ϑ0) ≥
+ϑ0/2, so line 11 advances the parameter by κ+ −κ ≥ϑ0/2.
+By Lemma 20, the call at line 6 succeeds at the first outgoing stage with κ ≥κ∗. The main loop
+then exits before another parameter update. Any increase crossing that threshold starts below it and
+has relative size at most log(1 + ϑ0) ≤ϑ0. Thus every parameter value reached by the pseudocode
+is at most κ∗+ ϑ0, and the parameter advance from κ0 in every finite execution prefix is at most
+ϑ0 + κ∗−κ0. Since all advances are positive, the number of increases with µκ < 1 is at most
+2
+ϑ0
+(ϑ0 + κ∗−κ0) = O(log(n + 2)).
+This argument also counts the last increase if it crosses the threshold.
+Adding the one initialization stage proves the explicit bound
+1 + 16∆Φ
+ϑ0
++ 2
+ϑ0
+(ϑ0 + κ∗−κ0) = O(∆Φ + log(n + 2)).
+The argument bounds every finite execution prefix. Each helper call terminates, so these uniform
+bounds exclude an infinite outer loop: Recenter eventually reaches its return at line 14. Acceptance
+at an earlier outgoing point only reduces this count.
+Summing over all contractions. There are at most n−1 contraction events, because each removes
+at least one dimension. The cutting plane body may differ between events, but each event’s potential
+increase is non-negative and the common budget (15) gives P
+j ∆Φj ≤B∗= O(n log(n + 2)).
+Summing the per-contraction bound therefore gives
+O
+
+(n −1) log(n + 2) +
+X
+j
+∆Φj
+
+= O(n log(n + 2))
+executed phases. Since each phase needs at most four Newton steps, by Lemma 18, the same bounds
+hold for the number of executions of line 6 in all calls to RecenterPhase.
+7.5
+Analysis of the arithmetic operations
+In this section, we analyze the number of arithmetic operations performed by the algorithm.
+39
+Lemma 23 (Algorithm implementation). Each call made by Recenter to RecenterPhase costs
+eO((M + n)ω) arithmetic operations. The same bound holds for a Newton step or a wide/thin test.
+A call to ProjectAndCheck costs O(Mn). All these calculations use stored data and make no
+value-oracle calls.
+Proof. At an interior point Jx, we compute Afl, Hfl, Πfl, and the leverage scores as in Section 5, then
+restrict the barrier derivatives to the current basis. The penalty adds eκΓ⊤Γx to the gradient, eκΓ⊤Γ
+to the Hessian, and (eκ/λ)Γ⊤Γ to Kκ(x). Thus computing ∇Ψκ(x) and ∇2Ψκ(x) requires only a
+constant number of matrix products and linear system solves of order at most M + n. Padding
+rectangular products to this order costs eO((M + n)ω); row scaling and entrywise squaring cost
+O((M + n)2).
+We note that each τ-approximate centering test (line 3) and each Newton step (line 6) in
+Algorithm 2 can be implemented using a linear system solve. For the former, we solve the system
+Kκ(x)w = ∇Ψκ(x) and check whether ⟨w, ∇Ψκ(x)⟩≤τ 2. For the latter, we solve the system
+∇2Ψκ(x)w = ∇Ψκ(x) and update x ←x −w. By Lemma 18, a phase uses at most four Newton
+steps and five τ-approximate centering tests.
+A single run of ProjectAndCheck computes u using the stored contraction projector Γ⊤Γ in
+O(n2) operations. It then computes q from the cached projected rows and current slacks in O(Mn)
+operations. Since M ≥2n, these costs total O(Mn).
+Lemma 24 (Basis and row transfer after a contraction). Preparing the new block basis and contraction
+projector costs O(n2) per contraction; transferring the center and cutting plane projected rows costs
+O(Mn). The total over all contractions is eO(n3).
+Proof. For old blocks C and new blocks D, define
+J′
+C,D =
+(p
+|C|/|D|,
+C ⊆D,
+0,
+otherwise.
+Its columns have disjoint supports and unit norm, and JJ′ = (ξD)D. Each old block belongs to one
+new block, so J′ has only N nonzero entries. Thus forming Jnew = JJ′ costs O(nN), while applying
+J′⊤to the center and the M cached projected rows costs O((M + 1)N). The original rows and
+offsets stay fixed. The contraction calculations use
+Γ⊤Γ = IN −J′J′⊤,
+∥Γx∥2 = ∥(IN −J′J′⊤)x∥2,
+so constructing the projector in O(N2) operations suffices. Since N ≤n, there are at most n −1
+contractions, and M ≤M∗= O(n log(n + 2)), the total cost is O(n3 + M∗n2) = eO(n3).
+By Lemma 22, there are T = O(n log(n + 2)) phases over all contractions. Each phase makes
+one call to RecenterPhase and ProjectAndCheck, and there are no initial projection tests.
+Using M ≤M∗= O(n log(n + 2)), the two preceding lemmas give the total recentering cost
+eO
+ T(M∗+ n)ω + TM∗n + n3
+= eO(nω+1)
+for every admissible ω ∈[2, 3].
+40
+8
+The complete algorithm and termination
+We now put everything together and give the complete algorithm. Initialize an empty implication
+graph. Initialize the minimum value m, the witness set Xout, the sliding parameter t (Section 4.1).
+Initialize caches for calibration-set values, indexed by original elements (Section 4.1 and Lemma 2).
+Initialize P = [−1, 1]n; its exact initial center is zero. Calibrate the initial empty DAG (enforce (3))
+and update m, Xout, and t as necessary before the first query to the separation oracle (Section 4.2).
+Thereafter execute the following procedures with the current quotient DAG and constraint rows
+defining the cutting plane body.
+1. After an SCC contraction, reaggregate every compressed stored vector returned by the separa-
+tion oracle and prepare its corresponding isometric vector. Keep the constraint rows and offsets
+unchanged, and retain the incoming old basis and center for the recentering algorithm (Section
+7.1). A zero greedy vector certifies that the witness is optimal, and the algorithm terminates.
+Update the center using the algorithm in Section 7. After constructing the new center, set the
+basis to Jnew and represent the center in its new coordinates (Section 7). Recalibrate using (3).
+2. If the current DAG has only one block, terminate since the witness is optimal. Otherwise, call
+the separation oracle (Section 4.2) at the compressed weights of the center and receive a vector.
+If the returned vector is zero, terminate since the witness is optimal. Otherwise, keep the
+vector as a potential new row with its historical greedy order, partition, DAG, and timestamp.
+3. Wide step: Consider the vector in step 2. Lift its current unit isometric direction to a unit
+normal b in the current original-space subspace. Compute υ =
+p
+b⊤Hfl(z)−1b/γ, where z is
+the center. If υ ≥δ, insert the vector above as a new row with offset ρ = υ + b⊤z, restore the
+center with exact Newton steps, and return to step 2.
+4. Thin event: If υ < δ, form the almost canceling convex combination of inserted rows of
+Lemma 15 and convert it to a combinatorial certificate using Lemma 16. The vector from step
+2 is not inserted into the constraint set.
+5. If the certificate’s ∆≥β, terminate since the witness is optimal. Otherwise choose a target
+from Lemma 6, extract one arc by Lemma 7, and insert it. If this creates an SCC, return
+immediately to step 1 before any DAG calibration. Otherwise recalibrate, keep the certificate
+unchanged, and repeat this step.
+Proposition 25 (Correctness and finiteness). This algorithm terminates and its returned witness
+minimizes h.
+Proof. Initialization satisfies (1). Sliding parameter updates increase t without exceeding t∗, and
+preserve the invariant (1). Each new arc excludes only current closed sets with strictly positive Ht,
+by Lemma 7, and stays valid for future parameters. SCC contraction retains all invariant sets as
+unions of the new blocks. Historical cutting planes remain valid by Lemma 4.
+We can certify that Ht is non-negative on closed sets for a zero greedy vector, a certificate with
+∆≥β, or the final one-block DAG. The number of wide steps is bounded. Each nonterminal thin
+event runs in finite time and leads to a contraction, by Lemma 8. At termination every closed set
+has original value at least m; the original endpoints also have value at least m. By (1), an original
+minimizer is among those sets. The stored witness attains m, proving its optimality.
+41
+Proof of the query part of Theorem 1. By Theorem 14 there are q = O(n log(n+2)) separation oracle
+calls. Each greedy vector is fully evaluated once, using at most n −1 proper prefix values. Sliding
+that chain reuses its cached original values. All later projections, geometric computations, Newton’s
+steps, and coefficient inversion use no evaluations. There are O(n2) arc extractions, each of which
+costs O(log(n + 2)) evaluations by Lemma 7. All calibrations cost O(n2) evaluations by Lemma 2.
+Endpoints cost two. Thus the total number of evaluation calls is O(nq)+O(n2 log(n+2))+O(n2)+2 =
+O(n2 log(n + 2)).
+9
+Complete deterministic time bound
+Lemma 26. Let q be the total number of stored oracle vectors (greedy and graph). There is a data
+structure with O(n2) amortized time per oracle query and O(r + n log(n + 2)) amortized time per arc
+extraction.
+Proof. To get an arc, first we scan the blocks to find z with θcz > G and compute βAz, which
+takes O(n) time. The main issue with the naive approach is the time it takes to find a term in the
+certificate with large gap. We describe a data structure to quickly identify the target with large gap
+so that we can extract a new arc. When an original row ai is inserted with blocks C at that time,
+construct the vector xi ∈Rn with xi(u) = ai(C)/|C| for u ∈C. We maintain
+Si,z =
+X
+u∈Anc(z)
+xi(u),
+where Anc(z) is the original ancestor set: all original elements u that can reach z in the graph of the
+original ground set, including z and its SCC. Initialize all target sums when a row is installed in O(n2)
+work. Every newly acquired original reachability pair (u, z) adds xi(u) to Si,z for each installed row.
+There are at most n2 such pair events, so all initializations and updates cost O(qn2) arithmetic and
+O(qn) space. Neither SCC changes nor a new certificate reset this cache. Original elements in one SCC
+have the same ancestor set. For lift(Az) = U \ Anc(z), the sum is xi(lift(Az)) = xi(U) −Si,z = −Si,z,
+since every xi(U) = 0. Thus a greedy gap equals αi[cz −(t −ti) + Si,z] and a graph gap equals αiSi,z.
+Selecting the largest gap for the chosen target z takes O(r) time. For a selected greedy row, restrict
+its old order to Az, build coordinate and baseline prefix sums, and assign each current positive
+baseline to one old block that is part of its current block, in O(n) work. Every queried prefix is the
+intersection of two old closed sets so it is closed. Each binary-search value therefore needs only O(n)
+to form its explicit original set, plus one evaluation.
+Time for the geometric portion. The potential argument bounds the number of separation
+oracle calls by O(n log(n + 2)). Evaluating their greedy chains and all arc extraction and calibration
+cost O(n2 log(n + 2)) original EO.
+Lemma 22 bounds all contraction paths by O(n log(n + 2)) stages, each with a constant number
+of exact dense Newton corrections. Insertions of new constraint rows require another O(n log(n + 2))
+corrections. There are at most n thin events, each requiring eO(nω) time. Hence all matrix work
+costs
+eO([n log(n + 2)](n log(n + 2))ω) = eO(nω+1).
+Time for the combinatorial portion. Let q denote the total number of stored vectors
+returned by the separation oracle. Theorem 14 gives q = O(n log(n + 2)) overall. Greedy generation,
+42
+graph-consistency scans, and original set lifting cost O(n2) per fresh oracle call, or O(n3 log(n + 2))
+in total. At each of at most n −1 contractions, re-aggregate every stored row in O(nq) arithmetic
+operations and normalize its current projection. This costs O(n2q) = O(n3 log(n + 2)) overall.
+Current parameter credits t −ti are updated from timestamps attached to all stored vectors. The
+total time for maintaining reachability among original items, SCCs and quotient graphs is O(n3).
+The total time for calibration throughout the algorithm is O(n3) by Lemma 2.
+A complete arc extraction costs O(r + n log(n + 2)) arithmetic operations. At most n2 arc
+extractions, together with the preceding cache updates, cost
+O(qn2 + n3 log(n + 2)) = O(n3 log(n + 2)).
+(26)
+The complete deterministic time is therefore O(n2 log(n + 2) EO) + eO(nω+1).
+10
+Improving arithmetic runtime using randomized leverage-score
+maintenance
+The implementation above recomputes a projection matrix and a barrier Hessian after every
+contraction. We now give a randomized implementation that avoids these computations. It maintains
+full-space leverage scores and uses approximate linear solves for local corrections. All representations
+of inserted rows and offsets, and the certificate requirements remain the same as before. The barrier
+used in the potential argument is still the single function Ψfl of (11).
+Theorem 27 (Randomized arithmetic bound). There is a randomized implementation of the
+algorithm that, with high probability, returns an exact minimizer of h, makes O(n2 log(n + 2))
+original value-oracle calls, and uses eO(n3) arithmetic operations. Its total time is therefore
+O(n2 log(n + 2) EO) + eO(n3).
+The probability refers to the internal maintenance data structures; on their simultaneous success
+event, the output is an exact minimizer. It replaces the dense geometric implementation, including
+the certificate construction, by the procedures below.
+10.1
+Maintenance primitives and the required accuracy
+Let V be the matrix with rows v⊤
+i , let D(x) = Diag(si(x)−2), and write
+A = Afl(x) = D(x)1/2V,
+H = A⊤A = Hfl(x),
+Z = AJ,
+HS = Z⊤Z.
+All leverage scores in this section are those of A in the original n-dimensional space and they sum
+up to n.
+We state the two maintenance data structures from previous work. In the two statements below,
+R is an inserted row matrix with dds columns and at most mds row slots. Write r⊤
+i for row i and, for
+its current weights w, let
+G = R⊤Diag(w)R,
+ℓR,i(w) = wir⊤
+i G−1ri.
+These generic dimensions are distinct from the original ground-set dimension n and the current
+section dimension N.
+43
+Lemma 28 (Leverage-score maintenance interface, [JLSW20]). Suppose the active weights are
+positive, R has full column rank, and the active row count is O(dds). Let cls > 0 be a fixed constant,
+δfail be the failure probability, and qmax be an upper bound on the number of operations. Theorem 5.1
+of [JLSW20] gives a randomized data structure with the following operations:
+1. Initialization costs O(dω+o(1)
+ds
+).
+2. A weight update on a fixed row set is permitted when
+∥log wnew −log wold∥2 ≤0.01.
+(27)
+A row r⊤
+new with weight wnew may instead be inserted when
+wnewrnewr⊤
+new ⪯0.01Gold.
+(28)
+Each permitted update costs amortized O(d2
+ds log(qmax/δfail)).
+3. A query costs O(dds log(qmax/δfail)) and returns a score vector bℓR with additive error
+∥bℓR −ℓR(w)∥2 ≤Ccls log−cls(dds + 2),
+(29)
+where Ccls depends only on the fixed accuracy exponent.
+Remark 29. Theorem 5.1 of [JLSW20] only bounds the accumulated variance of each outer phase
+by O
+ n−0.1
+. Doob’s inequality shows that their data structure succeeds on all steps of a single
+outer phase with constant probability. One can boost the success probability to 1 −1/n2 by having
+O(log n) copies with fresh randomness for every outer phase. In each iteration, we return the
+coordinate-wise median of the leverage score vectors returned by the O(log n) copies. The copies are
+coupled since the adaptive update depends on the joint output of the copies in prior iterations so
+the probability amplification requires a bit of care. We sketch the argument next. Suppose there are
+T iterations in one outer phase. For copy i, its estimate bℓi,t at time t of the true leverage scores
+ℓt has the decomposition bℓi,t = ℓt + Mi,t + bi,t where Mi,t is the accumulated mean-zero error of
+the randomized updates and bi,t is the accumulated biases and errors of the deterministic inner
+and middle updates. Let B be an upper bound on supi,t ∥bi,t∥2. Suppose that in iteration t, the
+variance of the error is bounded by the predictable conditional bound vt and P
+t vt ≤V , where V is
+deterministic. For copy i, let Mi,t be the accumulated mean-zero error of copy i up to iteration t. Let
+τi = inf{t : ∥Mi,t∥2
+2 ≥100V } be the stopping time when the error ∥Mi,t∥2 first exceeds 10
+√
+V . Define
+the non-negative supermartingale Yi,t = ∥Mi,t∧τi∥2
+2 + V −Pt
+s=1 vs. Let Ft contain the history of all
+copies up to time t. Note that conditioned on their joint past, the increments to Mi,t are independent
+across copies. We have E[Yi,t+1|Ft] ≤Yi,t and E[Q
+i Yi,t+1|Ft] ≤Q
+i Yi,t. For any set S of copies, the
+probability that they all stop before T is bounded by Pr[Q
+i∈S Yi,T ≥(100V )|S|] ≤
+Q
+i∈S Yi,0
+(100V )|S| =
+1
+100|S| .
+If we have k = Ω(log(qmax/δfail)) copies then by union bounding over all subsets of k/10 copies, we
+can show that the probability that at least k/10 of the copies fail is bounded by δfail/qmax. If 9k/10
+copies have accumulated mean-zero error at most 10
+√
+V , each coordinate-wise median is closer to
+the truth than 4k/10 good copies. Thus, the ℓ2 error of the coordinate-wise median is at most
+p
+9/4(10
+√
+V + B). Boosting the success probability is necessary for us because each outer phase
+only lasts T = O(nω−2) updates and we need to union bound over eO(qmaxn2−ω) outer phases. This
+introduces an extra log(qmax/δfail) factor to the time compared with the bound in [JLSW20].
+44
+Lemma 30 (Inverse-maintenance interface, [LS15]). Consider Tds updates of positive definite normal
+matrices Gt = R⊤Diag(w(t))R. Unrevealed rows have weight zero and are supplied when their weight
+first becomes positive. Assume a fixed βds = poly(mds) satisfies
+β−1
+ds G0 ⪯Gt ⪯βdsG0
+for every update t.
+(30)
+Each update must be one of the following:
+1. On an unchanged positive support, taking logarithms only on that support and writing u(t) =
+log w(t) −log w(t−1),
+ X
+i
+ℓR,i(w(t))(u(t)
+i )2
+!1/2
+≤0.1,
+∥u(t)∥∞≤0.1.
+(31)
+2. At most one weight changes arbitrarily, including a zero-to-positive change revealing a new row.
+The single-coordinate version of Definition 18 and Theorem 19 of [LS15] maintains solvers with high
+probability in total time
+eO
+ dω
+ds + Tds(nnz(R) + d2
+ds)
+
+.
+(32)
+For a right-hand side bds and 0 < η ≤1/2, a solve returns bz satisfying
+∥bz −G−1
+t bds∥Gt ≤η∥G−1
+t bds∥Gt
+(33)
+in eO((nnz(R)+d2
+ds) log(1/η)) time. Lemma 16 and Theorem 17 of [LS15] provide the protected solver
+used for adaptive queries.
+The stronger Euclidean update condition ∥u(t)∥2 ≤0.01 implies both conditions in (31), because
+every leverage score lies in [0, 1] and ∥u(t)∥∞≤∥u(t)∥2. Thus the same small slack-weight updates
+can drive both interfaces.
+The number of rows of A is M ≤M∗= eO(n), rather than O(n). To apply the stated leverage-score
+result, fix an integer d0 ≥M∗with d0 = eO(n) and pad A to
+A
+0
+0
+Id0−n
+
+.
+This is the scaled matrix: the data structure stores the row matrix Diag(V, Id0−n) and the diagonal
+weights Diag(D, Id0−n). It has d0 columns and O(d0) rows, and the original rows have exactly their
+original leverage scores. The additional diagonal weights are fixed at one. Padding introduces only
+logarithmic factors into the update cost. Its initialization costs dω+o(1)
+0
+, which is within eO(n3) using
+a fixed known exponent strictly below 3.
+Let τ = τ/8 and fix the sufficiently small constant
+ϵ0 = λτ/220.
+The algorithm maintains estimates bℓ, clipped coordinatewise to [0, 1], of the true leverage scores ℓ
+and they satisfy
+∥bℓ−ℓ∥2 ≤ϵ0.
+(34)
+45
+Clipping cannot increase the error. To maintain bℓ, we apply Lemma 28 with Ccls log−cls(d0 + 2) ≤ϵ0.
+By Lemma 10, the surrogate gradient bg = Z⊤
+bℓ+ λ1
+
+satisfies
+∥bg −∇ΨS∥H−1
+S
+= ∥Z⊤(bℓ−ℓ)∥H−1
+S
+≤∥bℓ−ℓ∥2 ≤ϵ0.
+(35)
+For a penalty problem using the objective Ψκ(x) = ΨS(x) + eκ
+2 ∥Γx∥2
+2, we can approximate the
+gradient using Z⊤
+bℓ+ λ1
+
++ eκΓ⊤Γx. Since Kκ ⪰HS, the same error bound holds in the K−1
+κ
+norm: ∥bg −∇Ψκ∥K−1
+κ
+≤ϵ0. Computing these gradients from the maintained leverage scores takes
+O(Mn) arithmetic operations.
+10.2
+Restricted linear system solves without rebuilding after contractions
+Intuition of the method. Instead of the exact Newton steps which require the expensive ∇2Ψfl,
+we can use preconditioned gradient descent with Hfl, which is a good spectral approximation of
+∇2Ψfl. We can use inverse maintenance and leverage score maintenance to maintain an approximate
+solver for Hfl. However, we also need to solve linear systems in the subspace S, which involves
+HS = J⊤HflJ. It is not immediate how to obtain a fast solver for J⊤HflJ. Recall that in the center
+update after contraction, we enforce the constraint Γx = 0 by adding a huge penalty term eκ
+2 ∥Γx∥2
+2
+to the barrier function. Using a similar idea, we maintain an approximate solver for F that is the
+sum of the original Hfl plus the Hessian of all the penalty terms ∥Γx∥2
+2 accumulated through the
+center update steps with a sufficiently high coefficient ϖ/2. The accumulated sum of penalty terms
+amounts to ϖ
+2 ∥Qx∥2
+2 where the rows of Q form an orthonormal basis of S⊥. With a large coefficient
+on the penalty term, it can be shown that J⊤F −1J is a good spectral approximation of
+ J⊤HflJ
+−1.
+First fix the polynomial bound
+L∗:= 64M∗W 2
+∗
+λ2δ2
+,
+ϖ := L2
+∗.
+(36)
+At exact penalty centers, Lemma 19 gives si ≥λδ/W∗. At phase starts and local correction iterates,
+the slack comparison with that center loses only a fixed factor. The same holds at certified centers
+after insertions and at the local projections used below. Consequently, throughout these procedures,
+2I ⪯H ⪯L∗I.
+(37)
+The local correction argument below also justifies the stated slack comparison for the replacement of
+Newton’s method.
+Let Q have orthonormal rows spanning S⊥, and during an active contraction put C = ΓJ⊤.
+Maintain solvers for H and for
+F = H + ϖQ⊤Q + ϱκC⊤C,
+ϱκ = eκ/λ.
+(38)
+The last term ϱκC⊤C is only present during an active contraction. During recentering after a row
+insertion, we omit the term ϱκC⊤C. These are weighted normal matrices with rows drawn from
+V , Q, and C. The rows of Q are mutually orthogonal to those of C. When a contraction removes
+r directions, its r active rows become permanent rows of Q after the projection is accepted, and
+their weights change from ϱκ to ϖ. Because the subspaces are nested, at most n −1 such directions
+are ever introduced. No constraint row or maintained full-space leverage score is changed by this
+transfer of new rows to Q.
+46
+Lemma 31 (An original-space preconditioner for a restricted solve). Let K = J⊤HJ + ϱκΓ⊤Γ, with
+the penalty term ϱκΓ⊤Γ omitted when inactive. Under (37),
+K−1 ⪯J⊤F −1J ⪯2K−1.
+(39)
+Suppose that we have an approximate solver for F such that for input r ∈RN and w = F −1Jr,
+it returns a solution w′ such that ∥w′ −w∥F ≤εsol ∥w∥F . For εsol ≤1/4 and 0 < η < 1, there is
+an algorithm that, on input b, returns d satisfying
+d −K−1b
+
+K ≤η
+K−1b
+
+K in O(1 + log(1/η))
+iterations. Each iteration uses O(Mn + n2) arithmetic operations and one call to the approximate F
+solver.
+Proof. Complete J to an orthogonal basis of Rn using rows of Q. Note that JJ⊤+ Q⊤Q = I. In
+this basis,
+F =
+ K
+B
+B⊤
+E + ϖI
+
+,
+∥B∥2 ≤∥H∥2 ≤L∗,
+E ⪰0.
+The upper-left block of F −1 is the inverse of the Schur complement K −B(E + ϖI)−1B⊤. Since
+K ⪰2I and ϖ = L2
+∗,
+0 ⪯B(E + ϖI)−1B⊤⪯I ⪯K/2.
+Inverting the resulting inequalities proves (39).
+Suppose we want to solve Kd = b by minimizing 1
+2
+K1/2d −K−1/2b
+2
+2. Let d∗= K−1b. We
+use Richardson iteration/preconditioned gradient descent, where the ideal next iterate is d −
+1
+2J⊤F −1J(Kd −b). Instead of w = F −1J(Kd −b), the approximate solver gives w + eF where
+∥eF ∥F ≤εsol ∥w∥F . Our actual new iterate is d+ = d −1
+2J⊤(w + eF ). The K-norm error of the
+solution follows the recurrence
+K1/2(d+ −d∗) = K1/2(d −d∗) −1
+2K1/2J⊤F −1JK(d −K−1b) −1
+2K1/2J⊤eF
+= (I −1
+2K1/2J⊤F −1JK1/2)K1/2(d −d∗) −1
+2K1/2J⊤eF
+Because
+I −1
+2K1/2J⊤F −1JK1/2
+2 ≤1/2 we have
+∥d+ −d∗∥K ≤1
+2 ∥d −d∗∥K + 1
+2
+J⊤eF
+
+K
+We need to bound
+J⊤eF
+
+K based on ∥eF ∥F ≤εsol ∥w∥F . We have JKJ⊤= JJ⊤HJJ⊤+ ϱκC⊤C.
+For any x, we have JJ⊤x = x −Q⊤Qx and
+JJ⊤x
+2
+H ≤2 ∥x∥2
+H + 2
+Q⊤Qx
+2
+H so
+JJ⊤HJJ⊤⪯2H + 2Q⊤QHQ⊤Q ⪯2H + 2L∗Q⊤Q
+JKJ⊤⪯2H + 2ϖQ⊤Q + ϱκC⊤C ⪯2F
+where we used L∗≤ϖ. Thus, ∥J⊤eF ∥K ≤
+√
+2∥eF ∥F . On the other hand, ∥w∥2
+F = ∥Kd −b∥2
+J⊤F −1J ≤
+2∥Kd −b∥2
+K−1. Therefore, ∥J⊤eF ∥K ≤2εsol∥Kd −b∥K−1 = 2εsol ∥d −d∗∥K
+Thus, after each iteration the distance ∥d −d∗∥K is multiplied by a factor at most 1/2 + εsol,
+which is at most 3/4 when εsol ≤1/4. Let dt be the iterate at iteration t. Starting with d0 = 0 gives
+∥dt −d∗∥K ≤(3/4)t ∥d∗∥K, proving the guarantee of the Lemma.
+47
+The inverse-maintenance spectral-range hypothesis holds for both matrices. The penalty analysis
+uses eκ that is at most a polynomial in n. For example, a fixed bound on all active weights is
+ϱmax := eϑ0
+λ max
+ τ
+8n, 8M∗W 2
+∗(B∗+ τ 2/λ)
+λ2δ2eτ 2
+
+= poly(n).
+Here ϑ0 = 1/(64√c) and eτ = τ/(32(3 + λ)) are the penalty-path constants.
+Thus, putting
+Uds = L∗+ ϖ + ϱmax,
+2I ⪯H, F ⪯UdsI,
+Uds = poly(n).
+Initially both matrices equal 2I. Stable updates are subdivided until their log-weight changes
+have infinity norm at most 0.01, so even coordinatewise intermediate states lie between e−0.01Gold
+and e0.01Gold. A single-coordinate exceptional update is monotone in the positive semidefinite
+order between its endpoints. Therefore all supplied intermediate states lie in [I, 2UdsI]. Taking
+βds = max{2, Uds} verifies (30) relative to the initial 2I.
+10.3
+Local corrections and stable maintenance updates
+We replace an exact Newton phase by preconditioned gradient descent iterations. Throughout
+this analysis assume that the maintained scores satisfy (34) and that the linear solves meet their
+requested tolerances. The error bounds below are deterministic under these assumptions and do
+not require independence between successive correction errors. During one phase, keep S, J, the
+inserted rows, and κ fixed. Let x0 ∈RN be its starting point and freeze
+K0 = Kκ(x0) = HS(x0) + ϱκΓ⊤Γ.
+We will mainly describe the error propagation during a recenter phase after contraction. For the
+recentering after a new constraint is inserted, the argument is similar, and can be obtained by
+omitting every penalty term ϱκΓ⊤Γ.
+The starting neighborhood and comparison of metrics. The bound shown in the proof of Lemma
+11 and Lemma 17 put the starting Newton decrement of cΨκ below 1/8. For later penalty phases,
+the same follows from the true outgoing residual of the previous phase, as verified below. Since
+∇2(cΨκ)(x0) ⪰400K0, the self-concordant distance bound [NT08, Equation 2.6c] gives, for the exact
+minimizer x∗of this phase’s objective,
+∥x∗−x0∥K0 ≤
+1
+√
+400
+dκ(x0)
+1 −dκ(x0) ≤
+1
+140.
+(40)
+Set Rloc = 1/20 and B0 = {x : ∥x −x0∥K0 ≤Rloc}. For every x ∈B0 and every inserted or cube
+row i,
+|si(Jx) −si(Jx0)|
+si(Jx0)
+=
+v⊤
+i J(x −x0)
+
+si(Jx0)
+≤∥x −x0∥HS(x0) ≤∥x −x0∥K0 ≤Rloc.
+In particular, this entire ball is feasible, and comparison of the individual scaled rows gives (1 +
+Rloc)−2
+viv⊤
+i
+si(Jx0)2 ⪯
+viv⊤
+i
+si(Jx)2 ⪯(1 −Rloc)−2
+viv⊤
+i
+si(Jx0)2 and
+(1 + Rloc)−2HS(x0) ⪯HS(x) ⪯(1 −Rloc)−2HS(x0),
+(1 + Rloc)−2K0 ⪯Kκ(x) ⪯(1 −Rloc)−2K0.
+(41)
+48
+The second line holds because the positive semidefinite penalty ϱκΓ⊤Γ is fixed throughout the phase.
+Applying (19), or Lemma 9 when unpenalized, yields
+m0K0 ⪯∇2Ψκ(x) ⪯L0K0,
+m0 =
+λ
+(1 + Rloc)2 ,
+L0 =
+3 + λ
+(1 −Rloc)2 .
+(42)
+These constants depend on λ alone; in particular m0 ≥λ/2 and L0 < 4.
+Exact contraction and the two sources of error. Write gt = ∇Ψκ(xt), and form bgt = Z(xt)⊤(bℓt +
+λ1) + eκΓ⊤Γxt, omitting the last term when inactive. By (35) and (41),
+∥bgt −gt∥K−1
+0
+≤
+ϵ0
+1 −Rloc
+= 20
+19ϵ0 < 2ϵ0.
+(43)
+The approximate solver can compute a direction dt satisfying
+∥dt −K−1
+0 bgt∥K0 = ∥bgt −K0dt∥K−1
+0
+≤ϵ0,
+xt+1 = xt −L−1
+0 dt.
+(44)
+To see the contraction explicitly, suppose xt ∈B0 and let
+Bt =
+Z 1
+0
+∇2Ψκ(x∗+ u(xt −x∗)) du.
+The segment lies in the convex ball B0, gt = ∇Ψκ(xt) = Bt(xt −x∗), and m0I ⪯K−1/2
+0
+BtK−1/2
+0
+⪯
+L0I. Thus the exact preconditioned gradient update has error
+K1/2
+0
+(xt −L−1
+0 K−1
+0 gt −x∗) =
+
+I −L−1
+0 K−1/2
+0
+BtK−1/2
+0
+
+K1/2
+0
+(xt −x∗),
+whose norm is at most (1 −m0/L0)∥xt −x∗∥K0. The score error and solver error perturb this update
+by at most L−1
+0 (2ϵ0 + ϵ0). Consequently, with ∆t = ∥xt −x∗∥K0,
+∆t+1 ≤(1 −m0/L0)∆t + L−1
+0
+∥bgt −gt∥K−1
+0
++ L−1
+0
+dt −K−1
+0 bgt
+
+K0
+≤(1 −m0/L0)∆t + 3ϵ0/L0,
+∆t ≤(1 −m0/L0)t∆0 + 3ϵ0
+m0
+ 1 −(1 −m0/L0)t
+.
+(45)
+Feasibility of every correction. The limit of the right hand side in (45) satisfies
+3ϵ0
+m0
+= 3(21/20)2
+220
+τ <
+1
+140.
+Starting from (40), induction gives ∆t ≤1/140 and hence
+∥xt −x0∥K0 ≤∆t + ∥x∗−x0∥K0 ≤1
+70 < Rloc
+for every computed iterate. Indeed, assuming the current iterate is in the ball justifies the contraction
+estimate, which then puts the next iterate strictly inside the ball. This proves feasibility without
+assuming that a future iterate is feasible. It also justifies all the metric and gradient-error comparisons
+used above.
+49
+A cheap stopping certificate. We can verify if the randomized approximate K0 solver has achieved
+the required error early as follows. We run preconditioned gradient descent as in Lemma 31 to
+compute dt until its exact residual rt = bgt −K0dt satisfies ∥rt∥2 ≤
+√
+2ϵ0. Since K0 ⪰2I, we have
+dt −K−1
+0 bgt
+
+K0 = ∥rt∥K−1
+0
+≤∥rt∥2 /
+√
+2 ≤ϵ0. This implies the guarantee required in (44). Next we
+show the solver of Lemma 31 can reach ∥rt∥2 ≤
+√
+2ϵ0 within a logarithmic number of iterations.
+For the zero initial solution, the initial error is ∥bgt∥K−1
+0
+≤L0∆t + ∥bgt −gt∥K−1
+0
+≤L0/140 + 2ϵ0 < 1.
+Note that ∥K0∥2 ≤Uds so the error bound ∥dt −K−1
+0 bgt∥K0 ≤
+√
+2ϵ0/√Uds suffices, since
+∥rt∥2 ≤
+p
+Uds ∥dt −K−1
+0 bgt∥K0.
+The value
+√
+2ϵ0/√Uds is inverse polynomial in n, so only a logarithmic number of inverse maintenance
+calls is needed.
+Using the same dt, compute
+U2
+t = 2bg⊤
+t dt −d⊤
+t K0dt + 1
+2∥rt∥2
+2.
+The residual identity
+∥bgt∥2
+K−1
+0
+= 2bg⊤
+t dt −d⊤
+t K0dt + r⊤
+t K−1
+0 rt
+and the fact K−1
+0
+⪯I/2 prove that U2
+t ≥0 and
+∥bgt∥K−1
+0
+≤Ut ≤∥bgt∥K−1
+0
++ ϵ0.
+(46)
+The algorithm returns xt as soon as Ut ≤τ/4. By (41) and the bound ∥∇Ψκ(xt) −bgt∥Kκ(xt)−1 ≤
+ϵ0 from (35), this certifies the true outgoing residual
+∥∇Ψκ(xt)∥Kκ(xt)−1 ≤(1 + Rloc)∥bgt∥K−1
+0
++ ϵ0
+≤21
+20
+τ
+4 + ϵ0 < τ.
+(47)
+A uniform bound on the number of corrections. Integrating the Hessian along the segment from
+x∗gives
+∥gt∥K−1
+0
+=
+
+Z 1
+0
+K−1/2
+0
+∇2Ψκ(x∗+ u(xt −x∗))K−1/2
+0
+K1/2
+0
+(xt −x∗) du
+
+2
+≤
+Z 1
+0
+K−1/2
+0
+∇2Ψκ(x∗+ u(xt −x∗))K−1/2
+0
+
+2 ·
+K1/2
+0
+(xt −x∗)
+
+2 du
+≤L0∆t
+Combining this with (43)–(46) and (45) yields
+Ut
+(46)
+≤∥bgt∥K−1
+0
++ ϵ0
+(43)
+≤∥gt∥K−1
+0
++ 3ϵ0
+≤L0∆t + 3ϵ0
+(45)
+≤
+L0
+140(1 −m0/L0)t + 3L0ϵ0
+m0
++ 3ϵ0.
+50
+Since m0 ≥λ/2, L0 < 4, and ϵ0 = λτ/220, the last two terms are at most 27τ/220 < τ/8. Therefore
+the stopping condition Ut ≤τ/4 must pass after at most
+Nloc =
+ L0
+m0
+log
+
+1 + 8L0
+140τ
+
+(48)
+updates, using (1 −m0/L0)t ≤e−tm0/L0. This bound depends only on the fixed constants λ and τ,
+and is independent of n, M, and the penalty parameter κ.
+Preserving the phase guarantees. Both xt and x∗lie in B0, so their slacks satisfy
+19
+21 ≤si(Jxt)
+si(Jx∗) ≤21
+19.
+In particular the slack comparison with the exact center needed for (37) holds throughout the phase.
+At the returned point x, strong convexity in the fixed norm ∥·∥K0, applied on the segment to x∗,
+also gives
+Ψκ(x) −Ψκ(x∗) ≤
+∥∇Ψκ(x)∥2
+K−1
+0
+2m0
+≤(1 + Rloc)2
+2(1 −Rloc)2
+τ 2
+λ < τ 2
+λ .
+Thus the same objective-gap and penalty-energy budgets as in (21) hold. In particular, during a
+contraction, eκ∥Γx∥2
+2/2 ≤∆Φ + τ 2/λ. The next-phase Newton decrement estimate in the proof of
+Lemma 18 uses only the true residual and the prescribed penalty increment. It therefore still gives
+dκ+(x) ≤
+p
+c/λ τ + 1
+64 < 1
+32 < 1
+8.
+This closes the induction on phase starts. The stage-count and computed-energy arguments conse-
+quently apply with a constant number Nloc of iterations per phase.
+Synchronizing the maintenance instances. Before freezing K0, install any newly inserted row and
+the phase’s current penalty weights in the inverse-maintenance instances. The inverse-maintenance
+instances for H and F may hold their phase starting weights until the correction finishes; only the
+leverage-score instance follows the intermediate iterates. They then update to the outgoing slacks.
+This supplies the frozen-K0 solves without copying or rebuilding a data structure. At every phase
+start they are synchronized with its starting point and current penalty. After a phase ends, replay
+the leverage score instance’s slack updates during the phase to the two frozen inverse-maintenance
+instances so that their weights match at the end of a phase.
+The projection test of Section 7 described in ProjectAndCheck does not involve any matrix
+inverse and thus is not affected by the approximate solver.
+Next we account for the number of inverse and leverage score maintenance updates. Let z+ and z
+be two consecutive iterates of the preconditioned gradient descent. If z+ = z + p and r = ∥p∥H < 1,
+put ηi = −v⊤
+i p/si(z). Then ∥η∥2 = r, si(z+) = si(z)(1 + ηi), and
+∥log D(z+) −log D(z)∥F = 2∥log(1 + η)∥2 ≤
+2r
+1 −r.
+(49)
+For a local correction within the region where the Newton decrement is bounded by 1/8, the invariant
+above (∆t ≤1/140) gives ∥xt+1 −xt∥K0 ≤∆t+1 + ∆t ≤1/70. Hence (41) bounds its current
+51
+HS-length by (20/19)/70 = 2/133, so its log-weight drift is at most 4/131. The direct segment
+from x0 to the phase endpoint has K0-length at most 1/70 as well. Each local correction, its phase
+endpoint update, and each accepted projection therefore takes a constant number of stable diagonal
+updates, by subdividing a feasible segment when necessary. This subdivision makes no oracle calls.
+If a contraction removes rj dimensions, changing its penalty parameter by ∆κ changes the ℓ2
+norm of its penalty log-weights by √rj∆κ. The whole path requires
+O
+ Tj + √rj(κmax,j −κ0)
+
+= O(Tj + √rj log(n + 2))
+(50)
+internal stable updates, where Tj is the number of phases for contraction j and κmax,j is the maximum
+penalty parameter reached during it. As P
+j rj ≤n−1, P
+j
+√rj ≤n−1, and P
+j Tj = O(n log(n+2)),
+the total is O(n log(n + 2)). Introducing these directions and subsequently changing their individual
+weights to ϖ uses only O(n) single-coordinate updates. These counts include contractions that
+remove many dimensions at once.
+10.4
+Approximate wide/thin tests
+Let z = Jy be the current certified center and let b ∈S be the unit vector supplied by a nonzero
+separation oracle call. Thus ∥b∥2 = 1 and b⊤z ≥0. The original wide/thin rule uses the quantity
+q = b⊤H−1b, with H = Hfl(z). We compute an upper estimate satisfying
+q ≤q+ ≤9
+8q.
+(51)
+The bounds 2I ⪯H ⪯L∗I imply
+1
+L∗
+≤q ≤1
+2.
+Let d∗= H−1b. Use the maintained approximate solver for H to compute d satisfying
+∥d −d∗∥H ≤
+1
+2L∗
+.
+(52)
+This is an inverse-polynomial target so it can be reached with an overhead of O(log(n + 2)) steps as
+shown in the runtime of Lemma 30. Let rb = b −Hd be the residual error.
+Certifying q+ from d and its residual. For the returned d, compute
+q+ = 2b⊤d −d⊤Hd + 1
+2∥rb∥2
+2.
+(53)
+Expanding rb = b −Hd gives the exact identity
+q = (Hd + rb)⊤H−1 (Hd + rb)
+= 2r⊤
+b d + d⊤Hd + r⊤
+b H−1rb
+= 2b⊤d −d⊤Hd + r⊤
+b H−1rb.
+Since 0 ⪯H−1 ⪯I/2,
+0 ≤q+ −q = 1
+2∥rb∥2
+2 −r⊤
+b H−1rb ≤1
+2∥rb∥2
+2 ≤
+1
+8L∗
+≤q
+8.
+(54)
+This proves (51).
+52
+The wide decision and maintenance of the inserted row. Set bυ =
+p
+q+/γ. The exact υ =
+p
+q/γ
+is used only in the analysis. Equation (51) gives
+υ ≤bυ ≤
+p
+9/8 υ.
+If bυ ≥δ, insert the row normal b with offset ρ = b⊤z + bυ. Its slack at z is bυ > 0, and ρ ≥bυ ≥δ.
+Thus z remains strictly feasible and the new body still contains δBn
+2 , as in Lemma 11.
+Write b = b/bυ for the new scaled row. Its pre-insertion leverage is
+γeff = b
+⊤H−1b = q
+bυ2 = γ q
+q+ ∈[8γ/9, γ].
+(55)
+Cauchy–Schwarz in the H norm gives (b
+⊤v)2 ≤
+b
+2
+H−1 ∥v∥2
+H = γeff v⊤Hv for every vector v.
+Consequently,
+b b
+⊤⪯γeffH ⪯γH ⪯0.01H.
+This meets the small-row insertion requirement of the leverage score maintenance interface. The two
+inverse-maintenance instances each receive the row vector b with weight bυ−2 as a single-row update.
+After insertion, H+ = H + b b
+⊤. Sherman–Morrison gives the new row’s leverage score as
+b
+⊤H−1
++ b =
+γeff
+1 + γeff
+.
+Recentering and potential progress after a wide decision. Let ∆ℓi = ℓi −ℓ+
+i for the old rows.
+Sherman–Morrison and preservation of the leverage score sum give
+∆ℓi ≥0,
+∥∆ℓ∥2 ≤∥∆ℓ∥1 =
+γeff
+1 + γeff
+≤γ.
+Also ∥J⊤b∥HS(y)−1 ≤√γeff ≤√γ. The gradient calculation of Lemma 11 therefore gives
+∥∇ΨS,+(y)∥HS(y)−1 ≤τ + γ + (γ + λ)√γ ≤2λ√γ.
+It follows that the starting decrement for cΨS,+ is at most 40√γ < 1/8. The local corrections of the
+preceding subsection therefore restore the true center tolerance in a constant number of corrections.
+The same decrement estimate bounds the gap from the barrier value at z to its new exact minimum
+by 4λγ.
+On the other hand, the determinant lemma and the non-negative new logarithmic term give
+Ψfl,+(z) −Ψfl(z) = 1
+2 log(1 + γeff) + λ log(ρ/bυ) ≥γeff
+4
+≥2γ
+9 .
+Combining the gain with the gap bound yields
+min
+P+∩S Ψfl,+ −min
+P∩S Ψfl ≥(2/9 −4λ)γ ≥γ/8.
+(56)
+The last inequality uses the fixed λ = 2−10. Thus the original potential argument still pays for every
+inserted row, preserving the insertion and row budgets.
+The thin decision. If bυ < δ, we do not insert the row. Since the estimate is an upper bound,
+q ≤q+ = γbυ2 < γδ2.
+53
+Let qS = (J⊤b)⊤HS(y)−1(J⊤b). Lemma 10 gives qS ≤q, so the argument of Lemma 12 gives
+widthb(P ∩S) ≤8W
+λ
+√qS < 8W√γ
+λ
+δ ≤χn,
+tr HS(y) ≥1
+qS
+>
+1
+γδ2 .
+(57)
+Here ∥J⊤b∥2 = 1, and the trace bound follows from (qS)((J⊤b)⊤HS(y)(J⊤b)) ≥1. These are the
+width and trace estimates used by the certificate construction in the next subsection.
+10.5
+A certificate from constant-accuracy leverage scores
+We give the modified version of Lemma 15 using the approximate solver for HS from Lemma 31
+instead of an exact solver.
+Lemma 32 (Correcting the certificate weights). At a certified thin-event point, estimates satisfying
+(34) and an approximate HS solver suffice to compute simplex coefficients on the nonzero projected
+inserted rows satisfying (17). The cost is eO(n2) arithmetic operations and no value-oracle calls.
+Proof. Let u = bℓ+ λ1. During the procedure, hold z, J, Z, HS and this chosen vector u fixed. Since
+J has orthonormal columns,
+2I ⪯HS = J⊤HJ ⪯L∗I,
+so the target d∗= H−1
+S Z⊤u exists and is unique. That the thin-event point is a certified center and
+(35) give the initial-error bound
+∥d∗∥HS = ∥Z⊤u∥H−1
+S
+≤∥∇ΨS∥H−1
+S + ∥∇ΨS −Z⊤u∥H−1
+S
+≤τ + ϵ0.
+By applying Lemma 31 without the penalty term, we obtain d satisfying ∥d −d∗∥HS ≤
+δ
+√L∗after at
+most
+Ncert =
+log max{1, √L∗(τ + ϵ0)/δ}
+log(4/3)
+
+= O(log(n + 2))
+preconditioned gradient descent steps. Since HS ⪯L∗I, we can bound the residual ζ = HS(d∗−d) =
+Z⊤u −HSd:
+∥ζ∥2 ≤
+p
+L∗
+d −H−1
+S Z⊤u
+
+HS
+≤δ
+Define corrected weights
+w = u −Zd,
+φi = wi/si(z).
+Since Z⊤Z = HS ⪰2I, certification of z and (35) give
+∥Zd∥2 = ∥HSd∥H−1
+S
+≤∥Z⊤u∥H−1
+S + ∥ζ∥H−1
+S
+≤τ + ϵ0 + δ/
+√
+2 < 3τ.
+Clipping of bℓi to [0, 1] ensures ui ≥λ. Hence
+wi ≥λ −3τ ≥λ/2,
+X
+i
+wi ≤
+X
+i
+(ℓi + λ)
+|
+{z
+}
+≤W
++
+bℓ−ℓ
+
+1
+|
+{z
+}
+≤
+√
+Mϵ0
++ ∥Zd∥1
+| {z }
+≤3
+√
+Mτ
+≤2W,
+Z⊤w = ζ.
+(58)
+54
+Writing R = √n and using ∥y∥2 ≤R, the radial identity is
+Tρ :=
+X
+i
+φiρi =
+X
+i
+wi
+si(z)(si(z) + v⊤
+i Jy)
+(59)
+=
+X
+i
+wi + y⊤Z⊤w
+(60)
+=
+X
+i
+wi + y⊤ζ ≤2W + Rδ.
+(61)
+All terms φiρi are positive.
+Let C denote the cube rows and R the inserted rows. Cube rows have ρi = 1 and ∥J⊤vi∥2 ≤1,
+so P
+i∈C φi∥J⊤vi∥2 ≤Tρ. The thin test and Lemma 10 give us a unit vector J⊤b ∈RN such that
+ J⊤b
+⊤H−1
+S
+ J⊤b
+
+< γδ2, which implies √tr HS ≥
+p
+∥HS∥2 > 1/(√γ δ). Therefore the mass of the
+inserted rows satisfies
+ΛR :=
+X
+i∈R
+φi∥J⊤vi∥2
+=
+X
+i
+φi∥J⊤vi∥2 −
+X
+i∈C
+φi∥J⊤vi∥2
+≥λ
+2
+X
+i
+∥J⊤vi∥2
+si(z)
+−Tρ
+≥λ
+2
+p
+tr HS −Tρ ≥
+λ
+2√γδ −(2W + Rδ) ≥
+λ
+4√γ δ > 0.
+The last line uses Tρ ≤2W + Rδ, W ≤2Qn, and 2W + Rδ ≤
+λ
+4√γδ. Set pi = φi∥J⊤vi∥2/ΛR on the
+nonzero projected inserted rows. These are positive and sum to one. Removing the cube rows from
+Z⊤w = ζ gives
+
+X
+i∈R
+pi
+J⊤vi
+∥J⊤vi∥2
+
+2
+≤δ + Tρ
+ΛR
+≤4√γ δ
+λ
+ 2W + (R + 1)δ
+
+= Wδ
+2
++ (R + 1)δ2
+4
+< 2Qnδ = 2χn,
+where √γ/λ = 1/16. Thus the conversion from isometric coordinates to compressed coordinates and
+all conditions of Lemma 16 apply unchanged.
+Finally, each refinement uses one protected approximate F solve and O(Mn + n2) work for
+matrix–vector products. Together with the explicit O(log(n + 2)) bound above and the inverse-
+maintenance interface, this costs eO(n2) arithmetic operations. Constructing the weights and checking
+each residual uses O(Mn) work. The geometry remains fixed throughout, and no refinement step
+uses the value oracle.
+10.6
+Total cost for the randomized algorithm
+Proof of Theorem 27. We maintain the leverage-score structure and the two inverse-maintenance
+instances for H and F, using independent randomness. There are adaptive queries so we use the
+55
+protected adaptive solvers of [LS15, Section 5]. The output perturbation method for the inverse-
+maintenance solver can condition on the other structures without revealing the internal randomness
+of the instance being protected. There are still O(n log(n + 2)) separation oracle calls and penalty
+phases, and at most n thin events.
+Equations (49) and the penalty-weight accounting give eO(n) maintenance rounds. Revealing
+the inserted and contraction rows also costs only eO(n) single-row rounds. There are eO(n) local
+corrections, directional tests, and certificate solves, each using at most a logarithmic number of
+near-quadratic solves and matrix–vector products. The complete matrix cost is therefore
+eO
+ nω + n · n2
+= eO(n3).
+Initialization of the padded leverage score structure also fits this bound. The combinatorial book-
+keeping already costs O(n3 log(n + 2)) by (26).
+The original O(n2 log(n + 2)) EO bound still
+holds.
+11
+AI use statement
+The proofs were developed with GPT 6.1 Sol and GPT 6 Astra. ChatGPT was used to develop
+the ideas and write the initial proofs. Claude Opus 5.5 was used for editing and verification. The
+authors verified and rewrote all the proofs.
+References
+[Ans96]
+Kurt M. Anstreicher. Large step volumetric potential reduction algorithms for linear
+programming. Ann. Oper. Res., 62(1):521–538, 1996.
+[Ans00]
+Kurt M. Anstreicher. The volumetric barrier for semidefinite programming. Math. Oper.
+Res., 25(3):365–380, 2000.
+[BV04]
+Stephen P. Boyd and Lieven Vandenberghe. Convex Optimization. Cambridge University
+Press, 2004.
+[CGJS22] Deeparnab Chakrabarty, Andrei Graur, Haotian Jiang, and Aaron Sidford. Improved
+lower bounds for submodular function minimization. In FOCS, pages 245–254. IEEE,
+2022.
+[DVZ21]
+Dan Dadush, László A. Végh, and Giacomo Zambelli. Geometric rescaling algorithms for
+submodular function minimization. Math. Oper. Res., 46(3):1081–1108, 2021.
+[Edm03]
+Jack Edmonds. Submodular functions, matroids, and certain polyhedra. In Combinatorial
+Optimization — Eureka, You Shrink!: Papers Dedicated to Jack Edmonds 5th International
+Workshop Aussois, France, March 5–9, 2001 Revised Papers, volume 2570 of Lecture Notes
+in Computer Science, pages 11–26. Springer, 2003.
+[FI02]
+Satoru Fujishige and Satoru Iwata. A descent method for submodular function minimiza-
+tion. Math. Program., 92(2):387–390, 2002.
+56
+[FI03]
+Lisa Fleischer and Satoru Iwata. A push-relabel framework for submodular function min-
+imization and applications to parametric optimization. Discret. Appl. Math., 131(2):311–
+322, 2003.
+[Fuj05]
+Satoru Fujishige. Submodular functions and optimization, volume 58 of Annals of Discrete
+Mathematics. Elsevier, 2005.
+[GLS81]
+Martin Grötschel, László Lovász, and Alexander Schrijver. The ellipsoid method and its
+consequences in combinatorial optimization. Combinatorica, 1(2):169–197, 1981.
+[GLS88]
+Martin Grötschel, László Lovász, and Alexander Schrijver. Geometric Algorithms and
+Combinatorial Optimization, volume 2 of Algorithms and Combinatorics. Springer, 1988.
+[IFF01]
+Satoru Iwata, Lisa Fleischer, and Satoru Fujishige. A combinatorial strongly polynomial
+algorithm for minimizing submodular functions. J. ACM, 48(4):761–777, 2001.
+[IO09]
+Satoru Iwata and James B. Orlin. A simple combinatorial algorithm for submodular
+function minimization. In SODA, pages 1230–1237. SIAM, 2009.
+[Ita86]
+Giuseppe F. Italiano. Amortized efficiency of a path retrieval data structure. Theor.
+Comput. Sci., 48(2-3):273–281, 1986.
+[Iwa03]
+Satoru Iwata. A faster scaling algorithm for minimizing submodular functions. SIAM J.
+Comput., 32(4):833–840, 2003.
+[Jia23]
+Haotian Jiang. Minimizing convex functions with rational minimizers. J. ACM, 70(1):5:1–
+5:27, 2023.
+[JLSW20] Haotian Jiang, Yin Tat Lee, Zhao Song, and Sam Chiu-wai Wong. An improved cutting
+plane method for convex optimization, convex-concave games, and its applications. In
+STOC, pages 944–953. ACM, 2020.
+[JLSZ24]
+Haotian Jiang, Yin Tat Lee, Zhao Song, and Lichen Zhang. Convex minimization with
+integer minima in eO(n4) time. In SODA, pages 3659–3684. SIAM, 2024.
+[Lov83]
+László Lovász. Submodular functions and convexity. In Mathematical Programming The
+State of the Art: Bonn 1982, pages 235–257. Springer, 1983.
+[LS15]
+Yin Tat Lee and Aaron Sidford. Efficient inverse maintenance and faster algorithms for
+linear programming. In FOCS, pages 230–249. IEEE Computer Society, 2015.
+[LSW15]
+Yin Tat Lee, Aaron Sidford, and Sam Chiu-wai Wong. A faster cutting plane method and
+its implications for combinatorial and convex optimization. In FOCS, pages 1049–1065.
+IEEE Computer Society, 2015.
+[NT08]
+Arkadi S Nemirovski and Michael J Todd. Interior-point methods for optimization. Acta
+Numerica, 17:191–234, 2008.
+[Orl09]
+James B. Orlin. A faster strongly polynomial time algorithm for submodular function
+minimization. Math. Program., 118(2):237–251, 2009.
+57
+[Sch00]
+Alexander Schrijver. A combinatorial algorithm minimizing submodular functions in
+strongly polynomial time. J. Comb. Theory B, 80(2):346–355, 2000.
+58
