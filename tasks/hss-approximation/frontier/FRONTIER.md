@@ -58,10 +58,29 @@ The regular comparison domain is the one in [TOPIC.md](TOPIC.md). `T` below abbr
 
 The v5 background treats `LM24-EXACT` as an exact-recovery benchmark. Its original §4 algebra is exact when the required sketch ranks and bases are obtained; its Remark 6 explicitly says that the coarser carried tests are not justified by the leaf Gaussian-independence argument. In exact arithmetic one can use `col` with a canonical choice of basis *from the recovered subspace* (and fixed completion when needed). Inductively, as long as all earlier levels recovered their true spaces, those canonical bases coincide with the fixed choices made from the true matrix at those levels. The projected test banks for these fixed isometries are ordinary Gaussian banks at each such level, and the rank-failure events for the true spaces have measure zero; no conditional independence given an adaptive history is necessary for the finite union of these events. This argument concerns only `EXACT` and the stated exact basis rule, not arbitrary numerical completions or an \(E_{L,k}(A)>0\) guarantee. The Halikias–Townsend rows quote their recovery statements only on their own inherited-basis class, not on all matrices with HSS cut-rank at most \(k\); §3.3.1 combines a count with observed full rank of the resulting system, so do not generalize its assertion from equation counts alone.
 
+### The one entry not read in the original, and the one verdict that rests on it
+
+`FANG26` is at abstract level only. Retried 2026-12-07: `zenodo.org` answers 403 for this whole
+network rather than per URL, `files.zenodo.org` does not answer, and arXiv has no matching entry.
+
+The deletion of `AMSEL26-T6` above is decided by comparing Fang's \(\min\{2L-1, 2(k+1)+\delta\}\)
+against T6's \(2L\) — that is, **a frontier member was removed on the strength of an abstract.**
+An abstract states a theorem reliably enough to trust the bound, but not the parameter domain or
+the side conditions a dominance comparison needs. On the AMG frontier four of six entries changed
+the moment the original was read past the summary.
+
+So the deletion is **provisional**, with its restoration condition written down now rather than
+reconstructed later: **if Fang's stated domain turns out narrower than the regular tree of §1 —
+a growth restriction on \(k\), a tie rule that constrains inputs, or anything that makes its
+premise set not contain T6's — then `AMSEL26-T6` returns to the frontier.**
+
+Reproduction judgments against Fang were already guarded in the v6 statement. Dominance
+judgments were not, and now are.
+
 ### Deletions and obstructions to further deletion
 
 - **Delete the literal `AMSEL26-T13` point.** `YES26-WEAK` wins at every \(k,L,s\) in its domain by the calculation above. There is no `SYM`, `EXACT`, or geometry tag on the weak corollary on `T` that could prevent domination.
-- **Delete `AMSEL26-T6` explicit greedy, even with exact two-block root pairing.** Both explicit theorems use exact SVD on `T`. Fang can fix \(\delta=1\); the choice does not restrict inputs. \(\min\{2L-1,2k+3\}\le 2L-1\le 2L\), strictly against \(2L-1\) for \(L>k+2\). T6 is computationally cheaper than a generic SDP in practice and still useful in compositions, but arithmetic cost is not a scored resource here. **T12** is a lower bound for that greedy algorithm, not another upper-bound point.
+- **Delete `AMSEL26-T6` explicit greedy, even with exact two-block root pairing — provisionally, see the caveat below.** Both explicit theorems use exact SVD on `T`. Fang can fix \(\delta=1\); the choice does not restrict inputs. \(\min\{2L-1,2k+3\}\le 2L-1\le 2L\), strictly against \(2L-1\) for \(L>k+2\). T6 is computationally cheaper than a generic SDP in practice and still useful in compositions, but arithmetic cost is not a scored resource here. **T12** is a lower bound for that greedy algorithm, not another upper-bound point.
 - **Delete `HT24` general exact (§3.4) on the comparison domain.** On the exact inherited-basis subclass, the broader `LM24-EXACT` guarantees the same zero error and uses \(6k\le8k+2p\), with no top-space or power-of-two-rank restriction. Exact HSS peeling with a depth factor is also covered by LM's \(O(k)\) result in order on the same exact domain. Martinsson 2011 [Algs. 2 and 4](https://users.oden.utexas.edu/~pgm/Pubs/2011_randomhudson.pdf) assume access to arbitrary individual entries as well as products. As an exact-recovery result on `T` they add those extra requirements to the explicit comparison: an entry-only finite-factor theorem already gives zero error on `EXACT` without any matvec interface. Their advantage of using *few* individually accessed entries is real but would introduce a second resource counter in the hybrid model.
 - **The exact rows are not dominated by `YES26-WEAK`.** Its broader approximation theorem includes exact recovery, but its certified budget does not reach \(6k\), \(5k+p\) with small \(p\), or \(2k\) over the relevant depths. None of the exact results proves a finite relative bound for the nonzero-tail inputs. `HT24-SYM` improves access capability and (e.g. \(p<k\)) the \(6k\) threshold but needs symmetry, top-space inheritance and a smaller parameter domain. `HT24-RESTRICTED` trades further structure and known spaces for \(2k\); a \(5k+p\) guarantee does not dominate that threshold. `L1-SVD` attains factor 1 at \(4k\) on arbitrary matrices there; the restriction \(L=1\) stops it dominating any unrestricted-depth claim.
 - **The two explicit rows survive at \(Q=N\), and neither can anchor v5.** They sit far to the right on the resource axis: \(N\in[512,2048]\) against task budgets of \(10k\text{--}12k\) and \(\min(5kL,N/4)\). Nothing there dominates anything here and nothing here dominates them, because neither side's theorem says anything at the other's budget — `FANG26` is not defined below \(N\), and `YES26-WEAK` at \(Q=N\) tends to \(\Gamma=2L\) as \(p\) grows, still above \(2L-1\). Fang has the broader input class; `COMPATIBLE` has a sharper factor on its strictly narrower class.
