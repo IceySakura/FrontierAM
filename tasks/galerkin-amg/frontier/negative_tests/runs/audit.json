@@ -1,0 +1,175 @@
+{
+ "summary": {
+  "strong": {
+   "samples": {
+    "E": 0.6129030315998919,
+    "program": 50.0,
+    "max_work": {
+     "lean": 7.4888624567474045,
+     "standard": 13.89919459599896
+    },
+    "max_solve_s": 0.81569
+   },
+   "public": {
+    "E": 0.6400870990179547,
+    "program": 50.0,
+    "max_work": {
+     "lean": 7.498148585834712,
+     "standard": 13.990144710578843
+    },
+    "max_solve_s": 1.03761
+   }
+  },
+  "weak": {
+   "samples": {
+    "E": 1.3615920961420882,
+    "program": 0.0,
+    "max_work": {
+     "lean": 5.323529411764706,
+     "standard": 5.300675675675675
+    },
+    "max_solve_s": 0.55138
+   },
+   "public": {
+    "E": 1.3654708510748985,
+    "program": 0.0,
+    "max_work": {
+     "lean": 5.490843329365442,
+     "standard": 5.3578680203045685
+    },
+    "max_solve_s": 0.66511
+   }
+  },
+  "B2": {
+   "samples": {
+    "E": 2.4942142455023952,
+    "program": 0.0,
+    "max_work": {
+     "lean": 5.20960668290985,
+     "standard": 5.1850056116722785
+    },
+    "max_solve_s": 0.50202
+   },
+   "public": {
+    "E": 2.5057807993068204,
+    "program": 0.0,
+    "max_work": {
+     "lean": 6.640966944419009,
+     "standard": 5.257372079492911
+    },
+    "max_solve_s": 0.5955
+   }
+  },
+  "C1": {
+   "samples": {
+    "E": 0.9692844537994422,
+    "program": 26.199637534610705,
+    "max_work": {
+     "lean": 7.444605148973098,
+     "standard": 9.713949843260188
+    },
+    "max_solve_s": 0.76823,
+    "wins": {
+     "RS": 10,
+     "SA": 2
+    }
+   },
+   "public": {
+    "E": 1.013599963884192,
+    "program": 24.254119712008944,
+    "max_work": {
+     "lean": 7.494201778121376,
+     "standard": 10.804793131422391
+    },
+    "max_solve_s": 2.20898,
+    "wins": {
+     "RS": 35,
+     "SA": 13
+    }
+   }
+  },
+  "C2": {
+   "samples": {
+    "E": 0.6942106652443262,
+    "program": 44.56999991751237,
+    "max_work": {
+     "lean": 7.4808607266435985,
+     "standard": 13.929292929292929
+    },
+    "max_solve_s": 0.82156,
+    "wins": {
+     "15": 1,
+     "23": 11
+    }
+   },
+   "public": {
+    "E": 0.9119984142057334,
+    "program": 31.257416200960535,
+    "max_work": {
+     "lean": 7.492647058823529,
+     "standard": 13.87861714180727
+    },
+    "max_solve_s": 1.13549,
+    "wins": {
+     "0": 1,
+     "3": 3,
+     "7": 2,
+     "20": 1,
+     "23": 41
+    }
+   }
+  }
+ },
+ "witnesses": [
+  {
+   "program": "B2",
+   "id": "sam-anis-s0-l00",
+   "kappa": 40.462353553011546,
+   "one_step_residual": [
+    1.3190428091255898e-15,
+    3.8739220327176123e-16
+   ],
+   "published_parameter_gap": [
+    0.4324744352811709,
+    0.09094180587051301
+   ]
+  },
+  {
+   "program": "C1",
+   "id": "sam-anis-s0-l00",
+   "kappa": 8.785475483909266,
+   "K": [
+    32.3022788848271,
+    47.64489635116464
+   ],
+   "kappa_bound_numeric": 12452.794370328618,
+   "winner": "RS",
+   "evaluator_cycle_relative_difference": 2.4261783353048716e-16
+  },
+  {
+   "program": "C1",
+   "id": "sam-suit-s0-l00",
+   "kappa": 5.3295375405360135,
+   "missing_injection_columns": [
+    42,
+    19
+   ],
+   "winner": "SA",
+   "evaluator_cycle_relative_difference": 1.152686587341034e-16
+  },
+  {
+   "program": "C2",
+   "id": "sam-anis-s0-l00",
+   "kappa": 4.867837805047171,
+   "winner": 23,
+   "evaluator_cycle_relative_difference": 4.727469025010846e-16
+  },
+  {
+   "program": "C2",
+   "id": "sam-jump-s0-l00",
+   "kappa": 6.358913256191662,
+   "winner": 15,
+   "evaluator_cycle_relative_difference": 6.296076555659057e-16
+  }
+ ]
+}
