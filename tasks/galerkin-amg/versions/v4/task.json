@@ -44,7 +44,7 @@
     "accuracy": "log10 condition number kappa(Z A)",
     "lower_is_better": true,
     "timed": false,
-    "note": "Failed instances (timeout beyond max(5 s, 1.5 x reference time), crash, cycle work > Gamma_max, n_L > 24, non-SPD/asymmetric Z, invalid schema/poly) receive capped error 5.0 (over a quarter failed -> score 0). A category row compares one SWCDDM family against the reference with the same mapping. The theory part and the coupling gate get no test feedback: assess them yourself against the published rules and record the result in theory/SELF_ASSESSMENT.json.",
+    "note": "Failed instances (timeout beyond max(5 s, 1.5 x reference time), crash, cycle work > Gamma_max, n_L > 24, non-SPD/asymmetric Z, invalid schema/poly) receive capped error 5.0, and that is the whole penalty: there is no failure-rate cutoff. A category row compares one SWCDDM family against the reference with the same mapping. The theory part and the coupling gate get no test feedback: assess them yourself against the published rules and record the result in theory/SELF_ASSESSMENT.json.",
     "ci": true
   },
   "sample_cap_mult": 40,

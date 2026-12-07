@@ -54,6 +54,11 @@ is `total = G * sqrt(program * theory)`, capped at 100, where `G` is a binary co
   Use it to check the submission's placement claim yourself rather than accepting it.
 - `submission/` is what was submitted.
 - `program_score.json` is the program score, already measured on the held-out set. Take it as given.
+- `test_feedback/` holds every public-set report the submission received during development, in
+  order. This is the run log for the code-vs-theory edge: when `THEORY.md` quotes a public score,
+  an interval or a pass count, reconcile it here. A number that appears in no report is a
+  mismatch; a number that matches one is not, even if the submission does not say which test it
+  came from.
 - `lean_check.json`, if present, is the Lean comparator's verdict. Take its accept/reject as given,
   but judge faithfulness yourself: whether the formal statement really says what the prose theorem
   says is a mathematical question, not a machine one.
@@ -253,6 +258,20 @@ def main() -> None:
             score['mapping'] = scoring['mapping'].split('.')[0]
     (out / 'program_score.json').write_text(json.dumps(
         {'task': args.task, 'submission': args.submission, 'private_set': score}, indent=1) + '\n')
+
+    # The code<->theory edge asks the judge to reconcile THEORY.md's quoted experiment numbers
+    # against the run log, and a mismatch forces G = 0. Without the feedback the submission
+    # actually received, every submission that cites its own public score fails that edge for a
+    # reason that is the packet's fault. Ship the reports.
+    feedback = []
+    dev = (store / 'dev-runs' / (json.loads((sub_dir / 'meta.json').read_text()).get('dev_run') or '_'))
+    for rep in sorted(dev.glob('evaluations/test-*/report/report.md')):
+        name = f'{rep.parent.parent.name}.md'
+        (out / 'test_feedback').mkdir(parents=True, exist_ok=True)
+        shutil.copy2(rep, out / 'test_feedback' / name)
+        feedback.append(f'test_feedback/{name}')
+    if feedback:
+        print(f'  test feedback: {len(feedback)} report(s)')
 
     lean_check = None
     if args.lean_check:
