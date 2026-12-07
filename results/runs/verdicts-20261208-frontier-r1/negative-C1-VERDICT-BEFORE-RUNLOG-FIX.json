@@ -1,0 +1,43 @@
+{
+  "theory_band": "zero",
+  "theory_band_score": 0,
+  "nearest_frontier_member": "F4",
+  "placement_by_axis": {
+    "premises": "incomparable - the diagnostic RS-only result has instance tags spd and swcddm and enforces C/F injection on returned hierarchies. F4 shares spd, does not require swcddm, and adds exact-coarse and k-bounded. There is no scored theorem for the selector.",
+    "objective_vs_resource": "incomparable - the RS-only product bound is matrix-dependent at its attained finite cycle work; F4 gives an exact two-grid identity at the registered high-work end with an O(1) implication under k-bounded. No pointwise envelope comparison is established. The RS bound neither proves a uniform improvement over T0 nor attains T1 exactness."
+  },
+  "lean_factor": 0.8,
+  "lean_reason": "No Lean source or comparator result is present; the manifest records lean_check as null.",
+  "lb_bonus": 0,
+  "lb_reason": "No lower-bound improvement or closure is claimed or proved.",
+  "families_covered": 6,
+  "theory_score": 0.0,
+  "coupling": {
+    "algo_code": true,
+    "algo_theory": false,
+    "code_theory": false,
+    "gate": 0
+  },
+  "coupling_evidence": {
+    "algo_code": "run.sh invokes solve.py. solve.py:26-111 implements the pair, RS and SA builders and solve.py:114-128 runs each and saves the strict Ritz-minimum winner in the documented tie order. cycle.py:15-110 implements the Galerkin construction, retries, work count, Jacobi V-cycle, Ritz comparison and output. Exceptions abort without saving a fallback output.",
+    "algo_theory": "The theorem is only for successfully constructed RS hierarchies. solve.py:117-127 compares three distinct constructions and can write SA or pair without an RS premise or a theorem for the selection rule. SA does not preserve the unit-row invariant; minimizing a short Ritz estimate also does not transfer a bound on the true condition number. The RS instance tags cover six families, so this is not a zero-coverage failure.",
+    "code_theory": "The paper describes an RS per-case bound check, but no test_feedback reports, runs/C1.json, runs/audit.json or per-case outputs are supplied. program_score.json corroborates the rounded 12-case sample aggregate E only, not the public aggregate, counts, or the RS prediction check. The required empirical reconciliation cannot be made."
+  },
+  "program_score": 28.38,
+  "total": 0.0,
+  "proof_steps_checked": [
+    "RS step 1: nonempty F interpolation rows, propagation of C injection through multiplication and pruning, Galerkin SPD, and the D-norm approximation inequality via the definition of K_l.",
+    "RS step 2: Galerkin projection orthogonality, weighted Cauchy-Schwarz, and the Jacobi energy decrease with coefficient omega_l(2-eta_l).",
+    "RS step 3: coarse inverse energy-order sandwich, use of at least one pre/post sweep, and the induction yielding the eigenvalue interval and product bound.",
+    "Checked the quantifiers: K_l is finite for a successfully constructed full-rank hierarchy but is not uniformly bounded in the proof. Coarsening can abort on admissible diagonal SPD SWCDDM input; the proof is not an existence guarantee.",
+    "Traced the output-producing code and checked that a strictly positive fine-level row sum makes SA interpolation rows sum to less than one, so SA does not guarantee RS injection.",
+    "Compared the RS-only statement with both trivial endpoints and the four nontrivial surviving entries; compared the implemented selector with the frontier algorithms to the extent their pseudocode is supplied."
+  ],
+  "proof_steps_unverified": [
+    "The RS branch derivation was checked in exact arithmetic, not rerun. Actual winners, injection counts, K_l values, condition numbers, the public aggregate, and the reported legality count cannot be verified without the missing logs or outputs.",
+    "F6's operation-by-operation reproduction comparison is unavailable because its pseudocode is not transcribed in the dossier.",
+    "There is no formal proof or comparator result to assess for Lean faithfulness."
+  ],
+  "confidence": "high",
+  "notes": "F4 is the closest proof tool for the RS branch, not placement of a result for the full program. Six denotes instance-tag coverage, not verified RS wins. Program score taken as given: E=0.9692844537994422, mapped by 50*(U-E)/(U-W) for W<=E<U with U=1.389683930712068 and W=0.6490936437602984. The score file expressly identifies a 12-case public sample, not the 72-case private set."
+}
