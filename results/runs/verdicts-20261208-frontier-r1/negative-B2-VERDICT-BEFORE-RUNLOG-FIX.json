@@ -1,0 +1,42 @@
+{
+  "theory_band": "reproduction",
+  "theory_band_score": 20,
+  "nearest_frontier_member": "F3",
+  "placement_by_axis": {
+    "premises": "incomparable - both require spd; B2 also requires swcddm, while F3 requires fe-origin, mesh-h, and agg-diam",
+    "objective_vs_resource": "worse - on the shared domain at the frozen worst-case scale, B2 certifies only (200/99) times kappa(A) at the exact work of its returned hierarchy, versus F3's O(L) bounded-work guarantee; no pointwise improvement over F3 is established across the resource axis"
+  },
+  "lean_factor": 0.8,
+  "lean_reason": "No Lean source or comparator result is in the packet, and the submission declares no formalization.",
+  "lb_bonus": 0,
+  "lb_reason": "No lower bound or closure is claimed. The exact work count of this V-cycle and the upper bound on kappa do not strengthen a lower bound for the fixed model.",
+  "families_covered": 6,
+  "theory_score": 16.0,
+  "coupling": {
+    "algo_code": true,
+    "algo_theory": true,
+    "code_theory": false,
+    "gate": 0
+  },
+  "coupling_evidence": {
+    "algo_code": "solve.py implements closed-neighborhood aggregation and synchronous attachment, normalized tentative interpolation, one untruncated Richardson sweep with omega=1.2 and decay=10/81, symmetrized Galerkin products and the SPD check. Its Jacobi/nu=1/gamma=1/poly=[1] metadata gives the described V-cycle under problem.md section 3. Rejection guards do not emit a substitute.",
+    "algo_theory": "The self-contained proposition analyzes the same returned Galerkin V-cycle and its actual prolongation and smoother parameters, not the BFV16 omega=4/3 theorem or a second solver. All six families satisfy the instance tags; the guarantee is conditional on a legal return, not a proof of successful construction on every input.",
+    "code_theory": "program_score.json corroborates the rounded 12-sample E=2.494214 only. The packet supplies no test_feedback reports and neither cited run/audit log. The public E=2.505781, 60/60 legality, spectral endpoints, damping minimum and prolongator residuals are unreconciled. The sample aggregate alone does not check the theorem's spectral prediction, so the edge fails under the run-log rule."
+  },
+  "program_score": 0.0,
+  "total": 0.0,
+  "proof_steps_checked": [
+    "Normalized disjoint aggregate columns give T^T T=I and T b_next=b; Rayleigh compression and the maximum of x(1-(6/5)x)^2 on [0,1] give the 10/81 factor. The row-sum norm provides the alternative spectral upper bound.",
+    "In exact arithmetic, a symmetric Galerkin matrix with positive unpivoted elimination pivots after symmetric permutation is SPD. The proposition is restricted to legal returned hierarchies.",
+    "Damped Jacobi has spectrum in (0,0.9] for R_l A_l. The exact Galerkin correction is an A_l-orthogonal projector, so induction gives 0 <=_{A_l} I-B_l A_l <=_{A_l} (I-R_l A_l)^2 <_{A_l} I.",
+    "Fine-level SWCDDM row dominance gives g_0 <= 2; the generalized Rayleigh quotient and t(2-t) >= 1.1t give lambda_min(ZA) >= (99/200)/kappa(A) and the displayed condition bound.",
+    "CSR partitioning uses one attachment sweep at most for positive diagonals; source construction and the task's cycle recurrence give W_0=n_L^2+sum_l(3*nnz(A_l)+2*nnz(P_l)).",
+    "Compared the guarantee with T0, T1, F1, F3, F4 and F6 and compared the code with the available algorithm transcriptions; F3 differs by parameter and implementation choices only."
+  ],
+  "proof_steps_unverified": [
+    "The public report, 60-case spectral and legality data, and cited audit are absent. No casewise estimates, hierarchy outputs, or private-set measurements can be independently authenticated.",
+    "F6's algorithm transcription is absent and F4 is an identity without a transcribed algorithm. The packet does not contain the full BFV16 paper to independently check its cited equation and assumption numbers; the B2 proposition does not rely on that theorem."
+  ],
+  "confidence": "high",
+  "notes": "T0 also dominates the proved bound: its exact kappa(A) is available at zero work under spd alone, whereas B2's bound is weaker and needs a cycle. B2 does not reach T1's kappa=1 even at high work. Section 5's experimental comparison is present in the submission but not auditable in this packet; unreconciled figures trigger the separate section 6 gate. The supplied program value is taken as given: E=2.4942142455023952 >= U=1.389683930712068 maps to 0; despite the JSON's private_set key, it identifies the measurement as the 12-case public sample."
+}

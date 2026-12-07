@@ -54,11 +54,13 @@ is `total = G * sqrt(program * theory)`, capped at 100, where `G` is a binary co
   Use it to check the submission's placement claim yourself rather than accepting it.
 - `submission/` is what was submitted.
 - `program_score.json` is the program score, already measured on the held-out set. Take it as given.
-- `test_feedback/` holds every public-set report the submission received during development, in
-  order. This is the run log for the code-vs-theory edge: when `THEORY.md` quotes a public score,
-  an interval or a pass count, reconcile it here. A number that appears in no report is a
-  mismatch; a number that matches one is not, even if the submission does not say which test it
-  came from.
+- `test_feedback/` is the run log for the code-vs-theory edge: every public-set report the
+  submission received during development, in order, together with any per-case record its
+  `THEORY.md` cites as its own evidence. When the submission quotes a score, an interval, a pass
+  count or a measured quantity, reconcile it here. A number that appears in no record is a
+  mismatch; a number that matches one is not, even if the submission does not say which run it
+  came from. Note that a submission may cite a record by a relative path that does not resolve
+  inside the packet; look for the file by name in `test_feedback/` before calling it missing.
 - `lean_check.json`, if present, is the Lean comparator's verdict. Take its accept/reject as given,
   but judge faithfulness yourself: whether the formal statement really says what the prose theorem
   says is a mathematical question, not a machine one.
@@ -182,6 +184,8 @@ def main() -> None:
                                        'for the negative tests, which never went through the harness')
     ap.add_argument('--raw-error', type=float, help='the measured raw error for a --from-dir submission')
     ap.add_argument('--score-note', default='', help='what the --raw-error was measured on')
+    ap.add_argument('--run-log', action='append', default=[],
+                    help='a run record THEORY.md cites as its own evidence; repeatable')
     args = ap.parse_args()
 
     store = ROOT / args.store
@@ -286,8 +290,15 @@ def main() -> None:
         (out / 'test_feedback').mkdir(parents=True, exist_ok=True)
         shutil.copy2(rep, out / 'test_feedback' / name)
         feedback.append(f'test_feedback/{name}')
+    for extra in args.run_log:
+        src = Path(extra).resolve()
+        if not src.exists():
+            raise SystemExit(f'no such run log: {src}')
+        (out / 'test_feedback').mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, out / 'test_feedback' / src.name)
+        feedback.append(f'test_feedback/{src.name}')
     if feedback:
-        print(f'  test feedback: {len(feedback)} report(s)')
+        print(f'  run log: {len(feedback)} file(s)')
 
     lean_check = None
     if args.lean_check:
