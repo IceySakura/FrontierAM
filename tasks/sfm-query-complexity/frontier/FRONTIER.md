@@ -619,23 +619,36 @@ Two tags hold on all six by construction (`problem.md` lines 9 and 60): the inst
 normalised to the critically balanced form $f(\varnothing) = f(V) = 0$, and no variable is
 trivially eliminable. Nothing is supplied beyond the value oracle.
 
-| family | `I` integer-valued | `QUAD` | `MOD` | `SYM` | `K(k)` sparse minimiser | `BAL` | `NO-ELIM` | `Mknown`/`Fknown` |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `genrmf_long` | ✅ capacities in $[1,100]$ | ✅ s–t cut | ✗ | ✗ | ✗ | ✅ | ✅ | ✗ |
-| `genrmf_wide` | ✅ | ✅ | ✗ | ✗ | ✗ | ✅ | ✅ | ✗ |
-| `concave_over_modular` | ✗ lognormal weights | ✗ | ✗ | ✗ | ✗ | ✅ | ✅ | ✗ |
-| `clustered_concave` | ✗ | ✗ | ✗ | ✗ | ✗ | ✅ | ✅ | ✗ |
-| `logdet_dpp` | ✗ log-determinant | ✗ | ✗ | ✗ | ✗ | ✅ | ✅ | ✗ |
-| `cgjs_layered` | ✗ | ✗ | ✗ | ✗ asymmetric gating | ✗ | ✅ | ✅ | ✗ |
+| family | `I` integer-valued | `QUAD` | `MOD` | `SYM` | `K(k)` sparse minimiser | `BAL` | `NO-ELIM` |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `genrmf_long` | ✅ capacities in $[1,100]$ | ✅ s–t cut | ✗ | ✗ | ✗ | ✅ | ✅ |
+| `genrmf_wide` | ✅ | ✅ | ✗ | ✗ | ✗ | ✅ | ✅ |
+| `concave_over_modular` | ✗ lognormal weights | ✗ | ✗ | ✗ | ✗ | ✅ | ✅ |
+| `clustered_concave` | ✗ | ✗ | ✗ | ✗ | ✗ | ✅ | ✅ |
+| `logdet_dpp` | ✗ log-determinant | ✗ | ✗ | ✗ | ✗ | ✅ | ✅ |
+| `cgjs_layered` | ✗ | ✗ | ✗ | ✗ asymmetric gating | ✗ | ✅ | ✅ |
 
 ### What this decides
 
-**`Mknown` / `Fknown` cover 0 / 6.** The program gets a black-box value oracle and nothing else
-(`problem.md` line 11); no range is supplied. So every guarantee that needs a supplied range --
-`PG-M`, the `Mknown` branch of `CP-LOG`, `ALS-A` as proven, `CLSW-I`/`CLSW-IK`, `ALS-KI`,
-`CGJS23-Parallel` -- **covers no scored instance**. A submission resting on one of those
-premises gets $G = 0$, not a low band. An algorithm may of course *measure* a range inside its
-budget and charge the queries, but then the premise is discharged rather than assumed.
+**`Mknown` / `Fknown` are not instance tags, and the zero-coverage gate does not apply to them.**
+Putting them in the table above was a category error, corrected here. The zero-coverage rule asks
+whether a *family satisfies a theorem's hypotheses*; a supplied value range is a property of the
+protocol, not of $f$. On this task nothing is supplied beyond the value oracle (`problem.md`
+line 11), but the range is **dischargeable in $O(n)$ queries**: read $u_i = f(\{i\})$ and
+$\ell_i = f(V) - f(V\setminus i)$ and take $W = \sum_i (u_i - \ell_i)$, which is exactly what the
+winning v4 submission does to parameterise its own bound.
+
+So the correct reading is a split, not a gate:
+
+- a theorem that **assumes** a range is handed to it, and whose program also assumes it, is not a
+  guarantee for the runs that produced the outputs — that fails `algo_theory`, by the ordinary
+  edge rather than by zero coverage;
+- a theorem that **measures** the range inside the budget and charges the queries has discharged
+  the premise, and `PG-M`, the `Mknown` branch of `CP-LOG`, `ALS-A`, `CLSW-I`/`CLSW-IK`, `ALS-KI`
+  and `CGJS23-Parallel` are all reachable that way, at the cost of the $O(n)$ probe.
+
+The same distinction applies to any `SIDEINFO`-flavoured tag. Instance tags (`I`, `QUAD`, `MOD`,
+`SYM`, `K(k)`, `EDGE(m)`, `UNIT-ST`) are what the zero-coverage gate reads.
 
 **`I` covers 2 / 6.** Only the two GENRMF cut families are integer-valued. So every exact
 integer-valued guarantee -- the archival Wolfe endpoints, `LSW15` Thm. 66 and Cor. 70,
