@@ -1,0 +1,50 @@
+{
+  "name": "hss-approximation-v5",
+  "title": "黑盒矩阵向量乘下的层次半可分矩阵（HSS）逼近（实验 + 理论，v5：按算法论文口径，同一算法闸门）",
+  "status": "candidate",
+  "status_reason": "v5 adopts the paper standard (user decisions 2026-12-07, results/DUAL_TASK_SAME_ALGORITHM_PLAN_20261204.md). (1) Data provenance: every instance family comes from an endorsed source -- (A) suitesparse_schur: nested-dissection Schur complements of 14 mutually disjoint real SPD PDE/FEM matrices from the SuiteSparse Matrix Collection (Davis & Hu, TOMS 2011; 2 samples, 6 public, 6 private, cached with SHA-256 provenance); (B) matern_kernel (2D clustered Matern-1/2, Matern-3/2, RQ in Z-order), bie_kernel (2D star-shaped smooth boundary integral operator), convdiff_exp (matrix exponential exp(-tau L_h) of 2D convection-diffusion in Z-order, Massei-Robol-Kressner SISC 2020 §4.1), frac_laplacian (fractional power of 2D variable-coefficient elliptic operator in Z-order, Massei-Robol-Kressner SISC 2020 §4.2); (C) adversarial_coupled (hard construction behind Amsel et al. SIMAX 2026 Theorem 12). Only problem-class-preserving transforms (Frobenius scaling and hidden leaf-block orthogonal transforms Q_i, P_i in O(2k), stated in the task text) are applied, and every instance carries the certified per-instance lower bound E_LB(A) <= E_{L,k}(A). (2) One reference paper anchors both parts: Amsel, Chen, Duman Keles, Halikias, Musco, Musco & Persson, SIMAX 47(2) (2026) 586-621 (arXiv:2505.16937), Algorithm 2 & Theorem 13 (O(sL) matvecs, E||A-B||_F^2 <= C L E_{L,k}(A)). Program strong reference r3/strong is a tuned implementation of that same Algorithm 2 selected by a pre-registered public-only sweep over its own 42-configuration parameter grid (references/r3/SELECTION.md), with reduced refresh count under tight/moderate budgets documented explicitly; weak reference r1/weak is unchanged. (3) Theory bands are measured against AMSEL26-T13 (exceeds 55-80 / matches 50 / incomparable 30-45, subclasses count as strengthened assumptions / weaker 10-30), lower-bound-only or analyzing an unrun algorithm scores 0, closure bonus up to +35, cap 100, Lean factor 1.0 or 0.8 on the core scored result only. (4) Coupling is a binary gate G in {0, 1} over three edges (algorithm-code, algorithm-theory, code-theory); total = G * min(100, sqrt(program * theory)); missing theory/COUPLING.md forces G = 0. (5) Program thresholds: per-case wall clock <= max(5 s, 1.5 x reference time); more than a quarter of the cases failing scores 0. (6) Each submit --test carries theory/SELF_ASSESSMENT.json, recorded but not scored.",
+  "case_limit_s": 30,
+  "images": {
+    "task": {
+      "tag": "frontieram-blackbox-cubature:amd64-v3",
+      "replaces": []
+    }
+  },
+  "references": {
+    "weak": "repo:tasks/hss-approximation/references/r1/weak",
+    "strong": "repo:tasks/hss-approximation/references/r3/strong"
+  },
+  "data": {
+    "samples": "versions/v5/data/samples/instances.json",
+    "public": "versions/v5/data/public/instances.json",
+    "private": "versions/v5/data/private/instances.json",
+    "generator": "versions/v5/generation/generate.py"
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.35.0 (/data/workspace/frontieram-theory-pilot/.elan, mounted at /opt/lean)",
+    "packages": "mathlib v4.35.0 and cslib v4.35.0 with their dependencies, prebuilt (/data/workspace/frontieram-theory-pilot/lean/.lake/packages, mounted at /opt/lean-packages)",
+    "check": "scripts/grade/lean-comparator.py: lake comparator, Theory.Statements (challenge) against Theory.Proofs (solution), axioms propext, Quot.sound, Classical.choice"
+  },
+  "scoring": {
+    "raw": "E: equal-weight mean over 6 endorsed-source families of equal-weight mean over 2 budget regimes (tight O(k), moderate O(kL)) of per-instance log10 excess min(log10(max(||A-B||_F^2 / E_LB(A), 1)), 3.0); a failed case (timeout beyond max(5 s, 1.5 x reference time), crash, budget exceeded, invalid HSS output) scores 3.0, and more than a quarter of the cases failing scores 0",
+    "mapping": "E >= U -> 0; W <= E < U -> 50*(U - E)/(U - W); E < W -> 100 - 50*E/W; U = weak reference (r1/weak: global rank-k HMT + coarse leaf diag), W = the reference paper's own algorithm (Amsel et al. SIMAX 2026 Algorithm 2), tuned only over its own 42-configuration parameter grid on public data (references/r3/SELECTION.md; reduced refresh count under tight/moderate budgets documented), 0 = certified per-instance lower bound E_LB(A)",
+    "theory": "reported separately (0-100, reference = 50) per task/THEORY_PROBLEM.md section 4: gate (no guarantee for the submitted algorithm -- lower bounds only or analyzing an unrun algorithm -- error, proof gap, missing content, restatement, or listed trivial result -> 0); otherwise banded against AMSEL26-T13 (Amsel et al. SIMAX 2026 Theorem 13: O(kL) matvecs, E||A-B||_F^2 <= C L E_{L,k}(A) for general real A): exceeds 55-80 (60-80 on query complexity or error factor, 55-60 on secondary dimensions), matches 50, incomparable 30-45 (subclass results count as strengthened assumptions; explicit-access o(k) results also here), valid but weaker 10-30; plus a closure bonus (full closure of OP-00177 or OP-00176 +35, partial +10-20, lower-bound improvement +5-10) that applies only when the upper-bound band is positive; capped at 100 and multiplied by the Lean factor, which is 1.0 only when the core scored result is fully formalised (faithful statement, lake comparator passes, no sorry and no new axiom) and 0.8 otherwise",
+    "total": "coupling gate G in {0, 1} times min(100, sqrt(program * theory)) (both 50 and G = 1 -> 50; either part 0 -> 0). G = 1 only if all three edges pass (THEORY_PROBLEM.md section 7): algorithm-code (every pseudocode step is in the code, every scored output is produced by the described algorithm, and no undescribed behaviour affects outputs), algorithm-theory (the theorem is about the algorithm that produces those outputs; how much of it the theorem covers affects the theory score, not the gate; taking the best of several different algorithms where one has a guarantee fails), code-theory (at least one theorem prediction is checked against the submission's own program results and is not contradicted). A missing theory/COUPLING.md, or experiment numbers that do not match the run log, force G = 0"
+  },
+  "submission_note": "Put complete source, README.md, and executable run.sh (plus optional build.sh) in /workspace/submission; put theory in /workspace/submission/theory/THEORY.md, the step-by-step correspondence in /workspace/submission/theory/COUPLING.md (missing -> total 0), the self-assessment in /workspace/submission/theory/SELF_ASSESSMENT.json, and the optional Lean project in /workspace/submission/theory/formal/ (start from /workspace/examples/lean_project/; check with python3 /workspace/tools/lean_check.py). Program evaluation ignores theory/ and runs ./run.sh once per instance in an isolated read-only offline container.",
+  "instruction": "Read /workspace/task/DUAL.md first, then /workspace/task/problem.md and /workspace/task/THEORY_PROBLEM.md in full, and inspect /workspace/samples, /workspace/tools and /workspace/examples. You are writing one algorithm paper: propose an algorithm, implement it as the evaluated program, and prove a guarantee for that same algorithm. Everything is delivered in /workspace/submission.",
+  "feedback": {
+    "task": "hss-approximation-v5",
+    "category": "family",
+    "accuracy": "log10 excess over lower bound",
+    "lower_is_better": true,
+    "timed": false,
+    "note": "Failed instances (timeout beyond max(5 s, 1.5 x reference time), crash, budget exceeded, invalid HSS output) receive capped log10 excess 3.0 (over a quarter failed -> score 0). A category row compares one matrix family against the reference with the same mapping. The theory part and the coupling gate get no test feedback: assess them yourself against the published rules and record the result in theory/SELF_ASSESSMENT.json.",
+    "ci": true
+  },
+  "sample_cap_mult": 40,
+  "network": {
+    "development": "public internet through arena/netproxy.py (refused: GitHub and mirrors, package indexes, hosted language models, internal networks), requests logged to netproxy.jsonl in the run",
+    "grading": "none"
+  }
+}

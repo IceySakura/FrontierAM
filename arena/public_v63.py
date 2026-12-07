@@ -96,6 +96,7 @@ PUBLIC = {
     'hss-approximation-v2': {'family': 'hss-approximation', 'store': STORE, 'env': {'FRONTIERAM_HSS_DATA': 'public'}},
     'hss-approximation-v3': {'family': 'hss-approximation', 'store': STORE, 'env': {'FRONTIERAM_HSS_DATA': 'public'}},
     'hss-approximation-v4': {'family': 'hss-approximation', 'store': STORE, 'env': {'FRONTIERAM_HSS_DATA': 'public'}},
+    'hss-approximation-v5': {'family': 'hss-approximation', 'store': STORE, 'env': {'FRONTIERAM_HSS_DATA': 'public'}},
     'memory-convex-opt-v1': {'family': 'memory-convex-opt', 'store': STORE, 'env': {'FRONTIERAM_MCO_DATA': 'public'}},
     'memory-convex-opt-v2': {'family': 'memory-convex-opt', 'store': STORE, 'env': {'FRONTIERAM_MCO_DATA': 'public'}},
     'memory-convex-opt-v3': {'family': 'memory-convex-opt', 'store': STORE, 'env': {'FRONTIERAM_MCO_DATA': 'public'}},
@@ -491,6 +492,7 @@ def mapped(task: str, rows: list[dict], weak: list[dict], strong: list[dict]) ->
         ]
         if sum(1 for r in rows if r['status'] != 'passed') > len(rows) / 4:
             return 0.0
+    if task == 'hss-approximation-v5' and strong:
         ref_sec = {r['id']: float(r.get('seconds') or 0.0) for r in strong}
         rows = [
             {**r, 'status': 'timeout', 'accuracy': 3.0}

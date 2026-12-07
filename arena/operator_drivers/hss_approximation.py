@@ -406,7 +406,8 @@ def main() -> None:
     failures = sum(1 for r in rows if not r['ok'])
     max_wall = max((r['wall_s'] for r in rows), default=0.0)
     agg = aggregate(rows)
-    if failures > len(rows) // 2:
+    too_many = (failures * 4 > len(rows)) if VERSION_NAME == 'v5' else (failures > len(rows) // 2)
+    if too_many:
         first_err = next((r['reason'] for r in rows if not r['ok']), 'too many failures')
         summary = {'status': 'submission_failure',
                    'reason': f'{failures}/{len(rows)} instances failed (first: {first_err})',

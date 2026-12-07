@@ -1245,6 +1245,49 @@ class HssApproximationV4(HssApproximationV3):
     VERSION = ROOT / 'tasks/hss-approximation/versions/v4'
 
 
+class HssApproximationV5(HssApproximationV4):
+    """hss-approximation v5: the paper standard (2026-12-07). Instance families come from endorsed sources
+    (SuiteSparse SPD PDE nested-dissection Schur complements, Matern/RQ 2D clustered kernels, star-shaped BIE,
+    2D convection-diffusion matrix exponential, 2D fractional elliptic operator, and Amsel et al. Theorem 12
+    coupled hard construction); both anchors come from one reference paper (Amsel et al., SIMAX 47(2) 2026,
+    Algorithm 2 & Theorem 13); per-case wall threshold max(5 s, 1.5 x ref) and >1/4 fail -> 0;
+    total = coupling gate x min(100, sqrt(program x theory))."""
+    VERSION = ROOT / 'tasks/hss-approximation/versions/v5'
+
+    def score(self, runtime, metrics, baseline):
+        from .operator_drivers.hss_approximation import ERROR_CAP, aggregate, score_100 as hss_score
+
+        part = metrics['parts'].get('candidate') or {}
+        status = part.get('status')
+        if status == 'infrastructure_failure' or status is None:
+            return {'status': 'unmeasured', 'score': None, 'reason': part.get('reason')}
+        if status != 'ok':
+            return {'status': 'submission_failure', 'score': 0.0, 'reason': part.get('reason')}
+        if baseline is None:
+            return {'status': 'ok', 'raw_error': part.get('raw_error'), 'score': None}
+        anchors = baseline['metrics']['parts']
+        ids = {row['id'] for row in part['rows']}
+        ref_wall = {r['id']: float(r.get('wall_s') or 0.0) for r in anchors['strong']['rows']}
+        eff_rows = []
+        eff_failures = 0
+        for r in part['rows']:
+            limit_s = max(5.0, 1.5 * ref_wall.get(r['id'], 0.0))
+            if not r.get('ok') or float(r.get('wall_s') or 0.0) > limit_s:
+                eff_failures += 1
+                eff_rows.append({**r, 'ok': False, 'log10_excess': ERROR_CAP})
+            else:
+                eff_rows.append(r)
+        if eff_failures * 4 > len(eff_rows):
+            return {'status': 'submission_failure', 'score': 0.0,
+                    'reason': f'{eff_failures}/{len(eff_rows)} instances failed (wall threshold max(5s, 1.5x ref))'}
+        weak_agg = aggregate([r for r in anchors['weak']['rows'] if r['id'] in ids])
+        strong_agg = aggregate([r for r in anchors['strong']['rows'] if r['id'] in ids])
+        cand_agg = aggregate(eff_rows)
+        u, w, e = weak_agg['raw_error'], strong_agg['raw_error'], cand_agg['raw_error']
+        return {'status': 'ok', 'raw_error': e, 'score': hss_score(e, u, w),
+                'families': cand_agg['families'], 'anchors': {'weak': u, 'strong': w}}
+
+
 class MemoryConvexOptV1(PublicInternetDev, OperatorTask):
     """Memory-constrained first-order convex optimization (OP-01326, experiment + theory).
     Driver arena/operator_drivers/memory_convex_opt.py enforces bit-exact persistent state memory M_bytes via
@@ -1705,7 +1748,6 @@ class SfmQueryComplexityV4(SfmQueryComplexityV3):
                 'families': cand_agg['families'], 'anchors': {'weak': u, 'strong': w}}
 
 
-
 CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2, 'galaxy-gravity-v3': GalaxyGravityV3,
            'galaxy-gravity-v4': GalaxyGravityV4,
            'polarization-demosaicking': PolarizationDemosaicking, 'polarization-demosaicking-v2': PolarizationDemosaicking,
@@ -1726,6 +1768,7 @@ CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2
            'hss-approximation-v2': HssApproximationV2,
            'hss-approximation-v3': HssApproximationV3,
            'hss-approximation-v4': HssApproximationV4,
+           'hss-approximation-v5': HssApproximationV5,
            'memory-convex-opt-v1': MemoryConvexOptV1,
            'memory-convex-opt-v2': MemoryConvexOptV2,
            'memory-convex-opt-v3': MemoryConvexOptV3,

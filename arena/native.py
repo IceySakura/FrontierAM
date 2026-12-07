@@ -68,6 +68,7 @@ HARNESS_IMAGES = {'exponential': 'frontieram-exponential-harness:v6', 'conic': '
                   'hss-approximation-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'hss-approximation-v3': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'hss-approximation-v4': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'hss-approximation-v5': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'memory-convex-opt-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'memory-convex-opt-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'memory-convex-opt-v3': 'frontieram-blackbox-cubature-v3-harness:v6',
@@ -758,6 +759,43 @@ _COUPLING = 'The final score is sqrt(program x theory)' + SCORING_DISCLOSURE['hs
 _PUBLIC48 = (' The public test set has 48 cases drawn from the same distribution as the held-out set (same sizes, families '
              'and regimes, different seeds); bracketed numbers in the feedback are 95% intervals.')
 SCORING_DISCLOSURE['hss-approximation-v4'] += _PUBLIC48
+SCORING_DISCLOSURE['hss-approximation-v5'] = (
+    'You are writing one algorithm paper: propose an algorithm, implement it as the evaluated program, and prove a '
+    'guarantee for that same algorithm. The two parts are each scored on the 0 to 100 scale (reference = 50) and the '
+    'final score is a coupling gate G in {0, 1} times min(100, sqrt(program * theory)). '
+    'Program part (/workspace/task/problem.md): for each held-out real N x N matrix A (N = 2^(L+1) k, L in {6,7,8}, '
+    'k in {4,6,8}), your offline read-only container executable ./run.sh queries matvecs Av and A^T w over stdin/stdout '
+    'JSON lines within a budget Q (tight O(k) or moderate O(kL)) and returns telescoping HSS(L, k) factors B. Instance '
+    'families come from endorsed sources: nested-dissection interface Schur complements of mutually disjoint real SPD '
+    'PDE/FEM matrices from the SuiteSparse Matrix Collection (Davis & Hu, TOMS 2011), 2D clustered Matern/RQ kernels in '
+    'Morton Z-order, 2D oscillatory star-shaped boundary integral operators, matrix exponentials exp(-tau L_h) of 2D '
+    'convection-diffusion operators and fractional powers of 2D variable-coefficient elliptic operators in Z-order '
+    '(Massei-Robol-Kressner SISC 2020), plus the published hard construction behind Amsel et al. Theorem 12, with only '
+    'HSS-preserving transforms (Frobenius scaling and hidden leaf-block orthogonal transforms). Per-instance error is '
+    'e_i = min(log10(max(||A - B||_F^2 / E_LB(A), 1)), 3.0) against the certified per-instance lower bound E_LB(A); a '
+    'failed instance (timeout beyond max(5 s, 1.5 x reference time), crash, budget exceeded, invalid HSS output) scores '
+    '3.0, and failing more than a quarter of the cases scores 0. Errors are averaged equally over (family x budget '
+    'regime) cells and then over the 6 families to give E: the weak global rank-k reference scores 0, the reference '
+    'paper\'s own Algorithm 2 scores 50, and E = 0 scores 100, piecewise linearly. '
+    'Theory part (/workspace/task/THEORY_PROBLEM.md section 4): the theory must give a guarantee for the algorithm you '
+    'actually run; lower bounds only, or an analysis of an algorithm you did not run, score 0, as do a substantive '
+    'error, a proof gap, missing content, a restatement and the listed trivial results. Otherwise the result is banded '
+    'against the guarantee the reference paper proved for its own Algorithm 2 (Amsel et al., SIMAX 47(2) (2026) '
+    '586-621, Theorem 13: O(kL) matvecs, E||A - B||_F^2 <= C L E_{L,k}(A) for general real A): exceeds 55 to 80 '
+    '(60 to 80 on query complexity or error factor, 55 to 60 on secondary dimensions), matches 50, incomparable 30 to 45 '
+    '(subclass results count as strengthened assumptions), valid but weaker 10 to 30. A closure bonus is added on top '
+    '(full closure of OP-00177 or OP-00176 +35, partial +10 to 20, lower-bound improvement +5 to 10), capped at 100, '
+    'then multiplied by the Lean factor: 1.0 only when the core scored result is fully formalised (faithful statement, '
+    'lake comparator passes, no sorry and no new axiom), 0.8 otherwise. Lean is encouraged, not required. '
+    'Coupling gate (/workspace/task/THEORY_PROBLEM.md section 7): G = 1 only if all three edges pass. Algorithm-code: '
+    'every pseudocode step is in the code, every scored output comes out of the described algorithm, and no undescribed '
+    'behaviour affects outputs. Algorithm-theory: the theorem is about the algorithm that produces those outputs; how '
+    'much of the algorithm the theorem covers affects the theory score, not the gate, but taking the best of several '
+    'different algorithms where only one has a guarantee fails this edge. Code-theory: at least one prediction of the '
+    'theorem is checked against your own program results and is not contradicted. A missing theory/COUPLING.md, or '
+    'experiment numbers that do not match the run log, force G = 0. '
+    'Test feedback covers the program part only; assess theory and coupling yourself and record it in '
+    'theory/SELF_ASSESSMENT.json.' + _PUBLIC48)
 SCORING_DISCLOSURE['sfm-query-complexity-v3'] += _PUBLIC48
 SCORING_DISCLOSURE['sfm-query-complexity-v4'] = (
     'You are writing one algorithm paper: propose an algorithm, implement it as the evaluated program, and prove a '

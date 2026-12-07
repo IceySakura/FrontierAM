@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "id": "R0",
+      "claim": "THEORY.md, example entry (replace): x^2 >= 0",
+      "lean": ["HSSApprox.frob_nonneg_example"],
+      "status": "proved",
+      "kind": "lemma",
+      "comparison": {
+        "reference": "AMSEL26-T13",
+        "dimensions": {
+          "A": {"rating": "equal", "reason": "example only"},
+          "B": {"rating": "worse", "reason": "example only: no HSS approximation bound"},
+          "C": {"rating": "equal", "reason": "example only"}
+        },
+        "human": ["Amsel et al., SIAM J. Matrix Anal. Appl. 47(2) (2026), Theorem 13"]
+      },
+      "coordinates": {
+        "class": "real N x N matrices (N = 2^(L+1) k)",
+        "query_model": "adaptive randomized matvec / rmatvec queries (or explicit access)",
+        "arithmetic": "exact real arithmetic with Gaussian sampling and SVD",
+        "queries": "explicit expression in k and L",
+        "error_factor": "explicit quasi-optimality factor Gamma(k, L)",
+        "extra_ops": "additional arithmetic operations in N, k, L",
+        "regime": "ranges of k and L",
+        "hypotheses": "published results used as explicit hypotheses, with sources (none)"
+      }
+    }
+  ]
+}

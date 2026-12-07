@@ -28,8 +28,8 @@ def sha256(path: Path) -> str:
 def measure_samples(version: str, data_dir: Path, image_id: str) -> Path:
     """Measure weak & strong references on the 12 sample instances via the formal grader driver."""
     out_file = data_dir / 'samples/reference_rows.json'
-    refs = {'weak': ROOT / 'tasks/hss-approximation/references/r1/weak',
-            'strong': ROOT / 'tasks/hss-approximation/references/r2/strong'}
+    spec = json.loads((ROOT / 'tasks/hss-approximation/versions' / version / 'task.json').read_text())
+    refs = {which: ROOT / spec['references'][which].removeprefix('repo:') for which in ('weak', 'strong')}
     rows = {}
     with tempfile.TemporaryDirectory(prefix=f'hss-{version}-sample-ref-') as tmp:
         tmp_path = Path(tmp)
@@ -98,7 +98,7 @@ def workspace_tar(version_dir: Path, data_dir: Path, destination: Path) -> int:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--version', default='v1', choices=('v1', 'v2', 'v3', 'v4'))
+    parser.add_argument('--version', default='v1', choices=('v1', 'v2', 'v3', 'v4', 'v5'))
     parser.add_argument('--force', action='store_true')
     parser.add_argument('--remeasure-samples', action='store_true')
     args = parser.parse_args()
