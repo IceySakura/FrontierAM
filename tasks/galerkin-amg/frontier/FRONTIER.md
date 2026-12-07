@@ -116,10 +116,109 @@ $W = 0.6491$）。F1 不是这道题上实践最强的方法。
 准则 5 失败的后果已记在规格第 7 节：程序分会普遍远超 50，区分度落到理论侧。这不是本题独有，
 SFM 与 HSS 同样失败这一条，根子是准则 2 与准则 5 结构性对立。
 
-## 6. 还欠的
+## 6. 各存活成员的伪代码转写（供复现检查）
+
+按规格第 1.4 节，**转写粒度取该论文自己使用的粒度**——写粗了什么都算同一个算法，写细了什么都不算。
+下面每一段都注明出处行号或式号，照抄论文的层次，不展开也不压缩。
+
+### T0 — 平凡界
+
+```text
+Z <- I        （不作预条件）
+```
+
+无需转写，列出只为完整。
+
+### F1 — `NN12`（$R_0$）
+
+论文把算法分成两层：聚合（Algorithms 5.1–5.3）与循环（Algorithm 4.1）。
+
+**Algorithm 5.1  Initial pairwise aggregation**（`NN12_2012_SISC.txt` 第 2265 行起）
+
+```text
+input : n x n matrix A = (a_ij); threshold kbar_TG
+output: nc and sets G_0, ..., G_nc
+(0) Initialize: G_0 = { i | a_ii >= (kbar_TG+1)/(kbar_TG-1) * sum_{k != i} |a_ik| }
+(1) U <- [1,n] \ G_0 ;  nc <- 0 ;  s_i <- -sum_{j != i} a_ij  for all i in U
+(2) Iterate: while U != {} do
+    (2a) Select i in U
+    (2b) Find j in U\{i} with a_ij != 0 minimizing
+         mu({i,j}) = ( -a_ij + [ 1/(a_ii+s_i+2a_ij) + 1/(a_jj+s_j+2a_ij) ]^{-1} )
+                   / ( -a_ij + [ 1/(a_ii-s_i)      + 1/(a_jj-s_j)      ]^{-1} )
+    (2c) nc <- nc + 1
+    (2d) if mu({i,j}) <= kbar_TG then G_nc = {i,j}; U <- U\{i,j}
+         else ...
+```
+
+质量阈值是**算法当场检验并强制**的：$\mu(\{i,j\}) > \bar\kappa_{\mathrm{TG}}$ 的配对直接不接受。
+这一点在和 F4 比较时是关键（F4 的 `k-bounded` 没有对应的强制机制）。
+
+**Algorithm 5.3  Multiple pairwise aggregation**（第 2461 行起）
+
+```text
+input : A; threshold kbar_TG; maximal number of passes npass; target coarsening factor tau
+output: nc, sets G_0..G_nc, aggregation matrix A_c
+(1) First pass: apply Initial pairwise aggregation to A with kbar_TG
+                -> n_c^(1), G_0, G_1^(1) .. G_{nc}^(1)
+(2) Form A^(1) <- P^T A P, with P defined by (3.2) w.r.t. G_1^(1)..G_{nc}^(1)
+(3) Iterate: for s = 2, ..., npass
+    (3a) apply Further pairwise aggregation to A with kbar_TG,
+         nc = n_c^(s-1), G_k = G_k^(s-1), A = A^(s-1)
+         -> n_c^(s), G_1^(s), ...
+```
+
+**Algorithm 4.1  Multigrid preconditioner at level $\ell$：$z \leftarrow B_\ell^{-1} r$**（第 1542 行起）
+
+```text
+(1) Relax with smoother M_l:        z  <- M_l^{-1} r
+(2) Compute residual:               r  <- r - A_l z
+(3) Restrict residual:              rc <- P_l^T r
+(4) Compute (approximate) solution ec of A_{l+1} ec = rc
+    if (l = L-1)  ec = A_L^{-1} rc
+    else: Initialize ec <- 0 ; wc <- rc
+          Iterate: for j = 0, ..., gamma-1 do
+              if (j > 0)  wc <- A_{l+1} vc
+              vc <- B_{l+1}^{-1} wc
+              ec <- ec + xi_l^{(j)} vc
+(5) Coarse grid correction:         z  <- z + P_l ec
+(6) Compute residual:               r  <- r - A_l z
+(7) Relax with smoother M_l:        z  <- z + M_l^{-1} r
+```
+
+权重 $\xi_\ell^{(j)}$ 由 (4.3)–(4.5) 定：先置 $\kappa_{L-1} = \bar\kappa_{\mathrm{TG}}$ 自底向上递推
+(4.3)，再取 $p_\ell(t)$ 为 (4.4) 的系数，$T_\gamma$ 是 (4.5) 的 Chebyshev 多项式。
+
+### F3 — `BFV16` 光顺聚合
+
+**延拓子光顺 (3.3)**：$S_l = I - \dfrac{\omega}{\lambda_l} A_l$，$\omega$ 取使
+$\varrho(S_l^2 A_l)$ 最小者（论文取 $\omega = 4/3$），$\lambda_l$ 是 $\varrho(A_l)$ 的可得上界。
+
+**Algorithm 1**（第 830 行起）
+
+```text
+given: system (2.1); prolongators I_{l+1}^l, l = 1..L-1; smoothers S_l(.,.), l = 1..L-1;
+       rhs f; smoothing and cycle parameters nu, gamma > 0
+set A_1 = A, A_{l+1} = (I_{l+1}^l)^T A_l I_{l+1}^l for l = 1..L-1, f^1 = f
+for a given iterate x, perform x <- MG(x, f), with MG(.,.) = MG_1(.,.)
+  smoothing step, for i = 1..nu:  x_l <- S_l(x_l, f^l)
+    where S_l has the form  x_l <- (I - R_l A_l) x_l + R_l f^l,
+    R_l symmetric positive definite satisfying (2.6)
+```
+
+先由聚合构造**暂定延拓子**（负责逼近），再用稀疏线性**延拓子光顺**作用其值域（负责粗层基函数的
+光滑性）——这个两步结构就是它和 F1 的算法分界，也是首跑提交 P4 步所用的技术。
+
+### F4 — `XZ17`
+
+**无算法可转写。** 定理 4.5 与 5.2 是恒等式（子空间校正恒等式、两网格收敛率的精确表达），
+不是一个产生 $Z$ 的过程。这也是把它记为**工具**而非算法保证的理由（第 2 节）。
+
+### F5 — `BCKZ13` / `AMGr`
+
+**待转写**，与该行的原文核对一并进行。
+
+## 7. 还欠的
 
 1. **F5 与 L2 的原文核对**（现为 ⚠️）。F4 已核，并据此修正了条目。
-2. **每个存活成员的伪代码转写**，按该论文自己的粒度。这决定复现检查的判决，粒度写粗了什么都算
-   同一个算法、写细了什么都不算，所以要人类专家签字。F1 的转写可从 `NN12_2012_SISC.pdf`
-   的 Algorithms 5.1–5.3 与 §4 的 (4.3)–(4.5) 取。
+2. **F5 的伪代码转写**（T0、F1、F3、F4 已转写，见第 7 节）。转写粒度要人类专家签字。
 3. **六个实例族逐族打 tag**（供闸门的零覆盖判定），特别是哪几族满足 `fe-origin` / `mesh-h`。
