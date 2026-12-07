@@ -11,6 +11,20 @@ Source: `https://agmg.eu/YvanNotay/PDF/2012_SISC_1.pdf` (the author's own site; 
 `epubs.siam.org` is blocked 403, and `dipot.ulb.ac.be` serves the same file but refuses
 byte ranges, so it cannot be completed.
 
+## Two more full texts, fetched 2026-12-07
+
+- `BCKZ13_arXiv_1204.4072v1.pdf` / `.txt` — Brannick, Chen, Kraus, Zikatanov, *Algebraic
+  multilevel preconditioners for the graph Laplacian based on matching in graphs*.
+  21 pages, 52888 chars. Theorem 4.5 at char ~23565; the $A_c \neq P^TAP$ sentence is in §4.2
+  just before (4.8). **The paper contains zero numbered Algorithm blocks** — the method is
+  specified by (4.4)–(4.9) and §5.1.
+- `XZ17_arXiv_1611.01917v1.pdf` / `.txt` — Xu & Zikatanov, *Algebraic multigrid methods*,
+  the Acta Numerica version. 128 pages, 249617 chars. Theorem 5.2 at ~55845,
+  Theorem 4.5 at ~43770, the Galerkin coarse operator $A_c = P'AP$ at ~51824.
+
+Note the id: `arxiv.org/pdf/1204.4072v2` returns an HTML "No document" page with HTTP 200, so
+`curl` succeeds and you get a 6 KB file. Always check the byte count and the page count.
+
 ## The proxy truncates a single request at roughly 2.2 MB
 
 A plain `curl` of this 2.5 MB file stalls near 2.1–2.2 MB and times out no matter how long
