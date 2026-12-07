@@ -1,6 +1,8 @@
 {
  "id": "memory-convex-opt",
  "order": 13,
+ "board": false,
+ "board_note": "2026-12-07 下架。按 results/DUAL_TASK_FRONTIER_STANDARD_20261207.md 第 2 节，本题违反两条选题准则：(2) 前沿之上没有四小时够得着的空间——线性内存档上最坏情况理论已经紧了（Nemirovski–Yudin 的 Ω(ε⁻²) 被投影次梯度以 O(d log(1/ε)) 比特达到，常数也基本紧），任何合规提交的理论分都 floor 在 20，理论侧不产生区分度；(3) 两个资源旋钮（查询 T 与内存 m）撑开二维区域，前沿从 O(d) 内存铺到 O(d²) 内存，不同成员待在不同资源区间，界函数必然交叉。已有成绩保留存档，不再出新版本。",
  "kind": "dual",
  "name": "memory-convex-opt",
  "title": "严格内存受限的一阶凸优化（双考题）",
