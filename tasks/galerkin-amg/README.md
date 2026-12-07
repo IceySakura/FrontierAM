@@ -54,9 +54,15 @@
 
 ## Baseline
 
-- **弱参照（0 分，`r1/weak`）**：不光滑的双重成对聚合 V(1,1) 循环加 L1-Jacobi（UA-AMG），本机 private 72 例 \(U = 1.6061\)。
-- **强参照（50 分，`r1/strong`）**：在公开例上按预登记规则调参的 LAMG/LAMG+ 测试向量亲和聚合加 RCM-SSOR 光滑（[`references/r1/SELECTION.md`](references/r1/SELECTION.md)），本机 private 72 例 \(W = 0.6950\)。
-- **理论参照（50 分）**：Xu–Zikatanov（*Acta Numerica* 2017）定理 4.5、5.2 与 Brannick 等（SIMAX 2013）定理 4.2。
+锚点随版本变过两次，逐版本列明，避免拿旧值去算新版本的分。
+
+| 版本 | 弱参照（0 分） | 强参照（50 分） | 本机 private 72 例 |
+| --- | --- | --- | --- |
+| `v1` | `r1/weak`：无修饰双重成对聚合 V(1,1) + L1-Jacobi | `r1/strong`：LAMG 测试向量亲和聚合 + RCM-SSOR | \(U = 1.6061\)、\(W = 0.6950\) |
+| `v2` | 同上 | `r2/strong`：16 个已发表 AMG 构造的组合 `Port16_All_t14` | \(U = 1.6061\)、\(W = 0.1823\) |
+| `v3`、`v4` | 同上，但**实例族已换成有背书来源**，故需重测 | `r3/strong`：Napov & Notay (*SISC* 2012) 自身算法，仅在其发表过的参数网格内预登记扫参 | \(U = 1.3897\)、\(W = 0.6491\)（2026-12-07 实测） |
+
+**理论侧**：`v1`–`v3` 对照单篇参照定理；`v4` 起改为按冻结的五成员人类 Pareto 前沿定位（[`frontier/FRONTIER.md`](frontier/FRONTIER.md)）。Brannick 等（`arXiv:1204.4072`）已移出前沿——其粗层算子是无权商图的拉普拉斯，原文 §4.2 明言 \(A_c \neq P^\top AP\)，而评测端一律自算 Galerkin 乘积。
 
 ## 结果解读
 
