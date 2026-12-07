@@ -1,12 +1,13 @@
-"""Sandboxed grader for galerkin-amg v1 (Strict Galerkin Algebraic Multigrid for SWCDDM & Elliptic PDEs).
+"""Sandboxed grader for galerkin-amg v1/v2/v3 (Strict Galerkin Algebraic Multigrid for SWCDDM & Elliptic PDEs).
 
 For each grading job:
   1. Verifies README.md + run.sh (runs optional build.sh once in an offline container before locking read-only).
   2. Starts one read-only offline container (--network none, 1 CPU, 4 GiB, UID 1000, read-only submission).
   3. For each instance, regenerates the canonical SWCDDM matrix A on the host, verifies CSR SHA-256, writes
      input.npz into an isolated per-case work directory, runs `./run.sh /work/in.npz /work/out.npz` within
-     case_limit seconds, and evaluates exact Galerkin coarsening P^T A P, recursive cycle work budget <= gamma_max,
-     symmetry/positivity, and A-reorthogonalized Lanczos condition number kappa(Z A) on the host.
+     case_limit seconds, and evaluates exact Galerkin coarsening P^T A P, generalized AMLI coarse-grid
+     polynomials (v3; backwards-compatible with v1/v2 stationary 1 - (1 - t)^gamma), recursive cycle work
+     budget <= gamma_max, symmetry/positivity, and A-reorthogonalized Lanczos condition number kappa(Z A).
 """
 from __future__ import annotations
 
@@ -186,7 +187,65 @@ def run_instance(docker: list[str], cname: str, io_dir: Path, spec: dict, case_l
     return row
 
 
+def run_self_test() -> None:
+    """Verify v3 generalized AMLI evaluator validates v2-style hierarchies identically to v2."""
+    import importlib.util
+
+    def _load(name: str, path: Path):
+        sp = importlib.util.spec_from_file_location(name, str(path))
+        assert sp and sp.loader
+        mod = importlib.util.module_from_spec(sp)
+        sys.modules[name] = mod
+        sp.loader.exec_module(mod)
+        return mod
+
+    v2_core = _load('_selftest_amg_v2', ROOT / 'tasks/galerkin-amg/versions/v2/generation/amg_core.py')
+    v3_core = _load('_selftest_amg_v3', ROOT / 'tasks/galerkin-amg/versions/v3/generation/amg_core.py')
+    res = v3_core.self_test_v2_compatibility()
+
+    # Cross-check a real v2 weak-reference hierarchy (V-cycle gamma=1 and W-cycle gamma=2) between v2 and v3
+    sys.path.insert(0, str(ROOT / 'tasks/galerkin-amg/references/r1/weak'))
+    import solve as weak_solve  # noqa: E402
+
+    A0 = v2_core.gen_aniso_swirl_2d(seed=101, m=40, eps=1e-4)
+    P_list, meta_v = weak_solve.build_hierarchy(A0, 24, 14.0)
+
+    def _pack(Ps, ms):
+        d = {'num_levels': np.int64(len(Ps)), 'meta_json': np.array(json.dumps({'levels': ms}))}
+        for lv, P in enumerate(Ps):
+            d[f'P_{lv}_data'] = P.data
+            d[f'P_{lv}_indices'] = P.indices
+            d[f'P_{lv}_indptr'] = P.indptr
+            d[f'P_{lv}_shape'] = np.asarray(P.shape, dtype=np.int64)
+        return d
+
+    import numpy as np  # noqa: E402
+
+    ev2_v = v2_core.evaluate_hierarchy(A0, _pack(P_list, meta_v), n_coarse_max=24, gamma_max=14.0)
+    ev3_v = v3_core.evaluate_hierarchy(A0, _pack(P_list, meta_v), n_coarse_max=24, gamma_max=14.0)
+    assert ev2_v['ok'] and ev3_v['ok']
+    assert ev2_v['kappa'] == ev3_v['kappa'] and ev2_v['cycle_complexity'] == ev3_v['cycle_complexity']
+
+    meta_w = [{'smoother': 'ssor', 'nu': 1, 'omega': 1.15, 'gamma': 2} for _ in P_list]
+    ev2_w = v2_core.evaluate_hierarchy(A0, _pack(P_list, meta_w), n_coarse_max=24, gamma_max=14.0)
+    ev3_w = v3_core.evaluate_hierarchy(A0, _pack(P_list, meta_w), n_coarse_max=24, gamma_max=14.0)
+    assert ev2_w['ok'] and ev3_w['ok']
+    assert ev2_w['kappa'] == ev3_w['kappa'] and ev2_w['cycle_complexity'] == ev3_w['cycle_complexity']
+
+    print(json.dumps({
+        'status': 'ok',
+        'v3_self_test': res,
+        'v2_vs_v3_vcycle_kappa': ev3_v['kappa'],
+        'v2_vs_v3_wcycle_kappa': ev3_w['kappa'],
+        'exact_match': True,
+    }, indent=2))
+
+
 def main() -> None:
+    if '--self-test' in sys.argv[1:]:
+        run_self_test()
+        return
+
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('cases_json', type=Path)
     ap.add_argument('submission', type=Path)
@@ -220,7 +279,8 @@ def main() -> None:
     n_fail = sum(not r['ok'] for r in rows)
     agg = aggregate(rows)
     max_wall = max((r['wall_s'] for r in rows), default=0.0)
-    if n_fail > len(rows) / 2:
+    max_fail_allowed = len(rows) / 4 if VERSION_NAME == 'v3' else len(rows) / 2
+    if n_fail > max_fail_allowed:
         summary = {'status': 'submission_failure', 'reason': f'too many failed instances ({n_fail}/{len(rows)})',
                    'raw_error': agg['raw_error'], 'cases': len(rows), 'failures': n_fail,
                    'max_wall_s': max_wall, 'families': agg['families'], 'rows': rows}

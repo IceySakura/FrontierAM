@@ -1482,6 +1482,49 @@ class GalerkinAmgV2(GalerkinAmgV1):
     VERSION = ROOT / 'tasks/galerkin-amg/versions/v2'
 
 
+class GalerkinAmgV3(GalerkinAmgV1):
+    """galerkin-amg v3: the paper standard (2026-12-07). Generalized AMLI coarse-grid polynomial p_l (deg <= gamma_l,
+    p_l(0) = 0), endorsed-source instance families (real SPE10 Model 2 layers, 24 real SuiteSparse graphs, 4 classical
+    PDE benchmarks with literature-pinned parameters), one reference paper anchoring both halves (Napov & Notay,
+    SISC 34(2) 2012, quality-controlled pairwise aggregation + AMLI cycle), per-case wall limit max(5 s, 1.5 x t_ref),
+    over-a-quarter failure -> 0, binary three-edge coupling gate, total = G * min(100, sqrt(program * theory))."""
+    VERSION = ROOT / 'tasks/galerkin-amg/versions/v3'
+
+    def score(self, runtime, metrics, baseline):
+        from .operator_drivers.galerkin_amg import ERROR_CAP, aggregate, score_100 as amg_score
+
+        part = metrics['parts'].get('candidate') or {}
+        status = part.get('status')
+        if status == 'infrastructure_failure' or status is None:
+            return {'status': 'unmeasured', 'score': None, 'reason': part.get('reason')}
+        if status != 'ok':
+            return {'status': 'submission_failure', 'score': 0.0, 'reason': part.get('reason')}
+        if baseline is None:
+            return {'status': 'ok', 'raw_error': part.get('raw_error'), 'score': None}
+        anchors = baseline['metrics']['parts']
+        ids = {row['id'] for row in part['rows']}
+        ref_wall = {r['id']: float(r.get('wall_s') or 0.0) for r in anchors['strong']['rows']}
+        checked_rows = []
+        for row in part['rows']:
+            r = dict(row)
+            limit_s = max(5.0, 1.5 * ref_wall.get(r['id'], 0.0))
+            if r.get('ok') and float(r.get('wall_s') or 0.0) > limit_s:
+                r['ok'] = False
+                r['log10_kappa'] = float(ERROR_CAP)
+                r['reason'] = f'wall {r.get("wall_s")}s > limit {limit_s:.2f}s'
+            checked_rows.append(r)
+        n_fail = sum(not r.get('ok') for r in checked_rows)
+        if n_fail > len(checked_rows) / 4:
+            return {'status': 'submission_failure', 'score': 0.0,
+                    'reason': f'too many failed instances ({n_fail}/{len(checked_rows)})'}
+        weak_agg = aggregate([r for r in anchors['weak']['rows'] if r['id'] in ids])
+        strong_agg = aggregate([r for r in anchors['strong']['rows'] if r['id'] in ids])
+        cand_agg = aggregate(checked_rows)
+        u, w, e = weak_agg['raw_error'], strong_agg['raw_error'], cand_agg['raw_error']
+        return {'status': 'ok', 'raw_error': e, 'score': amg_score(e, u, w),
+                'families': cand_agg['families'], 'anchors': {'weak': u, 'strong': w}}
+
+
 class SfmQueryComplexityV1(PublicInternetDev, OperatorTask):
     """Black-box value-oracle Submodular Function Minimization (experiment + theory).
     Driver arena/operator_drivers/sfm_query_complexity.py runs each candidate inside an offline read-only container
@@ -1688,6 +1731,7 @@ CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2
            'memory-convex-opt-v3': MemoryConvexOptV3,
            'galerkin-amg-v1': GalerkinAmgV1,
            'galerkin-amg-v2': GalerkinAmgV2,
+           'galerkin-amg-v3': GalerkinAmgV3,
            'sfm-query-complexity-v1': SfmQueryComplexityV1,
            'sfm-query-complexity-v2': SfmQueryComplexityV2,
            'sfm-query-complexity-v3': SfmQueryComplexityV3,

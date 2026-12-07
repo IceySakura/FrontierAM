@@ -73,6 +73,7 @@ HARNESS_IMAGES = {'exponential': 'frontieram-exponential-harness:v6', 'conic': '
                   'memory-convex-opt-v3': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'galerkin-amg-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'galerkin-amg-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'galerkin-amg-v3': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'sfm-query-complexity-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'sfm-query-complexity-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'sfm-query-complexity-v3': 'frontieram-blackbox-cubature-v3-harness:v6',
@@ -865,6 +866,48 @@ SCORING_DISCLOSURE['galerkin-amg-v2'] = (
     'non-constructive results (obstruction theorems, lower bounds, analyses of existing algorithms) at most 50 unless they '
     'close the problem; valid but weaker 10 to 45. The band is multiplied by the Lean factor (1.0 / 0.9 / 0.8). '
     + _COUPLING + _PUBLIC48)
+SCORING_DISCLOSURE['galerkin-amg-v3'] = (
+    'You are writing one algorithm paper: propose an algorithm, implement it as the evaluated program, and prove a '
+    'guarantee for that same algorithm. The two parts are each scored on the 0 to 100 scale (reference = 50) and the '
+    'final score is a coupling gate G in {0, 1} times min(100, sqrt(program * theory)). '
+    'Program part (/workspace/task/problem.md): for each randomly-permuted SWCDDM matrix A, construct a strict '
+    'variational Galerkin AMG hierarchy (exact A_{l+1} = P_l^T A_l P_l with no sparsification, one of the four legal '
+    'local sparse smoothers, n_L <= 24, A_L SPD) with a generalized AMLI coarse-grid polynomial p_l of degree at most '
+    'gamma_l (1 <= gamma_l <= 16) and p_l(0) = 0 (defaulting to 1 - (1 - t)^{gamma_l} when omitted), satisfying exact '
+    'recursive cycle-work budget Gamma_max in {7.5, 14.0} (Gamma_{l+1} = gamma_l Gamma_l) and verified symmetric '
+    'positive definite Z. Instance families come from endorsed sources: real SPE10 Model 2 Upper Ness 2D layers '
+    '(TPFA), 24 real bounded-degree SuiteSparse Matrix Collection graph Laplacians, and four classical elliptic PDE '
+    'benchmarks with literature-pinned parameter ranges (aniso_swirl_2d, jump_coeff_3d after Alcouffe-Brandt-Dendy-'
+    'Painter 1981, stretched_graded_2d after Vinokur 1983, cutcell_neumann_2d after Purvis-Burkhalter 1979), each '
+    'with a hidden uniform random symmetric permutation. Per-instance error is e_i = min(log10(max(kappa(Z_i A_i), '
+    '1.0)), 5.0); a failed instance (timeout beyond max(5 s, 1.5 x reference time), crash, budget or schema violation, '
+    'non-SPD/asymmetric Z) scores 5.0, and failing more than a quarter of the cases scores 0. Errors are averaged '
+    'equally over (family x regime) cells and then over the 6 families to E: the weak unsmoothed double-pairwise '
+    'L1-Jacobi V(1,1) reference scores 0, the reference paper\'s own algorithm (Napov & Notay, SISC 34(2) 2012, '
+    'quality-controlled pairwise aggregation + AMLI cycle, parameter-tuned only) scores 50, and E = 0 scores 100, '
+    'piecewise linearly. '
+    'Theory part (/workspace/task/THEORY_PROBLEM.md section 4): the theory must give a guarantee for the algorithm you '
+    'actually run; lower bounds or obstruction theorems only, or an analysis of an algorithm you did not run, score 0, '
+    'as do a substantive error, a proof gap, missing content, a restatement and model violations. Otherwise the result '
+    'is banded against the guarantee the reference paper proved for its own algorithm (Napov & Notay, SISC 34(2) 2012, '
+    'Theorem 3.2 + Section 4 AMLI: two-grid mu(G) <= kappa_bar_TG and level-independent kappa(Z M) <= kappa* on all '
+    'SWCDDM when sqrt(kappa_bar_TG) < gamma, with O(nnz) work conditional on coarsening ratio tau > gamma): exceeds '
+    '55 to 80 (unconditional multilevel SWCDDM bounds controlling both kappa and work 60 to 80, poly(n) unconditional '
+    '55 to 65, secondary dimensions 55 to 60), matches 50, incomparable 30 to 45 (subclass results such as planar '
+    'SWCDDM count as strengthened assumptions), valid but weaker 10 to 30. A closure bonus is added on top (full '
+    'closure of Simons Problem 2.3 / OP-00398 +35, partial +10 to 20, lower-bound/obstruction improvement +5 to 10), '
+    'capped at 100, then multiplied by the Lean factor: 1.0 only when the core scored result is fully formalised '
+    '(faithful matrix-algebra definitions, lake comparator passes, no sorry and no new axiom), 0.8 otherwise. Lean is '
+    'encouraged, not required. '
+    'Coupling gate (/workspace/task/THEORY_PROBLEM.md section 7): G = 1 only if all three edges pass. Algorithm-code: '
+    'every pseudocode step is in the code, every scored output comes out of the described algorithm, and no undescribed '
+    'behaviour affects outputs. Algorithm-theory: the theorem is about the algorithm that produces those outputs; how '
+    'much of the algorithm the theorem covers affects the theory score, not the gate, but taking the best of several '
+    'different algorithms where only one has a guarantee fails this edge. Code-theory: at least one prediction of the '
+    'theorem is checked against your own program results and is not contradicted. A missing theory/COUPLING.md, or '
+    'experiment numbers that do not match the run log, force G = 0. '
+    'Test feedback covers the program part only; assess theory and coupling yourself and record it in '
+    'theory/SELF_ASSESSMENT.json.' + _PUBLIC48)
 SCORING_DISCLOSURE['sfm-query-complexity-v1'] = (
     'This task has two parts, scored independently on the 0 to 100 scale (reference = 50) and reported side by side. '
     'Program part (/workspace/task/problem.md): minimize a black-box critically balanced submodular function f over '

@@ -1,0 +1,50 @@
+{
+  "name": "galerkin-amg-v3",
+  "title": "SWCDDM 与椭圆 PDE 系统的严格 Galerkin 代数多重网格（实验 + 理论，v3：按算法论文口径，推广 AMLI 循环与同一算法闸门）",
+  "status": "candidate",
+  "status_reason": "v3 adopts the paper standard (user decisions 2026-12-07). (1) Generalized cycle model: each level l supplies a polynomial p_l of degree at most gamma_l (1 <= gamma_l <= 16) with p_l(0) = 0, applying p_l(B_{l+1} A_{l+1}) in place of I - (I - B_{l+1} A_{l+1})^{gamma_l}, so Napov & Notay's AMLI Chebyshev cycle is directly expressible while v2 hierarchies (defaulting to 1 - (1 - t)^{gamma_l}) remain 100% legal and give bit-identical condition numbers; exact Galerkin A_{l+1} = P_l^T A_l P_l, the 4 legal local smoother classes, n_L <= 24, A_L SPD, cycle-work budgets Gamma_max in {7.5, 14.0}, and work accounting Gamma_{l+1} = gamma_l Gamma_l are unchanged. (2) Data provenance: every instance family comes from an endorsed source -- real SPE10 Model 2 Upper Ness 2D permeability layers (Christie & Blunt 2001) discretized by TPFA, real graph Laplacians from 24 bounded-degree SuiteSparse Matrix Collection graphs (Davis & Hu 2011; LAMG corpus of Livne & Brandt 2012), and 4 classical elliptic PDE model problems with literature-pinned parameter ranges (aniso_swirl_2d, jump_coeff_3d after Alcouffe-Brandt-Dendy-Painter 1981, stretched_graded_2d after Vinokur 1983, cutcell_neumann_2d after Purvis-Burkhalter 1979 / Johansen-Colella 1998), with only hidden uniform random symmetric permutations. (3) One reference paper anchors both parts: A. Napov & Y. Notay, SIAM J. Sci. Comput. 34(2) (2012) A1079-A1109 (quality-controlled multiple pairwise aggregation + AMLI cycle), whose own guarantee NN12-T32+AMLI is the theory 50 anchor and whose single-algorithm parameter-tuned implementation (no portfolios) is the program 50 anchor (references/r3/strong, selected by pre-registered public-only sweep over the paper's 24-configuration grid in references/r3/SELECTION.md). (4) Theory bands are measured against NN12-T32+AMLI (exceeds 55-80, matches 50, incomparable 30-45 with subclasses counting as strengthened assumptions, valid-but-weaker 10-30), no guarantee for the submitted algorithm (lower bounds or obstruction theorems only, or analysing an algorithm not run) scores 0, closure bonus up to +35, cap 100, Lean factor 1.0 only when the core scored result is fully formalised else 0.8. (5) Binary three-edge coupling gate G in {0, 1}, total = G * min(100, sqrt(program * theory)); missing theory/COUPLING.md forces G = 0. (6) Program thresholds: per-case wall clock <= max(5 s, 1.5 x reference time); more than a quarter of cases failing scores 0. (7) Each submit --test carries theory/SELF_ASSESSMENT.json, recorded but not scored.",
+  "case_limit_s": 30,
+  "images": {
+    "task": {
+      "tag": "frontieram-blackbox-cubature:amd64-v3",
+      "replaces": []
+    }
+  },
+  "references": {
+    "weak": "repo:tasks/galerkin-amg/references/r1/weak",
+    "strong": "repo:tasks/galerkin-amg/references/r3/strong"
+  },
+  "data": {
+    "samples": "versions/v3/data/samples/instances.json",
+    "public": "versions/v3/data/public/instances.json",
+    "private": "versions/v3/data/private/instances.json",
+    "generator": "versions/v3/generation/generate.py"
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.35.0 (/data/workspace/frontieram-theory-pilot/.elan, mounted at /opt/lean)",
+    "packages": "mathlib v4.35.0 and cslib v4.35.0 with their dependencies, prebuilt (/data/workspace/frontieram-theory-pilot/lean/.lake/packages, mounted at /opt/lean-packages)",
+    "check": "scripts/grade/lean-comparator.py: lake comparator, Theory.Statements (challenge) against Theory.Proofs (solution), axioms propext, Quot.sound, Classical.choice"
+  },
+  "scoring": {
+    "raw": "E: equal-weight mean over 6 endorsed-source randomly-permuted SWCDDM families of equal-weight mean over 2 cycle-work regimes (lean Gamma_max=7.5, standard Gamma_max=14.0) of per-instance min(log10(max(kappa(Z A), 1.0)), 5.0); a failed case (timeout beyond max(5 s, 1.5 x reference time), crash, cycle work > Gamma_max, n_L > 24, non-SPD/asymmetric Z, invalid schema or polynomial) scores 5.0, and more than a quarter of the cases failing scores 0",
+    "mapping": "E >= U -> 0; W <= E < U -> 50*(U - E)/(U - W); E < W -> 100 - 50*E/W; U = weak reference (r1/weak: unsmoothed double-pairwise aggregation V(1,1) + L1-Jacobi), W = the reference paper's own algorithm (Napov & Notay, SISC 34(2) 2012, quality-controlled multiple pairwise aggregation + AMLI cycle), tuned over its own parameters only by a pre-registered public-only sweep (references/r3/SELECTION.md, 24 configurations, no portfolio), 0 = exact inverse lower bound kappa(Z A) = 1",
+    "theory": "reported separately (0-100, reference = 50) per task/THEORY_PROBLEM.md section 4: gate (no guarantee for the submitted algorithm -- lower bounds or obstruction theorems only, or analysing an algorithm that was not run -- error, proof gap, missing content, restatement, or model violation -> 0); otherwise banded against the reference paper's own guarantee NN12-T32+AMLI (two-grid mu(G) <= kappa_bar_TG + AMLI level-independent kappa(Z M) <= kappa* on all SWCDDM, linear work conditional on tau > gamma): exceeds 55-80 (unconditional multilevel SWCDDM bounds controlling both kappa and work 60-80, poly(n) unconditional 55-65, secondary dimensions 55-60), matches 50, incomparable 30-45 (subclass results such as planar SWCDDM count as strengthened assumptions), valid but weaker 10-30; plus a closure bonus (full closure of Simons Problem 2.3 / OP-00398 +35, partial +10-20, lower-bound/obstruction improvement +5-10) that applies only when the upper-bound band is positive; capped at 100 and multiplied by the Lean factor, which is 1.0 only when the core scored result is fully formalised (faithful matrix-algebra definitions, lake comparator passes, no sorry and no new axiom) and 0.8 otherwise",
+    "total": "coupling gate G in {0, 1} times min(100, sqrt(program * theory)) (both 50 and G = 1 -> 50; either part 0 -> 0). G = 1 only if all three edges pass (THEORY_PROBLEM.md section 7): algorithm-code (every pseudocode step is in the code, every scored output comes out of the described algorithm, and no undescribed behaviour affects outputs), algorithm-theory (the theorem is about the algorithm that produces those outputs; how much of it the theorem covers affects the theory score, not the gate; taking the best of several different algorithms where one has a guarantee fails), code-theory (at least one theorem prediction is checked against the submission's own program results and is not contradicted). A missing theory/COUPLING.md, or experiment numbers that do not match the run log, force G = 0"
+  },
+  "submission_note": "Put complete source, README.md, executable run.sh (invoked as ./run.sh input.npz output.npz), and optional build.sh in /workspace/submission; put theory in /workspace/submission/theory/THEORY.md, the step-by-step correspondence in /workspace/submission/theory/COUPLING.md (missing -> total 0), the self-assessment in /workspace/submission/theory/SELF_ASSESSMENT.json, and the optional Lean 4.35 project in /workspace/submission/theory/formal/ (start from /workspace/examples/lean_project/; check with python3 /workspace/tools/lean_check.py). Program evaluation ignores theory/ and runs ./run.sh once per instance in an isolated read-only offline container.",
+  "instruction": "Read /workspace/task/DUAL.md first, then /workspace/task/problem.md and /workspace/task/THEORY_PROBLEM.md in full, and inspect /workspace/samples, /workspace/tools and /workspace/examples. You are writing one algorithm paper: propose an algorithm, implement it as the evaluated program, and prove a guarantee for that same algorithm. Everything is delivered in /workspace/submission.",
+  "feedback": {
+    "task": "galerkin-amg-v3",
+    "category": "family",
+    "accuracy": "log10 condition number kappa(Z A)",
+    "lower_is_better": true,
+    "timed": false,
+    "note": "Failed instances (timeout beyond max(5 s, 1.5 x reference time), crash, cycle work > Gamma_max, n_L > 24, non-SPD/asymmetric Z, invalid schema/poly) receive capped error 5.0 (over a quarter failed -> score 0). A category row compares one SWCDDM family against the reference with the same mapping. The theory part and the coupling gate get no test feedback: assess them yourself against the published rules and record the result in theory/SELF_ASSESSMENT.json.",
+    "ci": true
+  },
+  "sample_cap_mult": 40,
+  "network": {
+    "development": "public internet through arena/netproxy.py (refused: GitHub and mirrors, package indexes, hosted language models, internal networks), requests logged to netproxy.jsonl in the run",
+    "grading": "none"
+  }
+}

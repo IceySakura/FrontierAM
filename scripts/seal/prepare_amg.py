@@ -70,6 +70,7 @@ def samples_json() -> bytes:
             'n_coarse_max': inst['n_coarse_max'], 'gamma_max': inst['gamma_max'],
             'weak_log10_kappa': weak[iid]['log10_kappa'],
             'strong_log10_kappa': strong[iid]['log10_kappa'],
+            **({'strong_wall_s': strong[iid]['wall_s']} if VERSION_NAME == 'v3' else {}),
         })
     note = ('Sample SWCDDM matrices (same 6 randomly-permuted families and 2 cycle-work regimes as hidden public/private, '
             'independent seeds). Run python3 /workspace/tools/local_eval.py /workspace/submission to test locally.')
@@ -101,7 +102,7 @@ def workspace_tar(destination: Path) -> int:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--version', default='v1', choices=('v1', 'v2'))
+    ap.add_argument('--version', default='v1', choices=('v1', 'v2', 'v3'))
     ap.add_argument('--force', action='store_true')
     ap.add_argument('--remeasure-samples', action='store_true')
     args = ap.parse_args()
