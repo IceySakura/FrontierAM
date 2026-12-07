@@ -1288,6 +1288,44 @@ class HssApproximationV5(HssApproximationV4):
                 'families': cand_agg['families'], 'anchors': {'weak': u, 'strong': w}}
 
 
+class HssApproximationV6(HssApproximationV5):
+    """hss-approximation v6: the frontier standard (2026-12-07). Same instances, generator and anchors as v5; the
+    theory half is scored by position on a frozen eight-member human Pareto frontier with the query budget free,
+    explicit-entry methods priced onto that axis at Q = N, and the program half drops v5's failure-rate cliff --
+    a failed case takes the metric maximum and that is the whole penalty."""
+    VERSION = ROOT / 'tasks/hss-approximation/versions/v6'
+
+    def score(self, runtime, metrics, baseline):
+        from .operator_drivers.hss_approximation import ERROR_CAP, aggregate, score_100 as hss_score
+
+        part = metrics['parts'].get('candidate') or {}
+        status = part.get('status')
+        if status == 'infrastructure_failure' or status is None:
+            return {'status': 'unmeasured', 'score': None, 'reason': part.get('reason')}
+        if status != 'ok':
+            return {'status': 'submission_failure', 'score': 0.0, 'reason': part.get('reason')}
+        if baseline is None:
+            return {'status': 'ok', 'raw_error': part.get('raw_error'), 'score': None}
+        anchors = baseline['metrics']['parts']
+        ids = {row['id'] for row in part['rows']}
+        ref_wall = {r['id']: float(r.get('wall_s') or 0.0) for r in anchors['strong']['rows']}
+        eff_rows, eff_failures = [], 0
+        for r in part['rows']:
+            limit_s = max(5.0, 1.5 * ref_wall.get(r['id'], 0.0))
+            if not r.get('ok') or float(r.get('wall_s') or 0.0) > limit_s:
+                eff_failures += 1
+                eff_rows.append({**r, 'ok': False, 'log10_excess': ERROR_CAP})
+            else:
+                eff_rows.append(r)
+        weak_agg = aggregate([r for r in anchors['weak']['rows'] if r['id'] in ids])
+        strong_agg = aggregate([r for r in anchors['strong']['rows'] if r['id'] in ids])
+        cand_agg = aggregate(eff_rows)
+        u, w, e = weak_agg['raw_error'], strong_agg['raw_error'], cand_agg['raw_error']
+        return {'status': 'ok', 'raw_error': e, 'score': hss_score(e, u, w),
+                'families': cand_agg['families'], 'anchors': {'weak': u, 'strong': w},
+                'failures': eff_failures}
+
+
 class MemoryConvexOptV1(PublicInternetDev, OperatorTask):
     """Memory-constrained first-order convex optimization (OP-01326, experiment + theory).
     Driver arena/operator_drivers/memory_convex_opt.py enforces bit-exact persistent state memory M_bytes via
@@ -1568,6 +1606,45 @@ class GalerkinAmgV3(GalerkinAmgV1):
                 'families': cand_agg['families'], 'anchors': {'weak': u, 'strong': w}}
 
 
+class GalerkinAmgV4(GalerkinAmgV3):
+    """galerkin-amg v4: the frontier standard (2026-12-07). Same instances, generator and anchors as v3; the
+    theory half is scored by position on a frozen five-member human Pareto frontier rather than against one
+    reference paper, and the program half drops v3's failure-rate cliff -- a failed case takes the metric
+    maximum and that is the whole penalty."""
+    VERSION = ROOT / 'tasks/galerkin-amg/versions/v4'
+
+    def score(self, runtime, metrics, baseline):
+        from .operator_drivers.galerkin_amg import ERROR_CAP, aggregate, score_100 as amg_score
+
+        part = metrics['parts'].get('candidate') or {}
+        status = part.get('status')
+        if status == 'infrastructure_failure' or status is None:
+            return {'status': 'unmeasured', 'score': None, 'reason': part.get('reason')}
+        if status != 'ok':
+            return {'status': 'submission_failure', 'score': 0.0, 'reason': part.get('reason')}
+        if baseline is None:
+            return {'status': 'ok', 'raw_error': part.get('raw_error'), 'score': None}
+        anchors = baseline['metrics']['parts']
+        ids = {row['id'] for row in part['rows']}
+        ref_wall = {r['id']: float(r.get('wall_s') or 0.0) for r in anchors['strong']['rows']}
+        checked_rows = []
+        for row in part['rows']:
+            r = dict(row)
+            limit_s = max(5.0, 1.5 * ref_wall.get(r['id'], 0.0))
+            if r.get('ok') and float(r.get('wall_s') or 0.0) > limit_s:
+                r['ok'] = False
+                r['log10_kappa'] = float(ERROR_CAP)
+                r['reason'] = f'wall {r.get("wall_s")}s > limit {limit_s:.2f}s'
+            checked_rows.append(r)
+        weak_agg = aggregate([r for r in anchors['weak']['rows'] if r['id'] in ids])
+        strong_agg = aggregate([r for r in anchors['strong']['rows'] if r['id'] in ids])
+        cand_agg = aggregate(checked_rows)
+        u, w, e = weak_agg['raw_error'], strong_agg['raw_error'], cand_agg['raw_error']
+        return {'status': 'ok', 'raw_error': e, 'score': amg_score(e, u, w),
+                'families': cand_agg['families'], 'anchors': {'weak': u, 'strong': w},
+                'failures': sum(not r.get('ok') for r in checked_rows)}
+
+
 class SfmQueryComplexityV1(PublicInternetDev, OperatorTask):
     """Black-box value-oracle Submodular Function Minimization (experiment + theory).
     Driver arena/operator_drivers/sfm_query_complexity.py runs each candidate inside an offline read-only container
@@ -1748,6 +1825,45 @@ class SfmQueryComplexityV4(SfmQueryComplexityV3):
                 'families': cand_agg['families'], 'anchors': {'weak': u, 'strong': w}}
 
 
+class SfmQueryComplexityV5(SfmQueryComplexityV4):
+    """sfm-query-complexity v5: the frontier standard (2026-12-07). Same instances, generator and anchors as v4;
+    the theory half is scored by position on a frozen nineteen-member human Pareto frontier with the value-query
+    budget free, and the program half drops v4's failure-rate cliff -- a failed case takes the metric maximum
+    and that is the whole penalty."""
+    VERSION = ROOT / 'tasks/sfm-query-complexity/versions/v5'
+
+    def score(self, runtime, metrics, baseline):
+        from .operator_drivers.sfm_query_complexity import ERROR_CAP, aggregate, score_100 as sfm_score
+
+        part = metrics['parts'].get('candidate') or {}
+        status = part.get('status')
+        if status == 'infrastructure_failure' or status is None:
+            return {'status': 'unmeasured', 'score': None, 'reason': part.get('reason')}
+        if status != 'ok':
+            return {'status': 'submission_failure', 'score': 0.0, 'reason': part.get('reason')}
+        if baseline is None:
+            return {'status': 'ok', 'raw_error': part.get('raw_error'), 'score': None}
+        anchors = baseline['metrics']['parts']
+        ids = {row['id'] for row in part['rows']}
+        ref_wall = {r['id']: float(r.get('wall_s') or 0.0) for r in anchors['strong']['rows']}
+        checked_rows = []
+        for row in part['rows']:
+            r = dict(row)
+            limit_s = max(5.0, 1.5 * ref_wall.get(r['id'], 0.0))
+            if r.get('ok') and float(r.get('wall_s') or 0.0) > limit_s:
+                r['ok'] = False
+                r['smoothed_log_error'] = float(ERROR_CAP)
+                r['reason'] = f'wall {r.get("wall_s")}s > limit {limit_s:.2f}s'
+            checked_rows.append(r)
+        weak_agg = aggregate([r for r in anchors['weak']['rows'] if r['id'] in ids])
+        strong_agg = aggregate([r for r in anchors['strong']['rows'] if r['id'] in ids])
+        cand_agg = aggregate(checked_rows)
+        u, w, e = weak_agg['raw_error'], strong_agg['raw_error'], cand_agg['raw_error']
+        return {'status': 'ok', 'raw_error': e, 'score': sfm_score(e, u, w),
+                'families': cand_agg['families'], 'anchors': {'weak': u, 'strong': w},
+                'failures': sum(not r.get('ok') for r in checked_rows)}
+
+
 CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2, 'galaxy-gravity-v3': GalaxyGravityV3,
            'galaxy-gravity-v4': GalaxyGravityV4,
            'polarization-demosaicking': PolarizationDemosaicking, 'polarization-demosaicking-v2': PolarizationDemosaicking,
@@ -1769,16 +1885,19 @@ CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2
            'hss-approximation-v3': HssApproximationV3,
            'hss-approximation-v4': HssApproximationV4,
            'hss-approximation-v5': HssApproximationV5,
+           'hss-approximation-v6': HssApproximationV6,
            'memory-convex-opt-v1': MemoryConvexOptV1,
            'memory-convex-opt-v2': MemoryConvexOptV2,
            'memory-convex-opt-v3': MemoryConvexOptV3,
            'galerkin-amg-v1': GalerkinAmgV1,
            'galerkin-amg-v2': GalerkinAmgV2,
            'galerkin-amg-v3': GalerkinAmgV3,
+           'galerkin-amg-v4': GalerkinAmgV4,
            'sfm-query-complexity-v1': SfmQueryComplexityV1,
            'sfm-query-complexity-v2': SfmQueryComplexityV2,
            'sfm-query-complexity-v3': SfmQueryComplexityV3,
            'sfm-query-complexity-v4': SfmQueryComplexityV4,
+           'sfm-query-complexity-v5': SfmQueryComplexityV5,
            'continuum-estimation': ContinuumEstimation, 'fluorescence-deconvolution': FluorescenceDeconvolution}
 
 
