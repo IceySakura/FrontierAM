@@ -1117,7 +1117,8 @@ class HssApproximationV1(PublicInternetDev, OperatorTask):
         return 'public' if os.environ.get('FRONTIERAM_HSS_DATA') == 'public' else 'private'
 
     def cases(self) -> list[dict]:
-        return json.loads((self.VERSION / 'data' / self.data_set() / 'instances.json').read_text())['instances']
+        return json.loads((getattr(self, 'DATA_VERSION', self.VERSION) / 'data' / self.data_set()
+                           / 'instances.json').read_text())['instances']
 
     def suite(self, runtime=None) -> list[dict]:
         limit = self.spec.get('case_limit_s', 30)
@@ -1294,6 +1295,8 @@ class HssApproximationV6(HssApproximationV5):
     explicit-entry methods priced onto that axis at Q = N, and the program half drops v5's failure-rate cliff --
     a failed case takes the metric maximum and that is the whole penalty."""
     VERSION = ROOT / 'tasks/hss-approximation/versions/v6'
+    # Instances are inherited unchanged; only the statement differs.
+    DATA_VERSION = ROOT / 'tasks/hss-approximation/versions/v5'
 
     def score(self, runtime, metrics, baseline):
         from .operator_drivers.hss_approximation import ERROR_CAP, aggregate, score_100 as hss_score
@@ -1340,7 +1343,8 @@ class MemoryConvexOptV1(PublicInternetDev, OperatorTask):
         return 'public' if os.environ.get('FRONTIERAM_MCO_DATA') == 'public' else 'private'
 
     def cases(self) -> list[dict]:
-        return json.loads((self.VERSION / 'data' / self.data_set() / 'instances.json').read_text())['instances']
+        return json.loads((getattr(self, 'DATA_VERSION', self.VERSION) / 'data' / self.data_set()
+                           / 'instances.json').read_text())['instances']
 
     def suite(self, runtime=None) -> list[dict]:
         limit = self.spec.get('case_limit_s', 30)
@@ -1477,7 +1481,8 @@ class GalerkinAmgV1(PublicInternetDev, OperatorTask):
         return 'public' if os.environ.get('FRONTIERAM_AMG_DATA') == 'public' else 'private'
 
     def cases(self) -> list[dict]:
-        return json.loads((self.VERSION / 'data' / self.data_set() / 'instances.json').read_text())['instances']
+        return json.loads((getattr(self, 'DATA_VERSION', self.VERSION) / 'data' / self.data_set()
+                           / 'instances.json').read_text())['instances']
 
     def suite(self, runtime=None) -> list[dict]:
         limit = self.spec.get('case_limit_s', 30)
@@ -1612,6 +1617,8 @@ class GalerkinAmgV4(GalerkinAmgV3):
     reference paper, and the program half drops v3's failure-rate cliff -- a failed case takes the metric
     maximum and that is the whole penalty."""
     VERSION = ROOT / 'tasks/galerkin-amg/versions/v4'
+    # Instances are inherited unchanged; only the statement differs.
+    DATA_VERSION = ROOT / 'tasks/galerkin-amg/versions/v3'
 
     def score(self, runtime, metrics, baseline):
         from .operator_drivers.galerkin_amg import ERROR_CAP, aggregate, score_100 as amg_score
@@ -1660,7 +1667,8 @@ class SfmQueryComplexityV1(PublicInternetDev, OperatorTask):
         return 'public' if os.environ.get('FRONTIERAM_SFM_DATA') == 'public' else 'private'
 
     def cases(self) -> list[dict]:
-        return json.loads((self.VERSION / 'data' / self.data_set() / 'instances.json').read_text())['instances']
+        return json.loads((getattr(self, 'DATA_VERSION', self.VERSION) / 'data' / self.data_set()
+                           / 'instances.json').read_text())['instances']
 
     def suite(self, runtime=None) -> list[dict]:
         limit = self.spec.get('case_limit_s', 30)
@@ -1831,6 +1839,8 @@ class SfmQueryComplexityV5(SfmQueryComplexityV4):
     budget free, and the program half drops v4's failure-rate cliff -- a failed case takes the metric maximum
     and that is the whole penalty."""
     VERSION = ROOT / 'tasks/sfm-query-complexity/versions/v5'
+    # Instances are inherited unchanged; only the statement differs.
+    DATA_VERSION = ROOT / 'tasks/sfm-query-complexity/versions/v4'
 
     def score(self, runtime, metrics, baseline):
         from .operator_drivers.sfm_query_complexity import ERROR_CAP, aggregate, score_100 as sfm_score
