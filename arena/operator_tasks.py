@@ -1132,7 +1132,7 @@ class HssApproximationV1(PublicInternetDev, OperatorTask):
         env_1t = {**os.environ, 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1'}
         process = subprocess.Popen(
             [str(GRADER_PYTHON), '-B', str(ROOT / 'arena/operator_drivers/hss_samples.py'),
-             str(directory), str(self.VERSION / 'data/samples/instances.json'), cap_mult],
+             str(directory), str(getattr(self, 'DATA_VERSION', self.VERSION) / 'data/samples/instances.json'), cap_mult],
             cwd=ROOT, env=env_1t, stdout=subprocess.PIPE, stderr=(output / 'sample-service.log').open('wb'), text=True)
         if process.stdout.readline().strip() != 'ready':
             process.kill()
@@ -1358,7 +1358,7 @@ class MemoryConvexOptV1(PublicInternetDev, OperatorTask):
         env_1t = {**os.environ, 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1'}
         process = subprocess.Popen(
             [str(GRADER_PYTHON), '-B', str(ROOT / 'arena/operator_drivers/mco_samples.py'),
-             str(directory), str(self.VERSION / 'data/samples/instances.json'), cap_mult],
+             str(directory), str(getattr(self, 'DATA_VERSION', self.VERSION) / 'data/samples/instances.json'), cap_mult],
             cwd=ROOT, env=env_1t, stdout=subprocess.PIPE, stderr=(output / 'sample-service.log').open('wb'), text=True)
         if process.stdout.readline().strip() != 'ready':
             process.kill()
@@ -1682,7 +1682,7 @@ class SfmQueryComplexityV1(PublicInternetDev, OperatorTask):
         env_1t = {**os.environ, 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1'}
         process = subprocess.Popen(
             [str(GRADER_PYTHON), '-B', str(ROOT / 'arena/operator_drivers/sfm_samples.py'),
-             str(directory), str(self.VERSION / 'data/samples/instances.json'), cap_mult],
+             str(directory), str(getattr(self, 'DATA_VERSION', self.VERSION) / 'data/samples/instances.json'), cap_mult],
             cwd=ROOT, env=env_1t, stdout=subprocess.PIPE, stderr=(output / 'sample-service.log').open('wb'), text=True)
         if process.stdout.readline().strip() != 'ready':
             process.kill()
