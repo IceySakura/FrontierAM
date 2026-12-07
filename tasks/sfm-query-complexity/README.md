@@ -55,9 +55,16 @@
 
 ## Baseline
 
-- **弱参照（0 分，`r1/weak`）**：随机局部搜索（Weak-RandLocal），本机 private 72 例 \(U = 0.7458\)。
-- **强参照（50 分，`r1/strong`）**：在公开例上按预登记规则调参的缓存 QR 稳定化 Fujishige–Wolfe 最小范数点法加 1-opt 打磨（[`references/r1/SELECTION.md`](references/r1/SELECTION.md)），本机 private 72 例 \(W = 0.2413\)。v2、v3 实验部分与 v1 相同，锚点不变。
-- **理论参照（50 分）**：Ene–Nguyen（arXiv:2610.25403v2）定理 1、Chakrabarty–Graur–Jiang–Sidford（FOCS 2022）定理 1.1、Axelrod–Liu–Sidford（SODA 2020）定理 1。
+锚点随版本变过一次大的（v4 换了全部实例族），逐版本列明，避免拿旧值算新版本的分。
+
+| 版本 | 弱参照（0 分） | 强参照（50 分） | 本机 private 72 例 |
+| --- | --- | --- | --- |
+| `v1`–`v3` | `r1/weak`：随机局部搜索 Weak-RandLocal | `r1/strong`：缓存 QR 稳定化 Fujishige–Wolfe 最小范数点法 + 1-opt 打磨（[`references/r1/SELECTION.md`](references/r1/SELECTION.md)） | \(U = 0.7458\)、\(W = 0.2413\) |
+| `v4`、`v5` | 同上，但**实例族已全部换成有背书来源**，故需重测 | `r4/strong`：Chakrabarty–Jain–Kothari (NeurIPS 2014) 自身算法，仅在其发表过的参数网格内预登记扫参（[`references/r4/SELECTION.md`](references/r4/SELECTION.md)） | \(U = 0.7053\)、\(W = 0.4323\)（2026-12-07 实测） |
+
+**理论侧**：`v1`–`v4` 对照若干篇参照定理；`v5` 起改为按冻结的十九成员人类 Pareto 前沿定位（[`frontier/FRONTIER.md`](frontier/FRONTIER.md)），值查询预算轴自由。原锚点定理 CJK14 已被 Ene–Nguyen（`arXiv:2610.25403v2`）定理 1 支配；但后者的确定性实现在本题预算下实测 \(E = 0.7885\)，高于弱锚 \(0.7367\)，程序分为 0，故程序锚点仍用 CJK14。
+
+**另注**：`r4` 的代表配置与最近三个对手逐例配对后互不可分（区间均含 0，见该 `SELECTION.md` 末节）。
 
 ## 结果解读
 

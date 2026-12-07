@@ -56,10 +56,16 @@
 
 ## Baseline
 
-- **弱参照（0 分，`r1/weak`）**：全局秩-\(k\) 随机 SVD（HMT 2011）加叶对角粗估，本机 private 72 例 \(U = 2.0354\)（public 24 例 \(2.1120\)）。
-- **强参照（50 分，`r2/strong`，2026-12-02 启用）**：在 36 个公开例（12 samples + 24 public，3 种子均值，不接触私有集）上按预登记规则（[`references/r2/SELECTION.md`](references/r2/SELECTION.md)）穷举 96 个已发表人类方法配置选出：Levitt–Martinsson（SISC 2024）块置零与 \(p_{\text{half}}\) 过采样 + Amsel 等（SIMAX 2026）SVD 基与算法 1 重压缩 + Martinsson（SIMAX 2011）随机对称检测与单侧素描 + Martinsson–Tropp（*Acta Numer.* 2020）叶块行正交测试矩阵 + Halikias–Townsend（NLAA 2024 §3）固定基 40 步 CGLS 全局线性最小二乘。本机正式评测器标定：private 72 例 **\(W_{r2} = 0.4505\)**（72/72，最长 5.24 s \(\ll 24\) s 规则上限，baseline `hss-approximation-v1-20261201T191433Z-322b82`），public 24 例 \(W_{\mathrm{pub}} = 0.4015\)。（旧未调参 `r1/strong`：private \(W_{r1}=0.6761\)，旧分留档于各提交目录 `score-r1.json`。）
-- **理论参照（50 分）**：Amsel 等（SIMAX 47(2), 2026）定理 13（\(O(kL)\) 查询，\(O(L)\) 准最优）、定理 6（显式 \(2L\)）与定理 12（贪心下界 \(2-\varepsilon\)）。
-- **v2 起的锚点**：v2 更新了 `banded_inv` 与种子，按同一参照重新标定，私有 72 例 \(W = 0.4587\)、\(U = 1.9772\)；v3、v4 的实验部分与 v2 相同，锚点不变。
+锚点随版本变过一次大的（v5 换了全部实例族），逐版本列明，避免拿旧值算新版本的分。
+
+| 版本 | 弱参照（0 分） | 强参照（50 分） | 本机 private 72 例 |
+| --- | --- | --- | --- |
+| `v1`–`v4` | `r1/weak`：全局秩-\(k\) 随机 SVD（HMT 2011）+ 叶对角粗估 | `r2/strong`：96 个已发表方法配置中预登记选出的组合（[`references/r2/SELECTION.md`](references/r2/SELECTION.md)） | \(U = 2.0354\)、\(W = 0.4505\) |
+| `v5`、`v6` | 同上，但**实例族已全部换成有背书来源**，故需重测 | `r3/strong`：Amsel 等 (*SIMAX* 47(2) 2026) 的 Algorithm 2，仅在其自身参数网格内预登记扫参（[`references/r3/SELECTION.md`](references/r3/SELECTION.md)） | \(U = 1.8685\)、\(W = 0.7892\)（2026-12-07 实测） |
+
+**理论侧**：`v1`–`v5` 对照单篇参照定理；`v6` 起改为按冻结的八成员人类 Pareto 前沿定位（[`frontier/FRONTIER.md`](frontier/FRONTIER.md)），查询预算轴自由，显式取元方法按 \(Q = N\) 折算进同一根轴。原锚点定理 Amsel 定理 13 已被 Yesypenko（`arXiv:2610.04574`）推论 7 支配。
+
+**另注**：`r3` 的冠军配置与最近三个对手逐例配对后互不可分（区间均含 0，见该 `SELECTION.md` 末节），即 \(W\) 带约 \(\pm0.03\) 量级的选择噪声。
 
 ## 结果解读
 
