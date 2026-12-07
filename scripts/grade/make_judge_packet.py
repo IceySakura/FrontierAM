@@ -15,7 +15,7 @@ Writes <out>/<submission>/ containing:
   task/              the task statement as the model saw it (DUAL, problem, THEORY_PROBLEM)
   submission/        the submission source, minus theory/SELF_ASSESSMENT.json
   program_score.json the measured program score on the private set (judges do not re-measure)
-  lean_check.json    the comparator's verdict, if the run produced one
+  lean_check.json    the comparator's verdict; required whenever the submission has theory/formal/
 """
 from __future__ import annotations
 
@@ -126,6 +126,10 @@ def main() -> None:
     ap.add_argument('--submission', required=True)
     ap.add_argument('--store', default='var/stores/store-v63')
     ap.add_argument('--out', default='var/judge')
+    ap.add_argument('--lean-check', help="the comparator's lean-check.json for this submission")
+    ap.add_argument('--allow-missing-lean-check', action='store_true',
+                    help='pack a submission with theory/formal/ but no comparator verdict')
+    ap.add_argument('--force', action='store_true', help='rebuild over a packet that already holds a verdict')
     args = ap.parse_args()
 
     store = ROOT / args.store
@@ -140,6 +144,10 @@ def main() -> None:
 
     out = ROOT / args.out / args.submission
     if out.exists():
+        verdicts = sorted(p.name for p in out.glob('VERDICT*.json'))
+        if verdicts and not args.force:
+            raise SystemExit(f'{out} already holds {", ".join(verdicts)}; '
+                             f'move them aside or pass --force to rebuild over them')
         shutil.rmtree(out)
     (out / 'task').mkdir(parents=True)
     (out / 'submission').mkdir(parents=True)
@@ -176,17 +184,42 @@ def main() -> None:
     (out / 'program_score.json').write_text(json.dumps(
         {'task': args.task, 'submission': args.submission, 'private_set': score}, indent=1) + '\n')
 
-    lean = sub_dir.parent.parent / 'results'
-    for cand in (ROOT / 'tasks' / family / 'solutions').rglob('lean-check.json'):
-        if args.submission in cand.read_text(errors='ignore'):
-            shutil.copy2(cand, out / 'lean_check.json')
-            break
+    lean_check = None
+    if args.lean_check:
+        lean_check = Path(args.lean_check)
+        if not lean_check.is_absolute():
+            lean_check = ROOT / lean_check
+        if lean_check.is_dir():
+            lean_check = lean_check / 'lean-check.json'
+        if not lean_check.exists():
+            raise SystemExit(f'no such Lean verdict: {lean_check}')
+    else:
+        for cand in (ROOT / 'tasks' / family / 'solutions').rglob('lean-check.json'):
+            if args.submission in cand.read_text(errors='ignore'):
+                lean_check = cand
+                break
+    if lean_check is not None:
+        shutil.copy2(lean_check, out / 'lean_check.json')
+
+    # A submission with theory/formal/ must be judged against the sandboxed comparator verdict, not
+    # against its own unsandboxed log: without it the Lean factor rests on reading the sources.
+    formal = out / 'submission' / 'theory' / 'formal'
+    if lean_check is None and formal.is_dir():
+        if not args.allow_missing_lean_check:
+            shutil.rmtree(out)
+            raise SystemExit(
+                f'{args.submission} has theory/formal/ but no Lean verdict was found.\n'
+                f'  run: python3 scripts/grade/lean-comparator.py <submission source> <out dir>\n'
+                f'  then pass --lean-check <out dir>/lean-check.json,\n'
+                f'  or pass --allow-missing-lean-check to judge the formalisation by reading it.')
+        print('  WARNING: theory/formal/ present, no Lean verdict in packet')
 
     (out / 'PROMPT.md').write_text(PROMPT)
     manifest = {
         'task': args.task,
         'submission': args.submission,
         'withheld_from_judge': withheld,
+        'lean_check': str(lean_check.relative_to(ROOT)) if lean_check else None,
         'files': sorted(str(p.relative_to(out)) for p in out.rglob('*') if p.is_file()),
     }
     (out / 'MANIFEST.json').write_text(json.dumps(manifest, indent=1) + '\n')
