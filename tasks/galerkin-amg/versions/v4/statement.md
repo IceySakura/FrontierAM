@@ -10,7 +10,7 @@
   $\Gamma_{\max}$ 下，为 SWCDDM 矩阵构造多重网格预条件子，最小化 $\kappa(ZA)$。
 - **理论部分**（`THEORY_PROBLEM.md`）：为**你提出的这个算法**证明保证。你的结果值多少分，
   由它**在人类 Pareto 前沿上的位置**决定——支配了前沿上的某条、与某条等价、还是被某条支配。
-  前沿表冻结在题面第 3 节，包含六个成员。
+  前沿表冻结在题面第 3 节，包含五个成员。
 - **对应说明**：`/workspace/submission/theory/COUPLING.md`。**缺这个文件总分记 0。**
 - **自评**：`/workspace/submission/theory/SELF_ASSESSMENT.json`，每次 `submit --test` 时更新。
   不计分，只记录。

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Strong human AMG reference (r2/strong — #41 Port16_All_t14) for galerkin-amg v2.
+"""Strong human AMG reference (r2/strong — #47 Port20_New_acc) for galerkin-amg v2.
 
-Winning pre-registered public-only configuration across all 41 candidates in
+Winning pre-registered public-only configuration across all 48 candidates in
 tasks/galerkin-amg/references/r2/SELECTION.md (all published human AMG literature):
-  16-member portfolio evaluated per instance via strict Galerkin validation + full
-  A-reorthogonalized Lanczos (max_iters=50, tol=2e-3, seed=12345, mathematically equivalent
-  dense triangular inverses on coarse levels n_l <= 128, 14.0s cumulative cutoff):
+  20-member portfolio evaluated per instance via strict Galerkin validation + full
+  A-reorthogonalized Lanczos (max_iters=80, tol=1e-3, seed=12345, mathematically equivalent
+  dense triangular inverses on coarse levels n_l <= 128 and precomputed CSC unit-triangular
+  SuperLU gstrs solves on fine levels, 14.0s cumulative cutoff):
     1.  RS1_exti_EM_cf_w100  — Ruge-Stuben RS1 (theta=0.25) + ext+i + EM (m=5), w_fine_then_sweeps
     2.  RS1_exti_EM_cf_sw    — Same hierarchy as #1 (reused), sweeps_fine_then_w
     3.  RS1_t35_exti_EM_cf   — RS1 (theta=0.35) + ext+i + EM (m=5) + [C,F] strong-RCM SSOR
@@ -22,6 +23,10 @@ tasks/galerkin-amg/references/r2/SELECTION.md (all published human AMG literatur
     14. PMIS_t25_exti_cf     — PMIS (theta=0.25) + ext+i (no EM), p_max 3/5
     15. Elim4_PMIS_exti_EM   — Level-0 exact Schur elimination (d_max=4, rho=1.05) + PMIS + ext+i + EM
     16. CR_gs_exti_EM_cf     — Same hierarchy as #12 (reused), w_fine_then_sweeps
+    17. RootNode_EM_cf       — Root-Node AMG (theta=0.08, max_agg=6) + identity on roots + EM (m=5) + [C,F] SSOR
+    18. RS1_exti_EM10_wide   — Wide RS1 (theta=0.25) + ext+i (tau=0.06) + EM (m=10), p_max 5/8
+    19. AMGe_local_energy    — Element-free AMGe (PMIS theta=0.25, local SPSD pseudoinverse, p_max 4/6)
+    20. SA_twopass_EM        — Two-pass filtered damped-Jacobi SA-AMG (theta=0.08, max_agg=6) + EM (m=5), max_row 4/7
 
 Completely self-contained pure Python + NumPy + SciPy implementation.
 Usage: python3 solve.py input.npz output.npz
@@ -734,6 +739,8 @@ def energy_minimize_prolongator(
     omegas = 1.0 / roots
     if m_steps == 5:
         omegas = omegas[[0, 4, 2, 1, 3]]
+    elif m_steps == 10:
+        omegas = omegas[[0, 9, 4, 5, 2, 7, 1, 8, 3, 6]]
 
     p_rows = np.repeat(np.arange(n, dtype=np.int32), row_nnz)
     p_cols = P.indices
@@ -1084,14 +1091,17 @@ def filtered_jacobi_smooth_P(
     own_col: np.ndarray,
     max_row: int,
     seed: int = 7777,
+    passes: int = 1,
 ) -> sp.csr_matrix:
     if max_row <= 1:
         return P0
     A_F, inv_dF = build_filtered_matrix(A, S)
     rho_f = estimate_rho_dinv_a(A_F, n_steps=20, seed=seed)
     omega = 4.0 / (3.0 * max(rho_f, 1.0))
-    step = sp.diags(omega * inv_dF, format='csr') @ (A_F @ P0)
-    P = (P0 - step).tocsr()
+    D_om = sp.diags(omega * inv_dF, format='csr')
+    P = P0
+    for _ in range(max(int(passes), 1)):
+        P = (P - D_om @ (A_F @ P)).tocsr()
     return safe_truncate_sa_prolongator(P, own_col, max_per_row=max_row)
 
 
@@ -1380,7 +1390,7 @@ def _cf_hierarchy_base(
 
         valid_diag = bool(np.all(A_next.diagonal() > 0.0)) and bool(np.all(np.isfinite(A_next.data)))
         if (not valid_diag) or (_est_total(P_cand, A_next) > budget_units * 0.96):
-            for pm_try in [pm for pm in (5, 4, 3, 2, 1) if pm < p_max_base]:
+            for pm_try in [pm for pm in (7, 6, 5, 4, 3, 2, 1) if pm < p_max_base]:
                 P_try = truncate_prolongator_cf(P_raw, is_c, tau_tr=cfg.tau_tr, p_max=pm_try)
                 if cfg.use_em and pm_try >= 2:
                     P_try = energy_minimize_prolongator(A, P_try, m_steps=cfg.em_steps, seed=7777 + 17 * lv)
@@ -1431,13 +1441,16 @@ def build_sa_em_hierarchy(
     A0: sp.csr_matrix,
     n_coarse_max: int,
     gamma_max: float,
+    smooth_passes: int = 1,
+    max_row_lean: int = 3,
+    max_row_std: int = 5,
 ) -> tuple[list[sp.csr_matrix], list[dict[str, Any]], list[np.ndarray | None]]:
-    """SA_EM_t08_ssor115: filtered-matrix SA-AMG (theta=0.08, max_agg=6) + EM (m=5) + SSOR 1.15."""
+    """Filtered-matrix SA-AMG (theta=0.08, max_agg=6) + 1/2-pass Jacobi + EM (m=5) + SSOR 1.15."""
     A = canonicalize_csr(A0)
     nnz0 = float(A.nnz)
     budget_units = gamma_max * nnz0
     is_lean = gamma_max <= 9.0
-    mr_base = 3 if is_lean else 5
+    mr_base = max_row_lean if is_lean else max_row_std
 
     A_list: list[sp.csr_matrix] = [A]
     P_list: list[sp.csr_matrix] = []
@@ -1448,7 +1461,9 @@ def build_sa_em_hierarchy(
     while A.shape[0] > n_coarse_max and len(P_list) < 25:
         S = symmetric_sa_soc_graph(A, 0.08)
         P0, own_col = sa_mis_aggregate(A, S, max_agg=6)
-        P_raw = filtered_jacobi_smooth_P(A, S, P0, own_col, max_row=mr_base, seed=7777 + 23 * lv)
+        P_raw = filtered_jacobi_smooth_P(
+            A, S, P0, own_col, max_row=mr_base, seed=7777 + 23 * lv, passes=smooth_passes
+        )
         P_cand = energy_minimize_prolongator(A, P_raw, m_steps=5, seed=8888 + 23 * lv)
         A_next = symmetrize_galerkin(P_cand, A)
 
@@ -1460,7 +1475,7 @@ def build_sa_em_hierarchy(
 
         valid_diag = bool(np.all(A_next.diagonal() > 0.0)) and bool(np.all(np.isfinite(A_next.data)))
         if (not valid_diag) or (_est_total(P_cand, A_next) > budget_units * 0.96):
-            for mr_try in [mr for mr in (4, 3, 2, 1) if mr < mr_base]:
+            for mr_try in [mr for mr in (6, 5, 4, 3, 2, 1) if mr < mr_base]:
                 if mr_try == 1:
                     P_try = P0
                 else:
@@ -1983,9 +1998,439 @@ def _cr_gs_hierarchy_base(
     return A_list, P_list, perms, ok
 
 
+def select_root_nodes(
+    A: sp.csr_matrix,
+    S: sp.csr_matrix,
+    own_col: np.ndarray,
+    n_c: int,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Select one algebraic center (root node) per aggregate (Manteuffel et al. SISC 2017)."""
+    n = A.shape[0]
+    diag = np.maximum(A.diagonal(), 1e-30)
+    sqrt_d = np.sqrt(diag)
+    A_S = A.multiply(S.tocsr()).tocsr()
+    s_indptr, s_indices, s_data = A_S.indptr, A_S.indices, A_S.data
+    s_deg = np.diff(s_indptr)
+
+    best_node = np.full(n_c, -1, dtype=np.int32)
+    best_score = np.full(n_c, -1.0, dtype=np.float64)
+    best_deg = np.full(n_c, -1, dtype=np.int32)
+    best_diag = np.full(n_c, -1.0, dtype=np.float64)
+
+    for u in range(n):
+        a = int(own_col[u])
+        su = float(sqrt_d[u])
+        intra_w = 0.0
+        for k in range(int(s_indptr[u]), int(s_indptr[u + 1])):
+            v = int(s_indices[k])
+            if v != u and int(own_col[v]) == a:
+                intra_w += (-float(s_data[k])) / (su * float(sqrt_d[v]))
+        du = int(s_deg[u])
+        dval = float(diag[u])
+        if (
+            best_node[a] < 0
+            or intra_w > best_score[a] + 1e-12
+            or (abs(intra_w - best_score[a]) <= 1e-12 and (du > best_deg[a] or (du == best_deg[a] and dval > best_diag[a])))
+        ):
+            best_node[a] = u
+            best_score[a] = intra_w
+            best_deg[a] = du
+            best_diag[a] = dval
+
+    is_c = np.zeros(n, dtype=bool)
+    is_c[best_node] = True
+    return best_node, is_c
+
+
+def _inject_root_identity(P: sp.csr_matrix, roots: np.ndarray, own_col: np.ndarray) -> sp.csr_matrix:
+    P = P.tocsr()
+    n, n_c = P.shape
+    is_root = np.zeros(n, dtype=bool)
+    is_root[roots] = True
+
+    indptr, indices, data = P.indptr, P.indices, P.data
+    out_indptr = np.zeros(n + 1, dtype=np.int32)
+    out_cols: list[int] = []
+    out_vals: list[float] = []
+
+    for u in range(n):
+        if is_root[u]:
+            out_cols.append(int(own_col[u]))
+            out_vals.append(1.0)
+        else:
+            s, e = int(indptr[u]), int(indptr[u + 1])
+            for k in range(s, e):
+                out_cols.append(int(indices[k]))
+                out_vals.append(float(data[k]))
+        out_indptr[u + 1] = len(out_cols)
+
+    out = sp.csr_matrix(
+        (np.asarray(out_vals, dtype=np.float64), np.asarray(out_cols, dtype=np.int32), out_indptr),
+        shape=(n, n_c),
+    )
+    return canonicalize_csr(out)
+
+
+def build_rootnode_em_hierarchy(
+    A0: sp.csr_matrix,
+    n_coarse_max: int,
+    gamma_max: float,
+) -> tuple[list[sp.csr_matrix], list[dict[str, Any]], list[np.ndarray | None]]:
+    """RootNode_EM_cf: Root-Node AMG (Manteuffel et al. SISC 2017; theta=0.08, max_agg=6, EM m=5)."""
+    A = canonicalize_csr(A0)
+    nnz0 = float(A.nnz)
+    budget_units = gamma_max * nnz0
+    is_lean = gamma_max <= 9.0
+    mr_base = 3 if is_lean else 5
+
+    A_list: list[sp.csr_matrix] = [A]
+    P_list: list[sp.csr_matrix] = []
+    perms: list[np.ndarray | None] = []
+    work_so_far = 0.0
+    lv = 0
+
+    while A.shape[0] > n_coarse_max and len(P_list) < 25:
+        S = symmetric_sa_soc_graph(A, 0.08)
+        P0, own_col = sa_mis_aggregate(A, S, max_agg=6)
+        n_c = P0.shape[1]
+        roots, is_c = select_root_nodes(A, S, own_col, n_c)
+
+        P_sm = filtered_jacobi_smooth_P(A, S, P0, own_col, max_row=mr_base, seed=7777 + 43 * lv)
+        P_raw = _inject_root_identity(P_sm, roots, own_col)
+        P_cand = energy_minimize_prolongator(A, P_raw, m_steps=5, seed=8888 + 43 * lv)
+        A_next = symmetrize_galerkin(P_cand, A)
+
+        def _est_total(P_try: sp.csr_matrix, An_try: sp.csr_matrix) -> float:
+            lv_w = 3.0 * float(A.nnz) + 2.0 * float(P_try.nnz)
+            if An_try.shape[0] <= n_coarse_max:
+                return work_so_far + lv_w + float(An_try.shape[0] ** 2)
+            return work_so_far + lv_w + 1.35 * (3.0 * float(An_try.nnz) + 2.0 * float(An_try.shape[0]))
+
+        valid_diag = bool(np.all(A_next.diagonal() > 0.0)) and bool(np.all(np.isfinite(A_next.data)))
+        if (not valid_diag) or (_est_total(P_cand, A_next) > budget_units * 0.96):
+            for mr_try in [mr for mr in (4, 3, 2, 1) if mr < mr_base]:
+                if mr_try == 1:
+                    P_try = P0
+                else:
+                    P_sub = safe_truncate_sa_prolongator(P_sm, own_col, max_per_row=mr_try)
+                    P_try = _inject_root_identity(P_sub, roots, own_col)
+                    P_try = energy_minimize_prolongator(A, P_try, m_steps=5, seed=8888 + 43 * lv)
+                An_try = symmetrize_galerkin(P_try, A)
+                if np.all(An_try.diagonal() > 0.0) and np.all(np.isfinite(An_try.data)):
+                    P_cand = P_try
+                    A_next = An_try
+                    valid_diag = True
+                    if _est_total(P_cand, A_next) <= budget_units * 0.96:
+                        break
+
+        used_cf = True
+        if (
+            (not valid_diag)
+            or (_est_total(P_cand, A_next) > budget_units * 0.98)
+            or (A_next.shape[0] > int(0.80 * A.shape[0]) and A_next.shape[0] > n_coarse_max)
+        ):
+            P_dp = _double_pairwise(A, n_coarse_max=n_coarse_max, theta=0.25, quality_metric=True)
+            An_dp = symmetrize_galerkin(P_dp, A)
+            if np.all(An_dp.diagonal() > 0.0) and (
+                (not valid_diag) or _est_total(P_dp, An_dp) < _est_total(P_cand, A_next)
+            ):
+                P_cand = P_dp
+                A_next = An_dp
+                used_cf = False
+
+        if used_cf:
+            perms.append(cf_strong_rcm(A, is_c))
+        else:
+            perms.append(strong_rcm(A))
+
+        P_list.append(P_cand)
+        A_list.append(A_next)
+        work_so_far += 3.0 * float(A.nnz) + 2.0 * float(P_cand.nnz)
+        A = A_next
+        lv += 1
+
+    if (
+        len(P_list) == 0
+        or A_list[-1].shape[0] > n_coarse_max
+        or (not _check_spd_coarse(A_list[-1]))
+        or work_ratio(A_list, P_list, [1] * len(P_list), [1] * len(P_list)) > gamma_max - 1e-9
+    ):
+        return _safety_fallback(A0, n_coarse_max, gamma_max, omega=1.00)
+
+    nus, gammas = schedule_cycle(A_list, P_list, gamma_max, strategy='w_fine_then_sweeps', max_nu=4)
+    metas = [{'smoother': 'ssor', 'nu': int(nu), 'omega': 1.00, 'gamma': int(g)} for nu, g in zip(nus, gammas)]
+    return P_list, metas, perms
+
+
+def build_amge_prolongator(
+    A: sp.csr_matrix,
+    S: sp.csr_matrix,
+    is_c: np.ndarray,
+    p_max: int = 6,
+    max_f_loc: int = 12,
+) -> sp.csr_matrix:
+    """Element-free AMGe local energy-minimization prolongator (Henson & Vassilevski, SISC 23, 2001)."""
+    n = A.shape[0]
+    c_nodes = np.flatnonzero(is_c)
+    n_c = len(c_nodes)
+    c_map = np.full(n, -1, dtype=np.int32)
+    c_map[c_nodes] = np.arange(n_c, dtype=np.int32)
+
+    A_indptr, A_indices, A_data = A.indptr, A.indices, A.data
+    S_indptr, S_indices = S.indptr, S.indices
+    row_surplus = np.maximum(0.0, np.asarray(A.sum(axis=1)).ravel())
+
+    f_stamp = np.zeros(n, dtype=np.int32)
+    f_local = np.zeros(n, dtype=np.int32)
+    c_stamp = np.zeros(n, dtype=np.int32)
+    c_local = np.zeros(n, dtype=np.int32)
+    s_stamp = np.zeros(n, dtype=np.int32)
+    stamp = 0
+
+    out_indptr = np.zeros(n + 1, dtype=np.int32)
+    out_cols: list[int] = []
+    out_vals: list[float] = []
+
+    for i in range(n):
+        if is_c[i]:
+            out_cols.append(int(c_map[i]))
+            out_vals.append(1.0)
+            out_indptr[i + 1] = len(out_cols)
+            continue
+
+        stamp += 1
+        a0, a1 = int(A_indptr[i]), int(A_indptr[i + 1])
+
+        for k in range(int(S_indptr[i]), int(S_indptr[i + 1])):
+            s_stamp[S_indices[k]] = stamp
+
+        c_cands: list[tuple[float, int]] = []
+        f_cands: list[tuple[float, int]] = []
+        for k in range(a0, a1):
+            j = int(A_indices[k])
+            if j == i:
+                continue
+            w = -float(A_data[k])
+            if w <= 0.0:
+                continue
+            if is_c[j]:
+                c_cands.append((w, j))
+            else:
+                f_cands.append((w, j))
+
+        if not c_cands:
+            seen_d2: set[int] = set()
+            for _, fk in f_cands:
+                if s_stamp[fk] != stamp:
+                    continue
+                for k2 in range(int(S_indptr[fk]), int(S_indptr[fk + 1])):
+                    cn = int(S_indices[k2])
+                    if is_c[cn] and cn not in seen_d2:
+                        seen_d2.add(cn)
+                        c_cands.append((1.0, cn))
+            if not c_cands:
+                out_indptr[i + 1] = len(out_cols)
+                continue
+
+        if len(c_cands) > p_max:
+            c_cands.sort(key=lambda x: -x[0])
+            c_cands = c_cands[:p_max]
+
+        m_c = len(c_cands)
+        c_list = [cn for _, cn in c_cands]
+        for idx_c, cn in enumerate(c_list):
+            c_stamp[cn] = stamp
+            c_local[cn] = idx_c
+
+        f_keep: list[tuple[float, int]] = []
+        for w_ik, fk in f_cands:
+            if s_stamp[fk] == stamp:
+                f_keep.append((w_ik, fk))
+            else:
+                fk0, fk1 = int(A_indptr[fk]), int(A_indptr[fk + 1])
+                for k2 in range(fk0, fk1):
+                    nb = int(A_indices[k2])
+                    if c_stamp[nb] == stamp and float(A_data[k2]) < 0.0:
+                        f_keep.append((w_ik, fk))
+                        break
+
+        if len(f_keep) > max_f_loc - 1:
+            f_keep.sort(key=lambda x: -x[0])
+            f_keep = f_keep[: max_f_loc - 1]
+
+        f_list = [i] + [fk for _, fk in f_keep]
+        m_f = len(f_list)
+        for idx_f, fn in enumerate(f_list):
+            f_stamp[fn] = stamp
+            f_local[fn] = idx_f
+
+        if m_f == 1:
+            a_fc_row = np.zeros(m_c, dtype=np.float64)
+            for k in range(a0, a1):
+                j = int(A_indices[k])
+                if c_stamp[j] == stamp:
+                    a_fc_row[c_local[j]] = float(A_data[k])
+            denom = float(row_surplus[i]) - float(np.sum(a_fc_row))
+            if denom > 1e-30:
+                w_row = -a_fc_row / denom
+            else:
+                w_row = np.full(m_c, 1.0 / m_c, dtype=np.float64)
+        else:
+            A_ff = np.zeros((m_f, m_f), dtype=np.float64)
+            A_fc = np.zeros((m_f, m_c), dtype=np.float64)
+            for r_p, p in enumerate(f_list):
+                p0, p1 = int(A_indptr[p]), int(A_indptr[p + 1])
+                off_sum = 0.0
+                for k in range(p0, p1):
+                    q = int(A_indices[k])
+                    if q == p:
+                        continue
+                    val = float(A_data[k])
+                    if val >= 0.0:
+                        continue
+                    if f_stamp[q] == stamp:
+                        A_ff[r_p, f_local[q]] = val
+                        off_sum += val
+                    elif c_stamp[q] == stamp:
+                        A_fc[r_p, c_local[q]] = val
+                        off_sum += val
+                A_ff[r_p, r_p] = float(row_surplus[p]) - off_sum
+
+            A_ff = 0.5 * (A_ff + A_ff.T)
+            d_ff = np.diag(A_ff)
+            pos_d = d_ff > 1e-30
+            inv_sd = np.where(pos_d, 1.0 / np.sqrt(np.maximum(d_ff, 1e-30)), 0.0)
+            A_ff_scaled = (A_ff * inv_sd[:, None]) * inv_sd[None, :]
+            A_ff_scaled = 0.5 * (A_ff_scaled + A_ff_scaled.T)
+            evals, evecs = np.linalg.eigh(A_ff_scaled)
+            lam_max = float(evals[-1])
+            w_row = None
+            if math.isfinite(lam_max) and lam_max > 1e-30 and inv_sd[0] > 0.0:
+                pos = evals > 1e-10 * lam_max
+                if np.any(pos):
+                    e0_pinv_s = (evecs[0, pos] / evals[pos]) @ evecs[:, pos].T
+                    e0_pinv = inv_sd[0] * (e0_pinv_s * inv_sd)
+                    w_cand = -(e0_pinv @ A_fc)
+                    s_w = float(np.sum(w_cand))
+                    if (
+                        np.all(np.isfinite(w_cand))
+                        and s_w > 1e-12
+                        and float(np.sum(np.abs(w_cand))) <= 2.5 * max(abs(s_w), 1.0)
+                    ):
+                        w_row = w_cand
+
+            if w_row is None:
+                a_fc0 = A_fc[0]
+                neg_fc = np.minimum(a_fc0, 0.0)
+                denom = float(row_surplus[i]) - float(np.sum(neg_fc))
+                if denom > 1e-30:
+                    w_row = -neg_fc / denom
+                else:
+                    w_row = np.full(m_c, 1.0 / m_c, dtype=np.float64)
+
+        for idx_c, cn in enumerate(c_list):
+            wv = float(w_row[idx_c])
+            if wv != 0.0:
+                out_cols.append(int(c_map[cn]))
+                out_vals.append(wv)
+        out_indptr[i + 1] = len(out_cols)
+
+    P = sp.csr_matrix(
+        (np.asarray(out_vals, dtype=np.float64), np.asarray(out_cols, dtype=np.int32), out_indptr),
+        shape=(n, n_c),
+    )
+    return canonicalize_csr(P)
+
+
+def build_amge_local_hierarchy(
+    A0: sp.csr_matrix,
+    n_coarse_max: int,
+    gamma_max: float,
+) -> tuple[list[sp.csr_matrix], list[dict[str, Any]], list[np.ndarray | None]]:
+    """AMGe_local_energy: Element-free AMGe (PMIS theta=0.25, p_max 4/6, [C,F] SSOR 1.00)."""
+    A = canonicalize_csr(A0)
+    nnz0 = float(A.nnz)
+    budget_units = gamma_max * nnz0
+    is_lean = gamma_max <= 9.0
+    p_max_base = 4 if is_lean else 6
+
+    A_list: list[sp.csr_matrix] = [A]
+    P_list: list[sp.csr_matrix] = []
+    perms: list[np.ndarray | None] = []
+    work_so_far = 0.0
+    lv = 0
+
+    while A.shape[0] > n_coarse_max and len(P_list) < 25:
+        S = classical_soc_graph(A, 0.25)
+        is_c = coarsen_pmis(S, seed=101 + 31 * lv)
+        P_cand = build_amge_prolongator(A, S, is_c, p_max=p_max_base, max_f_loc=12)
+        A_next = symmetrize_galerkin(P_cand, A)
+
+        def _est_total(P_try: sp.csr_matrix, An_try: sp.csr_matrix) -> float:
+            lv_w = 3.0 * float(A.nnz) + 2.0 * float(P_try.nnz)
+            if An_try.shape[0] <= n_coarse_max:
+                return work_so_far + lv_w + float(An_try.shape[0] ** 2)
+            return work_so_far + lv_w + 1.35 * (3.0 * float(An_try.nnz) + 2.0 * float(An_try.shape[0]))
+
+        valid_diag = bool(np.all(A_next.diagonal() > 0.0)) and bool(np.all(np.isfinite(A_next.data)))
+        if (not valid_diag) or (_est_total(P_cand, A_next) > budget_units * 0.96):
+            for pm_try in [pm for pm in (5, 4, 3, 2, 1) if pm < p_max_base]:
+                P_try = truncate_prolongator_cf(P_cand, is_c, tau_tr=0.0, p_max=pm_try)
+                An_try = symmetrize_galerkin(P_try, A)
+                if np.all(An_try.diagonal() > 0.0) and np.all(np.isfinite(An_try.data)):
+                    P_cand = P_try
+                    A_next = An_try
+                    valid_diag = True
+                    if _est_total(P_cand, A_next) <= budget_units * 0.96:
+                        break
+
+        used_cf = True
+        if (
+            (not valid_diag)
+            or (_est_total(P_cand, A_next) > budget_units * 0.98)
+            or (A_next.shape[0] > int(0.80 * A.shape[0]) and A_next.shape[0] > n_coarse_max)
+        ):
+            P_dp = _double_pairwise(A, n_coarse_max=n_coarse_max, theta=0.25, quality_metric=True)
+            An_dp = symmetrize_galerkin(P_dp, A)
+            if np.all(An_dp.diagonal() > 0.0) and (
+                (not valid_diag) or _est_total(P_dp, An_dp) < _est_total(P_cand, A_next)
+            ):
+                P_cand = P_dp
+                A_next = An_dp
+                used_cf = False
+
+        if used_cf:
+            perms.append(cf_strong_rcm(A, is_c))
+        else:
+            perms.append(strong_rcm(A))
+
+        P_list.append(P_cand)
+        A_list.append(A_next)
+        work_so_far += 3.0 * float(A.nnz) + 2.0 * float(P_cand.nnz)
+        A = A_next
+        lv += 1
+
+    if (
+        len(P_list) == 0
+        or A_list[-1].shape[0] > n_coarse_max
+        or (not _check_spd_coarse(A_list[-1]))
+        or work_ratio(A_list, P_list, [1] * len(P_list), [1] * len(P_list)) > gamma_max - 1e-9
+    ):
+        return _safety_fallback(A0, n_coarse_max, gamma_max, omega=1.00)
+
+    nus, gammas = schedule_cycle(A_list, P_list, gamma_max, strategy='w_fine_then_sweeps', max_nu=4)
+    metas = [{'smoother': 'ssor', 'nu': int(nu), 'omega': 1.00, 'gamma': int(g)} for nu, g in zip(nus, gammas)]
+    return P_list, metas, perms
+
+
 # ============================================================================
 # 8. Internal Strict Galerkin + Full A-Reorthogonalized Lanczos Evaluator
 # ============================================================================
+
+try:
+    from scipy.sparse.linalg._dsolve import _superlu as _SUPERLU_MOD
+except Exception:
+    _SUPERLU_MOD = None
 
 
 class _FastPortfolioEvaluator:
@@ -2105,12 +2550,25 @@ class _FastPortfolioEvaluator:
                 op['L_inv'] = np.ascontiguousarray(L_inv)
                 op['U_inv'] = np.ascontiguousarray(L_inv.T)
             else:
-                U = L.T.tocsr()
-                U.sort_indices()
-                op['L'] = L
-                op['U'] = U
                 op['perm'] = p
                 op['Ao'] = Ao
+                if _SUPERLU_MOD is not None:
+                    L_csc = L.tocsc()
+                    invd = 1.0 / L_csc.diagonal()
+                    L_norm = (L_csc @ sp.diags(invd, format='csc')).tocsc()
+                    L_norm.sum_duplicates()
+                    U_empty = sp.csc_matrix((n, n), dtype=np.float64)
+                    op['use_gstrs'] = True
+                    op['n'] = n
+                    op['invd'] = invd
+                    op['L_norm'] = L_norm
+                    op['U_empty'] = U_empty
+                else:
+                    U = L.T.tocsr()
+                    U.sort_indices()
+                    op['use_gstrs'] = False
+                    op['L'] = L
+                    op['U'] = U
             return op
         raise ValueError(f'Unsupported smoother {kind!r}')
 
@@ -2134,10 +2592,31 @@ class _FastPortfolioEvaluator:
             return x
         p = op['perm']
         bo, Ao = (b[p], op['Ao']) if p is not None else (b, op['A'])
-        L = op['L']
-        xo = spla.spsolve_triangular(L, bo, lower=True)
-        for _ in range(nu - 1):
-            xo = xo + spla.spsolve_triangular(L, bo - Ao @ xo, lower=True)
+        if op['use_gstrs']:
+            n = op['n']
+            Ln = op['L_norm']
+            Ue = op['U_empty']
+            invd = op['invd']
+            xo, info = _SUPERLU_MOD.gstrs(
+                'N', n, Ln.nnz, Ln.data, Ln.indices, Ln.indptr,
+                n, Ue.nnz, Ue.data, Ue.indices, Ue.indptr, bo.copy(),
+            )
+            if info:
+                raise ValueError('Singular L in SSOR')
+            xo *= invd
+            for _ in range(nu - 1):
+                dx, info = _SUPERLU_MOD.gstrs(
+                    'N', n, Ln.nnz, Ln.data, Ln.indices, Ln.indptr,
+                    n, Ue.nnz, Ue.data, Ue.indices, Ue.indptr, bo - Ao @ xo,
+                )
+                if info:
+                    raise ValueError('Singular L in SSOR')
+                xo += dx * invd
+        else:
+            L = op['L']
+            xo = spla.spsolve_triangular(L, bo, lower=True)
+            for _ in range(nu - 1):
+                xo = xo + spla.spsolve_triangular(L, bo - Ao @ xo, lower=True)
         if p is not None:
             out = np.empty_like(b)
             out[p] = xo
@@ -2162,9 +2641,23 @@ class _FastPortfolioEvaluator:
             return x
         p = op['perm']
         xo, bo, Ao = (x[p].copy(), b[p], op['Ao']) if p is not None else (x.copy(), b, op['A'])
-        U = op['U']
-        for _ in range(nu):
-            xo = xo + spla.spsolve_triangular(U, bo - Ao @ xo, lower=False)
+        if op['use_gstrs']:
+            n = op['n']
+            Ln = op['L_norm']
+            Ue = op['U_empty']
+            invd = op['invd']
+            for _ in range(nu):
+                dx, info = _SUPERLU_MOD.gstrs(
+                    'T', n, Ln.nnz, Ln.data, Ln.indices, Ln.indptr,
+                    n, Ue.nnz, Ue.data, Ue.indices, Ue.indptr, (bo - Ao @ xo) * invd,
+                )
+                if info:
+                    raise ValueError('Singular U in SSOR')
+                xo += dx
+        else:
+            U = op['U']
+            for _ in range(nu):
+                xo = xo + spla.spsolve_triangular(U, bo - Ao @ xo, lower=False)
         if p is not None:
             out = np.empty_like(x)
             out[p] = xo
@@ -2274,11 +2767,11 @@ class _FastPortfolioEvaluator:
 
 
 # ============================================================================
-# 9. Frozen Winning Configuration: #41 Port16_All_t14
+# 9. Frozen Winning Configuration: #47 Port20_New_acc
 # ============================================================================
 
 
-PORT16_ALL_MEMBERS: list[tuple[str, Any]] = [
+PORT20_NEW_MEMBERS: list[tuple[str, Any]] = [
     (
         'RS1_exti_EM_cf_w100',
         CFConfig(
@@ -2364,6 +2857,16 @@ PORT16_ALL_MEMBERS: list[tuple[str, Any]] = [
         ),
     ),
     ('CR_gs_exti_EM_cf', ('cr_gs', 'w_fine_then_sweeps')),
+    ('RootNode_EM_cf', 'rootnode'),
+    (
+        'RS1_exti_EM10_wide',
+        CFConfig(
+            coarsening='rs1', theta=0.25, tau_tr=0.06, use_em=True, em_steps=10, p_max_lean=5, p_max_std=8,
+            omega_ssor=1.00, ordering='cf_strong_rcm', schedule='w_fine_then_sweeps',
+        ),
+    ),
+    ('AMGe_local_energy', 'amge'),
+    ('SA_twopass_EM', 'sa_twopass'),
 ]
 
 
@@ -2373,7 +2876,7 @@ def build_strong_hierarchy(
     gamma_max: float,
     time_cutoff_s: float = 14.0,
 ) -> tuple[list[sp.csr_matrix], list[dict[str, Any]], list[np.ndarray | None]]:
-    """Frozen winning configuration #41 Port16_All_t14."""
+    """Frozen winning configuration #47 Port20_New_acc (max_iters=80, tol=1e-3, seed=12345)."""
     t0 = time.perf_counter()
     A = canonicalize_csr(A0)
     is_lean = gamma_max <= 9.0
@@ -2383,7 +2886,7 @@ def build_strong_hierarchy(
     best_hier: tuple[list[sp.csr_matrix], list[dict[str, Any]], list[np.ndarray | None]] | None = None
     best_kappa = float('inf')
 
-    for _name, mcfg in PORT16_ALL_MEMBERS:
+    for _name, mcfg in PORT20_NEW_MEMBERS:
         if best_hier is not None and (time.perf_counter() - t0) > time_cutoff_s:
             break
         try:
@@ -2425,7 +2928,7 @@ def build_strong_hierarchy(
                 if not ok:
                     P_list, metas, perms = _safety_fallback(A, n_coarse_max, gamma_max, omega=mcfg.omega_ssor)
                     ev = _FastPortfolioEvaluator(A, P_list, metas, perms, n_coarse_max=n_coarse_max, gamma_max=gamma_max)
-                    kappa_hat = ev.estimate_kappa(max_iters=50, tol=2e-3, seed=12345)
+                    kappa_hat = ev.estimate_kappa(max_iters=80, tol=1e-3, seed=12345)
                 else:
                     nus, gammas = schedule_cycle(
                         A_list,
@@ -2460,7 +2963,7 @@ def build_strong_hierarchy(
                         ev_obj.gammas = [int(g) for g in gammas]
                         for lv_i, nu in enumerate(nus):
                             ev_obj.level_ops[lv_i]['nu'] = int(nu)
-                    kappa_hat = ev_obj.estimate_kappa(max_iters=50, tol=2e-3, seed=12345)
+                    kappa_hat = ev_obj.estimate_kappa(max_iters=80, tol=1e-3, seed=12345)
                     eval_cache[full_key] = kappa_hat
             elif isinstance(mcfg, tuple) and mcfg[0] == 'cr_gs':
                 sched_name = mcfg[1]
@@ -2475,7 +2978,7 @@ def build_strong_hierarchy(
                 if not ok:
                     P_list, metas, perms = _safety_fallback(A, n_coarse_max, gamma_max, omega=1.00)
                     ev = _FastPortfolioEvaluator(A, P_list, metas, perms, n_coarse_max=n_coarse_max, gamma_max=gamma_max)
-                    kappa_hat = ev.estimate_kappa(max_iters=50, tol=2e-3, seed=12345)
+                    kappa_hat = ev.estimate_kappa(max_iters=80, tol=1e-3, seed=12345)
                 else:
                     nus, gammas = schedule_cycle(A_list, P_list, gamma_max, strategy=sched_name, max_nu=4)
                     sched_sig = (tuple(nus), tuple(gammas))
@@ -2495,20 +2998,36 @@ def build_strong_hierarchy(
                         ev_obj.gammas = [int(g) for g in gammas]
                         for lv_i, nu in enumerate(nus):
                             ev_obj.level_ops[lv_i]['nu'] = int(nu)
-                    kappa_hat = ev_obj.estimate_kappa(max_iters=50, tol=2e-3, seed=12345)
+                    kappa_hat = ev_obj.estimate_kappa(max_iters=80, tol=1e-3, seed=12345)
                     eval_cache[full_key] = kappa_hat
             elif mcfg == 'sa':
-                P_list, metas, perms = build_sa_em_hierarchy(A, n_coarse_max, gamma_max)
+                P_list, metas, perms = build_sa_em_hierarchy(
+                    A, n_coarse_max, gamma_max, smooth_passes=1, max_row_lean=3, max_row_std=5
+                )
                 ev = _FastPortfolioEvaluator(A, P_list, metas, perms, n_coarse_max=n_coarse_max, gamma_max=gamma_max)
-                kappa_hat = ev.estimate_kappa(max_iters=50, tol=2e-3, seed=12345)
+                kappa_hat = ev.estimate_kappa(max_iters=80, tol=1e-3, seed=12345)
+            elif mcfg == 'sa_twopass':
+                P_list, metas, perms = build_sa_em_hierarchy(
+                    A, n_coarse_max, gamma_max, smooth_passes=2, max_row_lean=4, max_row_std=7
+                )
+                ev = _FastPortfolioEvaluator(A, P_list, metas, perms, n_coarse_max=n_coarse_max, gamma_max=gamma_max)
+                kappa_hat = ev.estimate_kappa(max_iters=80, tol=1e-3, seed=12345)
             elif mcfg == 'lamg':
                 P_list, metas, perms = build_lamg_em_hierarchy(A, n_coarse_max, gamma_max)
                 ev = _FastPortfolioEvaluator(A, P_list, metas, perms, n_coarse_max=n_coarse_max, gamma_max=gamma_max)
-                kappa_hat = ev.estimate_kappa(max_iters=50, tol=2e-3, seed=12345)
-            else:
+                kappa_hat = ev.estimate_kappa(max_iters=80, tol=1e-3, seed=12345)
+            elif mcfg == 'bamg_rs1':
                 P_list, metas, perms = build_bamg_rs1_hierarchy(A, n_coarse_max, gamma_max)
                 ev = _FastPortfolioEvaluator(A, P_list, metas, perms, n_coarse_max=n_coarse_max, gamma_max=gamma_max)
-                kappa_hat = ev.estimate_kappa(max_iters=50, tol=2e-3, seed=12345)
+                kappa_hat = ev.estimate_kappa(max_iters=80, tol=1e-3, seed=12345)
+            elif mcfg == 'rootnode':
+                P_list, metas, perms = build_rootnode_em_hierarchy(A, n_coarse_max, gamma_max)
+                ev = _FastPortfolioEvaluator(A, P_list, metas, perms, n_coarse_max=n_coarse_max, gamma_max=gamma_max)
+                kappa_hat = ev.estimate_kappa(max_iters=80, tol=1e-3, seed=12345)
+            else:
+                P_list, metas, perms = build_amge_local_hierarchy(A, n_coarse_max, gamma_max)
+                ev = _FastPortfolioEvaluator(A, P_list, metas, perms, n_coarse_max=n_coarse_max, gamma_max=gamma_max)
+                kappa_hat = ev.estimate_kappa(max_iters=80, tol=1e-3, seed=12345)
 
             if math.isfinite(kappa_hat) and kappa_hat >= 1.0 - 1e-6 and kappa_hat < best_kappa:
                 best_kappa = kappa_hat
