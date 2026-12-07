@@ -56,10 +56,9 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [exponential-dual](tasks/exponential-dual/README.md) | 61.3 | 100.0 | **80.6** | 53.6 | 80.0 | **66.8** | 17.7 | 60.8 | **39.2** | 33.1 | 0.0 | **16.5** |
 | [hss-approximation](tasks/hss-approximation/README.md) | 53.6 | 45.0 | **49.1** |  |  |  |  |  |  |  |  |  |
-| [memory-convex-opt](tasks/memory-convex-opt/README.md) | 56.7 | 55.8 | **61.9** |  |  |  |  |  |  |  |  |  |
 | [galerkin-amg](tasks/galerkin-amg/README.md) | 65.8 | 40.0 | **51.3** |  |  |  |  |  |  |  |  |  |
 | [sfm-query-complexity](tasks/sfm-query-complexity/README.md) | 41.8 | 34.2 | **41.6** |  |  |  |  |  |  |  |  |  |
-| **平均** | **55.8** | **55.0** | **56.9** | **53.6** (1/5) | **80.0** (1/5) | **66.8** (1/5) | **17.7** (1/5) | **60.8** (1/5) | **39.2** (1/5) | **33.1** (1/5) | **0.0** (1/5) | **16.5** (1/5) |
+| **平均** | **55.6** | **54.8** | **55.7** | **53.6** (1/4) | **80.0** (1/4) | **66.8** (1/4) | **17.7** (1/4) | **60.8** (1/4) | **39.2** (1/4) | **33.1** (1/4) | **0.0** (1/4) | **16.5** (1/4) |
 
 满分 100，参照 = 50；列按总分平均排序（还缺格的行按缺格记 0 估算位置）；平均为各题分数的简单平均，没有成绩的题不计。
 
@@ -69,7 +68,6 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 | --- | --- | --- | --- | --- |
 | [exponential-dual](tasks/exponential-dual/README.md) | 9 次提交，122 分钟 | 7 次提交，322 分钟（时限 6 小时） | 4 次提交，272 分钟（时限 6 小时） | 13 次提交，135 分钟 |
 | [hss-approximation](tasks/hss-approximation/README.md) | 5 次提交，109 分钟 |  |  |  |
-| [memory-convex-opt](tasks/memory-convex-opt/README.md) | 17 次提交，139 分钟 |  |  |  |
 | [galerkin-amg](tasks/galerkin-amg/README.md) | 7 次提交，120 分钟 |  |  |  |
 | [sfm-query-complexity](tasks/sfm-query-complexity/README.md) | 17 次提交，94 分钟 |  |  |  |
 
@@ -101,7 +99,7 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 
 <p><a href="dashboard/assets/scale/conic.svg"><img src="dashboard/assets/scale/conic.svg" width="49%" alt="conic test-time scale"></a><a href="dashboard/assets/scale/galaxy-gravity.svg"><img src="dashboard/assets/scale/galaxy-gravity.svg" width="49%" alt="galaxy-gravity test-time scale"></a><a href="dashboard/assets/scale/polarization-demosaicking.svg"><img src="dashboard/assets/scale/polarization-demosaicking.svg" width="49%" alt="polarization-demosaicking test-time scale"></a><a href="dashboard/assets/scale/trajectory-covariance.svg"><img src="dashboard/assets/scale/trajectory-covariance.svg" width="49%" alt="trajectory-covariance test-time scale"></a><a href="dashboard/assets/scale/species-tree.svg"><img src="dashboard/assets/scale/species-tree.svg" width="49%" alt="species-tree test-time scale"></a><a href="dashboard/assets/scale/ihvp-sequence.svg"><img src="dashboard/assets/scale/ihvp-sequence.svg" width="49%" alt="ihvp-sequence test-time scale"></a><a href="dashboard/assets/scale/blackbox-cubature.svg"><img src="dashboard/assets/scale/blackbox-cubature.svg" width="49%" alt="blackbox-cubature test-time scale"></a><a href="dashboard/assets/scale/continuum-estimation.svg"><img src="dashboard/assets/scale/continuum-estimation.svg" width="49%" alt="continuum-estimation test-time scale"></a><a href="dashboard/assets/scale/fluorescence-deconvolution.svg"><img src="dashboard/assets/scale/fluorescence-deconvolution.svg" width="49%" alt="fluorescence-deconvolution test-time scale"></a></p>
 
-数据更新于 2026-12-07 20:11。
+数据更新于 2026-12-07 20:41。
 <!-- board:end -->
 
 评测从接入到计分的完整流程：[评测流程](docs/BENCH_PROCESS.md)。成绩能说明什么以及需要人类关注的事项：[结果解读](results/INSIGHTS.md)。
