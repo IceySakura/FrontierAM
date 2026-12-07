@@ -1512,6 +1512,23 @@ class EvalServiceV63:
                             '/bin/tar', '--no-same-owner', '-xf', '-', input=payload, timeout=60)
 
 
+def _failure_text(error: BaseException, limit: int = 2000) -> str:
+    """One line a reader can act on, not the first 500 characters of a docker command line.
+
+    A CalledProcessError's str() is the whole argument list and never its stderr, so truncating
+    it keeps the flags and drops the reason. Put the exit status and the tail of stderr first.
+    """
+    head = type(error).__name__
+    if isinstance(error, subprocess.CalledProcessError):
+        err = error.stderr
+        if isinstance(err, bytes):
+            err = err.decode(errors='replace')
+        detail = (err or '').strip().splitlines()
+        tail = ' | '.join(detail[-4:]) if detail else '(no stderr captured)'
+        return f'{head}: exit {error.returncode}: {tail}'[:limit]
+    return f'{head}: {error}'[:limit]
+
+
 def develop(spec: dict, runtime: dict) -> dict:
     """One v6 attempt; returns the same summary fields as a Nexus v4/v5 attempt."""
     task = TASKS[spec['task']]
@@ -1695,7 +1712,7 @@ def develop(spec: dict, runtime: dict) -> dict:
             status = 'invalid_submission' if eligible else 'unmeasured'
     except Exception as error:
         subprocess.run([*docker.prefix, 'rm', '--force', name], capture_output=True)
-        summary.update(error=f'{type(error).__name__}: {str(error)[:500]}', agent_stop_reason='infrastructure_error')
+        summary.update(error=_failure_text(error), agent_stop_reason='infrastructure_error')
         status = 'unmeasured'
     finally:
         for process in reversed(processes):
