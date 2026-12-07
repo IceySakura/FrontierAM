@@ -12,7 +12,7 @@
   },
   "references": {
     "weak": "repo:tasks/hss-approximation/references/r1/weak",
-    "strong": "repo:tasks/hss-approximation/references/r3/strong"
+    "strong": "repo:tasks/hss-approximation/references/r5/strong"
   },
   "data": {
     "samples": "versions/v5/data/samples/instances.json",
@@ -27,11 +27,11 @@
   },
   "scoring": {
     "raw": "For each instance e_i = min(log10(max(||A_i-B_i||_F^2 / E_LB(A_i), 1)), 3). Timeout beyond max(5 s, 1.5 times the strong reference wall time), crash, excess queries or invalid output gives e_i = 3. E is the nested equal-weight mean over six families, two budget regimes within each family, and cases within each cell. No failure-rate cutoff.",
-    "mapping": "E >= U: 0; W <= E < U: 50*(U-E)/(U-W); E < W: 100-50*E/W. U is the local r1/weak global randomized rank-k SVD plus leaf-diagonal estimate. W is the local frozen r3/strong Amsel Algorithm 2, using its preregistered budget reduction; E = 0 maps to 100. Invalid submissions score 0; infrastructure failures are unmeasured.",
+    "mapping": "E >= U: 0; W <= E < U: 50*(U-E)/(U-W); E < W: 100-50*E/W. U is the local r1/weak global randomized rank-k SVD plus leaf-diagonal estimate. W is the local frozen r5/strong, Yesypenko Algorithm 3 under its preregistered budget reduction; E = 0 maps to 100. Invalid submissions score 0; infrastructure failures are unmeasured.",
     "private_anchors": {
       "U": 1.8685357050806861,
-      "W": 0.7892281999339431,
-      "status": "measured 2026-12-07 on this host via arena/operator_drivers/hss_approximation.py over all 72 private instances, 0 failures, longest case 1.57 s; identical to the v5 values to every recorded digit"
+      "W": 0.8074422376997473,
+      "status": "measured 2026-12-07 on this host over all 72 private instances, 0 failures. U = r1/weak. W = r5/strong, Yesypenko Algorithm 3 under its preregistered budget reduction. The earlier W of 0.7892281999339431 was r3/strong (Amsel Algorithm 2), which is ineligible under spec section 1.6: its theorem is dominated by Yesypenko Corollary 7. Paired per case the two are indistinguishable, public 95% interval [-0.0309, +0.0580] and private [-0.0131, +0.0522]."
     },
     "theory": "Section 4 of THEORY_PROBLEM.md: compare the proved expected squared HSS approximation factor over the whole premise and query-budget domain against the eight entries in section 3. The experimental Q tiers are not used; explicit-entry methods cost N forward products. Invalid or zero-coverage guarantees score 0. Dominated or reproduced results score 20; equivalence or a new non-dominating frontier point scores 50 pending human adjudication. Strict dominance takes precedence over reproduction: 55 for premise relaxation, 60 for a constant or logarithmic improvement, 70 for an order improvement, 80 for dominating the member strongest on the objective. Strictly improving a known lower bound under the submission's own premises earns +35, +20 or +8 according to the remaining gap to its own upper bound. Cap at 100, then multiply by 1.0 for complete formalization of the scored result, otherwise 0.8; historical papers use 1.0.",
     "total": "G * min(100, sqrt(program * theory)). G is 1 only when all three correspondence checks in THEORY_PROBLEM.md section 6 pass, at least one scored instance meets the theorem's input premises (section 7), and theory/COUPLING.md is present. The code-theory check uses the submission's own run records and qualitative agreement."

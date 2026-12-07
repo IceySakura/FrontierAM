@@ -61,7 +61,8 @@
 | 版本 | 弱参照（0 分） | 强参照（50 分） | 本机 private 72 例 |
 | --- | --- | --- | --- |
 | `v1`–`v4` | `r1/weak`：全局秩-\(k\) 随机 SVD（HMT 2011）+ 叶对角粗估 | `r2/strong`：96 个已发表方法配置中预登记选出的组合（[`references/r2/SELECTION.md`](references/r2/SELECTION.md)） | \(U = 2.0354\)、\(W = 0.4505\) |
-| `v5`、`v6` | 同上，但**实例族已全部换成有背书来源**，故需重测 | `r3/strong`：Amsel 等 (*SIMAX* 47(2) 2026) 的 Algorithm 2，仅在其自身参数网格内预登记扫参（[`references/r3/SELECTION.md`](references/r3/SELECTION.md)） | \(U = 1.8685\)、\(W = 0.7892\)（2026-12-07 实测） |
+| `v5` | 同上，但**实例族已全部换成有背书来源**，故需重测 | `r3/strong`：Amsel 等 (*SIMAX* 47(2) 2026) 的 Algorithm 2 | \(U = 1.8685\)、\(W = 0.7892\)（2026-12-07 实测） |
+| `v6` | 同上 | `r5/strong`：Yesypenko (`arXiv:2610.04574`) 的 Algorithm 3——Amsel 的定理被其推论 7 支配，按前沿标准 §1.6 不具备当 \(R_0\) 的资格，而二者实测不可分 | \(U = 1.8685\)、\(W = 0.8074\)（2026-12-07 实测） |
 
 **理论侧**：`v1`–`v5` 对照单篇参照定理；`v6` 起改为按冻结的八成员人类 Pareto 前沿定位（[`frontier/FRONTIER.md`](frontier/FRONTIER.md)），查询预算轴自由，显式取元方法按 \(Q = N\) 折算进同一根轴。原锚点定理 Amsel 定理 13 已被 Yesypenko（`arXiv:2610.04574`）推论 7 支配。
 
