@@ -30,3 +30,5 @@ arxiv.org 200 · api.openalex.org 200 · api.semanticscholar.org 200 · agmg.eu 
 · zenodo.org 403 · epubs.siam.org 403 · researchgate.net 403
 
 `pypdf` and `fitz` (pymupdf) are installed; `PyPDF2` and `pdfminer` are not.
+
+`pdftotext` and the rest of `poppler-utils` are NOT installed. Use `pymupdf`.
