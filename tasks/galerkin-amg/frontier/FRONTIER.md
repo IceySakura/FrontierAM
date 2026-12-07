@@ -20,6 +20,9 @@
 | `agg-diam` | 聚合直径受几何约束（$\le C_A(2\nu+1)^{k+1}h$ 或 $\le C3^{l-1}h$），重叠数有界 | `BVV12`、`BFV16` |
 | `exact-coarse` | 最粗层精确求逆（$B_1 = A_1^{-1}$），即两网格 | `XZ17`、`BCKZ13`、`AMGr` |
 | `k-bounded` | 粗空间常数 $K(V_c)$ 一致有界——**由别的手段保证，不由算法强制** | `XZ17` |
+| `graph-laplacian` | $A$ 是图拉普拉斯 | `BCKZ13` |
+| `matching` | 粗化由图匹配给出 | `BCKZ13` |
+| `spectral-equiv` | 光顺子与粗层求解器的谱等价常数 $\kappa_s$、$\eta$ **假定有界** | `BCKZ13` |
 | `tau-gt-gamma` | 每层平均粗化比 $\tau > \gamma$（一般 SWCDDM 上未证） | `NN12` 的**工作量**部分 |
 | `quality-thr` | 聚合满足局部质量度量 $\mu(G) \le \bar\kappa_{\mathrm{TG}}$ | `NN12` |
 | `amli-deg` | $\sqrt{\bar\kappa_{\mathrm{TG}}} < \gamma$ | `NN12` |
@@ -40,7 +43,8 @@ $h = 2^{-k}$ 的五点 Poisson"证明了粗化比。所以这条 tag 挂在资�
 | **F2** | `BVV12` 光顺聚合（NLAA 19 (2012) 441–469，定理 5.1） | `spd`,`fe-origin`,`mesh-h`,`agg-diam` | 多层 SA 收敛界（弱逼近常数随 $\nu$ 线性增长） | 有界 | ✅ 全文 |
 | **F3** | `BFV16` 光顺聚合改进分析（Czech. Math. J. 66(3) 2016，定理 5.8） | `spd`,`fe-origin`,`mesh-h`,`agg-diam` | $\mathrm{cond}(A,P) \le (1+C)^2(L-1) = O(L)$ | 有界 | ✅ 全文 |
 | **F4** | 两网格 Galerkin **刻画**（`XZ17-T45/T52`；`arXiv:1611.01917`） | `spd`,`exact-coarse`,`k-bounded` | 恒等式 $\|E\|_A^2 = 1 - 1/K(V_c)$；$O(1)$ 仅在 `k-bounded` 下 | $\infty$（精确粗解） | ✅ 全文 |
-| **F5** | `BCKZ13-T42`（*SINUM* 51, 2013）、`AMGr`（MacLachlan–Saad *SISC* 2007） | `spd`,`exact-coarse`,(?) | 两网格界 | $\infty$ | ⚠️ 未核原文 |
+| **F5** | `BCKZ13`（`arXiv:1204.4072`，**定理 4.5**，非题面所称 4.2）：基于图匹配的代数多层预条件 | `spd`,`graph-laplacian`,`matching`,`spectral-equiv` | 条件估计 $\dfrac{(\hat Bv,v)}{(\hat Av,v)} \in [1,\ (\kappa_s+\sigma\eta-1)\lvert Q\rvert_A^2]$ | 有界 | ✅ 全文 |
+| **F6** | `AMGr`（MacLachlan–Saad *SISC* 2007） | `spd`,`exact-coarse`,(?) | 两网格界 | $\infty$ | ⚠️ 未核原文 |
 
 ### 支配计算
 
@@ -50,9 +54,10 @@ $h = 2^{-k}$ 的五点 Poisson"证明了粗化比。所以这条 tag 挂在资�
 | F1 vs F2/F3 | `swcddm` 与 `fe-origin` 互不包含（FE 离散不必是 M-矩阵，取决于网格角度） | — | **互不支配**，详见 `DECISIVE_QUESTION.md` |
 | F2 vs F3 | 前提相同 | F3 的 $O(L)$ 是 F2 的改进（F3 标题即"linear dependence"） | **F3 支配 F2** → F2 删除 |
 | F1 vs F4 | F4 要 `exact-coarse` + `k-bounded`，F1 两者都不要；F1 要 `swcddm`，F4 不要 | — | 互不支配 |
-| F3 vs F4 / F5 | 互不包含 | — | 互不支配 |
+| F1 vs F5 | F5 要 `graph-laplacian`+`matching`+`spectral-equiv`，F1 不要；F1 要 `swcddm` | — | 互不支配 |
+| F3 vs F4 / F5 / F6 | 互不包含 | — | 互不支配 |
 
-**存活的前沿**：**T0、F1、F3、F4、F5**（F2 被 F3 支配删除）。
+**存活的前沿**：**T0、F1、F3、F4、F5、F6**（F2 被 F3 支配删除）。
 
 ### 核原文改了 F4 的条目，记一笔
 
@@ -63,7 +68,14 @@ $\|E\|_A^2 = 1 - 1/K(V_c)$——这是**恒等式**，不是界；定理 4.5 同
 （对照 `NN12`：它的质量阈值 $\mu(G) \le \bar\kappa_{\mathrm{TG}}$ 是聚合过程当场检验、
 不合格就拒绝的）。所以 F4 多一条 `k-bounded` 前提，性质上更接近**工具**而非算法保证。
 
-这正是 ⚠️ 该起的作用。F5 仍未核，封版前必须补——错判一个成员就等于白送一次支配。
+**F5 也一样。** 核 `arXiv:1204.4072` 发现两处：编号是**定理 4.5** 不是题面所称的 4.2；
+内容是**条件估计**——"If the preconditioners $M$ and $D$ are spectrally equivalent to $Y^TAY$
+and $A_c$ such that ... $\in [1,\kappa_s]$ and ... $\in [1,\eta]$, then ..."——即把光顺子与粗层
+求解器的谱等价常数**假定**为有界，再给出递推。它也不是无条件的算法保证，而且只对图拉普拉斯
+加匹配粗化。原先记作"两网格 $\kappa$ 界"是错的。
+
+两次核原文，两次都改了条目（F4 给高了，F5 性质与编号都错）。这就是 ⚠️ 纪律的价值。
+`AMGr`（现 F6）与 L2 仍未核，封版前必须补。
 
 ## 3. 下界表（只为 LB bonus 服务）
 
@@ -86,7 +98,7 @@ $W_0 = O(\operatorname{nnz})$），使 $aM^{-1} \preceq Z \preceq bM^{-1}$ 且 $
 
 ## 5. 五条选题准则核验
 
-**准则 1（$R_0$ 的定理不被前沿其他成员支配）：通过。** F1 与 F3、F4、F5 均互不支配（第 2 节）。
+**准则 1（$R_0$ 的定理不被前沿其他成员支配）：通过。** F1 与 F3、F4、F5、F6 均互不支配（第 2 节）。
 
 **准则 2（前沿之上有四小时够得着的空间）：通过。** 空间是具名的——F1 的 $\kappa$ 界已经无条件，
 但工作量最优性挂在未证的 `tau-gt-gamma` 上。**去掉这条前提**就是支配 F1，按规格第 3.2 节
@@ -213,12 +225,18 @@ for a given iterate x, perform x <- MG(x, f), with MG(.,.) = MG_1(.,.)
 **无算法可转写。** 定理 4.5 与 5.2 是恒等式（子空间校正恒等式、两网格收敛率的精确表达），
 不是一个产生 $Z$ 的过程。这也是把它记为**工具**而非算法保证的理由（第 2 节）。
 
-### F5 — `BCKZ13` / `AMGr`
+### F5 — `BCKZ13`
+
+定理 4.5 本身是**条件估计**而非算法：它假定 $M$、$D$ 分别谱等价于 $Y^TAY$、$A_c$（常数
+$\kappa_s$、$\eta$），再给出 $(\hat Bv,v)/(\hat Av,v) \in [1,(\kappa_s+\sigma\eta-1)|Q|_A^2]$。
+配套的粗化过程（图匹配）待转写。
+
+### F6 — `AMGr`
 
 **待转写**，与该行的原文核对一并进行。
 
 ## 7. 还欠的
 
-1. **F5 与 L2 的原文核对**（现为 ⚠️）。F4 已核，并据此修正了条目。
+1. **F6（`AMGr`）与 L2 的原文核对**（现为 ⚠️）。F4、F5 已核，两条都据此修正了条目。
 2. **F5 的伪代码转写**（T0、F1、F3、F4 已转写，见第 7 节）。转写粒度要人类专家签字。
 3. **六个实例族逐族打 tag**（供闸门的零覆盖判定），特别是哪几族满足 `fe-origin` / `mesh-h`。
