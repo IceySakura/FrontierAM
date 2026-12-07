@@ -277,6 +277,13 @@ The [six v5 families](../versions/v5/workspace/task/problem.md#4-实例分布数
 | `frac_laplacian` | `SYM`, `PSD`; fractional elliptic operator with hidden leaf orthogonal congruence |
 | `adversarial_coupled` | nonsymmetric; Amsel T12-inspired coupled construction with perturbation and hidden two-sided leaf transforms |
 
+**These tags are measured on the 72 private instances, not read off the generator descriptions**
+(2026-12-07): `suitesparse_schur`, `matern_kernel` and `frac_laplacian` are symmetric and positive
+semidefinite 12/12; `bie_kernel`, `convdiff_exp` and `adversarial_coupled` are symmetric 0/12. So a
+symmetry-requiring theorem covers exactly 3 of 6 families, counted on the set that scores. The
+check was run because on the AMG frontier every family tag that looked obvious needed rewriting
+once measured; here the descriptions turned out to be right.
+
 `YES26-WEAK` and the old `AMSEL26-T13` have input coverage on all six, distinct from whether their *proved schedule* fits the budget. `LM24-EXACT` and the exact HT claims have no scored coverage. `L1-SVD` likewise has none. Neither explicit-entry candidate can be a task anchor, because \(Q=N\) exceeds every task budget.
 
 1. **Non-dominated anchor theorem — FAIL for existing \(R_0\); PASS for the proposed theorem.** `AMSEL26-T13` is strictly dominated by `YES26-WEAK` in the same access model. On the frozen evidence set the latter is the only full-scope frontier theorem. It is an eligible *theoretical* replacement, not an already calibrated anchor.
