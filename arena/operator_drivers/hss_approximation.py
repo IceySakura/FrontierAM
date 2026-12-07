@@ -206,13 +206,23 @@ def run_instance(docker: list[str], name: str, inst: dict, case_limit: float) ->
     L, k, N, budget = int(inst['L']), int(inst['k']), int(inst['N']), int(inst['budget'])
     lb = float(inst['lb_frob2'])
 
-    # Regenerate exact A on host and verify SHA-256
+    # Regenerate exact A on host and verify SHA-256.
+    #
+    # Four of the six families route through dense factorisations, so their last bits follow
+    # the host's NumPy/LAPACK build. The manifest therefore records the runtime it was written
+    # under and must be regenerated, by tasks/hss-approximation/versions/v5/generation/rehash.py,
+    # whenever that runtime changes. Do not relax this comparison: the generators normalise
+    # every instance to ||A||_F^2 = N, so norm-based fallbacks accept a different family's
+    # matrix and check nothing.
     try:
         A = make_matrix(inst)
         if 'matrix_sha256' in inst:
             got = hashlib.sha256(np.ascontiguousarray(A, dtype='<f8').tobytes()).hexdigest()
             if got != inst['matrix_sha256']:
-                raise OracleFault(f'matrix SHA-256 mismatch on {inst["id"]}')
+                raise OracleFault(
+                    f'matrix SHA-256 mismatch on {inst["id"]}: manifest written under NumPy '
+                    f'{inst.get("gen_numpy", "unrecorded")}, this host runs {np.__version__}. '
+                    f'Confirm the generator is unchanged, then rerun rehash.py on this host.')
     except OracleFault:
         raise
     except Exception as exc:
