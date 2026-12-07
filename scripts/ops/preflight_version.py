@@ -52,11 +52,17 @@ def preflight(task: str) -> bool:
     for part in ('workspace/task', 'workspace/tools', 'workspace/examples', 'lean'):
         good &= check(part, (vdir / part).is_dir())
 
-    sep = '\n---\n\n'
-    parts = [vdir / 'workspace/task' / n for n in ('DUAL.md', 'problem.md', 'THEORY_PROBLEM.md')]
-    if all(p.exists() for p in parts):
-        want = sep.join(p.read_text() for p in parts)
-        good &= check('statement.md regenerates', want == (vdir / 'statement.md').read_text())
+    # The site builder owns statement.md: it rewrites the current version's copy on every publish.
+    # Reuse its generator rather than restating the separator here, which is how this check came to
+    # disagree with it by one blank line and fail every version in the repository.
+    sys.path.insert(0, str(ROOT / 'scripts/site'))
+    from build_task_pages import statement as build_statement  # noqa: E402
+    meta = json.loads((ROOT / 'tasks' / family / 'meta.json').read_text())
+    good &= check('meta.current_version', meta.get('current_version') == version,
+                  f"meta says {meta.get('current_version')}")
+    if meta.get('current_version') == version:
+        good &= check('statement.md regenerates',
+                      build_statement(meta['statement']) == (vdir / 'statement.md').read_text())
 
     good &= check('no TODO in task.json', 'TODO' not in json.dumps(spec, ensure_ascii=False))
 
