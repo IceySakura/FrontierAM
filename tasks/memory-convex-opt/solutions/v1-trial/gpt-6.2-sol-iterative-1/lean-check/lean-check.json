@@ -1,0 +1,87 @@
+{
+ "source": "/data/workspace/FrontierAM/tasks/memory-convex-opt/solutions/v1-trial/gpt-6.2-sol-iterative-1/source",
+ "toolchain": "leanprover/lean4:v4.35.0",
+ "packages": {
+  "cslib": "5b56df99362532c46e1175381fbbdd755bd56030",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+  "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+  "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+  "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+  "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+  "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+  "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+  "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+ },
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "paranoid": false,
+ "manifest_problems": [],
+ "work": "/data/workspace/FrontierAM/var/lean-check/lean-check-f139f3",
+ "fixed": {},
+ "lean_files": [
+  "Theory/Model.lean",
+  "Theory/Proofs.lean",
+  "Theory/Statements.lean"
+ ],
+ "statement_layer": {
+  "Theory.Statements": [],
+  "Theory.Model": []
+ },
+ "results": [
+  {
+   "id": "R1",
+   "claim": "Radius-sensitive query- and bit-preserving reduction to Lipschitz functions of prescribed positive curvature on the unit ball; in particular a subquadratic-memory lower bound for curvature 1/2.",
+   "lean": [
+    "MCO.strongConvexTransfer",
+    "MCO.fixedCurvatureAt",
+    "MCO.randomStrongConvexTransfer",
+    "MCO.removeOffsetHardness"
+   ],
+   "status": "proved",
+   "comparison": {
+    "reference": "MNS26-T1",
+    "dimensions": {
+     "A": {
+      "rating": "tradeoff",
+      "reason": "Same deterministic finite-bit model, but globally Lipschitz objectives have fixed positive curvature on the unit ball. Lower bound holds at a finer, still polynomial accuracy."
+     },
+     "B": {
+      "rating": "tradeoff",
+      "reason": "Preserves the exact query count and bit limit in the lift; it changes input gap delta to delta^2/256 in the radius-one, curvature-one-half case. The resulting polynomial query excess over the unrestricted O(d log d) bound persists on the strongly convex subclass."
+     },
+     "C": {
+      "rating": "equal",
+      "reason": "Information-theoretic; the simulator adds only O(d) real arithmetic per oracle call and needs no extra persistent bits."
+     }
+    },
+    "human": [
+     "Menart, Nikolov & Shamir, arXiv:2607.24827v1 (2026), Theorem 1",
+     "Comparison with Theorem 2 of the same paper, BZJ23-T32 and WS19 in THEORY.md"
+    ]
+   },
+   "verified": true
+  }
+ ],
+ "runs": {
+  "all": {
+   "theorems": [
+    "MCO.strongConvexTransfer",
+    "MCO.fixedCurvatureAt",
+    "MCO.randomStrongConvexTransfer",
+    "MCO.removeOffsetHardness"
+   ],
+   "accepted": true,
+   "exit_code": 0,
+   "seconds": 127.0,
+   "errors": [],
+   "last_line": "Your solution is okay!"
+  }
+ },
+ "verified": [
+  "R1"
+ ]
+}
