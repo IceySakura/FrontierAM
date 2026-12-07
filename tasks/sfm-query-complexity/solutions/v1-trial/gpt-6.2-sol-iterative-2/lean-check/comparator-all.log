@@ -1,0 +1,65 @@
+Resolving dependencies
+Building Theory.Statements
+⚠ [3043/3043] Built Theory.Statements (3.2s)
+warning: Theory/Statements.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Data.Finset.BooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Data.Finset.CastCard` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Data.Fintype.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Data.Fintype.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Data.List.FinRange` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Probability.ProbabilityMassFunction.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean:57:8: declaration uses `sorry`
+warning: Theory/Statements.lean:61:8: declaration uses `sorry`
+warning: Theory/Statements.lean:65:8: declaration uses `sorry`
+warning: Theory/Statements.lean:69:8: declaration uses `sorry`
+warning: Theory/Statements.lean:73:8: declaration uses `sorry`
+warning: Theory/Statements.lean:80:8: declaration uses `sorry`
+warning: Theory/Statements.lean:85:8: declaration uses `sorry`
+warning: Theory/Statements.lean:90:8: declaration uses `sorry`
+warning: Theory/Statements.lean:95:8: declaration uses `sorry`
+warning: Theory/Statements.lean:130:8: declaration uses `sorry`
+warning: Theory/Statements.lean:133:8: declaration uses `sorry`
+warning: Theory/Statements.lean:137:8: declaration uses `sorry`
+warning: Theory/Statements.lean:141:8: declaration uses `sorry`
+warning: Theory/Statements.lean:145:8: declaration uses `sorry`
+warning: Theory/Statements.lean:149:8: declaration uses `sorry`
+warning: Theory/Statements.lean:155:8: declaration uses `sorry`
+warning: Theory/Statements.lean:160:8: declaration uses `sorry`
+warning: Theory/Statements.lean:171:8: declaration uses `sorry`
+warning: Theory/Statements.lean:175:8: declaration uses `sorry`
+warning: Theory/Statements.lean:202:8: declaration uses `sorry`
+warning: Theory/Statements.lean:207:8: declaration uses `sorry`
+warning: Theory/Statements.lean:211:8: declaration uses `sorry`
+warning: Theory/Statements.lean:218:8: declaration uses `sorry`
+warning: Theory/Statements.lean:222:8: declaration uses `sorry`
+warning: Theory/Statements.lean:226:8: declaration uses `sorry`
+warning: Theory/Statements.lean:232:8: declaration uses `sorry`
+warning: Theory/Statements.lean:240:8: declaration uses `sorry`
+warning: Theory/Statements.lean:257:8: declaration uses `sorry`
+warning: Theory/Statements.lean:272:8: declaration uses `sorry`
+warning: Theory/Statements.lean:288:8: declaration uses `sorry`
+warning: Theory/Statements.lean:298:8: declaration uses `sorry`
+Build completed successfully (3043 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, SFM.randomized_query_lower_bound, SFM.randomized_query_lower_bound_asymptotic, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Statements
+Building Theory.Proofs
+⚠ [3043/3043] Built Theory.Proofs (8.0s)
+warning: Theory/Proofs.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Data.Finset.BooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Data.Finset.CastCard` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Data.Fintype.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Data.Fintype.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Data.List.FinRange` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Probability.ProbabilityMassFunction.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (3043 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, SFM.randomized_query_lower_bound, SFM.randomized_query_lower_bound_asymptotic, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Proofs
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

@@ -1,0 +1,47 @@
+Resolving dependencies
+Building Theory.Statements
+⚠ [3606/3606] Built Theory.Statements (3.8s)
+warning: Theory/Statements.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Data.Finset.Image` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Data.Fintype.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Data.Fintype.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Probability.ProbabilityMassFunction.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Base` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Statements.lean:33:8: declaration uses `sorry`
+warning: Theory/Statements.lean:36:8: declaration uses `sorry`
+warning: Theory/Statements.lean:41:8: declaration uses `sorry`
+warning: Theory/Statements.lean:46:8: declaration uses `sorry`
+warning: Theory/Statements.lean:66:8: declaration uses `sorry`
+warning: Theory/Statements.lean:70:8: declaration uses `sorry`
+warning: Theory/Statements.lean:78:8: declaration uses `sorry`
+warning: Theory/Statements.lean:82:8: declaration uses `sorry`
+warning: Theory/Statements.lean:87:8: declaration uses `sorry`
+warning: Theory/Statements.lean:122:8: declaration uses `sorry`
+warning: Theory/Statements.lean:131:8: declaration uses `sorry`
+warning: Theory/Statements.lean:159:8: declaration uses `sorry`
+warning: Theory/Statements.lean:196:8: declaration uses `sorry`
+warning: Theory/Statements.lean:200:8: declaration uses `sorry`
+warning: Theory/Statements.lean:211:8: declaration uses `sorry`
+warning: Theory/Statements.lean:221:8: declaration uses `sorry`
+warning: Theory/Statements.lean:230:8: declaration uses `sorry`
+warning: Theory/Statements.lean:240:8: declaration uses `sorry`
+warning: Theory/Statements.lean:248:8: declaration uses `sorry`
+Build completed successfully (3606 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, SFM.gate_submodular, SFM.hard_normalized_submodular, SFM.hard_range, SFM.hard_minimizer_matches, SFM.decoder_correct, SFM.simulate_eval, SFM.transfer_success, SFM.transfer_bounded_success, SFM.randomized_sfm_lower_bound, SFM.randomized_bounded_sfm_lower_bound, SFM.randomized_sfm_loglog, SFM.randomized_sfm_superlinear, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Statements
+Building Theory.Proofs
+⚠ [3606/3606] Built Theory.Proofs (10s)
+warning: Theory/Proofs.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Data.Finset.Image` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Data.Fintype.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Data.Fintype.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Probability.ProbabilityMassFunction.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Base` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Theory/Proofs.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (3606 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, SFM.gate_submodular, SFM.hard_normalized_submodular, SFM.hard_range, SFM.hard_minimizer_matches, SFM.decoder_correct, SFM.simulate_eval, SFM.transfer_success, SFM.transfer_bounded_success, SFM.randomized_sfm_lower_bound, SFM.randomized_bounded_sfm_lower_bound, SFM.randomized_sfm_loglog, SFM.randomized_sfm_superlinear, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Theory.Proofs
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
