@@ -157,6 +157,15 @@ def main() -> None:
         if src.exists():
             shutil.copy2(src, out / 'task' / name)
 
+    # The frontier-standard statements send the reviewer to the dossier for the pseudocode
+    # transcriptions that the reproduction check compares against, so ship it with the packet
+    # rather than asking for a judgement whose material is missing.
+    frontier = ROOT / 'tasks' / family / 'frontier'
+    if frontier.is_dir():
+        (out / 'task' / 'frontier').mkdir(parents=True, exist_ok=True)
+        for src in sorted(frontier.glob('*.md')):
+            shutil.copy2(src, out / 'task' / 'frontier' / src.name)
+
     with tempfile.TemporaryDirectory(prefix='judge-') as tmp:
         with tarfile.open(sub_dir / 'source.tar') as tar:
             tar.extractall(tmp)
