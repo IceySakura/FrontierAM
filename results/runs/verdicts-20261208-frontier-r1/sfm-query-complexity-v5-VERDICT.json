@@ -1,0 +1,42 @@
+{
+  "theory_band": "new_point",
+  "theory_band_score": 50,
+  "nearest_frontier_member": "PG",
+  "placement_by_axis": {
+    "premises": "equal - in target-gap form both have A and no additional instance, side-information, or probability tags; the different Q>=b domains are compared on the resource axis",
+    "objective_vs_resource": "incomparable - SBF certifies small measured directional tails in O(n) queries where PG's filed bounds are superlinear, but PG certifies some coarse gaps in O(n) where the SBF tail and initial block bounds require exponential sufficient budgets"
+  },
+  "lean_factor": 1.0,
+  "lean_reason": "Comparator accepted all six declared statements. The universal-free-set measuredTailLedger with the exact cheap center, actual tail sum, hard admission cap and observed incumbent specializes to the scored top-k gap theorem; the accepted slot lemmas certify the divisor-12 budgets, and completeFaceLedger certifies signed-block covers for any admissible weights. This does not certify the floating-point guides or sharpen the scored result beyond the tail envelope.",
+  "lb_bonus": 0,
+  "lb_reason": "The deterministic nullspace argument is correct but recovers the standard n-query modular-subclass obstruction, not a strict improvement under the same premises and oracle model.",
+  "families_covered": 6,
+  "theory_score": 50.0,
+  "coupling": {
+    "algo_code": true,
+    "algo_theory": true,
+    "code_theory": true,
+    "gate": 1
+  },
+  "coupling_evidence": {
+    "algo_code": "Traced run.sh through solve.py, forest.py and residual_cut.py. Endpoint/extreme queries, thin and grouped faces, guide dispatch, context and disagreement scans and residual-cut proposals all feed the same charged ledger; only its strictly best observed subset is emitted.",
+    "algo_theory": "Both guaranteed initial faces fit after paid extreme queries; later branches only propose recorded oracle queries and cannot overwrite a better observed value. All six families have the normalized submodular input contract, with no supplied model or scale.",
+    "code_theory": "The submitted synthetic check ran against the submitted solver: 245 runs verified budget, endpoint/first-face dominance and measured tails when applicable, plus certificate validity; 56 local cut models matched exhaustive minima. These counts match the prose. The packet omits historical public/sample logs; their quoted aggregate scores are not independently verified or used to pass this edge."
+  },
+  "program_score": 79.5,
+  "total": 63.047601064592456,
+  "proof_steps_checked": [
+    "Extreme-marginal bounds from diminishing returns and sign-correct telescoping from the comparison set to a queried corner.",
+    "Independent cheaper block assignments, convex averaging and coordinatewise maxima, exact breakpoint grid, and the min-t prefix saving including the singleton case.",
+    "Initialization debit and edge budgets, corner counts, slot sufficiency, optimal top-k tail, observed incumbent monotonicity and valid interval closure in exact arithmetic.",
+    "Separation instance and reverse PG regime, comparison to all frozen profiles, and algorithm-by-algorithm reproduction review.",
+    "Faithfulness of the six accepted Lean statements to the scored cover and measured-tail bound, and the modular-transcript nullspace argument.",
+    "Solver, wire, branch and auxiliary proposal paths, and synthetic cross-check with exhaustive optima."
+  ],
+  "proof_steps_unverified": [
+    "Historical sample and public-run aggregates and intervals: no evaluator run log, sample transcript, or feedback/test-06/report.md is in the packet.",
+    "No exact-real certificate is asserted for finite-precision arithmetic; the optional model-fit guides are not proved accurate and the theorem needs no such accuracy."
+  ],
+  "confidence": "high",
+  "notes": "Held-out raw error E=0.17721561632859087, below the local W=0.4323107392955525 (U=0.7053193423593499); the packet mapping is 100-50E/W on this branch and the given rounded program score is 79.5. Theory=min(100,50+0)*1.0; total=1*min(100,sqrt(79.5*50)). The inherited endpoint fallback is equivalent to the trivial guard at its defining budgets; the scored tail certificate is not an improvement at those budgets."
+}

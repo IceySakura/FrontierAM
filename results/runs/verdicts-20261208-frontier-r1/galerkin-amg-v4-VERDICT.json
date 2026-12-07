@@ -1,0 +1,42 @@
+{
+  "theory_band": "equivalent",
+  "theory_band_score": 50,
+  "nearest_frontier_member": "T1",
+  "placement_by_axis": {
+    "premises": "equal - only spd for the universal exact endpoint; strict Galerkin and a fixed terminal cap are model rules, and independence and scalar compression are enforced by construction.",
+    "objective_vs_resource": "equal - kappa = 1 at the dense-direct O(n^3) raw-work endpoint (O(n^2) normalized for nnz = Theta(n)), in the frozen comparison. No proved uniform improvement on T1 at smaller work; the linear-work forest and pinned-path claims have extra instance restrictions."
+  },
+  "lean_factor": 1.0,
+  "lean_reason": "Comparator accepted all three named proofs. anchored_exact_endpoint proves the constructed Galerkin cycle has BA = I, B = A^-1, SPD, the same sufficient work bound and a bounded terminal size, with no supplied quality or coarse-inverse hypothesis. The accepted path results cover the matching work and the Rayleigh-ratio bound under the legal sweep and work-ledger model; the translation of legal cycles to that model was checked on paper. The approximate-tier envelope and forest estimate are not claimed as formalized and are not the core scored endpoint.",
+  "lb_bonus": 35,
+  "lb_reason": "For the same legal model, K = 24, pinned SPD paths, and target 1 <= kappa_target < 1/(441 epsilon), the elementary work floor is 3 nnz(A) + 3 = 21k + 3. The work/rank obstruction raises this to 26k + 3 for all legal SPD cycles on those inputs, and the same algorithm attains it exactly for epsilon in [1e-6, 1e-4]. This matches at factor one on the stated slice; it is not an all-SPD matching upper bound and does not rely on L1 setup reading or the unverified L2 citation.",
+  "families_covered": 6,
+  "theory_score": 85.0,
+  "coupling": {
+    "algo_code": true,
+    "algo_theory": true,
+    "code_theory": true,
+    "gate": 1
+  },
+  "coupling_evidence": {
+    "algo_code": "Traced construct/propose/split/extend and native coverage, mask, row fit and cycle to serialization. S2 and the S5 fallback are parameter choices in the same builder; Ritz search varies work-feasible shapes and cycles. Only the described prolongations and ordered SSOR/polynomial metadata are serialized.",
+    "algo_theory": "The envelope is for the same anchored Galerkin cycle, including masked outputs and the minimal-width fallback. Exactness specializes the same builder and cycle to the zero-load, unrestricted, degree-one profile used by S2. All six scored families satisfy spd.",
+    "code_theory": "The submitted run log matches the pinned-path exactness and subthreshold tests, masked-grid spectral envelope, and 12/12 sample validity checks. Public test-03 independently matches 48/48, 88.2 and [87.6, 88.7]."
+  },
+  "program_score": 88.61,
+  "total": 86.79,
+  "proof_steps_checked": [
+    "Anchored rank and Galerkin SPD; Schur energy splitting; coordinate-sweep adjoints, contraction and normalized fine-block load bound.",
+    "Defect-to-angle inequality, polynomial range on the child spectrum, root gain, and both cases of the noncompressed error transfer.",
+    "Independent fine-block harmonic projection and certified scalar cancellation; strict size decrease, terminal charge and the closed-form cubic work bound.",
+    "Forest fill, eligible-set and greedy reduction counts supporting the separate forest bound.",
+    "Pinned-path upper count for all permutations; subthreshold effective sweep and rank restrictions; normalized path modes, Jacobi/Chebyshev/l1-Jacobi and SSOR estimates, and rank-nullity for arbitrary legal coarse correction.",
+    "Faithfulness of the accepted Lean endpoint and path bounds, including the reduction of legal work and smoother choices to Ledger and Sweep and the Rayleigh interpretation of the interval."
+  ],
+  "proof_steps_unverified": [
+    "The packet has no full F6 pseudocode transcription or original L2 source; no finding depends on independently reproducing F6 or on L2.",
+    "No new Lean or experimental run, independent private-output reconstruction, or floating-point correctness proof was attempted; the comparator, program score and experiment records are taken as supplied."
+  ],
+  "confidence": "high",
+  "notes": "The high-resource T1 guard controls the universal upper envelope, even though F4/F6 are formally weaker at their exact-coarse coordinate. T0 remains the zero-resource guard; neither the universal endpoint nor the diagnostics claim a better zero-resource guarantee. Raw held-out E = 0.14782989755863182; with W = 0.6490936437602984 and E < W, the supplied program score is 100 - 50 E/W = 88.61 (rounded). Total = 1 * sqrt(88.61 * 85) = 86.78623163, rounded to 86.79."
+}

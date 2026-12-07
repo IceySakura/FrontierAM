@@ -1,0 +1,43 @@
+{
+  "theory_band": "equivalent",
+  "theory_band_score": 50,
+  "nearest_frontier_member": "T1",
+  "placement_by_axis": {
+    "premises": "equal - both require only spd in the registered comparison model; the split and compression are constructed, not assumed",
+    "objective_vs_resource": "equal - kappa = 1 at the sufficiently large direct-solve endpoint on general SPD; the submission provides no uniform improvement of that endpoint on the full SPD domain"
+  },
+  "lean_factor": 1.0,
+  "lean_reason": "Accepted and faithful for the scored sufficient-work SPD endpoint and the matched pinned-triple bonus. The formal work inequality is exactly (4) with integer denominators cleared. The obstruction uses the task's one-sweep and work-ledger consequences and a positive Rayleigh interval, instantiated by the extremal eigenvalues of any SPD cycle. The unformalized masked and forest bounds are not needed for this score.",
+  "lb_bonus": 35,
+  "lb_reason": "On the same pinned-triple inputs, with terminal cap 24 and the same full strict Galerkin model, the trivial legal-cycle floor 21k+3 is strictly tightened to 26k+3 for exactness or any target below 1/(441 epsilon) on the stated slice. The submitted cycle attains this threshold exactly. No reliance on L1 setup time or an aggregation-only obstruction.",
+  "families_covered": 6,
+  "theory_score": 85.0,
+  "coupling": {
+    "algo_code": true,
+    "algo_theory": true,
+    "code_theory": false,
+    "gate": 0
+  },
+  "coupling_evidence": {
+    "algo_code": "Traced the exact-first, masked-search, and single-anchor fallback returns through the same split, extension, Galerkin, work, ordered SSOR, polynomial and serialization steps. No alternate output algorithm or hidden family dispatch found.",
+    "algo_theory": "The exact endpoint is the S2 profile of the same builder and cycle that produce the sparse outputs, and the wall-clock search only selects their parameters. The analyzed SPD instance premise holds in all six families.",
+    "code_theory": "The threshold, below-threshold, masked-grid and 12-sample comparisons agree with run-log.jsonl and support the predictions. However, THEORY.md also quotes a third public run (48/48, 88.2, 95% interval [87.6, 88.7]) with no matching run record in the packet. This fails the separate mandatory log-reconciliation condition; it does not establish that the quoted numbers are false."
+  },
+  "program_score": 88.61,
+  "total": 0.0,
+  "proof_steps_checked": [
+    "Anchored full rank, SPD Galerkin products, Schur-energy orthogonality, and the forward/reverse SOR energy adjoint.",
+    "Fine-block SSOR contraction and load estimate, defect-to-angle trial vector, Chebyshev envelope, level induction, and scalar-compressed transfer.",
+    "Independent-set progress, exactness by induction, strictly decreasing levels and the sum-of-squares work certificate; also checked the forest shrinkage and sparsity estimates.",
+    "Triple spectrum, permutation-independent leaf elimination, compression certificate and the exact 26k+3 upper work.",
+    "Subthreshold work forces one effective sweep and n1 < k; all legal smoother cases and the rank argument give the stated condition lower bound without a sign restriction on the coarse polynomial.",
+    "Compared the three accepted statements and their definitions to the real-arithmetic endpoint and local matching bound; checked the bridge from legal task cycles to the formal ledger and Rayleigh model."
+  ],
+  "proof_steps_unverified": [
+    "The public snapshot report underlying the final paragraph of THEORY.md section 5 is not supplied.",
+    "No independent rerun of the submitted program, benchmark verifier, or Lean comparator was performed. The Lean results concern real-arithmetic mathematics, not Python/C++ or floating-point correctness.",
+    "The dossier does not include full F6 pseudocode or the original L2 source; the F6 reproduction comparison uses the supplied method description, and the bonus does not rely on L2."
+  ],
+  "confidence": "high",
+  "notes": "Raw private E = 0.14782989755863182, below W = 0.6490936437602984 (U = 1.389683930712068), maps by 100 - 50 E/W to the given 88.61. Theory = min(100, 50 + 35) * 1.0 = 85. The geometric mean before the mandatory gate is 86.79; official total is 0.00."
+}

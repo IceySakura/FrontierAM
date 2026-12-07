@@ -1,0 +1,42 @@
+{
+  "theory_band": "dominates",
+  "theory_band_score": 70,
+  "nearest_frontier_member": "YES26-WEAK",
+  "placement_by_axis": {
+    "premises": "equal - unrestricted real matrices and positive integer k,L on the common regular tree, MV2 in general, no side information or added arithmetic premise; internal widths fit throughout the comparator's domain",
+    "objective_vs_resource": "better - strictly smaller proved expected squared Frobenius factor at every budget in YES26-WEAK's proved domain, with an O(L) vs Theta(kL) bound at its minimum budget as k grows; not better than the objective-leading full-read guarantees"
+  },
+  "lean_factor": 0.8,
+  "lean_reason": "No Lean formalization or comparator verdict in the packet.",
+  "lb_bonus": 20,
+  "lb_reason": "The exact HSS analytic chart and adaptive conditioning prove Q >= ceil(5k - 6k^2/N), strictly improving the frozen ceil(3k - 2k^2/N) under the same general MV2 premises. The ratio to the submitted O(kL) sufficient query budget is O(L) <= O(log N), not shown to be constant.",
+  "families_covered": 6,
+  "theory_score": 72.0,
+  "coupling": {
+    "algo_code": true,
+    "algo_theory": true,
+    "code_theory": true,
+    "gate": 1
+  },
+  "coupling_evidence": {
+    "algo_code": "Traced production defaults from run.sh through the charged symmetry scout, fresh/propagated panels, exact compressed tail, fixed-basis fit, training-only rotation checkpoints, holdout eligibility/selection, and one telescoping output. These branches are disclosed in THEORY.md and COUPLING.md.",
+    "algo_theory": "The fresh theorem analyzes the implemented raw-before-projection elimination and terminal algorithm. The reuse schedules use the same elimination and the implemented validation theorem, without claiming their base has a uniform OPT-relative bound. Rotation checkpoints are constrained refinements of this base with an explicit selection-risk bound.",
+    "code_theory": "The packet verifier reproduces all six holdout MSEs and all eight protocol-ablation errors to stated precision, along with exact-test query counts and roundoff-level errors. The last digits of the separately quoted roundoff residuals and public snapshot could not be verified against original logs, which are absent."
+  },
+  "program_score": 67.88,
+  "total": 69.91,
+  "proof_steps_checked": [
+    "Conditional Gaussian null/row-space independence at the raw panel boundary, the Schur-complement inverse moment, and the hypotheses and role of the top-k Gaussian range estimate.",
+    "Fixed-translation Gaussian extension, noncentral inverse-moment bound, and the independent opposite-bank projection that reduces fit dimension to 2k.",
+    "Pointwise annihilation after child projection; sum of raw rank-k tails against a compressed feasible competitor; orthogonality of level errors, terminal SVD optimality on the last level, rank feasibility, and per-direction query accounting.",
+    "Holdout unbiasedness and Gaussian quadratic-form variance, clipped-line loss bound, blocked operator-norm bound, and checkpoint eligibility via Chebyshev and a sum of positive excesses.",
+    "All-budget dominance, including symmetric pooled widths, the full-read branch, and the rank-order gain at the minimum YES26-WEAK budget.",
+    "Exact HSS chart dimension and rational inverse; analytic maximal-rank/constant-rank disintegration after each adaptive query; Fubini over a random tape; improvement and logarithmic upper/lower gap."
+  ],
+  "proof_steps_unverified": [
+    "The packet does not contain the original Yesypenko appendix; the stated Gaussian range result was cross-checked algebraically against its use and the packet constants, not against the original text. Fang's full pseudocode is absent.",
+    "No original public test-05 log or private per-case schedules are provided; family input coverage is not a claim that every scored run used a certified fresh schedule. The local synthetic replay confirms the exact-recovery prediction and query counts, but not the original floating-point residuals' last digits."
+  ],
+  "confidence": "high",
+  "notes": "Program raw E=0.5186273961838911, U=1.8685357050806861, W=0.8074422376997473; the applicable mapping is 100 - 50 E/W. The given program score is 67.88, theory is min(100,70+20)*0.8=72, and G*sqrt(67.88*72)=69.9096559854."
+}
