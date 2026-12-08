@@ -53,44 +53,45 @@ $0$ 是平凡界、其余记"有界"。按规格第 1.2 节，**推导出来的�
 | --- | --- | --- | --- | --- | --- |
 | **T0** | **平凡界**：不作预条件，$Z = I$ | `spd` | $\kappa(A) = \operatorname{poly}(n)$ | $0$ | ✅ 定义 |
 | **T1** | **平凡界（另一端）**：稠密 Cholesky，$Z = A^{-1}$ | `spd` | $\kappa = 1$ | $O(n^3)$ | ✅ 定义 |
-| **T2** | **平凡界（实测）**：多层精确消元（理想插值 + 严格 Galerkin） | `spd` | $\kappa = 1$（实测，偏差 $\le 10^{-11}$） | $\Gamma$ 实测 33–371 | ✅ 本机实测 |
+| **T2** | `LRT79` 广义嵌套剖分（SIAM J. Numer. Anal. 16(2) 1979，[DOI:10.1137/0716027](https://doi.org/10.1137/0716027)） | `spd`,`planar` | $\kappa = 1$（精确求解） | 填充 $O(n\log n)$，故作用代价 $\Gamma = O(\log n)$；构造 $O(n^{3/2})$ | ⚠️ 仅摘要 |
 | **F1** | `NN12` 质量控制成对聚合 + AMLI（SISC 34(2) 2012，定理 3.2 + §4） | `spd`,`swcddm`,`quality-thr`,`amli-deg`（工作量另需 `tau-gt-gamma`） | $O(1)$，与 $n$、$L$ 无关 | 有界（条件性最优） | ✅ 全文 |
 | **F2** | `BVV12` 光顺聚合（NLAA 19 (2012) 441–469，定理 5.1） | `spd`,`fe-origin`,`mesh-h`,`agg-diam` | 多层 SA 收敛界（弱逼近常数随 $\nu$ 线性增长） | 有界 | ✅ 全文 |
 | **F3** | `BFV16` 光顺聚合改进分析（Czech. Math. J. 66(3) 2016，定理 5.8） | `spd`,`fe-origin`,`mesh-h`,`agg-diam` | $\mathrm{cond}(A,P) \le (1+C)^2(L-1) = O(L)$ | 有界 | ✅ 全文 |
 | **F4** | 两网格 Galerkin **刻画**（`XZ17-T45/T52`；`arXiv:1611.01917`） | `spd`,`exact-coarse`,`k-bounded` | 恒等式 $\|E\|_A^2 = 1 - 1/K(V_c)$；$O(1)$ 仅在 `k-bounded` 下 | $\infty$（精确粗解） | ✅ 全文 |
 | **F6** | `AMGr`（MacLachlan–Saad，UMSI 2006-17 / *SISC* 2007，定理 1） | `spd`,`exact-coarse`,`spectral-equiv`（$\lambda_{\min}(D_{ff}^{-1}A_{ff}) \ge 1$ 且块半正定） | **条件界** $\kappa \le \bigl(1+\sqrt{1-\lambda_M^{-1}}\bigr)^2\lambda_M^2\nu_M/\min(\lambda_m,\nu_m)$ | $\infty$ | ✅ 全文 |
 
-### 为什么要有 T2（2026-12-08，第二轮实测发现）
+### 为什么要有 T2（2026-12-08，第二轮发现）
 
-两轮提交把主定理停在了同一个地方：**无条件精确求逆，预算大到计分实例永远够不着**。
-首轮用稠密消元，被 T1 接住；第二轮改用平面嵌套剖分（证明里直接引 Lipton–Tarjan 1979
-平面分离子定理），**没人接住**——前沿表列的全是代数多重网格的收敛性论文，一个直接法都没有。
+两轮提交把主定理停在同一个地方：**无条件精确求逆**。首轮用稠密消元，被 T1 接住；
+第二轮改用平面嵌套剖分（证明里直接引 Lipton–Tarjan 1979 平面分离子定理），**没人接住**——
+前沿表列的全是代数多重网格的收敛性论文，一个直接法都没有。
 
 目标函数是 $\kappa(ZA)$ 对循环作用代价。**凡是产出 $Z$ 且带保证的方法都该在表上，
-不管它算不算这个领域的论文。** 漏掉稀疏直接法这一族，就是在前提最轻的那条线上留出一大块空地，
+不管它算不算这个领域的论文。** 漏掉稀疏直接法，就是在前提最轻的那条线上留出一大块空地，
 而空地上证出的任何真命题都会被记成「不被支配的新点」。
 
-**T2 是本机实测条目，不是引证。** 构造按题目要求写成合法层级：每层取独立集（稠密化后
-改按度数二分并稠密求逆），F 行用理想插值，严格 Galerkin 乘积，直到 $n_L \le 24$。
-$\kappa = 1$ 由 `scripts/ops/measure_exact_elimination.py` 实测核验（三例，偏差
-$1.9\cdot10^{-14}$、$6.0\cdot10^{-11}$、$3.0\cdot10^{-13}$），逐族 $\Gamma$ 见
-[`T2_measured.json`](T2_measured.json)：
+**`LRT79` 的摘要已逐字取得**（OpenAlex，`api.openalex.org/works/doi:10.1137/0716027`）：
 
-| 族 | min | 中位 | max |
-| --- | ---: | ---: | ---: |
-| `aniso_swirl_2d` | 122.2 | 225.2 | 314.6 |
-| `cutcell_neumann_2d` | 64.1 | 95.5 | 150.2 |
-| `jump_coeff_3d` | 145.0 | 265.4 | 371.2 |
-| `spe10_channel_2d` | 88.6 | 142.1 | 202.3 |
-| `stretched_graded_2d` | 83.8 | 120.5 | 205.4 |
-| `suitesparse_graph` | 33.3 | 121.5 | 175.8 |
+> J. A. George has discovered a method, called nested dissection, for solving a system of linear
+> equations defined on an \(n = k \times k\) square grid in \(O(n\log n)\) and space
+> \(O(n^{3/2})\) time. We generalize this method without degrading the time and space bounds so
+> that it applies to any system of equations defined on a planar or almost-planar graph. Such
+> systems arise in the solution of two-dimensional finite element problems. Our method uses the
+> fact that planar graphs have good separators. More generally, we show that sparse Gaussian
+> elimination is efficient for any class of graphs which have good separators, and conversely that
+> graphs without good separators (including "almost all" sparse graphs) are not amenable to sparse
+> Gaussian elimination.
 
-**这个数同时回答了「题目会不会被直接法攻破」：不会。** 预算是 7.5 / 14.0，而实测 33–371，
-高出 2.4–50 倍。保护它的是每层 $3m_l$ 的计费：普通稀疏 Cholesky 的填充只有
-$\mathrm{nnz}(LU)/\mathrm{nnz}(A) \approx 6$，但嵌套剖分的消去树不是层结构，
-强行写成层级后分离子系统会在此后每一层被重复收费。**这是题目设计对的地方。**
+摘要里两个量的词序被 OpenAlex 的倒排索引打乱了（通行陈述是 $O(n^{3/2})$ 运算、$O(n\log n)$ 填充）。
+**全文未取到**（SIAM 非开放获取），所以本条按 `FANG26` 的同一规矩标 ⚠️：
+它承载的支配判决记为暂定，取得全文后复核。
 
-T2 报的是这个构造能达到的上界，不是最优可能值——对平凡界而言这是安全方向：它支配得比真相少。
+**对第二轮那份的判决（暂定）。** 其定理 1 的前提是 `spd, planar, bounded-degree`，结论 $\kappa=1$，
+作用代价也是 $O(\log n)$ 阶（$W_*=(h+1)(3M_*+2P_*)$，$h=1+\lceil\log_{3/2}n\rceil$），
+但常数带 $B=960\Delta^2$。T2 的前提 `spd, planar` **严格更少**（不要有界度），目标相同，
+资源同阶且常数更好 → **T2 支配它**，按第 4 节记 20，而不是新点 50。
+
+**这一条不涉及题目预算。** 两边都是关于 $n$ 的渐近陈述；计分实例跑到哪个预算与这个判决无关。
 
 ### 为什么要有 T1（2026-12-08，首轮实测发现）
 

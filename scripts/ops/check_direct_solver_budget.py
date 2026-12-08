@@ -1,22 +1,24 @@
-#!/usr/bin/env python3
-"""Measure what exact multilevel elimination costs in the galerkin-amg task's own units.
+"""Program-side check: can a direct solve fit inside the galerkin-amg budget? It cannot.
 
-Both AMG submissions so far parked their headline theorem in the same place: exact inversion,
-kappa = 1, at a budget the scored instances never reach. Round 1 did it by dense elimination and
-was caught by the T1 trivial entry; round 2 did it by planar nested dissection and was not caught,
-because the frontier listed AMG convergence theorems and no direct solvers. A premise-light region
-with nothing in it scores every true statement proved there as a new frontier point.
+This is not frontier evidence and must not be used as any. A frontier entry is a theorem --
+premises mapping to an objective and a resource as functions of the problem parameters -- and
+measurements on 72 fixed instances cannot take part in a dominance comparison, which is pointwise
+over the whole admissible domain. The sparse-direct entry on the frontier is LRT 1979, stated
+asymptotically. This script was written while confusing the two, and is kept only for the one
+question it does answer, which belongs to the program half.
 
-This fills that region with a measured entry rather than a citation. Exact elimination written as
-the task requires -- an independent set per level, ideal interpolation on the F rows, a strict
-Galerkin product, repeat to n_L <= 24 -- gives kappa = 1 by construction, and the script checks
-that numerically instead of asserting it. The cost is reported in the task's own accounting,
-W_0 = n_L^2 + sum_l (3 m_l + 2 nnz(P_l)), divided by nnz(A).
+The question: the budget is Gamma = 7.5 or 14.0, and plain sparse Cholesky has a factor of only
+about 6 times nnz(A) on these matrices, so does a textbook direct method simply win? No. Written
+in the form the task requires -- an independent set per level, ideal interpolation on the F rows,
+a strict Galerkin product, down to n_L <= 24 -- exact elimination measures Gamma = 33 to 371, two
+to fifty times over budget. The task charges 3 m_l per level, and an elimination tree is not a
+level structure, so the separator system is paid for again at every level below it. That is the
+task design working, not a hole in it.
 
-The number is an upper bound achieved by this construction, not the best possible, which is the
-safe direction for a frontier entry: it dominates less than the truth would.
+kappa = 1 is checked numerically rather than assumed; the check is what caught an F-solve that
+divided by the diagonal where A_ff was dense.
 
-    .venv-ops/bin/python scripts/ops/measure_exact_elimination.py [--verify N] [--json OUT]
+    .venv-ops/bin/python scripts/ops/check_direct_solver_budget.py [--verify N] [--json OUT]
 """
 from __future__ import annotations
 
