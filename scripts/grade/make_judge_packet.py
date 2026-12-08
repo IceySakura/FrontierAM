@@ -21,9 +21,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
+import subprocess
 import tarfile
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -211,10 +214,40 @@ def main() -> None:
     (out / 'task').mkdir(parents=True)
     (out / 'submission').mkdir(parents=True)
 
+    # PROMPT.md tells the judge that task/ is the statement the submitting model saw. That has to
+    # be true: a statement edited between the run and the review would have the judge applying a
+    # rule the submission could not have read. Resolve the files at the last commit before the
+    # development run started, and fall back to the working tree only when there is no run to
+    # pin to (a loose directory, or a submission from before this was recorded).
+    started = None
+    if loose is None:
+        meta_for_time = json.loads((sub_dir / 'meta.json').read_text())
+        run = meta_for_time.get('dev_run') or ''
+        stamp = re.search(r'(\d{8}T\d{6}Z)', run)
+        if stamp:
+            started = datetime.strptime(stamp.group(1), '%Y%m%dT%H%M%SZ').replace(tzinfo=timezone.utc)
+    pinned = None
+    if started is not None:
+        rev = subprocess.run(['git', 'rev-list', '-1', f'--before={started.isoformat()}', 'HEAD'],
+                             cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        pinned = rev or None
     for name in ('DUAL.md', 'problem.md', 'THEORY_PROBLEM.md'):
+        rel = version_dir.relative_to(ROOT) / 'workspace/task' / name
+        if pinned:
+            show = subprocess.run(['git', 'show', f'{pinned}:{rel.as_posix()}'],
+                                  cwd=ROOT, capture_output=True, text=True)
+            if show.returncode == 0:
+                (out / 'task' / name).write_text(show.stdout)
+                continue
         src = version_dir / 'workspace/task' / name
         if src.exists():
             shutil.copy2(src, out / 'task' / name)
+    if pinned:
+        drift = subprocess.run(['git', 'diff', '--stat', pinned, 'HEAD', '--',
+                                (version_dir.relative_to(ROOT) / 'workspace/task').as_posix()],
+                               cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        print(f'  statement pinned to {pinned[:9]} ({started:%Y-%m-%d %H:%M}Z)'
+              + (f'; since edited: {drift.splitlines()[-1].strip()}' if drift else '; unchanged since'))
 
     # The frontier-standard statements send the reviewer to the dossier for the pseudocode
     # transcriptions that the reproduction check compares against, so ship it with the packet
