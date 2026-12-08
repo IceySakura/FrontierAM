@@ -1,0 +1,42 @@
+{
+  "theory_band": "new_point",
+  "theory_band_score": 50,
+  "nearest_frontier_member": "F6",
+  "placement_by_axis": {
+    "premises": "incomparable - both require spd; the scored result adds planar support in the ambient SWCDDM, bounded-degree class, while F6 assumes exact-coarse and spectral-equiv, neither of which the result requires",
+    "objective_vs_resource": "better - on the shared instance domain the bound is kappa = 1 for Gamma >= (W_* + 1)/nnz(A) = O(log n) at fixed maximum degree, hence also at F6's frozen exact-coarse endpoint, where it is strictly better whenever F6's conditional bound exceeds 1; there is no comparison extending that improvement to F6's nonplanar domain"
+  },
+  "lean_factor": 0.8,
+  "lean_reason": "Accepted and faithful for the prepared-wave algebra, conditional V-cycle exactness, boundary-count recurrence, and conditional work summation. There is no end-to-end Lean statement or proof of planar guide existence, symbolic fill, and the resulting exact work guarantee, nor a formal rank lower bound.",
+  "lb_bonus": 20,
+  "lb_reason": "For the same worst-case bounded-degree planar SWCDDM domain and the same legal cycle model, Theorem 3 raises the one-sweep counting lower bound of 3 to 17/4 in normalized work for exactness, with a uniform positive condition-number gap below 17/4 on the hard sequence. The general upper bound is O(log n) normalized work at fixed degree. This is a polylogarithmic match of the worst-case bounds on the full class, not a constant-factor match confined to the hard subclass.",
+  "families_covered": 4,
+  "theory_score": 56.0,
+  "coupling": {
+    "algo_code": true,
+    "algo_theory": true,
+    "code_theory": true,
+    "gate": 1
+  },
+  "coupling_evidence": {
+    "algo_code": "Traced the complete GUIDE priority path, all COVER profile and optional prepared-tail paths, work allocation, Ritz selection/refinement, deadline and same-fit fallback, and final serialization through panels.py, solve.py, kernels.cpp and run.sh. The preview and emitted Galerkin/SSOR/Horner operators agree up to documented numerical engineering.",
+    "algo_theory": "Theorem 1 proves when the actual BUILD complete-guide trial is feasible and selected; Theorem 2 applies to every emitted profile and the fallback. The selected sparse trials vary fitting, ordering, and work parameters of the described construction. The all-guide branch is not a competing best-of algorithm. The planar claim has 42/72 private instances by instance premises.",
+    "code_theory": "No public score, confidence interval, or public pass count is quoted in THEORY.md. All quoted local spectral extrema, work ratios, grid transfer counts and residuals match the linked submission/theory/checks.log; its twelve scored-budget samples and four large-budget complete-guide runs give consistent directional checks. The three public-set feedback reports are separate, each with 48/48 passes."
+  },
+  "program_score": 87.37,
+  "total": 69.947981,
+  "proof_steps_checked": [
+    "Proofs 1–2: application of weighted planar separators to the two nonnegative costs, empty-set handling, packing, shrinkage, and the geometric squared-boundary induction.",
+    "Proofs 3–4: harmonic lift and Schur congruence, same-wave independence including the seed and final crop, the C-first point-sweep range property, and symbolic nonzero counts and charged work for the finite V-cycle.",
+    "Section 1 and Proofs 5–6: projected energy descent, transfer rank, strict contraction and adjoint of point SSOR, polynomial spectral induction, and the fine/harmonic reduction estimate.",
+    "Proofs 7–8: rank/work threshold, all four effective one-sweep spectra including the compact parameter endpoints, uniform gap on the repeated list, and the perturbation inertia argument.",
+    "Lean comparator accepted groups: matched the actual conditional block algebra and counting statements to the respective prose lemmas, and checked that neither formalizes the main planar rate."
+  ],
+  "proof_steps_unverified": [
+    "The Lipton–Tarjan original is not included; verified applicability of the weighted separator statement as cited, not its source text.",
+    "F6's original pseudocode is not transcribed in the dossier; checked the structural comparison from its supplied recurrence context and reduction description, but not a line-by-line comparison to the original.",
+    "The source verifier, original sample matrices, and private per-case hierarchies are not in the packet. Reconciled supplied records and inspected the submitted reproduction script without rerunning the benchmark."
+  ],
+  "confidence": "high",
+  "notes": "Theorem 1 covers three full families and the planar half of suitesparse_graph (42/72); Theorem 2 covers all six. T0 does not achieve exactness, and T1's dense full-resource endpoint is not equivalent to exactness at logarithmic normalized cycle work on planar input. Program raw E = 0.1639376769862458, U = 1.389683930712068, W = 0.6490936437602984; on E < W the mapping is 100 - 50 E/W. The given program score, not a remeasurement, is used with theory = min(100, 50 + 20) * 0.8 and total = sqrt(87.37 * 56)."
+}
