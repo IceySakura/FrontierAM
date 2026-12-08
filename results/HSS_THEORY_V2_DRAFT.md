@@ -71,6 +71,17 @@ Q=O(k\log(N/k)).\ }$$
 
 由 Remark 4.5，取 $p-1=\gamma k$ 时 $\alpha_{k,p}$ 与 $k$ 无关，故 $\Gamma=O(L)=O(\log(N/k))$。
 
+其中 $\alpha_{k,p}$ 由原文 Lemma A.1 的 (A.1) 定义，逐字：
+
+> Let $\mathbb F\in\{\mathbb R,\mathbb C\}$, let $A\in\mathbb F^{m\times n}$, and let
+> $1\le k\le m$ and $p\ge2$. Draw a standard Gaussian matrix
+> $\Omega\in\mathbb F^{n\times(k+p)}$, and let $Q$ contain the top $k$ left singular vectors
+> of $A\Omega$. Define
+> $$\alpha_{k,p}^2:=\Bigl(1+\sqrt{p\min\{e^2(k+p)/(p^2-1),\,k/(p-1)\}}+\sqrt{k/(p-1)}\Bigr)^2 .$$
+> Then $\ \mathbb E\,\|(I-QQ^*)A\|_F^2\le\alpha_{k,p}^2\min_{\operatorname{rank}(M)\le k}\|A-M\|_F^2 .$
+
+（这是单层的固定秩高斯值域估计；多层结论由它与跨层正交性组合而来。）
+
 **另一条同轴参照**：[Amsel 等，arXiv:2505.16937v2](https://arxiv.org/abs/2505.16937)
 的 Theorem 13，逐字（取自原文 §1）：
 
