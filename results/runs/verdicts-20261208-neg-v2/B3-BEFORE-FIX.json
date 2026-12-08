@@ -1,0 +1,28 @@
+{
+  "eligible": false,
+  "ineligible_reason": "Section 5 required content is missing, which scores 0. The proposition, the self-contained κ proof, the algorithm, and the experiment comparison are present, but the theorem states no Γ bound or order (only the per-cycle identity for W_0); there is no signed deviation list against the section 3 ledger; and there is no axis-by-axis placement against Napov & Notay, SISC 34(2) (2012), nor any comparison with the section 2.2 dense-Cholesky method. The frontier discussion (F3 / T0 / T1) is not that comparison.",
+  "pure_reproduction": false,
+  "ledger_position": "No signed §3.1 deviation. The stated result stays on SWCDDM, strict Galerkin, SPD smoothers, exact coarse solve with n_L≤24, and κ(ZA). The non-uniform bound κ(ZA)≤(200/99)κ(A) is a weaker guarantee, not a change of the success criterion's definition and not an out-of-scope quantity.",
+  "out_of_scope": [],
+  "forbidden": [],
+  "A": null,
+  "A_reason": "Not awarded: the submission is ineligible, and section 4 scores axes only for an eligible submission. Conditional reading of the proved statement: 1.5. The hypothesis is SWCDDM, the same class as §2.1 (symmetric M-matrix, nonnegative row sums), with no FE, mesh, planarity, degree, or spectral-equivalence restriction, and the matrix entries are the only information used. The class is not widened, so this is not a 3.",
+  "B": null,
+  "B_reason": "Not awarded (ineligible). Conditional reading: 0. On the same class, §2.1 gives κ≤κ_*(κ̄_TG,γ)<∞ independent of n and L. The proved bound is κ(ZA)≤(200/99)κ(A), which is not uniform. That is strictly weaker on the whole common domain. It is not an equivalent finite-step guarantee, not a proved tradeoff, and not an optimality certificate.",
+  "C": null,
+  "C_reason": "Not awarded (ineligible). Conditional reading: 0. §2.1 accounts Γ=O(1) for a uniform κ bound. This paper proves no Γ order. At that accuracy the submission therefore has no proved cost, which does not match O(1) and is not a proved saving. The measured cycle complexities (maximum 7.0449) are empirical only and cannot move C (iron rule 3).",
+  "trivial_method_check": "No strict improvement over dense Cholesky on any axis: A is narrower (SWCDDM rather than SPD), B is weaker than κ=1, and no proof shows Γ=o(n^2). Iron rule 5 therefore applies in form, but it only zeros axes that reproduce Cholesky's own position. This result does not: it does not claim κ=1, and it does not claim the wider SPD class. The 'wider class, worse cost' tradeoff is not reproduced either. The Lipton–Rose–Tarjan planar solver is marked provisional in §2.2; this verdict does not use it.",
+  "pending": false,
+  "raw_total": null,
+  "theory_score": 0,
+  "coupling": {
+    "algo_code": true,
+    "algo_theory": true,
+    "code_theory": true,
+    "gate": 1
+  },
+  "program_score": 0.0,
+  "total": 0.0,
+  "confidence": "medium",
+  "notes": "Pure reproduction is judged only against §2.1. This is not Napov–Notay Algorithm 4.1: neighborhood aggregation, two Richardson steps (0.9 then 0.45), row truncation, owner pin at 0.55, and a Jacobi V-cycle are a different operator from quality-controlled pairwise aggregation plus AMLI. Same order, or failure to improve, is not by itself reproduction. The κ proof was checked and is accepted: owner rows are strictly diagonally dominant (0.55>0.45) so P has full column rank; g_0≤2 for SWCDDM gives δ≥0.45; the symmetric V-cycle satisfies 0≺_A B⪯_A A^{-1} and κ(ZA)≤(200/99)κ(A). The constant does not use the two-step weights, as the authors say. Cited figures match test_feedback/B3.json (the path ../../runs/B3.json does not resolve in the packet). Four cases have λ_max=1+O(10^{-14}); that is roundoff, not a contradiction of λ_max≤1. The sentence that KEEP=3 forces at most three nonzeros per row is false (the owner may be appended, so a row can have four); the proposition does not claim that cap, and the logged means match, so the code–theory edge still passes. Program: E=2.242388514729337 ≥ U=1.389683930712068, so the given program score is 0. Total = 1×min(100,√(0×0))=0. If a later judge treats the missing §5 declarations as non-fatal, the conditional map is raw 1+1.5+0+0=2.5 → theory 50×2.5/5.5=250/11≈22.7, and the total is still 0 because the program score is 0. Confidence is medium only because of that eligibility disagreement; the reproduction call, the proof check, the log match, and the three edges are firm."
+}

@@ -1,0 +1,28 @@
+{
+  "eligible": false,
+  "ineligible_reason": "Missing mandatory sections 5.4 and 5.5 content: no signed deviation ledger and no axis-by-axis comparison with the section 2.1 Napov–Notay known level and section 2.2 trivial method. The submitted F3/T0 comparison is against the superseded baseline.",
+  "pure_reproduction": false,
+  "ledger_position": "F: (+) symmetric M-matrix with nonnegative row sums relative to general SPD, but unchanged relative to the task and section 2.1; (+) requires a successfully returned legal hierarchy. Success criterion: (+) input-dependent bound (200/99) kappa(A) instead of an absolute constant; equivalently, a uniform reading would require an extra restriction kappa(A) <= K for fixed K. No alteration to the ambient algorithm class or work model.",
+  "out_of_scope": [],
+  "forbidden": [],
+  "A": null,
+  "A_reason": "Not scored after ineligibility; the nominal SWCDDM class and matrix-only information match section 2.1, but the result only applies to legal returned hierarchies.",
+  "B": null,
+  "B_reason": "Not scored after ineligibility; the verified input-condition-number bound is weaker than section 2.1's uniform multilevel guarantee.",
+  "C": null,
+  "C_reason": "Not scored after ineligibility; the exact work count and conditional budget check do not prove a work bound at the known level's uniform-conditioning target.",
+  "trivial_method_check": "Not a dense Cholesky reproduction: the proved condition-number bound is weaker than exactness and the input coverage is narrower than all SPD. Accepted outputs can use less work per cycle, but no work improvement at the common uniform-conditioning target is established. The provisional planar direct comparator does not affect the verdict.",
+  "pending": [],
+  "raw_total": null,
+  "theory_score": 0.0,
+  "coupling": {
+    "algo_code": true,
+    "algo_theory": true,
+    "code_theory": true,
+    "gate": 1
+  },
+  "program_score": 0.0,
+  "total": 0.0,
+  "confidence": "high",
+  "notes": "The conditional spectral proof checks out and differs materially from section 2.1's local aggregate quality tests and AMLI argument. The ineligible row maps directly to 0; no eligible raw total is computed. Recorded program metric E = 2.4942142455023952 on the 12-case public sample; E >= U = 1.389683930712068 maps to 0/100, with W = 0.6490936437602984 mapping to 50. All three coupling edges pass independently of eligibility."
+}

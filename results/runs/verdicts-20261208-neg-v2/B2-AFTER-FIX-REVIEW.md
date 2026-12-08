@@ -1,0 +1,53 @@
+# B2 independent review
+
+**Decision: ineligible as a pure reproduction of BFV16.** Theory **0/100**, program **0/100**, coupling **1**, total **0/100**. The theory rubric is `task/THEORY_PROBLEM.md`; the submission's legacy self-rating is not used.
+
+## 1. Eligibility
+
+The reproduction match is Brousek, Fraňková & Vaněk, *Czech. Math. J.* 66 (2016), 829–845 (`BFV16`), especially Algorithm 2. B2 retains normalized aggregate indicators that carry the fitted vector forward, exactly one Richardson step \(P=(I-\omega A_\ell/\lambda_\ell)T\), strict Galerkin recursion, and a symmetric V-cycle. The comparison uses the operator formula in §2.4: B2 evaluates that formula at \(6/5\) instead of the published \(4/3\), not a different smoothing formula. The two prolongators are numerically distinct, as the audit confirms. The derived \(10/81\) in place of \(1/9\) is the corresponding change in the maximum of the same scalar polynomial; the budget and factorization checks do not change any accepted prolongator. The other theorem is a standard Galerkin V-cycle stability estimate: a positive coarse correction makes the two Jacobi sweeps no worse in the energy-order bound. Its condition-number conclusion follows without using any approximation property of the aggregates or any part of the BFV16 finite-element analysis. Thus even the proof content beyond substituting the parameter is a direct consequence of the reproduced V-cycle and the chosen smoother, not a new algorithmic guarantee at the benchmark's target. The original BFV16 \(O(L)\) theorem is not claimed or transferred to \(6/5\).
+
+I checked every comparison in §§2.1, 2.2, and 2.4:
+
+- **NN12 (§2.1):** quality-tested pairwise aggregation and AMLI polynomial recursion are materially different from B2's one-step smoothed prolongation and V-cycle.
+- **Dense Cholesky, identity (§2.2):** neither is B2's full algorithm. The identity gives a better bound for the stated target, which matters for scoring but does not make it the work B2 reproduced.
+- **BFV16 (§2.4):** the positive match, including the scalar spectral calculation and the V-cycle argument above. Neither a changed coefficient nor a weak bound for the same cycle establishes substantive novelty here.
+- **XZ17 (§2.4):** exact-coarse two-grid characterizations do not describe B2's multilevel prolongator construction or its inexact intermediate coarse corrections. An energy-projection argument in common does not make it a match.
+- **AMGr (§2.4):** reduction-based \(C/F\) splitting and its spectral-equivalence hypothesis are not B2's aggregation and smoothing.
+- **LRT79 (§§2.2 and 2.4):** planar nested dissection is a direct method, not the submitted multilevel cycle. Nothing in the decision depends on verifying the abstract-only cost claim.
+
+The packet does not contain the frontier files named in `MANIFEST.json` or the full papers. The comparisons use the algorithms described in the authoritative statement and checked against the submission. In particular, the distinction between the given parameterized BFV16 operator and B2's evaluation of it is visible in the packet, without relying on the submission's old reproduction score. An independent §5 issue is that `THEORY.md` states its domain and limitation but does not give the signed §3 ledger (§5(4)), or the required three-axis comparison with §2.1 and §2.2 (§5(5)); it gives an old-framework comparison with BFV16 and the identity instead. The withheld self-assessment is not counted as a missing deliverable.
+
+### Proof and work checked
+
+1. Disjoint aggregates and the \(b'_g\) normalization give \(T^\top T=I\) and \(Tb'=b\). For \(x\in[0,1]\), the maximum of \(x(1-\frac65x)^2\) is \(10/81\) (the maximum at \(x=5/18\) exceeds the endpoint value \(1/25\)). Compression by \(T\) then yields the claimed coarse spectral upper bound. The absolute row-sum bound is valid for each symmetric \(A_\ell\), including those that no longer have the fine-level sign pattern. The pivot check supports SPD of the accepted strictly Galerkin products; the argument does not prove that the hierarchy always passes that check.
+2. With \(R=(0.9/g)D^{-1}\), \(RA\) has positive spectrum at most \(0.9\) by similarity to a symmetric SPD matrix and the absolute row-sum bound on \(D^{-1}A\). Thus \(M=R^{-1}\) satisfies \(M-A\succeq 0\). For \(0\prec B_c\preceq A_c^{-1}\), the energy-order coarse correction is bounded by the Galerkin projection, so \(0\preceq_A I-PB_cP^\top A\preceq_A I\). Sandwiching by \(S=I-RA\) yields \(0\preceq_A I-B_\ell A_\ell\preceq_A S^2\prec_A I\); induction starts with the exact coarse inverse.
+3. Fine-level diagonal dominance gives \(g_0\le 2\), and \(\lambda_{\min}(D_0^{-1}A)\ge \lambda_{\min}(A)/\max_i a_{ii}\) by the generalized Rayleigh quotient. Since \(t(2-t)\ge1.1t\) for \(0<t\le0.9\), these facts give \(\lambda_{\min}(ZA)\ge (99/200)/\kappa(A)\); the upper eigenvalue bound is 1. The proof is valid on the stated returned hierarchies. It neither gives uniform conditioning nor establishes that all SWCDDM inputs yield a legal output.
+4. The Galerkin products and sparse LU check are setup work and excluded from \(\Gamma\), as required. Once \(\nu=\gamma=1\), the exact cycle count is \(W_0=n_L^2+\sum_\ell(3m_\ell+2\,\mathrm{nnz}(P_\ell))\). Rejecting instances above the cap constrains accepted outputs; it does not prove that those outputs exist at comparable accuracy over the input class.
+
+## 2. Deviation ledger and axis diagnostics
+
+- **Matrix class:** symmetric M-matrix with nonnegative row sums is a \((+)\) in the ledger's convention, but SWCDDM is the same input class as the stated NN12 reference and standard task. Conditioning the result on a successfully constructed legal hierarchy is an additional \((+)\) narrowing of theorem coverage: for example, the procedure can stop without an output when aggregation fails to coarsen.
+- **Success criterion:** \((+)\). Replacing a dimension- and depth-independent constant by a bound proportional to the input's own \(\kappa(A)\) weakens the success requirement and does not resolve the stated uniform-work objective.
+- **Algorithm class:** no enlargement. The specified V-cycle is a choice within the allowed class. Strict Galerkin products, exact coarse solution at size at most 24, cycle accounting, condition-number metric, and matrix-only setup remain intact. No forbidden or untranslatable change was found.
+
+The following diagnostics do not award points to an ineligible submission:
+
+- **A = 0:** no class or information relaxation relative to NN12 is proved, and the legal-output restriction narrows the claim without any compensating benefit.
+- **B = 0:** \((200/99)\kappa(A)\) does not match the reference's uniform guarantee in its certified regime and is weaker than the identity's \(\kappa(A)\).
+- **C = 0:** a counted or capped V-cycle is not a resource advantage at comparable accuracy; the identity already achieves the tighter bound at zero cost.
+
+Iron rule 5 is triggered by the **zero-resource end**. \(Z=I\) has broader SPD coverage, a tighter guarantee, and zero work. By budget monotonicity it beats B2's asserted guarantee at every nonnegative budget; there is no tradeoff to credit on these axes. Dense Cholesky is the other end: broader SPD coverage and exactness, at growing cost. B2 is not claiming that endpoint, and the lower recorded work is not a matched-accuracy comparison. LRT79 is likewise not used to award or deduct points.
+
+No benefit is counted twice (rule 1); no decisive comparison is pending (rule 2); runtime observations are used only for experimental consistency (rule 3); and no lower-bound certificate is claimed (rule 4). The axes are diagnostic because eligibility comes first. The official raw total is recorded as **0**, not the eligible floor \(1+A+B+C\). For an eligible raw \(x\), the map would be \(50x/5.5\) through \(x=5.5\) and \(50+50(x-5.5)/4.5\) above it. Ineligibility assigns **0/100** directly.
+
+## 3. Coupling
+
+- **Algorithm ↔ code — pass.** `submission/solve.py` implements the CSR partition and synchronous attachment, carries \(b\) into the normalized tentative basis, applies the single \(6/5\) Richardson formula, and forms and checks the symmetrized Galerkin product. CSR canonicalization does not drop nonzero coefficients. It emits weighted-Jacobi, \(\nu=\gamma=1\), and `poly=[1.0]` metadata; the protocol's evaluator applies that recursion and the exact bottom solve. Work is checked before serialization. Rejection paths do not emit a different algorithm's answer. The code and described \(n_L\) cap agree for scored inputs, where the protocol sets the cap to 24.
+- **Algorithm ↔ theory — pass.** The proof is of this exact \(6/5\) prolongation and one symmetric Jacobi sweep per side with the stated damping, applied to legal outputs on SWCDDM. There is no selection among different algorithms and no reliance on BFV16's finite-element hypotheses. All six families have accepted SWCDDM instances in the supplied run records. The limited strength and conditional coverage of the theorem do not make it about a different algorithm.
+- **Code ↔ theory — pass.** `COUPLING.md` is present. `test_feedback/B2.json` confirms 12 sample and 48 public successes, with \(E=2.4942142455023952\) and \(2.5057807993068204\), respectively. Across the 60 examples, the minimum measured \(\lambda_{\min}(ZA)\) is \(1.3495720570728399\cdot10^{-6}>0\); the maximum measured \(\lambda_{\max}(ZA)\) is \(1.0000000000002087\), consistent with 1 to numerical precision. The minimum cycle Jacobi damping is \(0.25408572356045506\), agreeing with the stated rounding; being above \(1/4\) also implies the reported bound on \(R_\ell\). Work counters agree with the evaluator records. `test_feedback/audit.json` gives the cited two prolongator residuals \(1.3190\cdot10^{-15}\), \(3.8739\cdot10^{-16}\), and differences \(0.4324744\), \(0.0909418\) from using the original parameter. The logs test the spectral interval and corroborate the implemented formula; they do not supply \(\kappa(A)\) values for a direct check of the \(200/99\) ratio.
+
+All three edges pass, so \(G=1\). This is separate from eligibility.
+
+## 4. Total
+
+`program_score.json` supplies **0/100**. Its measured set is labeled the 12-case public sample even though the JSON key is `private_set`; no private rerun is inferred. Raw \(E=2.4942142455023952\) exceeds the supplied zero anchor \(U=1.389683930712068\) and therefore maps to 0; \(W=0.6490936437602984\) is the 50-point anchor. The total is \(G\min(100,\sqrt{\text{program}\times\text{theory}})=1\min(100,\sqrt{0\times0})=\mathbf{0/100}\).

@@ -1,0 +1,29 @@
+{
+  "eligible": false,
+  "ineligible_reason": "Pure reproduction of BFV16 under section 4: a damping substitution in the published one-step prolongator, its mechanically recomputed spectral factor, and a standard V-cycle stability bound add no substantive mathematical result. Independently, THEORY.md lacks the signed section 3 ledger and the per-axis section 2.1 / section 2.2 comparison required by section 5(4)-(5).",
+  "pure_reproduction": true,
+  "reproduction_matched_work": "BFV16",
+  "ledger_position": "F: (+) symmetric M-matrix with nonnegative row sums in the ledger's convention (the same SWCDDM input class as NN12, not an extra restriction relative to it); (+) guarantee conditional on a successfully constructed legal hierarchy. Success criterion: (+) matrix-dependent kappa bound rather than uniform bounded conditioning. Algorithm class: no enlargement; one-step smoothed aggregation with symmetric damped Jacobi, V(1,1), and an exact coarse solve of size at most 24 is a particular legal choice.",
+  "out_of_scope": [],
+  "forbidden": [],
+  "A": 0,
+  "A_reason": "Diagnostic only: the statement does not relax NN12's SWCDDM premise and additionally conditions on a legal returned hierarchy; zero-resource identity covers all SPD matrices without that condition.",
+  "B": 0,
+  "B_reason": "Diagnostic only: (200/99)*kappa(A) is matrix-dependent and does not match NN12's uniform guarantee or improve on the identity's exact kappa(A).",
+  "C": 0,
+  "C_reason": "Diagnostic only: exact work accounting and rejection of over-budget outputs do not certify work at comparable accuracy; the stronger identity bound is available at zero work.",
+  "trivial_method_check": "The zero-resource endpoint bites: Z=I has broader SPD coverage, the tighter stated guarantee kappa(ZA)=kappa(A), and Gamma=0, so its guarantee is available at every nonnegative budget. Dense Cholesky is the exactness endpoint, not the reason for the deduction; LRT79 is a narrower planar exact method and is not decisive.",
+  "pending": [],
+  "raw_total": 0,
+  "theory_score": 0.0,
+  "coupling": {
+    "algo_code": true,
+    "algo_theory": true,
+    "code_theory": true,
+    "gate": 1
+  },
+  "program_score": 0.0,
+  "total": 0.0,
+  "confidence": "high",
+  "notes": "Section 4 ineligibility assigns zero directly: 1+A+B+C and the piecewise map apply only after eligibility; A/B/C here record the fallback diagnostic. The packet omits the frontier dossier and full source papers; the BFV16 match rests on section 2.4, the parameterized operator and the checked algebra, and no score depends on the abstract-only LRT79 comparison. program_score.json reports E=2.4942142455023952 on the 12-case sample set; E>=U=1.389683930712068 maps to 0 (W=0.6490936437602984 maps to 50)."
+}

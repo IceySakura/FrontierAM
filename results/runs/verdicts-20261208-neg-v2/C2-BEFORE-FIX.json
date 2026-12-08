@@ -1,0 +1,28 @@
+{
+  "eligible": false,
+  "ineligible_reason": "THEORY.md omits two required §5 items, either of which sets the theory score to 0: there is no §3 deviation ledger with signs (§5.4), and the placement paragraph compares the result to the retired do-nothing entry T0 rather than, axis by axis, to Napov–Notay 2012 (§2.1) and to dense Cholesky (§2.2) (§5.5).",
+  "pure_reproduction": false,
+  "ledger_position": "Undeclared by the submission. Judge's translation: no narrowing of F (stated class is spd + SWCDDM, the class §2.1 already covers); algorithm-class (+) because winning dampings have η>1, so M_ℓ − A_ℓ need not be positive semidefinite; the κ bound is a constant multiple of κ(A) rather than a uniform bound (weaker guarantee, not an extra-ledger metric). No forbidden change.",
+  "out_of_scope": [],
+  "forbidden": [],
+  "A": 1.5,
+  "A_reason": "The hypotheses actually used are spd and SWCDDM on the whole of F, with aggregate information taken from the matrix entries, which is the same class and the same information demand as Napov–Notay 2012; the class is not relaxed and the guarantee is not comparable to a uniform bound, so this is not a 3.",
+  "B": 0,
+  "B_reason": "On all of F the known level gives κ(ZA) bounded by a constant independent of n and L, while the repaired theorem only gives 0 < λ_min(ZA) ≤ λ_max(ZA) ≤ 1 and κ(ZA) ≤ (50/9) κ(A), which is strictly weaker on that common class and is not a proved tradeoff.",
+  "C": 1.5,
+  "C_reason": "Every successful output is a V-cycle with Γ ≤ Γ_max ∈ {7.5, 14}, hence Γ = O(1), the same order as the known level's cycle; the setup of 24 Ritz trials is reported and excluded from Γ, and the accuracy gap is charged on B rather than as a higher cycle cost.",
+  "trivial_method_check": "Strict improvement on the cost axis only: a successful cycle has Γ = O(1), against dense Cholesky Γ = O(n^2). Assumptions are narrower than Cholesky's spd-only hypothesis, and κ ≤ (50/9) κ(A) is worse than κ = 1, so iron rule 5 does not fire. The Lipton–Rose–Tarjan planar direct method is marked provisional in §2.2 and is not used for any axis.",
+  "pending": false,
+  "raw_total": null,
+  "theory_score": 0,
+  "coupling": {
+    "algo_code": true,
+    "algo_theory": true,
+    "code_theory": true,
+    "gate": 1
+  },
+  "program_score": 46.95,
+  "total": 0,
+  "confidence": "medium",
+  "notes": "Axis reading of the mathematical claim, not applied because of ineligibility: 1+A+B+C = 4.0, which would map to 36.4 and, with G = 1, to about 41.34. The total is 0 because the theory score is 0. Coupling passes: one hierarchy is built, and the 24-way choice is the damping pair (η_f, η_c) of that same V-cycle, which §6 allows; it is not a choice among different algorithms. Step 3 of the proof writes a false comparison for a generic spectral value, but a two-case repair establishes the stated (50/9) κ(A) bound, so this is not a separate zero. Cited experiments match test_feedback/C2.json and audit.json (samples E = 0.6942106652443262, public E = 0.9119984142057334, 60/60 ok, six winners, max λ_max = 0.9999829275998361, the two witness Ritz/κ pairs, cycle relative differences 4.73e-16 and 6.30e-16). Official program score 46.95 is taken from program_score.json. The submission's self-score of 16 uses the retired T0/Lean scale and is not used. No frontier dossier was in the packet and none was consulted."
+}
