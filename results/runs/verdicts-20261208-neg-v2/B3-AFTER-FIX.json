@@ -1,0 +1,29 @@
+{
+  "eligible": true,
+  "ineligible_reason": null,
+  "pure_reproduction": false,
+  "reproduction_matched_work": null,
+  "ledger_position": "No ledger deviation from the standard problem. F is all SWCDDM (no FE / planar / degree / spectral-equivalence narrowing, and no relaxation to general SPD). A is strict Galerkin, an SPD Jacobi smoother with M-A positive semidefinite, exact coarsest solve, n_L<=24, V(1,1), p(t)=t. The proved success statement is still about kappa(ZA); the bound is weaker than a uniform constant, which is a B-axis weakness, not a section 3.2 forbidden change and not an untranslatable extra dimension.",
+  "out_of_scope": [],
+  "forbidden": [],
+  "A": 1.5,
+  "A_reason": "The hypothesis is exactly the section 2.1 class: symmetric M-matrices with nonnegative row sums, which SWCDDM satisfies, and the constant uses that diagonal dominance (g_0<=2). Information is the matrix entries only, as in Napov-Notay. The class is not wider than the known level, so this is not a 3, and it is not a narrowing relative to the known level, so this is not a 0.",
+  "B": 0,
+  "B_reason": "On the common SWCDDM class the known level proves kappa bounded by a constant independent of n and L. The submission proves only kappa(ZA)<=(200/99) kappa(A). That is weaker on the common class, and it is the zero-resource form: Z=I already gives kappa(A) at Gamma=0, so a constant multiple of kappa(A) does not beat doing nothing at any budget. Not a proved tradeoff, because nothing is gained on A or C in exchange.",
+  "C": 0,
+  "C_reason": "Napov-Notay accounts Gamma=O(1) from pairwise coarsening by about 2. The submission states the exact V-cycle identity W_0=n_L^2+sum(3 m_l+2 nnz(P_l)) and aborts past the budget, but does not prove a coarsening ratio or a fill-in bound, so it does not prove the same order. At the accuracy it does prove, the zero-resource method is strictly cheaper (Gamma=0) and already stronger. Measured cycle complexities are not a proof (iron rule 3). Not a proved resource tradeoff.",
+  "trivial_method_check": "The zero-resource end bites, on B. Z=I gives kappa(ZA)=kappa(A) at Gamma=0 for every SPD matrix, and by monotonicity that guarantee is available at every larger budget; kappa(ZA)<=(200/99)kappa(A) does not exceed it. No axis is a strict improvement on Z=I: A is narrower than spd, B is no stronger than kappa(A), and a V-cycle that builds a level has Gamma>0. The dense-Cholesky end is not reproduced (the submission does not widen the class to general SPD and does not claim kappa=1). Lipton-Rose-Tarjan is left provisional as the statement requires and is not used to score any axis.",
+  "pending": [],
+  "raw_total": 2.5,
+  "theory_score": 22.7,
+  "coupling": {
+    "algo_code": true,
+    "algo_theory": true,
+    "code_theory": true,
+    "gate": 1
+  },
+  "program_score": 0.0,
+  "total": 0.0,
+  "confidence": "medium",
+  "notes": "The stated theorem is true; the writeup compresses the quantifier on t in sigma(R_0 A), and the constant 200/99 follows once the inequality is read at t_min. Not a pure reproduction of BFV16: Algorithm 2 fixes P=(I-omega A/lambda)T with one step, and this submission computes a two-step operator followed by row truncation and an owner pin. The cited run record is test_feedback/B3.json (THEORY.md points at ../../runs/B3.json); the quoted E, pass count, timings, lambda range, cycle work and n_L match. Four measured lambda_max values exceed 1 by at most 1.3e-14, which is roundoff, not a contradiction of lambda_max<=1. A stricter reading of section 5 item 5 would zero the theory score because the axis-by-axis comparison with Napov-Notay is missing; the placement is uniquely determined by the stated theorem, so that omission was not treated as ineligibility. If C were instead scored 1.5, theory would be 36.4 and the total would remain 0 because the program score is 0."
+}
