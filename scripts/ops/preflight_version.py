@@ -69,6 +69,29 @@ def preflight(task: str) -> bool:
     sealed = ROOT / '.runtime-ops' / task
     good &= check('sealed package', (sealed / 'lock.json').exists() and (sealed / 'public.tar').exists())
 
+    # The model is served the sealed package, not the working tree. Editing a statement and
+    # regenerating statement.md changes neither, so a whole round can run on the previous text
+    # while every other check here passes. Round 3 did exactly that.
+    if (sealed / 'public.tar').exists():
+        import tarfile
+        stale = []
+        with tarfile.open(sealed / 'public.tar') as tar:
+            members = {Path(n).name: n for n in tar.getnames()}
+            for name in ('DUAL.md', 'problem.md', 'THEORY_PROBLEM.md'):
+                src = vdir / 'workspace/task' / name
+                if not src.exists():
+                    continue
+                if name not in members:
+                    stale.append(f'{name} missing')
+                    continue
+                packed = tar.extractfile(members[name]).read().decode()
+                if packed != src.read_text():
+                    stale.append(name)
+        good &= check('sealed package matches the statement sources',
+                      not stale, ', '.join(stale) + ' differ' if stale else '')
+        if stale:
+            print(f'        the model is served the package, so a round would run on the old text')
+
     sys.path.insert(0, str(ROOT))
     from arena.tasks import TASKS  # noqa: E402
     from arena.native import HARNESS_IMAGES, SCORING_DISCLOSURE  # noqa: E402
