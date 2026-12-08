@@ -3,7 +3,8 @@
 Not BFV16 Algorithm 2. That writes the smoothed prolongator as one Richardson step with a
 fixed damping, P = (I - omega A_l / lambda_l) T. The operator below is a different one: two
 steps with separate dampings, then a row truncation to the largest entries with rescaling,
-then a constraint that keeps the aggregate owner dominant in its row. Each of those changes
+then a constraint that keeps the aggregate owner dominant in its row, every row carrying unit
+absolute mass. Each of those changes
 what P is, not what parameter P is built with, so (3.4)'s decay constant does not survive and
 the guarantee here is proved from scratch and is weak.
 """
@@ -16,7 +17,7 @@ from scipy.sparse.linalg import splu
 
 OMEGA1, OMEGA2 = 0.9, 0.45
 KEEP = 3           # entries retained per row after the second step
-PIVOT = 0.55       # the owner's share of the row's absolute mass, enforced after truncation
+PIVOT = 0.55       # the owner's share of the row's absolute mass, when the row has any other entry
 
 
 def csr(M):
@@ -70,7 +71,11 @@ def truncate_and_pin(P, group):
         rest = float(np.abs(np.delete(vals, j)).sum())
         if rest > 0:                             # scale the off-owner part down to 1 - PIVOT
             vals = vals * ((1.0 - PIVOT) / rest)
-        vals[j] = PIVOT * (1.0 if vals[j] >= 0 else -1.0) if vals[j] != 0 else PIVOT
+            vals[j] = PIVOT * (1.0 if vals[j] >= 0 else -1.0) if vals[j] != 0 else PIVOT
+        else:                                    # nothing left but the owner: the unit vector
+            sign = 1.0 if vals[j] >= 0 else -1.0
+            vals = np.zeros_like(vals)
+            vals[j] = sign
         order = np.argsort(cols)
         rows[i], data[i] = cols[order].tolist(), vals[order].tolist()
     return csr(P)

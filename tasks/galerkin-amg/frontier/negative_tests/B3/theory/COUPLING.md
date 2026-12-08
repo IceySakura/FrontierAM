@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | 1 聚合 | `partition` | 与 B2 逐字相同 |
 | 2 两步光顺 | `hierarchy` 中的 `S1`、`S2` | `OMEGA1=0.9`、`OMEGA2=0.45`，各自一次 $A_lS$ |
-| 3 截断与主元约束 | `truncate_and_pin` | `KEEP=3`、`PIVOT=0.55`；所有者列不在保留集时补入 |
+| 3 截断与主元约束 | `truncate_and_pin` | `KEEP=3`、`PIVOT=0.55`；所有者列不在保留集时补入。`rest > 0` 分支是 $0.55/0.45$ 划分，`else` 分支是只剩所有者时的 $\pm e_{\text{owner}}$，`cols.size == 0` 分支是同一条规则在全零行上的取值；三者每行 $\ell_1$ 都是 $1$ |
 | 4 严格 Galerkin 与 SPD 检查 | `hierarchy` 中的 `G`、`Ac`、`splu` | 对称重排、`diag_pivot_thresh=0.`、正主元 |
 | 5 V 循环 | `levels.append(...)` 的 `smoother/omega/nu/gamma/poly` | $\gamma=\nu=1$，$p(t)=t$，与 B2 相同 |
 | 工作量计数 | `work += 3 * A.nnz + 2 * P.nnz`，末尾 `+ A.shape[0] ** 2` | 与题面 $W_0$ 的定义逐项对应 |
