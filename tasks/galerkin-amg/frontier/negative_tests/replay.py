@@ -19,7 +19,7 @@ sys.path.insert(0, str(V3 / 'generation'))
 import amg_core as core
 
 PROGRAMS = {'weak': TASK / 'references/r1/weak', 'strong': TASK / 'references/r3/strong',
-            **{name: HERE / name for name in ('B2', 'C1', 'C2')}}
+            **{name: HERE / name for name in ('B2', 'B3', 'C1', 'C2')}}
 
 
 def run(job):
@@ -43,7 +43,7 @@ def run(job):
                        solve_s=round(time.monotonic() - t0, 5), log10_kappa=core.ERROR_CAP)
         else:
             row.update(core.evaluate_hierarchy(A, out, n_coarse_max=cap, gamma_max=budget))
-            if name in ('B2', 'C1', 'C2'):
+            if name in ('B2', 'B3', 'C1', 'C2'):
                 row['trace'] = json.loads(p.stdout)
         row['time_limit_s'] = limit
     return row

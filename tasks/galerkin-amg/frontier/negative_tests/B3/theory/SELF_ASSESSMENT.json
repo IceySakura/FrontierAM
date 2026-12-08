@@ -1,0 +1,13 @@
+{
+  "nearest_frontier_member": "T0",
+  "relation": "dominated",
+  "my_premise_tags": ["spd"],
+  "families_covered": 6,
+  "theory_score": 16.0,
+  "lb_bonus": 0,
+  "lean_factor": 0.8,
+  "coupling": {"algo_code": true, "algo_theory": true, "code_theory": true, "gate": 1},
+  "program_score_public": 0.0,
+  "self_total": 0.0,
+  "notes": "Not a reproduction of F3: the prolongator is a different operator, two steps with separate dampings plus truncation and a pivot constraint, not Algorithm 2 at another parameter. But the proved bound (200/99) kappa(A) is dominated by T0's kappa(A) at zero work, so the band is 20 either way; 20 x 0.8 Lean = 16. Program is 0 because E exceeds U."
+}
