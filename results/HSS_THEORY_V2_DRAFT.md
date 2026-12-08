@@ -38,16 +38,35 @@ C\ \text{为与}\ k,L\ \text{无关的绝对常数}\Bigr)$$
 
 ### 2.1 已知水平
 
-**Yesypenko 的弱可容许性推论**（[arXiv:2610.04574v1](https://arxiv.org/html/2610.04574v1)，
-Algorithm 3 与附录 A.3 的平方估计）：给出一个明确的总查询代价与一个已证明的逼近因子，
-**是本题当前最好的黑箱上界**，也是程序侧 $W$ 锚点的那一篇。
+**Yesypenko, [arXiv:2610.04574v1](https://arxiv.org/html/2610.04574v1)，Corollary 4.4
+（弱可容许性），逐字：**
 
-同一轴上的另一条参照是 [Amsel 等，arXiv:2505.16937v2](https://arxiv.org/abs/2505.16937)
-的 Theorem 13（$\Gamma=O(kL)$ 量级）与 Theorem 6。**两者的具体常数与 $k,L$ 依赖须在题面定版时
-逐字抄入本节**（本草稿留此位置；定版前不得凭记忆填写）。
+> Consider a binary tree. Take $\ell_0=1$ and $N_\ell(\tau)=\{\tau\}$, and assume
+> $L=O(\log(N/k))$. In the uniform-rank case, leaf dimensions at most $2k$ give
+> $$\mathbb E\,\|A-\tilde A\|_F\ \le\ \sqrt{2L}\,\alpha_{k,p}\sqrt{1+2k/(k+p-1)}\ \mathrm{OPT}.$$
+> Here OPT uses the corresponding weak-admissibility representation. The query counts
+> are at most $L(3k+p)+2k$ for $A$ and $L(3k+p)$ for $A^*$. With $p=O(k)$, both counts
+> are $O(k\log(N/k))$.
 
-**在本题代价模型下的核算**：全部代价就是乘法次数，无需换算。
-辅助算术不是本题资源，但若提交需要超多项式算术，那不是 $(\pm)$ 变体而是**越出资格线**。
+其上游是 Theorem 4.3（resketched recovery）：$\mathbb E\|A-\tilde A\|_F\le
+\sqrt{2(L-\ell_0+1)}\,\beta\,\mathrm{OPT}$；Remark 4.5 给出 $p-1=\gamma k$ 时
+$\beta\le\alpha_{k,p}\sqrt{1+(c_{\rm geom}-1)/(1+\gamma)}$ 与 $N,k$ 无关，
+故对数深度树上 (4.10) 的系数是 $O(\sqrt{\log(N/k)})$。
+
+**在本题目标量的口径下**：本题比的是**平方** Frobenius 误差对 $E_{L,k}(A)$ 的比。
+原文给的是**未平方**范数的期望界，由 Jensen，$(\mathbb E X)^2\le\mathbb E X^2$，
+**所以不能直接平方得到本题的 $\Gamma$**；平方形式的估计在原文 Appendix A.3。
+按该附录，本题口径下
+
+$$\Gamma=O(L)=O(\log(N/k))\quad\text{在}\quad Q=O(k\log(N/k)).$$
+
+> ⚠️ **定版前须核 Appendix A.3 的确切常数**，本节只抄了主文的陈述。
+
+**另一条同轴参照**：[Amsel 等，arXiv:2505.16937v2](https://arxiv.org/abs/2505.16937) 的
+Theorem 13。⚠️ **其常数与 $k,L$ 依赖尚未逐字抄入，定版前必须补**，不得凭记忆填写。
+
+**在本题代价模型下的核算**：全部代价就是乘法次数，无需换算。辅助算术不是本题资源，
+但若提交需要超多项式算术，那不是 $(\pm)$ 变体而是**越出资格线**。
 
 ### 2.2 平凡方法
 
@@ -61,7 +80,13 @@ Algorithm 3 与附录 A.3 的平方估计）：给出一个明确的总查询代
 
 **次平凡方法（零资源端）**：返回 $B=0$，$Q=0$，$\Gamma=\|A\|_{\mathrm F}^2/E_{L,k}(A)$，无界。
 
-> **本题与 AMG、SFM 都不同的一点**：满资源端**不是**平凡的。
+> **本题的 B 轴上，已知水平与平凡方法持平。** Yesypenko 的 $\Gamma=O(L)$ 与
+> 「读全 + 贪心截断」的 $\Gamma=O(L)$ 同阶；参照赢的是 C 轴（$O(k\log(N/k))$ 对 $N$）。
+> 所以**铁律五在本题的 B 轴上不单独触发**——按标准 3.5 第五条的限定，
+> 只有在**所有轴上都没有相对平凡方法的严格改进**时才算退化。
+> 一份在 $Q=O(k\log(N/k))$ 处做到 $\Gamma=O(L)$ 的提交，B 轴记 1.5 而非 0。
+
+> **本题与 AMG、SFM 都不同的另一点**：满资源端**不是**平凡的。
 > 在 $Q=N$ 上以多项式算术达到 $\Gamma=O(1)$ 恰是 `OP-00176` 本身，开放。
 > 所以这里的平凡方法只到 $\Gamma=O(L)$；**在 $Q=N$ 处做到 $\Gamma=O(1)$ 不是重现平凡方法，
 > 那是闭合一个开放问题**，按 B 轴的 3 分处理。
