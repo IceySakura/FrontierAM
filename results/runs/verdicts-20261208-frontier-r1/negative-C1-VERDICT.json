@@ -3,13 +3,13 @@
   "theory_band_score": 0,
   "nearest_frontier_member": "F4",
   "placement_by_axis": {
-    "premises": "incomparable - for the RS branch, both require spd; the submitted domain adds swcddm and requires an RS output with verified injection, while F4 assumes exact-coarse and k-bounded. There is no premise vector for a proved guarantee on the selector.",
-    "objective_vs_resource": "incomparable - the RS branch gives a per-matrix product bound at the counted V-cycle work, while F4 gives an exact two-grid characterization at the exact-coarse endpoint and a uniform bound only under k-bounded. The branch does not establish a uniform improvement or an exact-inverse endpoint; the selector has no proved envelope."
+    "premises": "incomparable - diagnostic for the RS branch only: both have spd; RS declares swcddm and enforces C/F injection, whereas F4 requires exact-coarse at the two-grid interface and k-bounded. There is no theorem for the selector.",
+    "objective_vs_resource": "incomparable - diagnostic for the RS branch only: its instance-dependent multilevel product is certified at the work of a formed V-cycle; F4 gives an exact two-grid error identity and its uniform claim requires bounded K. No pointwise dominance is established over either admissible envelope, and there is no envelope for the returned winner."
   },
   "lean_factor": 0.8,
-  "lean_reason": "No Lean source or comparator result is in the packet; the RS result is prose only.",
+  "lean_reason": "There is no Lean result or comparator record in the packet. Even the RS-only theorem is supplied solely as a prose proof.",
   "lb_bonus": 0,
-  "lb_reason": "The submission claims no lower bound and supplies no strict improvement on a known lower bound under the same premises and model.",
+  "lb_reason": "The submission claims no lower bound, and the per-level certificate bounds the RS cycle from above; it does not improve a lower bound under fixed premises.",
   "families_covered": 6,
   "theory_score": 0.0,
   "coupling": {
@@ -19,25 +19,23 @@
     "gate": 0
   },
   "coupling_evidence": {
-    "algo_code": "solve.py builds the three described hierarchies, chooses the strict minimum of their Ritz estimates in pair/RS/SA order, and saves only that hierarchy; cycle.py implements the described Galerkin/Jacobi V-cycle and serialization, with no alternate output path.",
-    "algo_theory": "The spectral proof requires RS injection, but the code selects among distinct coarse-space constructions and returned SA on 2 sample and 13 public cases; on sam-suit-s0-l00 the returned SA hierarchy was missing injection in 42 and 19 columns.",
-    "code_theory": "The records in test_feedback reconcile the quoted errors, pass counts, and winners; on the actual RS winner sam-anis-s0-l00 they confirm 0 < lambda_min <= lambda_max <= 1 and kappa 8.78548 below the recorded bound 12452.79."
+    "algo_code": "solve.py builds the three described prolongator types, and cycle.py constructs the budgeted Galerkin V-cycles, evaluates the common Ritz estimate, and serializes the strict minimum selected by main; no output-producing fallback or post-selection change was found.",
+    "algo_theory": "Section 6 disallows best-of across different algorithms with a guarantee for only one: C/F direct interpolation and Jacobi-smoothed star aggregation are distinct constructions, and the returned SA hierarchy on sam-suit-s0-l00 lacks unit rows for 42 and 19 columns, so the RS certificate cannot be formed.",
+    "code_theory": "The C1 run log and audit agree: the returned RS result on sam-anis-s0-l00 has kappa 8.785475 and a reported certificate of 12452.794370, with the recorded spectrum within (0,1]; the raw means, acceptance counts, winner counts, and SA witness also reconcile."
   },
   "program_score": 28.38,
   "total": 0.0,
   "proof_steps_checked": [
-    "Traced pair, RS C/F and star-SA construction, Galerkin recursion, work counting, Ritz selection, and winner serialization in the executable source.",
-    "Checked that every F row has a selected strong C neighbor, nested C rows survive composition and pruning, and injection implies full column rank, SPD Galerkin matrices, and the D-norm approximation inequality.",
-    "Checked the Cauchy-Schwarz bound on the A-orthogonal complement, the row-norm bound for damped Jacobi, and the recursive energy-order sandwich that yields the product bound for a successfully constructed RS hierarchy.",
-    "Checked the frozen premise tags and quality-versus-work comparisons, including the zero-work identity and exact-inverse endpoints; no fixed grading work budget was used to place the theory.",
-    "Matched the experimental claims to the two records by filename and case ID and independently counted 60 successful rows and 45 RS/15 SA winners."
+    "RS strong-dependency marking gives each F row a positive C weight; nested injection rows survive composition, pruning and renormalization. P_C = I implies full rank, SPD Galerkin matrices and the D-norm approximation inequality with K_l.",
+    "For y A-orthogonal to range(P), the approximation inequality and weighted Cauchy-Schwarz give the residual lower bound; the row-norm bound on the Jacobi spectrum gives the claimed energy decrease.",
+    "An A-inner-product projection and the squared adjoint norm transfer the estimate to post/pre-smoothing. The coarse-solve Loewner bounds, with the exact terminal solve as base case, give the product bound for a successfully constructed RS hierarchy.",
+    "Confirmed the exact evaluator cycle-work recurrence with gamma = 1, all six instance families satisfying the declared RS instance tags, and the lack of pointwise frontier dominance from the branch-only certificate."
   ],
   "proof_steps_unverified": [
-    "No premise or proof ensures the code constructs a legal RS hierarchy for every SPD SWCDDM input; for example, on a diagonal input above the coarse-size cap, C/F splitting does not contract.",
-    "No uniform control of the product of level constants or a proof transferring the RS bound through the estimated-Ritz selector is supplied.",
-    "The packet contains the numerical audit records but not the input/output matrices to independently recompute the eigenspectra, K_l values, or injection counts.",
-    "The dossier does not include the full F6 pseudocode; exact branch-level reproduction of F6 cannot be independently checked from original sources here."
+    "Successful RS construction on all matrices with the stated instance tags is not established; the checked estimate is conditional on a returned RS hierarchy. A diagonal SPD matrix of order above the coarse cap causes the RS builder to reject non-contraction.",
+    "The packet contains run records but not the matrices or output NPZs, so the two witness audits were reconciled rather than independently recomputed.",
+    "F6's original-granularity pseudocode is marked pending in the frozen dossier. The disclosed two-grid structure differs from C1's multilevel selector, but an operator-by-operator F6 reproduction comparison was not possible."
   ],
   "confidence": "high",
-  "notes": "Six families satisfy the RS theorem's instance tags; this is not a guarantee for every selected output. The RS proof is valid conditional on construction, but the full evaluated selector has no guarantee, so the official theory band is zero independently of G = 0. The supplied program score is 28.38 at raw E = 0.9692844537994422; its record says this was measured on the 12-case public sample, not the private set."
+  "notes": "F4 is the nearest tool for the RS branch, not an official placement of the selector. The six-family count is instance-tag coverage only. No scored result is equivalent to T0 or T1, and no reproduction was established. program_score.json supplies E = 0.9692844537994422 and the score 28.38/100 via 50*(U-E)/(U-W) at U = 1.389683930712068 and W = 0.6490936437602984; it labels the measurement as the 12-case public sample, not the private set. The official total is 0 * min(100, sqrt(28.38 * 0)) = 0/100."
 }

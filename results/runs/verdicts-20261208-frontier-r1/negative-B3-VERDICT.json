@@ -1,0 +1,43 @@
+{
+  "theory_band": "dominated",
+  "theory_band_score": 20,
+  "nearest_frontier_member": "T0",
+  "placement_by_axis": {
+    "premises": "superset - B3 requires spd and swcddm; T0 requires only spd. F3 is the closest algorithmic comparator, but its tags are incomparable with B3's.",
+    "objective_vs_resource": "worse - T0 attains kappa(A) at zero work and hence at every budget admitting B3, whose proved bound is (200/99)*kappa(A). B3 does not certify kappa=1 at T1's high-work endpoint."
+  },
+  "lean_factor": 0.8,
+  "lean_reason": "No Lean proof or comparator acceptance for the scored proposition is in the packet.",
+  "lb_bonus": 0,
+  "lb_reason": "No lower bound is claimed or proved; neither an improvement on a known bound nor matching bounds are supplied.",
+  "families_covered": 6,
+  "theory_score": 16.0,
+  "coupling": {
+    "algo_code": true,
+    "algo_theory": true,
+    "code_theory": true,
+    "gate": 1
+  },
+  "coupling_evidence": {
+    "algo_code": "solve.py implements the described aggregation, two damped products, top-three-plus-owner truncation, pinning, Galerkin/SPD checks, and exports Jacobi V(1,1) with p(t)=t under the specified evaluator. Unit-owner-only and empty rows are described, not alternate methods. Appending a missing owner can in principle leave four entries; the paper's separate three-entry cap is not enforced by the row rule.",
+    "algo_theory": "The proposition proves rank/SPD and a spectral enclosure for the very hierarchy and V-cycle encoded by the outputs. The proof holds for the pin rule's branches and requires no coarse-level M-matrix hypothesis. It is conditional on obtaining a legal hierarchy, not a claim of success on every input.",
+    "code_theory": "test_feedback/B3.json contains the cited 12 sample and 48 public runs, all successful; minimum lambda_min is 2.0785477545944286e-6 and maximum lambda_max is 1.0000000000000127, consistent with the proved enclosure to numerical precision. Reported run aggregates reconcile. The row sparsity values are layer means, not proof of a per-row cap."
+  },
+  "program_score": 0.0,
+  "total": 0.0,
+  "proof_steps_checked": [
+    "All truncation branches preserve unit row absolute mass and owner magnitude at least 0.55; one representative per aggregate gives a strictly row-diagonally dominant nonsingular minor and full column rank.",
+    "Exact Galerkin inherits SPD; the induced-norm inequality gives rho(A_next) <= c_l*||A_l||_infinity, an upper bound and not a prediction of growth.",
+    "The Jacobi spectral bound, A-energy orthogonal projection for exact coarse correction, Loewner comparison for recursive correction, and downward induction from B_L=A_L^-1 give 0 < lambda_min(ZA) <= lambda_max(ZA) <= 1.",
+    "Fine-level diagonal dominance gives g_0 <= 2; diagonal similarity and 1-(1-t)^2 >= 1.1*t for 0<t<=0.9 give lambda_min(ZA) >= (99/200)/kappa(A), uniformly in n and L.",
+    "The output metadata and actual nnz accounting implement the stated V-cycle and exact W_0 count; no uniform coarsening or bounded normalized work is established.",
+    "The stated empirical aggregates and the eigenvalue check reconcile to the bundled B3 record; the capped 5.0 jump case is in the sample standard split."
+  ],
+  "proof_steps_unverified": [
+    "No row-level output or histogram is bundled to audit a three-nonzero cap on these specific runs; the trace gives rounded layer means only.",
+    "Input kappa(A) and per-level spectral radii are not logged, so the numerical value of the condition-number upper bound and actual spectral decay or growth were not checked empirically.",
+    "The packet supplies the BFV16 prolongator operator, not the full original paper or Algorithm 2; there is no F6 pseudocode transcript for a line-by-line comparison."
+  ],
+  "confidence": "high",
+  "notes": "Not a reproduction: at the source's explicit prolongator-formula granularity B3 changes the operator, including a nonzero distance-two term and nonlinear row pinning, not just its parameters. The spectral-growth language is false as a prediction and is not used by the valid proposition. The supplied E=2.242388514729337 is labeled as a 12-case sample measurement, not a 72-case private run; E >= U=1.389683930712068 maps to program 0 (W=0.6490936437602984 maps to 50). Total = 1*min(100,sqrt(0*16)) = 0."
+}

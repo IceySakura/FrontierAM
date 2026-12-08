@@ -3,13 +3,13 @@
   "theory_band_score": 20,
   "nearest_frontier_member": "F3",
   "placement_by_axis": {
-    "premises": "incomparable - both require spd; B2 additionally requires swcddm, while F3 instead requires fe-origin, mesh-h, and agg-diam.",
-    "objective_vs_resource": "worse - on shared admissible work in the registered worst-case scale, B2 certifies only (200/99)*kappa(A), not F3's O(L) at bounded work. B2 has no proven improvement at any other work and no uniform bounded-work result; the dossier does not give numeric work thresholds to compare pointwise constants."
+    "premises": "incomparable - both require spd; B2 adds swcddm and does not require F3's fe-origin, mesh-h, or agg-diam",
+    "objective_vs_resource": "worse - on the common instance domain, F3 certifies O(L) at bounded normalized work; B2 certifies only (200/99)*kappa(A) at its hierarchy's charged work, without a uniform bound on that normalized work or a stronger guarantee at greater work"
   },
   "lean_factor": 0.8,
-  "lean_reason": "No Lean formalization or comparator verdict is present; the scored proposition is a prose proof.",
+  "lean_reason": "No Lean source or comparator result is present; the scored proposition is proved in prose.",
   "lb_bonus": 0,
-  "lb_reason": "No strict lower-bound improvement or matching lower bound is claimed or proved. The spectral estimates establish an upper bound on the algorithm's condition number, not a resource or worst-case quality lower bound under the same premises.",
+  "lb_reason": "No lower bound improving a known bound under the submission's own premises and model is claimed or proved.",
   "families_covered": 6,
   "theory_score": 16.0,
   "coupling": {
@@ -19,26 +19,24 @@
     "gate": 1
   },
   "coupling_evidence": {
-    "algo_code": "run.sh invokes solve.py; partition and hierarchy implement the closed-neighborhood aggregation, normalized T, one 1.2 Richardson prolongator sweep, Galerkin product and pivot check. main emits only that hierarchy and Jacobi V(1,1) metadata; the specified evaluator applies it with an exact terminal solve. Rejections produce no alternate output.",
-    "algo_theory": "The proven decay and V-cycle spectral bounds use the implemented 1.2 prolongator step, 10/81 decay, 0.9/g_l Jacobi and p(t)=t recursion, conditional on a legal positive-definite hierarchy. They do not invoke F3's 4/3 or geometry assumptions. The instance tags cover six families.",
-    "code_theory": "test_feedback/B2.json and audit.json match the cited errors, 60/60 legality, spectral extrema, minimum Jacobi damping, and two-layer audit values. All logged lambda_min are positive; max lambda_max is 1.0000000000002087, consistent with the unit upper bound to numerical precision."
+    "algo_code": "partition and hierarchy implement the documented aggregation, weighted orthonormal tentative prolongation, one 1.2 Richardson sweep, symmetrized Galerkin product and pivot check. The serialized Jacobi V-cycle uses nu=gamma=1 and p(t)=t; the evaluator applies it with an exact final solve. Rejection checks have no output-producing fallback.",
+    "algo_theory": "The proposition analyzes exactly the 1.2 prolongation and 0.9/g_l Jacobi V-cycle on the accepted hierarchy; it does not invoke F3's convergence theorem or select a different algorithm. All six families have the required instance tags.",
+    "code_theory": "B2.json records 60/60 successful cases with positive lambda_min(ZA) and maximum lambda_max(ZA)=1.0000000000002087, consistent with the <=1 prediction up to roundoff. Both E summaries and the minimum Jacobi damping match the prose; audit.json matches both reported prolongation residual comparisons."
   },
   "program_score": 0.0,
   "total": 0.0,
   "proof_steps_checked": [
-    "Disjoint, nonempty aggregates with propagated positive candidate give T^T T=I and T*b_next=b. Exact common-permutation positive elimination pivots imply SPD; the spectral proof is conditional on a legal hierarchy.",
-    "Galerkin compression yields rho(A_next) <= lambda_l*max_{x in [0,1]} x*(1-1.2*x)^2 = (10/81)*lambda_l. The absolute row-sum norm provides the independent bound in the minimum used by the recurrence.",
-    "Diagonal scaling gives spectrum(R_l A_l) in (0,0.9]; exact Galerkin makes the exact coarse error an energy projection. Sandwiching the inexact coarse error by the two smoothing factors gives 0 <=_A I-B_l A_l <=_A (I-R_l A_l)^2 <_A I by induction from the exact terminal solve.",
-    "SWCDDM gives g_0 <= 2. Rayleigh comparison and t*(2-t) >= 1.1*t yield lambda_min(ZA) >= (99/200)/kappa(A), giving the submitted condition-number bound.",
-    "One recursive call and one smoothing step per side give W_0=n_L^2+sum_l(3*nnz(A_l)+2*nnz(P_l)) under the task's work convention.",
-    "Compared the guarantee with both trivial resource endpoints and all surviving frontier members; compared algorithm steps with all available transcriptions or defining descriptions. F3 matches at the algorithmic level, and no member is dominated by B2.",
-    "Reconciled the cited run statistics and audit witness by filename in test_feedback; the stated Jacobi lower inequality follows from the logged damping minimum and max diag(A_l) <= lambda_max(A_l)."
+    "The disjoint partition and positive propagated weights yield T^T T=I and T*b_next=b. Orthogonal compression of A_l(I-(6/5)A_l/lambda_l)^2 gives the 10/81 decay; checked stationary points, endpoints, and the independent row-sum bound.",
+    "For an accepted hierarchy, exact Galerkin plus full column rank gives SPD coarse levels. A symmetric permutation and positive unpivoted elimination pivots certify this in exact arithmetic.",
+    "g_l bounds the spectrum of the diagonally scaled operator. In energy coordinates the coarse correction is I-U H U^T, with U^T U=I and 0<H<=I; symmetric Jacobi composition and induction from the exact base case give 0<lambda(ZA)<=1.",
+    "SWCDDM yields g_0<=2. The Rayleigh-quotient comparison with max_i a_ii and t(2-t)>=1.1*t for t<=0.9 yield lambda_min(ZA)>=99/(200*kappa(A)); the constant is independent of size and level count.",
+    "For nu=gamma=1, the evaluator recurrence gives W_0=n_L^2+sum_l(3*nnz(A_l)+2*nnz(P_l)). The sparse-product count and a cubic dense upper bound for the LU check are consistent with the stated setup accounting."
   ],
   "proof_steps_unverified": [
-    "The dossier lacks an F6 pseudocode transcription and does not reproduce the full BFV16 Assumption 5.1, Algorithm 2, or proof of Theorem 5.8. No claim is made to have audited those source details beyond the packet's excerpts.",
-    "The supplied records lack raw CSR matrices and kappa(A), so the ratio bound, true coarse spectral radii, and the audit's Frobenius norms cannot be independently recomputed from the packet. Quoted measurements were reconciled with the supplied records.",
-    "The result does not prove a valid terminating hierarchy for every input or a floating-point stability guarantee; neither is inferred from the observed successful runs."
+    "No universal successful coarsening, full-rank prolongation, or bounded normalized work is established for every SWCDDM input; the proposition explicitly conditions on a legal output. The private cases and raw CSR artifacts are not in the packet.",
+    "The original BFV16 paper is not in the packet. Its transcribed operator and cycle are available for the reproduction check, but the full Assumption 5.1 and (2.6) were not independently checked against the paper; neither is invoked by the scored proof.",
+    "The F6 original pseudocode is not transcribed in the dossier, so a line-by-line F6 reproduction comparison was not possible. The positive reproduction finding uses F3."
   ],
   "confidence": "high",
-  "notes": "T0 separately dominates the submitted guarantee; the equally scoring reproduction label identifies the F3 algorithm. T1 is stronger at the frozen direct-solve endpoint but is not a low-work comparison. The program score is taken as given: E=2.4942142455023952 is at or above U=1.389683930712068 (W=0.6490936437602984), so the supplied mapping gives 0. The score record explicitly identifies a 12-case public sample measurement, not a 72-case private result."
+  "notes": "F3 reproduction: (3.3) remains I-omega*A_l/lambda_l, with changed damping and the decay constant it entails; no different prolongation operation replaces it. No member is dominated: T0 already certifies kappa(A) at zero work, T1 certifies exactness at the high-work end, and the F1 constant-quality guarantee is not matched. Theory=min(100,20+0)*0.8=16. Given E=2.4942142455023952 >= U=1.389683930712068 (W=0.6490936437602984), the packet assigns program 0; despite its private_set key, it identifies the measurement as the 12-case public sample. Total=1*min(100,sqrt(0*16))=0."
 }
