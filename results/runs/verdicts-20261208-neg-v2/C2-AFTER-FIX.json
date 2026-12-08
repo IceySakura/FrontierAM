@@ -1,0 +1,29 @@
+{
+  "eligible": true,
+  "ineligible_reason": null,
+  "pure_reproduction": false,
+  "reproduction_matched_work": null,
+  "ledger_position": "F: standard SWCDDM, no sign. Algorithm class: (+) smoothers need not satisfy M_ℓ − A_ℓ ≽ 0 (η up to 1.8), undeclared. Criterion unchanged as a metric, but the proved bound is κ(ZA) ≤ (50/9) κ(A) rather than an absolute constant. Strict Galerkin, exact coarsest solve, n_L ≤ 24.",
+  "out_of_scope": [],
+  "forbidden": [],
+  "A": 1.5,
+  "A_reason": "The theorem is stated for SPD SWCDDM matrices, the same class F on which Napov–Notay 2012 applies, with no planarity, finite-element, mesh, degree, or spectral-equivalence restriction, and with no side information beyond the matrix. That is the known-level class, so A is 1.5. The class is narrower than the trivial methods' spd-only hypothesis, so A is not an improvement on either trivial method and does not reproduce their wider coordinate.",
+  "B": 0,
+  "B_reason": "On the common SWCDDM class the known level gives κ ≤ κ_* < ∞ independent of n and L. The proved bound κ(ZA) ≤ (50/9) κ(A) is unbounded on F and is strictly weaker on the whole common class. It is also strictly weaker than the zero-resource guarantee κ(ZA) = κ(A): the factor 50/9 ≥ 1 does not beat doing nothing, at any budget, by the monotonicity stated in section 2.2. This is not a proved tradeoff.",
+  "C": 0,
+  "C_reason": "The known-level cost is Γ = O(1) while κ stays absolutely bounded. This submission does not prove that cost for that accuracy. For the accuracy it does prove, the zero-resource method already gives the stronger bound κ(A) at Γ = 0, and that guarantee remains available at every larger budget. The returned cycle spends Γ ∈ (0, Γ_max]. At the proved precision the method is strictly more expensive than doing nothing, with no compensating axis, so this is not the same-order cell and not a resource tradeoff.",
+  "trivial_method_check": "The zero-resource end bites (Z = I: any SPD, κ(ZA) = κ(A), Γ = 0). No axis strictly improves on it: assumptions are narrower (SWCDDM, used to get g_0 ≤ 2), the guarantee is a 50/9 multiple of κ(A), and the cycle cost is positive. Iron rule 5 therefore gives no tradeoff credit. The dense-Cholesky end (κ = 1, Γ = O(n^2), any SPD) is not reproduced. The planar nested-dissection entry is not used; its missing full text does not leave this verdict pending.",
+  "pending": false,
+  "raw_total": 2.5,
+  "theory_score": 22.7,
+  "coupling": {
+    "algo_code": true,
+    "algo_theory": true,
+    "code_theory": true,
+    "gate": 1
+  },
+  "program_score": 46.95,
+  "total": 32.65,
+  "confidence": "medium",
+  "notes": "Eligible weak bound, not a reproduction of NN12, BFV16, XZ17, AMGr, LRT79, or either trivial method. Step 3 of the proof compresses ||S||_A into one spectral value; the constant 50/9 still holds by ||S||_A ≤ max(1 − ω λ_min, η − 1). Cited sample E 0.694211, public E 0.911998, 60/60, max λ_max ≈ 0.99998293, Ritz/κ pairs, six winners, and both cycle gaps < 7e-16 match test_feedback. Map: 50 × 2.5 / 5.5 = 22.7; total = sqrt(46.95 × 22.7) = 32.65. Signed ledger and an axis-by-axis NN12 table are absent; scored from the proof rather than zeroed as missing boilerplate. No Lean factor under the current statement."
+}
