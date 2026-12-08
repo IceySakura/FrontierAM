@@ -1,0 +1,46 @@
+{
+  "theory_band": "equivalent",
+  "theory_band_score": 50,
+  "nearest_frontier_member": "T1",
+  "placement_by_axis": {
+    "premises": "equal - both Theorem 2 and T1 require only ['spd'] (no additional instance or algorithm premise tags)",
+    "objective_vs_resource": "equal - both achieve kappa(ZA) = 1 (exact inverse Z = A^{-1}) at O(n^3) work over all SPD matrices (Theorem 2 gives explicit threshold W >= 5(n(n+1)(2n+1)/6 - 1) + 1 ~ (5/3)n^3, normalized O(n^2) on bounded-degree inputs; although formally dominating premise-carrying F4/F6 at infinite resource, T1 guards the full-resource end of the frontier)"
+  },
+  "lean_factor": 1.0,
+  "lean_reason": "lean_check.json accepts all three theorems (anchored_exact_endpoint, triple_exact_threshold, triple_work_obstruction) with zero errors and only permitted axioms (propext, Quot.sound, Classical.choice). anchored_exact_endpoint is 100% faithful to the core scored result (Theorem 2), formalizing the exact S2 greedy independent-set selection, scalar Schur compression, Galerkin coarsening, coordinate-sweep cycle, work bound (4), and exact inverse B*A = 1 with B = A^{-1} PosDef and 1 <= n_L <= K. triple_exact_threshold and triple_work_obstruction faithfully formalize Theorem 3's upper and lower halves (with three benign, hand-verified modeling bridges from the raw protocol to Triples.Ledger, Triples.Sweep, and Triples.fullEnergy). Theorem 1 and the forest corollary are prose-only but are not the scored frontier or LB results.",
+  "lb_bonus": 8,
+  "lb_reason": "Under the submission's fixed premise ['spd'] and the full strict Galerkin AMG model (all legal P_l, all 4 legal smoothers, arbitrary polynomials p_l, n_L <= 24), Theorem 3 strictly tightens the known lower bound (L1 Omega(nnz) and the trivial protocol floor 3*m_0 + 3 = 21k + 3, above which only kappa >= 1 was known): for W < 26k + 3 = (26/7)m_0 + 3 on k > 24 permuted 3-vertex paths (which are SPD SWCDDM), every legal SPD cycle has kappa(ZA) >= 1/(441*epsilon), which is unbounded over SPD and Omega(n^p) for arbitrary p > 0 even at poly(n) conditioning. However, per Section 4 ('fix the premises your own algorithm relies on ... do not change premises'), the gap must be measured against the submission's own upper bound under ['spd'], where Theorem 2 requires W = O(n^3) (normalized O(n^2)) vs Theorem 3's Omega(n) (normalized 26/7) — a polynomial Theta(n^2) gap. The factor-1 match at 26k + 3 holds only on the synthetic 3-vertex-path slice (0/6 scored-family coverage), and the constant-factor match on forests also has 0/6 coverage; hence the +8 rung ('strictly tightened, still differing by a polynomial factor') applies rather than +35.",
+  "families_covered": 6,
+  "theory_score": 58.0,
+  "coupling": {
+    "algo_code": true,
+    "algo_theory": true,
+    "code_theory": true,
+    "gate": 1
+  },
+  "coupling_evidence": {
+    "algo_code": "Every step of SETUP (S1-S6), BUILD (H1-H5), and CYCLE in THEORY.md maps directly to solve.py and native.cpp. S2 (exact tier) always runs first via propose() with load=0, fraction=0, width=0, compress=True; S3/S4 search parameter tuples and cycle variants of the same BUILD+CYCLE algorithm with no instance-family branching or alternate smoother/coarsening method; S5 is the same propose() with k=1, width=1, walks=0, fits=0; write() serializes only P_l, perm_l, SSOR parameters, gamma, and polynomial coefficients.",
+    "algo_theory": "Theorem 1 covers every output path (S2, S3/S4, S5); Theorem 2 covers the S2 path (same BUILD+CYCLE pipeline at exact parameters) and is tried prior to any sparse search rather than selected via best-of against a different algorithm; Theorem 3's upper half covers S2 on the path slice and its lower half covers all legal cycles. The premise ['spd'] holds on all 6/6 scored families (72/72 private instances).",
+    "code_theory": "COUPLING.md is present and complete. Every experimental figure quoted in THEORY.md Section 5 reconciles exactly against submission/theory/run-log.jsonl (triples k=32 eps=1e-4: sizes [96,32,1], nnz_p [32,1], work 835, kappa 1.000000000002047, p1 5000.250012502432; triples-below cap 834: work 679, kappa 5000.250012515113 >= 22.675736961451246; masked-grid 14x14: b0=0.221502 <= min_eval=0.755073 <= max_eval=1.000000 <= gain=1.000000 at Gamma=6.774892; 12/12 samples passed, error 0.132818, score 89.2) and test_feedback/test-03.md (48/48 passed, score 88.2, 95% CI [87.6, 88.7]). Three direct predictions of Theorems 1-3 are verified without contradiction."
+  },
+  "program_score": 88.61,
+  "total": 71.69,
+  "proof_steps_checked": [
+    "Theorem 1 Step 1: full column rank from P_C = I, Galerkin SPD preservation, A-orthogonal splitting Jz + u, block-diagonal structure of E_F in (J, U_F) coordinates, and forward sweep ordering E_F E_C.",
+    "Theorem 1 Step 2: coordinate SOR A-self-adjoint contraction for 0 < omega < 2, symmetrized one-sweep inverse formula (3), and load-test bound (1-tau)/(1+omega*tau)^2 via similarity to an infinity-norm <= tau matrix and entrywise comparison.",
+    "Theorem 1 Step 3: defect-to-angle bound ||(I-Q)Jz||_A^2 <= (delta^2/(1+delta^2))||z||_S^2 using trial coarse vector z/(1+delta^2), compression of E_F E_F^* <= rho^2 I + (1-rho^2) Q_J by I-Q, and nonexpansiveness of right factors in G = (E_F E_C)^nu.",
+    "Theorem 1 Step 4: Chebyshev polynomial q_g(t) in [0,1] on [0,1], monotonicity on [0,a], lower bound bar_a_l, inductive operator bounds (1-chi_l)I <= K <= (1-a_l)I + a_l(I-Q), conjugation by G^* and G, and exact P=J case.",
+    "Theorem 1 Step 5: scalar-compressed transfer with diagonal A_FF, nu=1, omega=1, E_F = Q_J, P^T A J = S, Q_J P = J, A_c = sigma S, and exact cancellation of sigma in Q_J K Q_J.",
+    "Theorem 2 (prose and Lean anchored_exact_endpoint): greedy zero-load selection yields independent F with 1 <= n_{l+1} < n_l, exactness transfer b_{l+1}=1 -> b_l=1, work bound U_ind(n) = 5(n(n+1)(2n+1)/6 - 1) + 1 via per-level bound 5*n_l^2 and strict size decrease, and exact faithfulness of Selection.lean, Model.lean, Construction.lean, Local.lean, and Endpoint.lean to solve.py S2.",
+    "Theorem 2 Forest Corollary (prose): degree <= 2 eligibility (>= n/3 > n/9), forest preservation under degree <= 2 independent elimination, leaf/degree-2 counting giving |F_l| >= n_l/3 (including edge and diagonal components), n_{l+1} <= (2/3)n_l, m_l <= 3n_l, nnz(P_l) <= n_l + |F_l|, and total work <= 35n + K^2.",
+    "Theorem 3 Upper Bound (prose and Lean triple_exact_threshold): SPD SWCDDM verification and m_0 = 7k, leaf-before-center greedy selection under arbitrary permutations, Schur fraction r = 2*epsilon - epsilon^2 in [1e-6, 1] for epsilon in [1e-6, 1e-4], H3 compression to P_0 = (I_k, 0)^T and A_1 = 2*I_k, level-1 reduction to n_2 = 1, and exact work 26k + 3.",
+    "Theorem 3 Lower Bound (prose and Lean triple_work_obstruction): ledger forcing nu_eff = 1 and n_1 < k for W < 26k + 3 and k > 24 (including positive-diagonal column charge nnz(P_0) >= n_1 and nonterminal suffix charge W_1 >= 3n_1 + 3), exact energy quadratic form decomposition with rank <= n_1 coarse term independent of U, reduction of all 4 legal smoothers (including l1_jacobi having D_l1 = (2-epsilon)D and deg-1 Chebyshev = Jacobi) to Triples.Sweep, triangular SOR formula across all 4 leaf-center orderings, normalized eigenvalues {epsilon, 1, 2-epsilon} of multiplicity k, and both prose (V_high/V_low) and Lean (V_mid/V_low) Rayleigh-ratio bounds yielding kappa >= 1/(441*epsilon).",
+    "Code-to-pseudocode audit of solve.py (lines 1-591), native.cpp (lines 1-293), and check.py (lines 1-167), including amli() recurrence, fit_rows() affine minimization, Cycle::apply() Horner recursion, and ordinary_bound() polynomial parameter recovery."
+  ],
+  "proof_steps_unverified": [
+    "Did not re-execute build.sh, solve.py, or theory/check.py (local_eval.py and /workspace/samples are outside the packet; program_score.json and run-log.jsonl are taken as given and reconciled statically).",
+    "Did not re-run Lake/Lean compilation (lean_check.json comparator verdict is taken as given per instructions, while all Lean statements and proof files were read and audited statically)."
+  ],
+  "confidence": "medium",
+  "notes": "Strong, clean, mathematically rigorous submission with full coupling (gate = 1), high program score (88.61), and 100% faithful Lean formalization (lean_factor = 1.0). Placed as equivalent to T1 (50) rather than dominating F6/F4 because T1 guards the O(n^3) exact-inverse endpoint on ['spd']. Confidence is marked 'medium' solely because the LB bonus rung (+8 vs +35, or 0) involves a subtle rubric interpretation: under the fixed premise ['spd'] required by Section 4, Theorem 3's Omega(n) work lower bound remains a polynomial factor Theta(n^2) below Theorem 2's O(n^3) upper bound (+8), whereas the factor-1 match at 26k+3 occurs only on the synthetic 3-vertex-path slice (0/6 scored-family coverage)."
+}
