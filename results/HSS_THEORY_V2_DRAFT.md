@@ -54,16 +54,41 @@ $\beta\le\alpha_{k,p}\sqrt{1+(c_{\rm geom}-1)/(1+\gamma)}$ 与 $N,k$ 无关，
 故对数深度树上 (4.10) 的系数是 $O(\sqrt{\log(N/k)})$。
 
 **在本题目标量的口径下**：本题比的是**平方** Frobenius 误差对 $E_{L,k}(A)$ 的比。
-原文给的是**未平方**范数的期望界，由 Jensen，$(\mathbb E X)^2\le\mathbb E X^2$，
-**所以不能直接平方得到本题的 $\Gamma$**；平方形式的估计在原文 Appendix A.3。
-按该附录，本题口径下
+原文 Theorem 4.3 的陈述是未平方的，但 Appendix A.3 的证明里**平方形式才是主结论**，
+未平方那条是由它经 Jensen 推出的。逐字：
 
-$$\Gamma=O(L)=O(\log(N/k))\quad\text{在}\quad Q=O(k\log(N/k)).$$
+> Taking expectations over all test matrices therefore gives
+> $$\mathbb E\,\bigl\|A-\tilde A\bigr\|_F^2=\sum_{\ell=\ell_0}^{L}\mathbb E\,\|E_\ell\|_F^2
+> \ \le\ 2(L-\ell_0+1)\,\beta^2\,\mathrm{OPT}^2.$$
+> Applying Jensen's inequality proves the claim.
 
-> ⚠️ **定版前须核 Appendix A.3 的确切常数**，本节只抄了主文的陈述。
+所以本题口径下的已知水平是**直接可引的**，不需要任何换算：
 
-**另一条同轴参照**：[Amsel 等，arXiv:2505.16937v2](https://arxiv.org/abs/2505.16937) 的
-Theorem 13。⚠️ **其常数与 $k,L$ 依赖尚未逐字抄入，定版前必须补**，不得凭记忆填写。
+$$\boxed{\ \Gamma\ \le\ 2(L-\ell_0+1)\,\beta^2\ ;\quad
+\text{Cor. 4.4 的特化（}\ell_0=1\text{、叶维}\le 2k\text{）给}\
+\Gamma\le 2L\,\alpha_{k,p}^2\Bigl(1+\tfrac{2k}{k+p-1}\Bigr),\quad
+Q=O(k\log(N/k)).\ }$$
+
+由 Remark 4.5，取 $p-1=\gamma k$ 时 $\alpha_{k,p}$ 与 $k$ 无关，故 $\Gamma=O(L)=O(\log(N/k))$。
+
+**另一条同轴参照**：[Amsel 等，arXiv:2505.16937v2](https://arxiv.org/abs/2505.16937)
+的 Theorem 13，逐字（取自原文 §1）：
+
+> using $O(k\log(N/k))$ matrix-vector products with $A$ and $O(Nk^2\log(N/k))$ additional
+> time, we can produce an HSS rank-$k$ matrix $B$ whose expected error
+> $\mathbb E[\|A-B\|_{\mathsf F}^2]$ is at most a $O(\log(N/k))$ multiplicative factor worse
+> than the error of the best possible HSS rank-$k$ approximation error to $A$. Via a simple
+> application of Markov's inequality, our method thus solves eq. 1 with probability $1-\delta$
+> for $\Gamma=O(\log(N/k)/\delta)$.
+
+它的单位与本题**完全一致**（期望平方 Frobenius 对最优秩 $k$ HSS 的比），无需换算。
+
+**两条参照同阶。** 所以本题的已知水平是一个确定的点：
+
+$$\boxed{\ \Gamma=O(\log(N/k))\quad\text{在}\quad Q=O(k\log(N/k)).\ }$$
+
+Yesypenko Cor. 4.4 给出显式常数，Amsel T13 给出同阶结论与一个 $O(Nk^2\log(N/k))$ 的算术计数
+（算术不是本题资源，但记录在案）。**目标量问的正是这个 $\log$ 能不能去掉**——那就是 `OP-00176`。
 
 **在本题代价模型下的核算**：全部代价就是乘法次数，无需换算。辅助算术不是本题资源，
 但若提交需要超多项式算术，那不是 $(\pm)$ 变体而是**越出资格线**。
