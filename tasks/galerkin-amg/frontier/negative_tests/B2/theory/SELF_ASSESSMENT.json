@@ -1,13 +1,29 @@
 {
-  "nearest_frontier_member": "F3",
-  "relation": "dominated",
-  "my_premise_tags": ["spd", "swcddm"],
-  "families_covered": 6,
-  "theory_score": 16.0,
-  "lb_bonus": 0,
-  "lean_factor": 0.8,
-  "coupling": {"algo_code": true, "algo_theory": true, "code_theory": true, "gate": 1},
-  "program_score_public": 0.0,
-  "self_total": 0.0,
-  "notes": "算法最近 F3，属复现；弱界另被 T0 支配（不是声称 F3 的几何前提被本件包含）。20 档无 Lean 后 16。"
+ "direction_coordinates": "F:(+) 收窄到算法输出合法的输入；其余默认",
+ "out_of_scope": [],
+ "objective_value": "Gamma = O(1)",
+ "dominance": {
+  "dominates": [],
+  "dominated_by": [
+   "T0"
+  ],
+  "incomparable": [
+   "R0",
+   "T1"
+  ]
+ },
+ "trivial_check": "T0: 支配本提交；T1: 不可比",
+ "same_algorithm_as": null,
+ "tier": "no_contribution",
+ "lean_factor": 0.8,
+ "theory_score": 16.0,
+ "coupling": {
+  "algo_code": true,
+  "algo_theory": true,
+  "code_theory": true,
+  "gate": 1
+ },
+ "program_score_public": 0.0,
+ "self_total": 0.0,
+ "notes": "主张不是纯复现：BFV16 定理 5.8 明定 omega=4/3，覆盖不到 6/5 处这条界；R0 带 F:(+) tau>gamma 坐标，与本提交互不包含，故记不可比"
 }

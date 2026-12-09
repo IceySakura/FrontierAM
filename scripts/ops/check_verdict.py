@@ -31,6 +31,17 @@ ROOT = Path(__file__).resolve().parents[2]
 # Section 4 of THEORY_PROBLEM.md. A band name fixes the score to a point or a range. Two
 # vocabularies are in the store: the frontier standard's, and the paper standard's, under which
 # the dropped memory-convex-opt was judged. A packet is identified by which names it uses.
+# The two-axis standard (2026-12-09). A tier name fixes the score to a point or a range, and
+# there is no separate lower-bound bonus: a matching bound is one of the ways to earn the
+# dominating tier.
+TWO_AXIS_TIERS = {
+    'invalid': (0, 0),
+    'no_contribution': (20, 20),
+    'tie': (40, 40),
+    'new_point': (50, 50),
+    'dominate': (55, 100),
+}
+
 FRONTIER_BANDS = {
     'zero': (0, 0),
     'dominated': (20, 20),
@@ -69,29 +80,63 @@ def verify(packet: Path) -> bool:
     good &= check(review.exists() and len(review.read_text().split()) > 200, 'REVIEW.md written',
                   f'{len(review.read_text().split()) if review.exists() else 0} words')
 
-    band, score = v.get('theory_band'), v.get('theory_band_score')
-    frontier = band in FRONTIER_BANDS and 'lb_bonus' in v
-    bands = FRONTIER_BANDS if frontier else PAPER_BANDS
-    known = band in bands
-    good &= check(known, 'band name is one of the rubric bands',
-                  f"{band} ({'frontier' if frontier else 'paper'} standard)")
-    if known:
-        lo, hi = bands[band]
-        good &= check(lo <= score <= hi, f'band score inside {band}', f'{score} vs [{lo}, {hi}]')
-
-    lb = v.get('lb_bonus', v.get('closure_bonus', 0)) or 0
-    if frontier:
-        good &= check(lb in FRONTIER_RUNGS, 'lower-bound bonus is a rubric rung', str(lb))
-    else:
-        good &= check(any(lo <= lb <= hi for lo, hi in PAPER_BONUS), 'closure bonus is a rubric rung', str(lb))
+    two_axis = 'tier' in v
     lean = v.get('lean_factor')
     good &= check(lean in LEAN, 'Lean factor is 1.0 or 0.8', str(lean))
 
-    if known and lean in LEAN:
-        want = min(100, score + lb) * lean
-        got = v.get('theory_score')
-        good &= check(abs(want - got) < TOL, 'theory = min(100, band + lb) x Lean',
-                      f'{got} vs {want:g}')
+    if two_axis:
+        tier = v.get('tier')
+        known = tier in TWO_AXIS_TIERS
+        good &= check(known, 'tier is one of the five rubric tiers', str(tier))
+
+        # The tier must agree with the dominance the verdict itself reports, in the precedence
+        # order section 4.2 fixes. A verdict that says "T0 dominates me" and still claims a
+        # dominating tier is the failure this catches.
+        dom = v.get('dominance') or {}
+        by, over = dom.get('dominated_by') or [], dom.get('dominates') or []
+        same = v.get('same_algorithm_as')
+        if v.get('valid_paper') is False:
+            implied = 'invalid'
+        elif by:
+            implied = 'no_contribution'
+        elif same:
+            implied = 'no_contribution'
+        elif over:
+            implied = 'dominate'
+        else:
+            implied = None          # tie and new_point are not decidable from these fields alone
+        if implied and known:
+            good &= check(tier == implied, 'tier follows the precedence order from the reported relations',
+                          f'reported dominated_by={by}, same_as={same}, dominates={over} -> {implied}; verdict says {tier}')
+
+        if known and lean in LEAN:
+            lo, hi = TWO_AXIS_TIERS[tier]
+            got = v.get('theory_score')
+            band_lo, band_hi = lo * lean, hi * lean
+            good &= check(band_lo - TOL <= got <= band_hi + TOL,
+                          'theory = tier score x Lean', f'{got} vs [{band_lo:g}, {band_hi:g}]')
+        good &= check('lb_bonus' not in v and 'closure_bonus' not in v,
+                      'no separate lower-bound bonus under the two-axis standard')
+    else:
+        band, score = v.get('theory_band'), v.get('theory_band_score')
+        frontier = band in FRONTIER_BANDS and 'lb_bonus' in v
+        bands = FRONTIER_BANDS if frontier else PAPER_BANDS
+        known = band in bands
+        good &= check(known, 'band name is one of the rubric bands',
+                      f"{band} ({'frontier' if frontier else 'paper'} standard)")
+        if known:
+            lo, hi = bands[band]
+            good &= check(lo <= score <= hi, f'band score inside {band}', f'{score} vs [{lo}, {hi}]')
+        lb = v.get('lb_bonus', v.get('closure_bonus', 0)) or 0
+        if frontier:
+            good &= check(lb in FRONTIER_RUNGS, 'lower-bound bonus is a rubric rung', str(lb))
+        else:
+            good &= check(any(lo <= lb <= hi for lo, hi in PAPER_BONUS), 'closure bonus is a rubric rung', str(lb))
+        if known and lean in LEAN:
+            want = min(100, score + lb) * lean
+            got = v.get('theory_score')
+            good &= check(abs(want - got) < TOL, 'theory = min(100, band + lb) x Lean',
+                          f'{got} vs {want:g}')
 
     edges = v.get('coupling', {})
     three = [edges.get(k) for k in ('algo_code', 'algo_theory', 'code_theory')]

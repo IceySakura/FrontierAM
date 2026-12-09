@@ -66,6 +66,16 @@ def preflight(task: str) -> bool:
 
     good &= check('no TODO in task.json', 'TODO' not in json.dumps(spec, ensure_ascii=False))
 
+    # A round is served the sealed package at launch, so editing a statement mid-round silently
+    # splits the round across two rubrics. That happened six times on 2026-12-09 before the rule
+    # below was written down. Collect findings while a round is in flight; edit after it lands.
+    import subprocess
+    running = subprocess.run(['pgrep', '-af', f'develop --task {task}'],
+                             capture_output=True, text=True).stdout.strip()
+    if running:
+        print(f'  NOTE  a development run for {task} is in flight; '
+              f'do not edit the statement until it lands, or the round is split across rubrics')
+
     sealed = ROOT / '.runtime-ops' / task
     good &= check('sealed package', (sealed / 'lock.json').exists() and (sealed / 'public.tar').exists())
 

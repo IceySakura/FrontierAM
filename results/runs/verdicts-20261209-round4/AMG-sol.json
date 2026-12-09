@@ -1,0 +1,50 @@
+{
+  "eligible": true,
+  "ineligible_reason": null,
+  "missing_required_content": [],
+  "pure_reproduction": false,
+  "reproduction_matched_work": null,
+  "ledger_position": "F: (−) arbitrary SPD for the finite-cycle statements; (+) all-level spectral-equivalence/defect conditions for the uniform certificate; (+) pseudoforest sparsity and (−) arbitrary SPD signs/row sums for exact closure, with further (+) path restriction for the sharp constant. A: (−) independent exact-harmonic closure, with fixed sweeps and recursion, in the sharp path lower bound only. No baseline change to the success metric, Galerkin construction, information model, terminal solve, or work units.",
+  "out_of_scope": [],
+  "forbidden": [],
+  "A": 0,
+  "A_reason": "There is no relaxation at a comparable all-SWCDDM size-uniform guarantee: arbitrary SPD is proved only for finite-cycle certificates, while uniformity uses a spectral-defect or graph restriction. The proved gain from taking the graph restriction is credited on B only.",
+  "B": 1.5,
+  "B_reason": "The declared pseudoforest restriction buys exactness (kappa = 1) at bounded normalized work, a proved tradeoff against the known level, but there is no equally uniform condition-number bound on its full class.",
+  "C": 3,
+  "C_reason": "On pseudoforests, the proof gives W0 <= 35n at kappa = 1 and W0 >= 3m for every legal nonempty cycle, certifying the optimal order in the full cycle model on that matrix class. It separately matches the leading normalized path work constant 8 within the declared independent-closure architecture.",
+  "trivial_method_check": {
+    "iron_rule_five_fires": false,
+    "no_preconditioner": "Strict B gain on pinned paths: kappa = 1 at bounded work versus unbounded kappa(A) for Z = I; no A or C gain against this endpoint.",
+    "dense_cholesky": "Strict C gain on paths at the same exactness: constant normalized work versus growing dense solve work even without charging factorization; no A or B gain against this endpoint.",
+    "planar_sparse_direct": "The reported planar O(log n) upper bound is not a lower bound on paths or pseudoforests. No strict improvement over planar nested dissection is inferred and the literature comparison does not carry any axis score."
+  },
+  "pending": [],
+  "raw_total": 5.5,
+  "theory_score": 50.0,
+  "coupling": {
+    "algo_code": true,
+    "algo_theory": true,
+    "code_theory": true,
+    "gate": 1
+  },
+  "program_score": 84.84,
+  "total": 65.13063795173512,
+  "proof_steps_checked": [
+    "P1: identity anchors give full rank, strict Galerkin gives SPD, and the reserve covers a one-anchor finish. Exact weighted work and width-one rescue agree with the code.",
+    "P1a: row-tangent trace/ridge/data Hessian bound and contraction for eight projected-gradient steps.",
+    "P2: coordinate A-energy decrease and adjoint post-sweep, SSOR effective SPD majorant, positive bounded Chebyshev polynomials, and PSD residual normalization.",
+    "P3–P4: singular-value swap, congruence on the range of J, Loewner endpoint bounds, and the dimension-intersection proof of the paired rank/spectrum bound and its unrestricted-oracle equality.",
+    "P5–P6: harmonic-coordinate isometry, free sweep norm bound, 2 by 2 Gram envelope, and weighted Cauchy–Schwarz/prefix expansion with uniform constants explicitly conditioned on g_* and H_*.",
+    "P7–P8: harmonic range of the exact last free pass; preservation and shrink of pseudoforest sparsity under independent elimination; local charge, telescoping work cap, admissibility and full nonempty-cycle work lower bound.",
+    "P9: path halving, per-level exact nonzero counts, lower bound and matching leading constant in the stated architecture, with budget admission.",
+    "Code and records: emitted cycle and its ranking implementation, public test 5, local evaluator and audit statistics; audit source hashes match all three named files."
+  ],
+  "proof_steps_unverified": [
+    "Full primary texts outside the packet were not checked; no external AMG result is invoked in a proof step supporting the scores. The incomplete planar-direct comparison does not carry a decision.",
+    "No independent Lean rerun or auditor rerun with the original inputs, evaluator, and output archives; these artifacts are not in the packet. Inspected formal support is for component lemmas, not the graph/solver theorems end to end.",
+    "Uniform spectral-defect constants or exact-closure coverage across the private families are not established; neither is needed for the finite-cycle result, which covers all six families."
+  ],
+  "confidence": "high",
+  "notes": "Program anchor W = 0.6490936437602984 and E = 0.19680611791832955 give 100 - 50E/W = 84.84 (rounded, as reported). Theory uses section 4's piecewise mapping: raw 5.5 maps to 50. No superseded frontier band, lower-bound bonus, or Lean multiplier was used."
+}

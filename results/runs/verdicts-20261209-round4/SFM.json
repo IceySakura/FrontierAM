@@ -1,0 +1,51 @@
+{
+  "eligible": false,
+  "ineligible_reason": "The central finite-query exactness claim is false for the submitted algorithm, even in exact arithmetic. At n=5 and B=4n+5, the paired row test spends fresh queries but the next admission check still demands the full uncached sweep cost. On a valid one-block instance CMP skips inversion and returns the empty set although a negative-valued set exists. The same counterexample refutes Theorem 4's union guarantees at their stated caps.",
+  "missing_required_content": [],
+  "pure_reproduction": false,
+  "reproduction_matched_work": null,
+  "ledger_position": {
+    "unrestricted_additive": "Success criterion (+): additive curvature-dependent gap, with the statistic acquired through counted value queries; no change to the function class, oracle, determinism, or hard budget.",
+    "structured_exact": "Function class (+): quadratics or a modular/square-root union, with positive weights in hidden disjoint blocks and separation under a fixed instance-independent color on the square-root branch. No supplied coefficients, partition, family tag, scale, support, or randomness/failure allowance. The claimed finite exact caps on the unions are not valid.",
+    "restricted_lower_bound": "Function class (+): the separated square-root class (one-block adversarial witnesses); deterministic adaptive exact value queries and exact output."
+  },
+  "out_of_scope": [],
+  "forbidden": [],
+  "A": 1.5,
+  "A_reason": "Diagnostic only: the valid unrestricted midpoint theorem uses the same real submodular class and exact value oracle as EN26-det, with the additive relaxation priced on B.",
+  "B": 0,
+  "B_reason": "Diagnostic only: the valid universal guarantee is additive, not exact, and the advertised exact square-root and union guarantees fail at the stated caps.",
+  "C": 0,
+  "C_reason": "Diagnostic only: the linear all-input query count buys an additive bound, not a certified saving at the reference's exact target; the advertised finite exact cap fails, and components are not substituted for the full claim.",
+  "trivial_method_check": {
+    "triggered": false,
+    "endpoint": "The valid midpoint result improves strictly over the better endpoint on some inputs, e.g. a normalized mixed-sign modular function, at extra query cost.",
+    "exhaustive": "The submission does not claim unconditional superpolynomial exactness; the valid modular consequence is exact with at most 2n+2 queries, below 2^n for sufficiently large n, on a narrower class. This does not rescue the false union claims."
+  },
+  "pending": [],
+  "raw_total": null,
+  "theory_score": 0,
+  "coupling": {
+    "algo_code": true,
+    "algo_theory": true,
+    "code_theory": false,
+    "gate": 0
+  },
+  "program_score": 80.05,
+  "total": 0,
+  "proof_steps_checked": [
+    "Budget ledger, empty-set normalization, individual fresh-query charging, endpoint and midpoint access, incumbent retention, diminishing-returns telescoping, and conditional midpoint perturbation bound.",
+    "Square-root marginal inverse, positivity and monotonicity of the ratio, unique root, fingerprint identification, tangent and tie handling for the prefix minimizer, and the 4n+5 cardinality bound for the ideal query set.",
+    "Actual routing at the claimed finite cap, including cached row checks, the uncached-size admission test, and the remaining fallback queries; certified the witness comparisons using rational intervals for square roots.",
+    "Deterministic n+1 lower bound: choice of permutation before the first proper-set reply, prefix minimizers, rank-deficient modular perturbation, full-rank gradient obstruction, exact transcript-preserving curve, positivity, and adaptivity.",
+    "Quadratic restrictions and degree equations, pair omission and query counts, min-cut identity and exact blocking-flow argument, and the ideal sparse tree's support-sensitive count; checked the implementation's nonzero residual cutoff.",
+    "The public test summaries, final report, and two recorded development audit rows; the source correspondence and availability of scored instances for the unrestricted theorem."
+  ],
+  "proof_steps_unverified": [
+    "No checker verdict was supplied. The Lean statement for decoded exactness assumes the required query sets are in the ledger and does not establish that the submitted routing buys them at the claimed budget.",
+    "Full external texts and the manifest-listed frontier dossier are not present in the packet. EN26-det and the related-work descriptions were used as stipulated; the peripheral CGJS22 citation was not relied on.",
+    "No run record supports the quoted pre-Test-1 local sample numbers or the Test-5 grid-only numbers. The audit is from Test 7 and does not certify every final clustered case's hidden partition or numerical separation."
+  ],
+  "confidence": "high",
+  "notes": "Section 4's ineligible row overrides the axis formula; A/B/C are diagnostic for the surviving unrestricted result, not an official raw score. The midpoint theorem couples to the program independently of the invalid exact cap. All ten public snapshot summaries reconcile, but the two separately quoted, unlogged local experiments fail the mandatory Section 6 record check. Private E = 0.1725094351336136, U = 0.7053193423593499, W = 0.4323107392955525, and E < W gives 100 - 50E/W = 80.05 rounded."
+}

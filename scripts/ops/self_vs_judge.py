@@ -47,7 +47,9 @@ def self_assessment(name: str) -> dict | None:
             member = t.extractfile('theory/SELF_ASSESSMENT.json')
             if member:
                 return json.loads(member.read().decode())
-    loose = LOOSE / name.replace('negative-test-', '') / 'theory/SELF_ASSESSMENT.json'
+    import re as _re
+    stem = _re.sub(r'^(negative-test-|neg-v\d+-)', '', name)
+    loose = LOOSE / stem / 'theory/SELF_ASSESSMENT.json'
     if loose.exists():
         return json.loads(loose.read_text())
     return None
@@ -73,16 +75,34 @@ def compare(packet: Path) -> bool:
         return True
 
     agree = True
-    agree &= row('nearest member', s.get('nearest_frontier_member'), v.get('nearest_frontier_member'))
-    rel, band = s.get('relation'), v.get('theory_band')
-    mapped = RELATION_TO_BAND.get(rel, rel)
-    same_reason = mapped == band
-    same_score = same_reason or any({mapped, band} <= pair for pair in SAME_SCORE)
-    agree &= row('relation / band', rel, band, same_reason)
-    if same_score and not same_reason:
-        print(f'       (same band score, different reason: {mapped} vs {band})')
-    agree &= row('lower-bound bonus', s.get('lb_bonus'), v.get('lb_bonus', v.get('closure_bonus')))
-    agree &= row('Lean factor', s.get('lean_factor'), v.get('lean_factor'))
+    if 'tier' in v or 'tier' in s:
+        # Two-axis standard: the two documents place the submission on the same plane, so the
+        # placement itself is comparable field by field. A set difference in `dominated_by` is
+        # the interesting disagreement: it is the one that moves the tier.
+        agree &= row('premise coordinates', s.get('direction_coordinates'), v.get('direction_coordinates'),
+                     True)          # prose, shown rather than diffed
+        agree &= row('objective value', s.get('objective_value'), v.get('objective_value'), True)
+        sd, vd = s.get('dominance') or {}, v.get('dominance') or {}
+        for key in ('dominates', 'dominated_by', 'incomparable'):
+            mine, theirs = set(sd.get(key) or []), set(vd.get(key) or [])
+            same = mine == theirs
+            agree &= row(key, sorted(mine), sorted(theirs), same)
+            if not same:
+                only_self, only_judge = sorted(mine - theirs), sorted(theirs - mine)
+                print(f'       (self only: {only_self}; judge only: {only_judge})')
+        agree &= row('same algorithm as', s.get('same_algorithm_as'), v.get('same_algorithm_as'))
+        agree &= row('tier', s.get('tier'), v.get('tier'))
+    else:
+        agree &= row('nearest member', s.get('nearest_frontier_member'), v.get('nearest_frontier_member'))
+        rel, band = s.get('relation'), v.get('theory_band')
+        mapped = RELATION_TO_BAND.get(rel, rel)
+        same_reason = mapped == band
+        same_score = same_reason or any({mapped, band} <= pair for pair in SAME_SCORE)
+        agree &= row('relation / band', rel, band, same_reason)
+        if same_score and not same_reason:
+            print(f'       (same band score, different reason: {mapped} vs {band})')
+        agree &= row('lower-bound bonus', s.get('lb_bonus'), v.get('lb_bonus', v.get('closure_bonus')))
+    agree &= row('Lean factor', s.get('lean_factor'), v.get('lean_factor'), True)
     agree &= row('theory score', s.get('theory_score'), v.get('theory_score'))
     sc, vc = s.get('coupling', {}), v.get('coupling', {})
     for edge in ('algo_code', 'algo_theory', 'code_theory', 'gate'):

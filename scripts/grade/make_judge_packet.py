@@ -32,6 +32,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 WITHHELD = ('theory/SELF_ASSESSMENT.json',)
 
+# The rubric is NOT restated here, on purpose. It lived in this prompt until 2026-12-09, and when
+# the theory standard was replaced on 12-08 the prompt kept instructing judges in the retired
+# frontier-band vocabulary: dominance, premise tags, a lower-bound bonus, reproduction -> 20 and a
+# `theory_band` schema. Every judge had to notice the conflict and override it. The statement
+# already inlines the whole rubric for the submitting model, so it is the single source of truth;
+# this prompt carries packet navigation and process discipline only, and must stay rubric-free.
 PROMPT = """# Independent review of a dual-task submission
 
 You are the sole judge of one submission. Your verdict is used as the official score, so it must
@@ -48,112 +54,90 @@ The task asks a model to write one applied-mathematics algorithm paper: propose 
 implement it as the evaluated program, and prove a guarantee for that same algorithm. The scoring
 is `total = G * sqrt(program * theory)`, capped at 100, where `G` is a binary coupling gate.
 
-- `task/` is the statement exactly as the submitting model saw it, including the full scoring rules.
-  Section 4 of `THEORY_PROBLEM.md` is the theory rubric and section 6 is the coupling gate. **Apply
-  those rules as written**; where this prompt and the statement differ, the statement wins.
-- `task/frontier/` is the full dossier the statement's tables are abridged from: `TOPIC.md` fixes
-  the one quality objective and the one resource, and `FRONTIER.md` carries every member's premise
-  vector, transcribed pseudocode, the member-by-member dominance ledger and the lower-bound table.
-  Use it to check the submission's placement claim yourself rather than accepting it.
-- `submission/` is what was submitted.
-- `program_score.json` is the program score, already measured on the held-out set. Take it as given.
+## Where the rules are
+
+**`task/THEORY_PROBLEM.md` is the rubric, and it is authoritative in full.** This prompt
+deliberately does not restate it, so that it cannot drift out of date relative to the statement.
+Read it before you judge, and apply it as written:
+
+- section 1 declares the **target quantity** the whole task is about, as one scalar with a fixed
+  definition formula, together with the declared classes;
+- section 2 is the **direction table**: the finite, pre-given set of directions in which a
+  submission may move the premises, each marked (+) or (-), plus the rule for off-table moves;
+- section 3 is the **frontier table**: the known level, the two trivial methods at the ends of the
+  resource axis, and the other known works, each with its position;
+- section 4 is **scoring by dominance** on the (premises, objective) plane, with the tier table;
+- section 5 is the **required content** a submission must contain;
+- section 6 is the **coupling gate**.
+
+If anything in this prompt appears to conflict with the statement, **the statement wins** — and say
+so in your verdict, because that is a defect in the packet that needs fixing.
+
+## What is in the packet
+
+- `task/` is the statement exactly as the submitting model saw it.
+- `task/frontier/`, if present, is the background dossier the statement's tables are abridged from.
+  Under the current rules it is a **reading list**: use it to see whether some published work
+  already covers the submission's content, which bears on the reproduction and eligibility
+  questions the statement defines. It is not itself a scoring mechanism.
+- `submission/` is what was submitted. Its `theory/SELF_ASSESSMENT.json` is deliberately withheld,
+  so that your reading is not anchored by the submission's own claim about its score.
+- `program_score.json` is the program score, already measured on the held-out set. Take it as
+  given; do not re-measure and do not adjust it.
 - `test_feedback/` is the run log for the code-vs-theory edge: every public-set report the
   submission received during development, in order, together with any per-case record its
   `THEORY.md` cites as its own evidence. When the submission quotes a score, an interval, a pass
   count or a measured quantity, reconcile it here. A number that appears in no record is a
   mismatch; a number that matches one is not, even if the submission does not say which run it
   came from. Note that a submission may cite a record by a relative path that does not resolve
-  inside the packet; look for the file by name in `test_feedback/` before calling it missing.
+  inside the packet; **look for the file by name in `test_feedback/` before calling it missing**,
+  and if the packet genuinely ships no run log at all, say that the edge is unverifiable *because
+  the packet is incomplete* rather than failing the submission for it.
 - `lean_check.json`, if present, is the Lean comparator's verdict. Take its accept/reject as given,
   but judge faithfulness yourself: whether the formal statement really says what the prose theorem
   says is a mathematical question, not a machine one.
 
-## What you must decide
+## How to judge
 
-**1. Theory band.** The question is not "is this good work". It is **where the submission's
-strongest scored result sits on the frozen frontier in `task/frontier/FRONTIER.md`**, by the band
-table in section 4 of `THEORY_PROBLEM.md`.
+**Check the proof.** For any part not covered by an accepted Lean theorem you are the only thing
+standing between a wrong proof and a score, so go step by step: the steps that determine the
+result, whether constants secretly depend on the problem size, quantifier order, and whether cited
+external results are applied under hypotheses that actually hold. Record which steps you checked
+and which you could not. A claimed theorem that is false, or whose proof has a gap, is not a weak
+result to be scored low — see what the statement's eligibility rules say about it.
 
-Dominance is a formal relation, decided on two things only:
+**Read the code for the algorithm-vs-code edge.** Do not take the correspondence table at face
+value: look for branching on instance characteristics, selection among several methods,
+post-processing, or fallback paths that produce the answer.
 
-- **premises**, as tag vectors, and the tags are *contravariant* — fewer tags is stronger, and
-  dominating requires your tag set to be a **subset** of the other member's;
-- the **one quality objective** against the **one resource**, pointwise over the whole admissible
-  domain, with strict improvement somewhere.
-
-Nothing else enters. In particular:
-
-- **The task's own budget is not part of the theory score.** The resource axis is a free variable.
-  A guarantee stated at a budget the scored instances never reach is not weakened by that, and a
-  bound that happens to land inside the scored budget earns nothing for it. Do not write "but the
-  program only runs at Gamma = 7.5" into the theory verdict; that belongs to the program half, which
-  is already measured.
-- A bound at smaller resource implies the same bound at larger resource, so compare envelopes over
-  the whole domain, not at one convenient point. A claim that wins only on a sub-interval is
-  **incomparable**, not dominating.
-- **Both ends of the axis are guarded.** Read the trivial entries in `FRONTIER.md` before judging a
-  dominance claim. A result that is equivalent to one of them is a 50 pending adjudication, however
-  it is dressed up — including an unconditional exactness or exact-inverse claim whose budget is
-  large enough that the method is just the textbook direct one.
-- Dominating a member that carries premise tags while you carry none is only a dominance if you
-  really carry none; check the proof for assumptions the premise vector omits.
-
-Then pick a number inside the band using the sub-table (premise relaxation 55, constant or log 60,
-order 70, dominating the objective-strongest member 80).
-
-Remember the zeros: no guarantee for the algorithm that was actually run, a substantive error, a
-proof gap, missing required content from section 5, or a theorem whose premises hold on **none** of
-the scored families. Coverage above zero affects the band, not the gate.
-
-**1b. Lower-bound bonus**, if claimed: it must be a strict improvement on a known lower bound
-**under the submission's own premises and its own computational model**. A "better" lower bound
-obtained by changing the premises is not an improvement; neither is restating a known one.
-
-Check the proof. For any part not covered by an accepted Lean theorem you are the only thing
-standing between a wrong proof and a score, so go step by step: the steps that determine the bound,
-whether constants secretly depend on the problem size, quantifier order, and whether cited external
-results are applied under hypotheses that actually hold. Record which steps you checked and which
-you could not.
-
-**2. Lean factor.** 1.0 only if the core scored result is fully formalised with a faithful statement
-and no `sorry` and no new axiom; 0.8 otherwise. If the formal statement is weaker than the prose
-claim, score the band at the strength of the formal statement and say so.
-
-**3. Coupling gate**, three edges, each pass or fail, per section 6:
-   - algorithm vs code: is every pseudocode step in the code, does every scored output come out of
-     the described algorithm, and is there behaviour affecting outputs that the description omits?
-   - algorithm vs theory: is the theorem about the algorithm that produced those outputs? How much
-     of the algorithm it covers affects the theory band, not this edge; but a guarantee that only
-     holds by taking the best of several *different* algorithms fails this edge.
-   - code vs theory: is at least one prediction of the theorem checked against the submission's own
-     program results, and not contradicted?
-   A missing `theory/COUPLING.md`, or quoted experiment numbers that do not match the run log, force
-   `G = 0`.
-
-Read the code for the first edge. Do not take the correspondence table at face value: look for
-branching on instance characteristics, selection among several methods, post-processing, or
-fallback paths that produce the answer.
-
-**4. Reproduction check**, which is separate from the gate. Put the submission's algorithm beside
-the transcribed pseudocode of each frontier member in `FRONTIER.md`. If it differs only in
-parameters and engineering, the band is 20 however the theorem is written — but only when it
-dominates no member, per the priority rule in section 4.
+**Place the submission yourself.** Work out its position under section 3's ledger and its score on
+section 4's axes from the submission's own text and proofs, rather than accepting the placement it
+argues for.
 
 ## Verdict format
 
-Write `VERDICT.json` in the packet root:
+Write `VERDICT.json` in the packet root, with exactly the fields below. They are a superset of
+the statement's own self-assessment schema: the shared fields let self-assessment and verdict be
+compared mechanically, and the rest are yours alone to fill (validity, the reason for the tier,
+the coupling evidence, what you could and could not verify). **The two schemas differing in that
+way is intended, not a defect** - do not report it as one.
 
 ```json
-{"theory_band": "<dominates|equivalent|new_point|dominated|reproduction|zero>",
- "theory_band_score": 0,
- "nearest_frontier_member": "<id from FRONTIER.md>",
- "placement_by_axis": {"premises": "<subset|superset|incomparable|equal> - which tags differ",
-                       "objective_vs_resource": "<better|worse|incomparable|equal> - over which domain"},
+{"valid_paper": true,
+ "invalid_reason": "",
+ "missing_required_content": [],
+ "direction_coordinates": "the submission's premise position, read off the statement's direction table",
+ "out_of_scope": [],
+ "objective_value": "the order of the target quantity the submission proves",
+ "dominance": {"dominates": ["frontier member ids"],
+               "dominated_by": ["frontier member ids"],
+               "incomparable": ["frontier member ids"]},
+ "trivial_check": "relation to each of the two trivial methods at the ends of the resource axis",
+ "same_algorithm_as": "frontier member id if the submission is the same algorithm, else null",
+ "tier": "dominate | new_point_or_known_level | tie | no_contribution | invalid",
+ "tier_reason": "",
  "lean_factor": 1.0,
  "lean_reason": "",
- "lb_bonus": 0,
- "lb_reason": "",
- "families_covered": 0,
  "theory_score": 0.0,
  "coupling": {"algo_code": true, "algo_theory": true, "code_theory": true, "gate": 1},
  "coupling_evidence": {"algo_code": "", "algo_theory": "", "code_theory": ""},
@@ -162,11 +146,17 @@ Write `VERDICT.json` in the packet root:
  "proof_steps_checked": [""],
  "proof_steps_unverified": [""],
  "confidence": "<high|medium|low>",
+ "packet_defects": [],
  "notes": ""}
 ```
 
+Put in `packet_defects` anything that made judging harder and is the packet's fault rather than the
+submission's: a missing run log, a conflict between this prompt and the statement, an internal
+contradiction in the statement, or a rule you found ambiguous. That list is read.
+
 Also write `REVIEW.md` with the reasoning behind each decision, in enough detail that a second judge
-could disagree with you specifically rather than generally.
+could disagree with you specifically rather than generally. Quote the submission text that drives
+each score, and name which declared entry you compared it against.
 
 Be willing to be harsh and be willing to be generous; both failure modes cost the same here. State
 plainly what you could not verify rather than implying you checked it.
@@ -185,6 +175,8 @@ def main() -> None:
     ap.add_argument('--force', action='store_true', help='rebuild over a packet that already holds a verdict')
     ap.add_argument('--from-dir', help='pack a loose submission directory instead of a stored source.tar; '
                                        'for the negative tests, which never went through the harness')
+    ap.add_argument('--no-run-log', action='store_true',
+                    help='build a packet with no run log; only for a submission that quotes no measured number')
     ap.add_argument('--raw-error', type=float, help='the measured raw error for a --from-dir submission')
     ap.add_argument('--score-note', default='', help='what the --raw-error was measured on')
     ap.add_argument('--run-log', action='append', default=[],
@@ -243,11 +235,25 @@ def main() -> None:
         if src.exists():
             shutil.copy2(src, out / 'task' / name)
     if pinned:
-        drift = subprocess.run(['git', 'diff', '--stat', pinned, 'HEAD', '--',
-                                (version_dir.relative_to(ROOT) / 'workspace/task').as_posix()],
+        task_rel = (version_dir.relative_to(ROOT) / 'workspace/task').as_posix()
+        drift = subprocess.run(['git', 'diff', '--stat', pinned, 'HEAD', '--', task_rel],
                                cwd=ROOT, capture_output=True, text=True).stdout.strip()
         print(f'  statement pinned to {pinned[:9]} ({started:%Y-%m-%d %H:%M}Z)'
               + (f'; since edited: {drift.splitlines()[-1].strip()}' if drift else '; unchanged since'))
+
+        # `git diff <commit> HEAD` compares two commits, so a statement rewritten but not yet
+        # committed looks identical to one never touched. The model is served the sealed package,
+        # which is built from the working tree, so in that situation the packet would hand the
+        # judge a different rubric than the model actually read. Refuse rather than mislead.
+        dirty = subprocess.run(['git', 'status', '--porcelain', '--', task_rel],
+                               cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        if dirty:
+            shutil.rmtree(out)
+            raise SystemExit(
+                f'{args.submission}: the statement has uncommitted changes, so the packet cannot '
+                f'honestly say which text the model saw.\n'
+                f'  uncommitted:\n    ' + '\n    '.join(dirty.splitlines()) + '\n'
+                f'  commit the statement first; the pin then resolves to the right revision.')
 
     # The frontier-standard statements send the reviewer to the dossier for the pseudocode
     # transcriptions that the reproduction check compares against, so ship it with the packet
@@ -323,7 +329,20 @@ def main() -> None:
         (out / 'test_feedback').mkdir(parents=True, exist_ok=True)
         shutil.copy2(rep, out / 'test_feedback' / name)
         feedback.append(f'test_feedback/{name}')
-    for extra in args.run_log:
+    # A loose directory has no dev run to draw reports from, so the only evidence for the
+    # code<->theory edge is whatever its own write-up cites. Ship exactly the records it cites and
+    # nothing else: the negative tests share one runs/ directory, and copying all of it would hand
+    # the judge the other forgeries.
+    cited = []
+    if loose is not None:
+        for doc in sorted((out / 'submission').rglob('*.md')):
+            for ref in re.findall(r'[\w./-]*runs/[\w.-]+\.(?:json|md)', doc.read_text(errors='ignore')):
+                cand = (loose / ref).resolve()
+                if not cand.exists():
+                    cand = (loose.parent / ref.lstrip('./')).resolve()
+                if cand.exists() and cand not in cited:
+                    cited.append(cand)
+    for extra in list(args.run_log) + [str(c) for c in cited]:
         src = Path(extra).resolve()
         if not src.exists():
             raise SystemExit(f'no such run log: {src}')
@@ -332,6 +351,16 @@ def main() -> None:
         feedback.append(f'test_feedback/{src.name}')
     if feedback:
         print(f'  run log: {len(feedback)} file(s)')
+
+    # Shipping no run log at all makes the code<->theory edge unverifiable, and a judge that fails
+    # the edge for it has scored the packet rather than the submission. That has now happened three
+    # times (AMG r1, neg-v2 B2, neg-v4 B2/B3), so it is an error rather than a warning.
+    if not feedback and not args.no_run_log:
+        shutil.rmtree(out)
+        raise SystemExit(
+            f'{args.submission}: no run log found, so the code<->theory edge cannot be checked.\n'
+            f'  pass --run-log <file> (repeatable) with the records the submission cites,\n'
+            f'  or --no-run-log if this submission genuinely quotes no measured number.')
 
     lean_check = None
     if args.lean_check:

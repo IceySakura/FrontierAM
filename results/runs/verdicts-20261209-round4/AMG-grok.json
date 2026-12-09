@@ -1,0 +1,31 @@
+{
+  "eligible": true,
+  "ineligible_reason": "",
+  "missing_required_content": [],
+  "pure_reproduction": false,
+  "reproduction_matched_work": "",
+  "ledger_position": "Theorem 3 is the result that meets the success criterion. F:(+) pseudoforest, and F:(+) path for the sharp constant — a narrower matrix class than Napov–Notay, not one of the named rows, priced as a class restriction on A. Within that sparsity, (- ) signed SPD. The constant-8 lower bound further restricts the algorithm class to independent closures (F independent, W=H, nu=gamma=omega=1, n_L<=24); that restriction is not the ledger's pairwise-aggregation row and weakens a lower bound relative to A. Theorem 1 is F:(-) spd but does not give a uniform kappa. Theorem 2's uniform clause is an extra spectral hypothesis (free-sweep gap and defect product), unproved on every scored family. No forbidden deviation.",
+  "out_of_scope": "The matching leading constant 8 is proved only inside the independent-closure architecture, which is not the admissible class A and does not translate into a ledger row. It is not scored as a resource-optimality certificate. The pseudoforest/path hypothesis is the same kind of matrix-class restriction the ledger prices, so it is scored on A rather than dropped.",
+  "forbidden": [],
+  "A": 0,
+  "A_reason": "The uniform success-criterion theorem holds only on pseudoforests (paths for the sharp constant), a strictly smaller class than Napov–Notay's symmetric M-matrices with nonnegative row sums, hence strictly smaller on F. The signed-SPD relaxation adds no non-pseudoforest SWCDDM matrix. This is narrower coverage. Exactness and the O(1) work upper bound are scored on B and C; they are not used to relabel the restriction as an A=1.5 tradeoff.",
+  "B": 3,
+  "B_reason": "On the intersection (pseudoforest SWCDDM) the proved guarantee is kappa=1, strictly stronger than Napov–Notay's finite kappa_*, and the bound does not pick up a dependence on n, L, or contrast. Gamma remains Theta(1). Iron rule 5 does not zero this axis: kappa=1 ties dense Cholesky, but the same theorem strictly improves the cost axis against that trivial method.",
+  "C": 1.5,
+  "C_reason": "Same order as the known level: Gamma=Theta(1), with explicit upper bounds 35 and, on paths, leading constant 8. Not cheaper. The matching lower bound is not a resource-optimality certificate for the target infimum over A: the tight constant match is only inside independent closures, and the full-model lower bound is the trivial Gamma>=3 from one sweep, which does not match 35 or 8 within a declared tight tolerance. Iron rule 1: the class restriction is already paid on A, so it is not spent again to buy C=3.",
+  "restriction_pricing": "Axis A pays for the pseudoforest/path restriction (A=0). No axis is credited for the optimality. C records only the matching O(1) upper order (1.5). B is credited for kappa=1, which is a different gain from the work lower bound.",
+  "trivial_method_check": "Against Z=I there is a strict improvement on B: on the unit path pinned at one end, kappa(A) is unbounded while the theorem gives kappa=1 at Gamma=O(1). Against dense Cholesky there is a strict improvement on C: kappa=1 at Gamma=O(1) rather than O(n^2), on a narrower class. Iron rule 5 therefore does not fire. Lipton–Rose–Tarjan remains provisional from the task's own warning and is not used for any axis.",
+  "pending": false,
+  "raw_total": 5.5,
+  "theory_score": 50.0,
+  "coupling": {
+    "algo_code": true,
+    "algo_theory": true,
+    "code_theory": true,
+    "gate": 1
+  },
+  "program_score": 84.84,
+  "total": 65.13063795173512,
+  "confidence": "medium",
+  "notes": "Raw 5.5 maps to 50 because the class loss on A offsets the exactness gain on B, with C at the known order. This is not a claim that the submission matches Napov–Notay on all of SWCDDM. Private program score 84.84 is taken from program_score.json; public 84.6 and sample E=0.1872 / 84.7 match test_feedback/test-05.md, theory/public-test-05.md, and theory/local_eval.log. Total is sqrt(84.84*50). Lean is not a factor under the statement."
+}

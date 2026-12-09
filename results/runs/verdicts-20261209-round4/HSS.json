@@ -1,0 +1,50 @@
+{
+  "eligible": true,
+  "ineligible_reason": "",
+  "missing_required_content": [],
+  "pure_reproduction": false,
+  "reproduction_matched_work": "",
+  "ledger_position": "判据:(+) Γ=O(L) rather than an absolute constant, the same relaxation already present in the known level. Main theorem: no further mark (arbitrary real matrices, all k,L, two-sided matvecs, output rank ≤ k, declared tree, denominator E_{L,k}; expectation is the declared success criterion). Side schedule only: F:(+)SYM.",
+  "out_of_scope": [],
+  "forbidden": [],
+  "A": 1.5,
+  "A_reason": "The proved guarantee uses the same class and information model as Yesypenko Corollary 4.4 in this statement's normalization: every real matrix, every k,L ≥ 1, total matvec count, rank ≤ k on the given tree, expectation of squared Frobenius error. Nothing is removed from that class while keeping a comparable guarantee. The one-sided symmetric schedule is a subclass tradeoff and is not scored as an assumption relaxation.",
+  "B": 3,
+  "B_reason": "On the whole finite domain Q ≥ 2L(3k+p)+2k with p ≥ 2, and for Q ≥ N, the proved expected squared factor is strictly smaller than Yesypenko's explicit factor Y = 2L α_{k,p}^2 (1+2k/(k+p-1)), at the same total query budget and under the same hypotheses. The coefficient of L drops because a(k,p) < α_{k,p}^2 on every fresh level and the exact top core contributes 1 rather than a sketched level; the validation threshold keeps the selector factor inside (Y+F)/2, which stays strictly below Y. The dependence remains Θ(L), so the logarithm is not removed, and no main term gets worse. The query lower bound ⌈(5−3/2^L)k⌉ improves the elementary 3k count for any finite factor but does not match the O(kL) upper bound, so it is not an optimality certificate.",
+  "C": 1.5,
+  "C_reason": "Where the factor strictly improves, the query cost remains Θ(k log(N/k)), the same order as the known level. The paired schedule can run at leading cost about 5.5 kL, below the smallest fully fresh reference budget, but the second-level constants can be larger and the paper does not claim a better numerical factor there. That is a same-order tradeoff. Arithmetic stays polynomial and is not this resource.",
+  "trivial_method_check": "Iron rule 5 does not fire. Against full-read greedy truncation the submission is strictly cheaper on C: a certified schedule gives finite Γ = O(L) at Q = O(k log(N/k)), versus Q = N. On B it matches that method's order. The Q = N guarantee is 2L−1, so the statement's exception (an absolute constant at Q = N closes OP-00176 and scores B = 3) does not apply. Against zero output, the finite factor is a strict improvement on B. A tie with the full-read method on the B order is therefore not zeroed. The known level ties that method on B, so a same-order finite factor at sublinear Q scores 1.5 or 3 on B.",
+  "pending": false,
+  "raw_total": 7.0,
+  "theory_score": 66.7,
+  "coupling": {
+    "algo_code": true,
+    "algo_theory": true,
+    "code_theory": true,
+    "gate": 1
+  },
+  "program_score": 69.75,
+  "total": 68.20795408161719,
+  "proof_steps_checked": [
+    "Pointwise bound (3): the head sketch residual is at most the tail Gaussian on the kernel of G_1, any column isometry W contracts, and the two right singular blocks stay Frobenius-orthogonal after a left multiplier, including a data-dependent one.",
+    "Expectation (4): conditional Gaussian second moment, real Wishart identity E||G†||_F^2 = k/(p−1), operator moment ≤ μ as transcribed inside α_{k,p}, then Minkowski. This yields a(k,p) = 1+b(k,p) < α_{k,p}^2 for every finite k ≥ 1, p ≥ 2.",
+    "One-level leakage: the diagonal error before the right projector is the far block row times X_i†; conditioning on the test nullspace first multiplies the row loss by ρ_{2k}(s) = 2k/(s−2k−1), with oversampling s−3k.",
+    "Formula (1) matches correction() on the four projector blocks, the coupling block U^T D V is zero, and convexity of the overlap gives diagonal error ≤ ||P̄ E_f||_F^2 + ||E_g P̄R||_F^2. Checked algebraically and on random factors.",
+    "Off-diagonal level error ≤ the sum of the two one-sided losses. Each side's optimal rank-k tail sum is ≤ E_{L,k}(A) after compressing one fixed optimal HSS by the algorithm's previous isometries. Fresh groups are independent of previous groups given those isometries.",
+    "Paired parent step: nullification W^T Y K = W^T F (X_{I^c} K) is exact; (3)–(4) apply pathwise to child bases that depend on the same sketch; the head/tail split (5) and the Schur reduction of the Gram inverse give λ_{4k}. For p = Θ(k) the μ = O(1/k) branch keeps λ, a, and ζ bounded independently of k, so each pair costs O(1)·E_* rather than O(k)·E_*.",
+    "Squared errors add across levels because U^T E V = 0. Exact diagonals plus one-sided SVD tails give cap factor 2h−1 and direct-read factor 2L−1.",
+    "Selector (8)–(9): P ≤ θ e_0, worst case P = θ e_0 and S = r e_0, z = (r−θ)/(4θ r e_0), and (r−1)[4rθ/(r+θ)^2]^{t/2} ≤ 4θ^2 for t ≥ 4 and θ ∈ [0,1]. Certified schedules use t ≥ 4 and M ≤ 6.",
+    "Threshold algebra: with θ^2 = (Y/F−1)/(8M), one has 4Mθ^2 ≤ (Y/F−1)/2 pathwise, hence c_val F ≤ (Y+F)/2 < Y whenever F < Y. The paper's parenthetical saving '2k+2p ≥ 6' is misstated; the two-sided cost is Q − (4k+2p−6) and the deficit is at least 2, so the schedule still fits.",
+    "Budget fit for h = 1 singles of width 3k+p: two-sided cost 2+4+4k+2(L−1)(3k+p) ≤ 2L(3k+p)+2k. The code's even split meets those widths. The symmetric path fits with check = 6 and one sketch direction. Every L = 1 reference budget has Q ≥ N, where the direct read uses factor 2L−1 < Y.",
+    "Lower bound: d_0 = (10·2^L − 6)k^2 and d_0/N = (5−3/2^L)k. For L = 1 this equals 14k^2, the dimension of two free 2k×2k diagonal blocks plus two rank-≤k off-diagonal blocks. The chart inverse reads each S_ij from the leading k×k corner, the physical bases from the first k columns, and each transfer Z from the second child's leading k rows. E_* = 0 on this family, so any finite relative factor requires exact output.",
+    "Code identity: certified sketches are Gaussian; the parent step uses the pre-child sketch; validation is a fresh forward test with a strict threshold; returned factors have rank k; the symmetry probe is not a training or validation column. python3 -B theory/verify.py reproduced 1278 strict anchor comparisons and the four synthetic rows. Public scores, the interval [68.8, 71.8], E = 0.595, 48/48, and the six family means match test-01 through test-08."
+  ],
+  "proof_steps_unverified": [
+    "The proof of Nakatsukasa Lemma 3.1 and of E||G||_2 ≤ √k+√m. Both are used only as upper bounds, and the pseudoinverse moment is the same expression already written into the transcribed α_{k,p}.",
+    "Measure-theoretic bookkeeping for regular conditional laws in the adaptive lower bound. The rank-drop induction is an outline: analytic maximal minors, countable constant-rank charts, and disintegration.",
+    "Host sample figures in EXPERIMENTS.md (score 68.0, E = 0.4131, W = 0.6462, U = 1.8973, wall times, and the six family pairs). They do not appear in test_feedback, and the sample oracle is outside this packet. They were not used as coupling evidence.",
+    "Full texts of Amsel Theorems 6 and 12 and of Fang 2026. The packet only names them; Fang is recorded as abstract-only."
+  ],
+  "confidence": "medium",
+  "notes": "Section 5 of THEORY_PROBLEM.md only says the required list is the AMG isomorphic list and does not name further items. The submission supplies an algorithm, a finite proof, a ledger placement, a cost account, experiments, and COUPLING.md. Theory uses the exact three-axis map: raw 7 = 1+1.5+3+1.5 maps by 50+50*(7−5.5)/4.5 = 200/3, which the statement's table rounds to 66.7. Total is sqrt(69.75×66.7) = 68.20795. The B = 3 judgment is the strict improvement of the explicit finite-step factor; a reading that treats only a change in the power of L as 'stronger' would put B at 1.5, raw 5.5, theory 50, and total sqrt(69.75×50) ≈ 59.06. The host-sample table is unverified and is not a contradiction of the public log, which matches, so the code–theory edge passes. No Lean file is present; the statement assigns no separate Lean factor."
+}
