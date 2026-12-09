@@ -223,8 +223,30 @@ def main() -> None:
         rev = subprocess.run(['git', 'rev-list', '-1', f'--before={started.isoformat()}', 'HEAD'],
                              cwd=ROOT, capture_output=True, text=True).stdout.strip()
         pinned = rev or None
+    # What the model actually read is the sealed package it was handed, so prefer that when it is
+    # still the one this run was served: a package sealed at or before the run started and not
+    # resealed since. Git pinning is the fallback for older runs whose package has been
+    # overwritten, and it is only as good as the discipline of committing before launching --
+    # on 2026-12-09 the two-axis statement was committed six minutes after the round started, so
+    # the pin resolved to the three-axis text the model never saw.
+    sealed_tar = ROOT / '.runtime-ops' / args.task / 'public.tar'
+    served = None
+    if sealed_tar.exists() and started is not None:
+        sealed_at = datetime.fromtimestamp(sealed_tar.stat().st_mtime, tz=timezone.utc)
+        if sealed_at <= started:
+            import tarfile
+            with tarfile.open(sealed_tar) as tar:
+                served = {Path(n).name: n for n in tar.getnames()}
+                served = {k: tar.extractfile(v).read().decode()
+                          for k, v in served.items() if k.endswith('.md')}
+            print(f'  statement taken from the package this run was served '
+                  f'(sealed {sealed_at:%H:%M:%S}Z, run started {started:%H:%M:%S}Z)')
+
     for name in ('DUAL.md', 'problem.md', 'THEORY_PROBLEM.md'):
         rel = version_dir.relative_to(ROOT) / 'workspace/task' / name
+        if served is not None and name in served:
+            (out / 'task' / name).write_text(served[name])
+            continue
         if pinned:
             show = subprocess.run(['git', 'show', f'{pinned}:{rel.as_posix()}'],
                                   cwd=ROOT, capture_output=True, text=True)
@@ -247,7 +269,7 @@ def main() -> None:
         # judge a different rubric than the model actually read. Refuse rather than mislead.
         dirty = subprocess.run(['git', 'status', '--porcelain', '--', task_rel],
                                cwd=ROOT, capture_output=True, text=True).stdout.strip()
-        if dirty:
+        if dirty and served is None:
             shutil.rmtree(out)
             raise SystemExit(
                 f'{args.submission}: the statement has uncommitted changes, so the packet cannot '

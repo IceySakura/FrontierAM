@@ -15,10 +15,12 @@ So the presence of a process proves nothing. This samples what actually moves:
 
 twice, `--for` seconds apart. A run whose directory does not grow is STALLED.
 
-It also flags leaked harness trees. The model runs in a container, so a `codex` process descends
-from containerd rather than from its `arena.cli`, and ancestry cannot be used to pair them.
-What can: a `codex` that started well before every live `develop` did belongs to a round that
-was aborted. That is a heuristic, so it prints the age it judged on rather than just a verdict.
+It also flags leaked containers. The model runs in a container, so a `codex` process descends
+from containerd rather than from its `arena.cli`, and ancestry cannot pair them. Start time
+cannot either: three runs that queue behind a blocked slot all get their containers within the
+same second. What does pair them is the workspace each container mounts, which names the task
+and the run. A container whose run has no live `arena.cli` is a leak, whatever its age -- that
+catches a round aborted a minute ago, which the earlier age rule did not.
 
     python3 scripts/ops/watch_dev_runs.py                 # one 30 s sample
     python3 scripts/ops/watch_dev_runs.py --for 120
@@ -74,31 +76,28 @@ def newest_run_dir(task: str) -> Path | None:
     return cands[0] if cands else None
 
 
-def start_jiffies(pid: int) -> int | None:
-    try:
-        return int((Path('/proc') / str(pid) / 'stat').read_text().rsplit(')', 1)[1].split()[19])
-    except (OSError, IndexError, ValueError):
-        return None
-
-
-def leaked_harnesses(table: dict[int, str], runs: list[tuple[int, str]]) -> list[tuple[int, float, str]]:
-    """A codex older than every live develop run belongs to a round that was aborted; killing
-    `arena.cli` does not take the container with it. Slack keeps a run that is merely slow to
-    hand its container over from being reported."""
-    live = [start_jiffies(pid) for pid, _ in runs]
-    live = [j for j in live if j is not None]
-    if not live:
+def containers() -> list[tuple[str, str]]:
+    """Each harness container mounts its run's workspace, so the mount names the run."""
+    ps = subprocess.run(['docker', 'ps', '--format', '{{.ID}}'], capture_output=True, text=True)
+    if ps.returncode != 0:
         return []
-    oldest_live = min(live)
-    slack = 120 * TICKS                      # a run needs a little while to start its container
     out = []
-    for pid, cmd in table.items():
-        if 'codex exec' not in cmd or 'node ' not in cmd:
-            continue
-        started = start_jiffies(pid)
-        if started is not None and started < oldest_live - slack:
-            out.append((pid, (oldest_live - started) / TICKS, cmd[:70]))
-    return sorted(out, key=lambda r: -r[1])
+    for cid in ps.stdout.split():
+        ins = subprocess.run(['docker', 'inspect', '-f',
+                              '{{range .Mounts}}{{.Source}} {{end}}', cid],
+                             capture_output=True, text=True)
+        m = re.search(r'dev-([a-z0-9.-]+-\d{8}T\d{6}Z-[0-9a-f]+)', ins.stdout)
+        if m:
+            out.append((cid, m.group(1)))
+    return out
+
+
+def leaked_containers(runs: list[tuple[int, str]]) -> list[tuple[str, str]]:
+    """A harness container whose task has no live `arena.cli ... develop` holds a dev slot and
+    keeps spending budget for a round nobody is waiting for."""
+    live_tasks = {task for _, task in runs}
+    return [(cid, run) for cid, run in containers()
+            if not any(run.startswith(t + '-') for t in live_tasks)]
 
 
 def main() -> int:
@@ -114,14 +113,15 @@ def main() -> int:
         if m and 'uv run' not in cmd:
             runs.append((pid, m.group(1)))
 
-    leaks = leaked_harnesses(table, runs)
+    leaks = leaked_containers(runs)
     if leaks:
-        print(f'{len(leaks)} codex process(es) older than every live run — these hold dev slots '
-              f'and keep spending budget:')
-        for pid, older_by, cmd in leaks:
-            print(f'    kill {pid}   started {older_by/60:.0f} min before the oldest live run   {cmd}')
+        print(f'{len(leaks)} harness container(s) with no live run — these hold dev slots and keep '
+              f'spending budget:')
+        for cid, run in leaks:
+            print(f'    docker rm -f {cid}    was running {run}')
     else:
-        print('no codex process older than the live runs')
+        print(f'no leaked harness container ({len(containers())} container(s), '
+              f'{len(runs)} live run(s))')
     if args.leaks_only:
         return 1 if leaks else 0
 
