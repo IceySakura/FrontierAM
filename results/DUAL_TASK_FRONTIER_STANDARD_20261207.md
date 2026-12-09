@@ -1,3 +1,9 @@
+> **SUPERSEDED (2026-12-09).** The theory half of this spec was replaced by the two-axis
+> standard in `results/DUAL_TASK_THEORY_STANDARD_20261209.md`: premises and objective,
+> a finite direction table, dominance on that plane, five tiers, no forbidden list.
+> The program half (anchors, mapping, no failure-rate cliff) carries over unchanged.
+> Kept for the record because rounds 1-4 were judged under it.
+
 # 双考题「前沿标准」规格（2026-12-07 定稿）
 
 本文取代 `DUAL_TASK_SAME_ALGORITHM_PLAN_20261204.md` 与「论文标准」的理论侧规则。程序侧的数据溯源、
