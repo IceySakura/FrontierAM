@@ -84,6 +84,17 @@ def worker_ok(store: Path, tasks: list[str]) -> bool:
     return ok
 
 
+def stale_harnesses() -> tuple[bool, str]:
+    """A codex container left behind by an aborted round holds a dev slot, so the next round
+    queues behind it with its `arena.cli` up and nothing happening. That cost eight minutes and
+    two wrong status reports on 2026-12-09; watch_dev_runs.py knows how to spot it."""
+    import subprocess
+    r = subprocess.run([sys.executable, str(Path(__file__).with_name('watch_dev_runs.py')),
+                        '--leaks-only'], capture_output=True, text=True)
+    first = (r.stdout.strip().splitlines() or [''])[0]
+    return r.returncode == 0, first
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--store', default='var/stores/store-v63')
@@ -92,6 +103,11 @@ def main() -> int:
     args = ap.parse_args()
     good = imports_ok()
     good &= worker_ok(ROOT / args.store, args.task)
+    clean, detail = stale_harnesses()
+    print(f"  {'PASS' if clean else 'FAIL'}  no dev slot held by an aborted round — {detail}")
+    if not clean:
+        print('        fix: python3 scripts/ops/watch_dev_runs.py --leaks-only  (it prints the kills)')
+    good &= clean
     return 0 if good else 1
 
 
