@@ -206,7 +206,8 @@ def main() -> None:
     scratch = Path('/data/tmp') if Path('/data/tmp').is_dir() else Path('/tmp')
 
     try:
-        with sandbox(docker_host, args.image, args.cpuset, args.cgroup_parent, args.submission, scratch) as (docker, cname):
+        with sandbox(docker_host, args.image, args.cpuset, args.cgroup_parent, args.submission,
+                     scratch, required=('run.sh',)) as (docker, cname):
             rows = [run_instance(docker, cname, sp, args.case_limit) for sp in cases]
     except SubmissionError as exc:
         summary = {'status': 'submission_failure', 'reason': str(exc), 'cases': len(cases),

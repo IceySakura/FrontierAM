@@ -72,15 +72,19 @@ class OracleFault(RuntimeError):
 
 
 @contextmanager
-def sandbox(docker_host: str, image: str, cpuset: str, cgroup_parent: str, submission: Path, scratch: Path):
+def sandbox(docker_host: str, image: str, cpuset: str, cgroup_parent: str, submission: Path, scratch: Path,
+            required: tuple[str, ...] = ('README.md', 'solver.py')):
+    """The container and its lifecycle. `required` is the submission contract, which differs by task:
+    memory-convex-opt imports solver.py from a trusted runner, weakly-convex-oracle execs run.sh."""
     work = Path(tempfile.mkdtemp(prefix='mco-v1-', dir=scratch))
     work.chmod(0o755)
     copy = work / 'submission'
     shutil.copytree(submission, copy, symlinks=True)
 
-    if not (copy / 'README.md').is_file() or not (copy / 'solver.py').is_file():
+    missing = [name for name in required if not (copy / name).is_file()]
+    if missing:
         shutil.rmtree(work, ignore_errors=True)
-        raise SubmissionError('submission must contain README.md and solver.py')
+        raise SubmissionError(f'submission must contain {" and ".join(required)}')
 
     docker = ['docker', '-H', docker_host]
     if (copy / 'build.sh').is_file():
