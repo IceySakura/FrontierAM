@@ -50,7 +50,7 @@ Final **program** mapping on these 60 only: with `U=0.7257799878910848`, `W=0.44
 | Logdet DPP | 0.953806 | 0.642896 | 0.798351 | 0.483031 | 0.781566 | 0.999800 |
 | CGJS layered | 0.798820 | 0.720699 | 0.759759 | 0.525676 | 0.557554 | 0.996276 |
 
-**Criterion 5: no.** EN26 beats weak in 1/6 families (GENRMF wide), CJK14 in 0/6. Per case EN26 beats CJK14 in 1/60, weak in 22/60, ALS20 in 50/60, without ties. EN26 beats the best ALS20 overall but is neither eligible relative to weak nor measured strongest. No change to existing v4 calibration; `r5/strong` freezes only the best feasible EN26 candidate. This negative result does not refute the exact-real theorem or change the literature frontier.
+**Criterion 5: no.** EN26 beats weak in 1/6 families (GENRMF wide), CJK14 in 0/6. Per case EN26 beats CJK14 in 1/60, weak in 22/60, ALS20 in 50/60, without ties. EN26 beats the best ALS20 overall but is neither eligible relative to weak nor measured strongest. No change to existing v4 calibration; the frozen EN26 candidate originally at `r5/strong` is archived unchanged in [`r5/en26`](en26/README.md). This negative result does not refute the exact-real theorem or change the literature frontier.
 
 All 60 executions used exactly their published task allowance; all returned on the boundary of an incomplete chain, none certified termination and none attained zero measured error. Tight: all 30 completed exactly 5 wide steps. Moderate: 28 completed 11, 2 completed 12. Each completed wide step used one Newton correction; no arc, SCC, or thin event in either tier. This describes the observed paths, not a worst-case lower bound.
 

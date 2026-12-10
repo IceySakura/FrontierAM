@@ -1337,6 +1337,7 @@ class WeaklyConvexOracleV1(OperatorTask):
     Instances: versions/v1/data/{private,public}/instances.json, with FRONTIERAM_WCO_DATA=public selecting
     the 96 held-out feedback cases."""
     VERSION = ROOT / 'tasks/weakly-convex-oracle/versions/v1'
+    DRIVER = ROOT / 'arena/operator_drivers/weakly_convex_oracle.py'
     grade_memory = 4 * GIB
     grade_timeout = 3 * 3600
 
@@ -1372,7 +1373,7 @@ class WeaklyConvexOracleV1(OperatorTask):
                 raise ValueError('case_ids name cases outside the data set')
         listing = out.parent / f'{out.name}-cases.json'
         listing.write_text(json.dumps({'instances': instances}) + '\n')
-        driver = ROOT / 'arena/operator_drivers/weakly_convex_oracle.py'
+        driver = self.DRIVER
         done = subprocess.run([str(GRADER_PYTHON), '-B', str(driver), str(listing), str(source), str(out),
                                '--image', self.lock()['image']['id'], '--cpuset', placement.cpuset,
                                '--cgroup-parent', placement.cgroup_parent,
@@ -1416,6 +1417,12 @@ class WeaklyConvexOracleV1(OperatorTask):
         cand = aggregate(part['rows'])
         return {'status': 'ok', 'raw_error': cand['raw_error'], 'score': score_100(cand['raw_error'], u, w),
                 'families': cand['families'], 'anchors': {'weak': u, 'strong': w}}
+
+
+class WeaklyConvexOracleV2(WeaklyConvexOracleV1):
+    """v2: same class and scoring, harder instances (see versions/v2/task.json status_reason)."""
+    VERSION = ROOT / 'tasks/weakly-convex-oracle/versions/v2'
+    DRIVER = ROOT / 'arena/operator_drivers/weakly_convex_oracle_v2.py'
 
 
 class MemoryConvexOptV1(PublicInternetDev, OperatorTask):
@@ -1998,6 +2005,7 @@ CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2
            'memory-convex-opt-v3': MemoryConvexOptV3,
            'memory-convex-opt-v4': MemoryConvexOptV4,
            'weakly-convex-oracle-v1': WeaklyConvexOracleV1,
+           'weakly-convex-oracle-v2': WeaklyConvexOracleV2,
            'galerkin-amg-v1': GalerkinAmgV1,
            'galerkin-amg-v2': GalerkinAmgV2,
            'galerkin-amg-v3': GalerkinAmgV3,

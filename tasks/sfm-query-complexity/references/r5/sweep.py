@@ -18,13 +18,13 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 V4 = HERE.parents[1] / "versions/v4"
-sys.path[:0] = [str(HERE/"strong"), str(V4/"generation")]
+sys.path[:0] = [str(HERE/"en26"), str(V4/"generation")]
 from graph import bits
 from sfm_core import SFMOracle, aggregate, smoothed_log_error, subset_to_mask, unpack_masks_b64
 from solve import Session, run
 
 EN = "EN26_det_published"
-EXEC = {EN: HERE/"strong", "CJK14": HERE.parent/"r4/strong", "weak": HERE.parent/"r1/weak"}
+EXEC = {EN: HERE/"en26", "CJK14": HERE.parent/"r4/strong", "weak": HERE.parent/"r1/weak"}
 FILES = {"task":"sweep_results_public.json", "replay":"replay_public.json",
          "controls":"controls_public.json", "full":"unlimited_query_public.json"}
 

@@ -7,7 +7,7 @@
 | 目录 | 内容 |
 | --- | --- |
 | `versions/` | 题目的各个版本；当前版本 `v3/`，题面 `versions/v3/statement.md` |
-| `references/` | 参照实现（`r1/` 为现行参照；`candidates/` 为复核中的候选） |
+| `references/` | 参照实现（现行路径见下文；`candidates/` 为复核中的候选） |
 | `solutions/<协议>/<模型>-<设置>-<序号>/` | 模型冻结提交的源码（`source/`）与成绩（`result.json`、`score.json`） |
 | `analysis/` | 这道题的专题分析与复核记录 |
 | `meta.json` | 本页与看板的数据源（题目说明、版本、成绩） |

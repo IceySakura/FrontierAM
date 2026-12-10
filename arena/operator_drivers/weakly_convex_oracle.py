@@ -7,7 +7,7 @@ oracle calls; one call returns (f(x), g) with g in the Clarke subdifferential.
 
 Protocol, JSON lines on the submission's stdin/stdout, one fresh ./run.sh per instance:
 
-    driver -> {"op":"init", "id":..., "d":..., "T":..., "rho":..., "G":..., "Delta":..., "seed":...}
+    driver -> {"op":"init", "id":..., "d":..., "T":..., "rho":..., "G":..., "Delta":..., "m":..., "L":..., "seed":...}
     sub    -> {"op":"query", "x_b64":...}          (at most T times; the T+1-st fails the instance)
     driver -> {"op":"oracle", "f":..., "g_b64":...}
     sub    -> {"op":"result", "x_b64":...}
@@ -100,7 +100,8 @@ def run_instance(docker: list[str], cname: str, spec: dict, case_limit: float) -
     try:
         assert proc.stdin and proc.stdout
         head = {'op': 'init', 'id': spec['id'], 'd': d, 'T': T, 'rho': f.rho,
-                'G': float(spec['G']), 'Delta': float(spec['Delta']), 'seed': int(spec['seed'])}
+                'G': float(spec['G']), 'Delta': float(spec['Delta']), 'm': len(f.b),
+                'L': float(np.abs(f.s).max()), 'seed': int(spec['seed'])}
         proc.stdin.write((json.dumps(head) + '\n').encode('ascii'))
         proc.stdin.flush()
         fd, leftover = proc.stdout.fileno(), b''

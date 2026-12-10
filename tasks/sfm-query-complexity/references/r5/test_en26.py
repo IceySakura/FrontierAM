@@ -10,7 +10,7 @@ for key in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ[key] = "1"
 import numpy as np
 
-sys.path.insert(0,str(Path(__file__).parent/"strong"))
+sys.path.insert(0,str(Path(__file__).parent/"en26"))
 from geometry import Barrier, GAMMA, LAM, TAU, log_delta
 from decimal_geometry import DecimalBarrier
 from graph import Graph, extract_arc

@@ -2,7 +2,7 @@
  "id": "weakly-convex-oracle",
  "order": 16,
  "board": true,
- "board_note": "2026-12-10 新上：十道双考题的第 6 道，首轮 gpt-6.2-sol 运行中",
+ "board_note": "2026-12-10：v1 的强参照过弱导致无法计分，v2 加难实例后 W=0.9193 / U=2.6929",
  "kind": "dual",
  "name": "weakly-convex-oracle",
  "title": "有限 max 结构下的弱凸驻点查询复杂度（双考题）",
@@ -11,9 +11,9 @@
  "statement": {
   "kind": "files",
   "paths": [
-   "tasks/weakly-convex-oracle/versions/v1/workspace/task/DUAL.md",
-   "tasks/weakly-convex-oracle/versions/v1/workspace/task/problem.md",
-   "tasks/weakly-convex-oracle/versions/v1/workspace/task/THEORY_PROBLEM.md"
+   "tasks/weakly-convex-oracle/versions/v2/workspace/task/DUAL.md",
+   "tasks/weakly-convex-oracle/versions/v2/workspace/task/problem.md",
+   "tasks/weakly-convex-oracle/versions/v2/workspace/task/THEORY_PROBLEM.md"
   ]
  },
  "background_md": "题目来自 arXiv:2608.03246（Li & Pan）。**第一版目标量被自检拦下**：那篇的 v3 (2026-11-13) 已经把一般弱凸类上的 Theta(rho G^2 Delta / eps^4) 对包括随机算法在内的 一切一阶算法封闭，前沿表会坍缩成一个点。现行目标量把类收紧到「m 个光滑片的最大值」，m=1 的 Theta(eps^-2) 与 m→∞ 的 Theta(eps^-4) 两端都已匹配，中间的有限 m 最优阶开着：上界只有 Prox-FDIAG 的 O(m log^{3/2} m L Delta G / eps^3)（arXiv:1907.01543 §4.1），无匹配下界。完整论证与核验状态见 frontier/FRONTIER.md。",
@@ -26,15 +26,20 @@
   "private": "192 例（6 族 × 2 维 × 2 档 × 8）"
  },
  "judge_md": "理论半边按 results/DUAL_TASK_THEORY_STANDARD_20261209.md 的二元标准盲审：先判正确性（Lean 1.0 / 评审读证明 0.8 / 错误 0），再按支配关系定档（支配 55–100 / 新点 50 / 同位不同算法 40 / 被支配或同一算法 20 / 非有效论文 0）。耦合闸门两条边。前沿档案 frontier/FRONTIER.md 供评审对照。",
- "baseline_md": "弱锚点 = 次梯度法（1/sqrt(t) 步长），强锚点 = 近端束（Kiwiel 一脉，割平面模型用于近端子问题）。公开集 96 例实测 **U=2.3944、W=1.1983**（样例集 24 例标定为 2.3550 / 1.1335）。强参照在理论上与弱参照同阶——它赢在复用已付费的查询信息，那是常数不是阶；两个半边各自计分正是为了容得下这种差异。",
+ "baseline_md": "弱锚点 = 次梯度法，强锚点 = r3 近端束（Kiwiel 一脉，精确对偶 + 聚合 + 下降/空步）。样例实测 U=2.6929、W=0.9193，六族分别为 random_max 1.49/2.61、narrow_valley 0.38/2.88、nested_kinks 1.13/2.41、shallow_basin 0.44/2.81、chain 1.28/2.95、tilted_ridges 0.79/2.50（强/弱）。",
  "result_groups": [],
  "notes_md": "建设记录见 results/TEN_TASK_PROGRAM_20261210.md。",
- "current_version": "v1",
+ "current_version": "v2",
  "versions": [
   {
    "dir": "v1",
    "registry": "weakly-convex-oracle-v1",
    "note": "当前版本（2026-12-10）：十道双考题的第 6 道。程序半边为固定预言机预算下的 Moreau 驻点，取消失败悬崖；理论半边为二元标准，目标量 T_eps 按 (eps, m) 联合阶比较。"
+  },
+  {
+   "dir": "v2",
+   "registry": "weakly-convex-oracle-v2",
+   "note": "当前版本（2026-12-10）：类与计分规则同 v1，实例加难。维度 24/48，前四族加竞争片，chain 改为旋转耦合方向，flat_plateau（强参照可直接解出）换成 tilted_ridges；预算 80/112。样例实测 W=0.9193（r3 近端束）、U=2.6929（次梯度），双方零失败。v1 保留不动，它的首轮是在它自己的实例上判的。"
   }
  ],
  "locations": {

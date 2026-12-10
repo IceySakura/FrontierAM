@@ -56,9 +56,8 @@ def main() -> None:
     if (SEALED / 'lock.json').exists() and not args.force:
         raise SystemExit(f'{SEALED} is sealed (--force reseals)')
 
-    served = {c['id'] for c in json.loads((WORKSPACE / 'samples/instances.json').read_text())['instances']}
-    if served != {c['id'] for c in json.loads(FILES['samples'].read_text())['instances']}:
-        raise SystemExit('workspace/samples/instances.json does not list exactly the served samples')
+    if sha(WORKSPACE / 'samples/instances.json') != sha(FILES['samples']):
+        raise SystemExit('workspace/samples/instances.json differs from data/samples/instances.json')
 
     spec = json.loads((VERSION / 'task.json').read_text())
     image = json.loads((ROOT / '.runtime-ops/memory-convex-opt-v4/lock.json').read_text())['image']

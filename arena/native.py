@@ -85,6 +85,7 @@ HARNESS_IMAGES = {'exponential': 'frontieram-exponential-harness:v6', 'conic': '
                   'sfm-query-complexity-v5': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'blackbox-cubature-v5': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'weakly-convex-oracle-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'weakly-convex-oracle-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'continuum-estimation': 'frontieram-continuum-estimation-harness:v6',
                   'fluorescence-deconvolution': 'frontieram-fluorescence-deconvolution-harness:v6',
                   'pdhcg-qp-v1': 'frontieram-pdhcg-qp-v1-harness:v6'}
@@ -970,7 +971,7 @@ SCORING_DISCLOSURE['weakly-convex-oracle-v1'] = (
     'G-Lipschitz pieces, hence rho-weakly convex; starting from the origin and spending at most T '
     'first-order oracle calls, minimise the Moreau envelope gradient norm at the point you return. Memory '
     'is not limited; oracle calls are the only metered resource, and a repeated point still counts. Six '
-    'families x two dimensions x two budget regimes (T = 64 and 256), 192 scored instances. Per-instance '
+    'families x two dimensions x two budget regimes (T = 80 and 112), 192 scored instances. Per-instance '
     'error is the log10 shrinkage against the starting point, clipped to [0, 3]; a failed, timed-out or '
     'protocol-violating case takes 3 and nothing more, with no failure-rate cliff. Errors are averaged '
     'with equal weight inside (family x regime) cells and then over the six families: the subgradient '
@@ -997,6 +998,10 @@ SCORING_DISCLOSURE['weakly-convex-oracle-v1'] = (
     'theorem, and the two halves are expected to rank methods differently here. '
     'Total = G * min(100, sqrt(program * theory)).'
 )
+
+SCORING_DISCLOSURE['weakly-convex-oracle-v2'] = SCORING_DISCLOSURE['weakly-convex-oracle-v1'].replace(
+    'Six families x two dimensions x two budget regimes (T = 64 and 256), 192 scored instances',
+    'Six families x two dimensions (24 and 48) x two budget regimes (T = 80 and 112), 192 scored instances')
 
 SCORING_DISCLOSURE['galerkin-amg-v2'] = (
     'This task has two parts, each scored on the 0 to 100 scale (reference = 50); the final score is their geometric mean times a '
