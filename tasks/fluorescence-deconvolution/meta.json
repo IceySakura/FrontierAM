@@ -552,6 +552,19 @@
           "score": 0.0,
           "notes_md": "",
           "folder": "v2/intern-s2-single-1"
+        },
+        {
+          "model": "minimax-m4",
+          "protocol": "v6.3",
+          "setting": "单轮",
+          "attempt": 1,
+          "submission": "fluorescence-deconvolution-v2-20261210T125551Z-fd55a4",
+          "store": "var/stores/store-v63",
+          "raw": "nMSE \\(E = 0.32790\\)，96 例，单例最长 0.87 秒（RL20：\\(U = 0.71508\\)，参照 r4（公开数据上从若干已发表经典与学习型去卷积法中选定：模型展开去卷积网络，仅用题面模拟数据训练）：\\(W = 0.13431\\)）",
+          "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+          "score": 33.333,
+          "notes_md": "",
+          "folder": "v2/minimax-m4-single-1"
         }
       ],
       "candidate": true

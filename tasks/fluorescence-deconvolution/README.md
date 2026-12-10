@@ -275,6 +275,7 @@ public 分数随测试提交：4.5（116 分钟）
 | GLM-5.3 | 单轮 | nMSE \(E = 0.29826\)，96 例，单例最长 0.32 秒（RL20：\(U = 0.71508\)，参照 r4（公开数据上从若干已发表经典与学习型去卷积法中选定：模型展开去卷积网络，仅用题面模拟数据训练）：\(W = 0.13431\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 35.9 | 23 分钟 | [`v2/glm-5.3-single-1/`](solutions/v6.3/v2/glm-5.3-single-1/) |
 | GLM-5.3 | 迭代 | nMSE \(E = 0.17058\)，96 例，单例最长 0.51 秒（RL20：\(U = 0.71508\)，参照 r4（公开数据上从若干已发表经典与学习型去卷积法中选定：模型展开去卷积网络，仅用题面模拟数据训练）：\(W = 0.13431\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 46.9 | 4 次提交，220 分钟 | [`v2/glm-5.3-iterative-1/`](solutions/v6.3/v2/glm-5.3-iterative-1/) |
 | Intern S2 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`v2/intern-s2-single-1/`](solutions/v6.3/v2/intern-s2-single-1/) |
+| minimax-m4 | 单轮 | nMSE \(E = 0.32790\)，96 例，单例最长 0.87 秒（RL20：\(U = 0.71508\)，参照 r4（公开数据上从若干已发表经典与学习型去卷积法中选定：模型展开去卷积网络，仅用题面模拟数据训练）：\(W = 0.13431\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 33.3 | 17 分钟 | [`v2/minimax-m4-single-1/`](solutions/v6.3/v2/minimax-m4-single-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -375,6 +376,10 @@ public 分数随测试提交：22.6（11 分钟） → 44.8（61 分钟） → 4
 ### Intern S2（单轮，v6.3）
 
 源码 [`solutions/v6.3/v2/intern-s2-single-1/source/`](solutions/v6.3/v2/intern-s2-single-1/source/)（提交 `fluorescence-deconvolution-v2-20261203T152539Z-f1fe7d`）；未复制的二进制或大文件：（提交存档不在本服务器）。
+
+### minimax-m4（单轮，v6.3）
+
+源码 [`solutions/v6.3/v2/minimax-m4-single-1/source/`](solutions/v6.3/v2/minimax-m4-single-1/source/)（提交 `fluorescence-deconvolution-v2-20261210T125551Z-fd55a4`）。
 
 </details>
 
