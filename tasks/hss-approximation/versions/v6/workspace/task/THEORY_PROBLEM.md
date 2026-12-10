@@ -6,12 +6,29 @@
 记 $E_{L,k}(A)$ 为同一棵树、同一秩下最优 HSS 逼近的平方 Frobenius 误差。
 一个算法只能通过黑箱矩阵向量乘访问 $A$，返回一个秩 $\le k$ 的 HSS 矩阵 $B$。
 
-$$\Theta\Bigl(\ \inf_{\mathcal A}\ \sup_{A\in\mathcal F}\ Q
-\quad\text{s.t.}\quad
-\mathbb E\,\|A-B\|_{\mathrm F}^2\ \le\ C\,E_{L,k}(A),\ \
-C\ \text{为与}\ k,L\ \text{无关的绝对常数}\Bigr)$$
+$$\Gamma^\star(Q)\ :=\ \inf_{\mathcal A_Q}\ \sup_{A\in\mathcal F}\
+\frac{\mathbb E\,\|A-B\|_{\mathrm F}^2}{E_{L,k}(A)}$$
 
-**在声明的类上，把逼近因子压到与 $k,L$ 无关的绝对常数，所需的矩阵向量乘次数的阶是多少。**
+**在声明的类上、用 $Q$ 次矩阵向量乘，能保证的逼近因子 $\Gamma$ 的阶是多少。**
+
+**目标量是逼近因子 $\Gamma$，不是列数。** 这个领域判一个黑箱 HSS 恢复算法好不好，
+看的是它相对最优 HSS 逼近差多少倍——`L1-SVD` 的结论是 $\Gamma=1$，
+`FANG26` 是 $\Gamma\le\min\{2L-1,2(k+1)+\delta\}$，`COMPATIBLE` 是「其类上更锐的因子」。
+
+**精确恢复那一支是前提轴上的一个位置，不是另一个目标。** `LM24`、`HT24-SYM`、
+`HT24-RESTRICTED` 要求的是**精确恢复**（判据 $(-)$ 收紧），在那条更强的判据下它们的
+$\Gamma=1$，而各自的列数门槛（$\ge6k$、$5k+p$、$2k$）记在前提坐标里。
+
+**$Q$ 是前提。** 它在方向表上有自己的一行，取值由 `problem.md` 给定。
+
+> **两个半边量的是同一个量。** 程序半边每例测
+> $\min(\log_{10}\max(\|A-B\|_{\mathrm F}^2/E_{LB},1),3)$，即同一个逼近因子取对数；
+> 理论半边问同一个 $\Gamma$ 在给定 $Q$ 下的阶。**列数是前提，不是你要优化的东西。**
+
+> **这一版（2026-12-10）把目标量从 $Q$ 翻成了 $\Gamma$。** 旧版的证据是：
+> 逼近那一支的三个成员（`L1-SVD`、`FANG26`、`COMPATIBLE`）目标列全写着 $N$——
+> 「用满预算」是个无信息的值，它们真正的结论是旁边那一列的 $\Gamma$。
+> **三个成员等于没摆位。**
 
 这正是 [`OP-00176`](https://clopen.solutions/OP-00176/) / [`OP-00177`](https://clopen.solutions/OP-00177/)
 的提法，**是公开登记的开放问题**。
@@ -170,14 +187,14 @@ Yesypenko Cor. 4.4 给出显式常数，Amsel T13 给出同阶结论与一个 $O
 
 下面每条都是支配比较的对手（第 4.1 节），**不是只供参考**。位置取自前沿档案的核算。
 
-| | 工作 | 前提坐标（相对默认问题） | 目标 $Q$ | 保证 |
+| | 工作 | 前提坐标（相对默认问题） | 目标 $\Gamma$ | 原文结论 |
 |---|---|---|---|---|
-| **LM24** | Levitt–Martinsson §4，精确分支 | 判据 $(-)$ 精确恢复；$\mathcal F(+)$ 满二叉树、叶 $m=2k$、$s\ge3r$ | $\ge 6k$ 档 | 精确基恢复 |
-| **HT24-SYM** | Halikias–Townsend §§3.2–3.3 | $\mathcal F(+)$ 对称、二进维数、顶空间继承；$\mathcal O(-)$ 单边 `MV1` | $5k+p$ 档 | 精确恢复 |
-| **HT24-RESTRICTED** | 同上 §3.5 | 上一行再加 $\mathcal F(+)$ 已知基、受限对角 | $2k$ | 受限类上精确 |
-| **L1-SVD** | 单层 SSS 基准 | $\mathcal F(+)$ **深度 $L=1$** | $4k=N$ | $\Gamma=1$ |
-| **FANG26** | Fang 2026（Zenodo doi:10.5281/zenodo.24596345） | 显式取元，按 $\mathcal O$ 折算成 $AI_N$ | $N$ | $\Gamma\le\min\{2L-1,2(k+1)+\delta\}$ ⚠️ 全文取不到，仅摘要，该行记为暂定 |
-| **COMPATIBLE** | `OP-00176` 登记的部分结果 | $\mathcal F(+)$ 兼容性结构假设 | $N$ | 其类上更锐的因子 |
+| **LM24** | Levitt–Martinsson §4，精确分支 | 判据 $(-)$ 精确恢复；$\mathcal F(+)$ 满二叉树、叶 $m=2k$、$s\ge3r$；$\mathcal A(+)$ 要 $Q\ge6k$ | **$1$**（在精确判据下） | 精确基恢复 |
+| **HT24-SYM** | Halikias–Townsend §§3.2–3.3 | 判据 $(-)$ 精确恢复；$\mathcal F(+)$ 对称、二进维数、顶空间继承；$\mathcal O(-)$ 单边 `MV1`；$\mathcal A(+)$ 要 $Q\ge5k+p$ | **$1$**（在精确判据下） | 精确恢复 |
+| **HT24-RESTRICTED** | 同上 §3.5 | 上一行再加 $\mathcal F(+)$ 已知基、受限对角；$\mathcal A(+)$ 只要 $Q\ge2k$ | **$1$**（在精确判据下） | 受限类上精确 |
+| **L1-SVD** | 单层 SSS 基准 | $\mathcal F(+)$ **深度 $L=1$** | **$1$** | $\Gamma=1$，但要 $Q=4k=N$（用满预算） |
+| **FANG26** | Fang 2026（Zenodo doi:10.5281/zenodo.24596345） | 显式取元，按 $\mathcal O$ 折算成 $AI_N$ | **$\min\{2L-1,2(k+1)+\delta\}$** | 原文即此形式，要 $Q=N$ ⚠️ 全文取不到，仅摘要，该行记为暂定 |
+| **COMPATIBLE** | `OP-00176` 登记的部分结果 | $\mathcal F(+)$ 兼容性结构假设 | **其类上更锐的因子（见原文）** | 要 $Q=N$ |
 | **AMSEL26-T12** | Amsel 等 arXiv:2505.16937v2 Theorem 12 | — | — | **下界**（针对显式贪心算法），不是上界点 |
 
 `AMSEL26-T13` 与 `AMSEL26-T6` 已被第 3.1 节的已知水平与 `FANG26` 支配，不单列；

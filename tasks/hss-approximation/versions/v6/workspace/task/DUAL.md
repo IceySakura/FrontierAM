@@ -11,3 +11,5 @@
 交付目录为 `/workspace/submission`。程序及运行方式见 `problem.md` 第 6 节；论文正文写在 `theory/THEORY.md`，算法与代码的对应说明写在 `theory/COUPLING.md`。
 
 **开发与测试。** 提示给出的时限为两部分合计的墙钟时间。开发容器有 1 个物理核、8 GiB 内存，预装离线 Lean 4.35、Mathlib 与 CSLib。开发时可通过 `HTTPS_PROXY` 查阅公开文献；代理拒绝访问 GitHub 及其镜像、包索引、在线大模型服务与内网，并记录请求。程序评测离线运行。
+
+**两个半边量的是同一个量。** 程序半边每例测 $\|A-B\|_{\mathrm F}^2/E_{LB}$ 的对数，理论半边问同一个逼近因子在给定 $Q$ 下的阶。
