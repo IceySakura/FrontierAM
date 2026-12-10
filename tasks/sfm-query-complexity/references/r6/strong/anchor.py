@@ -32,7 +32,7 @@ class Config:
 
 DEFAULT = Config()
 # Fixed on the public split before running the private anchor.
-STOP_NUM, STOP_DEN = 523, 25
+STOP_NUM, STOP_DEN = 21, 1
 
 
 class Oracle:

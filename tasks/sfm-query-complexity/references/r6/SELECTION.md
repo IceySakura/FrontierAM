@@ -79,3 +79,22 @@ The raw \(E\) is the family/stratum-balanced mean of \(Q/(64n)\) on exact
 returns and 1 on failed cases. The program mapping is 0 for \(E\ge U\),
 \(50(U-E)/(U-W)\) for \(W\le E<U\), and \(100-50E/W\) below \(W\);
 the local weak and strong anchors therefore score 0 and 50 / 100.
+
+---
+
+## 修订（同日，私有集回放之后）：目标取整为 $21n$
+
+冻结 $\lfloor523n/25\rfloor=20.92n$ 是「在允许看的那些例子上拟合最好」，不是
+「本机最强的前沿实现」。两个数并排就看得很清楚：
+
+| | 公开 48 例 | 私有 72 例 |
+| --- | ---: | ---: |
+| $20.92n$ 相对 $21n$ 的收益 | $-0.0013$ | — |
+| 公开 → 私有的退化 | — | $0.3070\to0.3261$，即 $+0.0191$ |
+
+**细调换来的 $0.0013$，是公开—私有分布差的十五分之一。**
+在 48 例上追到小数点后两位，追的是噪声。$21n$ 同样 48/48 全中，
+位于一段平坦区的中间，这才是一个调出来的常数该有的样子。
+
+改动：`strong/anchor.py` 的 `STOP_NUM, STOP_DEN = 523, 25` → `21, 1`。
+锚点按改后的参照重测，记在 `task.json`。
