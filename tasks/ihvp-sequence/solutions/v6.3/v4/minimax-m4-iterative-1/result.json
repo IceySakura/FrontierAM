@@ -1,0 +1,61 @@
+{
+ "model": "minimax-m4",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "ihvp-sequence-v4-20261210T173135Z-e0d439",
+ "raw": "\\(E = 0.1333\\)，最长序列 28.1 秒（CG：\\(U = 0.2483\\)，L-BFGS-PCG：\\(W = 0.1478\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 54.892,
+ "review": null,
+ "process": {
+  "minutes": 171.5,
+  "public_tests": 9,
+  "public_curve": [
+   {
+    "minute": 36.3,
+    "score": 49.98845319922475,
+    "status": "ok"
+   },
+   {
+    "minute": 64.0,
+    "score": 52.93395328563359,
+    "status": "ok"
+   },
+   {
+    "minute": 78.4,
+    "score": 53.225963980211674,
+    "status": "ok"
+   },
+   {
+    "minute": 107.0,
+    "score": 55.00800908086411,
+    "status": "ok"
+   },
+   {
+    "minute": 114.9,
+    "score": 55.44814417647361,
+    "status": "ok"
+   },
+   {
+    "minute": 132.5,
+    "score": 53.47002201451318,
+    "status": "ok"
+   },
+   {
+    "minute": 143.3,
+    "score": 53.445202797683855,
+    "status": "ok"
+   },
+   {
+    "minute": 151.7,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 163.4,
+    "score": 54.306450556323504,
+    "status": "ok"
+   }
+  ]
+ }
+}
