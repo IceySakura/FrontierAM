@@ -206,7 +206,7 @@ def page(title: str, body: str, depth: int = 0) -> str:
 {{left:"$$",right:"$$",display:true}},{{left:"\\\\[",right:"\\\\]",display:true}},{{left:"\\\\(",right:"\\\\)",display:false}},
 {{left:"$",right:"$",display:false}}],throwOnError:false}});}});</script></head><body>
 <header><a class="brand" href="{up}index.html">FrontierAM 任务看板</a>
-<nav><a href="{up}index.html">总榜</a><a href="{up}monitor.html">实时占用</a><a href="{up}process.html">评测流程</a><a href="{up}insights.html">结果解读</a><a href="{up}protocol.html">评测协议</a></nav></header>
+<nav><a href="{up}index.html">总榜</a><a href="{up}experiment.html">实验题的设计</a><a href="{up}dual.html">双考题的设计</a><a href="{up}monitor.html">实时占用</a></nav></header>
 <main>{body}</main><footer>{FOOTER}</footer>{LIGHTBOX}</body></html>'''
 
 
@@ -334,24 +334,6 @@ def insight_rows(task: dict) -> str:
         rows.append(f'<tr><td>{html.escape(i["category"])}</td><td>{md(i["claim"])[3:-4]}<br><small>证据：{md(i["evidence"])[3:-4]}</small></td>'
                     f'<td>{html.escape(i["confidence"])}</td><td>{mark}</td></tr>')
     return '<table><tr><th>类别</th><th>结论</th><th>置信度</th><th>关注</th></tr>' + ''.join(rows) + '</table>'
-
-
-def insights_page(tasks: list[dict]) -> str:
-    """Attention items first, then every task's result reading (meta.json insights; results/INSIGHTS.md)."""
-    items = []
-    for level in ('author', 'review'):
-        label, tag = ATTENTION[level]
-        for task in tasks:
-            for i in task.get('insights', []):
-                if i['attention'] == level:
-                    items.append(f'<li><span class="tag {tag}">{label}</span> <a href="tasks/{task["id"]}.html">{html.escape(task["name"])}</a>'
-                                 f' · {html.escape(i["category"])}：{md(i["claim"])[3:-4]}</li>')
-    body = ['<h1>结果解读</h1><p class="lead">已有成绩说明了什么：参照是否偏弱、题目或数据是否有缺陷、评分映射是否合适、模型是否解决不了、'
-            '超过参照靠的是工程调参还是方法创新。</p>', '<h2>需要人类关注</h2>', '<ul>' + ''.join(items) + '</ul>', '<h2>各题</h2>']
-    for task in tasks:
-        if task.get('insights'):
-            body += [f'<h3><a href="tasks/{task["id"]}.html">{html.escape(task["name"])}</a></h3>', insight_rows(task)]
-    return page('结果解读', '\n'.join(body))
 
 
 MONITOR_JS = r"""
@@ -581,8 +563,8 @@ def index_page(site: dict, tasks: list[dict]) -> str:
     exp_cards = ''.join(card(t) for t in tasks)   # tasks is already the non-dual (program-only) list here
     dual_cards = ''.join(card(t) for t in dual)
     body = (f'<h1>{html.escape(site["title"])}</h1><p class="lead">{html.escape(site["subtitle"])}</p>{md(site["intro_md"])}'
-            f'<h2>实验题（只测程序）</h2><div class="cards">{exp_cards}</div>'
-            + (f'<h2>双考题（实验 + 理论）</h2><div class="cards">{dual_cards}</div>' if dual_cards else '')
+            f'<h2><a href="experiment.html">实验题（只测程序）</a></h2><div class="cards">{exp_cards}</div>'
+            + (f'<h2><a href="dual.html">双考题（实验 + 理论）</a></h2><div class="cards">{dual_cards}</div>' if dual_cards else '')
             + '<h2>总榜（满分 100，本机参照实现 = 50）</h2>'
             + f'{charts}'
             + '<p>每道题只列最新版本（题目版本 · 协议）的成绩；同一格多次尝试按次数依次列出。空格表示该模型没有在这道题上尝试；“—”表示尚未评测。'
@@ -619,10 +601,9 @@ def main():
     for file, svg in chart_svgs(newest, shown, {m: model_name(m) for m in shown}).items():
         (staging / 'assets' / file).write_text(svg)
     (staging / 'index.html').write_text(index_page(site, tasks))
-    (staging / 'protocol.html').write_text(page('评测协议', md(site['protocol_md'])))
-    (staging / 'insights.html').write_text(insights_page(tasks))
+    (staging / 'experiment.html').write_text(page('实验题的设计', md((SRC / 'experiment_design.md').read_text())))
+    (staging / 'dual.html').write_text(page('双考题的设计', md((SRC / 'dual_design.md').read_text())))
     (staging / 'monitor.html').write_text(monitor_page())
-    (staging / 'process.html').write_text(page('评测流程', md((ROOT / 'docs/BENCH_PROCESS.md').read_text())))
     for task in tasks:
         (staging / 'tasks' / f'{task["id"]}.html').write_text(task_page(task))
     if args.out.exists():
