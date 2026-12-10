@@ -25,6 +25,7 @@ import argparse
 import base64
 import json
 import os
+import subprocess
 import sys
 import time
 
@@ -32,7 +33,14 @@ from pathlib import Path
 
 import numpy as np
 
-from .memory_convex_opt import OracleFault, SubmissionError, UID, _readline_timed, reset, sandbox
+# The grader runs this file as a standalone script, so the package-relative import is not always
+# available; arena.operator_tasks also imports aggregate and score_100 from here as a module. Both
+# paths have to work, and the sandbox is shared with memory-convex-opt rather than copied.
+try:
+    from .memory_convex_opt import OracleFault, SubmissionError, UID, _readline_timed, reset, sandbox
+except ImportError:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from memory_convex_opt import OracleFault, SubmissionError, UID, _readline_timed, reset, sandbox
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tasks/weakly-convex-oracle/versions/v1/generation'))
@@ -84,7 +92,6 @@ def run_instance(docker: list[str], cname: str, spec: dict, case_limit: float) -
 
     t0 = time.monotonic()
     deadline = t0 + case_limit
-    import subprocess  # noqa: PLC0415
     proc = subprocess.Popen(
         [*docker, 'exec', '-i', '-u', f'{UID}:{UID}', '-w', '/workspace/submission', cname, './run.sh'],
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
