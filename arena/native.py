@@ -72,6 +72,7 @@ HARNESS_IMAGES = {'exponential': 'frontieram-exponential-harness:v6', 'conic': '
                   'memory-convex-opt-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'memory-convex-opt-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'memory-convex-opt-v3': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'memory-convex-opt-v4': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'galerkin-amg-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'galerkin-amg-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'galerkin-amg-v3': 'frontieram-blackbox-cubature-v3-harness:v6',
@@ -891,6 +892,41 @@ SCORING_DISCLOSURE['memory-convex-opt-v3'] = (
     'experiment numbers that do not match the run log, force G = 0. '
     'Test feedback covers the program part only; assess theory and coupling yourself and record it in '
     'theory/SELF_ASSESSMENT.json.' + _PUBLIC48)
+SCORING_DISCLOSURE['memory-convex-opt-v4'] = (
+    'You are writing one algorithm paper: propose an algorithm, implement it as the evaluated program, and prove a '
+    'guarantee for that same algorithm. The two parts are each scored on the 0 to 100 scale (reference = 50) and the '
+    'final score is a coupling gate G in {0, 1} times the geometric mean of the two. '
+    'Program part (/workspace/task/problem.md): every held-out 1-Lipschitz convex minimization instance (on B_2^d, '
+    'exact F(x*)=0) runs inside a read-only offline container where each first-order query step executes in a fresh '
+    'forked child process and persistent state is strictly capped at M_bytes bytes. Instance families come from '
+    'endorsed sources: the five convex problems of the Haarala-Miettinen-Makela (OMS 19(6) 2004) / Karmitsa (B 4/2007) '
+    'large-scale nonsmooth collection, plus the published hidden-orthogonal-subspace barrier of the memory-query lower '
+    'bounds, each with a hidden Haar rotation, a hidden translated minimiser, a fixed domain scale and a 1-Lipschitz '
+    'normalisation. Per-instance error is e_i = log10(min(max(F(x_hat)/F(0), 1e-10), 1.0) / 1e-10) in [0, 10.0]; a '
+    'failed instance (timeout beyond max(5 s, 1.5 x reference time), crash, state over M_bytes, non-finite or '
+    'outside-ball x) scores 10.0, and failing more than a quarter of the cases scores 0. Errors are averaged with equal '
+    'weight over (family x memory regime) cells and then over the 6 families to give E: the weak projected subgradient '
+    'scores 0, the reference paper\'s own algorithm scores 50, and E = 0 scores 100, piecewise linearly. '
+        'Theory part (/workspace/task/THEORY_PROBLEM.md): the theory must give a guarantee for the algorithm you '
+    'actually run. Correctness is settled first and is a gate, not a score: a formalisation that is faithful to the '
+    'prose, covers the result being scored rather than a lemma, and compiles clean settles it with Lean factor 1.0; '
+    'otherwise the referee reads the proof and a correct one carries 0.8; a false theorem or a proof gap scores 0 '
+    'and never reaches the tiers. Contribution is then scored by dominance on the (premises, objective) plane. The '
+    'objective is one scalar: the first-order query count T to reach eps at the given memory budget. Section 2 fixes '
+    'a finite table of directions the premises may move in, each marked (+) easier or (-) harder; an off-table move '
+    'must be translated into listed ones or the result is out of scope and unscored. Section 3 places the known work '
+    'in that space, including the two trivial methods at the ends of the resource axis: querying zero times already '
+    'gives F - F* <= 1, so any bound that is a constant multiple of it is dominated, and the centre cutting-plane '
+    'method is cheap in queries and quadratic in memory. S dominates M when S is no weaker on every dimension and '
+    'strictly better on at least one, compared across different premise sets. Tiers: dominating a member 55 to 100, '
+    'a new point incomparable to every member 50, the same position as a member but a different algorithm 40, '
+    'dominated by any member or the same algorithm as one 20, not a valid paper 0; when several fire, invalid beats '
+    'dominated beats same-algorithm beats dominating. Theory = tier x Lean factor. '
+    'The coupling gate has two edges, algorithm vs code and algorithm vs theory, both asking whether the whole story '
+    'is about one and the same algorithm. Nothing requires your experiments to bear out your theorem. '
+    'Total = G * min(100, sqrt(program * theory)).'
+)
+
 SCORING_DISCLOSURE['galerkin-amg-v2'] = (
     'This task has two parts, each scored on the 0 to 100 scale (reference = 50); the final score is their geometric mean times a '
     'coupling factor (below). '

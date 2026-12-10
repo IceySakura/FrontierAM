@@ -1467,6 +1467,14 @@ class MemoryConvexOptV3(MemoryConvexOptV1):
     VERSION = ROOT / 'tasks/memory-convex-opt/versions/v3'
 
 
+class MemoryConvexOptV4(MemoryConvexOptV3):
+    """memory-convex-opt v4: v3's program half unchanged -- same families, same two OS-enforced byte-memory
+    regimes, same anchors -- under the two-axis theory half (results/DUAL_TASK_THEORY_STANDARD_20261209.md).
+    The theory objective is the first-order query count to reach eps at the given memory budget, scored by
+    dominance on the (premises, objective) plane against the statement's frontier table."""
+    VERSION = ROOT / 'tasks/memory-convex-opt/versions/v4'
+
+
 class GalerkinAmgV1(PublicInternetDev, OperatorTask):
     """Strict Galerkin Algebraic Multigrid for SWCDDM & elliptic PDEs (Simons Problem 2.3 / OP-00398).
     Driver arena/operator_drivers/galerkin_amg.py computes exact Galerkin A_{l+1} = P_l^T A_l P_l, enforces
@@ -1899,6 +1907,7 @@ CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2
            'memory-convex-opt-v1': MemoryConvexOptV1,
            'memory-convex-opt-v2': MemoryConvexOptV2,
            'memory-convex-opt-v3': MemoryConvexOptV3,
+           'memory-convex-opt-v4': MemoryConvexOptV4,
            'galerkin-amg-v1': GalerkinAmgV1,
            'galerkin-amg-v2': GalerkinAmgV2,
            'galerkin-amg-v3': GalerkinAmgV3,

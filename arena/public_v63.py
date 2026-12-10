@@ -110,6 +110,7 @@ PUBLIC = {
     'galerkin-amg-v4': {'family': 'galerkin-amg', 'store': STORE, 'env': {'FRONTIERAM_AMG_DATA': 'public'}},
     'hss-approximation-v6': {'family': 'hss-approximation', 'store': STORE, 'env': {'FRONTIERAM_HSS_DATA': 'public'}},
     'sfm-query-complexity-v5': {'family': 'sfm-query-complexity', 'store': STORE, 'env': {'FRONTIERAM_SFM_DATA': 'public'}},
+    'memory-convex-opt-v4': {'family': 'memory-convex-opt', 'store': STORE, 'env': {'FRONTIERAM_MCO_DATA': 'public'}},
 }
 SUITE_FAMILIES = ('conic', 'exponential')
 

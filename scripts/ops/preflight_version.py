@@ -69,7 +69,7 @@ def preflight(task: str) -> bool:
     import subprocess as _sp
     voc = _sp.run([sys.executable, str(Path(__file__).with_name('check_vocabulary.py'))],
                   capture_output=True, text=True)
-    good &= check(voc.returncode == 0, 'every rule-bearing file states the current rules',
+    good &= check('every rule-bearing file states the current rules', voc.returncode == 0,
                   (voc.stdout.strip().splitlines() or [''])[-1] if voc.returncode else '')
 
     good &= check('no TODO in task.json', 'TODO' not in json.dumps(spec, ensure_ascii=False))

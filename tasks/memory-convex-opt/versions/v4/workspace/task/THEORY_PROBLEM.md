@@ -115,9 +115,9 @@ $$O\!\left(C(\lambda)\,\frac{M^2D_X^2}{\varepsilon^2}\right)$$
 > **无论查多少次都没有超过「一次都不查」**——那样的提交在前提上不比它轻、在目标上又更贵，
 > **被它支配**。
 
-**满资源端 `T1`——中心重心法 / 椭球法**：$T=O(d\log(1/\varepsilon))$ 次查询达到 $\varepsilon$，
-但需要 $\Theta(d^2)$ 量级的持久化内存（维护椭球或多面体），
-即前提轴上一条 $\mathcal A(+)$「允许超出档位的内存」。
+**满资源端 `T1`——中心割平面法**：$T=O(d\log(1/\varepsilon))$ 次查询达到 $\varepsilon$，
+内存 $O(d^2\log(1/\varepsilon))$ **比特**（Woodworth & Srebro, COLT 2019 的核算），
+即前提轴上一条 $\mathcal A(+)$「允许超出档位的内存」——它远超本题的次二次档。
 
 > **两端合起来把前提最轻的那条线堵住**：零端是「一次都不查」，满端是「不计内存直接切平面」。
 
@@ -131,13 +131,17 @@ $$O\!\left(C(\lambda)\,\frac{M^2D_X^2}{\varepsilon^2}\right)$$
 |---|---|---|---|---|
 | **R0** | `LNN95` bundle-level（第 3.1 节，**已知水平**） | $\mathcal A(+)$ 允许超出档位的内存（完整束需 $\Theta(dk)$） | $O(\varepsilon^{-2})$ | 任意闭凸 $f$ 上的 $\varepsilon$-解 |
 | **T0** | 不查询 | 判据 $(+)$ 精度不随 $\varepsilon$ | $0$ | $F(\widehat x)-F^\star\le1$ |
-| **T1** | 中心重心法 / 椭球法 | $\mathcal A(+)$ 允许 $\Theta(d^2)$ 内存 | $O(d\log(1/\varepsilon))$ | $\varepsilon$-解 |
-| **F2** | 投影次梯度法 | 默认（内存 $O(d)$，在紧档内） | $O(\varepsilon^{-2})$ | $\varepsilon$-解，常数劣于 `R0` |
-| **F3** | Marsden, Sharan, Sidford & Valiant, COLT 2022 | 默认；**下界**，针对确定性算法 | **N/A**（下界） | $m=o(d^2)$ 时查询数必须 $\ge\widetilde\Omega(\varepsilon^{-2})$ 一类的权衡 |
-| **F4** | Blanchard, Zhang & Jaillet, NeurIPS 2023 | $\mathcal A(+)$ 内存介于线性与二次之间，按参数插值 | 在其参数区间上介于 $O(d\log\frac1\varepsilon)$ 与 $O(\varepsilon^{-2})$ 之间 | 内存–查询插值上界 |
-| **F5** | Menart, Nikolov & Shamir, arXiv:2607.24827 | 默认；**下界** | **N/A**（下界） | 改进的内存–查询下界 |
+| **T1** | 中心割平面法 | $\mathcal A(+)$ 内存 $O(d^2\log\frac1\varepsilon)$ 比特 | $O(d\log\frac1\varepsilon)$ | $\varepsilon$-解 |
+| **F2** | 梯度下降 / 投影次梯度 | 默认（内存 $O(d\log\frac1\varepsilon)$ 比特，在紧档内） | $O(\varepsilon^{-2})$ | $\varepsilon$-解。**与 `R0` 同阶**——`R0` 赢在常数，而那是本题代价模型里看不见的 |
+| **F3** | Blanchard, Zhang & Jaillet（`arXiv:2404.06720` 一脉） | $\mathcal A(+)$ 内存介于线性与二次之间，按参数插值 | 在其参数区间上介于 $O(d\log\frac1\varepsilon)$ 与 $O(\varepsilon^{-2})$ 之间 | 内存–查询插值上界 |
+| **F4** | Menart, Nikolov & Shamir, `arXiv:2607.24827`（2026-07） | 默认；**下界**，确定性与随机两支 | **N/A**（下界） | 次二次内存下的查询下界；本题开放问题 `OP-01326` 的现行最强下界 |
+| **F5** | Nemirovski–Yudin | 默认；**下界**，不设内存约束 | **N/A**（下界） | $\Omega(\varepsilon^{-2})$，**与内存无关**——所以仅重述它拿不到任何东西 |
 
-⚠️ `F3`、`F5` 的全文核对状态见 `frontier/FRONTIER.md`；未核到原文的条目其判决记为**暂定**。
+出处与核对状态见 `frontier/FRONTIER.md`。
+
+> **本题的开放问题是 `OP-01326`**（`clopen.solutions`，2026-11-23 核验为 Open）：
+> 确定性一阶算法在 $O(d\log^2 d)$ 比特内存、精度 $\varepsilon_d=\exp(-(\log d)^2)$ 下，
+> 能否以 $\operatorname{poly}(d)$ 次查询求解。正面或反面闭合它，就是档位表里那个 100。
 
 **这张表同时划定纯复现的对照范围**（第 4 节）。
 
@@ -173,7 +177,7 @@ $$O\!\left(C(\lambda)\,\frac{M^2D_X^2}{\varepsilon^2}\right)$$
 前提上「不弱」指你没有比对方多走 $(+)$；目标上「不弱」指你的 $T$ 阶不更差。
 **比较跨前提集进行，不要求前提相同**——前提维度的意义正在于比较不同的前提集。
 
-**目标值为 N/A 的成员怎么比。** `F3`、`F5` 是下界，没有 $T$ 值。
+**目标值为 N/A 的成员怎么比。** `F4`、`F5` 是下界，没有 $T$ 值。
 与它们比较时**只比前提**：你若在所有前提坐标上都不比它重、且至少一条更轻，就支配它；
 否则不可比。**不得因为它没有 $T$ 就当作它 $T$ 无穷大。**
 反向同理：它也可能支配你——若它在所有前提坐标上都不比你重且至少一条更轻。

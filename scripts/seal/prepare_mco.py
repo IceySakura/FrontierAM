@@ -2,7 +2,7 @@
 """Seal memory-convex-opt-<version> (default v1): measure references on the 12 samples, build workspace public.tar and
 lock.json under .runtime-ops/memory-convex-opt-v1/.
 
-Usage: python3 scripts/seal/prepare_mco.py [--version v1|v2] [--force] [--remeasure-samples]
+Usage: python3 scripts/seal/prepare_mco.py [--version v1|v2|v3|v4] [--force] [--remeasure-samples]
 """
 from __future__ import annotations
 
@@ -99,7 +99,7 @@ def workspace_tar(destination: Path) -> int:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--version', default='v1', choices=('v1', 'v2', 'v3'))
+    ap.add_argument('--version', default='v1', choices=('v1', 'v2', 'v3', 'v4'))
     ap.add_argument('--force', action='store_true')
     ap.add_argument('--remeasure-samples', action='store_true')
     args = ap.parse_args()
