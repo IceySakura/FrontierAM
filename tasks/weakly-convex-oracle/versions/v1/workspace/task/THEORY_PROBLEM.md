@@ -122,7 +122,7 @@ $\mathcal T_\epsilon=\Theta\bigl(\rho G^2\Delta/\epsilon^4\bigr)$，
 $f$ 是 $G$-Lipschitz，故 Moreau 包络的梯度范数处处不超过 $G$，
 于是 $\|\nabla f_{1/(2\rho)}(\mathbf 0)\|\le G$。
 
-> **按资源单调性，它的保证在任何更大的预算上都成立。** 所以一条形如
+> **按预算单调性，它的保证在任何更大的预算上都成立。** 所以一条形如
 > $\|\nabla f_{1/(2\rho)}(\widehat x)\|\le cG$（$c$ 与 $\epsilon,\mathcal T$ 无关）的界，
 > **无论查多少次都没有超过「一次都不查」**，被它支配。
 

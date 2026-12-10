@@ -42,8 +42,12 @@ TOOLS = [ROOT / 'scripts/grade/make_judge_packet.py',
          ROOT / 'scripts/ops/self_vs_judge.py']
 
 # (pattern, what replaced it). Patterns are regexes; keep them tight enough not to fire on
-# legitimate prose -- "resource axis" is still a thing, so only the axis *names* are retired.
+# legitimate prose. "时间与资源" is the dev container's wall clock and cores, which is a
+# different meaning and stays.
 RETIRED = [
+    (r'^- \*\*资源\*\*|资源轴|资源端|资源预算|资源列|本题资源|资源单调|'
+     r'没有资源值|资源量无定义|目标与资源|目标/资源|一个资源', 'there is no resource category: '
+     'the one minimised quantity is the objective and everything else is a premise'),
     (r'三条轴|三轴(?!拆)', 'the three axes became two: premises and objective'),
     (r'\bA 轴|\bB 轴|\bC 轴|A 假设与信息|B 保证\b|C 代价', 'axis names are gone with the three-axis rubric'),
     (r'铁律', 'the five iron rules were absorbed into dominance and the tier table'),
@@ -91,10 +95,10 @@ def scan(path: Path) -> list[str]:
     text = path.read_text(errors='replace')
     hits = []
     for pattern, why in RETIRED:
-        for m in re.finditer(pattern, text):
+        for m in re.finditer(pattern, text, re.MULTILINE):
             line_no = text.count('\n', 0, m.start()) + 1
             lines = text.split('\n')
-            window = '\n'.join(lines[max(0, line_no - 3):line_no + 1])
+            window = '\n'.join(lines[max(0, line_no - 6):line_no + 1])
             if HISTORICAL.search(window):
                 continue            # a sentence about the change may name what it replaced
             hits.append(f'{path.relative_to(ROOT)}:{line_no}  "{m.group(0)}"  — {why}')
