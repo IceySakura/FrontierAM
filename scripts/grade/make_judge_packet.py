@@ -23,6 +23,7 @@ import argparse
 import json
 import re
 import shutil
+import sys
 import subprocess
 import tarfile
 import tempfile
@@ -179,6 +180,8 @@ def main() -> None:
     ap.add_argument('--store', default='var/stores/store-v63')
     ap.add_argument('--out', default='var/judge')
     ap.add_argument('--lean-check', help="the comparator's lean-check.json for this submission")
+    ap.add_argument('--lean-timeout', type=int, default=2400,
+                    help='seconds for the Lean comparator run')
     ap.add_argument('--allow-missing-lean-check', action='store_true',
                     help='pack a submission with theory/formal/ but no comparator verdict. Round 6 was judged this way and the judges had no machine verdict on two formalisations at all; run the comparator instead of reaching for this')
     ap.add_argument('--force', action='store_true', help='rebuild over a packet that already holds a verdict')
@@ -251,7 +254,6 @@ def main() -> None:
     if sealed_tar.exists() and started is not None:
         sealed_at = datetime.fromtimestamp(sealed_tar.stat().st_mtime, tz=timezone.utc)
         if sealed_at <= started:
-            import tarfile
             with tarfile.open(sealed_tar) as tar:
                 served = {Path(n).name: n for n in tar.getnames()}
                 served = {k: tar.extractfile(v).read().decode()
@@ -428,18 +430,34 @@ def main() -> None:
     if lean_check is not None:
         shutil.copy2(lean_check, out / 'lean_check.json')
 
-    # A submission with theory/formal/ must be judged against the sandboxed comparator verdict, not
-    # against its own unsandboxed log: without it the Lean factor rests on reading the sources.
+    # Section 4.0 settles correctness by the Lean route when the formalisation is faithful,
+    # complete and compiles, and only then does the judge have to read the proof. That only works
+    # if the comparator has actually run. In round 6 it had not: two submissions shipped Lean,
+    # all three packets were built with --allow-missing-lean-check, and the judges were left with
+    # no machine verdict at all. So run it here rather than leaving it to be remembered.
     formal = out / 'submission' / 'theory' / 'formal'
     if lean_check is None and formal.is_dir():
-        if not args.allow_missing_lean_check:
-            shutil.rmtree(out)
-            raise SystemExit(
-                f'{args.submission} has theory/formal/ but no Lean verdict was found.\n'
-                f'  run: python3 scripts/grade/lean-comparator.py <submission source> <out dir>\n'
-                f'  then pass --lean-check <out dir>/lean-check.json,\n'
-                f'  or pass --allow-missing-lean-check to judge the formalisation by reading it.')
-        print('  WARNING: theory/formal/ present, no Lean verdict in packet')
+        if args.allow_missing_lean_check:
+            print('  WARNING: theory/formal/ present, no Lean verdict in packet')
+        else:
+            work = ROOT / 'var/lean' / args.submission
+            comparator = ROOT / 'scripts/grade/lean-comparator.py'
+            print(f'  running the Lean comparator ({formal.name}/ present) ...')
+            shutil.rmtree(work, ignore_errors=True)
+            run = subprocess.run([sys.executable, str(comparator), str(out / 'submission'), str(work)],
+                                 cwd=ROOT, capture_output=True, text=True, timeout=args.lean_timeout)
+            produced = work / 'lean-check.json'
+            if produced.exists():
+                shutil.copy2(produced, out / 'lean_check.json')
+                verdict = json.loads(run.stdout.strip().splitlines()[-1]) if run.stdout.strip() else {}
+                print(f'  Lean verdict: {verdict or "written to lean_check.json"}')
+            else:
+                shutil.rmtree(out)
+                raise SystemExit(
+                    f'{args.submission}: the Lean comparator produced no verdict.\n'
+                    f'  {(run.stderr or run.stdout).strip()[-400:]}\n'
+                    f'  fix the comparator run, or pass --allow-missing-lean-check and say so in '
+                    f'the round record, because the judge will then have to read the Lean itself.')
 
     (out / 'PROMPT.md').write_text(PROMPT)
     manifest = {
