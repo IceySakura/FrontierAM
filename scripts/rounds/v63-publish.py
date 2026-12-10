@@ -302,7 +302,7 @@ for _task, (_family, _folder) in NEW_VERSIONS.items():
 
 MODELS = [('gpt-6.2-sol', 'sol62'), ('gpt-6-astra', 'astra'), ('gpt-6.1-sol', 'sol'), ('claude-opus-5-5', 'opus'), ('hy4', 'hy4'),
           ('qwen4-max', 'qwen4'), ('qwen3.8-max-0902', 'qwen'), ('minimax-m3.1-flash', 'minimax'), ('glm-5.4', 'glm'),
-          ('glm-5.3', 'glm53'), ('intern-s2', 'intern')]
+          ('glm-5.3', 'glm53'), ('intern-s2', 'intern'), ('minimax-m4', 'minimax4')]
 
 
 def submission_of(task: str, setting: str, n: int, tag: str = 'sol') -> str | None:
