@@ -103,6 +103,7 @@ N 体引力计算是天体物理模拟的核心：每一步都要算出每个粒
 | Intern S2 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`v4/intern-s2-single-1/`](solutions/v6.3/v4/intern-s2-single-1/) |
 | Intern S2 | 迭代 | 无效提交（20 组全部失败） | 构建失败或全部组失败记 0 | 0.0 | 0 次提交，240 分钟 | [`v4/intern-s2-iterative-1/`](solutions/v6.3/v4/intern-s2-iterative-1/) |
 | minimax-m4 | 单轮 | \(E = 0.377\)，20 组（4 档规模 × 5 类）等权；12 组失败，按经典树该组误差计入；CPU 用量最多到逐例时限的 100%（经典树 theta 0.8：\(E_0 = 0.00175\)，FMM 参照 r5：\(E_{50} = 3.86e-05\)） | 对数刻度：\(E < E_{50}\) 为 \(50 + 50\,\log(E_{50}/E)/\log(E_{50}/10^{-15})\)；\(E_{50} \le E < E_0\) 为 \(50\,\log(E_0/E)/\log(E_0/E_{50})\)；失败或超限的组按经典树参照该组的误差计 | 0.0 | 46 分钟 | [`v4/minimax-m4-single-1/`](solutions/v6.3/v4/minimax-m4-single-1/) |
+| minimax-m4 | 迭代 | \(E = 0.00157\)，20 组（4 档规模 × 5 类）等权；9 组失败，按经典树该组误差计入；CPU 用量最多到逐例时限的 100%（经典树 theta 0.8：\(E_0 = 0.00175\)，FMM 参照 r5：\(E_{50} = 3.86e-05\)） | 对数刻度：\(E < E_{50}\) 为 \(50 + 50\,\log(E_{50}/E)/\log(E_{50}/10^{-15})\)；\(E_{50} \le E < E_0\) 为 \(50\,\log(E_0/E)/\log(E_0/E_{50})\)；失败或超限的组按经典树参照该组的误差计 | 1.4 | 10 次提交，196 分钟 | [`v4/minimax-m4-iterative-1/`](solutions/v6.3/v4/minimax-m4-iterative-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -247,6 +248,12 @@ public 分数随测试提交：0.0（98 分钟） → 0.0（115 分钟） → 0.
 ### minimax-m4（单轮，v6.3）
 
 源码 [`solutions/v6.3/v4/minimax-m4-single-1/source/`](solutions/v6.3/v4/minimax-m4-single-1/source/)（提交 `galaxy-gravity-v4-20261210T124944Z-a33a71`）；未复制的二进制或大文件：solve（102,648 字节）。
+
+### minimax-m4（迭代，v6.3）
+
+public 分数随测试提交：0.0（78 分钟） → 0.0（96 分钟） → 6.0（115 分钟） → 0.0（127 分钟） → 0.0（150 分钟） → 0.0（156 分钟） → 0.0（165 分钟） → 0.0（172 分钟） → 0.0（178 分钟） → 0.0（189 分钟）
+
+源码 [`solutions/v6.3/v4/minimax-m4-iterative-1/source/`](solutions/v6.3/v4/minimax-m4-iterative-1/source/)（提交 `galaxy-gravity-v4-20261210T160118Z-6818e6`）；未复制的二进制或大文件：solve（69,600 字节）。
 
 ## Test-time scale（迭代设置）
 
