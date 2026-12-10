@@ -1,0 +1,86 @@
+{
+ "model": "minimax-m4",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "trajectory-covariance-v2-20261210T152450Z-912fc3",
+ "raw": "白化误差 \\(E = 0.2302\\)（\\(U = 0.3493\\)，\\(W = 0.2290\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 49.515,
+ "review": null,
+ "process": {
+  "minutes": 148.9,
+  "public_tests": 14,
+  "public_curve": [
+   {
+    "minute": 36.9,
+    "score": 46.576822022621684,
+    "status": "ok"
+   },
+   {
+    "minute": 52.6,
+    "score": 41.8263776656624,
+    "status": "ok"
+   },
+   {
+    "minute": 81.9,
+    "score": 49.32418309030563,
+    "status": "ok"
+   },
+   {
+    "minute": 91.7,
+    "score": 49.74672031918566,
+    "status": "ok"
+   },
+   {
+    "minute": 95.9,
+    "score": 49.883988476918596,
+    "status": "ok"
+   },
+   {
+    "minute": 101.8,
+    "score": 49.883988476918596,
+    "status": "ok"
+   },
+   {
+    "minute": 106.0,
+    "score": 49.90678504654905,
+    "status": "ok"
+   },
+   {
+    "minute": 111.2,
+    "score": 46.313227410666414,
+    "status": "ok"
+   },
+   {
+    "minute": 118.2,
+    "score": 49.90678504654905,
+    "status": "ok"
+   },
+   {
+    "minute": 128.7,
+    "score": 48.97203654860721,
+    "status": "ok"
+   },
+   {
+    "minute": 131.6,
+    "score": 46.96005436750925,
+    "status": "ok"
+   },
+   {
+    "minute": 137.8,
+    "score": 49.90678504654905,
+    "status": "ok"
+   },
+   {
+    "minute": 141.2,
+    "score": 50.436832761692145,
+    "status": "ok"
+   },
+   {
+    "minute": 143.5,
+    "score": 50.531162175131556,
+    "status": "ok"
+   }
+  ]
+ }
+}

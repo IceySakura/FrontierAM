@@ -94,6 +94,7 @@ MCMC 的输出是相关的样本，不能用独立样本的公式算均值的标
 | Intern S2 | 单轮 | 无效提交（README.md and executable run.sh required） | 任一用例失败或提交检查未通过记 0 | 0.0 | 60 分钟 | [`intern-s2-single-1/`](solutions/v6.3/intern-s2-single-1/) |
 | Intern S2 | 迭代 | 无效提交（README.md and executable run.sh required） | 任一用例失败或提交检查未通过记 0 | 0.0 | 0 次提交，240 分钟 | [`intern-s2-iterative-1/`](solutions/v6.3/intern-s2-iterative-1/) |
 | minimax-m4 | 单轮 | 白化误差 \(E = 0.2440\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 43.8 | 18 分钟 | [`minimax-m4-single-1/`](solutions/v6.3/minimax-m4-single-1/) |
+| minimax-m4 | 迭代 | 白化误差 \(E = 0.2302\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 49.5 | 14 次提交，149 分钟 | [`minimax-m4-iterative-1/`](solutions/v6.3/minimax-m4-iterative-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -222,6 +223,12 @@ public 分数随测试提交：0.0（85 分钟） → 48.6（92 分钟） → 49
 ### minimax-m4（单轮，v6.3）
 
 源码 [`solutions/v6.3/minimax-m4-single-1/source/`](solutions/v6.3/minimax-m4-single-1/source/)（提交 `trajectory-covariance-v2-20261210T122222Z-8b157c`）。
+
+### minimax-m4（迭代，v6.3）
+
+public 分数随测试提交：46.6（37 分钟） → 41.8（53 分钟） → 49.3（82 分钟） → 49.7（92 分钟） → 49.9（96 分钟） → 49.9（102 分钟） → 49.9（106 分钟） → 46.3（111 分钟） → 49.9（118 分钟） → 49.0（129 分钟） → 47.0（132 分钟） → 49.9（138 分钟） → 50.4（141 分钟） → 50.5（144 分钟）
+
+源码 [`solutions/v6.3/minimax-m4-iterative-1/source/`](solutions/v6.3/minimax-m4-iterative-1/source/)（提交 `trajectory-covariance-v2-20261210T152450Z-912fc3`）。
 
 ## Test-time scale（迭代设置）
 
