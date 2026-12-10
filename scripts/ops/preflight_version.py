@@ -135,9 +135,26 @@ def preflight(task: str) -> bool:
         good &= check(f'driver {mod} imports', done.returncode == 0, done.stderr.strip().splitlines()[-1:][0]
                       if done.returncode else '')
 
+    # A baseline that ran and failed leaves the same directory as one that succeeded, so existence
+    # proves nothing: memory-convex-opt-v4 passed this check while `develop` refused to start,
+    # saying it had no baseline. Require a qualified one.
     baseline = ROOT / 'var/stores/store-public-v63/baselines' / task
-    alt = list((ROOT / 'var/stores/store-public-v63').glob(f'**/{task}-*'))
-    good &= check('public v6.3 baseline', baseline.exists() or bool(alt))
+    qualified, why = False, 'no baseline directory'
+    if baseline.is_dir():
+        runs = sorted(baseline.glob('*'), key=lambda q: q.name, reverse=True)
+        why = f'{len(runs)} run(s), none qualified' if runs else 'directory is empty'
+        for run in runs:
+            for meta in list(run.glob('*.json')) + list(run.glob('**/*.json'))[:8]:
+                try:
+                    doc = json.loads(meta.read_text())
+                except Exception:
+                    continue
+                if isinstance(doc, dict) and doc.get('qualified') is True:
+                    qualified, why = True, f'{run.name}'
+                    break
+            if qualified:
+                break
+    good &= check('public v6.3 baseline qualified', qualified, why)
 
     dossier = ROOT / 'tasks' / family / 'frontier'
     good &= check('frontier dossier for the judge', dossier.is_dir() and any(dossier.glob('*.md')))
