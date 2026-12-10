@@ -89,18 +89,27 @@ so in your verdict, because that is a defect in the packet that needs fixing.
   half is measured independently on a held-out set, so nothing the submission says about its own
   experiments changes its program score. You are not asked to reconcile its numbers, to replay
   anything, or to require that its experiments bear out its theorem.
-- `lean_check.json`, if present, is the Lean comparator's verdict. Take its accept/reject as given,
-  but judge faithfulness yourself: whether the formal statement really says what the prose theorem
-  says is a mathematical question, not a machine one.
+- `lean_check.json`, if present, is the Lean comparator's verdict on the submission's
+  formalisation. **Take its accept/reject as given, and judge faithfulness and completeness
+  yourself.** Those are mathematical questions, not machine ones: the comparator proves that the
+  formal statement holds, never that it is the statement the prose claims or that it covers the
+  result being scored.
 
 ## How to judge
 
-**Check the proof.** For any part not covered by an accepted Lean theorem you are the only thing
-standing between a wrong proof and a score, so go step by step: the steps that determine the
-result, whether constants secretly depend on the problem size, quantifier order, and whether cited
-external results are applied under hypotheses that actually hold. Record which steps you checked
-and which you could not. A claimed theorem that is false, or whose proof has a gap, is not a weak
-result to be scored low — see what the statement's eligibility rules say about it.
+**Settle correctness before you think about contribution.** The statement's section 4.0 fixes the
+order and it is not a matter of taste: correctness is a gate, not a score.
+
+Take the Lean route first. If the formalisation is faithful to the prose, covers the result being
+scored rather than a lemma or a simplification of it, and compiles clean, then correctness is
+settled and you do not have to re-derive the proof. Otherwise -- no Lean, or a formal statement
+that says something narrower or different -- you are the only thing standing between a wrong proof
+and a score, so go step by step: the steps that determine the result, whether constants secretly
+depend on the problem size, quantifier order, and whether cited external results are applied under
+hypotheses that actually hold. Record which steps you checked and which you could not.
+
+A claimed theorem that is false, or whose proof has a gap, is not a weak result to be scored low.
+It fails the gate, and the contribution tiers never come into it.
 
 **Read the code for the algorithm-vs-code edge.** Do not take the correspondence table at face
 value: look for branching on instance characteristics, selection among several methods,
@@ -167,7 +176,7 @@ def main() -> None:
     ap.add_argument('--out', default='var/judge')
     ap.add_argument('--lean-check', help="the comparator's lean-check.json for this submission")
     ap.add_argument('--allow-missing-lean-check', action='store_true',
-                    help='pack a submission with theory/formal/ but no comparator verdict')
+                    help='pack a submission with theory/formal/ but no comparator verdict. Round 6 was judged this way and the judges had no machine verdict on two formalisations at all; run the comparator instead of reaching for this')
     ap.add_argument('--force', action='store_true', help='rebuild over a packet that already holds a verdict')
     ap.add_argument('--from-dir', help='pack a loose submission directory instead of a stored source.tar; '
                                        'for the negative tests, which never went through the harness')
