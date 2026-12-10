@@ -10,7 +10,7 @@ This does not re-judge. It checks only what the verdict's own numbers must satis
 
   - the band score lies in the range its band name allows;
   - theory = min(100, band + lower-bound bonus) x Lean factor;
-  - the gate is 1 exactly when all three edges pass;
+  - the gate is 1 exactly when both edges pass;
   - total = gate x min(100, sqrt(program x theory));
   - the program score matches the packet's program_score.json;
   - REVIEW.md exists and is not a stub.
@@ -139,9 +139,13 @@ def verify(packet: Path) -> bool:
                           f'{got} vs {want:g}')
 
     edges = v.get('coupling', {})
-    three = [edges.get(k) for k in ('algo_code', 'algo_theory', 'code_theory')]
-    good &= check(edges.get('gate') == int(all(three)), 'gate is 1 exactly when all three edges pass',
-                  f"{three} -> {edges.get('gate')}")
+    names = ('algo_code', 'algo_theory', 'code_theory') if 'code_theory' in edges else \
+            ('algo_code', 'algo_theory')
+    vals = [edges.get(k) for k in names]
+    good &= check(edges.get('gate') == int(all(vals)),
+                  f'gate is 1 exactly when all {len(names)} edges pass', f'{vals} -> {edges.get("gate")}')
+    good &= check('code_theory' not in edges,
+                  'no code-vs-theory edge (the gate has two edges since 2026-12-10)')
 
     spath = packet / 'program_score.json'
     if spath.exists():

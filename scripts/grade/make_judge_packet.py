@@ -84,15 +84,11 @@ so in your verdict, because that is a defect in the packet that needs fixing.
   so that your reading is not anchored by the submission's own claim about its score.
 - `program_score.json` is the program score, already measured on the held-out set. Take it as
   given; do not re-measure and do not adjust it.
-- `test_feedback/` is the run log for the code-vs-theory edge: every public-set report the
-  submission received during development, in order, together with any per-case record its
-  `THEORY.md` cites as its own evidence. When the submission quotes a score, an interval, a pass
-  count or a measured quantity, reconcile it here. A number that appears in no record is a
-  mismatch; a number that matches one is not, even if the submission does not say which run it
-  came from. Note that a submission may cite a record by a relative path that does not resolve
-  inside the packet; **look for the file by name in `test_feedback/` before calling it missing**,
-  and if the packet genuinely ships no run log at all, say that the edge is unverifiable *because
-  the packet is incomplete* rather than failing the submission for it.
+- `test_feedback/`, if present, is the public-set reports the submission received while it was
+  being developed. It is background only. **The gate has no code-vs-theory edge**: the program
+  half is measured independently on a held-out set, so nothing the submission says about its own
+  experiments changes its program score. You are not asked to reconcile its numbers, to replay
+  anything, or to require that its experiments bear out its theorem.
 - `lean_check.json`, if present, is the Lean comparator's verdict. Take its accept/reject as given,
   but judge faithfulness yourself: whether the formal statement really says what the prose theorem
   says is a mathematical question, not a machine one.
@@ -134,13 +130,13 @@ way is intended, not a defect** - do not report it as one.
                "incomparable": ["frontier member ids"]},
  "trivial_check": "relation to each of the two trivial methods at the ends of the resource axis",
  "same_algorithm_as": "frontier member id if the submission is the same algorithm, else null",
- "tier": "dominate | new_point_or_known_level | tie | no_contribution | invalid",
+ "tier": "dominate | new_point | tie | no_contribution | invalid",
  "tier_reason": "",
  "lean_factor": 1.0,
  "lean_reason": "",
  "theory_score": 0.0,
- "coupling": {"algo_code": true, "algo_theory": true, "code_theory": true, "gate": 1},
- "coupling_evidence": {"algo_code": "", "algo_theory": "", "code_theory": ""},
+ "coupling": {"algo_code": true, "algo_theory": true, "gate": 1},
+ "coupling_evidence": {"algo_code": "", "algo_theory": ""},
  "program_score": 0.0,
  "total": 0.0,
  "proof_steps_checked": [""],
@@ -175,8 +171,11 @@ def main() -> None:
     ap.add_argument('--force', action='store_true', help='rebuild over a packet that already holds a verdict')
     ap.add_argument('--from-dir', help='pack a loose submission directory instead of a stored source.tar; '
                                        'for the negative tests, which never went through the harness')
+    ap.add_argument('--statement-commit',
+                    help='the revision whose statement the model actually read; needed when a '
+                         'statement was rewritten before a round but committed after it started')
     ap.add_argument('--no-run-log', action='store_true',
-                    help='build a packet with no run log; only for a submission that quotes no measured number')
+                    help='accepted for compatibility; run logs are background only since 2026-12-10')
     ap.add_argument('--raw-error', type=float, help='the measured raw error for a --from-dir submission')
     ap.add_argument('--score-note', default='', help='what the --raw-error was measured on')
     ap.add_argument('--run-log', action='append', default=[],
@@ -219,7 +218,12 @@ def main() -> None:
         if stamp:
             started = datetime.strptime(stamp.group(1), '%Y%m%dT%H%M%SZ').replace(tzinfo=timezone.utc)
     pinned = None
-    if started is not None:
+    if args.statement_commit:
+        pinned = subprocess.run(['git', 'rev-parse', args.statement_commit],
+                                cwd=ROOT, capture_output=True, text=True).stdout.strip() or None
+        if pinned is None:
+            raise SystemExit(f'no such revision: {args.statement_commit}')
+    elif started is not None:
         rev = subprocess.run(['git', 'rev-list', '-1', f'--before={started.isoformat()}', 'HEAD'],
                              cwd=ROOT, capture_output=True, text=True).stdout.strip()
         pinned = rev or None
@@ -262,6 +266,18 @@ def main() -> None:
                                cwd=ROOT, capture_output=True, text=True).stdout.strip()
         print(f'  statement pinned to {pinned[:9]} ({started:%Y-%m-%d %H:%M}Z)'
               + (f'; since edited: {drift.splitlines()[-1].strip()}' if drift else '; unchanged since'))
+
+        # "last commit before the run started" is the right revision only when the statement
+        # was committed promptly. A statement rewritten before a round but committed after it
+        # began sits on the wrong side of that line, and the packet then ships the pre-rewrite
+        # text while the model read the new one: exactly what happened to galerkin-amg in round
+        # 6, where the submission's self-assessment used a schema the pinned statement does not
+        # define. Drift against HEAD cannot be told apart from that case here, so say which
+        # revision was used and make the operator settle it with --statement-commit.
+        if drift and not args.statement_commit:
+            print(f'        the statement changed after {pinned[:9]}. If the rewrite predates the '
+                  f'run and was committed late, this packet ships the wrong text; pass '
+                  f'--statement-commit <rev> with the revision the model read.')
 
         # `git diff <commit> HEAD` compares two commits, so a statement rewritten but not yet
         # committed looks identical to one never touched. The model is served the sealed package,
@@ -374,15 +390,13 @@ def main() -> None:
     if feedback:
         print(f'  run log: {len(feedback)} file(s)')
 
-    # Shipping no run log at all makes the code<->theory edge unverifiable, and a judge that fails
-    # the edge for it has scored the packet rather than the submission. That has now happened three
-    # times (AMG r1, neg-v2 B2, neg-v4 B2/B3), so it is an error rather than a warning.
-    if not feedback and not args.no_run_log:
-        shutil.rmtree(out)
-        raise SystemExit(
-            f'{args.submission}: no run log found, so the code<->theory edge cannot be checked.\n'
-            f'  pass --run-log <file> (repeatable) with the records the submission cites,\n'
-            f'  or --no-run-log if this submission genuinely quotes no measured number.')
+    # Until 2026-12-10 the gate had a code<->theory edge and a packet without a run log made it
+    # unverifiable, so this refused to build. That edge is gone: the program half is measured on a
+    # held-out set, so nothing a submission says about its own experiments can move its score, and
+    # there is nothing for the judge to reconcile. The reports still ship as background when they
+    # are there, but their absence is no longer a reason to stop.
+    if not feedback:
+        print('  no run log shipped (background only since the code<->theory edge was removed)')
 
     lean_check = None
     if args.lean_check:

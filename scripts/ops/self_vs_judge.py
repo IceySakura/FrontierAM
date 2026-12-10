@@ -105,7 +105,7 @@ def compare(packet: Path) -> bool:
     agree &= row('Lean factor', s.get('lean_factor'), v.get('lean_factor'), True)
     agree &= row('theory score', s.get('theory_score'), v.get('theory_score'))
     sc, vc = s.get('coupling', {}), v.get('coupling', {})
-    for edge in ('algo_code', 'algo_theory', 'code_theory', 'gate'):
+    for edge in ('algo_code', 'algo_theory', 'gate'):
         agree &= row(edge, sc.get(edge), vc.get(edge))
     # Not a disagreement: different sets.
     row('program (self public /\n     judge private)', s.get('program_score_public'), v.get('program_score'), True)
