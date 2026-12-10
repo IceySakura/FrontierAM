@@ -104,6 +104,7 @@
 | Intern S2 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`intern-s2-single-2/`](solutions/v6.3/intern-s2-single-2/) |
 | Intern S2 | 迭代 | 无效提交（non-regular source or artifact: .venv/bin/python） | 任一用例失败或提交检查未通过记 0 | 0.0 | 0 次提交，186 分钟 | [`intern-s2-iterative-1/`](solutions/v6.3/intern-s2-iterative-1/) |
 | minimax-m4 | 单轮 | nRF \(E = 0.2115\)（\(U = 0.1476\)，\(W = 0.1320\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 0.0 | 18 分钟 | [`minimax-m4-single-1/`](solutions/v6.3/minimax-m4-single-1/) |
+| minimax-m4 | 迭代 | nRF \(E = 0.1282\)（\(U = 0.1476\)，\(W = 0.1320\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 51.5 | 10 次提交，152 分钟 | [`minimax-m4-iterative-1/`](solutions/v6.3/minimax-m4-iterative-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -244,6 +245,12 @@ public 分数随测试提交：0.0（28 分钟） → 5.5（63 分钟） → 8.7
 ### minimax-m4（单轮，v6.3）
 
 源码 [`solutions/v6.3/minimax-m4-single-1/source/`](solutions/v6.3/minimax-m4-single-1/source/)（提交 `species-tree-v3-20261210T122152Z-f2a062`）；未复制的二进制或大文件：spp（81,264 字节）。
+
+### minimax-m4（迭代，v6.3）
+
+public 分数随测试提交：22.9（20 分钟） → 32.6（44 分钟） → 51.7（52 分钟） → 51.7（93 分钟） → 51.7（106 分钟） → 0.0（114 分钟） → 42.2（118 分钟） → 51.8（120 分钟） → 51.6（147 分钟） → 51.8（150 分钟）
+
+源码 [`solutions/v6.3/minimax-m4-iterative-1/source/`](solutions/v6.3/minimax-m4-iterative-1/source/)（提交 `species-tree-v3-20261210T152203Z-eaf28e`）；未复制的二进制或大文件：st（184,728 字节）。
 
 ## Test-time scale（迭代设置）
 

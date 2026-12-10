@@ -1,0 +1,66 @@
+{
+ "model": "minimax-m4",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "species-tree-v3-20261210T152203Z-eaf28e",
+ "raw": "nRF \\(E = 0.1282\\)（\\(U = 0.1476\\)，\\(W = 0.1320\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 51.453,
+ "review": null,
+ "process": {
+  "minutes": 152.2,
+  "public_tests": 10,
+  "public_curve": [
+   {
+    "minute": 19.8,
+    "score": 22.935779816513733,
+    "status": "ok"
+   },
+   {
+    "minute": 44.1,
+    "score": 32.568807339449535,
+    "status": "ok"
+   },
+   {
+    "minute": 51.7,
+    "score": 51.72651933701657,
+    "status": "ok"
+   },
+   {
+    "minute": 93.2,
+    "score": 51.72651933701657,
+    "status": "ok"
+   },
+   {
+    "minute": 105.9,
+    "score": 51.65745856353591,
+    "status": "ok"
+   },
+   {
+    "minute": 114.5,
+    "score": 0.0,
+    "status": "ok"
+   },
+   {
+    "minute": 118.5,
+    "score": 42.20183486238533,
+    "status": "ok"
+   },
+   {
+    "minute": 120.5,
+    "score": 51.79558011049725,
+    "status": "ok"
+   },
+   {
+    "minute": 147.0,
+    "score": 51.58839779005525,
+    "status": "ok"
+   },
+   {
+    "minute": 150.3,
+    "score": 51.79558011049725,
+    "status": "ok"
+   }
+  ]
+ }
+}
