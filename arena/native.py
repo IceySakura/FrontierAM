@@ -83,6 +83,7 @@ HARNESS_IMAGES = {'exponential': 'frontieram-exponential-harness:v6', 'conic': '
                   'galerkin-amg-v4': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'hss-approximation-v6': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'sfm-query-complexity-v5': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'sfm-query-complexity-v6': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'blackbox-cubature-v5': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'weakly-convex-oracle-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'weakly-convex-oracle-v2': 'frontieram-blackbox-cubature-v3-harness:v6',
@@ -1301,7 +1302,8 @@ def prompt(task_name: str, runtime: dict, protocol: str = 'v6', setting: str = '
 # frontier, and a failed case takes the per-case cap with no failure-rate cliff.
 for _tid, _fam, _ver in (('galerkin-amg-v4', 'galerkin-amg', 'v4'),
                          ('hss-approximation-v6', 'hss-approximation', 'v6'),
-                         ('sfm-query-complexity-v5', 'sfm-query-complexity', 'v5')):
+                         ('sfm-query-complexity-v5', 'sfm-query-complexity', 'v5'),
+                         ('sfm-query-complexity-v6', 'sfm-query-complexity', 'v6')):
     _spec = json.loads((ROOT / 'tasks' / _fam / 'versions' / _ver / 'task.json').read_text())['scoring']
     SCORING_DISCLOSURE[_tid] = (
         'You are writing one algorithm paper: propose an algorithm, implement it as the evaluated program, and '

@@ -77,8 +77,8 @@ def error(grad_norm: float, initial: float) -> float:
     the point it started from. Reporting the shrinkage rather than the raw norm is what makes instances with
     different G comparable; the raw norms are in the row for anyone who wants them.
     """
-    if not np.isfinite(grad_norm) or grad_norm <= 0.0:
-        return 0.0
+    if not np.isfinite(grad_norm):
+        return ERROR_CAP
     return float(min(ERROR_CAP, max(0.0, np.log10(max(grad_norm, 1e-15) / max(initial, 1e-15)) + ERROR_CAP)))
 
 
@@ -152,8 +152,10 @@ def run_instance(docker: list[str], cname: str, spec: dict, case_limit: float) -
     row = {'id': spec['id'], 'family': spec['family'], 'regime': spec['regime'], 'd': d, 'T': T,
            'queried': queried, 'wall_s': wall, 'grad_norm_at_origin': initial}
     if failure is None and x_hat is not None:
-        grad_norm = moreau(f, x_hat)['grad_norm']
+        measured = moreau(f, x_hat)
+        grad_norm = measured['grad_norm']
         return {**row, 'ok': True, 'reason': None, 'grad_norm': float(grad_norm),
+                'measurement_floored': bool(measured['floored']),
                 'error': error(grad_norm, initial)}
     return {**row, 'ok': False, 'reason': failure or 'unknown_failure', 'grad_norm': None,
             'error': float(ERROR_CAP)}

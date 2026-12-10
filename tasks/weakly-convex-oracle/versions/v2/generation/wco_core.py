@@ -119,4 +119,35 @@ def moreau(f: WeaklyConvexMax, x: np.ndarray, *, iterations: int = 4000, tol: fl
             best_z, best_val = z.copy(), value
 
     gap = x - best_z
-    return {'envelope': best_val, 'prox_point': best_z, 'grad_norm': 2.0 * rho * float(np.linalg.norm(gap))}
+    grad_norm = 2.0 * rho * float(np.linalg.norm(gap))
+    # best_z starts at x, so a prox solve that cannot resolve the displacement returns x itself and
+    # reports exactly zero -- the best possible score, from a measurement that produced no digits.
+    # Near a stationary point the Moreau gradient tends to the minimum-norm Clarke subgradient, so
+    # that is what the floor is replaced with: small where x really is nearly stationary, large
+    # where the solve genuinely failed, and never a free perfect score.
+    floored = grad_norm <= 0.0
+    if floored:
+        grad_norm = min_norm_subgradient(f, x)
+    return {'envelope': best_val, 'prox_point': best_z, 'grad_norm': grad_norm, 'floored': floored}
+
+
+def min_norm_subgradient(f: WeaklyConvexMax, x: np.ndarray, *, tol: float = 1e-7,
+                         iterations: int = 20000) -> float:
+    """Distance from the origin to the Clarke subdifferential of f at x.
+
+    For a max of smooth pieces that set is the convex hull of the gradients of the active pieces,
+    so this is a min-norm-point problem on a simplex with at most m vertices; Frank-Wolfe is enough
+    for the two or three digits the floor needs.
+    """
+    pieces = f.pieces(x)
+    active = f.piece_gradients(x)[pieces >= pieces.max() - tol]
+    if len(active) == 1:
+        return float(np.linalg.norm(active[0]))
+    w = np.full(len(active), 1.0 / len(active))
+    for k in range(1, iterations + 1):
+        y = w @ active
+        j = int(np.argmin(active @ y))
+        step = 2.0 / (k + 2.0)
+        w *= 1.0 - step
+        w[j] += step
+    return float(np.linalg.norm(w @ active))

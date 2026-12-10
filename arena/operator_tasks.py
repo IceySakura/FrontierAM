@@ -1832,7 +1832,7 @@ class SfmQueryComplexityV1(PublicInternetDev, OperatorTask):
         listing = out.parent / f'{out.name}-cases.json'
         listing.write_text(json.dumps(instances) + '\n')
         listing.chmod(0o600)
-        driver = ROOT / 'arena/operator_drivers/sfm_query_complexity.py'
+        driver = ROOT / 'arena/operator_drivers' / getattr(self, 'driver_name', 'sfm_query_complexity.py')
         done = subprocess.run(
             [str(GRADER_PYTHON), '-B', str(driver), str(listing), str(source), str(out),
              '--image', self.lock()['image']['id'], '--cpuset', placement.cpuset,
@@ -1978,6 +1978,40 @@ class SfmQueryComplexityV5(SfmQueryComplexityV4):
                 'failures': sum(not r.get('ok') for r in checked_rows)}
 
 
+class SfmQueryComplexityV6(SfmQueryComplexityV5):
+    """Same instances and theory as v5; exactness is required and query count is measured."""
+    VERSION = ROOT / 'tasks/sfm-query-complexity/versions/v6'
+    driver_name = 'sfm_query_complexity_v6.py'
+
+    def score(self, runtime, metrics, baseline):
+        from .operator_drivers.sfm_query_complexity_v6 import ERROR_CAP, aggregate, score_100 as sfm_score
+
+        part = metrics['parts'].get('candidate') or {}
+        status = part.get('status')
+        if status in ('infrastructure_failure', None):
+            return {'status': 'unmeasured', 'score': None, 'reason': part.get('reason')}
+        if status != 'ok':
+            return {'status': 'submission_failure', 'score': 0.0, 'reason': part.get('reason')}
+        if baseline is None:
+            return {'status': 'ok', 'raw_error': part.get('raw_error'), 'score': None}
+        anchors = baseline['metrics']['parts']
+        ids = {row['id'] for row in part['rows']}
+        ref_wall = {r['id']: float(r['wall_s']) for r in anchors['strong']['rows']}
+        rows = []
+        for r in part['rows']:
+            limit = max(5.0, 1.5 * ref_wall.get(r['id'], 0.0))
+            if r['ok'] and float(r['wall_s']) > limit:
+                r = {**r, 'ok': False, 'error': ERROR_CAP, 'queries_used': r['t_max'],
+                     'reason': f'wall {r["wall_s"]}s > limit {limit:.2f}s'}
+            rows.append(r)
+        u, w = (aggregate([r for r in anchors[k]['rows'] if r['id'] in ids])['raw_error']
+                for k in ('weak', 'strong'))
+        agg = aggregate(rows)
+        e = agg['raw_error']
+        return {'status': 'ok', 'raw_error': e, 'score': sfm_score(e, u, w), 'families': agg['families'],
+                'anchors': {'weak': u, 'strong': w}, 'failures': sum(not r['ok'] for r in rows)}
+
+
 CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2, 'galaxy-gravity-v3': GalaxyGravityV3,
            'galaxy-gravity-v4': GalaxyGravityV4,
            'polarization-demosaicking': PolarizationDemosaicking, 'polarization-demosaicking-v2': PolarizationDemosaicking,
@@ -2015,6 +2049,7 @@ CLASSES = {'galaxy-gravity': GalaxyGravity, 'galaxy-gravity-v2': GalaxyGravityV2
            'sfm-query-complexity-v3': SfmQueryComplexityV3,
            'sfm-query-complexity-v4': SfmQueryComplexityV4,
            'sfm-query-complexity-v5': SfmQueryComplexityV5,
+           'sfm-query-complexity-v6': SfmQueryComplexityV6,
            'continuum-estimation': ContinuumEstimation, 'fluorescence-deconvolution': FluorescenceDeconvolution}
 
 
