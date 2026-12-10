@@ -102,6 +102,7 @@ HARNESS = {
     'gemini-4-argon': 'antigravity',
     'hy4': 'claude',
     'minimax-m3.1-flash': 'claude',  # AI Hub offers it as a Messages passthrough (2026-11-25)
+    'minimax-m4': 'claude',  # AI Hub offers the MiniMax anthropic Messages passthrough (provider in the bearer; 2026-12-10)
     'qwen3.8-max': 'claude',
     'qwen3.8-max-0902': 'claude',
     'qwen4-max': 'codex',  # AI Hub offers only the Responses passthrough (2026-11-25)
@@ -121,7 +122,7 @@ DEFAULT_CREDENTIAL = ('AIHUB_API_KEY', Path(os.environ.get('FRONTIERAM_AIHUB_KEY
 # until its whole answer exists; streamed answers keep sending thinking or keepalive events, so these models' upstream
 # requests stay streaming.
 UPSTREAM_STREAM = {'claude-opus-5-5', 'gpt-6-astra', 'gpt-6.1-sol', 'gpt-6.2-sol', 'hy4', 'intern-s2', 'minimax-m3.1-flash',
-                   'qwen3.8-max', 'qwen3.8-max-0902', 'qwen4-max', 'glm-5.4', 'glm-5.3', 'deepseek-flash'}
+                   'minimax-m4', 'qwen3.8-max', 'qwen3.8-max-0902', 'qwen4-max', 'glm-5.4', 'glm-5.3', 'deepseek-flash'}
 # ATR configuration where it is not the model name, and the environment it needs: GPT-series models run on the user's
 # ChatGPT Pro account through the Codex backend instead of AI Hub billing (user decisions 2026-11-21 for gpt-6-astra,
 # 2026-12-01 for every GPT model; ATR models.yaml *-account: same upstream model, reasoning up to max, 872k-token

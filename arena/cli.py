@@ -40,6 +40,7 @@ MODELS = [
     'deepseek-flash',
     'hy4-preview',
     'minimax-m3.1-flash',
+    'minimax-m4',
     'step-5-preview',
     'gpt-6.1-sol',
     'gpt-6.2-sol',
