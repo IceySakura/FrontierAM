@@ -118,8 +118,12 @@ def spec(family: str, d: int, regime: str, index: int, seed: int) -> dict:
     rng = np.random.default_rng(seed)
     f = build(family, d, rng)
     origin = np.zeros(d)
+    # m counts the floor: f is the max of m smooth pieces, which is what the class and the target
+    # quantity are stated in terms of. rho is the weak convexity constant (only the concave pieces
+    # contribute); L is the smoothness of the individual pieces, and the floor is the smoothest one.
     out = {'id': f'{family}/{d}/{regime}/{index}', 'family': family, 'regime': regime,
-           'd': d, 'T': REGIMES[regime], 'seed': seed, 'rho': f.rho, 'gamma': f.gamma,
+           'd': d, 'T': REGIMES[regime], 'seed': seed, 'rho': float(max(0.0, f.s.max())),
+           'gamma': f.gamma, 'm': int(len(f.b)), 'L_component': float(np.abs(f.s).max()),
            'G': f.lipschitz_bound(), 'Delta': f.initial_gap(),
            'grad_norm_at_origin': moreau(f, origin)['grad_norm'],
            'a': f.a[1:].tolist(), 'b': f.b[1:].tolist(), 'v': f.v[1:].tolist(), 's': f.s[1:].tolist()}
