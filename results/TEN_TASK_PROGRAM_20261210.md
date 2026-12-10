@@ -13,7 +13,7 @@
 | 2 | hss-approximation | v6 | 已上二元标准 | round 7 运行中 |
 | 3 | sfm-query-complexity | v5 | 已上二元标准 | round 7 运行中 |
 | 4 | memory-convex-opt | v4 | 已上二元标准 | 首轮运行中 |
-| 5 | blackbox-cubature | **v5** | **已上二元标准**，preflight 17/18（只差基线） | 待基线测完后开跑 |
+| 5 | blackbox-cubature | **v5** | **已上二元标准**，preflight **19/19 PASS、0 FAIL**，公开基线合格（$G_0=-1.1856$，与 v4 的 $-1.2344$ 一致） | 首轮在 dev-24 跑（`dev-blackbox-cubature-v5-20261210T035546Z-5cd477`） |
 
 ### 第 5 道的建设结果（2026-12-10，提交 `ccc7328b`）
 
@@ -134,3 +134,35 @@ MCO v4 的整份程序半边只有 100K 数据、28K 生成器、316 行驱动�
 按配方 §3 给稳定 ID、按 §0 做四条自检。
 
 挖题时按配方 §0 逐条自检，不满足四条的直接换题。
+
+### 第 6 道的进度（2026-12-10，提交 `4f19f149`）
+
+`tasks/weakly-convex-oracle/versions/v1/`，来源 `arXiv:2608.03246v1`
+（*Optimal Deterministic Oracle Complexity for Weakly Convex Optimization*）。
+
+**目标量就用论文自己的** $\mathcal T_\epsilon$：在类
+$\mathcal F(G,\rho,\Delta)$（$\rho$-弱凸、$G$-Lipschitz、$f(0)-\inf f\le\Delta$）上，
+找到 $\epsilon$-驻点所需的 oracle 调用数；$\epsilon$-驻点按 Moreau 包络定义
+$\|\nabla f_{1/(2\rho)}(x)\|\le\epsilon$，oracle 一次返回 $(f(x),\partial f(x))$。
+**资源是调用数，精度要求是成功判据（前提）**——与二元标准的目标量形状完全对上。
+论文给的下界是 $\mathcal T_\epsilon\ge c_1G^2\min\{\rho\Delta,G^2\}/\epsilon^4$（确定性自适应算法）。
+
+**已完成并验证**：实例类与计分量。`generation/wco_core.py` + `generation/check_core.py`，
+四条检查全 PASS（见提交信息）：
+
+1. 实例确实 $\rho$-弱凸（随机线段中点检验，无违反）；
+2. 实例确实 $G$-Lipschitz（实测 1.43–1.56 $\le$ 声明的 1.53–1.72）；
+3. **计分量算得准**：$\|\nabla f_{1/(2\rho)}(x)\|=2\rho\|x-\mathrm{prox}(x)\|$
+   与独立的 SLSQP 外点求解器吻合到 $10^{-10}$，每次 0.2–0.35 秒。
+   这一步能成立是因为 $f$ 是 $\rho$-弱凸的，近端子问题 $\min_z f(z)+\rho\|x-z\|^2$
+   就是 $\rho$-强凸的，有唯一解——**测量本身是良定的，不是在打分噪声**；
+4. **题目可解**：Moreau 梯度在 2000 步次梯度下从 $\sim0.5$ 降到 $\sim0.006$。
+
+> 第 4 条检查立刻抓到了第一版函数类的错误：没有凸的强制底时，
+> 凹的 pseudo-Huber 项在远处压过仿射项，$f$ 下无界，**类的第三条根本不成立**，
+> 于是次梯度法正确地往 $-\infty$ 跑，Moreau 梯度钉在 $G$ 附近不动。
+> 加上底 $\gamma>\max_i(\|a_i\|+s_i)$ 后 $f\ge0$，$\Delta:=f(0)$ 是合法的初始间隙。
+
+**下一步**：难实例族（照论文的下界构造，类比 MCO 的 `memory_barrier` 族）、
+数调用次数的驱动、弱/强两个参照（次梯度 / Davis–Drusvyatskiy 近端引导次梯度）、
+前沿档案与二元题面、四处接入、封版、基线、开跑。
