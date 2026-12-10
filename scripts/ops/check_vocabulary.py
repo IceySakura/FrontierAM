@@ -54,6 +54,8 @@ RETIRED = [
     (r'偏离账|(?<!预算)账本', 'the ledger was renamed to the direction table'),
     (r'1\+A\+B\+C|raw_total', 'raw = 1+A+B+C is gone; the tier table scores directly'),
     (r'禁止改动|禁止清单', 'the forbidden list was removed'),
+    (r'资源进目标|精度进前提|资源对精度|纯单目标', 'the objective is whatever the field judges '
+     'algorithms by (section 3.1); there is no rule assigning one of two quantities to it'),
     (r'三条边|code_theory|代码 ↔ 理论', 'the gate has two edges since 2026-12-10'),
     (r'new_point_or_known_level|known_level_or_new_point|dominated_by_trivial', 'retired tier enum values'),
     (r'theory_band', 'the frontier standard\'s band field'),
