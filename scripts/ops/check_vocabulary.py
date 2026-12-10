@@ -31,7 +31,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 # The live version of each dual task, read from meta.json rather than hard-coded.
-DUAL_FAMILIES = ('galerkin-amg', 'hss-approximation', 'sfm-query-complexity')
+# Every family whose current version carries a two-axis theory half. Adding a task here is
+# what puts it under the consistency check; a task left out drifts silently.
+DUAL_FAMILIES = ('galerkin-amg', 'hss-approximation', 'sfm-query-complexity',
+                 'memory-convex-opt')
 
 SPEC = ROOT / 'results/DUAL_TASK_THEORY_STANDARD_20261209.md'
 TOOLS = [ROOT / 'scripts/grade/make_judge_packet.py',
@@ -108,6 +111,17 @@ def main() -> int:
         required.append((task / 'THEORY_PROBLEM.md', REQUIRED_IN_STATEMENT))
         required.append((task / 'DUAL.md', REQUIRED_IN_DUAL))
 
+    # meta.json names the files the public statement is built from. memory-convex-opt's still
+    # pointed at v2 after v3 went live, so the page everyone read was two versions stale while
+    # every other check passed. Cheap to verify, invisible otherwise.
+    stale_paths = []
+    for fam, ver in live_versions():
+        meta = json.loads((ROOT / 'tasks' / fam / 'meta.json').read_text())
+        for q in meta.get('statement', {}).get('paths', []):
+            if f'/versions/{ver}/' not in q:
+                stale_paths.append(f'tasks/{fam}/meta.json: statement builds from {q}, '
+                                   f'but the current version is {ver}')
+
     hits = [h for f in files for h in scan(f)]
     missing = []
     for path, musts in required:
@@ -118,14 +132,17 @@ def main() -> int:
                     for phrase, why in musts if phrase not in text]
 
     print(f'scanned {len(files)} rule-bearing files')
+    for sp in stale_paths:
+        print(f'  STALE     {sp}')
     for h in hits:
         print(f'  RETIRED   {h}')
     for m in missing:
         print(f'  MISSING   {m}')
-    if not hits and not missing:
+    if not hits and not missing and not stale_paths:
         print('  PASS  every file states the current rules and none states a retired one')
         return 0
-    print(f'\n{len(hits)} retired phrase(s), {len(missing)} missing statement(s). '
+    print(f'\n{len(hits)} retired phrase(s), {len(missing)} missing statement(s), '
+          f'{len(stale_paths)} stale statement path(s). '
           f'A rule is stated in several files; change it in all of them.')
     return 1
 

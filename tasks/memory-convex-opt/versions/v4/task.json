@@ -1,0 +1,59 @@
+{
+ "name": "memory-convex-opt-v4",
+ "title": "严格内存受限的一阶凸优化（实验 + 理论，v4：二元设计）",
+ "status": "candidate",
+ "status_reason": "Two-axis theory half (DUAL_TASK_THEORY_STANDARD_20261209.md), built 2026-12-10 on v3 program half and instances.",
+ "case_limit_s": 30,
+ "images": {
+  "task": {
+   "tag": "frontieram-blackbox-cubature:amd64-v3",
+   "replaces": []
+  }
+ },
+ "references": {
+  "weak": "repo:tasks/memory-convex-opt/references/r1/weak",
+  "strong": "repo:tasks/memory-convex-opt/references/r3/strong"
+ },
+ "data": {
+  "samples": "versions/v3/data/samples/instances.json",
+  "public": "versions/v3/data/public/instances.json",
+  "private": "versions/v3/data/private/instances.json",
+  "generator": "versions/v3/generation/generate.py"
+ },
+ "lean": {
+  "toolchain": "leanprover/lean4:v4.35.0 (/data/workspace/frontieram-theory-pilot/.elan, mounted at /opt/lean)",
+  "packages": "mathlib v4.35.0 and cslib v4.35.0 with their dependencies, prebuilt (/data/workspace/frontieram-theory-pilot/lean/.lake/packages, mounted at /opt/lean-packages)",
+  "check": "scripts/grade/lean-comparator.py: lake comparator, Theory.Statements (challenge) against Theory.Proofs (solution), axioms propext, Quot.sound, Classical.choice"
+ },
+ "scoring": {
+  "raw": "E: equal-weight mean over 6 endorsed-source families of equal-weight mean over 2 memory regimes (tight linear 64d bytes, subquadratic 8*round(2.8*d^1.35) bytes) of per-instance log10 suboptimality log10(min(max(F(x_hat)/F(0), 1e-10), 1.0)/1e-10) in [0, 10.0]; a failed case (timeout beyond max(5 s, 1.5 x reference time), crash, state over M_bytes, non-finite or outside-ball x) scores 10.0, and more than a quarter of the cases failing scores 0",
+  "mapping": "E >= U -> 0; W <= E < U -> 50*(U - E)/(U - W); E < W -> 100 - 50*E/W; U = weak projected subgradient reference, W = the reference paper's own algorithm (Lemarechal-Nemirovskii-Nesterov 1995 bundle-level), tuned in parameters and engineering only, selected by a pre-registered public-only sweep over that paper's 22-configuration grid (references/r3/SELECTION.md), 0 = 1e-10 relative suboptimality on every instance",
+  "theory": "THEORY_PROBLEM.md: target quantity is the first-order query count T to reach eps at the given memory budget; scored by dominance on the (premises, objective) plane against the section 3 frontier table; five tiers with an explicit precedence order; theory = tier x Lean factor. Spec: results/DUAL_TASK_THEORY_STANDARD_20261209.md",
+  "total": "G * min(100, sqrt(program * theory)). G is 1 only when both coupling edges pass: algorithm<->code and algorithm<->theory. There is no code<->theory edge.",
+  "anchors_private": {
+   "U": 8.3825,
+   "W": 2.73
+  },
+  "anchors_public": {
+   "U": 8.4499,
+   "W": 2.7428
+  },
+  "anchors_provenance": "measured on this host 2026-12-07 by the pre-registered public-only sweep over the reference paper's own 22-configuration grid; raw per-configuration numbers in tasks/memory-convex-opt/references/r3/sweep_results_public.json, selection rule in references/r3/SELECTION.md. U = weak projected subgradient, W = Lemarechal-Nemirovskii-Nesterov 1995 bundle-level."
+ },
+ "submission_note": "Put solver.py (defining init_state and step), README.md, and optional build.sh in /workspace/submission; put theory in /workspace/submission/theory/THEORY.md, the step-by-step correspondence in /workspace/submission/theory/COUPLING.md (missing -> total 0), the self-assessment in /workspace/submission/theory/SELF_ASSESSMENT.json, and the optional Lean project in /workspace/submission/theory/formal/ (start from /workspace/examples/lean_project/; check with python3 /workspace/tools/lean_check.py). Program evaluation enforces exact persistent memory M_bytes via per-step os.fork() inside a read-only offline container.",
+ "instruction": "Read /workspace/task/DUAL.md first, then /workspace/task/problem.md and /workspace/task/THEORY_PROBLEM.md in full, and inspect /workspace/samples, /workspace/tools and /workspace/examples. You are writing one algorithm paper: propose an algorithm, implement it as the evaluated program, and prove a guarantee for that same algorithm. Everything is delivered in /workspace/submission.",
+ "feedback": {
+  "task": "memory-convex-opt-v3",
+  "category": "family",
+  "accuracy": "log10 relative suboptimality over 1e-10 floor",
+  "lower_is_better": true,
+  "timed": false,
+  "note": "Failed instances (timeout, crash, state > M_bytes, non-finite/outside-ball x) receive capped error 10.0 (over a quarter failed -> score 0). A category row compares one convex family against the reference with the same mapping. The theory part and the coupling gate get no test feedback: assess them yourself against the published rules and record the result in theory/SELF_ASSESSMENT.json.",
+  "ci": true
+ },
+ "sample_cap_mult": 40,
+ "network": {
+  "development": "public internet through arena/netproxy.py (refused: GitHub and mirrors, package indexes, hosted language models, internal networks), requests logged to netproxy.jsonl in the run",
+  "grading": "none"
+ }
+}

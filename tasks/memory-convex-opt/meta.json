@@ -1,7 +1,7 @@
 {
  "id": "memory-convex-opt",
  "order": 13,
- "board": false,
+ "board": true,
  "board_note": "2026-12-07 下架。按 results/DUAL_TASK_FRONTIER_STANDARD_20261207.md 第 2 节，本题违反两条选题准则：(2) 前沿之上没有四小时够得着的空间——线性内存档上最坏情况理论已经紧了（Nemirovski–Yudin 的 Ω(ε⁻²) 被投影次梯度以 O(d log(1/ε)) 比特达到，常数也基本紧），任何合规提交的理论分都 floor 在 20，理论侧不产生区分度；(3) 两个资源旋钮（查询 T 与内存 m）撑开二维区域，前沿从 O(d) 内存铺到 O(d²) 内存，不同成员待在不同资源区间，界函数必然交叉。已有成绩保留存档，不再出新版本。",
  "kind": "dual",
  "name": "memory-convex-opt",
@@ -11,9 +11,9 @@
  "statement": {
   "kind": "files",
   "paths": [
-   "tasks/memory-convex-opt/versions/v2/workspace/task/DUAL.md",
-   "tasks/memory-convex-opt/versions/v2/workspace/task/problem.md",
-   "tasks/memory-convex-opt/versions/v2/workspace/task/THEORY_PROBLEM.md"
+   "tasks/memory-convex-opt/versions/v4/workspace/task/DUAL.md",
+   "tasks/memory-convex-opt/versions/v4/workspace/task/problem.md",
+   "tasks/memory-convex-opt/versions/v4/workspace/task/THEORY_PROBLEM.md"
   ]
  },
  "background_md": "一阶凸优化在内存受限时的查询复杂度是近年的活跃方向：割平面法用 \\(O(d\\log d)\\) 次查询就能达到高精度，但需要 \\(\\Theta(d^2)\\) 量级的内存；梯度法只需 \\(O(d)\\) 内存，查询数却随精度多项式增长。Woodworth–Srebro（COLT 2019）提出内存–查询权衡问题，Marsden 等、Blanchard–Zhang–Jaillet（NeurIPS 2023）与 Menart–Nikolov–Shamir（arXiv:2607.24827，2026）逐步给出下界；能否以近线性内存 \\(O(d(\\log d)^2)\\) 比特、多项式次查询达到 \\(\\exp(-(\\log d)^2)\\) 精度仍是开放问题 `OP-01326`。\n\n实验部分在 6 个旋转后的凸 1-Lipschitz 函数族（`hinge_l1_erm`、`ill_cond_quad_l1`、`max_affine_chain`、`max_quadratics`、`memory_trap`、`spectral_pencil`，均满足 \\(F(x^*)=0\\)）与两档字节内存（紧档 \\(64d\\) 字节、次二次档 \\(8\\lceil2.8d^{1.35}\\rfloor\\) 字节）上评测，每步在全新 fork 的子进程中执行，跨步只能传递长度不超过上限的 `bytes` 状态。",
@@ -74,7 +74,7 @@
   }
  ],
  "notes_md": "- 目前只有 GPT-6.2 Sol 一次试跑（2026-12-02，迭代 4 小时）。设计与原型余量验证见 [`analysis/DESIGN.md`](analysis/DESIGN.md)，理论试评卷见 [`analysis/THEORY_DRYRUN.md`](analysis/THEORY_DRYRUN.md)。",
- "current_version": "v2",
+ "current_version": "v4",
  "versions": [
   {
    "dir": "v1",
