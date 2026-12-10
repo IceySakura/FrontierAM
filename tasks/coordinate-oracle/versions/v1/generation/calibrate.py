@@ -38,17 +38,41 @@ def coordinate_curvature(f: CoshRidgeSum) -> np.ndarray:
     return np.maximum(np.diag(f.hessian(np.zeros(f.dimension))), 1e-12)
 
 
-def _step(f: CoshRidgeSum, x: np.ndarray, sp: dict) -> float:
+class Budget:
+    """The step rule, using only what the oracle actually hands over.
+
+    The first version read f(x) and f* at every step to form the gap. A submission has neither: the
+    coordinate oracle returns one partial derivative and nothing else, and f* is what the task is
+    measuring. Anchors measured that way would be measured with illegal information.
+
+    What is legal is the paper's own schedule: start from the declared bound Delta_0 on the initial gap
+    and halve it on a geometric restart, so the step 1 / (H_0 + H_1 Delta_k) uses declared constants only.
+    """
+
+    def __init__(self, sp: dict):
+        self.h0, self.h1 = sp['H0'], sp['H1']
+        self.delta = sp['gap_at_origin']          # declared to the solver in init as Delta_0
+        self.per_phase = max(1, sp['T'] // 12)    # 12 geometric phases over the budget
+        self.used = 0
+
+    def step(self) -> float:
+        self.used += 1
+        if self.used % self.per_phase == 0:
+            self.delta *= 0.5
+        return 1.0 / (self.h0 + self.h1 * self.delta)
+
+
+def _step(f: CoshRidgeSum, x: np.ndarray, sp: dict) -> float:   # kept for the probe scripts
     gap = max(0.0, f.value(x) - sp['f_star'])
     return 1.0 / (sp['H0'] + sp['H1'] * gap)
 
 
 def uniform_cd(f, sp, rng):
     d, T = sp['d'], sp['T']
-    x = np.zeros(d)
+    budget, x = Budget(sp), np.zeros(d)
     for t in range(T):
         i = int(rng.integers(d))
-        x[i] -= _step(f, x, sp) * f.partial(x, i)
+        x[i] -= budget.step() * f.partial(x, i)
     return x
 
 
@@ -56,10 +80,10 @@ def lipschitz_cd(f, sp, rng):
     d, T = sp['d'], sp['T']
     p = coordinate_curvature(f)
     p = p / p.sum()
-    x = np.zeros(d)
+    budget, x = Budget(sp), np.zeros(d)
     for t in range(T):
         i = int(rng.choice(d, p=p))
-        x[i] -= _step(f, x, sp) * f.partial(x, i)
+        x[i] -= budget.step() * f.partial(x, i)
     return x
 
 
@@ -77,11 +101,12 @@ def _accelerated(f, sp, rng, probs):
     """
     d, T = sp['d'], sp['T']
     p = probs if probs is not None else np.full(d, 1.0 / d)
+    budget = Budget(sp)
     x = np.zeros(d)
     v = np.zeros(d)
     for t in range(T):
         i = int(rng.choice(d, p=p))
-        step = _step(f, x, sp)
+        step = budget.step()
         theta = 2.0 / (t + 2.0)
         y = (1.0 - theta) * x + theta * v
         g = f.partial(y, i)
