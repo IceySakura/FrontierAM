@@ -1,0 +1,197 @@
+{
+ "note": "Sample instances: their functions are served by /run/cubature-samples/oracle.sock (tools/oracle_client.py); reference_value is the exact integral; e_reference and e_mc are the clipped log10 relative errors of the strong reference and of plain Monte Carlo (the 50- and 0-point methods) on each sample.",
+ "instances": [
+  {
+   "id": "samples-d2-00",
+   "dimension": 2,
+   "seed": 1192646903,
+   "reference_value": 1.8362432323823525,
+   "e_reference": -5.914654569592425,
+   "e_mc": -4.998164387046988
+  },
+  {
+   "id": "samples-d2-01",
+   "dimension": 2,
+   "seed": 1410646121,
+   "reference_value": 1.884368324386228,
+   "e_reference": -4.7759084976077535,
+   "e_mc": -2.10499452908057
+  },
+  {
+   "id": "samples-d2-02",
+   "dimension": 2,
+   "seed": 1655034342,
+   "reference_value": 1.9314856337980988,
+   "e_reference": -15.0,
+   "e_mc": -2.8805957706171452
+  },
+  {
+   "id": "samples-d2-03",
+   "dimension": 2,
+   "seed": 1411625722,
+   "reference_value": 0.6564332922051448,
+   "e_reference": -2.99671252814529,
+   "e_mc": -1.7809628243635096
+  },
+  {
+   "id": "samples-d2-04",
+   "dimension": 2,
+   "seed": 1926538711,
+   "reference_value": 1.6931513903933664,
+   "e_reference": -4.586144850241103,
+   "e_mc": -2.5395836642212752
+  },
+  {
+   "id": "samples-d2-05",
+   "dimension": 2,
+   "seed": 1844646473,
+   "reference_value": 1.5880778961388233,
+   "e_reference": -4.930736130877412,
+   "e_mc": -2.6874898693091733
+  },
+  {
+   "id": "samples-d3-00",
+   "dimension": 3,
+   "seed": 1350787404,
+   "reference_value": 0.6572828476593325,
+   "e_reference": -3.340597617702259,
+   "e_mc": -2.34877165798036
+  },
+  {
+   "id": "samples-d3-01",
+   "dimension": 3,
+   "seed": 537221019,
+   "reference_value": 1.1413015554254922,
+   "e_reference": -2.4450739660831213,
+   "e_mc": -1.884635044297941
+  },
+  {
+   "id": "samples-d3-02",
+   "dimension": 3,
+   "seed": 2135253975,
+   "reference_value": -0.7175566047808656,
+   "e_reference": -2.7239383087891094,
+   "e_mc": -1.8011573066876607
+  },
+  {
+   "id": "samples-d3-03",
+   "dimension": 3,
+   "seed": 1448467004,
+   "reference_value": -1.8340490911695215,
+   "e_reference": -5.649289446359032,
+   "e_mc": -2.9961587889275982
+  },
+  {
+   "id": "samples-d3-04",
+   "dimension": 3,
+   "seed": 1266290816,
+   "reference_value": 1.435751466579784,
+   "e_reference": -5.001979659352181,
+   "e_mc": -2.053266929967183
+  },
+  {
+   "id": "samples-d3-05",
+   "dimension": 3,
+   "seed": 1462619278,
+   "reference_value": 1.620512990448008,
+   "e_reference": -5.47833331394148,
+   "e_mc": -3.3721527263184985
+  },
+  {
+   "id": "samples-d5-00",
+   "dimension": 5,
+   "seed": 1913393035,
+   "reference_value": 1.7305428292518568,
+   "e_reference": -3.8442439798370938,
+   "e_mc": -1.6638268424203393
+  },
+  {
+   "id": "samples-d5-01",
+   "dimension": 5,
+   "seed": 1484254918,
+   "reference_value": 0.6491693854598503,
+   "e_reference": -2.6503648645860918,
+   "e_mc": -2.160296558839756
+  },
+  {
+   "id": "samples-d5-02",
+   "dimension": 5,
+   "seed": 1409432093,
+   "reference_value": 0.6178468517868818,
+   "e_reference": -4.523695412123909,
+   "e_mc": -2.0611332671416625
+  },
+  {
+   "id": "samples-d5-03",
+   "dimension": 5,
+   "seed": 1746110106,
+   "reference_value": 0.7070501275928116,
+   "e_reference": -4.8499045129971305,
+   "e_mc": -4.551911907935262
+  },
+  {
+   "id": "samples-d5-04",
+   "dimension": 5,
+   "seed": 1933199065,
+   "reference_value": 0.6209304074819921,
+   "e_reference": -4.3791460564396445,
+   "e_mc": -2.5839174118486063
+  },
+  {
+   "id": "samples-d5-05",
+   "dimension": 5,
+   "seed": 1178847087,
+   "reference_value": 1.727813131354028,
+   "e_reference": -3.9574232361107593,
+   "e_mc": -2.791004235774407
+  },
+  {
+   "id": "samples-d8-00",
+   "dimension": 8,
+   "seed": 1708232617,
+   "reference_value": 1.0845725616176078,
+   "e_reference": -3.7279670782689833,
+   "e_mc": -2.807339761838376
+  },
+  {
+   "id": "samples-d8-01",
+   "dimension": 8,
+   "seed": 1698795818,
+   "reference_value": 1.7964173773688064,
+   "e_reference": -3.5219939001788236,
+   "e_mc": -1.5304662633630708
+  },
+  {
+   "id": "samples-d8-02",
+   "dimension": 8,
+   "seed": 1300044468,
+   "reference_value": 1.294841241495635,
+   "e_reference": -4.2204437000481985,
+   "e_mc": -2.6623518894712426
+  },
+  {
+   "id": "samples-d8-03",
+   "dimension": 8,
+   "seed": 2011229938,
+   "reference_value": -0.693510894677525,
+   "e_reference": -7.27710686720524,
+   "e_mc": -2.8735767302351714
+  },
+  {
+   "id": "samples-d8-04",
+   "dimension": 8,
+   "seed": 129676268,
+   "reference_value": 0.5798377018684768,
+   "e_reference": -3.4966447611846987,
+   "e_mc": -3.1077983318555957
+  },
+  {
+   "id": "samples-d8-05",
+   "dimension": 8,
+   "seed": 1450280316,
+   "reference_value": 0.529008181671651,
+   "e_reference": -2.6376701314229067,
+   "e_mc": -2.3080101119747347
+  }
+ ]
+}

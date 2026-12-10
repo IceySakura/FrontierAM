@@ -25,7 +25,8 @@ from pathlib import Path
 
 import numpy as np
 
-DATA = Path(__file__).resolve().parents[2] / 'tasks/blackbox-cubature/versions/v4/data/private'
+VERSIONS = Path(__file__).resolve().parents[2] / 'tasks/blackbox-cubature/versions'
+DATA = VERSIONS / os.environ.get('FRONTIERAM_CUBATURE_VERSION', 'v4') / 'data/private'
 _spec = importlib.util.spec_from_file_location('cubature_v4_oracle', DATA / 'grader/oracle.py')
 oracle = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(oracle)

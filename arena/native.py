@@ -83,6 +83,7 @@ HARNESS_IMAGES = {'exponential': 'frontieram-exponential-harness:v6', 'conic': '
                   'galerkin-amg-v4': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'hss-approximation-v6': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'sfm-query-complexity-v5': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'blackbox-cubature-v5': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'continuum-estimation': 'frontieram-continuum-estimation-harness:v6',
                   'fluorescence-deconvolution': 'frontieram-fluorescence-deconvolution-harness:v6',
                   'pdhcg-qp-v1': 'frontieram-pdhcg-qp-v1-harness:v6'}
@@ -481,6 +482,39 @@ SCORING_DISCLOSURE['blackbox-cubature-v4'] = SCORING_DISCLOSURE['blackbox-cubatu
     'a frozen reference portfolio measured on the same instance', 'a reference method chosen per dimension, measured on '
     'the same instance').replace('averaged per function family and dimension, then over dimensions and over the families '
                                  'with equal weight', 'averaged per dimension, then over the dimensions with equal weight')
+HARNESS_IMAGES['blackbox-cubature-v5'] = HARNESS_IMAGES['blackbox-cubature-v2']
+SCORING_DISCLOSURE['blackbox-cubature-v5'] = (
+    'You are writing one algorithm paper: propose an algorithm, implement it as the evaluated program, and prove a '
+    'guarantee for that same algorithm. The two parts are each scored on the 0 to 100 scale (reference = 50) and the '
+    'final score is a coupling gate G in {0, 1} times the geometric mean of the two. '
+    'Program part (/workspace/task/problem.md): every held-out instance estimates the integral of an unknown function over '
+    'the unit cube within a 2048 function-call budget, in a fresh process within 30 wall-clock seconds; 64 instances '
+    'per dimension for d in {2, 3, 5, 8}. Each instance\'s log10 relative error (clipped to [-15, 0]) is compared with '
+    'a reference method chosen per dimension and measured on the same instance: the gain is clipped to two orders of '
+    'magnitude either way, averaged per dimension, then over the dimensions with equal weight. Matching the reference '
+    'is the midpoint of the scale, being 100 times more accurate than it on every instance is the maximum, and plain '
+    'Monte Carlo sampling scores zero. A failed, timed-out or protocol-violating instance takes the per-case error cap '
+    '(relative error >= 1) and nothing more; it does not void the submission. Time within the limit earns nothing extra. '
+    'Theory part (/workspace/task/THEORY_PROBLEM.md): the theory must give a guarantee for the algorithm you '
+    'actually run. Correctness is settled first and is a gate, not a score: a formalisation that is faithful to the '
+    'prose, covers the result being scored rather than a lemma, and compiles clean settles it with Lean factor 1.0; '
+    'otherwise the referee reads the proof and a correct one carries 0.8; a false theorem or a proof gap scores 0 '
+    'and never reaches the tiers. Contribution is then scored by dominance on the (premises, objective) plane. The '
+    'objective is one scalar: the number of function evaluations n(eps; d) needed to drive the error below eps on the '
+    'declared piecewise-smooth class, compared as a joint order in eps and d. Section 2 fixes '
+    'a finite table of directions the premises may move in, each marked (+) easier or (-) harder; an off-table move '
+    'must be translated into listed ones or the result is out of scope and unscored. Section 3 places the known work '
+    'in that space, including the two trivial methods at the ends of the resource axis: querying zero times already '
+    'bounds the error by a constant, so any bound that is a constant is dominated, and plain Monte Carlo reaches '
+    'eps in O(eps^-2) evaluations with almost no premises and no curse of dimensionality. S dominates M when S is no '
+    'weaker on every dimension and strictly better on at least one, compared across different premise sets. Tiers: '
+    'dominating a member 55 to 100, a new point incomparable to every member 50, the same position as a member but a '
+    'different algorithm 40, dominated by any member or the same algorithm as one 20, not a valid paper 0; when '
+    'several fire, invalid beats dominated beats same-algorithm beats dominating. Theory = tier x Lean factor. '
+    'The coupling gate has two edges, algorithm vs code and algorithm vs theory, both asking whether the whole story '
+    'is about one and the same algorithm. Nothing requires your experiments to bear out your theorem. '
+    'Total = G * min(100, sqrt(program * theory)).'
+)
 SCORING_DISCLOSURE['blackbox-cubature-v3'] = (
     'This task has two parts, and both are evaluated. The program: every held-out instance runs once in a fresh '
     'process within 30 wall-clock seconds and the 16384-point query budget; a single failed, timed-out or '

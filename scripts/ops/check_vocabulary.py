@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # Every family whose current version carries a two-axis theory half. Adding a task here is
 # what puts it under the consistency check; a task left out drifts silently.
 DUAL_FAMILIES = ('galerkin-amg', 'hss-approximation', 'sfm-query-complexity',
-                 'memory-convex-opt')
+                 'memory-convex-opt', 'blackbox-cubature')
 
 SPEC = ROOT / 'results/DUAL_TASK_THEORY_STANDARD_20261209.md'
 TOOLS = [ROOT / 'scripts/grade/make_judge_packet.py',
@@ -105,11 +105,17 @@ def main() -> int:
     files: list[Path] = [SPEC, *TOOLS]
     required: list[tuple[Path, list[tuple[str, str]]]] = []
     for fam, ver in live_versions():
-        task = ROOT / 'tasks' / fam / 'versions' / ver / 'workspace/task'
-        files += [task / 'THEORY_PROBLEM.md', task / 'DUAL.md',
-                  ROOT / 'tasks' / fam / 'versions' / ver / 'statement.md']
-        required.append((task / 'THEORY_PROBLEM.md', REQUIRED_IN_STATEMENT))
-        required.append((task / 'DUAL.md', REQUIRED_IN_DUAL))
+        # Where the two halves live differs by task (workspace/task/ for most, workspace/ for
+        # blackbox-cubature), so take the paths from meta.json instead of assuming a layout.
+        declared = json.loads((ROOT / 'tasks' / fam / 'meta.json').read_text()).get('statement', {}).get('paths', [])
+        by_name = {Path(q).name: ROOT / q for q in declared}
+        theory = by_name.get('THEORY_PROBLEM.md')
+        dual = by_name.get('DUAL.md')
+        files += [p for p in (theory, dual) if p] + [ROOT / 'tasks' / fam / 'versions' / ver / 'statement.md']
+        if theory:
+            required.append((theory, REQUIRED_IN_STATEMENT))
+        if dual:
+            required.append((dual, REQUIRED_IN_DUAL))
 
     # meta.json names the files the public statement is built from. memory-convex-opt's still
     # pointed at v2 after v3 went live, so the page everyone read was two versions stale while

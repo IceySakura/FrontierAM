@@ -413,6 +413,11 @@ from .operator_drivers.blackbox_cubature_v4 import BlackboxCubatureV4  # noqa: E
 if 'blackbox-cubature-v4' in TASKS:
     TASKS['blackbox-cubature-v4'] = BlackboxCubatureV4(TASKS['blackbox-cubature-v4'].spec)
 
+from .operator_drivers.blackbox_cubature_v5 import BlackboxCubatureV5  # noqa: E402
+
+if 'blackbox-cubature-v5' in TASKS:
+    TASKS['blackbox-cubature-v5'] = BlackboxCubatureV5(TASKS['blackbox-cubature-v5'].spec)
+
 
 def placement_record(placement: Placement) -> dict[str, Any]:
     return asdict(placement)

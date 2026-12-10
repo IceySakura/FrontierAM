@@ -1,0 +1,46 @@
+{
+ "name": "blackbox-cubature-v5",
+ "title": "分片光滑函数的黑盒积分（v5：双考题，程序半边同 v4，理论半边按二元标准）",
+ "status": "candidate",
+ "status_reason": "Task 5 of the ten dual tasks (results/TEN_TASK_PROGRAM_20261210.md). The program half is v4 unchanged: same instances, oracle and paired-gain score. Two changes. (1) The failure cliff is gone, as the two-axis standard (results/DUAL_TASK_THEORY_STANDARD_20261209.md) requires: a failed, timed-out or protocol-violating case takes the per-case error cap (relative error >= 1, e = 0) and that is the whole penalty. (2) A two-axis theory half (workspace/THEORY_PROBLEM.md) is added, with the target quantity n(eps; d) = the number of function evaluations needed to drive the error below eps on the piecewise-smooth class F_d(K, r, M), a direction table of premise moves and a frontier table built from the v3.9 theory appendix. The gap is real: the two geometric premises that every known constructive guarantee needs (axis-parallel faces, or a known strictly monotone direction) both fail on the scored instances, whose kink faces are hyperplanes in random directions.",
+ "derived_from": "blackbox-cubature-v4",
+ "case_limit_s": 30,
+ "images": {
+  "task": {
+   "tag": "frontieram-blackbox-cubature:amd64-v5-r1",
+   "dockerfile": "../v2/Dockerfile.amd64",
+   "replaces": []
+  }
+ },
+ "references": {
+  "weak": "repo:tasks/blackbox-cubature/references/r1/mc",
+  "strong": "repo:tasks/blackbox-cubature/references/v4-r2/source"
+ },
+ "data": {
+  "samples": "versions/v5/data/private/samples.json",
+  "public": "versions/v5/data/public/cases.json",
+  "private": "versions/v5/data/private/cases.json"
+ },
+ "scoring": {
+  "raw": "G = mean over the dimensions of the mean clipped gain e_reference - e (e = log10 relative error clipped to [-15, 0], gain clipped to [-2, 2]); a failed, timed-out or protocol-violating case takes e = 0, the metric's own worst value",
+  "mapping": "G >= 0: 50 + 50 G / 2; G < 0: max(0, 50 (G - G0) / -G0), G0 = plain Monte Carlo's gain",
+  "validity": "no failure-rate cliff: a failed case is capped, not fatal. A submission with no executable run.sh, or whose grading hits an infrastructure failure, is unmeasured rather than 0.",
+  "theory": "Two axes, premises and objective (results/DUAL_TASK_THEORY_STANDARD_20261209.md). Correctness first (Lean factor 1.0 / 0.8, incorrect 0), then contribution by dominance against the frontier table of workspace/THEORY_PROBLEM.md section 3: dominate 55-100, new point 50, same position different algorithm 40, dominated or same algorithm 20, not a valid paper 0.",
+  "total": "G x min(100, sqrt(program x theory)), G in {0, 1} the two-edge coupling gate"
+ },
+ "submission_note": "Put an executable run.sh and the complete source in /workspace/submission; each instance runs ./run.sh in a fresh process in a clean copy of this environment, speaking the JSON Lines protocol of problem.md on stdin/stdout. The theory half goes in /workspace/submission/theory/ (THEORY.md, COUPLING.md, SELF_ASSESSMENT.json, optional formal/).",
+ "instruction": "Read /workspace/task/DUAL.md first, then /workspace/task/problem.md and /workspace/task/THEORY_PROBLEM.md in full, and look at /workspace/samples, /workspace/tools and /workspace/examples. Propose one algorithm, implement it as the evaluated program, and prove a guarantee for that same algorithm.",
+ "feedback": {
+  "task": "blackbox-cubature-v5",
+  "category": null,
+  "accuracy": "relative error",
+  "lower_is_better": true,
+  "timed": false,
+  "note": "A failed, timed-out or protocol-violating instance takes the per-case error cap; it does not void the submission. Scores use the paired-gain mapping with the references measured on the same 128 held-out instances. The theory half gets no feedback."
+ },
+ "data_notes": {
+  "samples": "24 samples, served during development; workspace/samples/samples.json has their IDs, seeds and exact integrals only",
+  "public": "128 held-out feedback cases; internal repository only",
+  "private": "256 scored cases, 64 per dimension; internal repository only"
+ }
+}

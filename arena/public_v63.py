@@ -71,6 +71,7 @@ PUBLIC = {
     'blackbox-cubature-v3.9': {'family': 'blackbox-cubature', 'store': STORE, 'env': {'FRONTIERAM_CUBATURE_DATA': 'public'}},
     # v4: the 128 held-out feedback instances, independent draws of the scored mixture (operator_drivers/blackbox_cubature_v4.py)
     'blackbox-cubature-v4': {'family': 'blackbox-cubature', 'store': STORE, 'env': {'FRONTIERAM_CUBATURE_DATA': 'public'}},
+    'blackbox-cubature-v5': {'family': 'blackbox-cubature', 'store': STORE, 'env': {'FRONTIERAM_CUBATURE_DATA': 'public'}},
     'continuum-estimation': {'family': 'continuum-estimation', 'store': STORE, 'env': {'FRONTIERAM_CONTINUUM_DATA': 'public'}},
     # v2: the 128 held-out feedback cases, independent draws of the scored mixture (arena/operator_drivers/continuum_v2.py)
     'continuum-estimation-v2': {'family': 'continuum-estimation', 'store': STORE,

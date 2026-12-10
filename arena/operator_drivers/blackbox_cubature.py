@@ -167,20 +167,23 @@ def run_case(docker: list, name: str, case: dict, oracle, timeout: float) -> dic
 
 
 def grade(submission: Path, cases: list[dict], oracle, *, docker_host: str, image: str, cpuset: str,
-          cgroup_parent: str, scratch: Path, case_limit: float) -> dict:
+          cgroup_parent: str, scratch: Path, case_limit: float, failures_capped: bool = False) -> dict:
     if not os.access(submission / 'run.sh', os.X_OK):
         return {'status': 'submission_failure', 'reason': 'no executable run.sh in the submission', 'rows': []}
     scratch.mkdir(parents=True, exist_ok=True)
     with sandbox(docker_host, image, cpuset, cgroup_parent, submission, scratch) as (docker, name):
         rows = [run_case(docker, name, case, oracle, case_limit) for case in cases]
     failed = [row for row in rows if not row['ok']]
-    return {'status': 'submission_failure' if failed else 'ok', 'cases': len(rows), 'failures': len(failed),
+    return {'status': 'ok' if failures_capped or not failed else 'submission_failure',
+            'cases': len(rows), 'failures': len(failed),
             'reason': f'{len(failed)} of {len(rows)} cases failed; first {failed[0]["id"]}: {failed[0]["error"]}' if failed else None,
             'max_wall_s': max((row['elapsed_sec'] for row in rows), default=None), 'rows': rows}
 
 
 # Score --------------------------------------------------------------------------------------------------------------
 def clipped_error(row: dict) -> float:
+    if not row.get('ok'):  # a failed case is the metric's own worst value: relative error >= 1
+        return 0.0
     return min(0.0, max(FLOOR, row['log10_rel_error']))
 
 
@@ -219,13 +222,16 @@ def main():
     parser.add_argument('--cpuset', required=True)
     parser.add_argument('--cgroup-parent', required=True)
     parser.add_argument('--case-limit', type=float, default=30.0)
+    parser.add_argument('--failures-capped', action='store_true',
+                        help='a failed case takes the per-case error cap instead of voiding the submission (v5)')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     cases = json.loads(args.cases.read_text())
     try:
         summary = grade(args.submission, cases, load_oracle(args.oracle), docker_host=os.environ['DOCKER_HOST'],
                         image=args.image, cpuset=args.cpuset, cgroup_parent=args.cgroup_parent,
-                        scratch=args.out / 'scratch', case_limit=args.case_limit)
+                        scratch=args.out / 'scratch', case_limit=args.case_limit,
+                        failures_capped=args.failures_capped)
     except Exception as exc:
         summary = {'status': 'infrastructure_failure', 'reason': f'{type(exc).__name__}: {exc}', 'rows': []}
     (args.out / 'summary.json').write_text(json.dumps(summary, indent=1) + '\n')

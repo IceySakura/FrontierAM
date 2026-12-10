@@ -595,6 +595,7 @@ class BlackboxCubature(OperatorTask):
     over family x dimension; the 30 s case limit keeps public within 15 minutes on one slot (results/OPEN_ITEMS.md)."""
     grade_memory = 4 * GIB
     grade_timeout = 3 * 3600
+    FAILURES_CAPPED = False  # v5 on: a failed case takes the per-case error cap, it does not void the submission
     SPLITS = {'private': {'B': ('cross_splits/split_B/cases', ('H1', 'H2', 'H3')),
                           'C': ('cross_splits/split_C_20261114/cases', ('H1', 'H2', 'H3'))},
               'public': {'A': ('task/private_hidden/cases', ('H1',))}}
@@ -642,7 +643,8 @@ class BlackboxCubature(OperatorTask):
         done = subprocess.run([str(GRADER_PYTHON), '-B', str(driver), str(self.oracle()),
                                str(listing), str(source), str(out), '--image', self.lock()['image']['id'],
                                '--cpuset', placement.cpuset, '--cgroup-parent', placement.cgroup_parent,
-                               '--case-limit', str(self.spec.get('case_limit_s', 30))],
+                               '--case-limit', str(self.spec.get('case_limit_s', 30)),
+                               *(['--failures-capped'] if self.FAILURES_CAPPED else [])],
                               env={**os.environ, 'DOCKER_HOST': placement.docker_host},
                               capture_output=True, text=True, timeout=self.grade_timeout)
         (out.parent / f'{out.name}-grader.log').write_text(done.stdout + done.stderr)

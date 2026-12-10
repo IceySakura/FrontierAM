@@ -6,7 +6,7 @@
 
 | 目录 | 内容 |
 | --- | --- |
-| `versions/` | 题目的各个版本；当前版本 `v2/`，题面 `versions/v2/statement.md` |
+| `versions/` | 题目的各个版本；当前版本 `v5/`，题面 `versions/v5/statement.md` |
 | `references/` | 参照实现（`r1/` 为现行参照；`candidates/` 为复核中的候选） |
 | `solutions/<协议>/<模型>-<设置>-<序号>/` | 模型冻结提交的源码（`source/`）与成绩（`result.json`、`score.json`） |
 | `analysis/` | 这道题的专题分析与复核记录 |
@@ -25,6 +25,11 @@
 | `v3.4` | `blackbox-cubature-v3.4` | v3.3 加开发阶段联网：宿主侧代理放行公网，拒绝 GitHub 及其镜像、包管理源、在线大模型服务与内网，请求全部记录；厂商侧联网工具关闭；评测仍离线；只做试跑，不上榜（analysis/DUAL_PLAN.md 9.13） |
 | `v3.5` | `blackbox-cubature-v3.5` | v3.4 加题面中的人类 SOTA 目标（Gilbert–Kuo–Sloan 2022、He–Wang 2015、Rademacher–Vempala 2008、Liu–Owen 2023，均按原文核对），要求至少选一个尝试严格改进；其余同 v3.4；只做试跑，不上榜（analysis/DUAL_PLAN.md 9.14） |
 | `v3.6` | `blackbox-cubature-v3.6` | v3.5 加曲面赛道（出题人意见：合成赛道多为二次曲面）：7 个非二次族（随机光滑界面的星形闭合曲面、弯曲图形面、相交图形面、窄光滑脊），按几何形状、正则性、单调性、结构维数、稀有程度搭配，三条赛道等权，另报只含 v3.1 实例的两赛道 G；理论部分按 theory-v2 规则分档；只做试跑，不上榜（analysis/DUAL_PLAN.md 9.18） |
+| `v3.7` | `blackbox-cubature-v3.7` | v3.6 的试跑变体，不上榜 |
+| `v3.8` | `blackbox-cubature-v3.8` | v3.6 的试跑变体，加族档案，不上榜 |
+| `v3.9` | `blackbox-cubature-v3.9` | v3.8 的试跑变体，不上榜；它的 workspace/THEORY_APPENDIX.md 是 v5 理论前沿表的来源 |
+| `v4` | `blackbox-cubature-v4` | 只有程序半边：随机混合函数类（2–7 个分量：spline_ridge / peak / wave_field / separable），d∈{2,3,5,8} 每维 64 例，预算 2048；按维度配对增益计分，强参照为按维度挑的已发表方法组合，朴素蒙特卡洛为 0 分锚点。公开基线 2026-12-03 合格（G0 = −1.2344）。当时失败即整份 0 分 |
+| `v5` | `blackbox-cubature-v5` | 当前版本（2026-12-10）：十道双考题的第 5 道。程序半边同 v4（同实例、同预言机、同映射），只取消失败悬崖——失败例按每例误差上限（相对误差 ≥ 1，e = 0）计入，不再作废整份提交。理论半边按二元标准（前提 + 目标）：目标量 n(ε; d) = 在分片光滑类 F_d(K,r,M) 上把误差压到 ε 所需的函数求值次数，按 (ε, d) 联合阶比较；方向表与前沿表见 workspace/THEORY_PROBLEM.md，前沿档案见 frontier/FRONTIER.md。空隙是真的：已知构造性保证都要的两条几何前提（面平行坐标轴、存在已知严格单调方向）在计分实例上都不成立 |
 
 ## 题目背景
 
@@ -34,10 +39,10 @@
 
 | 内容 | 位置 |
 | --- | --- |
-| 题面 | .runtime-ops/blackbox-cubature-v2/workspace/problem.md（出题人题面加 FrontierAM 改动，见 versions/v2/task.json） |
-| 公开开发材料 | versions/v2/data/public/（不给模型的反馈集，只在内部仓库） |
-| 私有测试集 | versions/v2/data/private/（只在内部仓库） |
-| 评测器 | arena/operator_drivers/blackbox_cubature.py（沙箱交互评测）；预言机 versions/v2/grader/oracle.py |
+| 题面 | versions/v5/workspace/{DUAL,problem,THEORY_PROBLEM}.md |
+| 公开开发材料 | versions/v5/data/public/（不给模型的反馈集，只在内部仓库） |
+| 私有测试集 | versions/v5/data/private/（只在内部仓库） |
+| 评测器 | arena/operator_drivers/blackbox_cubature_v5.py（继承 v4，开 --failures-capped） |
 | 参照实现 | references/r1/mc（0 分）、references/r1/portfolio（50 分） |
 
 ## 数据划分（协议 v6.3）
