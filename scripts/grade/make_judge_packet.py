@@ -139,6 +139,7 @@ way is intended, not a defect** - do not report it as one.
  "objective_value": "the order of the target quantity the submission proves",
  "dominance": {"dominates": ["frontier member ids"],
                "dominated_by": ["frontier member ids"],
+               "same_position": ["frontier member ids at the same position; a different algorithm there is the tie tier"],
                "incomparable": ["frontier member ids"]},
  "trivial_check": "relation to each of the two trivial methods at the ends of the resource axis",
  "same_algorithm_as": "frontier member id if the submission is the same algorithm, else null",

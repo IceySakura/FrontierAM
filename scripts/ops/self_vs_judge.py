@@ -83,7 +83,7 @@ def compare(packet: Path) -> bool:
                      True)          # prose, shown rather than diffed
         agree &= row('objective value', s.get('objective_value'), v.get('objective_value'), True)
         sd, vd = s.get('dominance') or {}, v.get('dominance') or {}
-        for key in ('dominates', 'dominated_by', 'incomparable'):
+        for key in ('dominates', 'dominated_by', 'same_position', 'incomparable'):
             mine, theirs = set(sd.get(key) or []), set(vd.get(key) or [])
             same = mine == theirs
             agree &= row(key, sorted(mine), sorted(theirs), same)
