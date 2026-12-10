@@ -1,0 +1,50 @@
+{
+ "name": "sfm-query-complexity-v6",
+ "title": "黑盒值预言机下的次模函数极小化（实验 + 理论，v6：精确极小化的查询数）",
+ "status": "candidate",
+ "status_reason": "The v5 theory and instances are unchanged. Program grading now measures queries to an exact minimizer instead of gap at a fixed budget.",
+ "case_limit_s": 30,
+ "images": {
+  "task": {
+   "tag": "frontieram-blackbox-cubature:amd64-v3",
+   "replaces": []
+  }
+ },
+ "references": {
+  "weak": "repo:tasks/sfm-query-complexity/references/r6/weak",
+  "strong": "repo:tasks/sfm-query-complexity/references/r6/strong"
+ },
+ "data": {
+  "samples": "versions/v4/data/samples/instances.json",
+  "public": "versions/v4/data/public/instances.json",
+  "private": "versions/v4/data/private/instances.json",
+  "generator": "versions/v4/generation/generate.py"
+ },
+ "lean": {
+  "toolchain": "leanprover/lean4:v4.35.0 (/data/workspace/frontieram-theory-pilot/.elan, mounted at /opt/lean)",
+  "packages": "mathlib v4.35.0 and cslib v4.35.0 with their dependencies, prebuilt (/data/workspace/frontieram-theory-pilot/lean/.lake/packages, mounted at /opt/lean-packages)",
+  "check": "scripts/grade/lean-comparator.py: lake comparator, Theory.Statements (challenge) against Theory.Proofs (solution), axioms propext, Quot.sound, Classical.choice"
+ },
+ "scoring": {
+  "raw": "E is the nested equal-weight mean over six families and two inherited instance strata of e_i = min(queries_used, t_max) / t_max, where t_max = 64*n. The driver accepts one done message and verifies f(S_hat) = f* independently at no query cost (absolute floating-point tolerance 1e-12). A nonexact answer, excess queries, timeout, crash or invalid protocol/output takes e_i = 1; there is no batch failure-rate cutoff.",
+  "mapping": "Program score: E >= U -> 0; W <= E < U -> 50*(U-E)/(U-W); E < W -> 100-50*E/W. U = Weak-RandLocal (r1 with the v6 protocol), W = the locally measured r6 Fujishige-Wolfe reference descended from CJK2.",
+  "theory": "THEORY_PROBLEM.md sections 3-4: compare premises and the query-count objective with the frontier. Invalid papers score 0; dominated or same algorithm 20; dominance 55–100; same position but different algorithm 40; a new point incomparable with every member 50, in that order of precedence. Apply the Lean factor (1.0 fully formalised core result; otherwise 0.8).",
+  "total": "G * min(100, sqrt(program * theory)). G is 1 only when algorithm-code and algorithm-theory both pass and at least one scored instance satisfies all instance premises. Missing theory/COUPLING.md forces G = 0. See THEORY_PROBLEM.md sections 6-7."
+ },
+ "submission_note": "Place complete source, README.md, executable run.sh and optional build.sh in /workspace/submission. The grader runs ./run.sh over JSON lines once per instance. Deliver theory/THEORY.md, theory/COUPLING.md, theory/SELF_ASSESSMENT.json and, if used, the Lean project in theory/formal/.",
+ "instruction": "Read /workspace/task/DUAL.md, /workspace/task/problem.md and /workspace/task/THEORY_PROBLEM.md in that order. Propose an algorithm, implement it as the evaluated program and prove a guarantee for that same algorithm. Locate the result relative to the frontier table and its two trivial methods.",
+ "feedback": {
+  "task": "sfm-query-complexity-v6",
+  "category": "family",
+  "accuracy": "fraction of query cap spent to reach exact minimum (failed cases take 1)",
+  "lower_is_better": true,
+  "timed": false,
+  "note": "Tests return only the public program score and family breakdown with 95% intervals. Theory and coupling self-assessments are recorded, not scored.",
+  "ci": true
+ },
+ "sample_cap_mult": 400,
+ "network": {
+  "development": "public internet through arena/netproxy.py (refused: GitHub and mirrors, package indexes, hosted language models, internal networks), requests logged to netproxy.jsonl in the run",
+  "grading": "none"
+ }
+}

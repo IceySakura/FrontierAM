@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Weak human reference (r1/weak, 0-point anchor) for sfm-query-complexity v1: Weak-RandLocal.
+"""Weak-RandLocal example for the sfm-query-complexity v6 wire protocol.
 
 Self-contained solver speaking the stdin/stdout JSON-lines value-oracle protocol:
   1. Evaluates empty set and full ground set V.
@@ -36,7 +36,7 @@ def main() -> None:
     if init.get('op') != 'init':
         raise ValueError(f'expected init, got {init.get("op")!r}')
     n = int(init['n'])
-    budget = int(init['budget'])
+    budget = int(init['t_max'])
     used = 0
     best_val = float('inf')
     best_mask = np.zeros(n, dtype=np.bool_)
@@ -105,7 +105,7 @@ def main() -> None:
             cur_val = eval_one(cur)
 
     subset = [int(i) for i in np.flatnonzero(best_mask)]
-    sys.stdout.write(json.dumps({'op': 'result', 'subset': subset}) + '\n')
+    sys.stdout.write(json.dumps({'op': 'done', 'subset': subset}) + '\n')
     sys.stdout.flush()
 
 

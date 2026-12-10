@@ -144,7 +144,7 @@ def run_instance(docker: list[str], cname: str, inst: dict, case_limit: float) -
         try:
             exit_code = proc.wait(timeout=min(5, max(0, deadline - time.monotonic())))
         except subprocess.TimeoutExpired:
-            raise TimeoutError(f'wall limit exceeded waiting for candidate exit after done') from None
+            raise TimeoutError('wall limit exceeded waiting for candidate exit after done') from None
         if exit_code:
             raise ValueError(f'candidate exited with status {exit_code} after done')
     except TimeoutError as exc:

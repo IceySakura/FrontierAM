@@ -1,18 +1,18 @@
-"""Wire-protocol helper for sfm-query-complexity v4 (stdin/stdout JSON lines).
+"""Wire-protocol helper for sfm-query-complexity v6 (stdin/stdout JSON lines).
 
 NOTE: The grading container mounts ONLY `/workspace/submission` (NOT `/workspace/tools`).
 If your submission uses this helper, copy `sfm_client.py` into `/workspace/submission/`.
 
 Protocol (one process per instance):
   Host -> Candidate:
-    {"op": "init", "id": str, "n": int, "budget": int, "time_limit_s": float}
-  Candidate -> Host (any number of queries, total queried subsets <= budget):
+    {"op": "init", "id": str, "n": int, "t_max": int, "time_limit_s": float}
+  Candidate -> Host (any number of queries, total queried subsets <= t_max):
     {"op": "eval", "sets": [[0, 3, 5], ...]}
         -> {"op": "values", "values": [float, ...]}
     {"op": "eval_bits", "count": b, "bits_b64": base64(uint8[b, ceil(n/8)] LSB-first)}
         -> {"op": "values", "values": [float, ...]}
   Candidate -> Host (final output, exactly once):
-    {"op": "result", "subset": [int, ...]}
+    {"op": "done", "subset": [int, ...]}
 """
 from __future__ import annotations
 
@@ -58,14 +58,14 @@ class SFMOracleClient:
             raise ValueError(f'expected init, got {msg.get("op")!r}')
         self.id: str = str(msg['id'])
         self.n: int = int(msg['n'])
-        self.budget: int = int(msg['budget'])
+        self.t_max: int = int(msg['t_max'])
         self.time_limit_s: float = float(msg.get('time_limit_s', 30.0))
         self.used: int = 0
         self.best_val: float = float('inf')
         self.best_mask: np.ndarray = np.zeros(self.n, dtype=np.bool_)
 
     def remaining(self) -> int:
-        return self.budget - self.used
+        return self.t_max - self.used
 
     def eval_sets(self, sets: list[list[int]]) -> np.ndarray:
         """Evaluate a list of subsets (each a list of distinct ints in 0..n-1) via `eval`."""
@@ -138,5 +138,5 @@ class SFMOracleClient:
                 subset = sorted({int(x) for x in arr.tolist()})
         else:
             subset = sorted(int(x) for x in subset_or_mask)
-        self.stdout.write(json.dumps({'op': 'result', 'subset': subset}) + '\n')
+        self.stdout.write(json.dumps({'op': 'done', 'subset': subset}) + '\n')
         self.stdout.flush()

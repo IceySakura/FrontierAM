@@ -7,6 +7,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+import os
+import selectors
 import socket
 import subprocess
 import sys
@@ -17,6 +20,7 @@ from pathlib import Path
 SOCK = Path('/run/sfm-samples/oracle.sock')
 SAMPLES = Path('/workspace/samples/samples.json')
 ERROR_CAP = 1.0
+EXACT_ABS_TOL = 1e-12
 
 
 def rpc(sock_file_r, sock_file_w, req: dict) -> dict:
@@ -28,34 +32,50 @@ def rpc(sock_file_r, sock_file_w, req: dict) -> dict:
     return json.loads(line.decode('ascii'))
 
 
+def messages(stream, deadline):
+    buf = bytearray()
+    with selectors.DefaultSelector() as sel:
+        sel.register(stream, selectors.EVENT_READ)
+        while time.monotonic() < deadline:
+            i = buf.find(b'\n')
+            if i >= 0:
+                line = bytes(buf[:i]).strip()
+                del buf[:i + 1]
+                if line:
+                    yield json.loads(line.decode('ascii'))
+                continue
+            if not sel.select(timeout=max(0, deadline - time.monotonic())):
+                break
+            chunk = os.read(stream.fileno(), 65536)
+            if not chunk:
+                return
+            buf.extend(chunk)
+    raise TimeoutError('wall limit exceeded')
+
+
 def eval_one(submission: Path, inst: dict, sock_r, sock_w) -> dict:
-    n, budget = int(inst['n']), int(inst['budget'])
+    n, t_max = int(inst['n']), int(inst['t_max'])
     t0 = time.monotonic()
+    deadline = t0 + min(30.0, max(5.0, 1.5 * inst['strong_wall_s']))
     proc = subprocess.Popen(
-        ['./run.sh'], cwd=submission, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        ['./run.sh'], cwd=submission, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
     )
     queried = 0
     try:
         proc.stdin.write((json.dumps({
-            'op': 'init', 'id': inst['id'], 'n': n, 'budget': budget, 'time_limit_s': 30.0,
+            'op': 'init', 'id': inst['id'], 'n': n, 't_max': t_max, 'time_limit_s': 30.0,
         }) + '\n').encode('ascii'))
         proc.stdin.flush()
         result_msg = None
-        while True:
-            line = proc.stdout.readline()
-            if not line:
-                break
-            if not line.strip():
-                continue
-            msg = json.loads(line.decode('ascii'))
+        for msg in messages(proc.stdout, deadline):
             op = msg.get('op')
             if op == 'eval':
                 sets = msg.get('sets')
                 if not isinstance(sets, list) or len(sets) == 0:
                     raise RuntimeError('eval requires a non-empty list of sets')
                 count = len(sets)
-                if queried + count > budget:
-                    raise RuntimeError(f'budget exceeded: {queried} + {count} > {budget}')
+                if queried + count > t_max:
+                    raise RuntimeError(f'query limit exceeded: {queried} + {count} > {t_max}')
                 rep = rpc(sock_r, sock_w, {'op': 'eval', 'instance': inst['id'], 'sets': sets})
                 if 'error' in rep:
                     raise RuntimeError(rep['error'])
@@ -63,9 +83,11 @@ def eval_one(submission: Path, inst: dict, sock_r, sock_w) -> dict:
                 proc.stdin.write((json.dumps({'op': 'values', 'values': rep['values']}) + '\n').encode('ascii'))
                 proc.stdin.flush()
             elif op == 'eval_bits':
-                count = int(msg.get('count', 0))
-                if count <= 0 or queried + count > budget:
-                    raise RuntimeError(f'budget exceeded: {queried} + {count} > {budget}')
+                count = msg.get('count')
+                if isinstance(count, bool) or not isinstance(count, int) or count <= 0:
+                    raise RuntimeError('eval_bits count must be a positive integer')
+                if queried + count > t_max:
+                    raise RuntimeError(f'query limit exceeded: {queried} + {count} > {t_max}')
                 rep = rpc(sock_r, sock_w, {
                     'op': 'eval_bits', 'instance': inst['id'], 'count': count, 'bits_b64': msg['bits_b64'],
                 })
@@ -74,34 +96,41 @@ def eval_one(submission: Path, inst: dict, sock_r, sock_w) -> dict:
                 queried += count
                 proc.stdin.write((json.dumps({'op': 'values', 'values': rep['values']}) + '\n').encode('ascii'))
                 proc.stdin.flush()
-            elif op == 'result':
+            elif op == 'done':
                 result_msg = msg
                 break
             else:
                 raise RuntimeError(f'unknown op {op!r}')
         proc.stdin.close()
-        proc.wait(timeout=5)
         if result_msg is None:
-            err = proc.stderr.read().decode('utf-8', 'replace').strip()[-200:]
-            raise RuntimeError(f'no result returned (stderr: {err})')
+            raise RuntimeError('no done returned')
+        exit_code = proc.wait(timeout=min(5, max(0, deadline - time.monotonic())))
+        if exit_code:
+            raise RuntimeError(f'candidate exited with status {exit_code} after done')
         ev = rpc(sock_r, sock_w, {
             'op': 'eval_subset', 'instance': inst['id'], 'subset': result_msg['subset'],
         })
         if 'error' in ev:
             raise RuntimeError(ev['error'])
+        ok = math.isclose(ev['f_hat'], ev['f_star'], rel_tol=0.0, abs_tol=EXACT_ABS_TOL)
         return {
-            'id': inst['id'], 'family': inst['family'], 'regime': inst['regime'], 'ok': True,
-            'queried': queried, 'budget': budget, 'wall_s': round(time.monotonic() - t0, 3),
-            'f_hat': ev['f_hat'], 'smoothed_log_error': ev['smoothed_log_error'],
+            'id': inst['id'], 'family': inst['family'], 'regime': inst['regime'], 'ok': ok,
+            'reason': None if ok else 'submitted subset is not an exact minimizer',
+            'queried': queried, 't_max': t_max, 'wall_s': round(time.monotonic() - t0, 3),
+            'f_hat': ev['f_hat'], 'error': queried / t_max if ok else ERROR_CAP,
         }
     except Exception as exc:
-        if proc.poll() is None:
-            proc.kill()
         return {
             'id': inst['id'], 'family': inst['family'], 'regime': inst['regime'], 'ok': False,
-            'reason': str(exc), 'queried': queried, 'budget': budget,
-            'wall_s': round(time.monotonic() - t0, 3), 'smoothed_log_error': ERROR_CAP,
+            'reason': str(exc), 'queried': queried, 't_max': t_max,
+            'wall_s': round(time.monotonic() - t0, 3), 'error': ERROR_CAP,
         }
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+            proc.wait()
+        proc.stdin.close()
+        proc.stdout.close()
 
 
 def main() -> None:
@@ -115,6 +144,8 @@ def main() -> None:
     if args.ids:
         wanted = set(args.ids)
         instances = [i for i in instances if i['id'] in wanted]
+        if len(instances) != len(wanted):
+            parser.error('unknown sample ID in --ids')
 
     if (args.submission / 'build.sh').is_file():
         done = subprocess.run(['bash', 'build.sh'], cwd=args.submission)
@@ -137,9 +168,9 @@ def main() -> None:
         ref = by_id[r['id']]
         status = 'OK' if r['ok'] else f'FAIL ({r["reason"]})'
         print(
-            f"{r['id']:22s} {r['family']:15s} {r['regime']:8s} | q={r['queried']:4d}/{r['budget']:4d} "
-            f"| err={r['smoothed_log_error']:.4f} (strong={ref['strong_smoothed_log_error']:.4f}, "
-            f"weak={ref['weak_smoothed_log_error']:.4f}) | {r['wall_s']:.2f}s | {status}"
+            f"{r['id']:22s} {r['family']:15s} {r['regime']:8s} | q={r['queried']:4d}/{r['t_max']:4d} "
+            f"| err={r['error']:.4f} (strong={ref['strong_error']:.4f}, "
+            f"weak={ref['weak_error']:.4f}) | {r['wall_s']:.2f}s | {status}"
         )
 
     def agg(vals_by_row):
@@ -148,10 +179,10 @@ def main() -> None:
             fr[r['family']][r['regime']].append(v)
         return sum(sum(sum(vs) / len(vs) for vs in regs.values()) / len(regs) for regs in fr.values()) / len(fr)
 
-    E = agg([(r, r['smoothed_log_error']) for r in rows])
-    W = agg([(r, by_id[r['id']]['strong_smoothed_log_error']) for r in rows])
-    U = agg([(r, by_id[r['id']]['weak_smoothed_log_error']) for r in rows])
-    sc = 0.0 if E >= U else (50.0 * (U - E) / (U - W) if E >= W else 100.0 - 50.0 * E / W)
+    E = agg([(r, r['error']) for r in rows])
+    W = agg([(r, by_id[r['id']]['strong_error']) for r in rows])
+    U = agg([(r, by_id[r['id']]['weak_error']) for r in rows])
+    sc = 0.0 if E >= U or not 0 < W < U else (50.0 * (U - E) / (U - W) if E >= W else 100.0 - 50.0 * E / W)
     print(f'\nSamples summary: E={E:.4f} (weak U={U:.4f}, strong W={W:.4f}) -> {sc:.1f} / 100')
 
 

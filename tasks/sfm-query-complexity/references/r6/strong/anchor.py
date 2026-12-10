@@ -31,6 +31,8 @@ class Config:
 
 
 DEFAULT = Config()
+# Fixed on the public split before running the private anchor.
+STOP_NUM, STOP_DEN = 523, 25
 
 
 class Oracle:
@@ -332,10 +334,12 @@ def main():
     msg = json.loads(sys.stdin.readline())
     if msg["op"] != "init":
         raise ValueError("expected init")
-    oracle = Oracle(msg["n"], msg["budget"], wire_evaluate)
+    n = msg["n"]
+    target = min(msg["t_max"], STOP_NUM * n // STOP_DEN)
+    oracle = Oracle(n, target, wire_evaluate)
     solve(oracle)
     subset = [i for i, b in enumerate(oracle.bits) if b & oracle.best_mask]
-    print(json.dumps({"op": "result", "subset": subset}), flush=True)
+    print(json.dumps({"op": "done", "subset": subset}), flush=True)
 
 
 if __name__ == "__main__":

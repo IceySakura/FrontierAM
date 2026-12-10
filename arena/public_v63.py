@@ -113,6 +113,7 @@ PUBLIC = {
     'galerkin-amg-v4': {'family': 'galerkin-amg', 'store': STORE, 'env': {'FRONTIERAM_AMG_DATA': 'public'}},
     'hss-approximation-v6': {'family': 'hss-approximation', 'store': STORE, 'env': {'FRONTIERAM_HSS_DATA': 'public'}},
     'sfm-query-complexity-v5': {'family': 'sfm-query-complexity', 'store': STORE, 'env': {'FRONTIERAM_SFM_DATA': 'public'}},
+    'sfm-query-complexity-v6': {'family': 'sfm-query-complexity', 'store': STORE, 'env': {'FRONTIERAM_SFM_DATA': 'public'}},
     'memory-convex-opt-v4': {'family': 'memory-convex-opt', 'store': STORE, 'env': {'FRONTIERAM_MCO_DATA': 'public'}},
 }
 SUITE_FAMILIES = ('conic', 'exponential')
@@ -397,14 +398,14 @@ def _amg(out: Path) -> list[dict]:
     return rows
 
 
-def _sfm(out: Path) -> list[dict]:
+def _sfm(out: Path, metric: str = 'smoothed_log_error') -> list[dict]:
     rows = []
     for r in read_json(out / 'summary.json').get('rows', []):
         reason = str(r.get('reason') or '')
         status = ('passed' if r.get('ok') else 'timeout' if 'wall limit' in reason else
                   'crash' if 'exited' in reason or 'protocol' in reason else 'wrong')
         rows.append({'id': r['id'], 'category': r['family'], 'regime': r['regime'], 'status': status,
-                     'accuracy': float(r.get('smoothed_log_error', 1.0)), 'seconds': r.get('wall_s')})
+                     'accuracy': float(r.get(metric, 1.0)), 'seconds': r.get('wall_s')})
     return rows
 
 
@@ -414,6 +415,8 @@ def _rows(task, store: Store, record: dict, partial: dict, which: str = 'candida
     out = store.result_dir(record['shards'][0]['job']) / 'grade' / which
     if not (out / 'summary.json').exists():
         return []
+    if task.name == 'sfm-query-complexity-v6':
+        return _sfm(out, 'error')
     rows = {'galaxy-gravity': _galaxy, 'polarization-demosaicking': _polarization, 'species-tree': _species,
             'ihvp-sequence': _ihvp, 'blackbox-cubature': _cubature, 'hss-approximation': _hss,
             'memory-convex-opt': _mco, 'galerkin-amg': _amg, 'sfm-query-complexity': _sfm,
@@ -435,7 +438,7 @@ def _rows(task, store: Store, record: dict, partial: dict, which: str = 'candida
 def raw_error(task: str, rows: list[dict]) -> float | None:
     """The task's own aggregate over the given rows; None if a failure makes the formal submission invalid."""
     if task.startswith(('hss-approximation', 'memory-convex-opt', 'galerkin-amg', 'sfm-query-complexity')):
-        if sum(1 for r in rows if r['status'] != 'passed') > len(rows) // 2:
+        if task != 'sfm-query-complexity-v6' and sum(1 for r in rows if r['status'] != 'passed') > len(rows) // 2:
             return None
         by_fr: dict[str, dict[str, list[float]]] = {}
         for r in rows:
@@ -534,7 +537,8 @@ def mapped(task: str, rows: list[dict], weak: list[dict], strong: list[dict]) ->
     # Frontier-standard versions: same wall-clock conversion as their donors, no failure cliff.
     # A failed case takes the per-case error cap and that is the whole penalty, so it joins the
     # mean instead of zeroing the submission.
-    FRONTIER_CAP = {'galerkin-amg-v4': 5.0, 'hss-approximation-v6': 3.0, 'sfm-query-complexity-v5': 1.0}
+    FRONTIER_CAP = {'galerkin-amg-v4': 5.0, 'hss-approximation-v6': 3.0, 'sfm-query-complexity-v5': 1.0,
+                    'sfm-query-complexity-v6': 1.0}
     if task in FRONTIER_CAP and strong:
         cap = FRONTIER_CAP[task]
         ref_sec = {r['id']: float(r.get('seconds') or 0.0) for r in strong}
@@ -646,6 +650,7 @@ def public_scope(task, store: Store, job: str) -> bool:
     if fam == 'continuum-estimation':  # feedback: the 15 held-out cases (since 2026-11-26); public: the 8 examples
         summary = grade / 'candidate/summary.json'
         return read_json(summary).get('partition') in ('feedback', 'public') if summary.exists() else True
+    # SFM v6 shares its family's split marker with earlier versions.
     if fam in ('blackbox-cubature', 'hss-approximation', 'memory-convex-opt', 'galerkin-amg',
                'sfm-query-complexity', 'weakly-convex-oracle'):
         part = read_json(grade / 'metrics.json')['parts'].get('candidate', {}) if (grade / 'metrics.json').exists() else {}

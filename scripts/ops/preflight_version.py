@@ -126,13 +126,14 @@ def preflight(task: str) -> bool:
     good &= check('public v6.3 task entry', task in PUBLIC)
     good &= check('public_v63 rows adapter', f"'{family}': _" in source,
                   'in the _rows dispatch (missing: the baseline silently uses the default adapter)')
-    is_public_list = source.split('def is_public', 1)[-1] if 'def is_public' in source else source
+    is_public_list = source.split('def public_scope(', 1)[-1].split('def public_cases(', 1)[0]
     good &= check('public_v63 is_public family list', f"'{family}'" in is_public_list,
                   'in is_public (missing: public and private runs read the same)')
 
     mod, env_version, env_data = DRIVERS.get(family, (None, None, None))
     if mod:
         obj = TASKS.get(task)
+        mod = Path(getattr(obj, 'driver_name', mod)).stem
         for split in ('samples', 'public', 'private'):
             os.environ[env_data] = split
             try:
