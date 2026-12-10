@@ -93,6 +93,7 @@ MCMC 的输出是相关的样本，不能用独立样本的公式算均值的标
 | GLM-5.3 | 迭代 | 白化误差 \(E = 0.2537\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 39.8 | 3 次提交，157 分钟 | [`glm-5.3-iterative-1/`](solutions/v6.3/glm-5.3-iterative-1/) |
 | Intern S2 | 单轮 | 无效提交（README.md and executable run.sh required） | 任一用例失败或提交检查未通过记 0 | 0.0 | 60 分钟 | [`intern-s2-single-1/`](solutions/v6.3/intern-s2-single-1/) |
 | Intern S2 | 迭代 | 无效提交（README.md and executable run.sh required） | 任一用例失败或提交检查未通过记 0 | 0.0 | 0 次提交，240 分钟 | [`intern-s2-iterative-1/`](solutions/v6.3/intern-s2-iterative-1/) |
+| minimax-m4 | 单轮 | 白化误差 \(E = 0.2440\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 43.8 | 18 分钟 | [`minimax-m4-single-1/`](solutions/v6.3/minimax-m4-single-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -217,6 +218,10 @@ public 分数随测试提交：0.0（85 分钟） → 48.6（92 分钟） → 49
 书生 S2 端点生成约每秒 16–25 个 token（opus 约 90、hy4 约 50、qwen 约 37），单轮时间多耗在等生成上；迭代 7 次均未调用测试反馈、3 次缺 README 或 run.sh。11-17 以最多 2 个并发、模型卡采样参数复核 4 个单轮（polarization、trajectory 无提交，galaxy 提交不完整，ihvp 发散），均为 0 分，不替换正式结果（results/OPEN_ITEMS.md）。
 
 源码 [`solutions/v6.3/intern-s2-iterative-1/source/`](solutions/v6.3/intern-s2-iterative-1/source/)（提交 `trajectory-covariance-v2-20261116T103359Z-fc533c`）。
+
+### minimax-m4（单轮，v6.3）
+
+源码 [`solutions/v6.3/minimax-m4-single-1/source/`](solutions/v6.3/minimax-m4-single-1/source/)（提交 `trajectory-covariance-v2-20261210T122222Z-8b157c`）。
 
 ## Test-time scale（迭代设置）
 
