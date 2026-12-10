@@ -93,6 +93,7 @@
 | Intern S2 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`intern-s2-single-1/`](solutions/v6.3/intern-s2-single-1/) |
 | Intern S2 | 迭代 | 无效提交（提交检查未通过，650 例均未运行） | 无效提交记 0 | 0.0 | 0 次提交，240 分钟 | [`intern-s2-iterative-1/`](solutions/v6.3/intern-s2-iterative-1/) |
 | minimax-m4 | 单轮 | 159 / 650（\(p = 0.245\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 0.0 | 26 分钟 | [`minimax-m4-single-1/`](solutions/v6.3/minimax-m4-single-1/) |
+| minimax-m4 | 迭代 | 154 / 650（\(p = 0.237\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 0.0 | 2 次提交，113 分钟 | [`minimax-m4-iterative-1/`](solutions/v6.3/minimax-m4-iterative-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -237,6 +238,12 @@ public 分数随测试提交：0.0（80 分钟） → 0.0（96 分钟） → 0.0
 ### minimax-m4（单轮，v6.3）
 
 源码 [`solutions/v6.3/minimax-m4-single-1/source/`](solutions/v6.3/minimax-m4-single-1/source/)（提交 `conic-20261210T123037Z-18fbde`）。
+
+### minimax-m4（迭代，v6.3）
+
+public 分数随测试提交：—（54 分钟） → 0.0（86 分钟）（—：没有拿到报告）
+
+源码 [`solutions/v6.3/minimax-m4-iterative-1/source/`](solutions/v6.3/minimax-m4-iterative-1/source/)（提交 `conic-20261210T144000Z-3e5cc7`）；未复制的二进制或大文件：bin/conicsolver（109,800 字节）。
 
 ## Test-time scale（迭代设置）
 

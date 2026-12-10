@@ -4,7 +4,7 @@
 
 | task | 已评提交 |
 | --- | --- |
-| [conic](conic/README.md) | 35 |
+| [conic](conic/README.md) | 36 |
 | [exponential](exponential/README.md) | 31 |
 | [galaxy-gravity](galaxy-gravity/README.md) | 30 |
 | [polarization-demosaicking](polarization-demosaicking/README.md) | 34 |

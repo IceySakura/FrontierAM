@@ -1,0 +1,26 @@
+{
+ "model": "minimax-m4",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "conic-20261210T144000Z-3e5cc7",
+ "raw": "154 / 650（\\(p = 0.237\\)；弱参照 HiGHS \\(p_0 = 0.254\\)，参照 \\(p_B = 0.789\\)）",
+ "mapping": "\\(p \\le p_0\\) 记 0；\\(p_0 < p \\le p_B\\) 为 \\(50\\,(p-p_0)/(p_B-p_0)\\)；高于 \\(p_B\\) 为 \\(50 + 50\\,(p-p_B)/(1-p_B)\\)",
+ "score": 0.0,
+ "review": null,
+ "process": {
+  "minutes": 113.0,
+  "public_tests": 2,
+  "public_curve": [
+   {
+    "minute": 54.3,
+    "score": null,
+    "status": "invalid_submission"
+   },
+   {
+    "minute": 85.9,
+    "score": 0.0,
+    "status": "ok"
+   }
+  ]
+ }
+}
