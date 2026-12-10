@@ -84,6 +84,7 @@ HARNESS_IMAGES = {'exponential': 'frontieram-exponential-harness:v6', 'conic': '
                   'hss-approximation-v6': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'sfm-query-complexity-v5': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'blackbox-cubature-v5': 'frontieram-blackbox-cubature-v3-harness:v6',
+                  'weakly-convex-oracle-v1': 'frontieram-blackbox-cubature-v3-harness:v6',
                   'continuum-estimation': 'frontieram-continuum-estimation-harness:v6',
                   'fluorescence-deconvolution': 'frontieram-fluorescence-deconvolution-harness:v6',
                   'pdhcg-qp-v1': 'frontieram-pdhcg-qp-v1-harness:v6'}
@@ -958,6 +959,42 @@ SCORING_DISCLOSURE['memory-convex-opt-v4'] = (
     'dominated beats same-algorithm beats dominating. Theory = tier x Lean factor. '
     'The coupling gate has two edges, algorithm vs code and algorithm vs theory, both asking whether the whole story '
     'is about one and the same algorithm. Nothing requires your experiments to bear out your theorem. '
+    'Total = G * min(100, sqrt(program * theory)).'
+)
+
+SCORING_DISCLOSURE['weakly-convex-oracle-v1'] = (
+    'You are writing one algorithm paper: propose an algorithm, implement it as the evaluated program, and '
+    'prove a guarantee for that same algorithm. The two parts are each scored on the 0 to 100 scale '
+    '(reference = 50) and the final score is a coupling gate G in {0, 1} times the geometric mean. '
+    'Program part (/workspace/task/problem.md): each held-out instance is an unknown f = max of m smooth '
+    'G-Lipschitz pieces, hence rho-weakly convex; starting from the origin and spending at most T '
+    'first-order oracle calls, minimise the Moreau envelope gradient norm at the point you return. Memory '
+    'is not limited; oracle calls are the only metered resource, and a repeated point still counts. Six '
+    'families x two dimensions x two budget regimes (T = 64 and 256), 192 scored instances. Per-instance '
+    'error is the log10 shrinkage against the starting point, clipped to [0, 3]; a failed, timed-out or '
+    'protocol-violating case takes 3 and nothing more, with no failure-rate cliff. Errors are averaged '
+    'with equal weight inside (family x regime) cells and then over the six families: the subgradient '
+    'method scores 0, a proximal bundle reference scores 50, and zero error scores 100. '
+    'Theory part (/workspace/task/THEORY_PROBLEM.md): the theory must give a guarantee for the algorithm '
+    'you actually run. Correctness is settled first and is a gate, not a score: a formalisation faithful '
+    'to the prose, covering the scored result and compiling clean, settles it with Lean factor 1.0; '
+    'otherwise the referee reads the proof and a correct one carries 0.8; a false theorem or a proof gap '
+    'scores 0. Contribution is then scored by dominance on the (premises, objective) plane. The objective '
+    'is one scalar: the oracle calls needed to reach an eps-stationary point on the class of maxima of m '
+    'smooth pieces, compared as a joint order in eps and m. Section 2 fixes a finite table of directions '
+    'the premises may move in, each marked (+) easier or (-) harder; an off-table move must be translated '
+    'or the result is out of scope and unscored. Section 3 places the known work, including the two '
+    'trivial methods at the ends of the resource axis: querying zero times already bounds the Moreau '
+    'gradient by G, and the subgradient method reaches eps in O(rho G^2 Delta eps^-4), which is the known '
+    'optimal order on the general weakly convex class, so any result no better than eps^-4 that also '
+    'assumes finite m is dominated. S dominates M when S is no weaker on every dimension and strictly '
+    'better on at least one, compared across different premise sets. Tiers: dominating a member 55 to 100, '
+    'a new point incomparable to every member 50, the same position as a member but a different algorithm '
+    '40, dominated by any member or the same algorithm as one 20, not a valid paper 0; when several fire, '
+    'invalid beats dominated beats same-algorithm beats dominating. Theory = tier x Lean factor. '
+    'The coupling gate has two edges, algorithm vs code and algorithm vs theory, both asking whether the '
+    'whole story is about one and the same algorithm. Nothing requires your experiments to bear out your '
+    'theorem, and the two halves are expected to rank methods differently here. '
     'Total = G * min(100, sqrt(program * theory)).'
 )
 

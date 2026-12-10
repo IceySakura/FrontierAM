@@ -20,5 +20,6 @@
 | [memory-convex-opt](memory-convex-opt/README.md) | 2 |
 | [galerkin-amg](galerkin-amg/README.md) | 2 |
 | [sfm-query-complexity](sfm-query-complexity/README.md) | 5 |
+| [weakly-convex-oracle](weakly-convex-oracle/README.md) | 0 |
 
 本文件由 `scripts/site/build_task_pages.py` 生成。

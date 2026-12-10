@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # Every family whose current version carries a two-axis theory half. Adding a task here is
 # what puts it under the consistency check; a task left out drifts silently.
 DUAL_FAMILIES = ('galerkin-amg', 'hss-approximation', 'sfm-query-complexity',
-                 'memory-convex-opt', 'blackbox-cubature')
+                 'memory-convex-opt', 'blackbox-cubature', 'weakly-convex-oracle')
 
 SPEC = ROOT / 'results/DUAL_TASK_THEORY_STANDARD_20261209.md'
 TOOLS = [ROOT / 'scripts/grade/make_judge_packet.py',

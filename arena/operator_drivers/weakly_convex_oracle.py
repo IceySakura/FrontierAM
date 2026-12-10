@@ -151,7 +151,7 @@ def run_instance(docker: list[str], cname: str, spec: dict, case_limit: float) -
             'error': float(ERROR_CAP)}
 
 
-def summarise(rows: list[dict]) -> dict:
+def aggregate(rows: list[dict]) -> dict:
     """Nested equal-weight mean: within (family, regime) cells, then over families."""
     from collections import defaultdict  # noqa: PLC0415
     cells: dict[tuple, list[float]] = defaultdict(list)
@@ -161,8 +161,24 @@ def summarise(rows: list[dict]) -> dict:
     for (family, _), values in sorted(cells.items()):
         families[family].append(float(np.mean(values)))
     per_family = {k: float(np.mean(v)) for k, v in families.items()}
-    return {'E': float(np.mean(list(per_family.values()))) if per_family else ERROR_CAP,
+    return {'raw_error': float(np.mean(list(per_family.values()))) if per_family else ERROR_CAP,
             'families': per_family}
+
+
+def summarise(rows: list[dict]) -> dict:
+    agg = aggregate(rows)
+    return {'E': agg['raw_error'], 'families': agg['families']}
+
+
+def score_100(e: float, u: float, w: float) -> float:
+    """U (weak) -> 0, W (strong) -> 50, E = 0 -> 100, piecewise linear; no failure-rate cliff above."""
+    if not np.isfinite(e) or not np.isfinite(u) or not np.isfinite(w) or not 0 < w < u:
+        return 0.0
+    if e >= u:
+        return 0.0
+    if e >= w:
+        return float(50.0 * (u - e) / (u - w))
+    return float(min(100.0, 100.0 - 50.0 * e / w))
 
 
 def main() -> None:

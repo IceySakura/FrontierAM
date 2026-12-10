@@ -39,7 +39,7 @@
 
 | 内容 | 位置 |
 | --- | --- |
-| 题面 | versions/v5/workspace/{DUAL,problem,THEORY_PROBLEM}.md |
+| 题面 | versions/v5/workspace/task/{DUAL,problem,THEORY_PROBLEM}.md |
 | 公开开发材料 | versions/v5/data/public/（不给模型的反馈集，只在内部仓库） |
 | 私有测试集 | versions/v5/data/private/（只在内部仓库） |
 | 评测器 | arena/operator_drivers/blackbox_cubature_v5.py（继承 v4，开 --failures-capped） |
@@ -243,7 +243,7 @@ public 分数随测试提交：52.8（46 分钟） → 42.5（94 分钟） → 4
 | MiniMax M3.1 Flash | 9（9 / 9） | 19 | 56.0 | 55.6 | 53.6 | 53.6 | 53.6 | 49.2 | 53.6 |
 | Intern S2 | 0（0 / 0） | — | — | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 33.0 |
 
-数据更新于 2026-12-10 11:09；各题平均与全部曲线见[总榜](../../README.md)。
+数据更新于 2026-12-10 11:43；各题平均与全部曲线见[总榜](../../README.md)。
 
 <details><summary>旧版本的成绩与解法</summary>
 
