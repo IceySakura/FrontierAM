@@ -165,7 +165,7 @@ def report() -> None:
 
 MODEL_OF = {'sol': 'gpt-6.1-sol', 'opus': 'claude-opus-5-5', 'qwen': 'qwen3.8-max-0902', 'hy4': 'hy4', 'intern': 'intern-s2',
             'sol62': 'gpt-6.2-sol', 'astra': 'gpt-6-astra', 'qwen4': 'qwen4-max', 'minimax': 'minimax-m3.1-flash',
-            'glm': 'glm-5.4', 'glm53': 'glm-5.3'}
+            'glm': 'glm-5.4', 'glm53': 'glm-5.3', 'minimax4': 'minimax-m4'}
 
 
 def scores() -> None:
