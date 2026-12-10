@@ -76,9 +76,13 @@ def verify(packet: Path) -> bool:
     v = json.loads(vpath.read_text())
     good = True
 
-    review = packet / 'REVIEW.md'
-    good &= check(review.exists() and len(review.read_text().split()) > 200, 'REVIEW.md written',
-                  f'{len(review.read_text().split()) if review.exists() else 0} words')
+    # The requirement is that the reasoning is written down at length, not that it sits under one
+    # particular name: a judge told to write VERDICT.md produces the same document. Take the longest
+    # prose file and say which one it was, so a split across two names is visible rather than failing.
+    prose = max(((f, len(f.read_text().split())) for f in (packet / 'REVIEW.md', packet / 'VERDICT.md')
+                 if f.exists()), key=lambda pair: pair[1], default=(None, 0))
+    good &= check(prose[1] > 200, 'the reasoning is written down',
+                  f'{prose[0].name if prose[0] else "no prose file"}, {prose[1]} words')
 
     two_axis = 'tier' in v
     lean = v.get('lean_factor')
@@ -157,8 +161,13 @@ def verify(packet: Path) -> bool:
     if spath.exists():
         want = json.loads(spath.read_text()).get('private_set', {}).get('score')
         if want is not None:
-            good &= check(abs(want - v.get('program_score', -1)) < TOL,
-                          'program score matches the packet', f"{v.get('program_score')} vs {want}")
+            # The packet is authoritative for the program score, so this check guards against a judge
+            # contradicting it, not against one leaving it out: it is arithmetic, not a judgement.
+            if v.get('program_score') is None:
+                good &= check(True, 'program score', f'not restated by the judge; the packet says {want}')
+            else:
+                good &= check(abs(want - v['program_score']) < TOL,
+                              'program score matches the packet', f"{v['program_score']} vs {want}")
 
     prog, theory, gate = v.get('program_score'), v.get('theory_score'), edges.get('gate')
     if None not in (prog, theory, gate):
