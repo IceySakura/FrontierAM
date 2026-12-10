@@ -37,19 +37,24 @@ $$I(f)=\int_{[0,1]^d}f(x)\,\mathrm dx .$$
 
 **要定的量：**
 
-$$n^\star(\varepsilon;d)\ :=\ \inf_{\mathcal A}\ \Bigl\{\,n\ :\ \sup_{f\in\mathcal F_d(K,r,M)}\ \operatorname{err}(\mathcal A_n,f)\ \le\ \varepsilon\,\Bigr\}$$
+$$\mathrm{err}^\star(n;d)\ :=\ \inf_{\mathcal A_n}\ \sup_{f\in\mathcal F_d(K,r,M)}\ \bigl|\widehat I-I(f)\bigr|$$
 
-**在这个分片光滑类上，把误差压到 $\varepsilon$ 所需的函数求值次数的阶是多少。**
+**在这个分片光滑类上、用 $n$ 次函数求值，能保证的误差的阶是多少。**
 
-**求值次数的口径与 `problem.md` 逐字相同**：「每个点算一次预算，即使重复」。
-试探点、有限差分、交叉验证、定位折点的二分、方向估计——**全都计入 $n$**。
-算术本身不计，但 `problem.md` 另有每例 30 秒墙钟，那是工程约束，不是本节的代价。
+**目标量是误差，不是求值次数。** 这个领域判一个求积法好不好，看的就是它在给定点数下的误差——
+`T1` 朴素蒙特卡洛的原文结论是 $\sigma(f)n^{-1/2}$，`F3` 扰乱网是方差 $O(n^{-3}(\log n)^{d-1})$，
+`F4`、`F5` 都写成 $O(n^{-1+\delta})$ 这样的速率。**求值次数在这些结论里是自变量，不是结论。**
 
-**目标轴上怎么比大小。** 比的是 $n(\varepsilon;d)$ 作为 $(\varepsilon,d)$ 的**联合阶**：
-$S$ 在目标上不弱于 $M$，当且仅当 $n_S(\varepsilon;d)=O\bigl(n_M(\varepsilon;d)\bigr)$
-在 $\varepsilon\to0$ 与 $d\to\infty$ 上一致成立。
-**所以「$\varepsilon$ 的速率更好但 $d$ 的依赖更差」不构成不弱**，那是不可比。
-阶相同时再比常数。
+**$n$ 是前提。** 它在方向表上有自己的一行（第 2 节），取值由 `problem.md` 给定（每例 $2048$）。
+求值计数口径与 `problem.md` 逐字相同：「每个点算一次预算，即使重复」——
+试探点、有限差分、交叉验证、定位折点的二分、方向估计全都计入。
+
+**目标轴上怎么比大小。** 比的是 $\mathrm{err}(n;d)$ 作为 $(n,d)$ 的**联合阶**：
+$S$ 在目标上不弱于 $M$，当且仅当 $\mathrm{err}_S=O(\mathrm{err}_M)$ 在 $n\to\infty$ 与 $d\to\infty$ 上一致成立。
+**所以「$n$ 的速率更好但 $d$ 的依赖更差」不构成不弱**，那是不可比。阶相同时再比常数。
+
+> **两个半边量的是同一个量。** 程序半边每例测 $\log_{10}(|\widehat I-I|/|I|)$，预算固定 $2048$；
+> 理论半边问同一个误差在给定 $n$ 下的阶。**不是「逻辑上相关」，是同一个量。**
 
 > **本题的空隙在哪。** 在无非光滑面的光滑类上，速率问题早就封闭（`F2`、`F3`）；
 > 在一般的分片光滑类上，已知的构造性保证都要**额外的几何前提**——
@@ -158,17 +163,17 @@ SIAM J. Numer. Anal. 57 (2019) 854–874**（合记 `R0`），**预积分 / 条�
 
 ### 3.3 前沿成员一览
 
-| | 工作 | 前提坐标（相对默认问题） | 目标 $n(\varepsilon;d)$ | 保证 |
+| | 工作 | 前提坐标（相对默认问题） | 目标 $\mathrm{err}(n;d)$ | 原文结论 |
 |---|---|---|---|---|
-| **R0** | 预积分 / 条件 QMC（第 3.1 节，**已知水平**） | $\mathcal F(+)$ 存在且已知严格单调方向；$\mathcal A(+)$ 随机化 | $O(\varepsilon^{-1-\delta})$ | 折点与跳跃上的 RQMC 速率 |
-| **T0** | 不查询 | 判据 $(+)$ 精度不随 $\varepsilon$ | $0$ | $|\widehat I-I|\le M$ |
-| **T1** | 朴素蒙特卡洛 | $\mathcal A(+)$ 随机化、按 RMSE 计 | $O(\varepsilon^{-2})$，**对 $d$ 一致** | $\sigma(f)n^{-1/2}$ |
-| **F2** | Bakhvalov 1959；Novak 1988 | $\mathcal F(+)$ 无非光滑面（$K=0$）、光滑阶 $r$ | 确定性 $\Theta(\varepsilon^{-d/r})$；随机化 $\Theta(\varepsilon^{-1/(r/d+1/2)})$ | 光滑类上**上下界已匹配**。$d/r>2$ 时反而比 `T1` 贵——维数灾难 |
-| **F3** | Owen 1997 扰乱网 | $\mathcal F(+)$ 无非光滑面；$\mathcal A(+)$ 随机化 | $\widetilde O(\varepsilon^{-2/3})$ | 方差 $O(n^{-3}(\log n)^{d-1})$ |
-| **F4** | He 2017 | $\mathcal F(+)$ 非光滑面全部平行于坐标轴；$\mathcal A(+)$ 随机化 | $O(\varepsilon^{-1-\delta})$ | 该几何下的 RQMC 速率 |
-| **F5** | He & Wang 2015 | $\mathcal A(+)$ 随机化（**几何上不加前提**） | $O\bigl(\varepsilon^{-1/(1/2+1/(4d-2))}\bigr)$ | 一般不连续被积函数的 RQMC。**$d$ 增大时退回 `T1`** |
+| **R0** | 预积分 / 条件 QMC（第 3.1 节，**已知水平**） | $\mathcal F(+)$ 存在且已知严格单调方向；$\mathcal A(+)$ 随机化 | $O(n^{-1+\delta})$ | 折点与跳跃上的 RQMC 速率（原文即此形式） |
+| **T0** | 不查询 | 判据 $(+)$ 精度不随 $\varepsilon$ | $M$（不随 $n$ 改善） | 平凡：不查询，误差就是 $|I|\le M$ |
+| **T1** | 朴素蒙特卡洛 | $\mathcal A(+)$ 随机化、按 RMSE 计 | $\sigma(f)n^{-1/2}$，**对 $d$ 一致** | 原文即此形式；无维数灾难 |
+| **F2** | Bakhvalov 1959；Novak 1988 | $\mathcal F(+)$ 无非光滑面（$K=0$）、光滑阶 $r$ | 确定性 $\Theta(n^{-r/d})$；随机化 $\Theta(n^{-r/d-1/2})$ | 光滑类上**上下界已匹配**。$d/r>2$ 时反而比 `T1` 贵——维数灾难 |
+| **F3** | Owen 1997 扰乱网 | $\mathcal F(+)$ 无非光滑面；$\mathcal A(+)$ 随机化 | $\widetilde O(n^{-3/2}(\log n)^{(d-1)/2})$ | 方差 $O(n^{-3}(\log n)^{d-1})$，开方即左列 |
+| **F4** | He 2017 | $\mathcal F(+)$ 非光滑面全部平行于坐标轴；$\mathcal A(+)$ 随机化 | $O(n^{-1+\delta})$ | 该几何下的 RQMC 速率（原文即此形式） |
+| **F5** | He & Wang 2015 | $\mathcal A(+)$ 随机化（**几何上不加前提**） | $O\bigl(n^{-1/2-1/(4d-2)+\delta}\bigr)$ | 一般不连续被积函数的 RQMC。**$d$ 增大时退回 `T1`** |
 | **F6** | Alexander 1990；Matoušek（半空间偏差） | $\mathcal A(+)$ 仅限等权规则；$\mathcal F(+)$ 面是超平面；**下界** | **N/A**（下界） | 等权规则在超平面跳跃上误差不快于 $n^{-1/2-1/(2d)}$ |
-| **F7** | Plaskota & Wasilkowski 2005 | $\mathcal F(+)$ $d=1$、$K=1$ | 自适应 $\Theta(\varepsilon^{-1/r})$；非自适应 $\Omega(\varepsilon^{-1})$ | **自适应严格有用**的已知最清楚的例子 |
+| **F7** | Plaskota & Wasilkowski 2005 | $\mathcal F(+)$ $d=1$、$K=1$ | 自适应 $\Theta(n^{-r})$；非自适应不快于 $n^{-1}$ | **自适应严格有用**的已知最清楚的例子 |
 | **F8** | Gilbert, Kuo & Sloan 2022 | $\mathcal F(-)$ 不存在严格单调方向；**负面结果** | **N/A** | 预积分后出现平方根奇性，QMC 失去理论支持。这划出 `R0` 的边界 |
 
 出处与核对状态见 `frontier/FRONTIER.md`。
