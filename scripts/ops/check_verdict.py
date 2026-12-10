@@ -118,6 +118,7 @@ def verify(packet: Path) -> bool:
         good &= check('lb_bonus' not in v and 'closure_bonus' not in v,
                       'no separate lower-bound bonus under the two-axis standard')
     else:
+        # legacy branch: verdicts written under the retired frontier/paper standards
         band, score = v.get('theory_band'), v.get('theory_band_score')
         frontier = band in FRONTIER_BANDS and 'lb_bonus' in v
         bands = FRONTIER_BANDS if frontier else PAPER_BANDS
@@ -139,6 +140,7 @@ def verify(packet: Path) -> bool:
                           f'{got} vs {want:g}')
 
     edges = v.get('coupling', {})
+    # the gate dropped its third edge on 2026-12-10; older verdicts still carry it
     names = ('algo_code', 'algo_theory', 'code_theory') if 'code_theory' in edges else \
             ('algo_code', 'algo_theory')
     vals = [edges.get(k) for k in names]

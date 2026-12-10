@@ -5,8 +5,8 @@ The self-assessment is withheld from the judge precisely so this comparison mean
 and then it only means something if someone makes it. Doing it by eye each round is how a
 disagreement on one field gets lost under agreement on the total.
 
-The two documents do not share a vocabulary. The submission says `relation`, the verdict says
-`theory_band`; the submission reports its public program score, the verdict the private one.
+Under the retired frontier standard the two documents did not share a vocabulary (the submission
+said `relation`, the verdict `theory_band`); the submission reports its public program score, the verdict the private one.
 Only the fields that are genuinely the same question are compared, and the two program scores
 are shown side by side rather than diffed.
 
@@ -94,6 +94,7 @@ def compare(packet: Path) -> bool:
         agree &= row('tier', s.get('tier'), v.get('tier'))
     else:
         agree &= row('nearest member', s.get('nearest_frontier_member'), v.get('nearest_frontier_member'))
+        # legacy branch: verdicts written under the retired frontier/paper standards
         rel, band = s.get('relation'), v.get('theory_band')
         mapped = RELATION_TO_BAND.get(rel, rel)
         same_reason = mapped == band

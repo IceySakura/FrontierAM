@@ -64,6 +64,14 @@ def preflight(task: str) -> bool:
         good &= check('statement.md regenerates',
                       build_statement(meta['statement']) == (vdir / 'statement.md').read_text())
 
+    # A rule lives in several files at once. Editing by file instead of by rule is how four
+    # changes on 12-09 and 12-10 each landed in some of them and not the rest.
+    import subprocess as _sp
+    voc = _sp.run([sys.executable, str(Path(__file__).with_name('check_vocabulary.py'))],
+                  capture_output=True, text=True)
+    good &= check(voc.returncode == 0, 'every rule-bearing file states the current rules',
+                  (voc.stdout.strip().splitlines() or [''])[-1] if voc.returncode else '')
+
     good &= check('no TODO in task.json', 'TODO' not in json.dumps(spec, ensure_ascii=False))
 
     # A round is served the sealed package at launch, so editing a statement mid-round silently

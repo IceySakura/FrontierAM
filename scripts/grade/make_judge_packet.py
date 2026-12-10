@@ -115,9 +115,12 @@ It fails the gate, and the contribution tiers never come into it.
 value: look for branching on instance characteristics, selection among several methods,
 post-processing, or fallback paths that produce the answer.
 
-**Place the submission yourself.** Work out its position under section 3's ledger and its score on
-section 4's axes from the submission's own text and proofs, rather than accepting the placement it
-argues for.
+**Place the submission yourself.** Read its premise coordinates off section 2's direction table and
+its objective value off section 1, work out its relation to every member of section 3's frontier
+table, and read the tier off section 4 — from the submission's own text and proofs, not from the
+placement it argues for. The submission is only required to state its own coordinates and its
+relation to the known level and the two trivial methods; the rest of the comparison is yours, and
+its absence is not a missing-content defect.
 
 ## Verdict format
 
