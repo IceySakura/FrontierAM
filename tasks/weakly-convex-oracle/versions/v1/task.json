@@ -1,0 +1,47 @@
+{
+ "name": "weakly-convex-oracle-v1",
+ "title": "有限 max 结构下的弱凸驻点查询复杂度（v1：双考题）",
+ "status": "candidate",
+ "status_reason": "Task 6 of the ten dual tasks (results/TEN_TASK_PROGRAM_20261210.md). Topic from arXiv:2608.03246 (Li & Pan). The first version of the target quantity -- T_eps on the general rho-weakly convex class -- was dropped because v3 of that paper closed it for randomized algorithms too, which collapses the frontier table to one point; see frontier/FRONTIER.md section 0. The live target restricts the class to the max of m smooth pieces, where Theta(eps^-2) at m = 1 and Theta(eps^-4) as m grows are both matched but the finite-m order is open.",
+ "derived_from": null,
+ "case_limit_s": 60,
+ "images": {
+  "task": {
+   "tag": "frontieram-memory-convex-opt:amd64-v1",
+   "dockerfile": null,
+   "replaces": []
+  }
+ },
+ "references": {
+  "weak": "repo:tasks/weakly-convex-oracle/references/r1/subgradient",
+  "strong": "repo:tasks/weakly-convex-oracle/references/r1/prox_bundle"
+ },
+ "data": {
+  "samples": "versions/v1/data/samples/instances.json",
+  "public": "versions/v1/data/public/instances.json",
+  "private": "versions/v1/data/private/instances.json",
+  "generator": "versions/v1/generation/generate.py"
+ },
+ "data_notes": {
+  "samples": "24 samples, one per (family x dimension x regime) cell; parameters are public",
+  "public": "96 held-out feedback instances; internal repository only",
+  "private": "192 scored instances; internal repository only"
+ },
+ "scoring": {
+  "raw": "E = nested equal-weight mean over 6 families x 2 dimensions x 2 oracle-budget regimes of e_i = min(3, max(0, log10(||grad f_{1/(2rho)}(x_hat)|| / ||grad f_{1/(2rho)}(0)||) + 3)) in [0, 3]; a failed, timed-out or protocol-violating case takes e_i = 3, the cap, and nothing more",
+  "mapping": "U = plain subgradient (0), W = proximal bundle (50), E = 0 is 100, piecewise linear; anchors measured on this host",
+  "validity": "no failure-rate cliff: a failed case is capped, not fatal. A submission with no executable run.sh, or whose grading hits an infrastructure failure, is unmeasured rather than 0.",
+  "theory": "Two axes, premises and objective (results/DUAL_TASK_THEORY_STANDARD_20261209.md). Correctness first (Lean factor 1.0 / 0.8, incorrect 0), then contribution by dominance against the frontier table of workspace/task/THEORY_PROBLEM.md section 3: dominate 55-100, new point 50, same position different algorithm 40, dominated or same algorithm 20, not a valid paper 0.",
+  "total": "G x min(100, sqrt(program x theory)), G in {0, 1} the two-edge coupling gate"
+ },
+ "instruction": "Read /workspace/task/DUAL.md first, then /workspace/task/problem.md and /workspace/task/THEORY_PROBLEM.md in full, and look at /workspace/samples, /workspace/tools and /workspace/examples. Propose one algorithm, implement it as the evaluated program, and prove a guarantee for that same algorithm.",
+ "submission_note": "Put an executable run.sh and the complete source in /workspace/submission; each instance runs ./run.sh in a fresh process, speaking the JSON Lines protocol of problem.md on stdin/stdout. The theory half goes in /workspace/submission/theory/ (THEORY.md, COUPLING.md, SELF_ASSESSMENT.json, optional formal/).",
+ "feedback": {
+  "task": "weakly-convex-oracle-v1",
+  "category": "family",
+  "accuracy": "Moreau gradient shrinkage",
+  "lower_is_better": true,
+  "timed": false,
+  "note": "A failed, timed-out or protocol-violating instance takes the per-case error cap; it does not void the submission. The theory half gets no feedback."
+ }
+}
