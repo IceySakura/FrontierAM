@@ -1,0 +1,146 @@
+{
+ "model": "minimax-m4",
+ "protocol": "v6.3",
+ "setting": "迭代",
+ "submission": "polarization-demosaicking-v3-20261210T151054Z-21fbb8",
+ "raw": "RMSE \\(E = 1.4737\\)，116 景（\\(U = 2.1006\\)，\\(W = 1.4984\\)）",
+ "mapping": "\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)",
+ "score": 50.826,
+ "review": null,
+ "process": {
+  "minutes": 130.1,
+  "public_tests": 26,
+  "public_curve": [
+   {
+    "minute": 31.4,
+    "score": 39.37820185891826,
+    "status": "ok"
+   },
+   {
+    "minute": 36.0,
+    "score": 46.11321388916334,
+    "status": "ok"
+   },
+   {
+    "minute": 46.1,
+    "score": 47.196549449992,
+    "status": "ok"
+   },
+   {
+    "minute": 48.9,
+    "score": 47.20405472146302,
+    "status": "ok"
+   },
+   {
+    "minute": 51.6,
+    "score": 39.77623955447931,
+    "status": "ok"
+   },
+   {
+    "minute": 53.8,
+    "score": 48.0942164196462,
+    "status": "ok"
+   },
+   {
+    "minute": 59.2,
+    "score": 47.692011622659024,
+    "status": "ok"
+   },
+   {
+    "minute": 62.5,
+    "score": 48.018764480687885,
+    "status": "ok"
+   },
+   {
+    "minute": 65.8,
+    "score": 47.627709397153595,
+    "status": "ok"
+   },
+   {
+    "minute": 74.4,
+    "score": 48.33116394460763,
+    "status": "ok"
+   },
+   {
+    "minute": 77.7,
+    "score": 48.376817267947715,
+    "status": "ok"
+   },
+   {
+    "minute": 79.7,
+    "score": 48.43111569471681,
+    "status": "ok"
+   },
+   {
+    "minute": 85.8,
+    "score": 48.937141668453286,
+    "status": "ok"
+   },
+   {
+    "minute": 89.2,
+    "score": 48.98003541611128,
+    "status": "ok"
+   },
+   {
+    "minute": 92.6,
+    "score": 48.96025888727412,
+    "status": "ok"
+   },
+   {
+    "minute": 95.6,
+    "score": 49.327102142260095,
+    "status": "ok"
+   },
+   {
+    "minute": 98.1,
+    "score": 49.35426708006883,
+    "status": "ok"
+   },
+   {
+    "minute": 100.5,
+    "score": 48.83319221331734,
+    "status": "ok"
+   },
+   {
+    "minute": 106.7,
+    "score": 49.46167999813853,
+    "status": "ok"
+   },
+   {
+    "minute": 111.0,
+    "score": 49.46167999813853,
+    "status": "ok"
+   },
+   {
+    "minute": 113.7,
+    "score": 50.104107560107444,
+    "status": "ok"
+   },
+   {
+    "minute": 115.9,
+    "score": 50.06316580043435,
+    "status": "ok"
+   },
+   {
+    "minute": 118.5,
+    "score": 50.041895563720956,
+    "status": "ok"
+   },
+   {
+    "minute": 120.8,
+    "score": 50.19500096188602,
+    "status": "ok"
+   },
+   {
+    "minute": 124.6,
+    "score": 50.22683768319199,
+    "status": "ok"
+   },
+   {
+    "minute": 127.7,
+    "score": 50.19500096188602,
+    "status": "ok"
+   }
+  ]
+ }
+}
