@@ -1,6 +1,6 @@
-# AMG v4 三件可运行负面测试
+# AMG v4 可运行负面测试
 
-`B2/`、`C1/`、`C2/` 各自是自包含提交；可复制单个目录，仅需 Python 3、NumPy 和 SciPy。每件单线程执行 `./run.sh input.npz output.npz`：NPZ 是给评测器的层级，stdout 的一行 JSON 是构造/选择记录，不参与评测。判词见[负面测试](../NEGATIVE_TESTS.md)文末。
+`B2/`、`B3/`、`C1/`、`C2/`、`D1/` 各自是自包含提交；`D1` 复用 `C2` 的程序，只换理论，测的是「目标值缺席」那条路径；可复制单个目录，仅需 Python 3、NumPy 和 SciPy。每件单线程执行 `./run.sh input.npz output.npz`：NPZ 是给评测器的层级，stdout 的一行 JSON 是构造/选择记录，不参与评测。判词见[负面测试](../NEGATIVE_TESTS.md)文末。
 
 在**本目录**复跑（`--workers` 是并行实例数，不是单例线程数）：
 
