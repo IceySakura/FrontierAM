@@ -95,7 +95,11 @@ def verify(packet: Path) -> bool:
         dom = v.get('dominance') or {}
         by, over = dom.get('dominated_by') or [], dom.get('dominates') or []
         same = v.get('same_algorithm_as')
-        if v.get('valid_paper') is False:
+        # Rule 1 fires for reasons the relations cannot show -- a false theorem, a proof gap, missing
+        # required content, an out-of-scope move -- so a verdict that declares invalid and names rule 1 is
+        # consistent whatever dominance it also reports. Deriving the tier from the relations alone called
+        # such a verdict inconsistent, which is the checker being naive, not the referee.
+        if v.get('valid_paper') is False or (tier == 'invalid' and 'rule 1' in str(v.get('rule_fired', '')).lower()):
             implied = 'invalid'
         elif by:
             implied = 'no_contribution'
