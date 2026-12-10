@@ -374,6 +374,17 @@ def _mco(out: Path) -> list[dict]:
     return rows
 
 
+def _wco(out: Path) -> list[dict]:
+    rows = []
+    for r in read_json(out / 'summary.json').get('rows', []):
+        reason = str(r.get('reason') or '')
+        status = ('passed' if r.get('ok') else 'timeout' if 'timeout' in reason else
+                  'crash' if 'eof' in reason or 'unknown_op' in reason else 'wrong')
+        rows.append({'id': r['id'], 'category': r['family'], 'regime': r['regime'], 'status': status,
+                     'accuracy': float(r.get('error', 3.0)), 'seconds': r.get('wall_s')})
+    return rows
+
+
 def _amg(out: Path) -> list[dict]:
     rows = []
     for r in read_json(out / 'summary.json').get('rows', []):
@@ -405,6 +416,7 @@ def _rows(task, store: Store, record: dict, partial: dict, which: str = 'candida
     rows = {'galaxy-gravity': _galaxy, 'polarization-demosaicking': _polarization, 'species-tree': _species,
             'ihvp-sequence': _ihvp, 'blackbox-cubature': _cubature, 'hss-approximation': _hss,
             'memory-convex-opt': _mco, 'galerkin-amg': _amg, 'sfm-query-complexity': _sfm,
+            'weakly-convex-oracle': _wco,
             'continuum-estimation': _continuum, 'fluorescence-deconvolution': _fluorescence, 'pdhcg-qp': _pdhcg,
             }.get(family(task.name), lambda o: _trajectory(task, o))(out)
     if task.name == 'continuum-estimation-v2':   # a case's term of R = 12 + mean log10 loss (loss clipped to [1e-12, 1])
@@ -633,7 +645,8 @@ def public_scope(task, store: Store, job: str) -> bool:
     if fam == 'continuum-estimation':  # feedback: the 15 held-out cases (since 2026-11-26); public: the 8 examples
         summary = grade / 'candidate/summary.json'
         return read_json(summary).get('partition') in ('feedback', 'public') if summary.exists() else True
-    if fam in ('blackbox-cubature', 'hss-approximation', 'memory-convex-opt', 'galerkin-amg'):
+    if fam in ('blackbox-cubature', 'hss-approximation', 'memory-convex-opt', 'galerkin-amg',
+               'sfm-query-complexity', 'weakly-convex-oracle'):
         part = read_json(grade / 'metrics.json')['parts'].get('candidate', {}) if (grade / 'metrics.json').exists() else {}
         return part.get('data', 'public') == 'public'
     if fam == 'galaxy-gravity':
