@@ -30,8 +30,9 @@
   "mapping": "Program score: E >= U -> 0; W <= E < U -> 50*(U-E)/(U-W); E < W -> 100-50*E/W. U = Weak-RandLocal (r1 with the v6 protocol), W = the locally measured r6 Fujishige-Wolfe reference descended from CJK2.",
   "anchors_private": {
    "U": 1.0,
-   "W": 0.32610998225849336,
-   "status": "measured 2026-12-10 on this host via arena/operator_drivers/sfm_query_complexity_v6.py over all 72 private instances, grade-12, baseline sfm-query-complexity-v6-20261210T082459Z-11fb60. Weak used the full 64n cap on every case (21 exact, longest case 10.896 s); strong used the public-frozen floor(20.92n) internal target (70 exact, two nonexact cases charged at the cap, longest case 1.011 s)."
+   "W": 0.3273,
+   "status": "measured 2026-12-10 on this host via arena/operator_drivers/sfm_query_complexity_v6.py over all 72 private instances, baseline sfm-query-complexity-v6-20261210T083654Z-d41793, with the stopping target rounded to 21n. Weak spends the full 64n cap on every case (21 of them exact, but it never stops early, so its query count is the cap and U = 1). The same reference measures W = 0.3082 on the 48 public cases: the 0.0191 gap between public and private is this task's noise floor, and it is fifteen times the 0.0013 that a finer stopping target (20.92n) bought on the public set, which is why the target is a round number. Both figures and the finer sweep are in references/r6/SELECTION.md.",
+   "W_public": 0.3082
   },
   "theory": "THEORY_PROBLEM.md sections 3-4: compare premises and the query-count objective with the frontier. Invalid papers score 0; dominated or same algorithm 20; dominance 55–100; same position but different algorithm 40; a new point incomparable with every member 50, in that order of precedence. Apply the Lean factor (1.0 fully formalised core result; otherwise 0.8).",
   "total": "G * min(100, sqrt(program * theory)). G is 1 only when algorithm-code and algorithm-theory both pass and at least one scored instance satisfies all instance premises. Missing theory/COUPLING.md forces G = 0. See THEORY_PROBLEM.md sections 6-7."
