@@ -15,7 +15,14 @@ import numpy as np
 
 STRONG = Path(__file__).resolve().parent / "strong"
 sys.path.insert(0, str(STRONG))
-from anchor import Oracle, correct
+from anchor import Oracle, correct, price
+
+
+def cut_value(mask, n):
+    """Balanced path cut plus a modular term."""
+    sel = [bool(mask & (1 << i)) for i in range(n)]
+    return sum(0.5 for i in range(1, n) if sel[i - 1] != sel[i]) + sum(
+        ((i + 0.5) * 2 - n) / n for i in range(n) if sel[i])
 
 
 class TestAnchor(unittest.TestCase):
@@ -45,13 +52,21 @@ class TestAnchor(unittest.TestCase):
         self.assertTrue(np.all(weights >= 0))
         self.assertAlmostEqual(float(weights.sum()), 1)
 
-    def wire_run(self, iid, n, budget):
-        # A balanced cut plus modular term; no info beyond values goes back.
-        def value(mask):
-            sel = [bool(mask & (1 << i)) for i in range(n)]
-            return sum(0.5 for i in range(1, n) if sel[i - 1] != sel[i]) + sum(
-                ((i + 0.5) * 2 - n) / n for i in range(n) if sel[i])
+    def test_priced_atoms_minor_and_global_are_feasible(self):
+        n = 7
+        o = Oracle(n, 2 * n, lambda packed, count: [cut_value(m, n) for m in packed])
+        for ids, lower in (([0, 1, 2, 3, 4, 5, 6], 0), ([1, 2, 4], 1 << 5)):
+            ids = np.array(ids)
+            d = np.linspace(1., -1., len(ids))
+            q = price(o, ids, np.argsort(d), d, lower)
+            for mask in range(1 << len(ids)):
+                ind = [j for j in range(len(ids)) if mask & (1 << j)]
+                lift = lower | sum(1 << int(ids[j]) for j in ind)
+                self.assertLessEqual(q[ind].sum(), cut_value(lift, n) - cut_value(lower, n) + 1e-12)
+            self.assertAlmostEqual(q.sum(), cut_value(lower | sum(1 << int(i) for i in ids), n)
+                                   - cut_value(lower, n))
 
+    def wire_run(self, iid, n, budget):
         with subprocess.Popen(["./run.sh"], cwd=STRONG, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                               text=True) as proc:
             def send(message):
@@ -83,7 +98,7 @@ class TestAnchor(unittest.TestCase):
                     self.assertLess(m, 1 << n)
                     self.assertNotIn(m, masks_seen)
                     masks_seen.add(m)
-                send({"op": "values", "values": [value(m) for m in masks]})
+                send({"op": "values", "values": [cut_value(m, n) for m in masks]})
             self.assertTrue(trace)
             self.assertEqual(trace[-1]["op"], "result")
             proc.stdin.close()
@@ -99,6 +114,12 @@ class TestAnchor(unittest.TestCase):
         for budget in (0, 1, 5):
             with self.subTest(budget=budget):
                 self.wire_run("fixture", 13, budget)
+
+    def test_wire_matches_small_brute_force(self):
+        n = 9
+        trace = self.wire_run("toy", n, 12 * n)
+        got = sum(1 << i for i in trace[-1]["subset"])
+        self.assertAlmostEqual(cut_value(got, n), min(cut_value(m, n) for m in range(1 << n)))
 
 
 if __name__ == "__main__":

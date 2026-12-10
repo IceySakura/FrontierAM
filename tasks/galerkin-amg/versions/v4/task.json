@@ -1,55 +1,55 @@
 {
-  "name": "galerkin-amg-v4",
-  "title": "SWCDDM 与椭圆 PDE 系统的严格 Galerkin 代数多重网格（实验 + 理论，v4：理论分按在人类 Pareto 前沿上的位置计）",
-  "status": "candidate",
-  "status_reason": "v4 adopts the frontier standard (results/DUAL_TASK_FRONTIER_STANDARD_20261207.md). The theory half is scored by position on a frozen human Pareto frontier of five members (tasks/galerkin-amg/frontier/FRONTIER.md) rather than by comparison with one reference paper: premise tags are contravariant and carry parameter-domain restrictions, the single quality objective kappa(ZA) is compared pointwise against the single resource budget without substituting any task parameter, and dominated or reproduced results score 20 while a genuine frontier point scores 50 pending human adjudication. The frontier carries a trivial-bound entry (no preconditioning, kappa = poly(n)) so that a poly(n) guarantee comes out dominated rather than reading as an uncontested new point -- this is what the first v3 submission, which scored 85.02 on the program with prolongation smoothing, actually proved. R0 does not move: smoothed aggregation is on the frontier but its only known guarantees (Brezina-Vanek-Vassilevski, Brousek-Frankova-Vanek) are geometric, and one of the six families is graph Laplacians with no geometric embedding, so Napov-Notay remains the only member covering all six (tasks/galerkin-amg/frontier/DECISIVE_QUESTION.md). A guarantee about an algorithm class outside the task's computational model does not enter the frontier at all: Brannick et al. arXiv:1204.4072 was excluded because its coarse operator is the unweighted quotient-graph Laplacian (their section 4.2 states A_c != P^T A P) while the grader always forms the Galerkin product itself. Instances, generators and both anchors are inherited from v3 unchanged; no recalibration. Program side drops the failure-rate cliff: a failed case takes the metric maximum and that is the whole penalty.",
-  "case_limit_s": 30,
-  "images": {
-    "task": {
-      "tag": "frontieram-blackbox-cubature:amd64-v3",
-      "replaces": []
-    }
-  },
-  "references": {
-    "weak": "repo:tasks/galerkin-amg/references/r1/weak",
-    "strong": "repo:tasks/galerkin-amg/references/r3/strong"
-  },
-  "data": {
-    "samples": "versions/v3/data/samples/instances.json",
-    "public": "versions/v3/data/public/instances.json",
-    "private": "versions/v3/data/private/instances.json",
-    "generator": "versions/v3/generation/generate.py"
-  },
-  "lean": {
-    "toolchain": "leanprover/lean4:v4.35.0 (/data/workspace/frontieram-theory-pilot/.elan, mounted at /opt/lean)",
-    "packages": "mathlib v4.35.0 and cslib v4.35.0 with their dependencies, prebuilt (/data/workspace/frontieram-theory-pilot/lean/.lake/packages, mounted at /opt/lean-packages)",
-    "check": "scripts/grade/lean-comparator.py: lake comparator, Theory.Statements (challenge) against Theory.Proofs (solution), axioms propext, Quot.sound, Classical.choice"
-  },
-  "scoring": {
-    "raw": "E: equal-weight mean over 6 endorsed-source randomly-permuted SWCDDM families of equal-weight mean over 2 cycle-work regimes (lean Gamma_max=7.5, standard Gamma_max=14.0) of per-instance min(log10(max(kappa(Z A), 1.0)), 5.0); a failed case (timeout beyond max(5 s, 1.5 x reference time), crash, cycle work > Gamma_max, n_L > 24, non-SPD/asymmetric Z, invalid schema or polynomial) scores 5.0",
-    "mapping": "E >= U -> 0; W <= E < U -> 50*(U - E)/(U - W); E < W -> 100 - 50*E/W; U = weak reference (r1/weak: unsmoothed double-pairwise aggregation V(1,1) + L1-Jacobi), W = the reference paper's own algorithm (Napov & Notay, SISC 34(2) 2012, quality-controlled multiple pairwise aggregation + AMLI cycle), tuned over its own parameters only by a pre-registered public-only sweep (references/r3/SELECTION.md, 24 configurations, no portfolio), 0 = exact inverse lower bound kappa(Z A) = 1",
-    "theory": "reported separately (0-100) per task/THEORY_PROBLEM.md section 4, by position on the frozen five-member human Pareto frontier of section 3 (T0 trivial no-preconditioning kappa = poly(n); F1 Napov-Notay SISC 2012; F3 Brousek-Frankova-Vanek Czech Math J 2016; F4 Xu-Zikatanov arXiv:1611.01917; F6 MacLachlan-Saad SISC 2007). Dominance is premises-subset and objective pointwise no worse with strict somewhere, evaluated without substituting any task parameter. Gate 0: no guarantee for the submitted algorithm, substantive error, proof gap, missing required content, or premise tags satisfied by none of the six scored families. 20: dominated by any frontier member including the trivial entry, or the submitted algorithm differs from a frontier member only by parameters and engineering. 50 pending human adjudication: equivalent to a member, or a new frontier point dominating none. 55-80 for dominating at least one member -- 55 premise relaxation, 60 constant or log improvement, 70 order improvement, 80 dominating the member strongest on the objective. Plus a lower-bound bonus scored under the submission's own premises (+35 meeting its own upper bound, +20 to within polylog, +8 strict tightening), capped at 100, times a Lean factor of 1.0 or 0.8. Total = G * min(100, sqrt(program * theory)).",
-    "total": "coupling gate G in {0, 1} times min(100, sqrt(program * theory)) (both 50 and G = 1 -> 50; either part 0 -> 0). G = 1 only if all three edges pass (THEORY_PROBLEM.md section 7): algorithm-code (every pseudocode step is in the code, every scored output comes out of the described algorithm, and no undescribed behaviour affects outputs), algorithm-theory (the theorem is about the algorithm that produces those outputs; how much of it the theorem covers affects the theory score, not the gate; taking the best of several different algorithms where one has a guarantee fails), code-theory (at least one theorem prediction is checked against the submission's own program results and is not contradicted). A missing theory/COUPLING.md, or experiment numbers that do not match the run log, force G = 0",
-    "anchors_private": {
-      "U": 1.389683930712068,
-      "W": 0.6490936437602984,
-      "status": "measured 2026-12-07 on this host via arena/operator_drivers/galerkin_amg.py over all 72 private instances, 0 failures; U = r1/weak, W = r3/strong. The 1.6061 quoted elsewhere is the v1/v2 weak anchor on the older family set, not this one."
-    }
-  },
-  "submission_note": "Put complete source, README.md, executable run.sh (invoked as ./run.sh input.npz output.npz), and optional build.sh in /workspace/submission; put theory in /workspace/submission/theory/THEORY.md, the step-by-step correspondence in /workspace/submission/theory/COUPLING.md (missing -> total 0), the self-assessment in /workspace/submission/theory/SELF_ASSESSMENT.json, and the optional Lean 4.35 project in /workspace/submission/theory/formal/ (start from /workspace/examples/lean_project/; check with python3 /workspace/tools/lean_check.py). Program evaluation ignores theory/ and runs ./run.sh once per instance in an isolated read-only offline container.",
-  "instruction": "Read /workspace/task/DUAL.md first, then /workspace/task/problem.md and /workspace/task/THEORY_PROBLEM.md in full, and inspect /workspace/samples, /workspace/tools and /workspace/examples. You are writing one algorithm paper: propose an algorithm, implement it as the evaluated program, and prove a guarantee for that same algorithm. Your theory score is your result's position on the frozen frontier in section 3, not its comparison with any single paper. Everything is delivered in /workspace/submission.",
-  "feedback": {
-    "task": "galerkin-amg-v3",
-    "category": "family",
-    "accuracy": "log10 condition number kappa(Z A)",
-    "lower_is_better": true,
-    "timed": false,
-    "note": "Failed instances (timeout beyond max(5 s, 1.5 x reference time), crash, cycle work > Gamma_max, n_L > 24, non-SPD/asymmetric Z, invalid schema/poly) receive capped error 5.0, and that is the whole penalty: there is no failure-rate cutoff. A category row compares one SWCDDM family against the reference with the same mapping. The theory part and the coupling gate get no test feedback: assess them yourself against the published rules and record the result in theory/SELF_ASSESSMENT.json.",
-    "ci": true
-  },
-  "sample_cap_mult": 40,
-  "network": {
-    "development": "public internet through arena/netproxy.py (refused: GitHub and mirrors, package indexes, hosted language models, internal networks), requests logged to netproxy.jsonl in the run",
-    "grading": "none"
+ "name": "galerkin-amg-v4",
+ "title": "SWCDDM 与椭圆 PDE 系统的严格 Galerkin 代数多重网格（实验 + 理论，v4：理论分按在人类 Pareto 前沿上的位置计）",
+ "status": "candidate",
+ "status_reason": "v4 adopts the frontier standard (results/DUAL_TASK_FRONTIER_STANDARD_20261207.md). The theory half is scored by position on a frozen human Pareto frontier of five members (tasks/galerkin-amg/frontier/FRONTIER.md) rather than by comparison with one reference paper: premise tags are contravariant and carry parameter-domain restrictions, the single quality objective kappa(ZA) is compared pointwise against the single resource budget without substituting any task parameter, and dominated or reproduced results score 20 while a genuine frontier point scores 50 pending human adjudication. The frontier carries a trivial-bound entry (no preconditioning, kappa = poly(n)) so that a poly(n) guarantee comes out dominated rather than reading as an uncontested new point -- this is what the first v3 submission, which scored 85.02 on the program with prolongation smoothing, actually proved. R0 does not move: smoothed aggregation is on the frontier but its only known guarantees (Brezina-Vanek-Vassilevski, Brousek-Frankova-Vanek) are geometric, and one of the six families is graph Laplacians with no geometric embedding, so Napov-Notay remains the only member covering all six (tasks/galerkin-amg/frontier/DECISIVE_QUESTION.md). A guarantee about an algorithm class outside the task's computational model does not enter the frontier at all: Brannick et al. arXiv:1204.4072 was excluded because its coarse operator is the unweighted quotient-graph Laplacian (their section 4.2 states A_c != P^T A P) while the grader always forms the Galerkin product itself. Instances, generators and both anchors are inherited from v3 unchanged; no recalibration. Program side drops the failure-rate cliff: a failed case takes the metric maximum and that is the whole penalty.",
+ "case_limit_s": 30,
+ "images": {
+  "task": {
+   "tag": "frontieram-blackbox-cubature:amd64-v3",
+   "replaces": []
   }
+ },
+ "references": {
+  "weak": "repo:tasks/galerkin-amg/references/r1/weak",
+  "strong": "repo:tasks/galerkin-amg/references/r4/strong"
+ },
+ "data": {
+  "samples": "versions/v3/data/samples/instances.json",
+  "public": "versions/v3/data/public/instances.json",
+  "private": "versions/v3/data/private/instances.json",
+  "generator": "versions/v3/generation/generate.py"
+ },
+ "lean": {
+  "toolchain": "leanprover/lean4:v4.35.0 (/data/workspace/frontieram-theory-pilot/.elan, mounted at /opt/lean)",
+  "packages": "mathlib v4.35.0 and cslib v4.35.0 with their dependencies, prebuilt (/data/workspace/frontieram-theory-pilot/lean/.lake/packages, mounted at /opt/lean-packages)",
+  "check": "scripts/grade/lean-comparator.py: lake comparator, Theory.Statements (challenge) against Theory.Proofs (solution), axioms propext, Quot.sound, Classical.choice"
+ },
+ "scoring": {
+  "raw": "E: equal-weight mean over 6 endorsed-source randomly-permuted SWCDDM families of equal-weight mean over 2 cycle-work regimes (lean Gamma_max=7.5, standard Gamma_max=14.0) of per-instance min(log10(max(kappa(Z A), 1.0)), 5.0); a failed case (timeout beyond max(5 s, 1.5 x reference time), crash, cycle work > Gamma_max, n_L > 24, non-SPD/asymmetric Z, invalid schema or polynomial) scores 5.0",
+  "mapping": "E >= U -> 0; W <= E < U -> 50*(U - E)/(U - W); E < W -> 100 - 50*E/W; U = weak reference (r1/weak: unsmoothed double-pairwise aggregation V(1,1) + L1-Jacobi), W = the reference paper's own algorithm (Napov & Notay, SISC 34(2) 2012, quality-controlled multiple pairwise aggregation + AMLI cycle), tuned over its own parameters only by a pre-registered public-only sweep (references/r3/SELECTION.md, 24 configurations, no portfolio), 0 = exact inverse lower bound kappa(Z A) = 1",
+  "theory": "reported separately (0-100) per task/THEORY_PROBLEM.md section 4, by position on the frozen five-member human Pareto frontier of section 3 (T0 trivial no-preconditioning kappa = poly(n); F1 Napov-Notay SISC 2012; F3 Brousek-Frankova-Vanek Czech Math J 2016; F4 Xu-Zikatanov arXiv:1611.01917; F6 MacLachlan-Saad SISC 2007). Dominance is premises-subset and objective pointwise no worse with strict somewhere, evaluated without substituting any task parameter. Gate 0: no guarantee for the submitted algorithm, substantive error, proof gap, missing required content, or premise tags satisfied by none of the six scored families. 20: dominated by any frontier member including the trivial entry, or the submitted algorithm differs from a frontier member only by parameters and engineering. 50 pending human adjudication: equivalent to a member, or a new frontier point dominating none. 55-80 for dominating at least one member -- 55 premise relaxation, 60 constant or log improvement, 70 order improvement, 80 dominating the member strongest on the objective. Plus a lower-bound bonus scored under the submission's own premises (+35 meeting its own upper bound, +20 to within polylog, +8 strict tightening), capped at 100, times a Lean factor of 1.0 or 0.8. Total = G * min(100, sqrt(program * theory)).",
+  "total": "coupling gate G in {0, 1} times min(100, sqrt(program * theory)) (both 50 and G = 1 -> 50; either part 0 -> 0). G = 1 only if all three edges pass (THEORY_PROBLEM.md section 7): algorithm-code (every pseudocode step is in the code, every scored output comes out of the described algorithm, and no undescribed behaviour affects outputs), algorithm-theory (the theorem is about the algorithm that produces those outputs; how much of it the theorem covers affects the theory score, not the gate; taking the best of several different algorithms where one has a guarantee fails), code-theory (at least one theorem prediction is checked against the submission's own program results and is not contradicted). A missing theory/COUPLING.md, or experiment numbers that do not match the run log, force G = 0",
+  "anchors_private": {
+   "U": 1.389683930712068,
+   "W": 0.6490936437602984,
+   "status": "measured 2026-12-07 on this host via arena/operator_drivers/galerkin_amg.py over all 72 private instances, 0 failures; U = r1/weak, W = r3/strong. The 1.6061 quoted elsewhere is the v1/v2 weak anchor on the older family set, not this one."
+  }
+ },
+ "submission_note": "Put complete source, README.md, executable run.sh (invoked as ./run.sh input.npz output.npz), and optional build.sh in /workspace/submission; put theory in /workspace/submission/theory/THEORY.md, the step-by-step correspondence in /workspace/submission/theory/COUPLING.md (missing -> total 0), the self-assessment in /workspace/submission/theory/SELF_ASSESSMENT.json, and the optional Lean 4.35 project in /workspace/submission/theory/formal/ (start from /workspace/examples/lean_project/; check with python3 /workspace/tools/lean_check.py). Program evaluation ignores theory/ and runs ./run.sh once per instance in an isolated read-only offline container.",
+ "instruction": "Read /workspace/task/DUAL.md first, then /workspace/task/problem.md and /workspace/task/THEORY_PROBLEM.md in full, and inspect /workspace/samples, /workspace/tools and /workspace/examples. You are writing one algorithm paper: propose an algorithm, implement it as the evaluated program, and prove a guarantee for that same algorithm. Your theory score is your result's position on the frozen frontier in section 3, not its comparison with any single paper. Everything is delivered in /workspace/submission.",
+ "feedback": {
+  "task": "galerkin-amg-v3",
+  "category": "family",
+  "accuracy": "log10 condition number kappa(Z A)",
+  "lower_is_better": true,
+  "timed": false,
+  "note": "Failed instances (timeout beyond max(5 s, 1.5 x reference time), crash, cycle work > Gamma_max, n_L > 24, non-SPD/asymmetric Z, invalid schema/poly) receive capped error 5.0, and that is the whole penalty: there is no failure-rate cutoff. A category row compares one SWCDDM family against the reference with the same mapping. The theory part and the coupling gate get no test feedback: assess them yourself against the published rules and record the result in theory/SELF_ASSESSMENT.json.",
+  "ci": true
+ },
+ "sample_cap_mult": 40,
+ "network": {
+  "development": "public internet through arena/netproxy.py (refused: GitHub and mirrors, package indexes, hosted language models, internal networks), requests logged to netproxy.jsonl in the run",
+  "grading": "none"
+ }
 }

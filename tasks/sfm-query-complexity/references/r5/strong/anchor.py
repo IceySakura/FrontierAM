@@ -16,16 +16,16 @@ class Config:
     global_fraction: float = 0.60
     global_reserve: float = 1.0
     core: float = 0.45
-    reserve: float = 1.35
-    metric: float = 0.65
-    zoom_metric: float = 0.4
+    reserve: float = 1.45
+    metric: float = 0.631
+    zoom_metric: float = 0.45
     floor: float = 0.15
     width: str = "max"
     block: float = 0.13
     block_rank: str = "model"
     pairs: float = 0.1
     quality: float = 0.0
-    history: float = 0.18
+    history: float = 0.186
     retry: float = 0.0
     lift_blend: float = 1.0
 
