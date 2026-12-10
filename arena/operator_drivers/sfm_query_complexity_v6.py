@@ -82,6 +82,21 @@ def read_messages(stream, deadline: float, case_limit: float):
                 buf.extend(chunk)
 
 
+def send_message(fd: int, msg: dict, deadline: float, case_limit: float) -> None:
+    """A large oracle reply must not outlive the deadline if the candidate stops reading."""
+    data = memoryview((json.dumps(msg) + '\n').encode('ascii'))
+    while data:
+        rem = deadline - time.monotonic()
+        if rem <= 0:
+            raise TimeoutError(f'wall limit {case_limit:.1f}s exceeded')
+        try:
+            data = data[os.write(fd, data):]
+        except BlockingIOError:
+            with selectors.DefaultSelector() as sel:
+                sel.register(fd, selectors.EVENT_WRITE)
+                sel.select(timeout=rem)
+
+
 def run_instance(docker: list[str], cname: str, inst: dict, case_limit: float) -> dict:
     iid, n = str(inst['id']), int(inst['n'])
     t_max = query_limit(n)
@@ -101,13 +116,12 @@ def run_instance(docker: list[str], cname: str, inst: dict, case_limit: float) -
         [*docker, 'exec', '-i', '-u', f'{UID}:{UID}', cname, './run.sh'],
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
-    def send(msg):
-        proc.stdin.write((json.dumps(msg) + '\n').encode('ascii'))
-        proc.stdin.flush()
-
     queried, result_mask, failure = 0, None, None
     try:
-        send({'op': 'init', 'id': iid, 'n': n, 't_max': t_max, 'time_limit_s': case_limit})
+        stdin_fd = proc.stdin.fileno()
+        os.set_blocking(stdin_fd, False)
+        send_message(stdin_fd, {'op': 'init', 'id': iid, 'n': n, 't_max': t_max, 'time_limit_s': case_limit},
+                     deadline, case_limit)
         messages = read_messages(proc.stdout, deadline, case_limit)
         try:
             for msg in messages:
@@ -134,7 +148,7 @@ def run_instance(docker: list[str], cname: str, inst: dict, case_limit: float) -
                          else core.unpack_masks_b64(msg['bits_b64'], count, n))
                 vals = oracle.eval_batch(masks)
                 queried += count
-                send({'op': 'values', 'values': [float(v) for v in vals]})
+                send_message(stdin_fd, {'op': 'values', 'values': [float(v) for v in vals]}, deadline, case_limit)
         finally:
             messages.close()
 

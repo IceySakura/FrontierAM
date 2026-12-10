@@ -1,5 +1,7 @@
+import os
 import subprocess
 import sys
+import time
 import unittest
 from unittest.mock import patch
 
@@ -87,6 +89,16 @@ send('done', subset=[0])
         with patch.object(driver.core, 'SFMOracle', TinyOracle):
             with self.assertRaises(driver.OracleFault):
                 driver.run_instance(['docker'], 'sandbox', {**self.instance, 'instance_sha256': 'wrong'}, 2)
+
+    def test_large_reply_cannot_block_past_deadline(self):
+        read_fd, write_fd = os.pipe()
+        try:
+            os.set_blocking(write_fd, False)
+            with self.assertRaises(TimeoutError):
+                driver.send_message(write_fd, {'values': [0.0] * 100_000}, time.monotonic() + 0.1, 0.1)
+        finally:
+            os.close(write_fd)
+            os.close(read_fd)
 
 
 class FeedbackTest(unittest.TestCase):

@@ -1,12 +1,12 @@
 # sfm-query-complexity
 
-同一次会话完成两件事：在严格的次二次值预言机查询预算（\(6n\)、\(12n\)）内极小化隐藏置换的次模函数；并围绕 Ene–Nguyen（2026）的 \(O(n^2\log n)\) 精确上界、`CGJS22` 的 \(\Omega(n\log n)\) 确定性下界与开放问题 SFM-UB / SFM-LB 给出理论结果与 Lean 4.35 形式化。
+同一次会话完成两件事：以尽可能少的值预言机查询精确极小化隐藏置换的次模函数；并对同一算法证明查询复杂度保证，按人类前沿定位理论贡献。
 
 ## 目录结构
 
 | 目录 | 内容 |
 | --- | --- |
-| `versions/` | 题目的各个版本；当前版本 `v5/`，题面 `versions/v5/statement.md` |
+| `versions/` | 题目的各个版本；当前版本 `v6/`，题面 `versions/v6/statement.md` |
 | `references/` | 参照实现（现行路径见下文；`candidates/` 为复核中的候选） |
 | `solutions/<协议>/<模型>-<设置>-<序号>/` | 模型冻结提交的源码（`source/`）与成绩（`result.json`、`score.json`） |
 | `analysis/` | 这道题的专题分析与复核记录 |
@@ -21,22 +21,21 @@
 | `v3` | `sfm-query-complexity-v3` | 当前版本（2026-12-03）：按算法论文审稿口径计分，总分 = √(程序 × 理论) × 耦合等级（A 1.1 / B 1.0 / C 0.9）；子类参数须与 n 无关；可被读出的 graph_cut、cgjs_layered 两族已加固（私有集重生成，其余 4 族逐位不变）；强参照 r2 = 收缩–限制最小范数点法（预登记扫参从 30 个配置中选出），私有锚点 U=0.7197、W=0.3921（r1 W=0.3754 为旧私有集）；公开集为与私有集同分布的 48 例（参照选定后重抽，避免挑选偏差），公开 U=0.7054、W=0.3731，反馈附 95% 区间 |
 | `v4` | `sfm-query-complexity-v4` | 论文标准（2026-12-07）：六族取自有背书来源（DIMACS GENRMF 长/宽 s–t 最小割、Iyer–Bilmes / Jegelka 等凹复合模与聚簇凹、高斯 RBF 对数行列式 DPP、CGJS22 分层困难构造）；两个锚点同出 Chakrabarty–Jain–Kothari, NeurIPS 2014。本机私有锚点 U = 0.7053、W = 0.4323 |
 | `v5` | `sfm-query-complexity-v5` | 前沿标准（2026-12-07）：实例、生成器与锚点沿用 v4；理论按冻结的十九成员前沿定位，值查询预算轴自由；程序侧取消失败率断崖。$R_0$ 为单论文锚点 `CJK2`（作者修订版，前沿 `WOLFE` 一档，不被支配；实现 `r4`）；被 `EN26-T1` 支配的是会议存档版 `CJK14-A`。EN26 的确定性实现实测 0.7920，高于弱锚 0.7258，程序分 0 |
+| `v6` | `sfm-query-complexity-v6` | 实例与理论同 v5；程序改为精确极小化的查询数，失败例按 64n 计，使用在公开集预先调定内停目标的 r6 强参照。 |
 
 ## 题目背景
 
-次模函数极小化（SFM）的值预言机查询复杂度是组合优化的核心问题：最好的强多项式精确算法用 \(O(n^2\log n)\) 次查询（Ene–Nguyen, arXiv:2610.25403v2），确定性下界只有 \(\Omega(n\log n)\)（Chakrabarty–Graur–Jiang–Sidford, FOCS 2022），随机下界此前只有线性。是否存在次二次的精确算法（SFM-UB），以及随机算法是否需要超线性查询（SFM-LB），都是开放问题；Axelrod–Liu–Sidford（SODA 2020）给出 \(\tilde O(n/\varepsilon^2)\) 的近似算法。
-
-实验部分在 6 个互补的困难次模族（`graph_cut`、`hypergraph_cut`、`coverage_fl`、`logdet_dpp`、`smooth_concave`、`cgjs_layered`，\(n\in[160,384]\)，下标经隐藏随机排列打乱，所有变量都不可平凡消元，精确极小值经对偶认证）上，在两档预算（紧 \(6n\)、中 \(12n\)）下评测平滑对数相对次优度。
+次模函数极小化（SFM）的值预言机查询复杂度是组合优化的核心问题：最好的强多项式精确算法用 \(O(n^2\log n)\) 次查询（Ene–Nguyen, arXiv:2610.25403v2），确定性下界只有 \(\Omega(n\log n)\)（Chakrabarty–Graur–Jiang–Sidford, FOCS 2022）。实验在沿用的六族上，量返回精确极小集所花的值查询数；历史分层不再规定不同的查询预算。
 
 ## 题面、数据、评测器与参照在哪里
 
 | 内容 | 位置 |
 | --- | --- |
-| 题面 | versions/v3/statement.md（合并自 workspace/task/{DUAL,problem,THEORY_PROBLEM}.md） |
-| 公开开发材料 | versions/v3/data/samples/（12 样例）+ versions/v3/workspace/{tools,examples}/（含 Lean 4.35 模板与本地检查） |
-| 私有测试集 | versions/v3/data/public/（48 反馈例，与私有集同分布）与 versions/v3/data/private/（72 私有例，均仅存于内部仓库） |
-| 评测器 | 程序：arena/operator_drivers/sfm_query_complexity.py（沙箱 JSON 行值预言机，严格计数）；理论：评审加 Lean 比对器（scripts/grade/lean-comparator.py） |
-| 参照实现 | 弱参照 references/r1/weak/；强参照 references/r1/strong/（调参规则见 references/r1/SELECTION.md） |
+| 题面 | versions/v6/statement.md（合并自 workspace/task/{DUAL,problem,THEORY_PROBLEM}.md） |
+| 公开开发材料 | versions/v4/data/samples/（12 样例）+ versions/v6/workspace/{tools,examples}/（含 Lean 4.35 模板与本地检查） |
+| 私有测试集 | 沿用 versions/v4/data/ 的 48 反馈例与 72 私有例 |
+| 评测器 | 程序：arena/operator_drivers/sfm_query_complexity_v6.py（沙箱 JSON 行值预言机，宿主精确核对）；理论：评审加 Lean 比对器（scripts/grade/lean-comparator.py） |
+| 参照实现 | 弱参照 references/r6/weak/（r1 协议移植）；强参照 references/r6/strong/（见 references/r6/SELECTION.md） |
 
 ## 数据划分（协议 v6.3）
 
@@ -44,23 +43,23 @@
 | --- | --- |
 | samples（给模型） | 12 例（6 族 × 2 规模，通过宿主 Unix socket 预言机提供） |
 | public（不给，反馈用） | 48 例（6 族 × 2 档，与私有集同分布：每族每档从私有集的 6 个规模中轮转取 4 个，种子不同；不给模型，用于迭代反馈，反馈附 95% 区间） |
-| 反馈分类 | 6 个次模族（graph_cut、hypergraph_cut、coverage_fl、logdet_dpp、smooth_concave、cgjs_layered） |
+| 反馈分类 | 6 个次模族（genrmf_long、genrmf_wide、concave_over_modular、clustered_concave、logdet_dpp、cgjs_layered） |
 
 ## 评测依据
 
-- **时间与环境**：迭代设置，实验与理论共用 4 小时；单物理核、8 GiB 开发 / 4 GiB 评测，每例上限 30 秒；开发期允许经代理访问公开学术网站（屏蔽 GitHub、包索引与大模型服务），评测期断网只读。
-- **程序分**：每例平滑对数误差 \(e_i=\log_{10}(1+\min(\max(0,(f(\hat S)-f^*)/(-f^*)),1)/10^{-3})/\log_{10}(1+10^3)\in[0,1]\)（失败例记 1，超半数失败整份提交记 0），按 6 族 × 2 预算档等权平均得原始指标 \(E\)。映射：\(E\ge U\) 记 0；\(W\le E<U\) 记 \(50(U-E)/(U-W)\)；\(E<W\) 记 \(100-50E/W\)。
-- **理论分**：评审先过闸门（实质数学错误、关键证明缺口、缺必需内容、复述或 9 条平凡清单均记 0），再对照 `EN26-T1`、`CGJS22-T1.1`、`ALS20-T1` 定分带：v1 为最优匹配 100、闭合 85–95、实质改进 55–80（含随机超线性下界）、相当 50、较弱 10–45；v2（构造性试点）构造性结果 55–80，非构造性除闭合外上限 50，理论实现经核对且自己跑完时理论分 × 1.1。乘 Lean 4.35 形式化系数（主结论完整通过 `lake comparator` 1.0，忠实陈述 + 关键引理已证 0.9，无有效形式化 0.8）。
-- **总分**：v1、v2 为 \((\text{程序分}+\text{理论分})/2\)；v3 起为 \(\sqrt{\text{程序分}\times\text{理论分}}\) × 耦合等级（A 1.1 / B 1.0 / C 0.9）。参照 50，满分 100。
+- **时间与环境**：单物理核、8 GiB 开发 / 4 GiB 评测，每例硬时限 30 秒；评测期断网只读。
+- **程序分（v6）**：宿主免费核对提交的子集是否精确。成功例按已用查询数除以 \(64n\)，失败例记 1，无整批失败率门槛。按 6 族 × 2 历史分层等权平均得 \(E\)。\(E\ge U\) 记 0；\(W\le E<U\) 记 \(50(U-E)/(U-W)\)；\(E<W\) 记 \(100-50E/W\)。
+- **理论分与总分**：有效论文按（前提，查询数）与前沿表的支配关系定档，再乘 Lean 因子。总分为通过耦合闸门时的 \(\sqrt{\text{程序分}\times\text{理论分}}\)，否则为 0。详见题面。
 
 ## Baseline
 
-锚点随版本变过一次大的（v4 换了全部实例族），逐版本列明，避免拿旧值算新版本的分。
+锚点逐版本列明；v6 改量查询数，不能用早期版本的间隙锚点换算。
 
 | 版本 | 弱参照（0 分） | 强参照（50 分） | 本机 private 72 例 |
 | --- | --- | --- | --- |
 | `v1`–`v3` | `r1/weak`：随机局部搜索 Weak-RandLocal | `r1/strong`：缓存 QR 稳定化 Fujishige–Wolfe 最小范数点法 + 1-opt 打磨（[`references/r1/SELECTION.md`](references/r1/SELECTION.md)） | \(U = 0.7458\)、\(W = 0.2413\) |
 | `v4`、`v5` | 同上，但**实例族已全部换成有背书来源**，故需重测 | `r4/strong`：Chakrabarty–Jain–Kothari (NeurIPS 2014) 自身算法，仅在其发表过的参数网格内预登记扫参（[`references/r4/SELECTION.md`](references/r4/SELECTION.md)） | \(U = 0.7053\)、\(W = 0.4323\)（2026-12-07 实测） |
+| `v6` | `r6/weak`：r1 的协议移植，用满 \(64n\) | `r6/strong`：Fujishige–Wolfe，内部目标 \(\lfloor 20.92n\rfloor\)（[`references/r6/SELECTION.md`](references/r6/SELECTION.md)） | \(U = 1.0\)、\(W = 0.326110\)（2026-12-10 实测） |
 
 **理论侧**：`v1`–`v4` 对照若干篇参照定理；`v5` 起改为按冻结的十九成员人类 Pareto 前沿定位（[`frontier/FRONTIER.md`](frontier/FRONTIER.md)），值查询预算轴自由。原锚点定理 CJK14 已被 Ene–Nguyen（`arXiv:2610.25403v2`）定理 1 支配；但后者的确定性实现在本题预算下实测 \(E = 0.7885\)，高于弱锚 \(0.7367\)，程序分为 0，故程序锚点仍用 CJK14。
 
