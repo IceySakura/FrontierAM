@@ -96,19 +96,41 @@ v4 的程序半边是否就位、是否要把 v3.9 的理论附录接到 v4 上�
   （每题一个定理 + `profile.md` 问题设定 + `obligations.json` 证明义务 + 参考答案）。
   **它们给的是 topic 和前沿出处，不给程序半边**——程序半边要自己配。
 
-**关键发现：有几组题出自同一篇论文，且上界与下界配套。**这正是二元前沿表要的东西，
-不用自己拼凑出处。按这个标准筛出下面五道。
+**关键发现一：有几组题出自同一篇论文，且上界与下界配套。**这正是二元前沿表要的东西，
+不用自己拼凑出处。
 
-| # | 题 | 目标量 | 题库来源 | 为什么选它 |
+**关键发现二（否决了第一版选题）：`L3_distributed_opt` 整组的来源都不公开**——
+`metadata.md` 的 `arxiv_url` 要么是 `none`，要么是出题人本地路径
+（`local:/Users/xinyu/...`）。**L1 与 L2 的绝大多数是公开 arXiv 论文。**
+
+这条是硬约束，理由不是版权而是**可核验性**：前沿表是这道题宣称的「已知水平」，
+它的每一条都要能指到一个评审和模型都查得到的出处。源不公开，档案就没法核，
+模型也没法判断自己是不是在复现它。所以**五道新题全部只从公开来源里挑**。
+
+> 被否掉的原本首选：L3 q010–q013（Sharp Composite Localization and Geometry-Driven
+> Accelerated Proximal Optimization under Gradient-Dependent Smoothness，`arxiv_url: none`）。
+> 它的结构其实最漂亮——一篇论文同时给出凸/强凸的加速上界与配套的 prox-oracle 下界，
+> 主项 $\Theta(R\sqrt{\ell(\tau)/\varepsilon})$ 吻合，改进空间落在与 $\varepsilon$ 无关的加项、
+> 下界只覆盖确定性线性张成法、以及 $d<2N+1$ 的低维区。
+> **若日后这篇公开，它是第一顺位的备选。**
+
+| # | 题 | 目标量 | 来源（全部公开） | 为什么选它 |
 | --- | --- | --- | --- | --- |
-| 6 | **复合 prox-oracle 复杂度** | 达到 $\varepsilon$ 所需的（梯度，prox）调用数 $N$ | L3 q010–q013（**同一篇**：Sharp Composite Localization and Geometry-Driven Accelerated Proximal Optimization under Gradient-Dependent Smoothness） | **最强候选**。一篇论文同时给出凸（q010）与强凸（q011）的加速上界、以及凸（q012）与强凸（q013）的 prox-oracle 下界。下界形如：任何至多 $N$ 次值-梯度调用的确定性线性张成法，存在难实例使 $F-F^\star\ge cL_\tau R^2/(N+1)^2$，即 $N=\Omega(R\sqrt{L_\tau/\varepsilon})$。前提方向现成：凸/强凸、梯度依赖光滑 $\ell(\tau+\cdot)$ 对全局 $L$-光滑、$\tau$ 与 $R$ 已知与否、精确/非精确 prox、是否限定线性张成 |
-| 7 | **加速坐标下降复杂度** | 坐标梯度调用数 | L2 q010/q011/q012（同一篇的三个定理：全梯度加速、坐标加速、非均匀坐标加速） | 三个定理构成现成的阶梯，目标量单一，前沿清楚 |
-| 8 | **误差反馈压缩下的去中心化优化** | 通信比特数 | L3 q003/q004（CED-EF）、q006/q007（ACDC 带无偏压缩的近最优加速一致性）、L1 q006（EF21） | 与 6、7 的资源轴不同（比特而非 oracle 调用），题型不重复 |
-| 9 | **弱凸非光滑非凸的驻点复杂度** | 达到 $\varepsilon$-驻点的 oracle 调用数 | L2 q021/q022/q023（同一篇三档下界：informal、zero-respecting、deterministic） | 下界三档齐全；上界要从文献补（Davis–Drusvyatskiy 一脉） |
-| 10 | **变分不等式的随机 extragradient** | 随机 oracle 调用数（按 gap） | L2 q014–q020（七个定理：I-SEG/S-SEG 的条件 gap、非平方发散、高概率紧性） | 材料最厚，但发散型结论多，**出题时要先确认目标量能定成单一标量**，定不下来就换 L2 q004–q006（近端次梯度）或 q007–q009（Bregman 投影梯度） |
+| 6 | **弱凸优化的确定性 oracle 复杂度** | 达到 $\varepsilon$-驻点所需的 oracle 调用数 | L2 q021/q022/q023，**同一篇**：*Optimal Deterministic Oracle Complexity for Weakly Convex Optimization*，`arXiv:2608.03246v1` | **最强候选**。标题里的 "Optimal" 意味着这篇把目标量**刻画到了最优**，三个定理是三档下界（informal / zero-respecting / deterministic），正好把前沿钉死；上界从 Davis–Drusvyatskiy 一脉补，也全公开。目标量单一且就是 oracle 调用数，与程序半边逐字对得上 |
+| 7 | **加速坐标下降的复杂度** | 坐标梯度调用数 | L2 q010/q011/q012，同一篇：*A Few Accelerated Algorithms for Convex Optimization*，`arXiv:2608.04884v1` | 三个定理（全梯度加速、坐标加速、非均匀坐标加速）构成现成阶梯，前提方向清楚（均匀 vs 非均匀采样、坐标 Lipschitz 常数已知与否、强凸与否） |
+| 8 | **压缩通信下的分布式优化** | 通信比特数 | L1 q006 *EF21*，`arXiv:2106.05203v1`；可配 L1 q001 ADMM `arXiv:1307.5561v4`、q002 EXTRA `arXiv:1404.6264v4`、q003 *Harnessing Smoothness* `arXiv:1605.07112v2` | 资源轴与 6、7、9、10 都不同（比特而非 oracle 调用），题型不重复；EF21 是公认的已知水平，经典三篇把两端与中间都填满 |
+| 9 | **变分不等式的随机 extragradient** | 随机 oracle 调用数（按 gap） | L2 q014–q020，同一篇：*On Same-Sample and Independent-Sample Stochastic Extragradient*，`arXiv:2608.06182v1` | 七个定理，既有上界也有发散型反例，前沿能摆满。**风险**：发散结论多，出题时要先确认目标量能定成单一标量 |
+| 10 | **Bregman 投影梯度的迭代收敛** | 达到 $\varepsilon$ 所需的 Bregman 投影次数 | L2 q007/q008/q009，同一篇：*On the Iterate Convergence of Bregman Projected Gradient*，`arXiv:2608.05035v1` | 三个定理（收敛、线性收敛、SKL 指数与严格互补）层次清楚。**备选**：L2 q004–q006 近端次梯度 `arXiv:2608.05460v1` |
 
 **程序半边怎么配**：6、7、9、10 都是「在固定 oracle 预算下最小化某个量」，
-与 `memory-convex-opt` 的程序半边同构（只是把字节预算换成调用计数），可以照它的驱动模式建；
+与 `memory-convex-opt` 的程序半边同构（只是把字节预算换成调用计数），可以照它的驱动模式建：
+生成器 + `data/{samples,public,private}` + 一个数调用次数的驱动 + 弱/强两个参照。
+MCO v4 的整份程序半边只有 100K 数据、28K 生成器、316 行驱动，规模可控。
 8 的资源是通信比特，要另做一个计量器。
+
+**出题时必须自己核的事**：题库给的是「照这篇论文的设定证这条定理」，
+它**不保证**那条定理在我们的前沿表上处在什么位置，也不列同一问题上的其他工作。
+前沿表的其余成员（两端平凡方法、经典上下界）要自己从公开文献补齐并核验状态，
+按配方 §3 给稳定 ID、按 §0 做四条自检。
 
 挖题时按配方 §0 逐条自检，不满足四条的直接换题。
