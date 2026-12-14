@@ -17,7 +17,7 @@ RECAL=$PWD/.runtime-recal
 CONIC=$PWD/.runtime-conic-v3
 # grading order: species and exponential first (user 12-01), galaxy (the costliest) last among the board tasks, then the
 # program tasks of the dual tasks' snapshots (experiment part only, user 12-02)
-SPARE="species-tree-v3 exponential-v3 continuum-estimation fluorescence-deconvolution blackbox-cubature-v2 trajectory-covariance-v2 galaxy-gravity-v4 exponential-v3.1 exponential-dual-v2 hss-approximation-v1"
+SPARE="species-tree-v3 exponential-v3 continuum-estimation-v2 fluorescence-deconvolution-v2 blackbox-cubature-v4 trajectory-covariance-v2 galaxy-gravity-v4 exponential-v3.1 exponential-dual-v2 hss-approximation-v1"
 PAUSE_CONIC=var/raw/scale-curves/pause-conic   # while present, the conic snapshots wait (memory for the tasks above)
 export PYTHONPATH=$PWD
 say() { echo "{\"time\": \"$(date +%FT%T)\", $1}" >> $LOG; }

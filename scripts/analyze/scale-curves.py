@@ -41,23 +41,24 @@ FORMAL = ROOT / 'var/stores/store-v63'
 CURVES = ROOT / 'var/stores/store-curves'
 OUT = ROOT / 'var/raw/scale-curves'
 TAGS = {'gpt-6.2-sol': 'sol62', 'gpt-6-astra': 'astra', 'gpt-6.1-sol': 'sol', 'claude-opus-5-5': 'opus', 'hy4': 'hy4',
-        'qwen4-max': 'qwen4', 'qwen3.8-max-0902': 'qwen', 'glm-5.4': 'glm', 'glm-5.3': 'glm53',
+        'qwen4-max': 'qwen4', 'qwen3.8-max-0902': 'qwen', 'minimax-m4': 'minimax4', 'glm-5.4': 'glm', 'glm-5.3': 'glm53',
         'minimax-m3.1-flash': 'minimax', 'intern-s2': 'intern'}
 # task -> (family, v6.3 result-group version)
-TASKS = {'continuum-estimation': ('continuum-estimation', 'v1'), 'fluorescence-deconvolution': ('fluorescence-deconvolution', 'v1'),
-         'blackbox-cubature-v2': ('blackbox-cubature', 'v2'), 'ihvp-sequence-v4': ('ihvp-sequence', 'v4'),
+TASKS = {'continuum-estimation-v2': ('continuum-estimation', 'v2'),
+         'fluorescence-deconvolution-v2': ('fluorescence-deconvolution', 'v2'),
+         'blackbox-cubature-v4': ('blackbox-cubature', 'v4'), 'ihvp-sequence-v4': ('ihvp-sequence', 'v4'),
          'polarization-demosaicking-v3': ('polarization-demosaicking', 'v3'), 'conic': ('conic', 'v3'),
          'trajectory-covariance-v2': ('trajectory-covariance', 'v2'), 'species-tree-v3': ('species-tree', 'v3'),
          'exponential-v3': ('exponential', 'v3'), 'galaxy-gravity-v4': ('galaxy-gravity', 'v4')}
-SUITE_TASKS = {'blackbox-cubature-v2', 'conic', 'trajectory-covariance-v2', 'species-tree-v3', 'exponential-v3',
+SUITE_TASKS = {'conic', 'trajectory-covariance-v2', 'species-tree-v3', 'exponential-v3',
                'galaxy-gravity-v4', 'exponential-v3.1', 'exponential-dual-v2'}
 # scored against a reference suite, which their scorers read from the candidate's store (scripts/rounds/v63-grade.sh)
 REFERENCE_TASKS = {'trajectory-covariance-v2', 'species-tree-v3', 'galaxy-gravity-v4'}
 EXP_PANEL = ('var/stores/store', 'suite-exponential-v2-20261109T032227Z-c09381')   # as scripts/rounds/v63-grade.sh
-# Linear-anchor tasks whose reference changed after their snapshots were graded (fluorescence r2, continuum r2,
-# polarization r3): every snapshot is scored from its raw error on the formal store's active anchors, as the formal
-# rescoring did (scripts/rounds/*-rescore.py).
-LINEAR_TASKS = {'continuum-estimation', 'fluorescence-deconvolution', 'polarization-demosaicking-v3'}
+# Linear-anchor tasks: every snapshot is scored from its raw error on the formal store's active anchors, so a reference
+# that changes after the snapshot was graded is followed, as the formal rescoring did (scripts/rounds/*-rescore.py).
+LINEAR_TASKS = {'continuum-estimation-v2', 'fluorescence-deconvolution-v2', 'polarization-demosaicking-v3'}
+RESCORED_TASKS = {'polarization-demosaicking-v3'}   # reference changed after its snapshots were graded (r3)
 # Costly tasks (results/OPEN_ITEMS.md, 11-27 plan): only the latest snapshot at each checkpoint is graded, so their curves
 # are exact at the checkpoints; conic on a fixed stratified third of its instances, scored against the reference's and
 # the weak anchor's rates on the same instances.
@@ -517,7 +518,8 @@ MINUTES = 240
 MARKS = (60, 120, 180, 240)
 NAMES = {'gpt-6.2-sol': 'GPT-6.2 Sol', 'gpt-6-astra': 'GPT-6 Astra', 'gpt-6.1-sol': 'GPT-6.1 Sol',
          'claude-opus-5-5': 'Claude Opus 5.5', 'hy4': 'Hunyuan 4', 'qwen4-max': 'Qwen4 Max', 'qwen3.8-max-0902': 'Qwen3.8 Max',
-         'glm-5.4': 'GLM-5.4', 'glm-5.3': 'GLM-5.3', 'minimax-m3.1-flash': 'MiniMax M3.1 Flash', 'intern-s2': 'Intern S2',
+         'minimax-m4': 'MiniMax M4', 'glm-5.4': 'GLM-5.4', 'glm-5.3': 'GLM-5.3',
+         'minimax-m3.1-flash': 'MiniMax M3.1 Flash', 'intern-s2': 'Intern S2',
          'deepseek-flash': 'DeepSeek Flash'}
 SITE = ROOT / 'dashboard'   # committed with the pages (scripts/rounds/publish-now.sh)
 
@@ -726,7 +728,7 @@ def export() -> None:
             notes.append('只评每个检查点（' + '、'.join(map(str, CHECKPOINTS)) + ' 分钟）时最新的快照，曲线在检查点上是准确的'
                          + ('；在固定的三分之一实例（按锥族与参照是否解出分层）上评，0 分点与参照解出率取同一批实例上的值'
                             if task == 'conic' else '') + '。')
-        if task in LINEAR_TASKS:
+        if task in RESCORED_TASKS:
             notes.append('本题此后换了参照：快照分按现行参照的锚点由原始误差重算，与正式成绩一致。')
         if task == 'exponential-v3':
             notes.append('快照不做正式评分中的 CPU 复查（需要长时间空闲的机器）。')
