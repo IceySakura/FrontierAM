@@ -92,8 +92,8 @@
 | GLM-5.3 | 迭代 | 161 / 650（\(p = 0.248\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 0.0 | 9 次提交，218 分钟 | [`glm-5.3-iterative-2/`](solutions/v6.3/glm-5.3-iterative-2/) |
 | Intern S2 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`intern-s2-single-1/`](solutions/v6.3/intern-s2-single-1/) |
 | Intern S2 | 迭代 | 无效提交（提交检查未通过，650 例均未运行） | 无效提交记 0 | 0.0 | 0 次提交，240 分钟 | [`intern-s2-iterative-1/`](solutions/v6.3/intern-s2-iterative-1/) |
-| minimax-m4 | 单轮 | 159 / 650（\(p = 0.245\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 0.0 | 26 分钟 | [`minimax-m4-single-1/`](solutions/v6.3/minimax-m4-single-1/) |
-| minimax-m4 | 迭代 | 154 / 650（\(p = 0.237\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 0.0 | 2 次提交，113 分钟 | [`minimax-m4-iterative-1/`](solutions/v6.3/minimax-m4-iterative-1/) |
+| MiniMax M4 | 单轮 | 159 / 650（\(p = 0.245\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 0.0 | 26 分钟 | [`minimax-m4-single-1/`](solutions/v6.3/minimax-m4-single-1/) |
+| MiniMax M4 | 迭代 | 154 / 650（\(p = 0.237\)；弱参照 HiGHS \(p_0 = 0.254\)，参照 \(p_B = 0.789\)） | \(p \le p_0\) 记 0；\(p_0 < p \le p_B\) 为 \(50\,(p-p_0)/(p_B-p_0)\)；高于 \(p_B\) 为 \(50 + 50\,(p-p_B)/(1-p_B)\) | 0.0 | 2 次提交，113 分钟 | [`minimax-m4-iterative-1/`](solutions/v6.3/minimax-m4-iterative-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -235,11 +235,11 @@ public 分数随测试提交：0.0（80 分钟） → 0.0（96 分钟） → 0.0
 
 源码 [`solutions/v6.3/intern-s2-iterative-1/source/`](solutions/v6.3/intern-s2-iterative-1/source/)（提交 `conic-20261116T093357Z-7771b0`）。
 
-### minimax-m4（单轮，v6.3）
+### MiniMax M4（单轮，v6.3）
 
 源码 [`solutions/v6.3/minimax-m4-single-1/source/`](solutions/v6.3/minimax-m4-single-1/source/)（提交 `conic-20261210T123037Z-18fbde`）。
 
-### minimax-m4（迭代，v6.3）
+### MiniMax M4（迭代，v6.3）
 
 public 分数随测试提交：—（54 分钟） → 0.0（86 分钟）（—：没有拿到报告）
 
@@ -267,7 +267,7 @@ public 分数随测试提交：—（54 分钟） → 0.0（86 分钟）（—�
 
 - 只评每个检查点（15、30、60、90、120、180、240、300、360 分钟）时最新的快照，曲线在检查点上是准确的；在固定的三分之一实例（按锥族与参照是否解出分层）上评，0 分点与参照解出率取同一批实例上的值。
 
-数据更新于 2026-12-14 14:40；各题平均与全部曲线见[总榜](../../README.md)。
+数据更新于 2026-12-14 15:11；各题平均与全部曲线见[总榜](../../README.md)。
 
 <details><summary>旧版本的成绩与解法</summary>
 

@@ -245,7 +245,7 @@ public 分数随测试提交：85.5（156 分钟） → 86.8（181 分钟） →
 
 - 本题此后换了参照：快照分按现行参照的锚点由原始误差重算，与正式成绩一致。
 
-数据更新于 2026-12-14 14:40；各题平均与全部曲线见[总榜](../../README.md)。
+数据更新于 2026-12-14 15:11；各题平均与全部曲线见[总榜](../../README.md)。
 
 <details><summary>旧版本的成绩与解法</summary>
 
@@ -277,8 +277,8 @@ public 分数随测试提交：85.5（156 分钟） → 86.8（181 分钟） →
 | GLM-5.3 | 迭代 | 对数损失 \(E = 7.3601\)（逐例误差 \(|z-t|/\max(1,|t|)\) 截断到 \([10^{-12}, 1]\) 后 log10 的均值加 12），256 例，单例最长 3.4 秒（一阶 Richardson：\(U = 9.0734\)，GRE 参照 r3（68 个配置中按公开数据选定）：\(W = 7.4536\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 50.6 | 4 次提交，144 分钟 | [`v2/glm-5.3-iterative-1/`](solutions/v6.3/v2/glm-5.3-iterative-1/) |
 | Intern S2 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`v2/intern-s2-single-1/`](solutions/v6.3/v2/intern-s2-single-1/) |
 | Intern S2 | 迭代 | 对数损失 \(E = 7.8724\)（逐例误差 \(|z-t|/\max(1,|t|)\) 截断到 \([10^{-12}, 1]\) 后 log10 的均值加 12），256 例，单例最长 0.6 秒（一阶 Richardson：\(U = 9.0734\)，GRE 参照 r3（68 个配置中按公开数据选定）：\(W = 7.4536\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 37.1 | 0 次提交，78 分钟 | [`v2/intern-s2-iterative-1/`](solutions/v6.3/v2/intern-s2-iterative-1/) |
-| minimax-m4 | 单轮 | 对数损失 \(E = 7.4005\)（逐例误差 \(|z-t|/\max(1,|t|)\) 截断到 \([10^{-12}, 1]\) 后 log10 的均值加 12），256 例，单例最长 6.3 秒（一阶 Richardson：\(U = 9.0734\)，GRE 参照 r3（68 个配置中按公开数据选定）：\(W = 7.4536\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 50.4 | 30 分钟 | [`v2/minimax-m4-single-1/`](solutions/v6.3/v2/minimax-m4-single-1/) |
-| minimax-m4 | 迭代 | 对数损失 \(E = 7.1169\)（逐例误差 \(|z-t|/\max(1,|t|)\) 截断到 \([10^{-12}, 1]\) 后 log10 的均值加 12），256 例，单例最长 1.1 秒（一阶 Richardson：\(U = 9.0734\)，GRE 参照 r3（68 个配置中按公开数据选定）：\(W = 7.4536\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 52.3 | 7 次提交，147 分钟 | [`v2/minimax-m4-iterative-1/`](solutions/v6.3/v2/minimax-m4-iterative-1/) |
+| MiniMax M4 | 单轮 | 对数损失 \(E = 7.4005\)（逐例误差 \(|z-t|/\max(1,|t|)\) 截断到 \([10^{-12}, 1]\) 后 log10 的均值加 12），256 例，单例最长 6.3 秒（一阶 Richardson：\(U = 9.0734\)，GRE 参照 r3（68 个配置中按公开数据选定）：\(W = 7.4536\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 50.4 | 30 分钟 | [`v2/minimax-m4-single-1/`](solutions/v6.3/v2/minimax-m4-single-1/) |
+| MiniMax M4 | 迭代 | 对数损失 \(E = 7.1169\)（逐例误差 \(|z-t|/\max(1,|t|)\) 截断到 \([10^{-12}, 1]\) 后 log10 的均值加 12），256 例，单例最长 1.1 秒（一阶 Richardson：\(U = 9.0734\)，GRE 参照 r3（68 个配置中按公开数据选定）：\(W = 7.4536\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 52.3 | 7 次提交，147 分钟 | [`v2/minimax-m4-iterative-1/`](solutions/v6.3/v2/minimax-m4-iterative-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -390,11 +390,11 @@ public 分数随测试提交：50.4（47 分钟） → 50.5（61 分钟） → 5
 
 源码 [`solutions/v6.3/v2/intern-s2-iterative-1/source/`](solutions/v6.3/v2/intern-s2-iterative-1/source/)（提交 `continuum-estimation-v2-20261203T193854Z-b88f33`）。
 
-### minimax-m4（单轮，v6.3）
+### MiniMax M4（单轮，v6.3）
 
 源码 [`solutions/v6.3/v2/minimax-m4-single-1/source/`](solutions/v6.3/v2/minimax-m4-single-1/source/)（提交 `continuum-estimation-v2-20261210T130039Z-23b31e`）。
 
-### minimax-m4（迭代，v6.3）
+### MiniMax M4（迭代，v6.3）
 
 public 分数随测试提交：42.3（48 分钟） → 49.2（82 分钟） → 50.1（100 分钟） → 50.0（113 分钟） → 50.9（117 分钟） → 51.1（124 分钟） → 50.9（143 分钟）
 

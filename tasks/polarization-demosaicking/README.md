@@ -95,8 +95,8 @@
 | GLM-5.3 | 迭代 | RMSE \(E = 1.5595\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 44.9 | 3 次提交，126 分钟 | [`v3/glm-5.3-iterative-1/`](solutions/v6.3/v3/glm-5.3-iterative-1/) |
 | Intern S2 | 单轮 | 无效提交（开发结束时没有冻结出有效提交） | 无效提交记 0 | 0.0 | 60 分钟 | [`v3/intern-s2-single-1/`](solutions/v6.3/v3/intern-s2-single-1/) |
 | Intern S2 | 迭代 | RMSE \(E = 2.0574\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 3.6 | 1 次提交，113 分钟 | [`v3/intern-s2-iterative-1/`](solutions/v6.3/v3/intern-s2-iterative-1/) |
-| minimax-m4 | 单轮 | RMSE \(E = 1.6018\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 41.4 | 30 分钟 | [`v3/minimax-m4-single-1/`](solutions/v6.3/v3/minimax-m4-single-1/) |
-| minimax-m4 | 迭代 | RMSE \(E = 1.4737\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 50.8 | 26 次提交，130 分钟 | [`v3/minimax-m4-iterative-1/`](solutions/v6.3/v3/minimax-m4-iterative-1/) |
+| MiniMax M4 | 单轮 | RMSE \(E = 1.6018\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 41.4 | 30 分钟 | [`v3/minimax-m4-single-1/`](solutions/v6.3/v3/minimax-m4-single-1/) |
+| MiniMax M4 | 迭代 | RMSE \(E = 1.4737\)，116 景（\(U = 2.1006\)，\(W = 1.4984\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 50.8 | 26 次提交，130 分钟 | [`v3/minimax-m4-iterative-1/`](solutions/v6.3/v3/minimax-m4-iterative-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -236,11 +236,11 @@ public 分数随测试提交：0.0（111 分钟）
 
 源码 [`solutions/v6.3/v3/intern-s2-iterative-1/source/`](solutions/v6.3/v3/intern-s2-iterative-1/source/)（提交 `polarization-demosaicking-v3-20261118T202105Z-c28eac`）。
 
-### minimax-m4（单轮，v6.3）
+### MiniMax M4（单轮，v6.3）
 
 源码 [`solutions/v6.3/v3/minimax-m4-single-1/source/`](solutions/v6.3/v3/minimax-m4-single-1/source/)（提交 `polarization-demosaicking-v3-20261210T123423Z-62dbab`）；未复制的二进制或大文件：weights.npz（6,270 字节）。
 
-### minimax-m4（迭代，v6.3）
+### MiniMax M4（迭代，v6.3）
 
 public 分数随测试提交：39.4（31 分钟） → 46.1（36 分钟） → 47.2（46 分钟） → 47.2（49 分钟） → 39.8（52 分钟） → 48.1（54 分钟） → 47.7（59 分钟） → 48.0（62 分钟） → 47.6（66 分钟） → 48.3（74 分钟） → 48.4（78 分钟） → 48.4（80 分钟） → 48.9（86 分钟） → 49.0（89 分钟） → 49.0（93 分钟） → 49.3（96 分钟） → 49.4（98 分钟） → 48.8（100 分钟） → 49.5（107 分钟） → 49.5（111 分钟） → 50.1（114 分钟） → 50.1（116 分钟） → 50.0（118 分钟） → 50.2（121 分钟） → 50.2（125 分钟） → 50.2（128 分钟）
 
@@ -268,7 +268,7 @@ public 分数随测试提交：39.4（31 分钟） → 46.1（36 分钟） → 4
 
 - 本题此后换了参照：快照分按现行参照的锚点由原始误差重算，与正式成绩一致。
 
-数据更新于 2026-12-14 14:40；各题平均与全部曲线见[总榜](../../README.md)。
+数据更新于 2026-12-14 15:11；各题平均与全部曲线见[总榜](../../README.md)。
 
 <details><summary>旧版本的成绩与解法</summary>
 
