@@ -11,7 +11,7 @@ CHART_FILES = {'单轮': 'board-single.svg', '迭代': 'board-iterative.svg'}
 # One colour per model, the same in both charts.
 COLORS = {'gpt-6.1-sol': '#10a37f', 'claude-opus-5-5': '#d97757', 'hy4': '#3b6ff5', 'qwen3.8-max-0902': '#7c5cff',
           'intern-s2': '#0ea5b7', 'gpt-6.2-sol': '#065f46', 'gpt-6-astra': '#be185d', 'qwen4-max': '#5b21b6',
-          'minimax-m3.1-flash': '#dc2626', 'glm-5.4': '#ca8a04', 'glm-5.3': '#a16207', 'deepseek-flash': '#2563eb'}
+          'minimax-m3.1-flash': '#dc2626', 'minimax-m4': '#ea580c', 'glm-5.4': '#ca8a04', 'glm-5.3': '#a16207', 'deepseek-flash': '#2563eb'}
 # Board column order: the newer version directly before its predecessor (user instruction, 2026-11-19).
 BEFORE = {'gpt-6.2-sol': 'gpt-6.1-sol'}
 # Models kept in meta.json but shown on no page (README board, task pages, dashboard). Intern S2 was hidden from
