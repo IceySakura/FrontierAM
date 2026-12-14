@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15 00:52",
+ "generated": "2026-12-15 03:30",
  "marks": [
   60,
   120,
@@ -14,6 +14,7 @@
   "hy4": "Hunyuan 4",
   "qwen4-max": "Qwen4 Max",
   "qwen3.8-max-0902": "Qwen3.8 Max",
+  "minimax-m4": "MiniMax M4",
   "glm-5.4": "GLM-5.4",
   "glm-5.3": "GLM-5.3",
   "minimax-m3.1-flash": "MiniMax M3.1 Flash",
@@ -24,973 +25,870 @@
  "average": {
   "svg": "assets/scale/average.svg",
   "tasks": [
+   "ihvp-sequence",
+   "species-tree"
+  ],
+  "pending": [
    "continuum-estimation",
    "fluorescence-deconvolution",
    "blackbox-cubature",
-   "ihvp-sequence",
    "polarization-demosaicking",
    "conic",
    "trajectory-covariance",
-   "species-tree",
    "galaxy-gravity"
   ],
-  "pending": [],
   "rows": [
    {
     "model": "gpt-6.2-sol",
-    "at_60": 68.41076083555267,
-    "at_120": 69.35556973995273,
-    "at_180": 69.35556973995273,
-    "at_240": 68.00744444444445,
-    "auarc": 65.7573839455522,
-    "final": 68.00744444444445,
+    "at_60": 57.760000000000005,
+    "at_120": 57.760000000000005,
+    "at_180": 57.760000000000005,
+    "at_240": 57.760000000000005,
+    "auarc": 55.99878975181639,
+    "final": 57.760000000000005,
     "auarc_rank": 1,
     "final_rank": 1
    },
    {
     "model": "gpt-6-astra",
-    "at_60": 56.30969477045684,
-    "at_120": 62.95792722308998,
-    "at_180": 64.56648682066594,
-    "at_240": 64.67120219942309,
-    "auarc": 56.939039152093265,
-    "final": 64.718,
-    "auarc_rank": 2,
+    "at_60": 55.34746640736934,
+    "at_120": 57.10448818268924,
+    "at_180": 57.04859549664644,
+    "at_240": 56.9925,
+    "auarc": 51.2917418567893,
+    "final": 56.9925,
+    "auarc_rank": 3,
     "final_rank": 2
    },
    {
     "model": "gpt-6.1-sol",
-    "at_60": 56.174580302435665,
-    "at_120": 53.972391786806746,
-    "at_180": 61.51741088121859,
-    "at_240": 63.1477017017017,
-    "auarc": 54.56478125438058,
-    "final": 63.15733333333334,
-    "auarc_rank": 3,
+    "at_60": 52.20261889014237,
+    "at_120": 52.24950918210299,
+    "at_180": 56.682662727563084,
+    "at_240": 55.831324324324285,
+    "auarc": 51.38953864806802,
+    "final": 55.831500000000005,
+    "auarc_rank": 2,
     "final_rank": 3
    },
    {
     "model": "claude-opus-5-5",
-    "at_60": 43.56351116391605,
-    "at_120": 59.74607847918352,
-    "at_180": 60.328265282346024,
-    "at_240": 61.05155555555556,
-    "auarc": 50.22430955056778,
-    "final": 61.05155555555556,
-    "auarc_rank": 4,
+    "at_60": 26.15185127855992,
+    "at_120": 54.98020353948979,
+    "at_180": 55.5845,
+    "at_240": 55.5845,
+    "auarc": 41.16805991980484,
+    "final": 55.5845,
+    "auarc_rank": 5,
     "final_rank": 4
    },
    {
     "model": "hy4",
-    "at_60": 42.72430078967778,
-    "at_120": 44.22511249794328,
-    "at_180": 44.60259386600492,
-    "at_240": 44.842333333333336,
-    "auarc": 36.52627506083845,
-    "final": 44.842333333333336,
+    "at_60": 40.382213023921295,
+    "at_120": 44.61451215372254,
+    "at_180": 45.03017239702213,
+    "at_240": 46.109,
+    "auarc": 37.22190069526261,
+    "final": 46.109,
     "auarc_rank": 6,
-    "final_rank": 5
+    "final_rank": 6
    },
    {
     "model": "qwen4-max",
-    "at_60": 36.91410592698123,
-    "at_120": 42.07620637957735,
-    "at_180": 42.10622222222222,
-    "at_240": 42.10622222222222,
-    "auarc": 37.85854088304979,
-    "final": 42.10622222222222,
-    "auarc_rank": 5,
-    "final_rank": 6
+    "at_60": 34.63402702702701,
+    "at_120": 33.552945945945915,
+    "at_180": 33.688,
+    "at_240": 33.688,
+    "auarc": 31.92890652625213,
+    "final": 33.688,
+    "auarc_rank": 7,
+    "final_rank": 7
    },
    {
     "model": "qwen3.8-max-0902",
     "at_60": 0.0,
-    "at_120": 31.141250610117545,
-    "at_180": 34.928690550037636,
-    "at_240": 34.955995378636345,
-    "auarc": 19.59189168617722,
-    "final": 35.48244444444444,
-    "auarc_rank": 10,
-    "final_rank": 7
+    "at_120": 24.074510882753348,
+    "at_180": 25.9105,
+    "at_240": 25.9105,
+    "auarc": 17.21142132253529,
+    "final": 25.9105,
+    "auarc_rank": 11,
+    "final_rank": 10
+   },
+   {
+    "model": "minimax-m4",
+    "at_60": 51.01014571349605,
+    "at_120": 50.90540684048291,
+    "at_180": 53.1725,
+    "at_240": 53.1725,
+    "auarc": 44.63055488935068,
+    "final": 53.1725,
+    "auarc_rank": 4,
+    "final_rank": 5
    },
    {
     "model": "glm-5.4",
-    "at_60": 17.963456975412505,
-    "at_120": 27.685395688376868,
-    "at_180": 33.36324325419539,
-    "at_240": 33.371111111111105,
-    "auarc": 22.557307056930465,
-    "final": 33.371111111111105,
+    "at_60": 25.514743241146356,
+    "at_120": 25.793,
+    "at_180": 25.793,
+    "at_240": 25.793,
+    "auarc": 23.164063568265828,
+    "final": 25.793,
     "auarc_rank": 9,
-    "final_rank": 8
+    "final_rank": 11
    },
    {
     "model": "glm-5.3",
-    "at_60": 21.440043892813478,
-    "at_120": 34.318423065266565,
-    "at_180": 33.222093079106834,
-    "at_240": 33.18188888888889,
-    "auarc": 24.34736904151578,
-    "final": 33.18188888888889,
-    "auarc_rank": 8,
+    "at_60": 24.52531705986457,
+    "at_120": 26.88064166220052,
+    "at_180": 26.461732555485742,
+    "at_240": 26.549,
+    "auarc": 20.98293945985368,
+    "final": 26.549,
+    "auarc_rank": 10,
     "final_rank": 9
    },
    {
     "model": "minimax-m3.1-flash",
-    "at_60": 25.72278261548211,
-    "at_120": 31.418197938088795,
-    "at_180": 31.324888888888886,
-    "at_240": 31.324888888888886,
-    "auarc": 26.104190334324798,
-    "final": 31.324888888888886,
-    "auarc_rank": 7,
-    "final_rank": 10
+    "at_60": 24.904593972003745,
+    "at_120": 25.874196254926073,
+    "at_180": 26.73,
+    "at_240": 26.73,
+    "auarc": 23.621580551018805,
+    "final": 26.73,
+    "auarc_rank": 8,
+    "final_rank": 8
    },
    {
     "model": "intern-s2",
     "at_60": 0.0,
-    "at_120": 2.7035168129712495,
-    "at_180": 2.7035555555555555,
-    "at_240": 4.901555555555556,
-    "auarc": 1.9016898454901865,
-    "final": 8.565777777777777,
-    "auarc_rank": 11,
-    "final_rank": 11
+    "at_120": 0.0,
+    "at_180": 0.0,
+    "at_240": 0.0,
+    "auarc": 0.0,
+    "final": 0.0,
+    "auarc_rank": 12,
+    "final_rank": 12
    }
   ]
  },
  "tasks": {
   "continuum-estimation": {
-   "task": "continuum-estimation",
-   "version": "v1",
+   "task": "continuum-estimation-v2",
+   "version": "v2",
    "svg": "assets/scale/continuum-estimation.svg",
-   "graded": 175,
-   "gradable": 175,
+   "graded": 95,
+   "gradable": 154,
    "notes": [
-    "本题此后换了参照：快照分按现行参照的锚点由原始误差重算，与正式成绩一致。"
+    "评分进行中：已评 95 / 154 个快照；未评的快照沿用此前最后一个已评快照的分数。"
    ],
    "rows": [
     {
      "model": "gpt-6.2-sol",
-     "attempt": 2,
-     "tests": 10,
-     "gradable": 10,
-     "graded": 10,
-     "first_test_minute": 2.7,
-     "end_minute": 12.4,
-     "formal": 70.914,
+     "attempt": 1,
+     "tests": 11,
+     "gradable": 11,
+     "graded": 6,
+     "first_test_minute": 6.6,
+     "end_minute": 72.4,
+     "formal": 56.578,
      "first": {
-      "minute": 2.7,
-      "public": 68.63045968758095,
-      "private": 70.24511932710827
+      "minute": 6.6,
+      "public": 54.438482912701815,
+      "private": 55.719244606976595
      },
      "last": {
-      "minute": 11.6,
-      "public": 70.6911882074274,
-      "private": 70.91378676204408
+      "minute": 48.2,
+      "public": 55.32876709765101,
+      "private": 56.28239871564217
      },
-     "auarc": 70.04078973301019,
-     "at_60": 70.914,
-     "at_120": 70.914,
-     "at_180": 70.914,
-     "at_240": 70.914
+     "auarc": 54.90220931075383,
+     "at_60": 56.28239871564217,
+     "at_120": 56.578,
+     "at_180": 56.578,
+     "at_240": 56.578
     },
     {
      "model": "gpt-6-astra",
-     "attempt": 2,
-     "tests": 12,
-     "gradable": 12,
-     "graded": 12,
-     "first_test_minute": 7.5,
-     "end_minute": 46.6,
-     "formal": 66.991,
+     "attempt": 1,
+     "tests": 15,
+     "gradable": 15,
+     "graded": 8,
+     "first_test_minute": 9.7,
+     "end_minute": 164.2,
+     "formal": 56.71,
      "first": {
-      "minute": 7.5,
-      "public": 67.4112921870759,
-      "private": 72.13578647244438
+      "minute": 9.7,
+      "public": 53.9258503683167,
+      "private": 55.698404358594296
      },
      "last": {
-      "minute": 44.8,
-      "public": 67.80752845996264,
-      "private": 66.99055388097366
+      "minute": 86.1,
+      "public": 55.22641060755797,
+      "private": 56.64134897916063
      },
-     "auarc": 63.98625470975437,
-     "at_60": 66.991,
-     "at_120": 66.991,
-     "at_180": 66.991,
-     "at_240": 66.991
+     "auarc": 54.219134736067325,
+     "at_60": 56.22218102408913,
+     "at_120": 56.64134897916063,
+     "at_180": 56.71,
+     "at_240": 56.71
     },
     {
      "model": "gpt-6.1-sol",
-     "attempt": 2,
-     "tests": 37,
-     "gradable": 37,
-     "graded": 37,
-     "first_test_minute": 4.0,
-     "end_minute": 210.7,
-     "formal": 66.8,
+     "attempt": 1,
+     "tests": 18,
+     "gradable": 18,
+     "graded": 11,
+     "first_test_minute": 11.2,
+     "end_minute": 159.8,
+     "formal": 56.13,
      "first": {
-      "minute": 4.0,
-      "public": 79.41108471204194,
-      "private": 53.82954650131203
+      "minute": 11.2,
+      "public": 54.71247466796847,
+      "private": 56.132811028924685
      },
      "last": {
-      "minute": 199.6,
-      "public": 85.13985615645406,
-      "private": 66.80014322607556
+      "minute": 148.3,
+      "public": 55.43078381275,
+      "private": 56.19329555808094
      },
-     "auarc": 63.91961275747032,
-     "at_60": 67.40387729697088,
-     "at_120": 66.47983371398549,
-     "at_180": 68.57112132088636,
-     "at_240": 66.8
+     "auarc": 53.48057547685658,
+     "at_60": 55.90295669049026,
+     "at_120": 56.086201021904735,
+     "at_180": 56.13,
+     "at_240": 56.13
     },
     {
      "model": "claude-opus-5-5",
-     "attempt": 2,
-     "tests": 7,
-     "gradable": 7,
-     "graded": 7,
-     "first_test_minute": 9.6,
-     "end_minute": 65.2,
-     "formal": 43.569,
+     "attempt": 1,
+     "tests": 19,
+     "gradable": 19,
+     "graded": 12,
+     "first_test_minute": 12.2,
+     "end_minute": 167.3,
+     "formal": 55.706,
      "first": {
-      "minute": 9.6,
-      "public": 68.13815156647105,
-      "private": 43.56866411500922
+      "minute": 47.6,
+      "public": 53.26927395948475,
+      "private": 55.2581013626343
      },
      "last": {
-      "minute": 62.5,
-      "public": 68.13815156647105,
-      "private": 43.56866411500922
+      "minute": 144.7,
+      "public": 54.42376892942648,
+      "private": 55.847529450259074
      },
-     "auarc": 39.88065625453226,
-     "at_60": 43.56866411500922,
-     "at_120": 43.569,
-     "at_180": 43.569,
-     "at_240": 43.569
+     "auarc": 36.632739473533825,
+     "at_60": 0.0,
+     "at_120": 55.692730882167865,
+     "at_180": 55.706,
+     "at_240": 55.706
     },
     {
      "model": "hy4",
-     "attempt": 2,
-     "tests": 31,
-     "gradable": 31,
-     "graded": 31,
-     "first_test_minute": 54.4,
-     "end_minute": 179.6,
-     "formal": 49.751,
+     "attempt": 1,
+     "tests": 41,
+     "gradable": 41,
+     "graded": 27,
+     "first_test_minute": 12.5,
+     "end_minute": 208.3,
+     "formal": 53.801,
      "first": {
-      "minute": 54.4,
-      "public": 66.64627860512348,
-      "private": 63.988556088663394
+      "minute": 12.5,
+      "public": 44.834809461851975,
+      "private": 44.64681515136768
      },
      "last": {
-      "minute": 174.1,
-      "public": 85.01460945688581,
-      "private": 49.80743272592348
+      "minute": 200.1,
+      "public": 51.967612229848406,
+      "private": 50.988929690635736
      },
-     "auarc": 38.83737894562671,
-     "at_60": 63.988556088663394,
-     "at_120": 55.806884492994406,
-     "at_180": 49.751,
-     "at_240": 49.751
+     "auarc": 43.184930136132714,
+     "at_60": 50.72688027862597,
+     "at_120": 52.9355191730484,
+     "at_180": 53.682357140699224,
+     "at_240": 53.801
     },
     {
      "model": "qwen4-max",
-     "attempt": 2,
-     "tests": 30,
-     "gradable": 30,
-     "graded": 30,
-     "first_test_minute": 16.0,
-     "end_minute": 83.3,
-     "formal": 46.019,
+     "attempt": 1,
+     "tests": 19,
+     "gradable": 19,
+     "graded": 12,
+     "first_test_minute": 15.6,
+     "end_minute": 87.9,
+     "formal": 53.465,
      "first": {
-      "minute": 16.0,
-      "public": 44.83593580157894,
-      "private": 48.45332672564589
+      "minute": 15.6,
+      "public": 51.52664460900949,
+      "private": 52.85305514965371
      },
      "last": {
-      "minute": 81.7,
-      "public": 47.99023990092386,
-      "private": 46.01597644035687
+      "minute": 79.6,
+      "public": 52.311509963303905,
+      "private": 53.24911407712283
      },
-     "auarc": 43.09333106361157,
-     "at_60": 46.430456336708076,
-     "at_120": 46.019,
-     "at_180": 46.019,
-     "at_240": 46.019
+     "auarc": 49.83245262620494,
+     "at_60": 53.31897195008928,
+     "at_120": 53.465,
+     "at_180": 53.465,
+     "at_240": 53.465
     },
     {
      "model": "qwen3.8-max-0902",
-     "attempt": 3,
-     "tests": 9,
-     "gradable": 9,
-     "graded": 9,
-     "first_test_minute": 93.0,
-     "end_minute": 177.2,
-     "formal": 45.194,
-     "first": {
-      "minute": 93.0,
-      "public": 61.236408456266794,
-      "private": 30.607741677097145
-     },
-     "last": {
-      "minute": 175.3,
-      "public": 71.69625049305097,
-      "private": 45.194345992438826
-     },
-     "auarc": 26.07615292790806,
-     "at_60": 0.0,
-     "at_120": 44.42324929281727,
-     "at_180": 45.194,
-     "at_240": 45.194
-    },
-    {
-     "model": "glm-5.4",
-     "attempt": 3,
-     "tests": 8,
-     "gradable": 8,
+     "attempt": 1,
+     "tests": 10,
+     "gradable": 10,
      "graded": 8,
-     "first_test_minute": 81.1,
-     "end_minute": 230.4,
-     "formal": 49.449,
+     "first_test_minute": 94.9,
+     "end_minute": 172.1,
+     "formal": 0.0,
      "first": {
-      "minute": 81.1,
+      "minute": 94.9,
       "public": 0.0,
       "private": 0.0
      },
      "last": {
-      "minute": 221.1,
-      "public": 42.74083167811394,
-      "private": 49.449036450870715
+      "minute": 167.0,
+      "public": 0.0,
+      "private": 0.0
      },
-     "auarc": 25.65809345755497,
+     "auarc": 0.0,
      "at_60": 0.0,
-     "at_120": 48.4166472123542,
-     "at_180": 48.8309727557652,
-     "at_240": 49.449
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
+    },
+    {
+     "model": "minimax-m4",
+     "attempt": 1,
+     "tests": 7,
+     "gradable": 7,
+     "graded": 5,
+     "first_test_minute": 47.7,
+     "end_minute": 147.1,
+     "formal": 52.258,
+     "first": {
+      "minute": 47.7,
+      "public": 42.328717868807296,
+      "private": 47.36150680562852
+     },
+     "last": {
+      "minute": 142.7,
+      "public": 50.8895648124241,
+      "private": 52.447127207817424
+     },
+     "auarc": 40.597141539747746,
+     "at_60": 47.36150680562852,
+     "at_120": 51.573722950555755,
+     "at_180": 52.258,
+     "at_240": 52.258
+    },
+    {
+     "model": "glm-5.4",
+     "attempt": 1,
+     "tests": 4,
+     "gradable": 4,
+     "graded": 3,
+     "first_test_minute": 35.2,
+     "end_minute": 191.6,
+     "formal": 47.665,
+     "first": {
+      "minute": 35.2,
+      "public": 0.3980216775483009,
+      "private": 0.0
+     },
+     "last": {
+      "minute": 185.3,
+      "public": 45.58747047555197,
+      "private": 47.66467631746607
+     },
+     "auarc": 31.44348941044763,
+     "at_60": 0.0,
+     "at_120": 48.04560176236183,
+     "at_180": 48.04560176236183,
+     "at_240": 47.665
     },
     {
      "model": "glm-5.3",
      "attempt": 1,
-     "tests": 13,
-     "gradable": 13,
-     "graded": 13,
-     "first_test_minute": 12.7,
-     "end_minute": 161.9,
-     "formal": 40.11,
+     "tests": 4,
+     "gradable": 4,
+     "graded": 2,
+     "first_test_minute": 46.6,
+     "end_minute": 143.9,
+     "formal": 50.627,
      "first": {
-      "minute": 12.7,
-      "public": 65.81519579621987,
-      "private": 35.47622499928247
+      "minute": 46.6,
+      "public": 50.355739224017064,
+      "private": 50.856148616423994
      },
      "last": {
-      "minute": 154.7,
-      "public": 67.42395299524004,
-      "private": 40.1097534987304
+      "minute": 99.7,
+      "public": 50.085453043476626,
+      "private": 50.6268340133802
      },
-     "auarc": 30.07971793458245,
-     "at_60": 0.0,
-     "at_120": 49.41009440037834,
-     "at_180": 40.11,
-     "at_240": 40.11
+     "auarc": 40.81585534067727,
+     "at_60": 50.856148616423994,
+     "at_120": 50.6268340133802,
+     "at_180": 50.627,
+     "at_240": 50.627
     },
     {
      "model": "minimax-m3.1-flash",
-     "attempt": 2,
-     "tests": 14,
-     "gradable": 14,
-     "graded": 14,
-     "first_test_minute": 52.7,
-     "end_minute": 156.7,
-     "formal": 30.431,
+     "attempt": 1,
+     "tests": 6,
+     "gradable": 6,
+     "graded": 1,
+     "first_test_minute": 111.2,
+     "end_minute": 191.5,
+     "formal": 42.413,
      "first": {
-      "minute": 52.7,
-      "public": 61.99614130519263,
-      "private": 33.3653238553462
+      "minute": 186.5,
+      "public": 37.728983593027706,
+      "private": 42.41273379057906
      },
      "last": {
-      "minute": 147.6,
-      "public": 67.81724119767372,
-      "private": 30.03062891876649
+      "minute": 186.5,
+      "public": 37.728983593027706,
+      "private": 42.41273379057906
      },
-     "auarc": 24.838599973608247,
-     "at_60": 33.3653238553462,
-     "at_120": 32.98238893294702,
-     "at_180": 30.431,
-     "at_240": 30.431
+     "auarc": 9.45455876000225,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 42.413
     },
     {
      "model": "intern-s2",
      "attempt": 1,
-     "tests": 4,
-     "gradable": 4,
-     "graded": 4,
-     "first_test_minute": 155.7,
-     "end_minute": 212.7,
-     "formal": 19.782,
-     "first": {
-      "minute": 155.7,
-      "public": 78.28913529499863,
-      "private": 0.0
-     },
-     "last": {
-      "minute": 207.4,
-      "public": 80.33570607798883,
-      "private": 19.781841809506698
-     },
-     "auarc": 4.508427140104289,
+     "tests": 0,
+     "gradable": 0,
+     "graded": 0,
+     "first_test_minute": null,
+     "end_minute": 77.6,
+     "formal": 37.072,
+     "first": null,
+     "last": null,
+     "auarc": 25.062216666666668,
      "at_60": 0.0,
-     "at_120": 0.0,
-     "at_180": 0.0,
-     "at_240": 19.782
+     "at_120": 37.072,
+     "at_180": 37.072,
+     "at_240": 37.072
     }
    ]
   },
   "fluorescence-deconvolution": {
-   "task": "fluorescence-deconvolution",
-   "version": "v1",
+   "task": "fluorescence-deconvolution-v2",
+   "version": "v2",
    "svg": "assets/scale/fluorescence-deconvolution.svg",
-   "graded": 60,
-   "gradable": 60,
+   "graded": 0,
+   "gradable": 103,
    "notes": [
-    "本题此后换了参照：快照分按现行参照的锚点由原始误差重算，与正式成绩一致。"
+    "评分进行中：已评 0 / 103 个快照；未评的快照沿用此前最后一个已评快照的分数。"
    ],
    "rows": [
     {
      "model": "gpt-6.2-sol",
      "attempt": 1,
-     "tests": 5,
-     "gradable": 5,
-     "graded": 5,
-     "first_test_minute": 1.8,
-     "end_minute": 24.3,
-     "formal": 93.926,
-     "first": {
-      "minute": 1.8,
-      "public": 19.208330745647643,
-      "private": 22.20180061177259
-     },
-     "last": {
-      "minute": 23.6,
-      "public": 95.59254833761206,
-      "private": 93.92629369102173
-     },
-     "auarc": 90.98066426541655,
-     "at_60": 93.926,
-     "at_120": 93.926,
-     "at_180": 93.926,
-     "at_240": 93.926
+     "tests": 13,
+     "gradable": 13,
+     "graded": 0,
+     "first_test_minute": 6.1,
+     "end_minute": 143.5,
+     "formal": 49.692,
+     "first": null,
+     "last": null,
+     "auarc": 19.928562499999998,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 49.692,
+     "at_240": 49.692
     },
     {
      "model": "gpt-6-astra",
      "attempt": 1,
-     "tests": 4,
-     "gradable": 4,
-     "graded": 4,
-     "first_test_minute": 7.0,
-     "end_minute": 132.3,
-     "formal": 94.013,
-     "first": {
-      "minute": 7.0,
-      "public": 67.83721368057763,
-      "private": 63.64035605847629
-     },
-     "last": {
-      "minute": 107.3,
-      "public": 93.0573142501097,
-      "private": 94.01339163431376
-     },
-     "auarc": 86.49987556078372,
-     "at_60": 87.02948868609323,
-     "at_120": 94.01339163431376,
-     "at_180": 94.013,
-     "at_240": 94.013
+     "tests": 8,
+     "gradable": 8,
+     "graded": 0,
+     "first_test_minute": 13.0,
+     "end_minute": 234.7,
+     "formal": 48.307,
+     "first": null,
+     "last": null,
+     "auarc": 1.056715625,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 48.307
     },
     {
      "model": "gpt-6.1-sol",
      "attempt": 1,
-     "tests": 3,
-     "gradable": 3,
-     "graded": 3,
-     "first_test_minute": 8.9,
-     "end_minute": 181.7,
-     "formal": 91.845,
-     "first": {
-      "minute": 8.9,
-      "public": 56.354933451795844,
-      "private": 56.56697038140711
-     },
-     "last": {
-      "minute": 171.2,
-      "public": 94.1857161238958,
-      "private": 91.84465161964877
-     },
-     "auarc": 84.76423202673827,
-     "at_60": 92.63451424778309,
-     "at_120": 92.63451424778309,
-     "at_180": 91.84465161964877,
-     "at_240": 91.845
+     "tests": 7,
+     "gradable": 7,
+     "graded": 0,
+     "first_test_minute": 10.8,
+     "end_minute": 235.8,
+     "formal": 47.047,
+     "first": null,
+     "last": null,
+     "auarc": 0.7841166666666666,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 47.047
     },
     {
      "model": "claude-opus-5-5",
      "attempt": 1,
-     "tests": 4,
-     "gradable": 4,
-     "graded": 4,
-     "first_test_minute": 21.4,
-     "end_minute": 198.6,
-     "formal": 91.096,
-     "first": {
-      "minute": 21.4,
-      "public": 72.74869172507721,
-      "private": 69.46777803872159
-     },
-     "last": {
-      "minute": 196.9,
-      "public": 91.58652191104063,
-      "private": 91.09555588792499
-     },
-     "auarc": 76.39714763656684,
-     "at_60": 84.2560542077809,
-     "at_120": 84.2560542077809,
-     "at_180": 84.2560542077809,
-     "at_240": 91.096
+     "tests": 10,
+     "gradable": 10,
+     "graded": 0,
+     "first_test_minute": 46.5,
+     "end_minute": 196.9,
+     "formal": 46.171,
+     "first": null,
+     "last": null,
+     "auarc": 8.272304166666666,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 46.171
     },
     {
      "model": "hy4",
      "attempt": 1,
-     "tests": 8,
-     "gradable": 8,
-     "graded": 8,
-     "first_test_minute": 17.5,
-     "end_minute": 177.7,
-     "formal": 81.117,
-     "first": {
-      "minute": 17.5,
-      "public": 60.17638392849972,
-      "private": 60.14975995157222
-     },
-     "last": {
-      "minute": 174.3,
-      "public": 83.287879361409,
-      "private": 81.08121517630943
-     },
-     "auarc": 72.39734262469946,
-     "at_60": 79.98129617039464,
-     "at_120": 80.75624901698035,
-     "at_180": 81.117,
-     "at_240": 81.117
+     "tests": 14,
+     "gradable": 14,
+     "graded": 0,
+     "first_test_minute": 15.6,
+     "end_minute": 131.8,
+     "formal": 46.822,
+     "first": null,
+     "last": null,
+     "auarc": 21.0699,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 46.822,
+     "at_240": 46.822
     },
     {
      "model": "qwen4-max",
      "attempt": 1,
-     "tests": 6,
-     "gradable": 6,
-     "graded": 6,
-     "first_test_minute": 10.0,
-     "end_minute": 65.2,
-     "formal": 74.749,
-     "first": {
-      "minute": 10.0,
-      "public": 31.961398092608142,
-      "private": 41.55175417084079
-     },
-     "last": {
-      "minute": 55.7,
-      "public": 77.19374255772304,
-      "private": 74.7487076366488
-     },
-     "auarc": 68.07802480572235,
-     "at_60": 74.7487076366488,
-     "at_120": 74.749,
-     "at_180": 74.749,
-     "at_240": 74.749
+     "tests": 19,
+     "gradable": 19,
+     "graded": 0,
+     "first_test_minute": 16.0,
+     "end_minute": 150.9,
+     "formal": 46.518,
+     "first": null,
+     "last": null,
+     "auarc": 17.250425,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 46.518,
+     "at_240": 46.518
     },
     {
      "model": "qwen3.8-max-0902",
-     "attempt": 2,
-     "tests": 3,
-     "gradable": 3,
-     "graded": 3,
-     "first_test_minute": 100.1,
-     "end_minute": 219.6,
-     "formal": 71.456,
-     "first": {
-      "minute": 100.1,
-      "public": 67.91207763343097,
-      "private": 67.03955134115917
-     },
-     "last": {
-      "minute": 217.5,
-      "public": 72.64728438609743,
-      "private": 71.45615215673496
-     },
-     "auarc": 41.15774187184475,
+     "attempt": 1,
+     "tests": 7,
+     "gradable": 7,
+     "graded": 0,
+     "first_test_minute": 30.7,
+     "end_minute": 185.6,
+     "formal": 38.592,
+     "first": null,
+     "last": null,
+     "auarc": 8.7234,
      "at_60": 0.0,
-     "at_120": 71.21025654261163,
-     "at_180": 71.21025654261163,
-     "at_240": 71.456
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 38.592
+    },
+    {
+     "model": "minimax-m4",
+     "attempt": 1,
+     "tests": 5,
+     "gradable": 5,
+     "graded": 0,
+     "first_test_minute": 24.4,
+     "end_minute": 155.7,
+     "formal": 46.25,
+     "first": null,
+     "last": null,
+     "auarc": 16.235677083333332,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 46.25,
+     "at_240": 46.25
     },
     {
      "model": "glm-5.4",
-     "attempt": 3,
+     "attempt": 1,
      "tests": 4,
      "gradable": 4,
-     "graded": 4,
-     "first_test_minute": 24.2,
-     "end_minute": 91.4,
-     "formal": 41.865,
-     "first": {
-      "minute": 24.2,
-      "public": 39.991416837062275,
-      "private": 37.05181296536083
-     },
-     "last": {
-      "minute": 87.4,
-      "public": 47.80328872803157,
-      "private": 41.86545745838156
-     },
-     "auarc": 36.62114123884208,
-     "at_60": 37.977199266907036,
-     "at_120": 41.865,
-     "at_180": 41.865,
-     "at_240": 41.865
+     "graded": 0,
+     "first_test_minute": 30.7,
+     "end_minute": 165.4,
+     "formal": 45.981,
+     "first": null,
+     "last": null,
+     "auarc": 14.27326875,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 45.981,
+     "at_240": 45.981
     },
     {
      "model": "glm-5.3",
      "attempt": 1,
-     "tests": 8,
-     "gradable": 8,
-     "graded": 8,
-     "first_test_minute": 50.3,
-     "end_minute": 128.7,
-     "formal": 68.457,
-     "first": {
-      "minute": 50.3,
-      "public": 54.3517800112223,
-      "private": 53.21920858665747
-     },
-     "last": {
-      "minute": 119.9,
-      "public": 70.70306421575299,
-      "private": 68.45823446747866
-     },
-     "auarc": 52.38196835041769,
-     "at_60": 58.24727970914686,
-     "at_120": 68.45823446747866,
-     "at_180": 68.457,
-     "at_240": 68.457
+     "tests": 4,
+     "gradable": 4,
+     "graded": 0,
+     "first_test_minute": 11.0,
+     "end_minute": 220.3,
+     "formal": 46.878,
+     "first": null,
+     "last": null,
+     "auarc": 3.8088375,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 46.878
     },
     {
      "model": "minimax-m3.1-flash",
      "attempt": 1,
-     "tests": 14,
-     "gradable": 14,
-     "graded": 14,
-     "first_test_minute": 19.3,
-     "end_minute": 73.7,
-     "formal": 58.444,
-     "first": {
-      "minute": 19.3,
-      "public": 38.64593107356164,
-      "private": 39.050660543877704
-     },
-     "last": {
-      "minute": 69.4,
-      "public": 62.980011317126724,
-      "private": 58.4439847841758
-     },
-     "auarc": 52.447859914701816,
-     "at_60": 56.59991198057912,
-     "at_120": 58.444,
-     "at_180": 58.444,
-     "at_240": 58.444
+     "tests": 6,
+     "gradable": 6,
+     "graded": 0,
+     "first_test_minute": 46.3,
+     "end_minute": 209.0,
+     "formal": 42.197,
+     "first": null,
+     "last": null,
+     "auarc": 5.450445833333333,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 42.197
     },
     {
      "model": "intern-s2",
      "attempt": 1,
-     "tests": 1,
-     "gradable": 1,
-     "graded": 1,
-     "first_test_minute": 116.3,
-     "end_minute": 164.4,
-     "formal": 20.742,
-     "first": {
-      "minute": 116.3,
-      "public": 2.1163542858104125,
-      "private": 20.741651316741244
-     },
-     "last": {
-      "minute": 116.3,
-      "public": 2.1163542858104125,
-      "private": 20.741651316741244
-     },
-     "auarc": 10.67341776334825,
+     "tests": 6,
+     "gradable": 6,
+     "graded": 0,
+     "first_test_minute": 195.6,
+     "end_minute": 240.0,
+     "formal": 29.949,
+     "first": null,
+     "last": null,
+     "auarc": 0.0,
      "at_60": 0.0,
-     "at_120": 20.741651316741244,
-     "at_180": 20.742,
-     "at_240": 20.742
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
     }
    ]
   },
   "blackbox-cubature": {
-   "task": "blackbox-cubature-v2",
-   "version": "v2",
+   "task": "blackbox-cubature-v4",
+   "version": "v4",
    "svg": "assets/scale/blackbox-cubature.svg",
-   "graded": 107,
-   "gradable": 107,
-   "notes": [],
+   "graded": 0,
+   "gradable": 82,
+   "notes": [
+    "评分进行中：已评 0 / 82 个快照；未评的快照沿用此前最后一个已评快照的分数。"
+   ],
    "rows": [
     {
      "model": "gpt-6.2-sol",
      "attempt": 1,
-     "tests": 9,
-     "gradable": 9,
-     "graded": 9,
-     "first_test_minute": 5.8,
-     "end_minute": 24.1,
-     "formal": 93.36,
-     "first": {
-      "minute": 5.8,
-      "public": 74.1946545851394,
-      "private": 74.56581690434227
-     },
-     "last": {
-      "minute": 22.9,
-      "public": 90.09342281074575,
-      "private": 93.3600731350343
-     },
-     "auarc": 90.64564795710265,
-     "at_60": 93.36,
-     "at_120": 93.36,
-     "at_180": 93.36,
-     "at_240": 93.36
+     "tests": 8,
+     "gradable": 8,
+     "graded": 0,
+     "first_test_minute": 1.7,
+     "end_minute": 85.8,
+     "formal": 56.209,
+     "first": null,
+     "last": null,
+     "auarc": 36.06744166666667,
+     "at_60": 0.0,
+     "at_120": 56.209,
+     "at_180": 56.209,
+     "at_240": 56.209
     },
     {
      "model": "gpt-6-astra",
      "attempt": 1,
-     "tests": 18,
-     "gradable": 18,
-     "graded": 18,
-     "first_test_minute": 7.5,
-     "end_minute": 232.0,
-     "formal": 83.926,
-     "first": {
-      "minute": 7.5,
-      "public": 60.9646604875435,
-      "private": 63.282381528091506
-     },
-     "last": {
-      "minute": 215.7,
-      "public": 83.85391359323677,
-      "private": 83.46337849440206
-     },
-     "auarc": 73.00834252513847,
-     "at_60": 71.7553468680267,
-     "at_120": 70.26515768359313,
-     "at_180": 83.91930425163457,
-     "at_240": 83.926
+     "tests": 8,
+     "gradable": 8,
+     "graded": 0,
+     "first_test_minute": 14.2,
+     "end_minute": 236.8,
+     "formal": 50.867,
+     "first": null,
+     "last": null,
+     "auarc": 0.6358374999999999,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 50.867
     },
     {
      "model": "gpt-6.1-sol",
      "attempt": 1,
-     "tests": 15,
-     "gradable": 15,
-     "graded": 15,
-     "first_test_minute": 4.2,
-     "end_minute": 221.4,
-     "formal": 87.393,
-     "first": {
-      "minute": 4.2,
-      "public": 54.48994620330965,
-      "private": 57.40480778467881
-     },
-     "last": {
-      "minute": 214.1,
-      "public": 93.0310457499703,
-      "private": 87.39293721167314
-     },
-     "auarc": 70.56325126751265,
-     "at_60": 69.66984523429583,
-     "at_120": 72.99619114907262,
-     "at_180": 72.99619114907262,
-     "at_240": 87.393
+     "tests": 8,
+     "gradable": 8,
+     "graded": 0,
+     "first_test_minute": 4.0,
+     "end_minute": 218.3,
+     "formal": 55.76,
+     "first": null,
+     "last": null,
+     "auarc": 4.995166666666666,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 55.76
     },
     {
      "model": "claude-opus-5-5",
      "attempt": 1,
-     "tests": 16,
-     "gradable": 16,
-     "graded": 16,
-     "first_test_minute": 3.7,
-     "end_minute": 96.8,
-     "formal": 83.896,
-     "first": {
-      "minute": 3.7,
-      "public": 39.698809482566574,
-      "private": 48.75295433834167
-     },
-     "last": {
-      "minute": 93.7,
-      "public": 83.03795494002111,
-      "private": 83.89553494811256
-     },
-     "auarc": 77.85706870926215,
-     "at_60": 76.81312295481017,
-     "at_120": 83.896,
-     "at_180": 83.896,
-     "at_240": 83.896
+     "tests": 9,
+     "gradable": 9,
+     "graded": 0,
+     "first_test_minute": 6.0,
+     "end_minute": 167.9,
+     "formal": 57.014,
+     "first": null,
+     "last": null,
+     "auarc": 17.1042,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 57.014,
+     "at_240": 57.014
     },
     {
      "model": "hy4",
      "attempt": 1,
-     "tests": 12,
-     "gradable": 12,
-     "graded": 12,
-     "first_test_minute": 13.3,
-     "end_minute": 179.4,
-     "formal": 65.997,
-     "first": {
-      "minute": 13.3,
-      "public": 29.50234952478555,
-      "private": 32.60029104319869
-     },
-     "last": {
-      "minute": 172.9,
-      "public": 63.113270320313816,
-      "private": 66.05692155604433
-     },
-     "auarc": 56.709590189738535,
-     "at_60": 56.24634936934535,
-     "at_120": 65.02815218567498,
-     "at_180": 65.997,
-     "at_240": 65.997
+     "tests": 16,
+     "gradable": 16,
+     "graded": 0,
+     "first_test_minute": 42.9,
+     "end_minute": 191.8,
+     "formal": 43.232,
+     "first": null,
+     "last": null,
+     "auarc": 8.6464,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 43.232
     },
     {
      "model": "qwen4-max",
      "attempt": 1,
-     "tests": 13,
-     "gradable": 13,
-     "graded": 13,
-     "first_test_minute": 19.4,
-     "end_minute": 121.1,
-     "formal": 58.829,
-     "first": {
-      "minute": 19.4,
-      "public": 52.529932382436414,
-      "private": 58.8289655243043
-     },
-     "last": {
-      "minute": 116.8,
-      "public": 52.529932382436414,
-      "private": 58.8289655243043
-     },
-     "auarc": 51.3347607880506,
-     "at_60": 32.993170166030694,
-     "at_120": 58.8289655243043,
-     "at_180": 58.829,
-     "at_240": 58.829
+     "tests": 19,
+     "gradable": 19,
+     "graded": 0,
+     "first_test_minute": 18.6,
+     "end_minute": 160.6,
+     "formal": 44.797,
+     "first": null,
+     "last": null,
+     "auarc": 14.792342708333333,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 44.797,
+     "at_240": 44.797
     },
     {
      "model": "qwen3.8-max-0902",
      "attempt": 1,
-     "tests": 1,
-     "gradable": 1,
-     "graded": 1,
-     "first_test_minute": 114.3,
-     "end_minute": 240.0,
-     "formal": 55.186,
-     "first": {
-      "minute": 114.3,
-      "public": 44.07374103089158,
-      "private": 50.44795840772708
-     },
-     "last": {
-      "minute": 114.3,
-      "public": 44.07374103089158,
-      "private": 50.44795840772708
-     },
-     "auarc": 26.380078250707285,
+     "tests": 2,
+     "gradable": 2,
+     "graded": 0,
+     "first_test_minute": 144.9,
+     "end_minute": 189.9,
+     "formal": 42.56,
+     "first": null,
+     "last": null,
+     "auarc": 8.866666666666667,
      "at_60": 0.0,
-     "at_120": 50.44795840772708,
-     "at_180": 50.44795840772708,
-     "at_240": 50.44795840772708
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 42.56
+    },
+    {
+     "model": "minimax-m4",
+     "attempt": 1,
+     "tests": 3,
+     "gradable": 3,
+     "graded": 0,
+     "first_test_minute": 42.7,
+     "end_minute": 132.8,
+     "formal": 47.243,
+     "first": null,
+     "last": null,
+     "auarc": 21.062504166666667,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 47.243,
+     "at_240": 47.243
     },
     {
      "model": "glm-5.4",
-     "attempt": 3,
-     "tests": 6,
-     "gradable": 6,
-     "graded": 6,
-     "first_test_minute": 7.9,
-     "end_minute": 223.9,
-     "formal": 57.786,
-     "first": {
-      "minute": 7.9,
-      "public": 30.34731419876148,
-      "private": 36.54956380343139
-     },
-     "last": {
-      "minute": 216.3,
-      "public": 55.94181678738373,
-      "private": 58.13135775359494
-     },
-     "auarc": 50.646429428618255,
-     "at_60": 36.54956380343139,
-     "at_120": 59.308505641290964,
-     "at_180": 60.288118750703575,
-     "at_240": 57.786
+     "attempt": 1,
+     "tests": 4,
+     "gradable": 4,
+     "graded": 0,
+     "first_test_minute": 95.7,
+     "end_minute": 237.6,
+     "formal": 43.155,
+     "first": null,
+     "last": null,
+     "auarc": 0.40457812499999996,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 43.155
     },
     {
      "model": "glm-5.3",
      "attempt": 1,
-     "tests": 8,
-     "gradable": 8,
-     "graded": 8,
-     "first_test_minute": 46.0,
-     "end_minute": 180.9,
-     "formal": 52.285,
-     "first": {
-      "minute": 46.0,
-      "public": 52.757960775632604,
-      "private": 47.759831773490696
-     },
-     "last": {
-      "minute": 174.0,
-      "public": 54.347936158817255,
-      "private": 51.988039267656724
-     },
-     "auarc": 40.89205936807583,
-     "at_60": 47.759831773490696,
-     "at_120": 52.549004980440905,
-     "at_180": 51.988039267656724,
-     "at_240": 52.285
+     "tests": 2,
+     "gradable": 2,
+     "graded": 0,
+     "first_test_minute": 37.3,
+     "end_minute": 155.7,
+     "formal": 41.011,
+     "first": null,
+     "last": null,
+     "auarc": 14.396569791666668,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 41.011,
+     "at_240": 41.011
     },
     {
      "model": "minimax-m3.1-flash",
      "attempt": 1,
-     "tests": 9,
-     "gradable": 9,
-     "graded": 9,
-     "first_test_minute": 19.0,
-     "end_minute": 90.0,
-     "formal": 53.644,
-     "first": {
-      "minute": 19.0,
-      "public": 52.24079502925944,
-      "private": 56.03632809055115
-     },
-     "last": {
-      "minute": 84.5,
-      "public": 51.64874711573453,
-      "private": 53.64370431552273
-     },
-     "auarc": 49.18743467316761,
-     "at_60": 55.6176197594062,
-     "at_120": 53.644,
-     "at_180": 53.644,
-     "at_240": 53.644
+     "tests": 3,
+     "gradable": 3,
+     "graded": 0,
+     "first_test_minute": 55.3,
+     "end_minute": 96.1,
+     "formal": 42.876,
+     "first": null,
+     "last": null,
+     "auarc": 25.680937499999995,
+     "at_60": 0.0,
+     "at_120": 42.876,
+     "at_180": 42.876,
+     "at_240": 42.876
     },
     {
      "model": "intern-s2",
@@ -1000,7 +898,7 @@
      "graded": 0,
      "first_test_minute": null,
      "end_minute": 240.0,
-     "formal": 32.978,
+     "formal": 49.013,
      "first": null,
      "last": null,
      "auarc": 0.0,
@@ -1015,8 +913,8 @@
    "task": "ihvp-sequence-v4",
    "version": "v4",
    "svg": "assets/scale/ihvp-sequence.svg",
-   "graded": 66,
-   "gradable": 66,
+   "graded": 75,
+   "gradable": 75,
    "notes": [],
    "rows": [
     {
@@ -1195,6 +1093,31 @@
      "at_240": 51.821
     },
     {
+     "model": "minimax-m4",
+     "attempt": 1,
+     "tests": 9,
+     "gradable": 9,
+     "graded": 9,
+     "first_test_minute": 36.3,
+     "end_minute": 171.5,
+     "formal": 54.892,
+     "first": {
+      "minute": 36.3,
+      "public": 49.98845319922475,
+      "private": 50.42335754005502
+     },
+     "last": {
+      "minute": 163.4,
+      "public": 54.306450556323504,
+      "private": 55.46522657397872
+     },
+     "auarc": 45.89518629286623,
+     "at_60": 50.42335754005502,
+     "at_120": 54.78378665393885,
+     "at_180": 54.892,
+     "at_240": 54.892
+    },
+    {
      "model": "glm-5.4",
      "attempt": 3,
      "tests": 8,
@@ -1293,9 +1216,10 @@
    "version": "v3",
    "svg": "assets/scale/polarization-demosaicking.svg",
    "graded": 134,
-   "gradable": 134,
+   "gradable": 160,
    "notes": [
-    "本题此后换了参照：快照分按现行参照的锚点由原始误差重算，与正式成绩一致。"
+    "本题此后换了参照：快照分按现行参照的锚点由原始误差重算，与正式成绩一致。",
+    "评分进行中：已评 134 / 160 个快照；未评的快照沿用此前最后一个已评快照的分数。"
    ],
    "rows": [
     {
@@ -1474,6 +1398,23 @@
      "at_240": 40.121
     },
     {
+     "model": "minimax-m4",
+     "attempt": 1,
+     "tests": 26,
+     "gradable": 26,
+     "graded": 0,
+     "first_test_minute": 31.4,
+     "end_minute": 130.1,
+     "formal": 50.826,
+     "first": null,
+     "last": null,
+     "auarc": 23.242306250000002,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 50.826,
+     "at_240": 50.826
+    },
+    {
      "model": "glm-5.4",
      "attempt": 3,
      "tests": 16,
@@ -1580,9 +1521,10 @@
    "version": "v3",
    "svg": "assets/scale/conic.svg",
    "graded": 36,
-   "gradable": 36,
+   "gradable": 38,
    "notes": [
-    "只评每个检查点（15、30、60、90、120、180、240、300、360 分钟）时最新的快照，曲线在检查点上是准确的；在固定的三分之一实例（按锥族与参照是否解出分层）上评，0 分点与参照解出率取同一批实例上的值。"
+    "只评每个检查点（15、30、60、90、120、180、240、300、360 分钟）时最新的快照，曲线在检查点上是准确的；在固定的三分之一实例（按锥族与参照是否解出分层）上评，0 分点与参照解出率取同一批实例上的值。",
+    "评分进行中：已评 36 / 38 个快照；未评的快照沿用此前最后一个已评快照的分数。"
    ],
    "rows": [
     {
@@ -1753,6 +1695,23 @@
      "at_240": 4.454
     },
     {
+     "model": "minimax-m4",
+     "attempt": 1,
+     "tests": 2,
+     "gradable": 2,
+     "graded": 0,
+     "first_test_minute": 54.3,
+     "end_minute": 113.0,
+     "formal": 0.0,
+     "first": null,
+     "last": null,
+     "auarc": 0.0,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 0.0
+    },
+    {
      "model": "glm-5.4",
      "attempt": 4,
      "tests": 7,
@@ -1851,9 +1810,10 @@
    "version": "v2",
    "svg": "assets/scale/trajectory-covariance.svg",
    "graded": 37,
-   "gradable": 37,
+   "gradable": 41,
    "notes": [
-    "只评每个检查点（15、30、60、90、120、180、240、300、360 分钟）时最新的快照，曲线在检查点上是准确的。"
+    "只评每个检查点（15、30、60、90、120、180、240、300、360 分钟）时最新的快照，曲线在检查点上是准确的。",
+    "评分进行中：已评 37 / 41 个快照；未评的快照沿用此前最后一个已评快照的分数。"
    ],
    "rows": [
     {
@@ -2032,6 +1992,23 @@
      "at_240": 51.11
     },
     {
+     "model": "minimax-m4",
+     "attempt": 1,
+     "tests": 14,
+     "gradable": 4,
+     "graded": 0,
+     "first_test_minute": 36.9,
+     "end_minute": 148.9,
+     "formal": 49.515,
+     "first": null,
+     "last": null,
+     "auarc": 18.774437499999998,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 49.515,
+     "at_240": 49.515
+    },
+    {
      "model": "glm-5.4",
      "attempt": 3,
      "tests": 5,
@@ -2129,8 +2106,8 @@
    "task": "species-tree-v3",
    "version": "v3",
    "svg": "assets/scale/species-tree.svg",
-   "graded": 41,
-   "gradable": 41,
+   "graded": 45,
+   "gradable": 45,
    "notes": [
     "只评每个检查点（15、30、60、90、120、180、240、300、360 分钟）时最新的快照，曲线在检查点上是准确的。"
    ],
@@ -2311,6 +2288,31 @@
      "at_240": 0.0
     },
     {
+     "model": "minimax-m4",
+     "attempt": 1,
+     "tests": 10,
+     "gradable": 4,
+     "graded": 4,
+     "first_test_minute": 19.8,
+     "end_minute": 152.2,
+     "formal": 51.453,
+     "first": {
+      "minute": 19.8,
+      "public": 22.935779816513733,
+      "private": 26.891891891891888
+     },
+     "last": {
+      "minute": 150.3,
+      "public": 51.79558011049725,
+      "private": 51.453209837112745
+     },
+     "auarc": 43.36592348583512,
+     "at_60": 51.59693388693708,
+     "at_120": 47.027027027026975,
+     "at_180": 51.453,
+     "at_240": 51.453
+    },
+    {
      "model": "glm-5.4",
      "attempt": 3,
      "tests": 0,
@@ -2401,9 +2403,10 @@
    "version": "v4",
    "svg": "assets/scale/galaxy-gravity.svg",
    "graded": 26,
-   "gradable": 26,
+   "gradable": 30,
    "notes": [
-    "只评每个检查点（15、30、60、90、120、180、240、300、360 分钟）时最新的快照，曲线在检查点上是准确的。"
+    "只评每个检查点（15、30、60、90、120、180、240、300、360 分钟）时最新的快照，曲线在检查点上是准确的。",
+    "评分进行中：已评 26 / 30 个快照；未评的快照沿用此前最后一个已评快照的分数。"
    ],
    "rows": [
     {
@@ -2580,6 +2583,23 @@
      "at_120": 0.0,
      "at_180": 0.0,
      "at_240": 0.0
+    },
+    {
+     "model": "minimax-m4",
+     "attempt": 1,
+     "tests": 10,
+     "gradable": 4,
+     "graded": 0,
+     "first_test_minute": 78.0,
+     "end_minute": 196.1,
+     "formal": 1.447,
+     "first": null,
+     "last": null,
+     "auarc": 0.2637760416666667,
+     "at_60": 0.0,
+     "at_120": 0.0,
+     "at_180": 0.0,
+     "at_240": 1.447
     },
     {
      "model": "glm-5.4",
