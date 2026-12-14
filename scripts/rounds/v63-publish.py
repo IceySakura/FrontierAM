@@ -295,9 +295,14 @@ LINEAR = '\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)�
 # version until every model has rerun them; GPT-6.2 Sol's first single trial ran on a draw that was hardened after it.
 NEW_VERSIONS = {'continuum-estimation-v2': ('continuum-estimation', 'v2'),
                 'fluorescence-deconvolution-v2': ('fluorescence-deconvolution', 'v2'), 'blackbox-cubature-v4': ('blackbox-cubature', 'v4')}
+# A repaired version's group is labelled but is no longer a candidate once it replaces the board version; the note
+# only names the group, the ordering follows CANDIDATE.
+VERSION_NOTE: dict[str, str] = {}
 for _task, (_family, _folder) in NEW_VERSIONS.items():
     TASKS[_task], SUBFOLDER[_task] = _family, _folder
-    CANDIDATE[_task] = '新生成器（每例结构随机，样例、留出反馈与计分集同分布），全部模型重跑完成前单列，不替代现行版本'
+    # 2026-12-14: every board model now has both settings on all three repaired versions (the condition these were
+    # listed alongside the old ones for), so they replace them on the board and the old versions move to the task page.
+    VERSION_NOTE[_task] = '新生成器（每例结构随机，样例、留出反馈与计分集同分布），2026-12-14 全部模型跑齐后替代原版本'
     RERUN[(_task, 'single', 'gpt-6.2-sol')] = (2, '第 1 次是在加难前的抽样上做的试跑，已作废；本格为加难重抽后的第 2 次试跑。')
 
 MODELS = [('gpt-6.2-sol', 'sol62'), ('gpt-6-astra', 'astra'), ('gpt-6.1-sol', 'sol'), ('claude-opus-5-5', 'opus'), ('hy4', 'hy4'),
@@ -508,7 +513,8 @@ def main():
                                 'notes_md': note, **({'folder': name} if task in SUBFOLDER else {}), **reviews.get((model, SETTING[setting]), {})})
         if not results:
             continue
-        group = {'title': f'{TITLE} · {CANDIDATE[task]}' if task in CANDIDATE else TITLE, 'version': version, 'protocol': 'v6.3',
+        note_of = CANDIDATE.get(task) or VERSION_NOTE.get(task)
+        group = {'title': f'{TITLE} · {note_of}' if note_of else TITLE, 'version': version, 'protocol': 'v6.3',
                  'results': results, **({'candidate': True} if task in CANDIDATE else {})}
         others = [g for g in meta['result_groups'] if not (g.get('protocol') == 'v6.3' and g.get('version') == version)]
         meta['result_groups'] = others[:1] + [group] + others[1:] if task in CANDIDATE else [group] + others

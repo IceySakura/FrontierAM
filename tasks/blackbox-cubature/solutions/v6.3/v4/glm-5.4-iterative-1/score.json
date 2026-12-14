@@ -1,0 +1,2330 @@
+{
+ "id": "job-20261214T121004Z-6b2b1b",
+ "task": "blackbox-cubature-v4",
+ "submission": "blackbox-cubature-v4-20261214T120959Z-bdcb33",
+ "kind": "candidate",
+ "note": null,
+ "isolation": "shared",
+ "enqueued_utc": "2026-12-14T12:10:04+00:00",
+ "claimed_utc": "2026-12-14T12:10:05+00:00",
+ "worker_pid": 4086772,
+ "status": "ok",
+ "score": 43.15524278216581,
+ "finished_utc": "2026-12-14T12:35:20+00:00",
+ "candidate": {
+  "status": "ok",
+  "raw_error": null,
+  "reason": null,
+  "package_score": null,
+  "cases": 256,
+  "failures": 0,
+  "max_wall_s": 15.249158102087677,
+  "rows": [
+   {
+    "id": "private/private-d2-00",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -5.619666335900193,
+    "queries": 2048,
+    "elapsed_sec": 3.6494232160039246
+   },
+   {
+    "id": "private/private-d2-01",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -6.336027177999979,
+    "queries": 2048,
+    "elapsed_sec": 5.195723006036133
+   },
+   {
+    "id": "private/private-d2-02",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -3.4217501042946235,
+    "queries": 2048,
+    "elapsed_sec": 4.657659240067005
+   },
+   {
+    "id": "private/private-d2-03",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -7.232201231294413,
+    "queries": 2048,
+    "elapsed_sec": 3.894052939955145
+   },
+   {
+    "id": "private/private-d2-04",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -2.858705080222638,
+    "queries": 2048,
+    "elapsed_sec": 4.740213735960424
+   },
+   {
+    "id": "private/private-d2-05",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -6.687322959733722,
+    "queries": 2048,
+    "elapsed_sec": 4.317108797840774
+   },
+   {
+    "id": "private/private-d2-06",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -4.554834928492206,
+    "queries": 2048,
+    "elapsed_sec": 4.745601762086153
+   },
+   {
+    "id": "private/private-d2-07",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -5.339596993799144,
+    "queries": 2048,
+    "elapsed_sec": 4.565123911015689
+   },
+   {
+    "id": "private/private-d2-08",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -6.804905675679857,
+    "queries": 2048,
+    "elapsed_sec": 4.148447175975889
+   },
+   {
+    "id": "private/private-d2-09",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -6.495756988672324,
+    "queries": 2048,
+    "elapsed_sec": 8.392916680313647
+   },
+   {
+    "id": "private/private-d2-10",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -3.710399674701126,
+    "queries": 2048,
+    "elapsed_sec": 8.350999610032886
+   },
+   {
+    "id": "private/private-d2-11",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -5.930611553569262,
+    "queries": 2048,
+    "elapsed_sec": 4.2551293997094035
+   },
+   {
+    "id": "private/private-d2-12",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -3.4362474099441824,
+    "queries": 2048,
+    "elapsed_sec": 4.279697461985052
+   },
+   {
+    "id": "private/private-d2-13",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -4.3099474660835995,
+    "queries": 2048,
+    "elapsed_sec": 8.85402865940705
+   },
+   {
+    "id": "private/private-d2-14",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -3.403302129758181,
+    "queries": 2048,
+    "elapsed_sec": 6.723696799017489
+   },
+   {
+    "id": "private/private-d2-15",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -3.69669421233346,
+    "queries": 2048,
+    "elapsed_sec": 5.23199412599206
+   },
+   {
+    "id": "private/private-d2-16",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -2.3447359418795646,
+    "queries": 2048,
+    "elapsed_sec": 5.307984984014183
+   },
+   {
+    "id": "private/private-d2-17",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -7.735743881306945,
+    "queries": 2048,
+    "elapsed_sec": 2.773438088130206
+   },
+   {
+    "id": "private/private-d2-18",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -7.5405770549542686,
+    "queries": 2048,
+    "elapsed_sec": 4.42682699393481
+   },
+   {
+    "id": "private/private-d2-19",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -3.8822813502271805,
+    "queries": 2048,
+    "elapsed_sec": 6.214249434880912
+   },
+   {
+    "id": "private/private-d2-20",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -6.235115269771135,
+    "queries": 2048,
+    "elapsed_sec": 5.589684655889869
+   },
+   {
+    "id": "private/private-d2-21",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -2.8172001498392842,
+    "queries": 2048,
+    "elapsed_sec": 4.251346537377685
+   },
+   {
+    "id": "private/private-d2-22",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -6.797299295036378,
+    "queries": 2048,
+    "elapsed_sec": 4.654495476745069
+   },
+   {
+    "id": "private/private-d2-23",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -4.005047928153973,
+    "queries": 2048,
+    "elapsed_sec": 4.440557737834752
+   },
+   {
+    "id": "private/private-d2-24",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -4.664604522789701,
+    "queries": 2048,
+    "elapsed_sec": 5.8841423420235515
+   },
+   {
+    "id": "private/private-d2-25",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -4.649822526656553,
+    "queries": 2048,
+    "elapsed_sec": 7.282141989096999
+   },
+   {
+    "id": "private/private-d2-26",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -5.588363723458299,
+    "queries": 2048,
+    "elapsed_sec": 3.3062599510885775
+   },
+   {
+    "id": "private/private-d2-27",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -2.737178846506745,
+    "queries": 2048,
+    "elapsed_sec": 5.846609208267182
+   },
+   {
+    "id": "private/private-d2-28",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -5.558884483615541,
+    "queries": 2048,
+    "elapsed_sec": 6.294547976925969
+   },
+   {
+    "id": "private/private-d2-29",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -4.938539625937384,
+    "queries": 2048,
+    "elapsed_sec": 7.189097938127816
+   },
+   {
+    "id": "private/private-d2-30",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -3.3597262757282063,
+    "queries": 2048,
+    "elapsed_sec": 7.809652199037373
+   },
+   {
+    "id": "private/private-d2-31",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -7.158465956702668,
+    "queries": 2048,
+    "elapsed_sec": 4.087639722973108
+   },
+   {
+    "id": "private/private-d2-32",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -3.3172076788487024,
+    "queries": 2048,
+    "elapsed_sec": 4.806172624230385
+   },
+   {
+    "id": "private/private-d2-33",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -4.42413253997768,
+    "queries": 2048,
+    "elapsed_sec": 6.975982376374304
+   },
+   {
+    "id": "private/private-d2-34",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -3.97730275111674,
+    "queries": 2048,
+    "elapsed_sec": 6.271765085868537
+   },
+   {
+    "id": "private/private-d2-35",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -4.9352937127921175,
+    "queries": 2048,
+    "elapsed_sec": 9.240412103012204
+   },
+   {
+    "id": "private/private-d2-36",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -3.9219950302615247,
+    "queries": 2048,
+    "elapsed_sec": 5.326129771769047
+   },
+   {
+    "id": "private/private-d2-37",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -4.795436412984836,
+    "queries": 2048,
+    "elapsed_sec": 6.334572604391724
+   },
+   {
+    "id": "private/private-d2-38",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -3.24228447967337,
+    "queries": 2048,
+    "elapsed_sec": 4.9696307219564915
+   },
+   {
+    "id": "private/private-d2-39",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -4.316750090319197,
+    "queries": 2048,
+    "elapsed_sec": 4.8273173263296485
+   },
+   {
+    "id": "private/private-d2-40",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -4.860848493712244,
+    "queries": 2048,
+    "elapsed_sec": 5.884052893612534
+   },
+   {
+    "id": "private/private-d2-41",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -6.061874998015837,
+    "queries": 2048,
+    "elapsed_sec": 4.058312079869211
+   },
+   {
+    "id": "private/private-d2-42",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -2.954746006330695,
+    "queries": 2048,
+    "elapsed_sec": 5.96527954377234
+   },
+   {
+    "id": "private/private-d2-43",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -3.1068283355670037,
+    "queries": 2048,
+    "elapsed_sec": 5.301089947111905
+   },
+   {
+    "id": "private/private-d2-44",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -3.16372365810031,
+    "queries": 2048,
+    "elapsed_sec": 5.44266230519861
+   },
+   {
+    "id": "private/private-d2-45",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -5.077651435597069,
+    "queries": 2048,
+    "elapsed_sec": 4.989006754942238
+   },
+   {
+    "id": "private/private-d2-46",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -3.7325169070623656,
+    "queries": 2048,
+    "elapsed_sec": 7.875165489967912
+   },
+   {
+    "id": "private/private-d2-47",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -4.6113144816207585,
+    "queries": 2048,
+    "elapsed_sec": 4.373137755785137
+   },
+   {
+    "id": "private/private-d2-48",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -5.210604052997176,
+    "queries": 2048,
+    "elapsed_sec": 5.772736514918506
+   },
+   {
+    "id": "private/private-d2-49",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -4.266458180218353,
+    "queries": 2048,
+    "elapsed_sec": 5.674167461227626
+   },
+   {
+    "id": "private/private-d2-50",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -6.121378340611469,
+    "queries": 2048,
+    "elapsed_sec": 4.508704240899533
+   },
+   {
+    "id": "private/private-d2-51",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -3.120276831653877,
+    "queries": 2048,
+    "elapsed_sec": 5.286274842452258
+   },
+   {
+    "id": "private/private-d2-52",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -2.715036148897097,
+    "queries": 2048,
+    "elapsed_sec": 4.710592763964087
+   },
+   {
+    "id": "private/private-d2-53",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -7.090129030141833,
+    "queries": 2048,
+    "elapsed_sec": 3.7348064268007874
+   },
+   {
+    "id": "private/private-d2-54",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -4.281432743380485,
+    "queries": 2048,
+    "elapsed_sec": 6.399027395993471
+   },
+   {
+    "id": "private/private-d2-55",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -4.921176844607555,
+    "queries": 2048,
+    "elapsed_sec": 6.7805062788538635
+   },
+   {
+    "id": "private/private-d2-56",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -6.614534312663765,
+    "queries": 2048,
+    "elapsed_sec": 3.489309163764119
+   },
+   {
+    "id": "private/private-d2-57",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -5.459502452088207,
+    "queries": 2048,
+    "elapsed_sec": 5.441368604078889
+   },
+   {
+    "id": "private/private-d2-58",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -2.8688811513519537,
+    "queries": 2048,
+    "elapsed_sec": 4.196149977855384
+   },
+   {
+    "id": "private/private-d2-59",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -7.111604020527538,
+    "queries": 2048,
+    "elapsed_sec": 3.986726831179112
+   },
+   {
+    "id": "private/private-d2-60",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -4.196722629742772,
+    "queries": 2048,
+    "elapsed_sec": 5.283383860718459
+   },
+   {
+    "id": "private/private-d2-61",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -4.440312903473323,
+    "queries": 2048,
+    "elapsed_sec": 7.033177689183503
+   },
+   {
+    "id": "private/private-d2-62",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -3.189105315325454,
+    "queries": 2048,
+    "elapsed_sec": 6.4602211229503155
+   },
+   {
+    "id": "private/private-d2-63",
+    "family": "mixture",
+    "dimension": 2,
+    "ok": true,
+    "log10_rel_error": -7.691431737444016,
+    "queries": 2048,
+    "elapsed_sec": 4.05870136898011
+   },
+   {
+    "id": "private/private-d3-00",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -2.591521001626727,
+    "queries": 2048,
+    "elapsed_sec": 3.7473083189688623
+   },
+   {
+    "id": "private/private-d3-01",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.3387101641099135,
+    "queries": 2048,
+    "elapsed_sec": 3.493034027982503
+   },
+   {
+    "id": "private/private-d3-02",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.1949998099408017,
+    "queries": 2048,
+    "elapsed_sec": 7.58006373886019
+   },
+   {
+    "id": "private/private-d3-03",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.1500077125562225,
+    "queries": 2048,
+    "elapsed_sec": 4.655279915779829
+   },
+   {
+    "id": "private/private-d3-04",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.4413068301573757,
+    "queries": 2048,
+    "elapsed_sec": 3.5317376740276814
+   },
+   {
+    "id": "private/private-d3-05",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.313956441092034,
+    "queries": 2048,
+    "elapsed_sec": 3.876332668121904
+   },
+   {
+    "id": "private/private-d3-06",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.7072923597032483,
+    "queries": 2048,
+    "elapsed_sec": 3.222195798996836
+   },
+   {
+    "id": "private/private-d3-07",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -5.223008122695172,
+    "queries": 2048,
+    "elapsed_sec": 7.134841518010944
+   },
+   {
+    "id": "private/private-d3-08",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -2.596206061843903,
+    "queries": 2048,
+    "elapsed_sec": 3.5426910277456045
+   },
+   {
+    "id": "private/private-d3-09",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.6470214079015766,
+    "queries": 2048,
+    "elapsed_sec": 4.4623598218895495
+   },
+   {
+    "id": "private/private-d3-10",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.2571206322496478,
+    "queries": 2048,
+    "elapsed_sec": 3.1253893449902534
+   },
+   {
+    "id": "private/private-d3-11",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -5.712375829134257,
+    "queries": 2048,
+    "elapsed_sec": 3.104396323673427
+   },
+   {
+    "id": "private/private-d3-12",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.782180952928158,
+    "queries": 2048,
+    "elapsed_sec": 3.1198845403268933
+   },
+   {
+    "id": "private/private-d3-13",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -5.051504417333054,
+    "queries": 2048,
+    "elapsed_sec": 3.746276969090104
+   },
+   {
+    "id": "private/private-d3-14",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.8383715200003508,
+    "queries": 2048,
+    "elapsed_sec": 4.6502716122195125
+   },
+   {
+    "id": "private/private-d3-15",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -4.58145171290309,
+    "queries": 2048,
+    "elapsed_sec": 4.329873281996697
+   },
+   {
+    "id": "private/private-d3-16",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -5.166334756635225,
+    "queries": 2048,
+    "elapsed_sec": 5.1063930271193385
+   },
+   {
+    "id": "private/private-d3-17",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -2.295685539937697,
+    "queries": 2048,
+    "elapsed_sec": 3.533647178206593
+   },
+   {
+    "id": "private/private-d3-18",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -2.5780575266940784,
+    "queries": 2048,
+    "elapsed_sec": 3.0208705621771514
+   },
+   {
+    "id": "private/private-d3-19",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -4.239092510500722,
+    "queries": 2048,
+    "elapsed_sec": 4.058931419160217
+   },
+   {
+    "id": "private/private-d3-20",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.006593161402518,
+    "queries": 2048,
+    "elapsed_sec": 3.3818831401877105
+   },
+   {
+    "id": "private/private-d3-21",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.7670570890174,
+    "queries": 2048,
+    "elapsed_sec": 3.250564848072827
+   },
+   {
+    "id": "private/private-d3-22",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.630442919466692,
+    "queries": 2048,
+    "elapsed_sec": 4.012906157877296
+   },
+   {
+    "id": "private/private-d3-23",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -4.122977263637386,
+    "queries": 2048,
+    "elapsed_sec": 5.896046006120741
+   },
+   {
+    "id": "private/private-d3-24",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -5.875199476380908,
+    "queries": 2048,
+    "elapsed_sec": 4.368140371050686
+   },
+   {
+    "id": "private/private-d3-25",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -2.1449240085043177,
+    "queries": 2048,
+    "elapsed_sec": 3.1340612401254475
+   },
+   {
+    "id": "private/private-d3-26",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.7365198876848456,
+    "queries": 2048,
+    "elapsed_sec": 3.1605372419580817
+   },
+   {
+    "id": "private/private-d3-27",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -4.908243338965918,
+    "queries": 2048,
+    "elapsed_sec": 3.392113702837378
+   },
+   {
+    "id": "private/private-d3-28",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -4.1555541364201165,
+    "queries": 2048,
+    "elapsed_sec": 4.114397523924708
+   },
+   {
+    "id": "private/private-d3-29",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -4.764015658161814,
+    "queries": 2048,
+    "elapsed_sec": 5.066189403180033
+   },
+   {
+    "id": "private/private-d3-30",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -4.2316528358231436,
+    "queries": 2048,
+    "elapsed_sec": 3.0110834697261453
+   },
+   {
+    "id": "private/private-d3-31",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -5.8025165064414574,
+    "queries": 2048,
+    "elapsed_sec": 4.649124763906002
+   },
+   {
+    "id": "private/private-d3-32",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -2.8757013122370174,
+    "queries": 2048,
+    "elapsed_sec": 3.5226695174351335
+   },
+   {
+    "id": "private/private-d3-33",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -2.6999091012602996,
+    "queries": 2048,
+    "elapsed_sec": 3.9025354012846947
+   },
+   {
+    "id": "private/private-d3-34",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -1.9759013845688524,
+    "queries": 2048,
+    "elapsed_sec": 3.5967127182520926
+   },
+   {
+    "id": "private/private-d3-35",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -2.4298686098196494,
+    "queries": 2048,
+    "elapsed_sec": 3.230392263736576
+   },
+   {
+    "id": "private/private-d3-36",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -4.06102194775081,
+    "queries": 2048,
+    "elapsed_sec": 5.724201407749206
+   },
+   {
+    "id": "private/private-d3-37",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -5.664369333687487,
+    "queries": 2048,
+    "elapsed_sec": 4.637079484760761
+   },
+   {
+    "id": "private/private-d3-38",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -5.092807801783308,
+    "queries": 2048,
+    "elapsed_sec": 4.852905738633126
+   },
+   {
+    "id": "private/private-d3-39",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -4.469088167193956,
+    "queries": 2048,
+    "elapsed_sec": 2.8840095829218626
+   },
+   {
+    "id": "private/private-d3-40",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.063512138615009,
+    "queries": 2048,
+    "elapsed_sec": 3.188802676741034
+   },
+   {
+    "id": "private/private-d3-41",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -4.075798993902659,
+    "queries": 2048,
+    "elapsed_sec": 3.266177374869585
+   },
+   {
+    "id": "private/private-d3-42",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -4.0064348345956144,
+    "queries": 2048,
+    "elapsed_sec": 5.880108912009746
+   },
+   {
+    "id": "private/private-d3-43",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -4.231765836179847,
+    "queries": 2048,
+    "elapsed_sec": 6.305452489759773
+   },
+   {
+    "id": "private/private-d3-44",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -7.24027554926135,
+    "queries": 2048,
+    "elapsed_sec": 4.203110137023032
+   },
+   {
+    "id": "private/private-d3-45",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.8668213399179923,
+    "queries": 2048,
+    "elapsed_sec": 5.124902066309005
+   },
+   {
+    "id": "private/private-d3-46",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.981717654582305,
+    "queries": 2048,
+    "elapsed_sec": 3.1673627109266818
+   },
+   {
+    "id": "private/private-d3-47",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.8360339111366337,
+    "queries": 2048,
+    "elapsed_sec": 3.2521208696998656
+   },
+   {
+    "id": "private/private-d3-48",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.208554267979205,
+    "queries": 2048,
+    "elapsed_sec": 3.183676340151578
+   },
+   {
+    "id": "private/private-d3-49",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.1133432500395846,
+    "queries": 2048,
+    "elapsed_sec": 3.548473622649908
+   },
+   {
+    "id": "private/private-d3-50",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -4.594044941588432,
+    "queries": 2048,
+    "elapsed_sec": 3.520658193156123
+   },
+   {
+    "id": "private/private-d3-51",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.651731184768283,
+    "queries": 2048,
+    "elapsed_sec": 3.2112647159956396
+   },
+   {
+    "id": "private/private-d3-52",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -2.026590535628027,
+    "queries": 2048,
+    "elapsed_sec": 3.3546533049084246
+   },
+   {
+    "id": "private/private-d3-53",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -4.410693098897423,
+    "queries": 2048,
+    "elapsed_sec": 3.236336010042578
+   },
+   {
+    "id": "private/private-d3-54",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.2101115653270087,
+    "queries": 2048,
+    "elapsed_sec": 3.240686696022749
+   },
+   {
+    "id": "private/private-d3-55",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -4.482538884540886,
+    "queries": 2048,
+    "elapsed_sec": 3.250292157754302
+   },
+   {
+    "id": "private/private-d3-56",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.1124268727762923,
+    "queries": 2048,
+    "elapsed_sec": 3.5994455949403346
+   },
+   {
+    "id": "private/private-d3-57",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.193304358947355,
+    "queries": 2048,
+    "elapsed_sec": 4.0117257088422775
+   },
+   {
+    "id": "private/private-d3-58",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.991061362238626,
+    "queries": 2048,
+    "elapsed_sec": 2.99249802576378
+   },
+   {
+    "id": "private/private-d3-59",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -1.6637062490425683,
+    "queries": 2048,
+    "elapsed_sec": 4.731155077926815
+   },
+   {
+    "id": "private/private-d3-60",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -4.350226686329872,
+    "queries": 2048,
+    "elapsed_sec": 3.7806316730566323
+   },
+   {
+    "id": "private/private-d3-61",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.143975659927388,
+    "queries": 2048,
+    "elapsed_sec": 3.4860749021172523
+   },
+   {
+    "id": "private/private-d3-62",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.3946225817403195,
+    "queries": 2048,
+    "elapsed_sec": 3.694353906903416
+   },
+   {
+    "id": "private/private-d3-63",
+    "family": "mixture",
+    "dimension": 3,
+    "ok": true,
+    "log10_rel_error": -3.7120375563808725,
+    "queries": 2048,
+    "elapsed_sec": 5.133476998191327
+   },
+   {
+    "id": "private/private-d5-00",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.5306280527618723,
+    "queries": 2048,
+    "elapsed_sec": 5.272629607003182
+   },
+   {
+    "id": "private/private-d5-01",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.6493585534769695,
+    "queries": 2048,
+    "elapsed_sec": 4.811695500742644
+   },
+   {
+    "id": "private/private-d5-02",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.4187371416038363,
+    "queries": 2048,
+    "elapsed_sec": 6.713240975048393
+   },
+   {
+    "id": "private/private-d5-03",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.5754535293111833,
+    "queries": 2048,
+    "elapsed_sec": 3.7963024680502713
+   },
+   {
+    "id": "private/private-d5-04",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.5467936931344055,
+    "queries": 2048,
+    "elapsed_sec": 6.33092795079574
+   },
+   {
+    "id": "private/private-d5-05",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -4.121441968742819,
+    "queries": 2048,
+    "elapsed_sec": 3.7440785537473857
+   },
+   {
+    "id": "private/private-d5-06",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.9434529917863546,
+    "queries": 2048,
+    "elapsed_sec": 4.328871718142182
+   },
+   {
+    "id": "private/private-d5-07",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -5.611594489479742,
+    "queries": 2048,
+    "elapsed_sec": 5.009395002853125
+   },
+   {
+    "id": "private/private-d5-08",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -4.292306245530116,
+    "queries": 2048,
+    "elapsed_sec": 4.2268164260312915
+   },
+   {
+    "id": "private/private-d5-09",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.226080893227914,
+    "queries": 2048,
+    "elapsed_sec": 4.865884014870971
+   },
+   {
+    "id": "private/private-d5-10",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.7053768358271624,
+    "queries": 2048,
+    "elapsed_sec": 7.73744160681963
+   },
+   {
+    "id": "private/private-d5-11",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -4.884139554560866,
+    "queries": 2048,
+    "elapsed_sec": 4.263132911641151
+   },
+   {
+    "id": "private/private-d5-12",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -4.090386388241369,
+    "queries": 2048,
+    "elapsed_sec": 10.105919485911727
+   },
+   {
+    "id": "private/private-d5-13",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.2154999300613905,
+    "queries": 2048,
+    "elapsed_sec": 4.938880246132612
+   },
+   {
+    "id": "private/private-d5-14",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.627061064110304,
+    "queries": 2048,
+    "elapsed_sec": 5.48591644782573
+   },
+   {
+    "id": "private/private-d5-15",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.8733198124000965,
+    "queries": 2048,
+    "elapsed_sec": 3.925264691002667
+   },
+   {
+    "id": "private/private-d5-16",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -4.719305933346921,
+    "queries": 2048,
+    "elapsed_sec": 5.8310598698444664
+   },
+   {
+    "id": "private/private-d5-17",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.9424649277061716,
+    "queries": 2048,
+    "elapsed_sec": 6.658469762187451
+   },
+   {
+    "id": "private/private-d5-18",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.5147534266160534,
+    "queries": 2048,
+    "elapsed_sec": 4.500425382051617
+   },
+   {
+    "id": "private/private-d5-19",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.830233966511681,
+    "queries": 2048,
+    "elapsed_sec": 7.200192207004875
+   },
+   {
+    "id": "private/private-d5-20",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -5.802819870378826,
+    "queries": 2048,
+    "elapsed_sec": 7.458611696958542
+   },
+   {
+    "id": "private/private-d5-21",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.536122135541202,
+    "queries": 2048,
+    "elapsed_sec": 7.25865129288286
+   },
+   {
+    "id": "private/private-d5-22",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -4.066623274013115,
+    "queries": 2048,
+    "elapsed_sec": 6.597315579187125
+   },
+   {
+    "id": "private/private-d5-23",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.6529009589524395,
+    "queries": 2048,
+    "elapsed_sec": 6.608125646132976
+   },
+   {
+    "id": "private/private-d5-24",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -1.6887899534931803,
+    "queries": 2048,
+    "elapsed_sec": 4.08186588389799
+   },
+   {
+    "id": "private/private-d5-25",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.7833531968261704,
+    "queries": 2048,
+    "elapsed_sec": 3.2925453558564186
+   },
+   {
+    "id": "private/private-d5-26",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.8675139572100505,
+    "queries": 2048,
+    "elapsed_sec": 4.073991192039102
+   },
+   {
+    "id": "private/private-d5-27",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.974189058629748,
+    "queries": 2048,
+    "elapsed_sec": 5.965432200115174
+   },
+   {
+    "id": "private/private-d5-28",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.8517796868828804,
+    "queries": 2048,
+    "elapsed_sec": 5.322583973873407
+   },
+   {
+    "id": "private/private-d5-29",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.4442329566716743,
+    "queries": 2048,
+    "elapsed_sec": 3.9851608579047024
+   },
+   {
+    "id": "private/private-d5-30",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.6551396427101936,
+    "queries": 2048,
+    "elapsed_sec": 4.97647560806945
+   },
+   {
+    "id": "private/private-d5-31",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.0044290928177655,
+    "queries": 2048,
+    "elapsed_sec": 6.021288805175573
+   },
+   {
+    "id": "private/private-d5-32",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.5635382131060744,
+    "queries": 2048,
+    "elapsed_sec": 6.052090998273343
+   },
+   {
+    "id": "private/private-d5-33",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.8635262235558385,
+    "queries": 2048,
+    "elapsed_sec": 3.8118490017950535
+   },
+   {
+    "id": "private/private-d5-34",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.7490168473170824,
+    "queries": 2048,
+    "elapsed_sec": 3.961068807169795
+   },
+   {
+    "id": "private/private-d5-35",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.4099285030242754,
+    "queries": 2048,
+    "elapsed_sec": 4.007768731098622
+   },
+   {
+    "id": "private/private-d5-36",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.704638942620416,
+    "queries": 2048,
+    "elapsed_sec": 7.034428029321134
+   },
+   {
+    "id": "private/private-d5-37",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.150840961169489,
+    "queries": 2048,
+    "elapsed_sec": 5.878749356139451
+   },
+   {
+    "id": "private/private-d5-38",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -5.501138083187061,
+    "queries": 2048,
+    "elapsed_sec": 6.3599928808398545
+   },
+   {
+    "id": "private/private-d5-39",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.101475080555303,
+    "queries": 2048,
+    "elapsed_sec": 5.31049778079614
+   },
+   {
+    "id": "private/private-d5-40",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.8978792348549294,
+    "queries": 2048,
+    "elapsed_sec": 4.508573146071285
+   },
+   {
+    "id": "private/private-d5-41",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -4.052575511706912,
+    "queries": 2048,
+    "elapsed_sec": 3.6121764592826366
+   },
+   {
+    "id": "private/private-d5-42",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.1668304492714068,
+    "queries": 2048,
+    "elapsed_sec": 3.9822551268152893
+   },
+   {
+    "id": "private/private-d5-43",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.1146826480123653,
+    "queries": 2048,
+    "elapsed_sec": 7.270671836100519
+   },
+   {
+    "id": "private/private-d5-44",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -4.80386970832455,
+    "queries": 2048,
+    "elapsed_sec": 7.850163723807782
+   },
+   {
+    "id": "private/private-d5-45",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.4514834625986577,
+    "queries": 2048,
+    "elapsed_sec": 5.347534867934883
+   },
+   {
+    "id": "private/private-d5-46",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.6830467522571766,
+    "queries": 2048,
+    "elapsed_sec": 5.635576596017927
+   },
+   {
+    "id": "private/private-d5-47",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.133375625844361,
+    "queries": 2048,
+    "elapsed_sec": 4.420550651848316
+   },
+   {
+    "id": "private/private-d5-48",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.61108320066826,
+    "queries": 2048,
+    "elapsed_sec": 6.3822120181284845
+   },
+   {
+    "id": "private/private-d5-49",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.8928321673014654,
+    "queries": 2048,
+    "elapsed_sec": 6.130682257004082
+   },
+   {
+    "id": "private/private-d5-50",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.512545177494281,
+    "queries": 2048,
+    "elapsed_sec": 4.050948997959495
+   },
+   {
+    "id": "private/private-d5-51",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.813215977545637,
+    "queries": 2048,
+    "elapsed_sec": 9.195143173914403
+   },
+   {
+    "id": "private/private-d5-52",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.2403513820021566,
+    "queries": 2048,
+    "elapsed_sec": 3.7744445367716253
+   },
+   {
+    "id": "private/private-d5-53",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -5.06755085970415,
+    "queries": 2048,
+    "elapsed_sec": 7.627707777079195
+   },
+   {
+    "id": "private/private-d5-54",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.740567856177321,
+    "queries": 2048,
+    "elapsed_sec": 4.104506225325167
+   },
+   {
+    "id": "private/private-d5-55",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.5259675804473503,
+    "queries": 2048,
+    "elapsed_sec": 9.291525655891746
+   },
+   {
+    "id": "private/private-d5-56",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -1.9483743551067536,
+    "queries": 2048,
+    "elapsed_sec": 3.479985344223678
+   },
+   {
+    "id": "private/private-d5-57",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.4195357194170604,
+    "queries": 2048,
+    "elapsed_sec": 3.7586481580510736
+   },
+   {
+    "id": "private/private-d5-58",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.4744365560155654,
+    "queries": 2048,
+    "elapsed_sec": 3.7841566167771816
+   },
+   {
+    "id": "private/private-d5-59",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -3.468374139228837,
+    "queries": 2048,
+    "elapsed_sec": 4.605305283796042
+   },
+   {
+    "id": "private/private-d5-60",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.522880041095005,
+    "queries": 2048,
+    "elapsed_sec": 7.530441121198237
+   },
+   {
+    "id": "private/private-d5-61",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -1.514268034027945,
+    "queries": 2048,
+    "elapsed_sec": 4.539576163049787
+   },
+   {
+    "id": "private/private-d5-62",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.7231692069679725,
+    "queries": 2048,
+    "elapsed_sec": 4.026155255269259
+   },
+   {
+    "id": "private/private-d5-63",
+    "family": "mixture",
+    "dimension": 5,
+    "ok": true,
+    "log10_rel_error": -2.632132749984922,
+    "queries": 2048,
+    "elapsed_sec": 3.9623360000550747
+   },
+   {
+    "id": "private/private-d8-00",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -4.548011125719823,
+    "queries": 2048,
+    "elapsed_sec": 15.249158102087677
+   },
+   {
+    "id": "private/private-d8-01",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -2.7402765280450208,
+    "queries": 2048,
+    "elapsed_sec": 7.271122188773006
+   },
+   {
+    "id": "private/private-d8-02",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -1.8241606862922652,
+    "queries": 2048,
+    "elapsed_sec": 7.907540298998356
+   },
+   {
+    "id": "private/private-d8-03",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -2.103216338911343,
+    "queries": 2048,
+    "elapsed_sec": 8.252033593133092
+   },
+   {
+    "id": "private/private-d8-04",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -2.714221803009303,
+    "queries": 2048,
+    "elapsed_sec": 7.150748235173523
+   },
+   {
+    "id": "private/private-d8-05",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -1.7765301125706798,
+    "queries": 2048,
+    "elapsed_sec": 7.6805359702557325
+   },
+   {
+    "id": "private/private-d8-06",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.5967011595483434,
+    "queries": 2048,
+    "elapsed_sec": 9.56464579096064
+   },
+   {
+    "id": "private/private-d8-07",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -1.6311438241398168,
+    "queries": 2048,
+    "elapsed_sec": 7.56410303292796
+   },
+   {
+    "id": "private/private-d8-08",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -2.7699135637456314,
+    "queries": 2048,
+    "elapsed_sec": 7.4824507143348455
+   },
+   {
+    "id": "private/private-d8-09",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -2.6423668904738653,
+    "queries": 2048,
+    "elapsed_sec": 7.58192817075178
+   },
+   {
+    "id": "private/private-d8-10",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -2.2250946382996957,
+    "queries": 2048,
+    "elapsed_sec": 7.471413874998689
+   },
+   {
+    "id": "private/private-d8-11",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -4.143967961976237,
+    "queries": 2048,
+    "elapsed_sec": 11.05141615588218
+   },
+   {
+    "id": "private/private-d8-12",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -2.8379277165356434,
+    "queries": 2048,
+    "elapsed_sec": 7.1207183809019625
+   },
+   {
+    "id": "private/private-d8-13",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -4.6340194312331775,
+    "queries": 2048,
+    "elapsed_sec": 10.994575364049524
+   },
+   {
+    "id": "private/private-d8-14",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.475926716803338,
+    "queries": 2048,
+    "elapsed_sec": 6.79569827998057
+   },
+   {
+    "id": "private/private-d8-15",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.322260190235074,
+    "queries": 2048,
+    "elapsed_sec": 9.415355688426644
+   },
+   {
+    "id": "private/private-d8-16",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -2.091992393641439,
+    "queries": 2048,
+    "elapsed_sec": 6.63999530300498
+   },
+   {
+    "id": "private/private-d8-17",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.8616933468876558,
+    "queries": 2048,
+    "elapsed_sec": 9.836567144840956
+   },
+   {
+    "id": "private/private-d8-18",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -2.6079544747489782,
+    "queries": 2048,
+    "elapsed_sec": 8.827476219274104
+   },
+   {
+    "id": "private/private-d8-19",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.3291171495367475,
+    "queries": 2048,
+    "elapsed_sec": 9.000704484060407
+   },
+   {
+    "id": "private/private-d8-20",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.069408745647329,
+    "queries": 2048,
+    "elapsed_sec": 6.323465567082167
+   },
+   {
+    "id": "private/private-d8-21",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -2.853287064815405,
+    "queries": 2048,
+    "elapsed_sec": 7.405489407014102
+   },
+   {
+    "id": "private/private-d8-22",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.5624842437628876,
+    "queries": 2048,
+    "elapsed_sec": 10.606750686187297
+   },
+   {
+    "id": "private/private-d8-23",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.057920460832961,
+    "queries": 2048,
+    "elapsed_sec": 11.449657532852143
+   },
+   {
+    "id": "private/private-d8-24",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.6842103098550023,
+    "queries": 2048,
+    "elapsed_sec": 7.276573784183711
+   },
+   {
+    "id": "private/private-d8-25",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -4.1562951485288,
+    "queries": 2048,
+    "elapsed_sec": 6.282525589223951
+   },
+   {
+    "id": "private/private-d8-26",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -4.786724662683011,
+    "queries": 2048,
+    "elapsed_sec": 7.944116699043661
+   },
+   {
+    "id": "private/private-d8-27",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -2.45900600448346,
+    "queries": 2048,
+    "elapsed_sec": 8.884851463139057
+   },
+   {
+    "id": "private/private-d8-28",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -2.6834300972544187,
+    "queries": 2048,
+    "elapsed_sec": 8.70382184535265
+   },
+   {
+    "id": "private/private-d8-29",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.4774239611677475,
+    "queries": 2048,
+    "elapsed_sec": 8.04671641997993
+   },
+   {
+    "id": "private/private-d8-30",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.1975404690828455,
+    "queries": 2048,
+    "elapsed_sec": 6.815022164024413
+   },
+   {
+    "id": "private/private-d8-31",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.6285931471660264,
+    "queries": 2048,
+    "elapsed_sec": 5.591833721846342
+   },
+   {
+    "id": "private/private-d8-32",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -2.632222533764636,
+    "queries": 2048,
+    "elapsed_sec": 7.460712733212858
+   },
+   {
+    "id": "private/private-d8-33",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -2.120051692341797,
+    "queries": 2048,
+    "elapsed_sec": 8.329058709088713
+   },
+   {
+    "id": "private/private-d8-34",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -1.7041366029983347,
+    "queries": 2048,
+    "elapsed_sec": 8.120738865807652
+   },
+   {
+    "id": "private/private-d8-35",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -2.8725812243983135,
+    "queries": 2048,
+    "elapsed_sec": 5.435798893216997
+   },
+   {
+    "id": "private/private-d8-36",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -5.290290203586743,
+    "queries": 2048,
+    "elapsed_sec": 7.093678353819996
+   },
+   {
+    "id": "private/private-d8-37",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -1.6235206861088356,
+    "queries": 2048,
+    "elapsed_sec": 6.9925775998272
+   },
+   {
+    "id": "private/private-d8-38",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.442566898094769,
+    "queries": 2048,
+    "elapsed_sec": 7.951939783990383
+   },
+   {
+    "id": "private/private-d8-39",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.6841849421264827,
+    "queries": 2048,
+    "elapsed_sec": 6.622669961769134
+   },
+   {
+    "id": "private/private-d8-40",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -6.498975461632023,
+    "queries": 2048,
+    "elapsed_sec": 9.514861498959363
+   },
+   {
+    "id": "private/private-d8-41",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -1.4662549425052174,
+    "queries": 2048,
+    "elapsed_sec": 7.046011074446142
+   },
+   {
+    "id": "private/private-d8-42",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.431026304553027,
+    "queries": 2048,
+    "elapsed_sec": 7.943112387787551
+   },
+   {
+    "id": "private/private-d8-43",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -1.8477824489560735,
+    "queries": 2048,
+    "elapsed_sec": 6.838160729035735
+   },
+   {
+    "id": "private/private-d8-44",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -5.246608877632247,
+    "queries": 2048,
+    "elapsed_sec": 10.921111482661217
+   },
+   {
+    "id": "private/private-d8-45",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -1.8478603031298264,
+    "queries": 2048,
+    "elapsed_sec": 7.130881696008146
+   },
+   {
+    "id": "private/private-d8-46",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.5853842298783,
+    "queries": 2048,
+    "elapsed_sec": 8.678148606792092
+   },
+   {
+    "id": "private/private-d8-47",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -2.5525838910056,
+    "queries": 2048,
+    "elapsed_sec": 7.461530633736402
+   },
+   {
+    "id": "private/private-d8-48",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.8197903668405697,
+    "queries": 2048,
+    "elapsed_sec": 11.262893821112812
+   },
+   {
+    "id": "private/private-d8-49",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.1448699305746,
+    "queries": 2048,
+    "elapsed_sec": 9.623550578951836
+   },
+   {
+    "id": "private/private-d8-50",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -2.541909827428104,
+    "queries": 2048,
+    "elapsed_sec": 8.058676838874817
+   },
+   {
+    "id": "private/private-d8-51",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -2.8490117784419184,
+    "queries": 2048,
+    "elapsed_sec": 7.21084702713415
+   },
+   {
+    "id": "private/private-d8-52",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.1108156410465764,
+    "queries": 2048,
+    "elapsed_sec": 7.19194703688845
+   },
+   {
+    "id": "private/private-d8-53",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -4.074610730781834,
+    "queries": 2048,
+    "elapsed_sec": 13.931620243005455
+   },
+   {
+    "id": "private/private-d8-54",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -4.32904216095684,
+    "queries": 2048,
+    "elapsed_sec": 8.40446894383058
+   },
+   {
+    "id": "private/private-d8-55",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -2.823518062295035,
+    "queries": 2048,
+    "elapsed_sec": 8.039369025733322
+   },
+   {
+    "id": "private/private-d8-56",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -1.9799423422048326,
+    "queries": 2048,
+    "elapsed_sec": 6.219012625981122
+   },
+   {
+    "id": "private/private-d8-57",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.9154308406222196,
+    "queries": 2048,
+    "elapsed_sec": 9.654858395922929
+   },
+   {
+    "id": "private/private-d8-58",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -2.881943733624018,
+    "queries": 2048,
+    "elapsed_sec": 8.725816168822348
+   },
+   {
+    "id": "private/private-d8-59",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.1886866069162156,
+    "queries": 2048,
+    "elapsed_sec": 6.86639495100826
+   },
+   {
+    "id": "private/private-d8-60",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -1.5340325112950663,
+    "queries": 2048,
+    "elapsed_sec": 8.745606212876737
+   },
+   {
+    "id": "private/private-d8-61",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -4.038633882271057,
+    "queries": 2048,
+    "elapsed_sec": 9.35836072685197
+   },
+   {
+    "id": "private/private-d8-62",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -1.6703917083699524,
+    "queries": 2048,
+    "elapsed_sec": 7.995873163919896
+   },
+   {
+    "id": "private/private-d8-63",
+    "family": "mixture",
+    "dimension": 8,
+    "ok": true,
+    "log10_rel_error": -3.1199737049963985,
+    "queries": 2048,
+    "elapsed_sec": 7.144452169071883
+   }
+  ],
+  "data": "private"
+ }
+}
