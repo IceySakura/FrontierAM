@@ -2783,10 +2783,11 @@
   "max_cpu_fraction": 0.7313884931506849
  },
  "anchors_ok": true,
- "candidate_suite": "suite-galaxy-gravity-v4-20261210T160126Z-3996fd",
+ "candidate_suite": "suite-galaxy-gravity-v4-20261214T065955Z-e6996c",
  "candidate": {
   "status": "submission_failure",
   "reasons": [
+   null,
    null,
    null,
    null,
@@ -2799,16 +2800,16 @@
     "case": "case-24",
     "n": 65536,
     "family": "einasto",
-    "complete": true,
-    "raw_error": 0.001389673949482293,
+    "complete": false,
+    "raw_error": null,
     "cpu_s": {
-     "min": 1.122305,
-     "mean": 1.2711003333333333,
-     "max": 1.43129
+     "min": 1.60346,
+     "mean": 1.6039773333333336,
+     "max": 1.604245
     },
-    "peak_bytes": 21450752,
+    "peak_bytes": 21024768,
     "statuses": {
-     "ok": 3
+     "cpu_timeout": 3
     },
     "cpu_limit_s": 1.6
    },
@@ -2819,11 +2820,11 @@
     "complete": false,
     "raw_error": null,
     "cpu_s": {
-     "min": 1.321122,
-     "mean": 1.5070616666666667,
-     "max": 1.603563
+     "min": 1.301022,
+     "mean": 1.4035406666666665,
+     "max": 1.604816
     },
-    "peak_bytes": 23674880,
+    "peak_bytes": 22126592,
     "statuses": {
      "cpu_timeout": 1,
      "ok": 2
@@ -2834,16 +2835,17 @@
     "case": "b4-262144-08",
     "n": 262144,
     "family": "disc",
-    "complete": true,
-    "raw_error": 0.001965283108107777,
+    "complete": false,
+    "raw_error": null,
     "cpu_s": {
-     "min": 2.835708,
-     "mean": 3.182677333333333,
-     "max": 3.871908
+     "min": 3.840022,
+     "mean": 4.136354,
+     "max": 4.70916
     },
-    "peak_bytes": 63770624,
+    "peak_bytes": 63852544,
     "statuses": {
-     "ok": 3
+     "cpu_timeout": 1,
+     "ok": 2
     },
     "cpu_limit_s": 4.7
    },
@@ -2852,13 +2854,13 @@
     "n": 262144,
     "family": "group",
     "complete": true,
-    "raw_error": 0.0010287204995053378,
+    "raw_error": 0.0006416228726677713,
     "cpu_s": {
-     "min": 4.50997,
-     "mean": 6.275031333333334,
-     "max": 7.184797
+     "min": 4.841621,
+     "mean": 5.329434,
+     "max": 5.577645
     },
-    "peak_bytes": 67747840,
+    "peak_bytes": 61800448,
     "statuses": {
      "ok": 3
     },
@@ -2869,13 +2871,13 @@
     "n": 262144,
     "family": "smooth-hernquist",
     "complete": true,
-    "raw_error": 0.0008587038423012277,
+    "raw_error": 0.0021270665376292644,
     "cpu_s": {
-     "min": 5.665526,
-     "mean": 6.210162666666666,
-     "max": 6.484019
+     "min": 5.289026,
+     "mean": 5.512540333333334,
+     "max": 5.624421
     },
-    "peak_bytes": 61112320,
+    "peak_bytes": 55787520,
     "statuses": {
      "ok": 3
     },
@@ -2886,13 +2888,13 @@
     "n": 1048576,
     "family": "disc",
     "complete": true,
-    "raw_error": 0.0013618260769556593,
+    "raw_error": 0.001361237694829862,
     "cpu_s": {
-     "min": 12.930221,
-     "mean": 15.221339666666665,
-     "max": 16.964906
+     "min": 11.609879,
+     "mean": 13.381946999999998,
+     "max": 15.68427
     },
-    "peak_bytes": 209436672,
+    "peak_bytes": 196476928,
     "statuses": {
      "ok": 3
     },
@@ -2903,13 +2905,13 @@
     "n": 1048576,
     "family": "einasto",
     "complete": true,
-    "raw_error": 0.00213198119547571,
+    "raw_error": 0.0005828052450178312,
     "cpu_s": {
-     "min": 16.037515,
-     "mean": 17.864215666666666,
-     "max": 21.440131
+     "min": 17.466652,
+     "mean": 22.389318,
+     "max": 28.602404
     },
-    "peak_bytes": 201920512,
+    "peak_bytes": 226406400,
     "statuses": {
      "ok": 3
     },
@@ -2920,13 +2922,13 @@
     "n": 1048576,
     "family": "jaffe",
     "complete": true,
-    "raw_error": 0.0009767988425143648,
+    "raw_error": 0.0012779602037128472,
     "cpu_s": {
-     "min": 23.862519,
-     "mean": 26.244574999999998,
-     "max": 27.452938
+     "min": 23.519698,
+     "mean": 24.693831,
+     "max": 27.039055
     },
-    "peak_bytes": 201830400,
+    "peak_bytes": 202452992,
     "statuses": {
      "ok": 3
     },
@@ -2936,16 +2938,17 @@
     "case": "b4-4194304-05",
     "n": 4194304,
     "family": "disc",
-    "complete": true,
-    "raw_error": 0.0009564003619310077,
+    "complete": false,
+    "raw_error": null,
     "cpu_s": {
-     "min": 54.911174,
-     "mean": 63.27695233333333,
-     "max": 67.985689
+     "min": 47.950555,
+     "mean": 67.30335466666666,
+     "max": 100.194593
     },
-    "peak_bytes": 761843712,
+    "peak_bytes": 719011840,
     "statuses": {
-     "ok": 3
+     "cpu_timeout": 1,
+     "ok": 2
     },
     "cpu_limit_s": 100.1
    },
@@ -2954,13 +2957,13 @@
     "n": 4194304,
     "family": "einasto",
     "complete": true,
-    "raw_error": 0.0014633896628576484,
+    "raw_error": 0.002057086280735025,
     "cpu_s": {
-     "min": 62.242167,
-     "mean": 72.009786,
-     "max": 84.88595
+     "min": 62.072168,
+     "mean": 74.81453166666667,
+     "max": 84.617017
     },
-    "peak_bytes": 780455936,
+    "peak_bytes": 781860864,
     "statuses": {
      "ok": 3
     },
@@ -2971,13 +2974,13 @@
     "n": 4194304,
     "family": "jaffe",
     "complete": true,
-    "raw_error": 0.002727899437229279,
+    "raw_error": 0.002925269146543013,
     "cpu_s": {
-     "min": 66.78636,
-     "mean": 105.08725199999999,
-     "max": 158.845131
+     "min": 65.781643,
+     "mean": 73.08605666666666,
+     "max": 87.546318
     },
-    "peak_bytes": 1000452096,
+    "peak_bytes": 781590528,
     "statuses": {
      "ok": 3
     },
@@ -2990,11 +2993,11 @@
     "complete": true,
     "raw_error": 0.0014964182243815893,
     "cpu_s": {
-     "min": 0.620881,
-     "mean": 0.7053676666666666,
-     "max": 0.811159
+     "min": 0.616718,
+     "mean": 0.7015006666666667,
+     "max": 0.809245
     },
-    "peak_bytes": 22056960,
+    "peak_bytes": 21946368,
     "statuses": {
      "ok": 3
     },
@@ -3005,13 +3008,13 @@
     "n": 65536,
     "family": "disc",
     "complete": true,
-    "raw_error": 0.00024267489170781836,
+    "raw_error": 0.0007160165355780043,
     "cpu_s": {
-     "min": 0.79297,
-     "mean": 0.94671,
-     "max": 1.025846
+     "min": 0.671183,
+     "mean": 0.7504666666666667,
+     "max": 0.790684
     },
-    "peak_bytes": 24092672,
+    "peak_bytes": 22216704,
     "statuses": {
      "ok": 3
     },
@@ -3021,16 +3024,17 @@
     "case": "case-12",
     "n": 65536,
     "family": "group",
-    "complete": true,
-    "raw_error": 0.0017030938479536913,
+    "complete": false,
+    "raw_error": null,
     "cpu_s": {
-     "min": 1.128036,
-     "mean": 1.1996719999999998,
-     "max": 1.340612
+     "min": 1.337521,
+     "mean": 1.5156280000000002,
+     "max": 1.60471
     },
-    "peak_bytes": 22278144,
+    "peak_bytes": 21254144,
     "statuses": {
-     "ok": 3
+     "cpu_timeout": 2,
+     "ok": 1
     },
     "cpu_limit_s": 1.6
    },
@@ -3039,13 +3043,13 @@
     "n": 65536,
     "family": "smooth-hernquist",
     "complete": true,
-    "raw_error": 0.001144124063476514,
+    "raw_error": 0.002926687185824148,
     "cpu_s": {
-     "min": 1.66644,
-     "mean": 1.718653,
-     "max": 1.823013
+     "min": 1.422101,
+     "mean": 1.5589543333333333,
+     "max": 1.663072
     },
-    "peak_bytes": 21999616,
+    "peak_bytes": 21536768,
     "statuses": {
      "ok": 3
     },
@@ -3056,13 +3060,13 @@
     "n": 262144,
     "family": "einasto",
     "complete": true,
-    "raw_error": 0.00044670703280768573,
+    "raw_error": 0.00034742719453649415,
     "cpu_s": {
-     "min": 5.665917,
-     "mean": 5.678810333333334,
-     "max": 5.688095
+     "min": 5.605563,
+     "mean": 6.148934666666666,
+     "max": 7.224272
     },
-    "peak_bytes": 61554688,
+    "peak_bytes": 66826240,
     "statuses": {
      "ok": 3
     },
@@ -3073,13 +3077,13 @@
     "n": 262144,
     "family": "group",
     "complete": true,
-    "raw_error": 0.00033279503245098216,
+    "raw_error": 0.000460975927839435,
     "cpu_s": {
-     "min": 5.413799,
-     "mean": 5.880981666666667,
-     "max": 6.792543
+     "min": 4.68519,
+     "mean": 6.0632616666666665,
+     "max": 6.756219
     },
-    "peak_bytes": 68145152,
+    "peak_bytes": 67952640,
     "statuses": {
      "ok": 3
     },
@@ -3090,13 +3094,13 @@
     "n": 1048576,
     "family": "group",
     "complete": true,
-    "raw_error": 0.00029286874840081994,
+    "raw_error": 0.001084632557676254,
     "cpu_s": {
-     "min": 21.647531,
-     "mean": 23.95723166666667,
-     "max": 28.571809
+     "min": 16.469269,
+     "mean": 19.745788333333333,
+     "max": 21.424509
     },
-    "peak_bytes": 227553280,
+    "peak_bytes": 202338304,
     "statuses": {
      "ok": 3
     },
@@ -3107,13 +3111,13 @@
     "n": 1048576,
     "family": "group",
     "complete": true,
-    "raw_error": 0.00040199171636119696,
+    "raw_error": 0.001981960967637184,
     "cpu_s": {
-     "min": 17.934257,
-     "mean": 25.143822,
-     "max": 28.882895
+     "min": 16.289039,
+     "mean": 16.795671,
+     "max": 17.805435
     },
-    "peak_bytes": 228376576,
+    "peak_bytes": 182255616,
     "statuses": {
      "ok": 3
     },
@@ -3124,13 +3128,13 @@
     "n": 1048576,
     "family": "jaffe",
     "complete": true,
-    "raw_error": 0.0003149261317092177,
+    "raw_error": 0.0040430208397364146,
     "cpu_s": {
-     "min": 30.487387,
-     "mean": 30.779561666666666,
-     "max": 30.926408
+     "min": 18.291433,
+     "mean": 18.79903,
+     "max": 19.801605
     },
-    "peak_bytes": 228298752,
+    "peak_bytes": 181751808,
     "statuses": {
      "ok": 3
     },
@@ -3141,13 +3145,13 @@
     "n": 1048576,
     "family": "jaffe",
     "complete": true,
-    "raw_error": 0.001876780122752384,
+    "raw_error": 0.0007266999293915031,
     "cpu_s": {
-     "min": 20.492441,
-     "mean": 24.005377999999997,
-     "max": 25.822657
+     "min": 21.9431,
+     "mean": 29.174095000000005,
+     "max": 32.978752
     },
-    "peak_bytes": 203284480,
+    "peak_bytes": 228814848,
     "statuses": {
      "ok": 3
     },
@@ -3160,11 +3164,11 @@
     "complete": true,
     "raw_error": 0.0008845524819458087,
     "cpu_s": {
-     "min": 22.201817,
-     "mean": 26.978110666666666,
-     "max": 33.001555
+     "min": 21.913623,
+     "mean": 26.596642000000003,
+     "max": 32.473232
     },
-    "peak_bytes": 227786752,
+    "peak_bytes": 228241408,
     "statuses": {
      "ok": 3
     },
@@ -3175,13 +3179,13 @@
     "n": 4194304,
     "family": "group",
     "complete": true,
-    "raw_error": 0.00047319225496548757,
+    "raw_error": 0.0012417351513761214,
     "cpu_s": {
-     "min": 69.369179,
-     "mean": 90.31782266666669,
-     "max": 116.899071
+     "min": 62.038537,
+     "mean": 71.37513733333334,
+     "max": 83.522034
     },
-    "peak_bytes": 877621248,
+    "peak_bytes": 780476416,
     "statuses": {
      "ok": 3
     },
@@ -3192,13 +3196,13 @@
     "n": 4194304,
     "family": "jaffe",
     "complete": true,
-    "raw_error": 0.0005329726089704554,
+    "raw_error": 0.0017821256647579335,
     "cpu_s": {
-     "min": 89.123062,
-     "mean": 100.06879400000001,
-     "max": 121.687164
+     "min": 86.907896,
+     "mean": 87.19178899999999,
+     "max": 87.640723
     },
-    "peak_bytes": 878129152,
+    "peak_bytes": 782450688,
     "statuses": {
      "ok": 3
     },
@@ -3208,16 +3212,17 @@
     "case": "case-22",
     "n": 65536,
     "family": "einasto",
-    "complete": true,
-    "raw_error": 0.001369782402853852,
+    "complete": false,
+    "raw_error": null,
     "cpu_s": {
-     "min": 1.189,
-     "mean": 1.291747,
-     "max": 1.428833
+     "min": 1.192089,
+     "mean": 1.4668416666666666,
+     "max": 1.605358
     },
-    "peak_bytes": 21209088,
+    "peak_bytes": 21037056,
     "statuses": {
-     "ok": 3
+     "cpu_timeout": 2,
+     "ok": 1
     },
     "cpu_limit_s": 1.6
    },
@@ -3226,13 +3231,13 @@
     "n": 65536,
     "family": "smooth-hernquist",
     "complete": true,
-    "raw_error": 0.0009876705693073603,
+    "raw_error": 0.0014070756395505506,
     "cpu_s": {
-     "min": 1.588601,
-     "mean": 1.7081923333333335,
-     "max": 1.937989
+     "min": 1.448096,
+     "mean": 1.7760620000000003,
+     "max": 1.941681
     },
-    "peak_bytes": 25849856,
+    "peak_bytes": 25841664,
     "statuses": {
      "ok": 3
     },
@@ -3245,11 +3250,11 @@
     "complete": false,
     "raw_error": null,
     "cpu_s": {
-     "min": 3.568526,
-     "mean": 4.0245109999999995,
-     "max": 4.707707
+     "min": 3.542843,
+     "mean": 4.023145666666667,
+     "max": 4.708778
     },
-    "peak_bytes": 63504384,
+    "peak_bytes": 62906368,
     "statuses": {
      "cpu_timeout": 1,
      "ok": 2
@@ -3261,13 +3266,13 @@
     "n": 262144,
     "family": "einasto",
     "complete": true,
-    "raw_error": 0.0012822629783641915,
+    "raw_error": 0.0010765157980948733,
     "cpu_s": {
-     "min": 4.4498,
-     "mean": 5.479475,
-     "max": 7.218024
+     "min": 4.453044,
+     "mean": 5.740016333333333,
+     "max": 7.210305
     },
-    "peak_bytes": 66760704,
+    "peak_bytes": 66506752,
     "statuses": {
      "ok": 3
     },
@@ -3278,13 +3283,13 @@
     "n": 262144,
     "family": "smooth-hernquist",
     "complete": true,
-    "raw_error": 0.0016354996030829732,
+    "raw_error": 0.0009094561478749636,
     "cpu_s": {
-     "min": 5.904606,
-     "mean": 6.660981666666667,
-     "max": 7.045993
+     "min": 6.216779,
+     "mean": 6.743884333333334,
+     "max": 7.025989
     },
-    "peak_bytes": 60928000,
+    "peak_bytes": 60862464,
     "statuses": {
      "ok": 3
     },
@@ -3295,13 +3300,13 @@
     "n": 1048576,
     "family": "disc",
     "complete": true,
-    "raw_error": 0.0013074665198287649,
+    "raw_error": 0.0012285195275886665,
     "cpu_s": {
-     "min": 11.734311,
-     "mean": 14.526708333333334,
-     "max": 15.938224
+     "min": 11.710093,
+     "mean": 16.467301333333335,
+     "max": 21.856858
     },
-    "peak_bytes": 199376896,
+    "peak_bytes": 222945280,
     "statuses": {
      "ok": 3
     },
@@ -3312,13 +3317,13 @@
     "n": 1048576,
     "family": "einasto",
     "complete": true,
-    "raw_error": 0.0020500444167094486,
+    "raw_error": 0.001146485305413388,
     "cpu_s": {
-     "min": 16.384725,
-     "mean": 19.405191666666667,
-     "max": 21.65055
+     "min": 16.368491,
+     "mean": 22.431145666666666,
+     "max": 29.334685
     },
-    "peak_bytes": 202252288,
+    "peak_bytes": 227160064,
     "statuses": {
      "ok": 3
     },
@@ -3329,13 +3334,13 @@
     "n": 1048576,
     "family": "smooth-hernquist",
     "complete": true,
-    "raw_error": 0.0017339290722508253,
+    "raw_error": 0.0013182661153076283,
     "cpu_s": {
-     "min": 18.609655,
-     "mean": 23.341633333333334,
-     "max": 31.314593
+     "min": 18.561448,
+     "mean": 26.753587,
+     "max": 30.865931
     },
-    "peak_bytes": 227536896,
+    "peak_bytes": 228376576,
     "statuses": {
      "ok": 3
     },
@@ -3345,16 +3350,17 @@
     "case": "b4-4194304-07",
     "n": 4194304,
     "family": "disc",
-    "complete": true,
-    "raw_error": 0.0007506853862991839,
+    "complete": false,
+    "raw_error": null,
     "cpu_s": {
-     "min": 51.798607,
-     "mean": 70.01295433333333,
-     "max": 92.621683
+     "min": 64.941709,
+     "mean": 79.54148966666666,
+     "max": 108.394209
     },
-    "peak_bytes": 849235968,
+    "peak_bytes": 760254464,
     "statuses": {
-     "ok": 3
+     "cpu_timeout": 1,
+     "ok": 2
     },
     "cpu_limit_s": 108.3
    },
@@ -3363,13 +3369,13 @@
     "n": 4194304,
     "family": "group",
     "complete": true,
-    "raw_error": 0.00038200274735590475,
+    "raw_error": 0.00020138892927398664,
     "cpu_s": {
-     "min": 66.680221,
-     "mean": 98.536881,
-     "max": 115.245801
+     "min": 82.181859,
+     "mean": 103.91718033333332,
+     "max": 115.248552
     },
-    "peak_bytes": 878272512,
+    "peak_bytes": 879030272,
     "statuses": {
      "ok": 3
     },
@@ -3380,13 +3386,13 @@
     "n": 4194304,
     "family": "jaffe",
     "complete": true,
-    "raw_error": 0.0029505392036789447,
+    "raw_error": 0.00038803357211896183,
     "cpu_s": {
-     "min": 63.518908,
-     "mean": 70.81432033333334,
-     "max": 85.151751
+     "min": 85.282507,
+     "mean": 106.20518499999999,
+     "max": 116.669946
     },
-    "peak_bytes": 780345344,
+    "peak_bytes": 878755840,
     "statuses": {
      "ok": 3
     },
@@ -3396,17 +3402,16 @@
     "case": "case-09",
     "n": 65536,
     "family": "disc",
-    "complete": false,
-    "raw_error": null,
+    "complete": true,
+    "raw_error": 0.0018717941423464887,
     "cpu_s": {
-     "min": 0.599425,
-     "mean": 0.7739936666666667,
-     "max": 1.002493
+     "min": 0.596912,
+     "mean": 0.6370796666666667,
+     "max": 0.657661
     },
-    "peak_bytes": 21925888,
+    "peak_bytes": 21331968,
     "statuses": {
-     "cpu_timeout": 1,
-     "ok": 2
+     "ok": 3
     },
     "cpu_limit_s": 1.0
    },
@@ -3414,16 +3419,17 @@
     "case": "case-21",
     "n": 65536,
     "family": "einasto",
-    "complete": true,
-    "raw_error": 0.002015156152802961,
+    "complete": false,
+    "raw_error": null,
     "cpu_s": {
-     "min": 1.163861,
-     "mean": 1.2631823333333332,
-     "max": 1.424096
+     "min": 1.2654,
+     "mean": 1.3795736666666667,
+     "max": 1.60438
     },
-    "peak_bytes": 20938752,
+    "peak_bytes": 22028288,
     "statuses": {
-     "ok": 3
+     "cpu_timeout": 1,
+     "ok": 2
     },
     "cpu_limit_s": 1.6
    },
@@ -3432,13 +3438,13 @@
     "n": 65536,
     "family": "jaffe",
     "complete": true,
-    "raw_error": 0.0031611818981432454,
+    "raw_error": 0.0026263960649218596,
     "cpu_s": {
-     "min": 1.437946,
-     "mean": 1.6867606666666666,
-     "max": 1.920345
+     "min": 1.430213,
+     "mean": 1.654447,
+     "max": 1.767233
     },
-    "peak_bytes": 21667840,
+    "peak_bytes": 21848064,
     "statuses": {
      "ok": 3
     },
@@ -3448,16 +3454,17 @@
     "case": "case-19",
     "n": 65536,
     "family": "jaffe",
-    "complete": true,
-    "raw_error": 0.0006233172921024541,
+    "complete": false,
+    "raw_error": null,
     "cpu_s": {
-     "min": 1.939168,
-     "mean": 1.9451576666666668,
-     "max": 1.954604
+     "min": 1.477861,
+     "mean": 1.8389066666666665,
+     "max": 2.106978
     },
-    "peak_bytes": 26415104,
+    "peak_bytes": 26755072,
     "statuses": {
-     "ok": 3
+     "cpu_timeout": 1,
+     "ok": 2
     },
     "cpu_limit_s": 2.1
    },
@@ -3466,13 +3473,13 @@
     "n": 262144,
     "family": "group",
     "complete": true,
-    "raw_error": 0.0017440639084329097,
+    "raw_error": 0.0013075175502686885,
     "cpu_s": {
-     "min": 4.404118,
-     "mean": 5.245843,
-     "max": 6.92402
+     "min": 4.405057,
+     "mean": 4.860515333333333,
+     "max": 5.463298
     },
-    "peak_bytes": 67313664,
+    "peak_bytes": 61964288,
     "statuses": {
      "ok": 3
     },
@@ -3483,13 +3490,13 @@
     "n": 262144,
     "family": "jaffe",
     "complete": true,
-    "raw_error": 0.0012395553378992117,
+    "raw_error": 0.00156872382766901,
     "cpu_s": {
-     "min": 7.037125,
-     "mean": 7.290090999999999,
-     "max": 7.786796
+     "min": 5.626513,
+     "mean": 7.5778783333333335,
+     "max": 9.313292
     },
-    "peak_bytes": 60477440,
+    "peak_bytes": 68018176,
     "statuses": {
      "ok": 3
     },
@@ -3500,13 +3507,13 @@
     "n": 262144,
     "family": "jaffe",
     "complete": true,
-    "raw_error": 0.0008060202655671203,
+    "raw_error": 0.0031731748146822387,
     "cpu_s": {
-     "min": 6.896617,
-     "mean": 7.897817,
-     "max": 9.151756
+     "min": 5.801577,
+     "mean": 6.1677513333333325,
+     "max": 6.884189
     },
-    "peak_bytes": 67108864,
+    "peak_bytes": 60145664,
     "statuses": {
      "ok": 3
     },
@@ -3517,13 +3524,13 @@
     "n": 262144,
     "family": "smooth-hernquist",
     "complete": true,
-    "raw_error": 0.0003088679420932374,
+    "raw_error": 0.0007016542403036703,
     "cpu_s": {
-     "min": 6.868795,
-     "mean": 7.886102000000001,
-     "max": 8.396587
+     "min": 6.097065,
+     "mean": 7.132811333333334,
+     "max": 8.424756
     },
-    "peak_bytes": 67194880,
+    "peak_bytes": 67268608,
     "statuses": {
      "ok": 3
     },
@@ -3534,13 +3541,13 @@
     "n": 1048576,
     "family": "einasto",
     "complete": true,
-    "raw_error": 0.0005227009285997829,
+    "raw_error": 0.0013384554018337099,
     "cpu_s": {
-     "min": 17.962815,
-     "mean": 22.872686666666667,
-     "max": 29.084085
+     "min": 16.292286,
+     "mean": 18.541838666666667,
+     "max": 21.494524
     },
-    "peak_bytes": 226635776,
+    "peak_bytes": 203030528,
     "statuses": {
      "ok": 3
     },
@@ -3551,13 +3558,13 @@
     "n": 1048576,
     "family": "smooth-hernquist",
     "complete": true,
-    "raw_error": 0.0007066021096523863,
+    "raw_error": 0.002012952504814896,
     "cpu_s": {
-     "min": 19.423242,
-     "mean": 24.330184333333335,
-     "max": 30.554042
+     "min": 17.789607,
+     "mean": 18.74999933333333,
+     "max": 19.236638
     },
-    "peak_bytes": 227602432,
+    "peak_bytes": 183017472,
     "statuses": {
      "ok": 3
     },
@@ -3568,13 +3575,13 @@
     "n": 4194304,
     "family": "disc",
     "complete": true,
-    "raw_error": 0.0012704153547462647,
+    "raw_error": 0.0003000561391124014,
     "cpu_s": {
-     "min": 55.376226,
-     "mean": 55.440689666666664,
-     "max": 55.530542
+     "min": 68.623859,
+     "mean": 86.62138900000001,
+     "max": 95.764463
     },
-    "peak_bytes": 685314048,
+    "peak_bytes": 852344832,
     "statuses": {
      "ok": 3
     },
@@ -3584,17 +3591,16 @@
     "case": "b4-4194304-19",
     "n": 4194304,
     "family": "einasto",
-    "complete": false,
-    "raw_error": null,
+    "complete": true,
+    "raw_error": 0.0013904662919586141,
     "cpu_s": {
-     "min": 71.900944,
-     "mean": 105.30599799999999,
-     "max": 155.893928
+     "min": 71.226891,
+     "mean": 90.59794,
+     "max": 119.101203
     },
-    "peak_bytes": 797024256,
+    "peak_bytes": 878202880,
     "statuses": {
-     "cpu_timeout": 1,
-     "ok": 2
+     "ok": 3
     },
     "cpu_limit_s": 155.8
    },
@@ -3603,13 +3609,13 @@
     "n": 4194304,
     "family": "jaffe",
     "complete": true,
-    "raw_error": 0.0015433274554953857,
+    "raw_error": 0.0028571495933582373,
     "cpu_s": {
-     "min": 68.516068,
-     "mean": 84.83856833333334,
-     "max": 117.239833
+     "min": 67.960794,
+     "mean": 76.99096433333334,
+     "max": 84.207122
     },
-    "peak_bytes": 879362048,
+    "peak_bytes": 782696448,
     "statuses": {
      "ok": 3
     },
@@ -3620,13 +3626,13 @@
     "n": 65536,
     "family": "disc",
     "complete": true,
-    "raw_error": 0.00037323257866246363,
+    "raw_error": 0.000572193716950019,
     "cpu_s": {
-     "min": 0.813065,
-     "mean": 0.8138540000000001,
-     "max": 0.814266
+     "min": 0.676824,
+     "mean": 0.769384,
+     "max": 0.817601
     },
-    "peak_bytes": 22806528,
+    "peak_bytes": 22253568,
     "statuses": {
      "ok": 3
     },
@@ -3639,14 +3645,14 @@
     "complete": false,
     "raw_error": null,
     "cpu_s": {
-     "min": 1.102335,
-     "mean": 1.3608756666666668,
-     "max": 1.605357
+     "min": 1.232128,
+     "mean": 1.4808543333333333,
+     "max": 1.605947
     },
-    "peak_bytes": 22163456,
+    "peak_bytes": 25432064,
     "statuses": {
-     "cpu_timeout": 1,
-     "ok": 2
+     "cpu_timeout": 2,
+     "ok": 1
     },
     "cpu_limit_s": 1.6
    },
@@ -3654,17 +3660,16 @@
     "case": "case-16",
     "n": 65536,
     "family": "jaffe",
-    "complete": false,
-    "raw_error": null,
+    "complete": true,
+    "raw_error": 0.0024134943587089297,
     "cpu_s": {
-     "min": 1.889456,
-     "mean": 1.9631173333333332,
-     "max": 2.106461
+     "min": 1.43342,
+     "mean": 1.525383,
+     "max": 1.573492
     },
-    "peak_bytes": 26714112,
+    "peak_bytes": 23318528,
     "statuses": {
-     "cpu_timeout": 1,
-     "ok": 2
+     "ok": 3
     },
     "cpu_limit_s": 2.1
    },
@@ -3675,11 +3680,11 @@
     "complete": false,
     "raw_error": null,
     "cpu_s": {
-     "min": 3.083076,
-     "mean": 4.033433666666666,
-     "max": 5.205538
+     "min": 3.40565,
+     "mean": 4.146954,
+     "max": 5.210071
     },
-    "peak_bytes": 63967232,
+    "peak_bytes": 63651840,
     "statuses": {
      "cpu_timeout": 1,
      "ok": 2
@@ -3691,13 +3696,13 @@
     "n": 262144,
     "family": "group",
     "complete": true,
-    "raw_error": 0.00031113306483694967,
+    "raw_error": 0.0018084593231018798,
     "cpu_s": {
-     "min": 5.564999,
-     "mean": 6.046159666666667,
-     "max": 7.002176
+     "min": 4.564307,
+     "mean": 5.394378333333333,
+     "max": 7.054344
     },
-    "peak_bytes": 67907584,
+    "peak_bytes": 67297280,
     "statuses": {
      "ok": 3
     },
@@ -3708,13 +3713,13 @@
     "n": 262144,
     "family": "jaffe",
     "complete": true,
-    "raw_error": 0.0019783594304578554,
+    "raw_error": 0.0005330954592014099,
     "cpu_s": {
-     "min": 6.912405,
-     "mean": 7.888413,
-     "max": 9.500972
+     "min": 7.924676,
+     "mean": 8.444723333333334,
+     "max": 9.46772
     },
-    "peak_bytes": 68214784,
+    "peak_bytes": 67088384,
     "statuses": {
      "ok": 3
     },
@@ -3725,13 +3730,13 @@
     "n": 1048576,
     "family": "disc",
     "complete": true,
-    "raw_error": 0.0010423639614054717,
+    "raw_error": 0.0005671782235681716,
     "cpu_s": {
-     "min": 11.868826,
-     "mean": 16.824671,
-     "max": 22.35747
+     "min": 13.172271,
+     "mean": 15.205606333333334,
+     "max": 16.295253
     },
-    "peak_bytes": 228638720,
+    "peak_bytes": 203431936,
     "statuses": {
      "ok": 3
     },
@@ -3742,13 +3747,13 @@
     "n": 1048576,
     "family": "smooth-hernquist",
     "complete": true,
-    "raw_error": 0.00032607273228643104,
+    "raw_error": 0.0018218425989261443,
     "cpu_s": {
-     "min": 22.430874,
-     "mean": 27.529244666666667,
-     "max": 30.230583
+     "min": 18.643833,
+     "mean": 20.474320666666667,
+     "max": 22.266458
     },
-    "peak_bytes": 227880960,
+    "peak_bytes": 202452992,
     "statuses": {
      "ok": 3
     },
@@ -3759,13 +3764,13 @@
     "n": 4194304,
     "family": "einasto",
     "complete": true,
-    "raw_error": 0.00014230353571170618,
+    "raw_error": 0.0003385949387454027,
     "cpu_s": {
-     "min": 120.075242,
-     "mean": 120.50251466666667,
-     "max": 120.737047
+     "min": 86.271922,
+     "mean": 97.06947066666667,
+     "max": 118.510336
     },
-    "peak_bytes": 878518272,
+    "peak_bytes": 877539328,
     "statuses": {
      "ok": 3
     },
@@ -3778,11 +3783,11 @@
     "complete": true,
     "raw_error": 0.0005025649824823784,
     "cpu_s": {
-     "min": 70.995545,
-     "mean": 91.77086000000001,
-     "max": 118.038764
+     "min": 70.336885,
+     "mean": 91.262397,
+     "max": 117.70593
     },
-    "peak_bytes": 880300032,
+    "peak_bytes": 877764608,
     "statuses": {
      "ok": 3
     },
@@ -3793,13 +3798,13 @@
     "n": 4194304,
     "family": "smooth-hernquist",
     "complete": true,
-    "raw_error": 0.001063459142284219,
+    "raw_error": 0.0019195728295668432,
     "cpu_s": {
-     "min": 67.61636,
-     "mean": 84.19061733333334,
-     "max": 117.251412
+     "min": 67.069821,
+     "mean": 78.35101833333333,
+     "max": 84.8785
     },
-    "peak_bytes": 877494272,
+    "peak_bytes": 780980224,
     "statuses": {
      "ok": 3
     },
@@ -3812,11 +3817,11 @@
     "complete": true,
     "raw_error": 0.0022534608352025,
     "cpu_s": {
-     "min": 1.206991,
-     "mean": 1.2082596666666667,
-     "max": 1.209378
+     "min": 1.203041,
+     "mean": 1.2052516666666666,
+     "max": 1.208072
     },
-    "peak_bytes": 20983808,
+    "peak_bytes": 20889600,
     "statuses": {
      "ok": 3
     },
@@ -3829,11 +3834,11 @@
     "complete": false,
     "raw_error": null,
     "cpu_s": {
-     "min": 1.481785,
-     "mean": 1.888053,
-     "max": 2.20232
+     "min": 1.471868,
+     "mean": 1.719245,
+     "max": 2.202877
     },
-    "peak_bytes": 26152960,
+    "peak_bytes": 25948160,
     "statuses": {
      "cpu_timeout": 1,
      "ok": 2
@@ -3844,17 +3849,16 @@
     "case": "case-03",
     "n": 65536,
     "family": "smooth-hernquist",
-    "complete": false,
-    "raw_error": null,
+    "complete": true,
+    "raw_error": 0.0013080988715526442,
     "cpu_s": {
-     "min": 1.438894,
-     "mean": 1.8162179999999999,
-     "max": 2.004891
+     "min": 1.433575,
+     "mean": 1.5585126666666669,
+     "max": 1.800731
     },
-    "peak_bytes": 25788416,
+    "peak_bytes": 26296320,
     "statuses": {
-     "cpu_timeout": 2,
-     "ok": 1
+     "ok": 3
     },
     "cpu_limit_s": 2.0
    },
@@ -3862,16 +3866,17 @@
     "case": "b4-262144-17",
     "n": 262144,
     "family": "einasto",
-    "complete": true,
-    "raw_error": 0.0006749498198161394,
+    "complete": false,
+    "raw_error": null,
     "cpu_s": {
-     "min": 5.12553,
-     "mean": 5.654368333333333,
-     "max": 5.922348
+     "min": 5.890673,
+     "mean": 6.401214333333333,
+     "max": 7.409586
     },
-    "peak_bytes": 60166144,
+    "peak_bytes": 60362752,
     "statuses": {
-     "ok": 3
+     "cpu_timeout": 1,
+     "ok": 2
     },
     "cpu_limit_s": 7.4
    },
@@ -3880,13 +3885,13 @@
     "n": 262144,
     "family": "smooth-hernquist",
     "complete": true,
-    "raw_error": 0.000745954197036477,
+    "raw_error": 0.0024845770756707665,
     "cpu_s": {
-     "min": 6.13406,
-     "mean": 7.194603333333333,
-     "max": 8.529434
+     "min": 5.279234,
+     "mean": 6.536272333333333,
+     "max": 8.528144
     },
-    "peak_bytes": 66801664,
+    "peak_bytes": 66969600,
     "statuses": {
      "ok": 3
     },
@@ -3897,13 +3902,13 @@
     "n": 1048576,
     "family": "einasto",
     "complete": true,
-    "raw_error": 0.0011585383179304322,
+    "raw_error": 0.00228820120167304,
     "cpu_s": {
-     "min": 20.507414,
-     "mean": 24.148644,
-     "max": 29.850512
+     "min": 16.791065,
+     "mean": 18.534638,
+     "max": 20.486022
     },
-    "peak_bytes": 226390016,
+    "peak_bytes": 201916416,
     "statuses": {
      "ok": 3
     },
@@ -3914,13 +3919,13 @@
     "n": 1048576,
     "family": "group",
     "complete": true,
-    "raw_error": 0.000472929806838587,
+    "raw_error": 0.00039223601424556395,
     "cpu_s": {
-     "min": 17.347574,
-     "mean": 22.287155000000002,
-     "max": 28.494035
+     "min": 17.18257,
+     "mean": 24.505196666666667,
+     "max": 28.173628
     },
-    "peak_bytes": 227516416,
+    "peak_bytes": 227737600,
     "statuses": {
      "ok": 3
     },
@@ -3931,13 +3936,13 @@
     "n": 4194304,
     "family": "einasto",
     "complete": true,
-    "raw_error": 0.00014233992711810625,
+    "raw_error": 0.0010792571826756835,
     "cpu_s": {
-     "min": 120.359834,
-     "mean": 121.66061200000001,
-     "max": 122.500701
+     "min": 64.960857,
+     "mean": 90.690951,
+     "max": 120.307581
     },
-    "peak_bytes": 879030272,
+    "peak_bytes": 878665728,
     "statuses": {
      "ok": 3
     },
@@ -3947,17 +3952,16 @@
     "case": "b4-4194304-09",
     "n": 4194304,
     "family": "group",
-    "complete": false,
-    "raw_error": null,
+    "complete": true,
+    "raw_error": 0.0013401878353536607,
     "cpu_s": {
-     "min": 82.588759,
-     "mean": 114.61446466666666,
-     "max": 146.090345
+     "min": 66.65653,
+     "mean": 76.27104266666667,
+     "max": 82.410379
     },
-    "peak_bytes": 882171904,
+    "peak_bytes": 783798272,
     "statuses": {
-     "cpu_timeout": 1,
-     "ok": 2
+     "ok": 3
     },
     "cpu_limit_s": 146.0
    },
@@ -3966,13 +3970,13 @@
     "n": 4194304,
     "family": "smooth-hernquist",
     "complete": true,
-    "raw_error": 0.0006138223147581667,
+    "raw_error": 0.002501642199049154,
     "cpu_s": {
-     "min": 82.400385,
-     "mean": 82.60014699999999,
-     "max": 82.765605
+     "min": 82.307389,
+     "mean": 104.93445466666667,
+     "max": 150.063594
     },
-    "peak_bytes": 781889536,
+    "peak_bytes": 1001279488,
     "statuses": {
      "ok": 3
     },
@@ -3985,14 +3989,14 @@
     "complete": false,
     "raw_error": null,
     "cpu_s": {
-     "min": 1.310146,
-     "mean": 1.5051693333333336,
-     "max": 1.603818
+     "min": 1.226408,
+     "mean": 1.4296153333333332,
+     "max": 1.601375
     },
-    "peak_bytes": 20836352,
+    "peak_bytes": 21598208,
     "statuses": {
-     "cpu_timeout": 2,
-     "ok": 1
+     "cpu_timeout": 1,
+     "ok": 2
     },
     "cpu_limit_s": 1.6
    },
@@ -4003,11 +4007,11 @@
     "complete": false,
     "raw_error": null,
     "cpu_s": {
-     "min": 1.448868,
-     "mean": 1.8181839999999998,
-     "max": 2.002847
+     "min": 1.436441,
+     "mean": 1.8151823333333335,
+     "max": 2.005313
     },
-    "peak_bytes": 25403392,
+    "peak_bytes": 25358336,
     "statuses": {
      "cpu_timeout": 2,
      "ok": 1
@@ -4018,17 +4022,16 @@
     "case": "b4-262144-07",
     "n": 262144,
     "family": "disc",
-    "complete": false,
-    "raw_error": null,
+    "complete": true,
+    "raw_error": 0.0009404200599068589,
     "cpu_s": {
-     "min": 2.953022,
-     "mean": 3.7656846666666666,
-     "max": 4.705689
+     "min": 2.924872,
+     "mean": 3.1582329999999996,
+     "max": 3.623013
     },
-    "peak_bytes": 62668800,
+    "peak_bytes": 62709760,
     "statuses": {
-     "cpu_timeout": 1,
-     "ok": 2
+     "ok": 3
     },
     "cpu_limit_s": 4.7
    },
@@ -4039,11 +4042,11 @@
     "complete": true,
     "raw_error": 0.0002493771991703117,
     "cpu_s": {
-     "min": 5.502739,
-     "mean": 6.604809333333333,
-     "max": 7.16403
+     "min": 5.415548,
+     "mean": 6.474978,
+     "max": 7.009126
     },
-    "peak_bytes": 66342912,
+    "peak_bytes": 66375680,
     "statuses": {
      "ok": 3
     },
@@ -4056,11 +4059,11 @@
     "complete": true,
     "raw_error": 0.0019682196113026563,
     "cpu_s": {
-     "min": 6.571531,
-     "mean": 7.541999333333333,
-     "max": 9.172403
+     "min": 6.536319,
+     "mean": 7.489939333333333,
+     "max": 9.09267
     },
-    "peak_bytes": 66416640,
+    "peak_bytes": 66461696,
     "statuses": {
      "ok": 3
     },
@@ -4070,16 +4073,17 @@
     "case": "b4-1048576-06",
     "n": 1048576,
     "family": "disc",
-    "complete": true,
-    "raw_error": 0.0006343321882227254,
+    "complete": false,
+    "raw_error": null,
     "cpu_s": {
-     "min": 13.198989,
-     "mean": 15.205362333333333,
-     "max": 16.246061
+     "min": 16.022265,
+     "mean": 18.352076999999998,
+     "max": 21.918605
     },
-    "peak_bytes": 201670656,
+    "peak_bytes": 211062784,
     "statuses": {
-     "ok": 3
+     "cpu_timeout": 1,
+     "ok": 2
     },
     "cpu_limit_s": 21.9
    },
@@ -4087,17 +4091,16 @@
     "case": "b4-1048576-12",
     "n": 1048576,
     "family": "group",
-    "complete": false,
-    "raw_error": null,
+    "complete": true,
+    "raw_error": 0.0011176210680351826,
     "cpu_s": {
-     "min": 21.019148,
-     "mean": 27.997806666666666,
-     "max": 34.629878
+     "min": 18.743242,
+     "mean": 20.101017333333335,
+     "max": 20.837834
     },
-    "peak_bytes": 228708352,
+    "peak_bytes": 203804672,
     "statuses": {
-     "cpu_timeout": 1,
-     "ok": 2
+     "ok": 3
     },
     "cpu_limit_s": 34.6
    },
@@ -4106,13 +4109,13 @@
     "n": 1048576,
     "family": "smooth-hernquist",
     "complete": true,
-    "raw_error": 0.00046923481597483616,
+    "raw_error": 0.0015060664640799534,
     "cpu_s": {
-     "min": 21.568709,
-     "mean": 24.031812666666667,
-     "max": 28.915887
+     "min": 16.114511,
+     "mean": 24.842425000000002,
+     "max": 37.089198
     },
-    "peak_bytes": 226422784,
+    "peak_bytes": 258883584,
     "statuses": {
      "ok": 3
     },
@@ -4123,13 +4126,13 @@
     "n": 4194304,
     "family": "disc",
     "complete": true,
-    "raw_error": 0.00020691135783483557,
+    "raw_error": 0.0004941562886904291,
     "cpu_s": {
-     "min": 68.710482,
-     "mean": 87.233678,
-     "max": 96.843505
+     "min": 55.258645,
+     "mean": 73.18590933333333,
+     "max": 95.97259
     },
-    "peak_bytes": 852111360,
+    "peak_bytes": 854126592,
     "statuses": {
      "ok": 3
     },
@@ -4140,13 +4143,13 @@
     "n": 4194304,
     "family": "smooth-hernquist",
     "complete": true,
-    "raw_error": 0.0008023260734575535,
+    "raw_error": 0.0027546678710176167,
     "cpu_s": {
-     "min": 69.277901,
-     "mean": 91.30121799999999,
-     "max": 118.850225
+     "min": 62.518515,
+     "mean": 70.20507300000001,
+     "max": 84.995804
     },
-    "peak_bytes": 880889856,
+    "peak_bytes": 782274560,
     "statuses": {
      "ok": 3
     },
@@ -4157,13 +4160,13 @@
     "n": 4194304,
     "family": "smooth-hernquist",
     "complete": true,
-    "raw_error": 0.0028544627269234744,
+    "raw_error": 0.0014553295309609558,
     "cpu_s": {
-     "min": 64.88871,
-     "mean": 73.47858833333333,
-     "max": 83.767174
+     "min": 64.112018,
+     "mean": 90.140169,
+     "max": 120.188768
     },
-    "peak_bytes": 781983744,
+    "peak_bytes": 880607232,
     "statuses": {
      "ok": 3
     },
@@ -4171,22 +4174,22 @@
    }
   ],
   "cells": {
-   "1048576/disc": 0.0010864971866031553,
-   "1048576/einasto": 0.0014658162146788435,
-   "1048576/group": null,
-   "1048576/jaffe": 0.0010132643947304437,
-   "1048576/smooth-hernquist": 0.0008089596825411197,
+   "1048576/disc": null,
+   "1048576/einasto": 0.0013389867884844922,
+   "1048576/group": 0.001144112651898546,
+   "1048576/jaffe": 0.0017330583636966433,
+   "1048576/smooth-hernquist": 0.0016647819207821555,
    "262144/disc": null,
-   "262144/einasto": 0.0006633242575395821,
-   "262144/group": 0.0008541781263065448,
-   "262144/jaffe": 0.001498038661306711,
-   "262144/smooth-hernquist": 0.0008872563961284789,
-   "4194304/disc": 0.0007961031152028229,
-   "4194304/einasto": null,
-   "4194304/group": null,
-   "4194304/jaffe": 0.0019386846763435161,
-   "4194304/smooth-hernquist": 0.0013335175643558535,
-   "65536/disc": null,
+   "262144/einasto": null,
+   "262144/group": 0.0010546439184694436,
+   "262144/jaffe": 0.0018108034282138287,
+   "262144/smooth-hernquist": 0.0015556885003696662,
+   "4194304/disc": null,
+   "4194304/einasto": 0.0012163511735286813,
+   "4194304/group": 0.0008214692246215368,
+   "4194304/jaffe": 0.0019881444941945363,
+   "4194304/smooth-hernquist": 0.0021578031076486424,
+   "65536/disc": 0.0011641056548140254,
    "65536/einasto": null,
    "65536/group": null,
    "65536/jaffe": null,
@@ -4194,43 +4197,42 @@
   },
   "raw_error": null,
   "cases_graded": 80,
-  "max_cpu_fraction": 1.0033481249999998
+  "max_cpu_fraction": 1.0037168749999998
  },
- "score": 1.4467630185495535,
+ "score": 0.13474552555556107,
  "rule": "per-group",
  "score_complete": 0.0,
  "failed_cells": [
-  "1048576/group",
+  "1048576/disc",
   "262144/disc",
-  "4194304/einasto",
-  "4194304/group",
-  "65536/disc",
+  "262144/einasto",
+  "4194304/disc",
   "65536/einasto",
   "65536/group",
   "65536/jaffe",
   "65536/smooth-hernquist"
  ],
  "per_group_cells": {
-  "1048576/disc": 0.0010864971866031553,
-  "1048576/einasto": 0.0014658162146788435,
-  "1048576/group": 0.0021090570822939747,
-  "1048576/jaffe": 0.0010132643947304437,
-  "1048576/smooth-hernquist": 0.0008089596825411197,
+  "1048576/disc": 0.003164896003069166,
+  "1048576/einasto": 0.0013389867884844922,
+  "1048576/group": 0.001144112651898546,
+  "1048576/jaffe": 0.0017330583636966433,
+  "1048576/smooth-hernquist": 0.0016647819207821555,
   "262144/disc": 0.003542188926042047,
-  "262144/einasto": 0.0006633242575395821,
-  "262144/group": 0.0008541781263065448,
-  "262144/jaffe": 0.001498038661306711,
-  "262144/smooth-hernquist": 0.0008872563961284789,
-  "4194304/disc": 0.0007961031152028229,
-  "4194304/einasto": 0.001040454449367906,
-  "4194304/group": 0.0012766078174972512,
-  "4194304/jaffe": 0.0019386846763435161,
-  "4194304/smooth-hernquist": 0.0013335175643558535,
-  "65536/disc": 0.004619309225780598,
+  "262144/einasto": 0.001231932751107852,
+  "262144/group": 0.0010546439184694436,
+  "262144/jaffe": 0.0018108034282138287,
+  "262144/smooth-hernquist": 0.0015556885003696662,
+  "4194304/disc": 0.0026522694207758986,
+  "4194304/einasto": 0.0012163511735286813,
+  "4194304/group": 0.0008214692246215368,
+  "4194304/jaffe": 0.0019881444941945363,
+  "4194304/smooth-hernquist": 0.0021578031076486424,
+  "65536/disc": 0.0011641056548140254,
   "65536/einasto": 0.0015477290946117003,
   "65536/group": 0.0022084693189121864,
   "65536/jaffe": 0.0011974749988662259,
   "65536/smooth-hernquist": 0.00152223473220165
  },
- "per_group_raw_error": 0.0015704582960655304
+ "per_group_raw_error": 0.0017358572236154464
 }

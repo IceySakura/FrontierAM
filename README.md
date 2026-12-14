@@ -22,7 +22,7 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 | task | GPT-6.2 Sol 单轮 | GPT-6.2 Sol 迭代 | GPT-6 Astra 单轮 | GPT-6 Astra 迭代 | GPT-6.1 Sol 单轮 | GPT-6.1 Sol 迭代 | Claude Opus 5.5 单轮 | Claude Opus 5.5 迭代 | Hunyuan 4 单轮 | Hunyuan 4 迭代 | Qwen4 Max 单轮 | Qwen4 Max 迭代 | Qwen3.8 Max 单轮 | Qwen3.8 Max 迭代 | GLM-5.4 单轮 | GLM-5.4 迭代 | GLM-5.3 单轮 | GLM-5.3 迭代 | MiniMax M3.1 Flash 单轮 | MiniMax M3.1 Flash 迭代 | MiniMax M4 单轮 | MiniMax M4 迭代 | Intern S2 单轮 | Intern S2 迭代 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [conic](tasks/conic/README.md) | 39.2 | 49.6 | 36.9 | 41.7 | 28.4 | 31.8 | 33.5 | 44.3 | 12.6 | 11.1 | 0.1 | 15.1 | 11.6 | 4.5 | 0.0 | 0.6 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
-| [galaxy-gravity](tasks/galaxy-gravity/README.md) | 69.6 | 69.7 | 26.0 | 64.6 | 0.0 | 62.9 | 52.9 | 62.2 | 0.0 | 0.0 | 0.0 | 14.4 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1.4 | 0.0 | 0.0 |
+| [galaxy-gravity](tasks/galaxy-gravity/README.md) | 69.6 | 69.7 | 26.0 | 64.6 | 0.0 | 62.9 | 52.9 | 62.2 | 0.0 | 0.0 | 0.0 | 14.4 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.1 | 0.0 | 0.0 |
 | [polarization-demosaicking](tasks/polarization-demosaicking/README.md) | 56.8 | 55.0 | 53.7 | 53.5 | 52.8 | 53.8 | 43.6 | 50.6 | 46.3 | 44.1 | 42.8 | 51.4 | 38.1 | 40.1 | 0.0 | 48.1 | 36.3 | 44.9 | 32.5 | 36.1 | 41.4 | 50.8 | 0.0 | 3.6 |
 | [trajectory-covariance](tasks/trajectory-covariance/README.md) | 63.9 | 64.0 | 55.2 | 63.7 | 0.0 | 62.3 | 52.6 | 62.6 | 47.9 | 59.3 | 51.4 | 51.0 | 0.0 | 51.1 | 0.0 | 51.0 | 10.7 | 39.8 | 50.8 | 49.8 | 43.8 | 49.5 | 0.0 | 0.0 |
 | [species-tree](tasks/species-tree/README.md) | 52.3 | 54.2 | 54.7 | 50.8 | 49.3 | 48.6 | 28.1 | 51.0 | 0.0 | 36.1 | 0.0 | 7.2 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1.8 | 0.0 | 0.0 | 0.0 | 51.5 | 0.0 | 0.0 |
@@ -30,7 +30,7 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 | [blackbox-cubature](tasks/blackbox-cubature/README.md) | 73.5 | 93.4 | 58.7 | 83.9 | 59.3 | 87.4 | 45.7 | 83.9 | 56.6 | 66.0 | 65.7 | 58.8 | 11.9 | 55.2 | 27.9 | 57.8 | 62.5 | 52.3 | 43.4 | 53.6 |  |  | 0.0 | 33.0 |
 | [continuum-estimation](tasks/continuum-estimation/README.md) | 68.4 | 70.9 | 72.3 | 67.0 | 71.2 | 66.8 | 36.1 | 43.6 | 71.8 | 49.8 | 67.6 | 46.0 | 0.0 | 45.2 | 0.0 | 49.4 | 42.8 | 40.1 | 44.5 | 30.4 |  |  | 0.0 | 19.8 |
 | [fluorescence-deconvolution](tasks/fluorescence-deconvolution/README.md) | 95.1 | 93.9 | 93.0 | 94.0 | 92.9 | 91.8 | 71.1 | 91.1 | 74.1 | 81.1 | 43.5 | 74.7 | 58.3 | 71.5 | 56.4 | 41.9 | 54.2 | 68.5 | 30.2 | 58.4 |  |  | 0.0 | 20.7 |
-| **平均** | **64.1** | **68.0** | **56.7** | **64.7** | **46.3** | **63.2** | **46.9** | **61.1** | **40.2** | **44.8** | **36.4** | **42.1** | **19.1** | **35.5** | **14.8** | **33.4** | **28.3** | **33.2** | **26.8** | **31.3** | **19.8** (6/9) | **34.7** (6/9) | **1.3** | **8.6** |
+| **平均** | **64.1** | **68.0** | **56.7** | **64.7** | **46.3** | **63.2** | **46.9** | **61.1** | **40.2** | **44.8** | **36.4** | **42.1** | **19.1** | **35.5** | **14.8** | **33.4** | **28.3** | **33.2** | **26.8** | **31.3** | **19.8** (6/9) | **34.5** (6/9) | **1.3** | **8.6** |
 
 满分 100，参照 = 50；列按迭代平均分排序（还缺格的行按缺格记 0 估算位置）；平均为各题分数的简单平均，没有成绩的题不计。
 
@@ -101,7 +101,7 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 
 <p><a href="dashboard/assets/scale/conic.svg"><img src="dashboard/assets/scale/conic.svg" width="49%" alt="conic test-time scale"></a><a href="dashboard/assets/scale/galaxy-gravity.svg"><img src="dashboard/assets/scale/galaxy-gravity.svg" width="49%" alt="galaxy-gravity test-time scale"></a><a href="dashboard/assets/scale/polarization-demosaicking.svg"><img src="dashboard/assets/scale/polarization-demosaicking.svg" width="49%" alt="polarization-demosaicking test-time scale"></a><a href="dashboard/assets/scale/trajectory-covariance.svg"><img src="dashboard/assets/scale/trajectory-covariance.svg" width="49%" alt="trajectory-covariance test-time scale"></a><a href="dashboard/assets/scale/species-tree.svg"><img src="dashboard/assets/scale/species-tree.svg" width="49%" alt="species-tree test-time scale"></a><a href="dashboard/assets/scale/ihvp-sequence.svg"><img src="dashboard/assets/scale/ihvp-sequence.svg" width="49%" alt="ihvp-sequence test-time scale"></a><a href="dashboard/assets/scale/blackbox-cubature.svg"><img src="dashboard/assets/scale/blackbox-cubature.svg" width="49%" alt="blackbox-cubature test-time scale"></a><a href="dashboard/assets/scale/continuum-estimation.svg"><img src="dashboard/assets/scale/continuum-estimation.svg" width="49%" alt="continuum-estimation test-time scale"></a><a href="dashboard/assets/scale/fluorescence-deconvolution.svg"><img src="dashboard/assets/scale/fluorescence-deconvolution.svg" width="49%" alt="fluorescence-deconvolution test-time scale"></a></p>
 
-数据更新于 2026-12-14 15:11。
+数据更新于 2026-12-14 15:41。
 <!-- board:end -->
 
 评测从接入到计分的完整流程：[评测流程](docs/BENCH_PROCESS.md)。成绩能说明什么以及需要人类关注的事项：[结果解读](results/INSIGHTS.md)。
