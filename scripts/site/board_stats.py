@@ -9,9 +9,14 @@ from pathlib import Path
 SETTINGS = ('单轮', '迭代')
 CHART_FILES = {'单轮': 'board-single.svg', '迭代': 'board-iterative.svg'}
 # One colour per model, the same in both charts.
-COLORS = {'gpt-6.1-sol': '#10a37f', 'claude-opus-5-5': '#d97757', 'hy4': '#3b6ff5', 'qwen3.8-max-0902': '#7c5cff',
-          'intern-s2': '#0ea5b7', 'gpt-6.2-sol': '#065f46', 'gpt-6-astra': '#be185d', 'qwen4-max': '#5b21b6',
-          'minimax-m3.1-flash': '#dc2626', 'minimax-m4': '#ea580c', 'glm-5.4': '#ca8a04', 'glm-5.3': '#a16207', 'deepseek-flash': '#2563eb'}
+# One hue per model family, the two members of a family apart in lightness, and the families apart in hue, so that
+# twelve curves stay separable on the test-time scale charts (user, 2026-12-15).
+COLORS = {'gpt-6.1-sol': '#10a37f', 'claude-opus-5-5': '#d97757', 'hy4': '#3b6ff5', 'qwen3.8-max-0902': '#a78bfa',
+          'intern-s2': '#475569', 'gpt-6.2-sol': '#065f46', 'gpt-6-astra': '#db2777', 'qwen4-max': '#6d28d9',
+          'minimax-m3.1-flash': '#f87171', 'minimax-m4': '#b91c1c', 'glm-5.4': '#ca8a04', 'glm-5.3': '#eab308',
+          'deepseek-flash': '#0891b2'}
+# The older member of each family, drawn dashed where several curves share a chart.
+DASHED = {'gpt-6.1-sol', 'qwen3.8-max-0902', 'minimax-m3.1-flash', 'glm-5.3'}
 # Board column order: the newer version directly before its predecessor (user instruction, 2026-11-19).
 BEFORE = {'gpt-6.2-sol': 'gpt-6.1-sol'}
 # Models kept in meta.json but shown on no page (README board, task pages, dashboard). Intern S2 was hidden from

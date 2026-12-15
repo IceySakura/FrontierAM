@@ -27,6 +27,7 @@ import fcntl
 import hashlib
 import html
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -592,36 +593,41 @@ def at(cell: dict, minute: float, which: str = 'private') -> float | None:
 
 
 def curves_svg(title: str, subtitle: str, lines: dict[str, list[tuple[float, float]]],
-               ends: dict[str, tuple[float, float]], note: str = '', minutes: int = MINUTES) -> str:
-    """Step curves (x = minutes, y = 0-100, reference 50 dashed), one colour per model, with a legend; a filled dot marks
-    the formal score at the end of the attempt."""
+               ends: dict[str, tuple[float, float]], note: str = '', minutes: int = MINUTES, ymax: int = 100) -> str:
+    """Step curves (x = minutes, y = 0-ymax, reference 50 dashed), one colour per model family with its older member
+    dashed, and a legend; a filled dot marks the formal score at the end of the attempt."""
     sys.path.insert(0, str(ROOT / 'scripts/site'))
-    from board_stats import COLORS
+    from board_stats import COLORS, DASHED
     models = [m for m in [*TAGS, *sorted((set(lines) | set(ends)) - set(TAGS))] if m in lines or m in ends]
-    width, left, right, top, plot, per_row = 680, 36, 16, 46, 220, 4
+    width, left, right, top, plot, per_row = 680, 36, 16, 46, 300, 4
     legend_top = top + plot + 30
     height = legend_top + 16 * ((len(models) + per_row - 1) // per_row) + 34
     x = lambda m: left + (width - left - right) * min(m, minutes) / minutes
-    y = lambda s: top + plot - plot * max(0.0, min(100.0, s)) / 100
+    y = lambda s: top + plot - plot * max(0.0, min(float(ymax), s)) / ymax
     parts = [f'<rect width="{width}" height="{height}" fill="#fff"/>',
              f'<text x="{left}" y="17" font-size="13" font-weight="600">{html.escape(title)}</text>',
              f'<text x="{left}" y="34" font-size="11" fill="#666">{html.escape(subtitle)}</text>',
              f'<line x1="{left}" y1="{y(0)}" x2="{width - right}" y2="{y(0)}" stroke="#bbb"/>',
              f'<line x1="{left}" y1="{y(50)}" x2="{width - right}" y2="{y(50)}" stroke="#999" stroke-dasharray="4 3"/>',
-             f'<line x1="{left}" y1="{y(100)}" x2="{width - right}" y2="{y(100)}" stroke="#eee"/>']
-    for s in (0, 50, 100):
+             f'<line x1="{left}" y1="{y(ymax)}" x2="{width - right}" y2="{y(ymax)}" stroke="#eee"/>']
+    parts += [f'<line x1="{left}" y1="{y(s)}" x2="{width - right}" y2="{y(s)}" stroke="#f1f1f1"/>'
+              for s in range(10, ymax, 10) if s != 50]
+    for s in (0, 25, 50, ymax):
         parts.append(f'<text x="{left - 5}" y="{y(s) + 4}" text-anchor="end" font-size="10" fill="#888">{s}</text>')
     for m in range(0, minutes + 1, 60):
+        if 0 < m < minutes:
+            parts.append(f'<line x1="{x(m)}" y1="{top}" x2="{x(m)}" y2="{y(0)}" stroke="#f1f1f1"/>')
         parts.append(f'<text x="{x(m)}" y="{top + plot + 15}" text-anchor="{"end" if m == minutes else "middle"}" '
                      f'font-size="10" fill="#888">{m}{" 分钟" if m == minutes else ""}</text>')
     if note:
-        parts.append(f'<text x="{(left + width - right) / 2}" y="{y(60)}" text-anchor="middle" font-size="13" fill="#999">'
+        parts.append(f'<text x="{(left + width - right) / 2}" y="{top + plot / 2}" text-anchor="middle" font-size="13" fill="#999">'
                      f'{html.escape(note)}</text>')
     for model in models:
         colour, name = COLORS.get(model, '#6b7280'), html.escape(NAMES.get(model, model))
+        dash = ' stroke-dasharray="7 4"' if model in DASHED else ''
         if model in lines:
             path = ' '.join(f'{x(m):.1f},{y(s):.1f}' for m, s in lines[model])
-            parts.append(f'<polyline points="{path}" fill="none" stroke="{colour}" stroke-width="1.8" opacity="0.9">'
+            parts.append(f'<polyline points="{path}" fill="none" stroke="{colour}" stroke-width="2"{dash} opacity="0.92">'
                          f'<title>{name}</title></polyline>')
         if model in ends:
             m, s = ends[model]
@@ -630,10 +636,12 @@ def curves_svg(title: str, subtitle: str, lines: dict[str, list[tuple[float, flo
     for i, model in enumerate(models):
         lx, ly = left + (i % per_row) * (width - left - right) / per_row, legend_top + 16 * (i // per_row)
         parts.append(f'<line x1="{lx}" y1="{ly - 4}" x2="{lx + 18}" y2="{ly - 4}" stroke="{COLORS.get(model, "#6b7280")}" '
-                     f'stroke-width="2.5"/><text x="{lx + 23}" y="{ly}" font-size="11">{html.escape(NAMES.get(model, model))}</text>')
-    parts.append(f'<text x="{left}" y="{height - 20}" font-size="10" fill="#888">实线：到该时刻为止最后一次测试快照的私有分；'
-                 '实心点：尝试结束时的正式成绩</text>'
-                 f'<text x="{left}" y="{height - 6}" font-size="10" fill="#888">虚线：参照 50 分</text>')
+                     f'stroke-width="2.5"{" stroke-dasharray=\"6 3\"" if model in DASHED else ""}/>'
+                     f'<text x="{lx + 23}" y="{ly}" font-size="11">{html.escape(NAMES.get(model, model))}</text>')
+    parts.append(f'<text x="{left}" y="{height - 20}" font-size="10" fill="#888">每条线：到该时刻为止最后一次测试快照的私有分；'
+                 '实心点：尝试结束时的正式成绩；同一系列的较旧版本同色而用虚线</text>'
+                 f'<text x="{left}" y="{height - 6}" font-size="10" fill="#888">灰色横虚线：参照 50 分；纵轴封顶 '
+                 f'{ymax} 分，各图共用同一刻度</text>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
             f'font-family="sans-serif">{"".join(parts)}</svg>\n')
 
@@ -676,6 +684,11 @@ def build_curves() -> None:
     # AUARC and the formal score, each averaged over the same fully graded tasks, to compare the two rankings
     auarc_rows = {m: {'auarc': sum(auarc(data[(t, m)]) for t in complete) / len(complete),
                       'final': sum(data[(t, m)].get('formal') or 0.0 for t in complete) / len(complete)} for m in average}
+    # One y scale for every chart, tight enough that the curves are not squeezed into the lower half but still shared,
+    # so the panels stay comparable (user, 2026-12-15)
+    seen = [t['private'] for cell in data.values() for t in cell['tests'] if t.get('private') is not None]
+    seen += [cell['formal'] for cell in data.values() if cell.get('formal') is not None]
+    ymax = min(100, max(70, 10 * math.ceil(max(seen, default=0.0) / 10)))
     svg = OUT / 'svg'
     svg.mkdir(parents=True, exist_ok=True)
     for task in tasks + duals:
@@ -696,10 +709,11 @@ def build_curves() -> None:
         subtitle = (f'题目版本 {version} · 协议 v6.3 · 迭代设置 · {"只含实验（程序）部分 · " if dual else ""}'
                     f'已评 {graded} / {gradable} 个测试快照' + ('' if graded == gradable else '（评分进行中）'))
         (svg / f'{task}.svg').write_text(curves_svg(f'{family} · test-time scale{"（实验部分）" if dual else ""}', subtitle,
-                                                    lines, ends, '' if started else '快照评分进行中，尚无已评快照', minutes))
+                                                    lines, ends, '' if started else '快照评分进行中，尚无已评快照', minutes,
+                                                    ymax))
     (svg / 'average.svg').write_text(curves_svg(
         f'test-time scale · {len(complete)} 题平均', f'协议 v6.3 · 迭代设置 · 只含快照已全部评完的题（{len(complete)} / {len(tasks)}）',
-        average, {}, '' if average else '尚无评完的题'))
+        average, {}, '' if average else '尚无评完的题', MINUTES, ymax))
     save('curves.json', {'tasks': tasks, 'dual': duals, 'complete': complete, 'progress': progress, 'models': models,
                          'marks': list(MARKS),
                          'summary': summary,
