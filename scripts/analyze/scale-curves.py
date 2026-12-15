@@ -36,13 +36,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+from scripts.site.board_stats import COLORS, DASHED, HIDDEN, current_model_order
 
 FORMAL = ROOT / 'var/stores/store-v63'
 CURVES = ROOT / 'var/stores/store-curves'
 OUT = ROOT / 'var/raw/scale-curves'
 TAGS = {'gpt-6.2-sol': 'sol62', 'gpt-6-astra': 'astra', 'gpt-6.1-sol': 'sol', 'claude-opus-5-5': 'opus', 'hy4': 'hy4',
         'qwen4-max': 'qwen4', 'qwen3.8-max-0902': 'qwen', 'minimax-m4': 'minimax4', 'glm-5.4': 'glm', 'glm-5.3': 'glm53',
-        'minimax-m3.1-flash': 'minimax', 'intern-s2': 'intern'}
+        'minimax-m3.1-flash': 'minimax', 'deepseek-flash': 'dsflash', 'intern-s2': 'intern'}
 # task -> (family, v6.3 result-group version)
 TASKS = {'continuum-estimation-v2': ('continuum-estimation', 'v2'),
          'fluorescence-deconvolution-v2': ('fluorescence-deconvolution', 'v2'),
@@ -592,12 +593,12 @@ def at(cell: dict, minute: float, which: str = 'private') -> float | None:
 
 
 def curves_svg(title: str, subtitle: str, lines: dict[str, list[tuple[float, float]]],
-               ends: dict[str, tuple[float, float]], note: str = '', minutes: int = MINUTES, ymax: int = 100) -> str:
+               ends: dict[str, tuple[float, float]], note: str = '', minutes: int = MINUTES, ymax: int = 100,
+               *, legend_order=()) -> str:
     """Step curves (x = minutes, y = 0-ymax, reference 50 dashed), one colour per model family with its older member
     dashed, and a legend; a filled dot marks the formal score at the end of the attempt."""
-    sys.path.insert(0, str(ROOT / 'scripts/site'))
-    from board_stats import COLORS, DASHED
-    models = [m for m in [*TAGS, *sorted((set(lines) | set(ends)) - set(TAGS))] if m in lines or m in ends]
+    present = set(lines) | set(ends)
+    models = [m for m in dict.fromkeys([*legend_order, *TAGS, *sorted(present)]) if m in present]
     width, left, right, top, plot, per_row = 680, 36, 16, 46, 300, 4
     legend_top = top + plot + 30
     height = legend_top + 16 * ((len(models) + per_row - 1) // per_row) + 34
@@ -653,7 +654,9 @@ def on_board(task: str) -> bool:
 def build_curves() -> None:
     """Curves of the latest test snapshot's private score per cell, their average over the fully graded tasks per
     model, summary rows and grading progress -> curves.json and svg/."""
-    data = {k: v for k, v in cells().items() if k[0] not in TASKS or on_board(k[0])}
+    # Keep the raw cells for offline analysis. Compute progress, ranks and all SVGs on the visible panel.
+    all_cells = {k: v for k, v in cells().items() if k[0] not in TASKS or on_board(k[0])}
+    data = {k: v for k, v in all_cells.items() if k[1] not in HIDDEN}
     summary, progress = [], {}
     order = [*TASKS, *DUAL]
     model_order = [*TAGS, *sorted({m for _, m in data} - set(TAGS))]
@@ -686,6 +689,7 @@ def build_curves() -> None:
     ymax = 100   # the score scale itself, the same on every chart (user, 2026-12-15)
     svg = OUT / 'svg'
     svg.mkdir(parents=True, exist_ok=True)
+    legend_order = current_model_order(ROOT)
     for task in tasks + duals:
         dual = task in DUAL
         family, version = (task, dual_version(task)) if dual else TASKS[task]
@@ -705,16 +709,16 @@ def build_curves() -> None:
                     f'已评 {graded} / {gradable} 个测试快照' + ('' if graded == gradable else '（评分进行中）'))
         (svg / f'{task}.svg').write_text(curves_svg(f'{family} · test-time scale{"（实验部分）" if dual else ""}', subtitle,
                                                     lines, ends, '' if started else '快照评分进行中，尚无已评快照', minutes,
-                                                    ymax))
+                                                    ymax, legend_order=legend_order))
     (svg / 'average.svg').write_text(curves_svg(
         f'test-time scale · {len(complete)} 题平均', f'协议 v6.3 · 迭代设置 · 只含快照已全部评完的题（{len(complete)} / {len(tasks)}）',
-        average, {}, '' if average else '尚无评完的题', MINUTES, ymax))
+        average, {}, '' if average else '尚无评完的题', MINUTES, ymax, legend_order=legend_order))
     save('curves.json', {'tasks': tasks, 'dual': duals, 'complete': complete, 'progress': progress, 'models': models,
                          'marks': list(MARKS),
                          'summary': summary,
                          'average_at': {m: {str(g): s for g, s in pts if g in MARKS} for m, pts in average.items()},
                          'auarc': auarc_rows,
-                         'cells': {f'{t}/{m}': c for (t, m), c in data.items()}})
+                         'cells': {f'{t}/{m}': c for (t, m), c in all_cells.items()}})
     print(json.dumps({'cells': len(data), 'tasks': len(tasks), 'complete': complete, 'average_models': len(average)}))
 
 
@@ -770,7 +774,7 @@ def export() -> None:
     scored = curves.get('auarc', {})
     ranks = {k: {m: i + 1 for i, m in enumerate(sorted(scored, key=lambda m: -scored[m][k]))} for k in ('auarc', 'final')}
     data = {'generated': subprocess.run(['date', '+%Y-%m-%d %H:%M'], capture_output=True, text=True).stdout.strip(),
-            'marks': list(MARKS), 'names': NAMES,
+            'marks': list(MARKS), 'names': {m: name for m, name in NAMES.items() if m not in HIDDEN},
             'intro': ('迭代设置下，模型每次提交测试都冻结了当时的代码。这里把这些快照在私有集上按正式规则重新评分'
                       '（只用于本图，不改变任何成绩，也不反馈给模型）。每条线是到该时刻为止最后一次测试快照的私有分，'
                       '画到尝试结束为止，结束处的实心点是正式成绩。满分 100，参照 50。单击图片可放大。'

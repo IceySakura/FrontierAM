@@ -25,7 +25,13 @@ import time
 RETRY_BUDGET = 900.0
 # "credit balance is too low": the model gateway's bound upstream account ran dry; ATR rotates the affinity id and
 # answers 429, and a later request lands on another account (an opus attempt exited on it, 2026-11-17).
-TRANSIENT = (b'rate_limit_exceeded', b'Rate limit reached', b'rate limit', b'credit balance is too low')
+# AI Hub 1010 (HTTP 429, PlatformRateLimitReached): the project's per-model RPM or TPM bucket is full, which on a
+# shared project is mostly other members' traffic; the gateway's retry policy marks it retryable (is_retryable: true,
+# "降低并发"). Its message is Chinese ("触发平台限流(bucket=project_rpm,limit=500)"), so it matched none of the markers
+# below and went straight to the agent's client: every deepseek-flash session of 2026-12-15 13:10 died on its second
+# request with "exceeded retry limit, last status: 429".
+TRANSIENT = (b'rate_limit_exceeded', b'Rate limit reached', b'rate limit', b'credit balance is too low',
+             b'PlatformRateLimitReached')
 # AI Hub 1011 (HTTP 500, PlatformNoAvailableAccount): no upstream account was free for the model at that moment; the
 # gateway's retry policy marks it retryable (list_retry_policies; glm-5.4 failed most requests this way, 2026-11-28).
 NO_ACCOUNT = b'PlatformNoAvailableAccount'
