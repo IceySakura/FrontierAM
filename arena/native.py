@@ -29,6 +29,7 @@ import time
 from pathlib import Path
 
 from .tasks import TASKS, Placement, write
+from .dual_protocol import FORMAT as RESEARCH_PROTOCOL
 
 
 ATR_ROOT = Path(os.environ.get('FRONTIERAM_ATR', '/data/workspace/agent-traffic-runtime'))
@@ -98,6 +99,7 @@ HARNESS = {
     'gpt-6-astra': 'codex',
     'deepseek-v4-pro': 'dsh',
     'deepseek-flash': 'codex',  # not dsh: its provider-side web tools are not covered (see OFFLINE_BUILTIN_TOOLS)
+    'kimi-k3.1-pro': 'codex',  # AI Hub offers the moonshot Responses passthrough (ATR entry of 2026-10-24)
     'step-5-preview': 'step',
     'gemini-4-argon': 'antigravity',
     'hy4': 'claude',
@@ -122,7 +124,8 @@ DEFAULT_CREDENTIAL = ('AIHUB_API_KEY', Path(os.environ.get('FRONTIERAM_AIHUB_KEY
 # until its whole answer exists; streamed answers keep sending thinking or keepalive events, so these models' upstream
 # requests stay streaming.
 UPSTREAM_STREAM = {'claude-opus-5-5', 'gpt-6-astra', 'gpt-6.1-sol', 'gpt-6.2-sol', 'hy4', 'intern-s2', 'minimax-m3.1-flash',
-                   'minimax-m4', 'qwen3.8-max', 'qwen3.8-max-0902', 'qwen4-max', 'glm-5.4', 'glm-5.3', 'deepseek-flash'}
+                   'minimax-m4', 'qwen3.8-max', 'qwen3.8-max-0902', 'qwen4-max', 'glm-5.4', 'glm-5.3', 'deepseek-flash',
+                   'kimi-k3.1-pro'}
 # ATR configuration where it is not the model name, and the environment it needs: GPT-series models run on the user's
 # ChatGPT Pro account through the Codex backend instead of AI Hub billing (user decisions 2026-11-21 for gpt-6-astra,
 # 2026-12-01 for every GPT model; ATR models.yaml *-account: same upstream model, reasoning up to max, 872k-token
@@ -164,6 +167,10 @@ OFFLINE_BUILTIN_TOOLS = {
               'update_goal', 'update_plan', 'view_image', 'write_stdin'),
 }
 OFFLINE_HARNESS_OPTIONS = {'claude': {'disallowed_tools': ['WebSearch', 'WebFetch']}}
+# Built-ins an endpoint rejects outright, dropped for that model alone: Kimi K3.1 Pro's Responses passthrough answers
+# 400 'tool type "tool_search" is not supported' and the session never starts (2026-12-15). Recorded with the cell,
+# since the model then works with one built-in fewer than the others.
+MODEL_UNSUPPORTED_BUILTINS = {'kimi-k3.1-pro': ('tool_search',)}
 
 LAUNCHER = r'''
 import json, os, subprocess, sys
@@ -1318,6 +1325,12 @@ for _tid, _fam, _ver in (('galerkin-amg-v4', 'galerkin-amg', 'v4'),
 
 
 
+for _name, _task in TASKS.items():
+    if getattr(_task, 'spec', {}).get('protocol_id') == RESEARCH_PROTOCOL:
+        HARNESS_IMAGES[_name] = 'frontieram-blackbox-cubature-v3-harness:v6'
+        SCORING_DISCLOSURE[_name] = ' '.join(_task.spec['scoring'].values())
+
+
 class EvalService:
     """v6.2 iterative setting: answers /opt/frontieram/bin/submit over a socket bind-mounted into the container.
 
@@ -1660,6 +1673,9 @@ def develop(spec: dict, runtime: dict) -> dict:
         harness_options = (option_policy or {}).get(harness, {})
     else:
         raise ValueError(f'{task.name} defines no tool policy for the {harness} harness')
+    unsupported = MODEL_UNSUPPORTED_BUILTINS.get(model)
+    if unsupported and builtin_tools:
+        builtin_tools = tuple(name for name in builtin_tools if name not in unsupported)
     placement = Placement(**spec['placement'])
     output = Path(spec['output'])
     frozen_dir = output / 'task'

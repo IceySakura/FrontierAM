@@ -43,7 +43,8 @@ CURVES = ROOT / 'var/stores/store-curves'
 OUT = ROOT / 'var/raw/scale-curves'
 TAGS = {'gpt-6.2-sol': 'sol62', 'gpt-6-astra': 'astra', 'gpt-6.1-sol': 'sol', 'claude-opus-5-5': 'opus', 'hy4': 'hy4',
         'qwen4-max': 'qwen4', 'qwen3.8-max-0902': 'qwen', 'minimax-m4': 'minimax4', 'glm-5.4': 'glm', 'glm-5.3': 'glm53',
-        'minimax-m3.1-flash': 'minimax', 'deepseek-flash': 'dsflash', 'intern-s2': 'intern'}
+        'minimax-m3.1-flash': 'minimax', 'kimi-k3.1-pro': 'k31pro', 'deepseek-flash': 'dsflash',
+        'intern-s2': 'intern'}
 # task -> (family, v6.3 result-group version)
 TASKS = {'continuum-estimation-v2': ('continuum-estimation', 'v2'),
          'fluorescence-deconvolution-v2': ('fluorescence-deconvolution', 'v2'),
@@ -431,6 +432,17 @@ def regrade(submissions: list[str]) -> None:
         print(json.dumps({'regraded': submission, 'job': job}))
 
 
+def rejected(record: dict) -> bool:
+    """True when every shard of a suite graded no case because the grader refused the submission itself."""
+    outcomes = []
+    for shard in record['shards']:
+        result = CURVES / 'results' / shard['job'] / 'grade' / 'grading_result.json'
+        if not result.exists():
+            return False
+        outcomes.append((json.loads(result.read_text()).get('metrics') or {}).get('outcome'))
+    return bool(outcomes) and all(outcome == 'submission_error' for outcome in outcomes)
+
+
 def collect() -> None:
     """Private score per snapshot, read from the same records the formal publication uses."""
     from arena.store import Store
@@ -461,6 +473,11 @@ def collect() -> None:
             out.parent.mkdir(parents=True, exist_ok=True)
             if not out.exists() and not all((CURVES / 'jobs/done' / f'{s["job"]}.json').exists() for s in record['shards']):
                 continue                                   # shards still queued, held or running
+            if not out.exists() and rejected(record):
+                # Every shard graded nothing because the grader refused the snapshot itself (MiniMax M4's conic test-01
+                # of 12-09 had written no README.md yet): frozen then, it would have scored 0, which is what the curve
+                # shows. Without this the suite reports zero cases for ever and the task never finishes grading.
+                out.write_text(json.dumps({'status': 'invalid_submission', 'score': 0.0}) + '\n')
             if not out.exists() and task == 'conic':
                 bench('suite-report', '--suite', q['suite'], runtime=CONIC_RUNTIME)
                 report = CURVES / 'suites' / f'{q["suite"]}.report.json'
@@ -519,7 +536,7 @@ MINUTES = 240
 MARKS = (60, 120, 180, 240)
 NAMES = {'gpt-6.2-sol': 'GPT-6.2 Sol', 'gpt-6-astra': 'GPT-6 Astra', 'gpt-6.1-sol': 'GPT-6.1 Sol',
          'claude-opus-5-5': 'Claude Opus 5.5', 'hy4': 'Hunyuan 4', 'qwen4-max': 'Qwen4 Max', 'qwen3.8-max-0902': 'Qwen3.8 Max',
-         'minimax-m4': 'MiniMax M4', 'glm-5.4': 'GLM-5.4', 'glm-5.3': 'GLM-5.3',
+         'minimax-m4': 'MiniMax M4', 'kimi-k3.1-pro': 'Kimi K3.1 Pro', 'glm-5.4': 'GLM-5.4', 'glm-5.3': 'GLM-5.3',
          'minimax-m3.1-flash': 'MiniMax M3.1 Flash', 'intern-s2': 'Intern S2',
          'deepseek-flash': 'DeepSeek Flash'}
 SITE = ROOT / 'dashboard'   # committed with the pages (scripts/rounds/publish-now.sh)
