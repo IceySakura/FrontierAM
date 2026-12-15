@@ -53,10 +53,10 @@ MCMC 的输出是相关的样本，不能用独立样本的公式算均值的标
 
 | 参照 | 方法 | 子集上的 \(L\) | 记分 |
 | --- | --- | --- | --- |
-| 弱参照 | 重叠批均值（OBM，R 包 mcmcse） | 0.350317 | 0 |
-| 强参照 | 拟合 VAR(1) 模型的长期协方差 | 0.230050 | 50 |
+| 弱参照 | 重叠批均值（OBM，R 包 mcmcse 的默认批长） | 0.349347 | 0 |
+| 强参照 r2 | AIC 定阶的 VAR(\(p\)) 长期协方差，加半正定投影 | 0.224206 | 50 |
 
-本机评测核实测，与出题方在同一子集上的记录相差不到 2e-15。
+强参照 2026-12-15 由 r1（无参数的 VAR(1)，0.229039）换为 r2：按 `references/r2/SELECTION.md` 先写定的规则，在公开集 150 例上扫 40 个配置（定阶 AIC/AICc/BIC/HQ × Pope 1990 偏差修正 × 自由度修正 × 半正定投影），选中 `aic-psd`；私有锚点改善 2.11%，全部格子按新锚点重算，原始 \(L\) 不变，旧分留档为各格的 `score.r1-anchor.json`。七个已发表方法族（VARHAC、Andrews–Monahan、lugsail OBM 等）2026-11-11 已比过且全部落后 r1，故 r2 不再重试它们。详见 `references/r2/CALIBRATION.md` 与 `results/TASK_HEALTH_20261215.md`。
 
 ## 结果解读
 
@@ -71,30 +71,28 @@ MCMC 的输出是相关的样本，不能用独立样本的公式算均值的标
 
 | 模型 | 设置 | 原始指标 | 换算 | 得分 | 提交次数与用时 | 目录 |
 | --- | --- | --- | --- | --- | --- | --- |
-| GPT-6.2 Sol | 单轮 | 白化误差 \(E = 0.1654\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 63.9 | 42 分钟 | [`gpt-6.2-sol-single-1/`](solutions/v6.3/gpt-6.2-sol-single-1/) |
-| GPT-6.2 Sol | 迭代 | 白化误差 \(E = 0.1647\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 64.0 | 11 次提交，28 分钟 | [`gpt-6.2-sol-iterative-1/`](solutions/v6.3/gpt-6.2-sol-iterative-1/) |
-| GPT-6 Astra | 单轮 | 白化误差 \(E = 0.2051\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 55.2 | 52 分钟 | [`gpt-6-astra-single-1/`](solutions/v6.3/gpt-6-astra-single-1/) |
-| GPT-6 Astra | 迭代 | 白化误差 \(E = 0.1661\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 63.7 | 17 次提交，186 分钟 | [`gpt-6-astra-iterative-1/`](solutions/v6.3/gpt-6-astra-iterative-1/) |
-| GPT-6.1 Sol | 单轮 | 白化误差 \(E = 2.2638\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 0.0 | 2 分钟 | [`gpt-6.1-sol-single-1/`](solutions/v6.3/gpt-6.1-sol-single-1/) |
-| GPT-6.1 Sol | 迭代 | 白化误差 \(E = 0.1728\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 62.3 | 28 次提交，116 分钟 | [`gpt-6.1-sol-iterative-1/`](solutions/v6.3/gpt-6.1-sol-iterative-1/) |
-| Claude Opus 5.5 | 单轮 | 白化误差 \(E = 0.2172\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 52.6 | 14 分钟 | [`claude-opus-5-5-single-1/`](solutions/v6.3/claude-opus-5-5-single-1/) |
-| Claude Opus 5.5 | 迭代 | 白化误差 \(E = 0.1711\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 62.6 | 18 次提交，127 分钟 | [`claude-opus-5-5-iterative-1/`](solutions/v6.3/claude-opus-5-5-iterative-1/) |
-| Hunyuan 4 | 单轮 | 白化误差 \(E = 0.2342\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 47.9 | 53 分钟 | [`hy4-single-1/`](solutions/v6.3/hy4-single-1/) |
-| Hunyuan 4 | 迭代 | 白化误差 \(E = 0.1862\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 59.3 | 21 次提交，177 分钟 | [`hy4-iterative-1/`](solutions/v6.3/hy4-iterative-1/) |
-| Qwen4 Max | 单轮 | 白化误差 \(E = 0.2225\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 51.4 | 26 分钟 | [`qwen4-max-single-1/`](solutions/v6.3/qwen4-max-single-1/) |
-| Qwen4 Max | 迭代 | 白化误差 \(E = 0.2244\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 51.0 | 16 次提交，47 分钟 | [`qwen4-max-iterative-1/`](solutions/v6.3/qwen4-max-iterative-1/) |
-| Qwen3.8 Max | 单轮 | 白化误差 \(E = 0.5920\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 0.0 | 35 分钟 | [`qwen3.8-max-0902-single-1/`](solutions/v6.3/qwen3.8-max-0902-single-1/) |
-| Qwen3.8 Max | 迭代 | 白化误差 \(E = 0.2240\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 51.1 | 5 次提交，169 分钟 | [`qwen3.8-max-0902-iterative-1/`](solutions/v6.3/qwen3.8-max-0902-iterative-1/) |
-| MiniMax M3.1 Flash | 单轮 | 白化误差 \(E = 0.2255\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 50.8 | 47 分钟 | [`minimax-m3.1-flash-single-1/`](solutions/v6.3/minimax-m3.1-flash-single-1/) |
-| MiniMax M3.1 Flash | 迭代 | 白化误差 \(E = 0.2294\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 49.8 | 6 次提交，117 分钟 | [`minimax-m3.1-flash-iterative-1/`](solutions/v6.3/minimax-m3.1-flash-iterative-1/) |
+| GPT-6.2 Sol | 单轮 | 白化误差 \(E = 0.1654\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 63.1 | 42 分钟 | [`gpt-6.2-sol-single-1/`](solutions/v6.3/gpt-6.2-sol-single-1/) |
+| GPT-6.2 Sol | 迭代 | 白化误差 \(E = 0.1647\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 63.3 | 11 次提交，28 分钟 | [`gpt-6.2-sol-iterative-1/`](solutions/v6.3/gpt-6.2-sol-iterative-1/) |
+| GPT-6 Astra | 单轮 | 白化误差 \(E = 0.2051\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 54.3 | 52 分钟 | [`gpt-6-astra-single-1/`](solutions/v6.3/gpt-6-astra-single-1/) |
+| GPT-6 Astra | 迭代 | 白化误差 \(E = 0.1661\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 63.0 | 17 次提交，186 分钟 | [`gpt-6-astra-iterative-1/`](solutions/v6.3/gpt-6-astra-iterative-1/) |
+| GPT-6.1 Sol | 单轮 | 白化误差 \(E = 2.2638\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 0.0 | 2 分钟 | [`gpt-6.1-sol-single-1/`](solutions/v6.3/gpt-6.1-sol-single-1/) |
+| GPT-6.1 Sol | 迭代 | 白化误差 \(E = 0.1728\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 61.5 | 28 次提交，116 分钟 | [`gpt-6.1-sol-iterative-1/`](solutions/v6.3/gpt-6.1-sol-iterative-1/) |
+| Claude Opus 5.5 | 单轮 | 白化误差 \(E = 0.2172\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 51.6 | 14 分钟 | [`claude-opus-5-5-single-1/`](solutions/v6.3/claude-opus-5-5-single-1/) |
+| Claude Opus 5.5 | 迭代 | 白化误差 \(E = 0.1711\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 61.8 | 18 次提交，127 分钟 | [`claude-opus-5-5-iterative-1/`](solutions/v6.3/claude-opus-5-5-iterative-1/) |
+| Hunyuan 4 | 单轮 | 白化误差 \(E = 0.2342\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 46.0 | 53 分钟 | [`hy4-single-1/`](solutions/v6.3/hy4-single-1/) |
+| Hunyuan 4 | 迭代 | 白化误差 \(E = 0.1862\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 58.5 | 21 次提交，177 分钟 | [`hy4-iterative-1/`](solutions/v6.3/hy4-iterative-1/) |
+| Qwen4 Max | 单轮 | 白化误差 \(E = 0.2225\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 50.4 | 26 分钟 | [`qwen4-max-single-1/`](solutions/v6.3/qwen4-max-single-1/) |
+| Qwen4 Max | 迭代 | 白化误差 \(E = 0.2244\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 49.9 | 16 次提交，47 分钟 | [`qwen4-max-iterative-1/`](solutions/v6.3/qwen4-max-iterative-1/) |
+| Qwen3.8 Max | 单轮 | 白化误差 \(E = 0.5920\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 0.0 | 35 分钟 | [`qwen3.8-max-0902-single-1/`](solutions/v6.3/qwen3.8-max-0902-single-1/) |
+| Qwen3.8 Max | 迭代 | 白化误差 \(E = 0.2240\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 50.1 | 5 次提交，169 分钟 | [`qwen3.8-max-0902-iterative-1/`](solutions/v6.3/qwen3.8-max-0902-iterative-1/) |
+| MiniMax M3.1 Flash | 单轮 | 白化误差 \(E = 0.2255\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 49.5 | 47 分钟 | [`minimax-m3.1-flash-single-1/`](solutions/v6.3/minimax-m3.1-flash-single-1/) |
+| MiniMax M3.1 Flash | 迭代 | 白化误差 \(E = 0.2294\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 47.9 | 6 次提交，117 分钟 | [`minimax-m3.1-flash-iterative-1/`](solutions/v6.3/minimax-m3.1-flash-iterative-1/) |
 | GLM-5.4 | 单轮 | 无效提交（README.md and executable run.sh required） | 任一用例失败或提交检查未通过记 0 | 0.0 | 60 分钟 | [`glm-5.4-single-3/`](solutions/v6.3/glm-5.4-single-3/) |
-| GLM-5.4 | 迭代 | 白化误差 \(E = 0.2243\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 51.0 | 5 次提交，224 分钟 | [`glm-5.4-iterative-3/`](solutions/v6.3/glm-5.4-iterative-3/) |
-| GLM-5.3 | 单轮 | 白化误差 \(E = 0.3237\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 10.7 | 24 分钟 | [`glm-5.3-single-1/`](solutions/v6.3/glm-5.3-single-1/) |
-| GLM-5.3 | 迭代 | 白化误差 \(E = 0.2537\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 39.8 | 3 次提交，157 分钟 | [`glm-5.3-iterative-1/`](solutions/v6.3/glm-5.3-iterative-1/) |
-| Intern S2 | 单轮 | 无效提交（README.md and executable run.sh required） | 任一用例失败或提交检查未通过记 0 | 0.0 | 60 分钟 | [`intern-s2-single-1/`](solutions/v6.3/intern-s2-single-1/) |
-| Intern S2 | 迭代 | 无效提交（README.md and executable run.sh required） | 任一用例失败或提交检查未通过记 0 | 0.0 | 0 次提交，240 分钟 | [`intern-s2-iterative-1/`](solutions/v6.3/intern-s2-iterative-1/) |
-| MiniMax M4 | 单轮 | 白化误差 \(E = 0.2440\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 43.8 | 18 分钟 | [`minimax-m4-single-1/`](solutions/v6.3/minimax-m4-single-1/) |
-| MiniMax M4 | 迭代 | 白化误差 \(E = 0.2302\)（\(U = 0.3493\)，\(W = 0.2290\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 49.5 | 14 次提交，149 分钟 | [`minimax-m4-iterative-1/`](solutions/v6.3/minimax-m4-iterative-1/) |
+| GLM-5.4 | 迭代 | 白化误差 \(E = 0.2243\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 49.9 | 5 次提交，224 分钟 | [`glm-5.4-iterative-3/`](solutions/v6.3/glm-5.4-iterative-3/) |
+| GLM-5.3 | 单轮 | 白化误差 \(E = 0.3237\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 10.3 | 24 分钟 | [`glm-5.3-single-1/`](solutions/v6.3/glm-5.3-single-1/) |
+| GLM-5.3 | 迭代 | 白化误差 \(E = 0.2537\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 38.2 | 3 次提交，157 分钟 | [`glm-5.3-iterative-1/`](solutions/v6.3/glm-5.3-iterative-1/) |
+| MiniMax M4 | 单轮 | 白化误差 \(E = 0.2440\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 42.1 | 18 分钟 | [`minimax-m4-single-1/`](solutions/v6.3/minimax-m4-single-1/) |
+| MiniMax M4 | 迭代 | 白化误差 \(E = 0.2302\)（\(U = 0.3493\)，\(W = 0.2242\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 47.6 | 14 次提交，149 分钟 | [`minimax-m4-iterative-1/`](solutions/v6.3/minimax-m4-iterative-1/) |
 
 ### GPT-6.2 Sol（单轮，v6.3）
 
@@ -208,18 +206,6 @@ public 分数随测试提交：0.0（85 分钟） → 48.6（92 分钟） → 49
 
 源码 [`solutions/v6.3/glm-5.3-iterative-1/source/`](solutions/v6.3/glm-5.3-iterative-1/source/)（提交 `trajectory-covariance-v2-20261130T050941Z-5ee390`）。
 
-### Intern S2（单轮，v6.3）
-
-书生 S2 端点生成约每秒 16–25 个 token（opus 约 90、hy4 约 50、qwen 约 37），单轮时间多耗在等生成上；迭代 7 次均未调用测试反馈、3 次缺 README 或 run.sh。11-17 以最多 2 个并发、模型卡采样参数复核 4 个单轮（polarization、trajectory 无提交，galaxy 提交不完整，ihvp 发散），均为 0 分，不替换正式结果（results/OPEN_ITEMS.md）。
-
-源码 [`solutions/v6.3/intern-s2-single-1/source/`](solutions/v6.3/intern-s2-single-1/source/)（提交 `trajectory-covariance-v2-20261116T041308Z-f21ed6`）。
-
-### Intern S2（迭代，v6.3）
-
-书生 S2 端点生成约每秒 16–25 个 token（opus 约 90、hy4 约 50、qwen 约 37），单轮时间多耗在等生成上；迭代 7 次均未调用测试反馈、3 次缺 README 或 run.sh。11-17 以最多 2 个并发、模型卡采样参数复核 4 个单轮（polarization、trajectory 无提交，galaxy 提交不完整，ihvp 发散），均为 0 分，不替换正式结果（results/OPEN_ITEMS.md）。
-
-源码 [`solutions/v6.3/intern-s2-iterative-1/source/`](solutions/v6.3/intern-s2-iterative-1/source/)（提交 `trajectory-covariance-v2-20261116T103359Z-fc533c`）。
-
 ### MiniMax M4（单轮，v6.3）
 
 源码 [`solutions/v6.3/minimax-m4-single-1/source/`](solutions/v6.3/minimax-m4-single-1/source/)（提交 `trajectory-covariance-v2-20261210T122222Z-8b157c`）。
@@ -238,21 +224,21 @@ public 分数随测试提交：46.6（37 分钟） → 41.8（53 分钟） → 4
 
 | 模型 | 测试次数（已评 / 应评） | 首次测试（分钟） | 首个已评快照 | 60 分钟 | 120 分钟 | 180 分钟 | 240 分钟 | AUARC | 正式成绩 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| GPT-6.2 Sol | 11（2 / 2） | 1 | 63.2 | 64.0 | 64.0 | 64.0 | 64.0 | 60.1 | 64.0 |
-| GPT-6 Astra | 17（7 / 7） | 4 | 52.8 | 61.7 | 63.3 | 63.7 | 63.7 | 58.1 | 63.7 |
-| GPT-6.1 Sol | 28（5 / 5） | 2 | 53.1 | 57.6 | 62.3 | 62.3 | 62.3 | 56.1 | 62.3 |
-| Claude Opus 5.5 | 18（5 / 5） | 4 | 51.8 | 61.4 | 62.6 | 62.6 | 62.6 | 60.0 | 62.6 |
-| Hunyuan 4 | 21（4 / 4） | 40 | 51.0 | 51.0 | 52.1 | 59.3 | 59.3 | 42.8 | 59.3 |
-| Qwen4 Max | 16（3 / 3） | 5 | 39.3 | 51.0 | 51.0 | 51.0 | 51.0 | 47.3 | 51.0 |
-| Qwen3.8 Max | 5（3 / 3） | 16 | 0.0 | 0.0 | 51.0 | 51.1 | 51.1 | 25.6 | 51.1 |
-| GLM-5.4 | 5（3 / 3） | 115 | 0.0 | 0.0 | 0.0 | 49.6 | 51.0 | 13.1 | 51.0 |
-| GLM-5.3 | 3（2 / 2） | 85 | 0.0 | 0.0 | 39.8 | 39.8 | 39.8 | 20.5 | 39.8 |
-| MiniMax M3.1 Flash | 6（3 / 3） | 30 | 0.0 | 0.0 | 49.8 | 49.8 | 49.8 | 30.0 | 49.8 |
-| Intern S2 | 0（0 / 0） | — | — | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| GPT-6.2 Sol | 11（2 / 2） | 1 | 62.4 | 64.0 | 64.0 | 64.0 | 64.0 | 60.1 | 64.0 |
+| GPT-6 Astra | 17（7 / 7） | 4 | 51.7 | 60.8 | 62.5 | 63.0 | 63.7 | 57.6 | 63.7 |
+| GPT-6.1 Sol | 28（5 / 5） | 2 | 52.0 | 56.7 | 62.3 | 62.3 | 62.3 | 55.7 | 62.3 |
+| Claude Opus 5.5 | 18（5 / 5） | 4 | 50.8 | 60.6 | 61.8 | 62.6 | 62.6 | 59.6 | 62.6 |
+| Hunyuan 4 | 21（4 / 4） | 40 | 49.9 | 49.9 | 51.0 | 59.3 | 59.3 | 42.1 | 59.3 |
+| Qwen4 Max | 16（3 / 3） | 5 | 37.8 | 51.0 | 51.0 | 51.0 | 51.0 | 47.1 | 51.0 |
+| Qwen3.8 Max | 5（3 / 3） | 16 | 0.0 | 0.0 | 49.9 | 51.1 | 51.1 | 25.4 | 51.1 |
+| MiniMax M4 | 14（4 / 4） | 37 | 0.0 | 0.0 | 46.4 | 49.5 | 49.5 | 31.6 | 49.5 |
+| GLM-5.4 | 5（3 / 3） | 115 | 0.0 | 0.0 | 0.0 | 47.7 | 51.0 | 12.7 | 51.0 |
+| GLM-5.3 | 3（2 / 2） | 85 | 0.0 | 0.0 | 38.2 | 39.8 | 39.8 | 20.2 | 39.8 |
+| MiniMax M3.1 Flash | 6（3 / 3） | 30 | 0.0 | 0.0 | 49.8 | 49.8 | 49.8 | 29.8 | 49.8 |
 
 - 只评每个检查点（15、30、60、90、120、180、240、300、360 分钟）时最新的快照，曲线在检查点上是准确的。
 
-数据更新于 2026-12-14 22:19；各题平均与全部曲线见[总榜](../../README.md)。
+数据更新于 2026-12-15 16:50；各题平均与全部曲线见[总榜](../../README.md)。
 
 <details><summary>旧版本的成绩与解法</summary>
 

@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'tasks/trajectory-covariance/references/r2/source'))
+sys.path.insert(0, str(ROOT / 'tasks/trajectory-covariance/references/r2/var'))
 DATA = ROOT / 'tasks/trajectory-covariance/versions/v2/data/public'
 ORDERS = ('fixed1', 'aic', 'aicc', 'bic', 'hq')
 LIMIT = 4.0   # 0.8 x the 5 s per-case limit (results/EVAL_TIME_LIMITS.md)
