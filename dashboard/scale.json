@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15 11:38",
+ "generated": "2026-12-15 12:09",
  "marks": [
   60,
   120,
@@ -18,7 +18,6 @@
   "glm-5.4": "GLM-5.4",
   "glm-5.3": "GLM-5.3",
   "minimax-m3.1-flash": "MiniMax M3.1 Flash",
-  "intern-s2": "Intern S2",
   "deepseek-flash": "DeepSeek Flash"
  },
  "intro": "迭代设置下，模型每次提交测试都冻结了当时的代码。这里把这些快照在私有集上按正式规则重新评分（只用于本图，不改变任何成绩，也不反馈给模型）。每条线是到该时刻为止最后一次测试快照的私有分，画到尝试结束为止，结束处的实心点是正式成绩。满分 100，参照 50。单击图片可放大。AUARC 是曲线下面积除以时限（迭代 240 分钟），即按时间加权的平均分（定义同 AutoResearchExam）：同样的分数拿到得越早，面积越大；尝试提前结束后保持正式成绩，第一次测试之前按 0 计。",
@@ -158,17 +157,6 @@
     "final": 38.12728571428572,
     "auarc_rank": 9,
     "final_rank": 10
-   },
-   {
-    "model": "intern-s2",
-    "at_60": 0.0,
-    "at_120": 5.808857142857144,
-    "at_180": 5.808857142857144,
-    "at_240": 10.087285040618108,
-    "auarc": 3.9411887006135387,
-    "final": 17.089142857142857,
-    "auarc_rank": 12,
-    "final_rank": 12
    }
   ]
  },
@@ -455,23 +443,6 @@
      "at_120": 36.3830508140994,
      "at_180": 42.63672876898709,
      "at_240": 42.413
-    },
-    {
-     "model": "intern-s2",
-     "attempt": 1,
-     "tests": 0,
-     "gradable": 0,
-     "graded": 0,
-     "first_test_minute": null,
-     "end_minute": 77.6,
-     "formal": 37.072,
-     "first": null,
-     "last": null,
-     "auarc": 25.062216666666668,
-     "at_60": 0.0,
-     "at_120": 37.072,
-     "at_180": 37.072,
-     "at_240": 37.072
     }
    ]
   },
@@ -479,8 +450,8 @@
    "task": "fluorescence-deconvolution-v2",
    "version": "v2",
    "svg": "assets/scale/fluorescence-deconvolution.svg",
-   "graded": 103,
-   "gradable": 103,
+   "graded": 97,
+   "gradable": 97,
    "notes": [],
    "rows": [
     {
@@ -757,31 +728,6 @@
      "at_120": 39.28812051632571,
      "at_180": 41.67365240793759,
      "at_240": 42.197
-    },
-    {
-     "model": "intern-s2",
-     "attempt": 1,
-     "tests": 6,
-     "gradable": 6,
-     "graded": 6,
-     "first_test_minute": 195.6,
-     "end_minute": 240.0,
-     "formal": 29.949,
-     "first": {
-      "minute": 195.6,
-      "public": 0.0,
-      "private": 0.0
-     },
-     "last": {
-      "minute": 235.2,
-      "public": 29.613351450644288,
-      "private": 29.948995284326752
-     },
-     "auarc": 0.592740531668967,
-     "at_60": 0.0,
-     "at_120": 0.0,
-     "at_180": 0.0,
-     "at_240": 29.948995284326752
     }
    ]
   },
@@ -1067,23 +1013,6 @@
      "at_120": 42.876,
      "at_180": 42.876,
      "at_240": 42.876
-    },
-    {
-     "model": "intern-s2",
-     "attempt": 1,
-     "tests": 0,
-     "gradable": 0,
-     "graded": 0,
-     "first_test_minute": null,
-     "end_minute": 240.0,
-     "formal": 49.013,
-     "first": null,
-     "last": null,
-     "auarc": 0.0,
-     "at_60": 0.0,
-     "at_120": 0.0,
-     "at_180": 0.0,
-     "at_240": 0.0
     }
    ]
   },
@@ -1369,23 +1298,6 @@
      "at_120": 51.748392509852145,
      "at_180": 53.46,
      "at_240": 53.46
-    },
-    {
-     "model": "intern-s2",
-     "attempt": 1,
-     "tests": 0,
-     "gradable": 0,
-     "graded": 0,
-     "first_test_minute": null,
-     "end_minute": 240.0,
-     "formal": 0.0,
-     "first": null,
-     "last": null,
-     "auarc": 0.0,
-     "at_60": 0.0,
-     "at_120": 0.0,
-     "at_180": 0.0,
-     "at_240": 0.0
     }
    ]
   },
@@ -1393,8 +1305,8 @@
    "task": "polarization-demosaicking-v3",
    "version": "v3",
    "svg": "assets/scale/polarization-demosaicking.svg",
-   "graded": 160,
-   "gradable": 160,
+   "graded": 159,
+   "gradable": 159,
    "notes": [
     "本题此后换了参照：快照分按现行参照的锚点由原始误差重算，与正式成绩一致。"
    ],
@@ -1673,31 +1585,6 @@
      "at_120": 36.113,
      "at_180": 36.113,
      "at_240": 36.113
-    },
-    {
-     "model": "intern-s2",
-     "attempt": 1,
-     "tests": 1,
-     "gradable": 1,
-     "graded": 1,
-     "first_test_minute": 110.6,
-     "end_minute": 113.4,
-     "formal": 3.59,
-     "first": {
-      "minute": 110.6,
-      "public": 15.417080087693106,
-      "private": 3.589923429161156
-     },
-     "last": {
-      "minute": 110.6,
-      "public": 15.417080087693106,
-      "private": 3.589923429161156
-     },
-     "auarc": 1.9333637059591382,
-     "at_60": 0.0,
-     "at_120": 3.59,
-     "at_180": 3.59,
-     "at_240": 3.59
     }
    ]
   },
@@ -1973,23 +1860,6 @@
       "public": 0.0,
       "private": 0.0
      },
-     "auarc": 0.0,
-     "at_60": 0.0,
-     "at_120": 0.0,
-     "at_180": 0.0,
-     "at_240": 0.0
-    },
-    {
-     "model": "intern-s2",
-     "attempt": 1,
-     "tests": 0,
-     "gradable": 0,
-     "graded": 0,
-     "first_test_minute": null,
-     "end_minute": 240.0,
-     "formal": 0.0,
-     "first": null,
-     "last": null,
      "auarc": 0.0,
      "at_60": 0.0,
      "at_120": 0.0,
@@ -2282,23 +2152,6 @@
      "at_120": 49.832,
      "at_180": 49.832,
      "at_240": 49.832
-    },
-    {
-     "model": "intern-s2",
-     "attempt": 1,
-     "tests": 0,
-     "gradable": 0,
-     "graded": 0,
-     "first_test_minute": null,
-     "end_minute": 240.0,
-     "formal": 0.0,
-     "first": null,
-     "last": null,
-     "auarc": 0.0,
-     "at_60": 0.0,
-     "at_120": 0.0,
-     "at_180": 0.0,
-     "at_240": 0.0
     }
    ]
   },
@@ -2578,23 +2431,6 @@
      "at_120": 0.0,
      "at_180": 0.0,
      "at_240": 0.0
-    },
-    {
-     "model": "intern-s2",
-     "attempt": 1,
-     "tests": 0,
-     "gradable": 0,
-     "graded": 0,
-     "first_test_minute": null,
-     "end_minute": 185.9,
-     "formal": 0.0,
-     "first": null,
-     "last": null,
-     "auarc": 0.0,
-     "at_60": 0.0,
-     "at_120": 0.0,
-     "at_180": 0.0,
-     "at_240": 0.0
     }
    ]
   },
@@ -2602,11 +2438,11 @@
    "task": "galaxy-gravity-v4",
    "version": "v4",
    "svg": "assets/scale/galaxy-gravity.svg",
-   "graded": 26,
+   "graded": 27,
    "gradable": 30,
    "notes": [
     "只评每个检查点（15、30、60、90、120、180、240、300、360 分钟）时最新的快照，曲线在检查点上是准确的。",
-    "评分进行中：已评 26 / 30 个快照；未评的快照沿用此前最后一个已评快照的分数。"
+    "评分进行中：已评 27 / 30 个快照；未评的快照沿用此前最后一个已评快照的分数。"
    ],
    "rows": [
     {
@@ -2789,12 +2625,20 @@
      "attempt": 1,
      "tests": 10,
      "gradable": 4,
-     "graded": 0,
+     "graded": 1,
      "first_test_minute": 78.0,
      "end_minute": 196.1,
      "formal": 1.447,
-     "first": null,
-     "last": null,
+     "first": {
+      "minute": 78.0,
+      "public": 0.0,
+      "private": 0.0
+     },
+     "last": {
+      "minute": 78.0,
+      "public": 0.0,
+      "private": 0.0
+     },
      "auarc": 0.2637760416666667,
      "at_60": 0.0,
      "at_120": 0.0,
@@ -2862,23 +2706,6 @@
       "public": 0.0,
       "private": 0.0
      },
-     "auarc": 0.0,
-     "at_60": 0.0,
-     "at_120": 0.0,
-     "at_180": 0.0,
-     "at_240": 0.0
-    },
-    {
-     "model": "intern-s2",
-     "attempt": 1,
-     "tests": 0,
-     "gradable": 0,
-     "graded": 0,
-     "first_test_minute": null,
-     "end_minute": 240.0,
-     "formal": 0.0,
-     "first": null,
-     "last": null,
      "auarc": 0.0,
      "at_60": 0.0,
      "at_120": 0.0,
