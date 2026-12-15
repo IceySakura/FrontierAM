@@ -27,7 +27,6 @@ import fcntl
 import hashlib
 import html
 import json
-import math
 import os
 import shutil
 import subprocess
@@ -635,13 +634,13 @@ def curves_svg(title: str, subtitle: str, lines: dict[str, list[tuple[float, flo
                          f'<title>{name}：正式成绩 {s:.1f}（{m:.0f} 分钟结束）</title></circle>')
     for i, model in enumerate(models):
         lx, ly = left + (i % per_row) * (width - left - right) / per_row, legend_top + 16 * (i // per_row)
+        key = ' stroke-dasharray="6 3"' if model in DASHED else ''
         parts.append(f'<line x1="{lx}" y1="{ly - 4}" x2="{lx + 18}" y2="{ly - 4}" stroke="{COLORS.get(model, "#6b7280")}" '
-                     f'stroke-width="2.5"{" stroke-dasharray=\"6 3\"" if model in DASHED else ""}/>'
+                     f'stroke-width="2.5"{key}/>'
                      f'<text x="{lx + 23}" y="{ly}" font-size="11">{html.escape(NAMES.get(model, model))}</text>')
     parts.append(f'<text x="{left}" y="{height - 20}" font-size="10" fill="#888">每条线：到该时刻为止最后一次测试快照的私有分；'
                  '实心点：尝试结束时的正式成绩；同一系列的较旧版本同色而用虚线</text>'
-                 f'<text x="{left}" y="{height - 6}" font-size="10" fill="#888">灰色横虚线：参照 50 分；纵轴封顶 '
-                 f'{ymax} 分，各图共用同一刻度</text>')
+                 f'<text x="{left}" y="{height - 6}" font-size="10" fill="#888">灰色横虚线：参照 50 分（满分 {ymax}）</text>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
             f'font-family="sans-serif">{"".join(parts)}</svg>\n')
 
@@ -684,11 +683,7 @@ def build_curves() -> None:
     # AUARC and the formal score, each averaged over the same fully graded tasks, to compare the two rankings
     auarc_rows = {m: {'auarc': sum(auarc(data[(t, m)]) for t in complete) / len(complete),
                       'final': sum(data[(t, m)].get('formal') or 0.0 for t in complete) / len(complete)} for m in average}
-    # One y scale for every chart, tight enough that the curves are not squeezed into the lower half but still shared,
-    # so the panels stay comparable (user, 2026-12-15)
-    seen = [t['private'] for cell in data.values() for t in cell['tests'] if t.get('private') is not None]
-    seen += [cell['formal'] for cell in data.values() if cell.get('formal') is not None]
-    ymax = min(100, max(70, 10 * math.ceil(max(seen, default=0.0) / 10)))
+    ymax = 100   # the score scale itself, the same on every chart (user, 2026-12-15)
     svg = OUT / 'svg'
     svg.mkdir(parents=True, exist_ok=True)
     for task in tasks + duals:
