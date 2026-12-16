@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import os
+import subprocess
 import sys
 import tarfile
 import tempfile
@@ -95,6 +96,24 @@ class DriverTests(unittest.TestCase):
             self.assertEqual(json.loads((out / 'summary.json').read_text())['scope'], 'private')
             score = t.score({}, {'parts': {'candidate': part}}, None)
             self.assertEqual((score['status'], score['score']), ('unmeasured', None))
+
+    @unittest.skipUnless((seal.V1 / 'lock.json').is_file(), 'requires local author runtime')
+    def test_missing_submission_in_isolated_grader_is_private_and_scores_zero(self):
+        # Empty source fails the real build preflight before Docker or case data are accessed.
+        runtime = seal.V1 / json.loads((seal.V1 / 'lock.json').read_text())['roots']['operator'] / 'runtime'
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dataset, source, out = root / 'scored', root / 'empty', root / 'output'
+            dataset.mkdir()
+            source.mkdir()
+            (dataset / 'manifest.json').write_text(json.dumps({'cases': [{}]*192}))
+            subprocess.run([sys.executable, '-IB', VERSION / 'grader/grade_batch.py',
+                            runtime, dataset, source, out], check=True)
+            summary = json.loads((out / 'summary.json').read_text())
+            self.assertEqual((summary['scope'], summary['case_count'], summary['status']),
+                             ('private', 192, 'submission_failure'))
+            self.assertEqual(task().score({}, {'parts': {'candidate': summary}}, None)['score'], 0.)
+            self.assertEqual(json.loads((out / 'records.json').read_text()), [])
 
     @unittest.skipUnless((seal.V1 / 'lock.json').is_file(), 'requires local author runtime')
     def test_original_case_loop_with_capping_and_whole_batch_failures(self):

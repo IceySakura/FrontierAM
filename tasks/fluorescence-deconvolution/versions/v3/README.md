@@ -29,17 +29,20 @@ Keep the local weights out of Git. The grader runs the source's executable
 
 For the first draw only, use `dev_py scripts/seal/prepare_fluorescence_v3.py --generate`.
 Omit `--generate` to seal existing data; `--force` repacks without redrawing.
-For the tests and the optional samples-only timing check:
+For the tests and an optional samples-only timing check:
 
 ```sh
 dev_py -m unittest arena.tests.test_fluorescence_v3
 nice -n 19 .venv-ops/bin/python tasks/fluorescence-deconvolution/versions/v3/grader/smoke_samples.py
 ```
 
-The smoke test leases one grade slot itself, runs both references on the
-32 examples and saves `sample-smoke.json` beside the pools. It does not
-calibrate the task. Target maximum for the strong reference: 1 s, within
-the common hard case limit of 1.25 s.
+The smoke test requests one grade slot itself (up to ten minutes), runs both
+references on the 32 examples and saves `sample-smoke.json` beside the pools.
+When grade slots are busy, `dev_py tasks/fluorescence-deconvolution/versions/v3/grader/smoke_samples.py --dev`
+instead times fresh interpreter processes on the pinned host CPU, with
+the operator Python and no container. That diagnostic writes a separate
+`sample-smoke-dev.json`. Neither result calibrates the task. Target maximum
+for the strong reference: 1 s, within the common hard case limit of 1.25 s.
 
 ## Calibration after registration
 

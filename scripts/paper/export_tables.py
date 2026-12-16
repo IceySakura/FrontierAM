@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import shutil
 import sys
 from collections import Counter
@@ -24,6 +25,21 @@ TTS = ROOT / 'var/raw/tts'
 COST = TTS / 'cost'
 SETTING = {'单轮': 'single', '迭代': 'iterative'}
 LINEAR = 'E>=U:0; W<=E<U:50*(U-E)/(U-W); E<W:100-50*E/W'
+REFERENCES = {
+    'conic': 'Clarabel 0.11.1 / HiGHS, v3',
+    'conic-v4': 'Clarabel 0.11.1 / HiGHS, v4',
+    'galaxy-gravity-v4': 'r5 FMM',
+    'species-tree-v3': 'TREE-QMC 3.0.4 weighted',
+    'ihvp-sequence-v4': 'r1 L-BFGS-PCG',
+    'polarization-demosaicking-v3': 'r3 LEIC',
+    'trajectory-covariance-v2': 'r2 AIC-PSD',
+    'blackbox-cubature-v4': 'v4-r2 Gauss / kernel',
+    'blackbox-cubature-v6': 'v4-r2 Gauss / kernel',
+    'fluorescence-deconvolution-v2': 'r4 MoDL-USRNet-3D',
+    'fluorescence-deconvolution-v3': 'r4-fast MoDL-USRNet-3D',
+    'continuum-estimation-v2': 'r4 probabilistic Richardson',
+    'exponential-v3': 'r3 virtual best (9)',
+}
 USAGE = ('observed_cost_usd', 'coverage', 'price_as_of', 'responses', 'reported', 'prompt_tokens',
          'uncached_tokens', 'read_tokens', 'write_tokens', 'output_tokens', 'reasoning_tokens',
          'missing_usage', 'rate_limited', 'other_errors', 'unanswered', 'in_flight')
@@ -45,6 +61,32 @@ def write(name, rows, root=PUBLIC):
         writer.writeheader()
         writer.writerows(rows)
     return len(rows)
+
+
+def conditions(cells, *, private=False):
+    """Only frozen protocol fields. A missing route limit is not an unlimited one."""
+    for cell in cells:
+        store = cell.get('store') or ('store-dual-ten' if 'P' in cell else 'store-v63')
+        run = cell['run']
+        path = ROOT / 'var/stores' / store / 'dev-runs' / run / 'v6_conditions.json'
+        if not path.is_file():
+            if private:
+                continue
+            raise ValueError(f'missing experiment conditions: {run}')
+        data = read(path)
+        route = data.get('route') or {}
+        fields = {k: cell.get(k) for k in ('task', 'model', 'setting', 'run')}
+        fields.update(harness=data.get('harness'), dialect=route.get('dialect'), effort=route.get('effort'),
+                      context_window=route.get('context_window'), max_output=route.get('max_output'),
+                      development_limit_s=data.get('development_seconds'), memory_bytes=data.get('memory_bytes'),
+                      feedback_limit_s=data.get('test_cap_seconds'), upstream_stream=data.get('upstream_stream'),
+                      builtin_count=len(data['builtin_tools']) if isinstance(data.get('builtin_tools'), list) else None)
+        if private:
+            fields.update(store=store, protocol=data.get('protocol'))
+            for name, val in [('image', data.get('image')), ('provider', route.get('provider'))]:
+                if isinstance(val, str) and re.fullmatch(r'[\w.:-]{1,100}', val):
+                    fields[name] = val
+        yield fields
 
 
 def measurements(root, task, row, setting):
@@ -103,6 +145,7 @@ def experiments():
             run = meta['dev_run']
             result = read(store / 'dev-runs' / run / 'develop_result.json')
             yield dict(task=task, version=group['version'], protocol=group['protocol'], setting=setting,
+                       reference_version=REFERENCES[task],
                        model=row['model'], attempt=row['attempt'], run=run, submission=row['submission'],
                        **measurements(ROOT / 'tasks' / t['name'], task, row, setting), raw=row['raw'],
                        mapping=row['mapping'], score=row['score'], seconds=result['development_seconds'],
@@ -110,8 +153,13 @@ def experiments():
                        feedback_caveat=bool('误报为 50' in row.get('notes_md', '')))
 
 
-def time_ratios(experiment):
-    """Sufficient statistics for exponential. Do not export the hidden manifest or matrix IDs."""
+def suite_score(record, queue):
+    suite = queue[record['submission']]['suite']
+    return read(SCALE / 'suite-scores' / (suite + '.json'))
+
+
+def time_ratios(experiment, tests):
+    """Sufficient statistics for exponential finals and timed snapshots, without matrix IDs."""
     base = ROOT / 'tasks/exponential'
     cases = read(base / 'versions/v3/data/private/manifest.json')['cases']
     cases = [c for c in cases if c['role'] == 'scored']
@@ -122,11 +170,17 @@ def time_ratios(experiment):
         for i, value in enumerate(path):
             children.setdefault(path[:i], set()).add(value)
     sizes = Counter(paths.values())
-    for c in experiment:
+    scores, queue = read(SCALE / 'scores.json'), read(SCALE / 'queued.json')
+    for c in experiment + tests:
         if c['task'] != 'exponential-v3':
             continue
-        folder = f"{c['model']}-{c['setting']}-{c['attempt']}"
-        score = read(base / 'solutions/v6.3' / folder / 'score.json')
+        if 'test' in c:
+            if c['private_score'] is None or c['private_status'] != 'ok':
+                continue
+            score = suite_score(scores[f"{c['run']}/test-{c['test']:02d}"], queue)
+        else:
+            folder = f"{c['model']}-{c['setting']}-{c['attempt']}"
+            score = read(base / 'solutions/v6.3' / folder / 'score.json')
         if not score.get('controls_valid'):
             continue
         for i, (key, path) in enumerate(paths.items()):
@@ -134,7 +188,7 @@ def time_ratios(experiment):
             weight = 1 / sizes[path]
             for depth in range(len(path)):
                 weight /= len(children[path[:depth]])
-            yield dict(run=c['run'], case=i, weight=weight, valid=measure['valid'],
+            yield dict(run=c['run'], test=c.get('test'), case=i, weight=weight, valid=measure['valid'],
                        relative_time=measure['relative_time'] if measure['valid'] else None)
 
 
@@ -145,6 +199,7 @@ def dual():
             if r is None:
                 continue
             yield dict(task=t['key'], model=model, version=t['version'], protocol=r['protocol'],
+                       scoring=r.get('scoring'), reference_version=t['cal'].get('baseline'),
                        setting=r['setting'], run=r['dev_run'], submission=r['submission'],
                        metric=r['program'].get('raw_error'), U=cal['weak']['raw'], W=cal['strong']['raw'],
                        metric_kind=t['spec']['runner'], mapping='P: ' + LINEAR + '; T=V*B; S=G*sqrt(P*T); empty:0',
@@ -170,7 +225,8 @@ def behaviour(experiment):
 
 
 def timelines(experiment, research, costs):
-    scores = read(SCALE / 'scores.json')
+    scores, queue = read(SCALE / 'scores.json'), read(SCALE / 'queued.json')
+    anchors = {r['task']: (r['U'], r['W']) for r in experiment if r.get('W') is not None}
     for kind, cells in [('experiment', experiment), ('dual', research)]:
         for cell in cells:
             run = cell['run']
@@ -186,17 +242,33 @@ def timelines(experiment, research, costs):
                 n = test['test']
                 cost = costs.get((run, str(n)), {})
                 case = scores.get(f'{run}/test-{n:02d}', {}) if kind == 'experiment' else {}
+                status = case.get('status') or test.get('private_status')
+                weak = strong = None
+                if kind == 'experiment' and test.get('private_score') is not None:
+                    status = status or 'ok'
+                    if case.get('score') != test['private_score']:
+                        raise ValueError(f'outdated private timeline: {run}/test-{n:02d}')
+                    if cell['task'].startswith('conic') and status == 'ok':
+                        # The timed subset has its own two rates, not the final-pool rates.
+                        short = suite_score(case, queue)
+                        weak, strong = short.get('p0'), short.get('p_B')
+                    else:
+                        weak, strong = anchors[cell['task']]
                 yield dict(kind=kind, **{k: cell[k] for k in ('task', 'model', 'run', 'submission')},
                            **{k: test.get(k) for k in ('test', 'requested_at_seconds', 'finished_at_seconds',
                                                        'ready_by_end', 'public_status', 'public_score', 'feedback_score',
                                                        'private_score', 'actual_score', 'checkpoint')},
-                           private_status=case.get('status', test.get('private_status')),
-                           snapshot_metric=case.get('raw_error'), cost_usd=cost.get('observed_cost_usd'),
+                           private_status=status, snapshot_metric=case.get('raw_error'), snapshot_U=weak,
+                           snapshot_W=strong, cost_usd=cost.get('observed_cost_usd'),
                            coverage=cost.get('coverage'), output_tokens=cost.get('output_tokens'))
 
 
 def stage_statistics(costdir):
     """Retain original event tables alongside the publication subsets, never the provider or CLI logs."""
+    traces = PRIVATE.parent / 'traces/index.csv'
+    if traces.is_file():
+        with traces.open(newline='') as f:
+            write('analysis/conditions.csv', conditions(csv.DictReader(f), private=True), PRIVATE)
     for pattern in ('experiment/*/timeline.json', 'dual/*/timeline.json', '*/index.json'):
         for src in TTS.glob(pattern):
             target = PRIVATE / 'tts' / src.relative_to(TTS)
@@ -204,7 +276,7 @@ def stage_statistics(costdir):
             shutil.copyfile(src, target)
     for srcdir, dest, filenames in (
         (SCALE, 'scale-curves', ('inventory.json', 'scores.json', 'queued.json', 'registry.json', 'curves.json',
-                                 'auarc.json', 'conic-subset.json', 'scores.attempt1-20261126.json',
+                                 'auarc.json', 'conic-subset.json', 'conic-v4-subset.json', 'scores.attempt1-20261126.json',
                                  'inventory.attempt1-20261126.json')),
         (COST, 'tts/cost', ('current.json',)),
         (costdir, 'tts/cost/' + costdir.name,
@@ -228,9 +300,10 @@ def main():
     tests = list(timelines(experiment, research, costs))
     scale = read(ROOT / 'dashboard/scale.json')
     counts = dict(experiment=write('experiment.csv', experiment), dual=write('dual.csv', research),
+                  conditions=write('conditions.csv', conditions(experiment + research)),
                   behaviour=write('behaviour.csv', behaviour(experiment)),
                   snapshots=write('snapshots.csv', tests),
-                  exponential=write('exponential.csv', time_ratios(experiment)),
+                  exponential=write('exponential.csv', time_ratios(experiment, tests)),
                   tts=write('tts.csv', [dict(task=t['task'], **{k: v for k, v in r.items() if k not in ('first', 'last')})
                                         for t in scale['tasks'].values() if not t.get('dual') for r in t['rows']]),
                   averages=write('averages.csv', scale['average']['rows']))

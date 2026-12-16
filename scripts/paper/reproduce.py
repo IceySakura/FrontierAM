@@ -51,29 +51,50 @@ def compare(a, b, label, tolerance=1e-8):
         raise ValueError(f'{label}: reconstructed {a}, reported {b}')
 
 
+def measured_score(task, status, raw, weak, strong, ratios, label):
+    if status in ('invalid_submission', 'submission_failure'):
+        return 0.
+    if status in ('unmeasured', 'infrastructure_failure'):
+        raise ValueError(f'{label}: infrastructure failure with a numeric score')
+    if task.startswith('exponential'):
+        if len(ratios) != 66 or {int(t['case']) for t in ratios} != set(range(66)):
+            raise ValueError(f'{label}: incomplete exponential table')
+        compare(sum(float(t['weight']) for t in ratios), 1., label)
+        return sum(float(t['weight'])*100/(1+float(t['relative_time']))
+                   for t in ratios if t['valid'] == 'True')
+    return mapped(task, float(raw), float(weak), float(strong))
+
+
 def reproduce(folder):
-    snapshots = collections.defaultdict(list)
-    for row in rows(folder, 'snapshots'):
-        snapshots[row['run']].append(row)
     exponential = collections.defaultdict(list)
     for row in rows(folder, 'exponential'):
-        exponential[row['run']].append(row)
+        exponential[row['run'], row.get('test', '')].append(row)
+    snapshots = collections.defaultdict(list)
+    checked = 0
+    for row in rows(folder, 'snapshots'):
+        # The first two historical releases did not contain the raw snapshot anchors.
+        if row['kind'] == 'experiment' and 'snapshot_W' in row and row['private_score'] != '':
+            key = row['run'], row['test']
+            score = measured_score(row['task'], row['private_status'], row['snapshot_metric'],
+                                   row['snapshot_U'], row['snapshot_W'], exponential.get(key, []), key)
+            compare(score, row['private_score'], key)
+            compare(score, row['actual_score'], key)
+            checked += 1
+        snapshots[row['run']].append(row)
+    per_task = {(row['task'], row['model']): row for row in rows(folder, 'tts')} if (folder / 'tts.csv').is_file() else {}
     summary = collections.defaultdict(list)
     measured = rows(folder, 'experiment')
     task_count = len({c['task'] for c in measured})
     for c in measured:
         run = c['run']
-        if c['status'] in ('invalid_submission', 'submission_failure'):
-            score = 0.
-        elif c['task'].startswith('exponential'):
-            ratios = exponential[run]
-            compare(sum(float(t['weight']) for t in ratios), 1., run)
-            score = sum(float(t['weight'])*100/(1+float(t['relative_time']))
-                        for t in ratios if t['valid'] == 'True')
-        else:
-            score = mapped(c['task'], float(c['metric']), float(c['U']), float(c['W']))
+        score = measured_score(c['task'], c['status'], c['metric'], c['U'], c['W'],
+                               exponential.get((run, ''), []), run)
         compare(score, c['score'], run, .000501)   # experiment cells are published at three decimals
         extra = tts(c, snapshots[run]) if c['setting'] == 'iterative' else {}
+        if extra and per_task:
+            summary_row = per_task[c['task'], c['model']]
+            for key, value in extra.items():
+                compare(value, summary_row[key], f'{run}/{key}')
         summary[c['setting'], c['model']].append({'final': float(c['score']), **extra})
     averages = {r['model']: r for r in rows(folder, 'averages')}
     output = {}
@@ -97,6 +118,7 @@ def reproduce(folder):
             score = float(c['G']) * math.sqrt(p * theory)
         compare(score, c['score'], c['run'])
     return dict(experiment_cells=len(measured), dual_decisions=len(dual), experiment_tasks=task_count,
+                experiment_snapshots_recomputed=checked,
                 snapshots=sum(map(len, snapshots.values())), reference=50, maximum=100, means=output)
 
 

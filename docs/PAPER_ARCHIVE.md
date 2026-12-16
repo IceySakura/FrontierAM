@@ -11,25 +11,28 @@
 ## 1. 从公开表复算
 
 ```bash
-gh repo clone IceySakura/FrontierAM
+GIT_LFS_SKIP_SMUDGE=1 gh repo clone IceySakura/FrontierAM
 cd FrontierAM
 python3 -I scripts/paper/reproduce.py --summary
 python3 -I scripts/paper/reproduce.py
 ```
 
-只用 Python 3.10+ 标准库。第一个命令核对逐格换算、双考合分、实验榜均分及 60、120、180、240 分钟和 AUARC；第二个命令还会输出模型均值。没有重新运行模型或计时。可复制 `results/paper/` 和复算脚本到其他目录，使用 `python3 reproduce.py /path/to/paper`。
+只用 Python 3.10+ 标准库，不依赖 Nexus 文档中的外部 LFS 图片和录像。第一个命令核对逐格换算、双考合分、逐题和跨题的 60、120、180、240 分钟与 AUARC；第二个命令还会输出模型均值。没有重新运行模型或计时。可复制 `results/paper/` 和复算脚本到其他目录，使用 `python3 reproduce.py /path/to/paper`。若使用包含 `FrontierAM-paper.zip` 的 Release，可直接解压此小包，从解压目录执行两条 Python 命令，无须克隆仓库。
 
 公开分析数据的粒度：
 
 - [`experiment.csv`](../results/paper/experiment.csv)：一个正式作答一行，含版本、设置、尝试号、`run`、`submission`、原始指标、换算、终分、实际秒数、测试数、标价成本、token 和覆盖状态。基础设施未测不会充当模型零分；`invalid_submission` 与 `submission_failure` 是提交原因。`feedback_caveat` 标记历史反馈受影响但私测有效的作答。
+- [`conditions.csv`](../results/paper/conditions.csv)：以 `run` 关联实际冻结的客户端、协议方言、推理档、上下文与输出限制、时间、内存、测试上限及流式设置。空白仅表示当时未保存该项或不适用，不表示零或无限制。`reference_version` 见终稿表，双考的贡献档位版本见 `scoring`，不要仅按相同协议号合并。
 - [`behaviour.csv`](../results/paper/behaviour.csv)：按 `run` 对齐的命令、失败、编辑、编译、计时、测试与提交语言统计（首版标签后补）。命令类别基于规则识别、可以重叠，不能直接相加。`model_share` 是响应耗时之和除以开发用时，不是精确的空闲占比。
 - [`dual.csv`](../results/paper/dual.csv)：已经判决的双考终稿，含程序原始指标、双锚、耦合 G、核验 V、贡献 B 和判决。`P` 按该题同机原始指标换算，`T=V×B`，`S=G×√(P×T)`，空卷按规则记 0。没有判决不写成 0。评审档位须回到相应题面和独立评审材料看，不能从程序分推断。
 - [`snapshots.csv`](../results/paper/snapshots.csv)：一次测试请求一行，按 `run` 与终稿表关联。`submission` 指该次作答的**终稿**，测试快照的键是 `(run, test)`。`requested_at_seconds` 是提交时刻，`finished_at_seconds` 是反馈完成时刻。`public_score` 是当时的回执，`feedback_score` 是截至交卷可获得的反馈，不能推断模型一定读过。`private_score` 是独立评测的程序分，`actual_score` 是用于分析的实评分；双考没有快照评审时二者不能混用。空值不是 0。
-- [`exponential.csv`](../results/paper/exponential.csv)：匿名计分会话的时间比、有效性和分层权重。令 \(r_i\) 为本解用时除以同机参照组该例最快合格成员的用时，合格例 \(100/(1+r_i)\)，失败例 0，按权重求和；控制例未通过整格 0。`experiment.csv` 里的总体比值 R 不可直接代入该公式。
+- [`exponential.csv`](../results/paper/exponential.csv)：匿名计分会话的时间比、有效性和分层权重。`test` 为空时为终稿，否则对应测试序号。令 \(r_i\) 为本解用时除以同机参照组该例最快合格成员的用时，合格例 \(100/(1+r_i)\)，失败例 0，按权重求和；控制例未通过整格 0。`experiment.csv` 里的总体比值 R 不可直接代入该公式。
 - [`tts.csv`](../results/paper/tts.csv)、[`averages.csv`](../results/paper/averages.csv)：正式迭代的逐题和跨题时间点、时间加权均值与终分。每个已测快照从请求时刻起生效，未评的沿用上个已评分，第一次之前为 0；交卷后保持终分。AUARC 按 `[0,240分钟)` 每 15 秒等距采样。昂贵题只测指定检查点所需快照，详见 [`dashboard/scale.json`](../dashboard/scale.json)。各题均值与排行榜采用已公布的三位小数格子分，不做 best-of。
 - [`coverage.json`](../results/paper/coverage.json)：本次导出真实分母。成本按可核实用量和当时标价估算，不等于账单。成本缺失不改变得分，不应被当成免费；双考、单轮和迭代分别比较。
 
 分数均为 0–100，正式强参照 50。同一题不同版本、题型或锚点不要混算。优先以表中的 `task/version`、`raw`、`mapping` 和 `score` 解释格子。两段线性误差映射为 \(E\ge U\) 得 0，\(W\le E<U\) 得 \(50(U-E)/(U-W)\)，\(E<W\) 得 \(100-50E/W\)。锥规划的原始量是解出率，方向相反。积分用配对增益，星系用对数比；见各行公式。表内数据足够重算分数，不等于可以在其他机器上重现原 CPU 用时。
+
+含 `snapshot_U`、`snapshot_W` 的截面能先从 `snapshot_metric` 或匿名时间比重算每个已测实验点，再重建整条曲线。锥规划的时间点只测固定分层子集，**不能**拿终稿的全池解出率做锚。A、B 未提供全部快照原始量，使用其当时记录的已合分值。
 
 ## 2. 私有数据与具体轨迹
 
@@ -43,10 +46,11 @@ git -C ../FrontierAM_databack sparse-checkout set paper
 恢复原题时按需增加 `tasks`、`raw`、`dual-ten` 路径，使用 `git lfs pull --include=...` 取大文件。`tasks/` 按相同路径对应主仓库，`raw/` 对应原 `var/raw/`，`dual-ten/` 对应原 `var/dual-ten/`。`MANIFEST.sha256` 为实际已入库文件清单。不同批次的统计和大包分开上传，以 GitHub 远端提交和实际文件为准。
 
 - `paper/statistics/tts/`：两类按 run 的时间线、成本 CSV、价格表、覆盖与置信度分析。`paper/statistics/scale-curves/`：快照清单、登记表、评分与合并后的曲线。`paper/statistics/analysis/`：历史行为统计等中间结果，须先确认题目版本。
+- `paper/statistics/rounds/`：单列新版本 66 格、原版反馈复测 2 格、Flash 单轮 10 格，`attempts.csv` 按 `kind` 区分。`planned`、`requested`、`started` 只是截面状态，`frozen` 已交卷但尚无终评，`graded` 有成绩，`invalid_submission` 无有效提交，`unmeasured` 为未测。不要按行数当作已评分数，也不要直接并入原榜；`snapshots.csv` 只在有结束的迭代后产生。
 - `paper/traces/`：[脱敏的作答过程](../scripts/paper/TRACES.md)，含按请求、CLI 和开发控制器三种时钟记录的事件，不可按行号推断跨时钟顺序。可见输出会有脱敏省略，不能当作完整思维过程。
 - `paper/submissions/`：[可还原的终稿、迭代快照及缺失记录](../scripts/paper/SUBMISSIONS.md)。`complete` 是完整，`cache_only` 只缺缓存，`partial` 另有文件缺失；请不要执行未经审查的提交。
 - `paper/evaluations/`：[分片、逐例测量、基线和汇总](../scripts/paper/EVALUATIONS.md)。主卷快照和 `delta-*` 增量按日期读取，按键覆盖，不能当作独立重复相加。`measurement=unmeasured` 的 `recorded_score` 仅供追溯。
-- `paper/reproducibility/`：恢复工作区与历史评测的补充材料。归档不含 API 密钥、会话认证、原始网关报文和私密推理内容。禁止将旧配置里的部署地址或存储路径理解为新机器上仍可用的服务。
+- `paper/reproducibility/`：封存工作区，`decisions-and-calibrations.zip` 中有 `machine.json`、算法选型、既往题库、评分记录、评审批次与旧锚分数。`machine.json` 是归档机的 CPU 拓扑和已装镜像标识，不是可执行镜像。归档不含 API 密钥、会话认证、原始网关报文和私密推理内容。禁止将旧配置里的部署地址或存储路径理解为新机器上仍可用的服务。
 
 在主库根目录运行 `python3 -I scripts/paper/link_archive.py ../FrontierAM_databack/paper` 查询这一版榜单的档案覆盖。追加 `--run RUN` 只查指定作答，输出轨迹相对路径、提交 ID、可恢复性及缺口；不会执行提交。`RUN` 与 `SUBMISSION` 分别来自 CSV 的 `run` 和 `submission`。从私库提取单个快照示例：
 
@@ -58,9 +62,22 @@ python3 -I ../FrontierAM_databack/paper/submissions/restore.py restore --run "$R
 
 已用两库的远端文件在新目录做过一次抽查：`experiment.csv` 中 `blackbox-cubature-v4` 的 GPT-6.2 Sol 迭代，取回 723 条事件、17 个终稿文件和 3 个 `test-01` 文件，规范化 tar 均与对应冻结记录一致。此检查没有执行提交。只取某一次作答时，先取 `paper/submissions/{index.json,restore.py}`，再按该条记录 `files` 中每个文件对应的 `blobs` 编号取分卷，见[存储格式](../scripts/paper/SUBMISSIONS.md)。用 `gh api` 读压缩卷时可用 Git blob 接口并解码 Base64；不要把二进制当成文本读写。
 
+### 从原始测量生成配对分析表
+
+仅在有权使用私库的本地目录运行。使用与公开截面相配的私库提交，保留 `paper/evaluations` 的主卷及增量。仅需额外取指数的私有清单：
+
+```bash
+GIT_LFS_SKIP_SMUDGE=1 git -C ../FrontierAM_databack sparse-checkout add tasks/exponential/versions/v3/data/private
+python3 -I scripts/paper/case_table.py ../FrontierAM_databack/paper --out ../private-units
+```
+
+`measurements.csv` 一行是一份终稿或实验测试，`test` 空白为终稿；`submission` 为相应终稿 ID。`basis` 指向所用评测作业、套件或直接测量，`fill_suite` 是补片。`units.csv.gz` 的键是 `(run, test, case)`，包含原始测量转换后的 `value`、权重 `weight` 和分层键 `group`。该表含隐藏实例标识，不可发布。脚本按同一对象的最新记录覆盖旧记录，显式排除废弃作业与未测点；失败整格为 0 时不把部分测量混进有效样本。
+
+通常 `Σ weight × value` 是原始指标。指数的 `value` 是逐例换算分，`observed` 是时间比，`reference` 是获选参考秒数；星系直接列出 20 个计分组及其失败替代值；偏振只用实际计分的 116 景，排除底层 CSV 中 16 个反馈景；积分 `observed`、`reference` 是双方截断对数误差，`value` 是配对增益。轨迹须按同一模型下的母链 `parent` 聚类，不能把各长度前缀当作独立抽样。双考只复原程序分，计时题按 `exp(Σ weight × log(value))` 聚合。脚本逐项比对合分，遇到缺片或版本错配会停止。
+
 ## 3. 超大原包
 
-完整作者维护包放在私有仓库的 [Releases](https://github.com/IceySakura/FrontierAM_databack/releases)。分卷上传；存在 `manifest.json` 才表示一整包已经上传完。取得它们不需要 Git LFS。下列命令按需运行，恢复到新目录，不覆盖已有文件。
+完整作者维护包放在私有仓库的 Releases：[IHVP v5](https://github.com/IceySakura/FrontierAM_databack/releases/tag/archive-20261216-ihvp-v5) 共 78 卷、15,701,241,437 字节；[轨迹协方差](https://github.com/IceySakura/FrontierAM_databack/releases/tag/archive-20261216-trajectory) 共 98 卷、19,569,558,426 字节。每包均有 `manifest.json`，不需要 Git LFS。下列命令在主库根目录按需运行，恢复到新目录，不覆盖已有文件。
 
 ```bash
 python3 scripts/ops/package_release.py restore ihvp-v5 --out recovered/raw
@@ -76,3 +93,7 @@ python3 scripts/ops/package_release.py restore trajectory --out recovered/raw
 3. 使用同一批实例做配对比较；相关前缀按母链成组重抽样。实例抽样误差不等于模型重新作答的波动。
 4. 解释测试次数、首次出分、时间与成本时，以末次已测快照而非历史最高分画轨迹。区分模型看见的反馈与研究者事后得到的私测。
 5. 比较改题前后时，把旧程序在验证集上的回放、参照换锚重算、新题完整开发三件事分别报告。当前方案见 [数据改版](../results/EXPERIMENT_VARIANTS_20261216.md) 和 [逐题诊断](../results/TASK_HEALTH_20261215.md)。
+
+## 5. 仍在原机时追加新结果
+
+在有完整工作代码的原机执行 `python3 scripts/paper/checkpoint.py`，它自行领取单核租约，更新补测索引、脱敏轨迹、提交、评测增量、工作区及标定材料。加 `--sync` 通过已登录的 GitHub CLI 写入私库；也可通过 `--token-file` 指定已有凭证文件路径。加 `--after PID ...` 则在指定的本轮控制进程退出时依次收存；它不发起评测、不重试模型、不改公开榜单，也无常驻服务。旧评测增量保留，回算同一篇论文时固定使用同一对仓库截面。
