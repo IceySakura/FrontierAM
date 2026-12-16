@@ -79,6 +79,7 @@ def public(site):
                      'tasks/continuum-estimation/references/r4/CALIBRATION.md', 'tasks/continuum-estimation/references/r4/README.md',
                      'tasks/trajectory-covariance/references/r2/CALIBRATION.md',
                      'tasks/trajectory-covariance/references/r3/RESULTS.md', 'tasks/trajectory-covariance/references/r3/SELECTION.md',
+                     'tasks/ihvp-sequence/references/r5/README.md', 'tasks/ihvp-sequence/references/r5/SELECTION.md',
                      'tasks/fluorescence-deconvolution/references/v3-r5/README.md',
                      'tasks/fluorescence-deconvolution/references/v3-r5/SELECTION.md',
                      'tasks/polarization-demosaicking/references/r4/SCREENING.md',
