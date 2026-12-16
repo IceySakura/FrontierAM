@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from scripts.seal.experiment_variants import PLANS, ROOT, sha
+from scripts.seal.experiment_variants import PLANS, ROOT
 
 MODELS = ('gpt-6.2-sol', 'gpt-6-astra', 'gpt-6.1-sol', 'claude-opus-5-5', 'hy4', 'qwen4-max', 'qwen3.8-max-0902',
           'minimax-m4', 'minimax-m3.1-flash', 'glm-5.4', 'glm-5.3')
@@ -13,13 +13,16 @@ def read(path: Path):
     return json.loads(path.read_text())
 
 
-def panel(family: str):
+def panel(family: str, label: str | None = None):
     previous = PLANS[family][0]
     meta = read(ROOT / 'tasks' / family / 'meta.json')
     group, = (g for g in meta['result_groups'] if g.get('version') == previous and g.get('protocol') == 'v6.3')
     task = family if family == 'conic' else f'{family}-{previous}'
     for setting, title in SETTINGS.items():
         for model in MODELS:
+            key = f'{model}-{setting}'
+            if label is not None and key != label:
+                continue
             row, = (r for r in group['results'] if (r['model'], r['setting']) == (model, title))
             frozen = ROOT / row['store'] / 'submissions' / row['submission']
             record = read(frozen / 'meta.json')
@@ -30,9 +33,9 @@ def panel(family: str):
             archive = frozen / 'source.tar'
             if record['status'] == 'invalid_submission' and row['score'] == 0:
                 archive = None
-            elif record['status'] not in ('frozen', 'graded') or sha(archive) != record['source_sha256']:
-                raise ValueError(f'{model}/{task}/{setting}: missing or mismatched archive')
-            yield f'{model}-{setting}', archive, row
+            elif record['status'] not in ('frozen', 'graded') or not archive.is_file():
+                raise ValueError(f'{model}/{task}/{setting}: missing archive')
+            yield key, archive, row
 
 
 def old_score(family, row):

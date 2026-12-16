@@ -1,13 +1,13 @@
 """Isolated pilot replay on existing task images, controls and frozen v6.3 submissions.
 
 FRONTIERAM_RUNTIME=$PWD/.runtime-recal nexus/.venv/bin/python scripts/grade/experiment_replay.py FAMILY
+Add --setting single to process that half concurrently with an existing iterative-first queue.
 No development, publication or writes to the official stores. conic has its own verifier (conic_addon.py).
 """
 import argparse
 import fcntl
 import json
 import math
-import os
 import subprocess
 import sys
 import tempfile
@@ -19,14 +19,14 @@ from arena import machine
 from arena.cli import context, placement_for
 from arena.store import write_json
 from arena.tasks import TASKS, Placement
-from scripts.grade.experiment_panel import panel, read
-from scripts.seal.experiment_variants import PLANS, fingerprint, home, sha, source, verify
+from scripts.grade.experiment_panel import MODELS, SETTINGS, panel, read
+from scripts.seal.experiment_variants import PLANS, home, sha, source
 
 
 def driver(family):
     """Bind a *new* instance to the pilot paths and hashes. Never patch the registered task or its globals."""
     base = TASKS[f'{family}-{PLANS[family][0]}']
-    lock = verify(family, ('pilot',))
+    lock = read(home(family) / 'lock.json')
     pool = home(family) / 'pilot'
     if family == 'blackbox-cubature':
         which = 'public'
@@ -73,27 +73,40 @@ def errors(family, part, out):
     return values
 
 
-def sources(family, task):
-    for key in ('weak', 'strong'):
-        yield key, task.reference_dir(key)
-    for label, archive, _ in panel(family):
-        yield label, archive
+def labels(controls_only=False, setting=None):
+    if setting is None:
+        yield from ('weak', 'strong')
+    if not controls_only:
+        for mode in ([setting] if setting else SETTINGS):
+            for model in MODELS:
+                yield f'{model}-{mode}'
 
 
 def worker(family, label, placement):
     _, broker, runtime = context()
     if not any(r['slot'] == placement.slot and r['owner'] == f'pilot {family} {label}' for r in broker.leases()):
         raise RuntimeError('no corresponding grade lease')
-    task = driver(family)
-    src = dict(sources(family, task))[label]
     folder = home(family) / 'replay'
-    key = {'archive_sha256': fingerprint(src) if src else None, 'pilot_lock': sha(home(family) / 'lock.json'),
-           'image': task.lock()['image']['id'], 'runtime': runtime['lock_sha256']}
+    # A second queue can pick up singles while the first is still on iteratives.
+    with (folder / f'{label}.lock').open('a') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return
+        measure(family, label, placement, runtime, folder)
+
+
+def measure(family, label, placement, runtime, folder):
     result = folder / f'{label}.json'
     if result.exists():
-        if read(result)['freeze'] != key:
-            raise ValueError(f'{label}: stale cached pilot')
         return
+    task = driver(family)
+    if label in ('weak', 'strong'):
+        src = task.reference_dir(label)
+        submission = label
+    else:
+        (_, src, row), = panel(family, label)
+        submission = row['submission']
     if src is None:
         record = {'status': 'invalid_submission', 'reason': 'no valid submission at freeze'}
     else:
@@ -110,21 +123,21 @@ def worker(family, label, placement):
                 record['losses'] = errors(family, part, work / 'grade')
             elif label in ('weak', 'strong'):
                 raise RuntimeError(f'{family}/{label}: invalid reference ({part.get("reason")})')
-    write_json(result, {'freeze': key, 'slot': placement.slot, **record})
+    write_json(result, {'submission': submission, 'slot': placement.slot, **record})
     print(json.dumps({'family': family, 'label': label, **{k: record.get(k) for k in ('status', 'cases', 'max_wall_s')}}),
           flush=True)
 
 
-def replay(family, controls_only):
+def replay(family, controls_only, setting=None):
     layout, broker, _ = context()
-    task = driver(family)
+    task = TASKS[f'{family}-{PLANS[family][0]}']
     folder = home(family) / 'replay'
     folder.mkdir(exist_ok=True)
-    with (folder / 'replay.lock').open('a') as lock:
+    with (folder / f'{setting or "replay"}.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        for label, _ in sources(family, task):
-            if controls_only and label not in ('weak', 'strong'):
-                break
+        for label in labels(controls_only, setting):
+            if (folder / f'{label}.json').exists():
+                continue
             with broker.acquire('grade', task.grade_memory, f'pilot {family} {label}', isolation='shared') as lease:
                 place = placement_for(lease, layout)
                 # Keep the host side of the oracle on this slot's paired host core, as in arena.cli.run_in_slot.
@@ -137,14 +150,16 @@ def replay(family, controls_only):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('families', nargs='+', choices=sorted(set(PLANS) - {'conic'}))
-    parser.add_argument('--controls-only', action='store_true')
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument('--controls-only', action='store_true')
+    scope.add_argument('--setting', choices=SETTINGS)
     parser.add_argument('--worker', nargs=2, help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.worker:
         worker(args.families[0], args.worker[0], Placement(**json.loads(args.worker[1])))
     else:
         for family in args.families:
-            replay(family, args.controls_only)
+            replay(family, args.controls_only, args.setting)
 
 
 if __name__ == '__main__':

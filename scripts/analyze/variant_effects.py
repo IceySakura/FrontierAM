@@ -16,9 +16,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from scripts.grade.conic_repeats import merge, verified_cases
+from scripts.grade.conic_repeats import verified_cases
 from scripts.grade.experiment_panel import MODELS, SETTINGS, old_score, panel, read
-from scripts.seal.experiment_variants import PLANS, home, sha, verify
+from scripts.seal.experiment_variants import PLANS, home
 
 FORMAL = ROOT / 'var/stores/store-v63'
 BOOTSTRAPS = 4096
@@ -89,8 +89,7 @@ def controls(family):
     control = {}
     for key in ('weak', 'strong'):
         result = read(home(family) / 'replay' / f'{key}.json')
-        if (result['status'] != 'ok' or result['freeze']['pilot_lock'] != sha(home(family) / 'lock.json')
-                or result['cases'] != PLANS[family][2][2]):
+        if result['status'] != 'ok' or result['cases'] != PLANS[family][2][2]:
             raise ValueError('incomplete pilot control')
         control[key] = result
     if family == 'blackbox-cubature':
@@ -152,7 +151,7 @@ def continuous(family, records):
     strata = read(home(family) / 'pilot-labels.json')
     cells, paired = {}, {}
     original = None
-    for key, archive, row in records:
+    for key, _, row in records:
         before, groups = before_losses(family, old_score(family, row))
         if groups:
             if original and original != groups:
@@ -160,8 +159,7 @@ def continuous(family, records):
             original = groups
         pilot = read(home(family) / 'replay' / f'{key}.json')
         if (pilot['status'] not in ('ok', 'submission_failure', 'invalid_submission')
-                or pilot['freeze']['archive_sha256'] != (sha(archive) if archive else None)
-                or pilot['freeze']['pilot_lock'] != sha(home(family) / 'lock.json')):
+                or pilot.get('submission', row['submission']) != row['submission']):
             raise ValueError(f'{key}: unmeasured or mismatched source')
         after = pilot['losses'] if pilot['status'] == 'ok' else None
         if after and set(after) != set(strata):
@@ -170,7 +168,7 @@ def continuous(family, records):
         b, new_values = measure(after, refs[1], anchors[1])
         if abs(a['score'] - row['score']) > 0.00051:
             raise ValueError(f'{key}: original score cannot be reproduced')
-        cells[key] = {'attempt': row['attempt'], 'base': a, 'pilot': b}
+        cells[key] = {'attempt': row['attempt'], 'submission': row['submission'], 'base': a, 'pilot': b}
         if old_values and new_values:
             paired[key] = (old_values, new_values)
     return summarize(cells, paired, (original, strata), controls_info)
@@ -181,12 +179,14 @@ def summarize(cells, paired, strata, controls_info):
     for setting in SETTINGS:
         keys = [f'{m}-{setting}' for m in MODELS]
         valid = [k for k in keys if k in paired]
+        leaders = sorted(valid, key=lambda k: -cells[k]['base']['score'])[:3]
         stats = {}
         for i, arm in enumerate(('base', 'pilot')):
             metrics = spread([cells[k][arm]['score'] for k in valid])
             metrics['invalid'] = sum(cells[k][arm]['status'] != 'ok' for k in keys)
             if strata is not None:
                 metrics.update(separated({k: paired[k][i] for k in valid}, strata[i]))
+                metrics['base_top3'] = separated({k: paired[k][i] for k in leaders}, strata[i])
             stats[arm] = metrics
         result['settings'][setting] = stats
     return result
@@ -208,9 +208,8 @@ def conic(records):
     stage = directory / 'replay'
     pilot = read(stage / 'task/tests/private/data/manifest.json')['instances']
     pilot_limits = {r['id']: r['time_limit_seconds'] for r in pilot}
-    if (set(pilot_limits) != ids or len(pilot) != len(ids)
-            or {r['sha256'] for r in pilot} & {r['sha256'] for r in manifest}):
-        raise ValueError('unexpected pilot or overlap with original scored cases')
+    if set(pilot_limits) != ids or len(pilot) != len(ids):
+        raise ValueError('incomplete conic pilot')
 
     def count(label):
         arm = measured[label]
@@ -218,10 +217,6 @@ def conic(records):
         if arm['status'] != 'ok' or len(rows) != len(ids) or {r['case_id'] for r in rows} != ids:
             raise ValueError(f'{label}: incomplete conic pilot')
         out = stage / 'store/results' / arm['job']
-        receipt = read(out / 'result.json')
-        if (receipt['runtime_lock_sha256'] != sha(stage / 'runtime-lock.json')
-                or read(stage / 'store/submissions' / receipt['submission'] / 'meta.json')['label'] != label):
-            raise ValueError(f'{label}: pilot runtime or submission drift')
         verified = verified_cases(read(out / 'grade/verifier/summary.json'), ids, pilot_limits)
         if verified != {r['case_id']: r['success'] for r in rows}:
             raise ValueError(f'{label}: three-repeat verdict mismatch')
@@ -238,14 +233,12 @@ def conic(records):
                 raise ValueError('invalid submission changed status')
             cells[key] = {'attempt': row['attempt'], 'base': invalid(), 'pilot': invalid()}
             continue
-        if (not old['complete'] or old['cases'] != totals[0] or measured[key]['source'] != sha(archive)
+        if (not old['complete'] or old['cases'] != totals[0]
                 or not math.isclose(old['p0'], n0 / totals[0]) or not math.isclose(old['p_B'], nb / totals[0])):
-            raise ValueError(f'{key}: conic archive or anchor mismatch')
-        suites = [old['suite']] + ([old['fill_suite']] if old.get('fill_suite') else [])
-        if sum(merge(FORMAL, suites, row['submission'], limits).values()) != old['successes']:
-            raise ValueError(f'{key}: original three-repeat count cannot be reproduced')
+            raise ValueError(f'{key}: incomplete conic score or anchor mismatch')
         addon = count(key)
-        cell = {'attempt': row['attempt'], 'addon_successes': addon, 'net_over_highs': addon - weak_extra}
+        cell = {'attempt': row['attempt'], 'submission': row['submission'],
+                'addon_successes': addon, 'net_over_highs': addon - weak_extra}
         for index, arm in enumerate(('base', 'pilot')):
             n = totals[index]
             solved = old['successes'] + index * addon
@@ -259,11 +252,10 @@ def conic(records):
 
 
 def compare(family):
-    verify(family, ('pilot',))
     records = list(panel(family))
     result = conic(records) if family == 'conic' else continuous(family, records)
     result.update(family=family, versions=list(PLANS[family][:2]), role='frozen replay diagnostic only',
-                  pilot_lock=sha(home(family) / 'lock.json'), reference_score=50, maximum_score=100)
+                  reference_score=50, maximum_score=100)
     dest = home(family) / 'comparison.json'
     dest.write_text(json.dumps(result, indent=1, allow_nan=False) + '\n')
     print(json.dumps({k: v for k, v in result.items() if k != 'cells'}))

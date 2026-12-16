@@ -9,19 +9,14 @@ R=var/stores/store/reruns
 P=nexus/.venv/bin/python
 exec 7>"$R/cubature-v4-feedback-fix.lock"
 flock -n 7 || { echo 'Feedback repair already scheduled' >&2; exit 1; }
-if [[ ${1:-} != --check ]]; then
-    [[ $# == 0 ]] || exit 2
-    # Allow the three-worker tuning grid to drain before consuming development time.
-    echo 'Waiting for IHVP calibration to release grade capacity'
-    flock -s var/stores/store-v63/ihvp-v4/r3-tuning/rev3.lock true
-    # Don't keep polarization's dev_idle grade waiting behind two four-hour development leases.
-    flock -s "$R/deepseek-flash-board.lock" true
-fi
+# The broker admits development independently of the pilot and reference grade queues.
+[[ $# == 0 || ${1:-} == --check ]] || exit 2
 "$P" - <<'PY'
+from pathlib import Path
+
 from arena.cli import context
 from arena.public_v63 import cubature_score, baseline_path
 from arena.store import read_json
-from scripts.grade.experiment_panel import panel
 
 task = 'blackbox-cubature-v4'
 context()
@@ -30,9 +25,10 @@ weak, strong = base['weak'], base['strong']
 if (len(weak) != 128 or len(strong) != 128 or cubature_score(task, weak, weak, strong) != 0
         or cubature_score(task, strong, weak, strong) != 50):
     raise SystemExit('public anchor check failed')
-expected = {'minimax-m4-iterative': 'blackbox-cubature-v4-20261210T172346Z-c70264',
-            'glm-5.4-iterative': 'blackbox-cubature-v4-20261214T120959Z-bdcb33'}
-current = {label: row['submission'] for label, _, row in panel('blackbox-cubature') if label in expected}
+expected = {'minimax-m4': 'blackbox-cubature-v4-20261210T172346Z-c70264',
+            'glm-5.4': 'blackbox-cubature-v4-20261214T120959Z-bdcb33'}
+rows = read_json(Path('tasks/blackbox-cubature/meta.json'))['result_groups'][0]['results']
+current = {r['model']: r['submission'] for r in rows if r['model'] in expected and r['setting'] == '迭代'}
 if current != expected:
     raise SystemExit('affected submissions no longer current; review instead of scheduling')
 print('Verified v4 weak/strong feedback and both original attempts')
