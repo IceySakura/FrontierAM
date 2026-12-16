@@ -171,6 +171,8 @@ MODEL_OF = {'sol': 'gpt-6.1-sol', 'opus': 'claude-opus-5-5', 'qwen': 'qwen3.8-ma
 
 def scores(label: str | None = None) -> None:
     """score.json for every finished private final, all on the same private anchors (cg / lbfgs, first measurement)."""
+    from scripts.grade.ihvp_private import score_private
+
     e0, e50 = (stats(OUT / 'cg-private') or {}).get('loss'), (stats(OUT / 'lbfgs-private') or {}).get('loss')
     for path in sorted(OUT.glob('final-*-private')):
         if label is not None and path.name != f'final-{label}-private':
@@ -180,14 +182,17 @@ def scores(label: str | None = None) -> None:
         if s is None or tag not in MODEL_OF:
             continue
         rows = json.loads((path / 'summary.json').read_text()).get('records', [])
-        failed = s['valid'] < s['n']
-        candidate = {'status': 'submission_failure' if failed else 'ok', 'raw_error': s['loss'], 'max_wall_s': s['max_wall'],
+        measured = score_private(path / 'summary.json', OUT)
+        if measured['status'] == 'unmeasured':
+            print(json.dumps({'event': 'unmeasured', 'job': path.name, 'cases': measured['cases']}))
+            continue
+        candidate = {'status': measured['status'], 'raw_error': measured['raw_error'], 'max_wall_s': s['max_wall'],
                      'max_peak_rss_mib': s['rss'], 'valid': s['valid'], 'cases': s['n'],
                      'reason': next((r.get('reason') for r in rows if r.get('status') != 'ok'), None)}
         out = ROOT / f'tasks/ihvp-sequence/solutions/v6.3/v4/{MODEL_OF[tag]}-{setting}-{attempt[0] if attempt else 1}'
         out.mkdir(parents=True, exist_ok=True)
         (out / 'score.json').write_text(json.dumps({
-            'status': candidate['status'], 'score': 0.0 if failed else score(s['loss'], e0, e50), 'candidate': candidate,
+            'status': candidate['status'], 'score': measured['score'], 'candidate': candidate,
             'anchors': {'weak': e0, 'strong': e50}, 'source': f'scripts/analyze/ihvp-v4-runs.py final ({path.name})'}, indent=1) + '\n')
 
 

@@ -6,6 +6,8 @@
 
 **换锚后截面**：[paper-20261216-b](https://github.com/IceySakura/FrontierAM/releases/tag/paper-20261216-b) 使用连续极限 r4，新增 220 行行为统计。可下载对应的[离线看板](https://github.com/IceySakura/FrontierAM/releases/download/paper-20261216-b/FrontierAM-dashboard.zip)和[代码补充包](https://github.com/IceySakura/FrontierAM/releases/download/paper-20261216-b/FrontierAM-code-supplement.zip)。A、B 都早于新数据版整轮出分，不能用二者之差衡量模型学习。需要复原 B 当时的完整工作代码时，在**新的检出目录**选择同名标签后，再覆盖解压 B 的代码补充包。
 
+**A、B 的 IHVP 时间曲线勘误**：两张中间快照被旧合分程序错误地按已跑完的条目求了平均。GPT-6 Astra 的 test-08 只评完 16/30 条序列，GPT-6.1 Sol 的 test-01 只评完 12/30 条，两份原始评测均返回设施故障。原点应视为未测。影响约在 78.3–89.9 和 2.6–14.1 分钟，涉及两条曲线、面积及对应成本时间点，不影响四个整点读数和任一正式终分。历史快照能重算出旧数字，并不表示这两次测量有效。不要把当时标为已评的 762 个点全部当作有效测量。
+
 ## 1. 从公开表复算
 
 ```bash
@@ -41,8 +43,18 @@ git -C ../FrontierAM_databack sparse-checkout set paper
 恢复原题时按需增加 `tasks`、`raw`、`dual-ten` 路径，使用 `git lfs pull --include=...` 取大文件。`tasks/` 按相同路径对应主仓库，`raw/` 对应原 `var/raw/`，`dual-ten/` 对应原 `var/dual-ten/`。`MANIFEST.sha256` 为实际已入库文件清单。不同批次的统计和大包分开上传，以 GitHub 远端提交和实际文件为准。
 
 - `paper/statistics/tts/`：两类按 run 的时间线、成本 CSV、价格表、覆盖与置信度分析。`paper/statistics/scale-curves/`：快照清单、登记表、评分与合并后的曲线。`paper/statistics/analysis/`：历史行为统计等中间结果，须先确认题目版本。
-- `paper/traces/`：脱敏的作答过程。`paper/submissions/`：可还原的终稿、迭代快照及缺失记录。`paper/evaluations/`：分片、逐例测量、基线和汇总。按 `run`、测试编号、`submission` 和评分任务关联，不依赖机器上的绝对路径。
+- `paper/traces/`：[脱敏的作答过程](../scripts/paper/TRACES.md)，含按请求、CLI 和开发控制器三种时钟记录的事件，不可按行号推断跨时钟顺序。可见输出会有脱敏省略，不能当作完整思维过程。
+- `paper/submissions/`：[可还原的终稿、迭代快照及缺失记录](../scripts/paper/SUBMISSIONS.md)。`complete` 是完整，`cache_only` 只缺缓存，`partial` 另有文件缺失；请不要执行未经审查的提交。
+- `paper/evaluations/`：[分片、逐例测量、基线和汇总](../scripts/paper/EVALUATIONS.md)。主卷快照和 `delta-*` 增量按日期读取，按键覆盖，不能当作独立重复相加。`measurement=unmeasured` 的 `recorded_score` 仅供追溯。
 - `paper/reproducibility/`：恢复工作区与历史评测的补充材料。归档不含 API 密钥、会话认证、原始网关报文和私密推理内容。禁止将旧配置里的部署地址或存储路径理解为新机器上仍可用的服务。
+
+在主库根目录运行 `python3 -I scripts/paper/link_archive.py ../FrontierAM_databack/paper` 查询这一版榜单的档案覆盖。追加 `--run RUN` 只查指定作答，输出轨迹相对路径、提交 ID、可恢复性及缺口；不会执行提交。`RUN` 与 `SUBMISSION` 分别来自 CSV 的 `run` 和 `submission`。从私库提取单个快照示例：
+
+```bash
+python3 -I ../FrontierAM_databack/paper/submissions/restore.py restore --run "$RUN" --test test-01 --out ./recovered-test
+```
+
+第一批导出对应换锚后 220 个实验格和 29 份双考判决：249 份作答均有可见事件。实验终稿中 174 份完整、26 份只省略缓存、15 份另缺部分文件、5 份无合规冻结包；双考终稿 28 份完整、1 份只省略缓存。实验的 1,050 个测试点与双考的 154 个测试点均至少留有一个文件，其中 73 个实验快照存在缓存以外的省略。这些数字是可恢复性，不是有效得分的分母。私库还保留了不在当前榜单的历史版本和重跑。
 
 ## 3. 超大原包
 

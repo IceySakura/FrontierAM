@@ -1,8 +1,12 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 from arena.conic_v4 import feedback_scorer, score
 from scripts.grade.conic_v4 import rate_record
 from scripts.grade.experiment_panel import MODELS
+from scripts.grade.ihvp_private import score_private
 from scripts.rounds.experiment_batch import PUBLISH, TAGS, TASKS, panel
 
 
@@ -38,3 +42,24 @@ class ExperimentRoundTest(unittest.TestCase):
         self.assertEqual(private['successes'], 2)
         self.assertEqual(private['p0'], .25)
         self.assertEqual(private['p_B'], .75)
+
+    def test_ihvp_partial_pool_never_scores_as_complete(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+
+            def pool(name, loss, status='ok', n=30):
+                path = root / name / 'summary.json'
+                path.parent.mkdir(exist_ok=True)
+                rows = [dict(case=str(i), status='ok', energy_loss=loss) for i in range(n)]
+                path.write_text(json.dumps(dict(status=status, records=rows)))
+                return path
+
+            pool('cg-private', .25)
+            pool('lbfgs-private', .125)
+            self.assertEqual(score_private(pool('test', .125), root)['score'], 50.)
+            self.assertEqual(score_private(pool('test', None, 'submission_failure'), root)['score'], 0.)
+            for status, n in [('infrastructure_failure', 12), ('infrastructure_failure', 16),
+                              ('infrastructure_failure', 30), ('ok', 29)]:
+                r = score_private(pool('test', .125, status, n), root)
+                self.assertEqual(r['status'], 'unmeasured')
+                self.assertIsNone(r['score'])

@@ -531,13 +531,14 @@ def collect() -> None:
                 if result['status'] == 'ok':
                     out.write_text(json.dumps(result) + '\n')
             elif not out.exists() and task in EXP_TASKS:
-                # the formal per-case rule on panel r2 (the scorer's default only for exponential-v3; the dual tasks'
-                # program scores used it too); the snapshots skip the formal grading's quiet re-measurement of
+                # Use the active experiment panel. Historical dual runs stay on r2.
+                # The snapshots skip the formal grading's quiet re-measurement of
                 # CPU-limited cases (scripts/grade/exp-cpu-recheck.py), which needs an idle machine for hours
                 work = OUT / 'suite-scores' / q['suite']
                 subprocess.run([str(ROOT / '.venv-ops/bin/python'), str(ROOT / 'scripts/grade/exp2-suite-score.py'), '--task', task,
                                 '--store', str(CURVES), '--panel-store', str(ROOT / EXP_PANEL[0]), '--panel', EXP_PANEL[1],
-                                '--candidate', q['suite'], '--out', str(work), '--per-case', '--panel-r2'], cwd=ROOT,
+                                '--candidate', q['suite'], '--out', str(work), '--per-case',
+                                *([] if task == 'exponential-v3' else ['--panel-r2'])], cwd=ROOT,
                                capture_output=True, check=False)
                 if (work / 'score.json').exists():
                     shutil.copy2(work / 'score.json', out)
@@ -560,22 +561,13 @@ def collect() -> None:
             if summary.exists():
                 scores[snapshot] = {'submission': submission, **ihvp_score(summary)}
     save('scores.json', scores)
-    print(json.dumps({'scored': len(scores), 'registered': len(registry)}))
+    print(json.dumps({'scored': sum(s.get('score') is not None for s in scores.values()), 'registered': len(registry)}))
 
 
 def ihvp_score(summary: Path) -> dict:
     """Same rule and private anchors as scripts/analyze/ihvp-v4-runs.py scores (first cg / lbfgs measurement)."""
-    def mean_loss(path: Path):
-        rows = json.loads(path.read_text()).get('records', [])
-        ok = [r for r in rows if r['status'] == 'ok' and r.get('energy_loss') is not None]
-        return (sum(r['energy_loss'] for r in ok) / len(ok) if ok and len(ok) == len(rows) else None), len(ok), len(rows)
-    e0 = mean_loss(FORMAL / 'ihvp-v4/cg-private/summary.json')[0]
-    e50 = mean_loss(FORMAL / 'ihvp-v4/lbfgs-private/summary.json')[0]
-    loss, valid, n = mean_loss(summary)
-    if loss is None:
-        return {'score': 0.0, 'status': 'submission_failure', 'raw_error': None, 'valid': valid, 'cases': n}
-    score = 0.0 if loss >= e0 else 50 * (e0 - loss) / (e0 - e50) if loss > e50 else 50 + 50 * (e50 - loss) / e50
-    return {'score': score, 'status': 'ok', 'raw_error': loss, 'valid': valid, 'cases': n}
+    from scripts.grade.ihvp_private import score_private
+    return score_private(summary, FORMAL / 'ihvp-v4')
 
 
 MINUTES = 240

@@ -3,13 +3,14 @@ exactly like a formal candidate (store-v63, exponential-v3 suite, 7 shards, 3 re
 candidates' 3600 s shard cap), one member at a time. Suite ids go to var/stores/store/reruns/exp-panel-r2.json, which
 scripts/rounds/exp-panel-r2-rescore.py reads.
 
-Usage: PYTHONPATH=. FRONTIERAM_RUNTIME=$PWD/.runtime-recal exp-panel-r2-private.py"""
+With --r3, measure only the new rational member. Leave the r2 measurements in place.
+Usage: PYTHONPATH=. FRONTIERAM_RUNTIME=$PWD/.runtime-recal exp-panel-r2-private.py [--r3]"""
 import json
 import shutil
 import sys
 import threading
 import time
-from argparse import Namespace
+from argparse import ArgumentParser, Namespace
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -25,7 +26,7 @@ def save(record: dict) -> None:
     RECORD.write_text(json.dumps(record, indent=1) + '\n')
 
 
-def main() -> None:
+def main(version='r2') -> None:
     import arena.tasks  # noqa: F401
     from arena.cli import cmd_suite, run_workers
     from arena.runtime import load_runtime
@@ -37,7 +38,7 @@ def main() -> None:
     for member in MEMBERS:
         if record.get(member, {}).get('done'):
             continue
-        submission, directory = store.new_submission(task.name, {'origin': 'exponential panel r2 member', 'label': member})
+        submission, directory = store.new_submission(task.name, {'origin': f'exponential panel {version} member', 'label': member})
         tar_directory(SOURCES / member, directory / 'incoming.tar')
         stage = directory / 'stage'
         task.stage(runtime, directory / 'incoming.tar', stage)
@@ -61,10 +62,20 @@ def main() -> None:
                 time.sleep(90)
         for thread in threads:
             thread.join()
-        record[member].update(done=True, finished=time.strftime('%FT%T'))
+        missing = [s['job'] for s in suite['shards'] if not (STORE / 'jobs/done' / (s['job'] + '.json')).is_file()]
+        record[member].update(done=not missing, missing=missing, finished=time.strftime('%FT%T'))
         save(record)
+        if missing:
+            raise SystemExit(f'{member}: {len(missing)} shards unmeasured')
         print(json.dumps({'event': 'member_measured', 'member': member, **record[member]}), flush=True)
 
 
 if __name__ == '__main__':
-    main()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--r3', action='store_true')
+    args = parser.parse_args()
+    if args.r3:
+        RECORD = RECORD.with_name('exp-panel-r3.json')
+        SOURCES = ROOT / 'tasks/exponential/references/r3'
+        MEMBERS = ['rational']
+    main('r3' if args.r3 else 'r2')
