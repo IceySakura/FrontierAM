@@ -5,6 +5,7 @@
   replay    the frozen gpt-6.1-sol v3 iterative submission on public only (known-method regression)
   final SUBMISSION LABEL
             one frozen candidate on private, after its attempt has ended (never during development)
+  scores [LABEL]  write the private score for just this final, or all finished finals if no label is given
   report    tasks/ihvp-sequence/analysis/V4_RESULTS.md: mean loss, mean/max sequence time, max worker RSS, valid
             sequences and the score mapped on this machine's anchors of the same split (CG 0, L-BFGS-PCG 50, zero 100)
 
@@ -165,13 +166,15 @@ def report() -> None:
 
 MODEL_OF = {'sol': 'gpt-6.1-sol', 'opus': 'claude-opus-5-5', 'qwen': 'qwen3.8-max-0902', 'hy4': 'hy4', 'intern': 'intern-s2',
             'sol62': 'gpt-6.2-sol', 'astra': 'gpt-6-astra', 'qwen4': 'qwen4-max', 'minimax': 'minimax-m3.1-flash',
-            'glm': 'glm-5.4', 'glm53': 'glm-5.3', 'minimax4': 'minimax-m4'}
+            'glm': 'glm-5.4', 'glm53': 'glm-5.3', 'minimax4': 'minimax-m4', 'dsflash': 'deepseek-flash'}
 
 
-def scores() -> None:
+def scores(label: str | None = None) -> None:
     """score.json for every finished private final, all on the same private anchors (cg / lbfgs, first measurement)."""
     e0, e50 = (stats(OUT / 'cg-private') or {}).get('loss'), (stats(OUT / 'lbfgs-private') or {}).get('loss')
     for path in sorted(OUT.glob('final-*-private')):
+        if label is not None and path.name != f'final-{label}-private':
+            continue
         tag, setting, *attempt = path.name[len('final-'):-len('-private')].split('-')   # label tag-setting[-n]
         s = stats(path)
         if s is None or tag not in MODEL_OF:
@@ -191,7 +194,7 @@ def scores() -> None:
 def main() -> None:
     command = sys.argv[1]
     if command == 'scores':
-        return scores()
+        return scores(*sys.argv[2:])
     if command == 'anchors':
         refs = references()
         grade([(k, refs[k], split) for k in refs for split in ('public', 'private')])

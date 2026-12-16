@@ -4,8 +4,8 @@
 # a cell brings new ones; the dual tasks' cells for their experiment part only, user 2026-12-02) and queue their
 # grading, keep the graders running (spare memory only; polarization waits for
 # idle development slots), put a task's held intermediate checkpoints back in the queue once its first and last
-# snapshots are graded, then collect the scores, redraw the curves and publish (scripts/rounds/publish-now.sh commits
-# only what changed).
+# snapshots are graded, then collect the scores and redraw the curves. Local by default: no staging, pushes or
+# deferred GitHub syncs. Remote publication requires explicit FRONTIERAM_LOCAL_ONLY=0.
 # Usage: scale-curves-refresh.sh [INTERVAL]   (log: var/raw/scale-curves/refresh.log)
 set -uo pipefail
 cd "$(dirname "$0")/../.."
@@ -42,16 +42,16 @@ while :; do
             --workers 1 --drain >> var/raw/scale-curves/grade-polarization.log 2>&1 < /dev/null &
     fi
     FRONTIERAM_RUNTIME=$RECAL $P $SC collect >> $LOG 2>&1
-    # the exported files live under dashboard/, which publish-now.sh requires committed: redraw and commit them under
-    # its lock, so no publish meets them half-written
+    # The build and any explicit publication share a lock so no publish meets half-written assets.
     (
         flock 9
-        $P $SC curves >> $LOG 2>&1
-        $P $SC export >> $LOG 2>&1
+        $P $SC curves >> $LOG 2>&1 && $P $SC export >> $LOG 2>&1 || exit 1
+        [[ ${FRONTIERAM_LOCAL_ONLY:-1} == 0 ]] || exit 0
         git add -- dashboard/scale.json dashboard/assets/scale
         git diff --cached --quiet -- dashboard/scale.json dashboard/assets/scale \
             || git commit -q -m "test-time scale: curves refreshed" -- dashboard/scale.json dashboard/assets/scale
-    ) 9> var/stores/store/reruns/publish.lock
-    scripts/rounds/publish-now.sh "test-time scale curves" >> $LOG 2>&1
+    ) 9> var/stores/store/reruns/publish.lock && if [[ ${FRONTIERAM_LOCAL_ONLY:-1} == 0 ]]; then
+        scripts/rounds/publish-now.sh "test-time scale curves" >> $LOG 2>&1
+    fi
     sleep "$INTERVAL"
 done

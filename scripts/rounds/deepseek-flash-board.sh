@@ -1,56 +1,78 @@
 #!/usr/bin/env bash
-# DeepSeek Flash joins the experiment board (user request 2026-12-15: twelve models, Intern S2 off, DeepSeek Flash on).
-# It has never run an experiment task, so this is all twenty cells of the ten-task board, attempt 1, single cells first
-# and the tasks with the longest grading first, at most MAX at a time. ATR routes it as DS-flash-4.1-1017 through
-# AI Hub's deepseek provider with the Codex client (arena/native.py: its provider-side web tools are not covered by
-# the offline built-in list, so not dsh). One grade loop per task covers both settings; ihvp is graded by its private
-# final script (V4_REPORT=0). Log: var/stores/store/reruns/deepseek-flash-board.log
-set -uo pipefail
+# Local, single-only trial of AI Hub provider deepseek, alias deepseek-flash. The response doesn't identify a
+# date-pinned release. Do not publish this trial or schedule iterative attempts. Re-running resumes only missing
+# work; an upstream 429 that aborted development is archived, not scored as a zero or a new attempt.
+set -euo pipefail
 cd "$(dirname "$0")/../.."
-LOG=var/stores/store/reruns/deepseek-flash-board.log
-QUEUE=var/stores/store/reruns/deepseek-flash-board-queue.txt
-# Project 53's 500 RPM bucket is shared with everyone else on it, and Codex gives up on 429 after a shallow retry
-# budget: the 13:10 pass started ten sessions at once, each died in 23 s with "exceeded retry limit, last status: 429",
-# and the lane then burned all twenty cells inside a minute (those logs are kept as *.ratelimit.log, attempt 1 stands).
-# So: few at a time, and a cell that dies within DEAD_S seconds stops the lane instead of cascading.
+[[ ${SETTINGS:-single} == single ]] || { echo 'Only the single trial is enabled' >&2; exit 2; }
 MAX=${MAX:-2}
-DEAD_S=${DEAD_S:-300}
-N=1
-MODEL=deepseek-flash
+[[ $MAX =~ ^[12]$ ]] || { echo 'MAX must be 1 or 2' >&2; exit 2; }
+export FRONTIERAM_LOCAL_ONLY=1 V63_MODEL=deepseek-flash V63_ATTEMPT=1 V63_GRADE_ONCE=single
+export RERUNS=var/stores/store/reruns DEAD_S=${DEAD_S:-600}
+exec 8>"$RERUNS/deepseek-flash-board.lock"
+flock -n 8 || { echo 'Another DeepSeek trial is active' >&2; exit 1; }
+QUEUE=$RERUNS/deepseek-flash-board-queue.txt
 TASKS="galaxy-gravity-v4 conic species-tree-v3 exponential-v3 trajectory-covariance-v2 polarization-demosaicking-v3
        ihvp-sequence-v4 blackbox-cubature-v4 continuum-estimation-v2 fluorescence-deconvolution-v2"
-say() { echo "{\"time\": \"$(date +%FT%T)\", $1}" >> $LOG; }
+say() { echo "{\"time\": \"$(date +%FT%T)\", $1}" | tee -a "$RERUNS/deepseek-flash-board.log"; }
 
-{
-    for task in $TASKS; do echo "$MODEL single $task $N"; done
-    for task in $TASKS; do echo "$MODEL iterative $task $N"; done
-} > $QUEUE
-say '"event": "attempts_started", "cells": 20'
-scripts/rounds/v63-lane.sh $QUEUE "$MAX" >> $LOG 2>&1 &
-LANE=$!
-# Watchdog: a session that reaches harness_exited without having lived DEAD_S seconds is the 429 cascade, not a model
-# failure. Stop the lane so the remaining cells keep their attempt number for a later pass.
-(
-    while kill -0 $LANE 2>/dev/null; do
-        for log in var/stores/store/reruns/v63-dsflash-*-$N.log; do
-            [ -e "$log" ] || continue
-            grep -q harness_exited "$log" 2>/dev/null || continue
-            age=$(( $(date +%s) - $(stat -c %Y "$log") ))
-            started=$(grep -c develop_started "$log")
-            [ "$started" -gt 0 ] && [ "$age" -lt "$DEAD_S" ] && {
-                say "\"event\": \"lane_stopped\", \"why\": \"harness_exited early\", \"log\": \"$(basename "$log")\""
-                pkill -P $LANE; kill $LANE 2>/dev/null; exit 0; }
-        done
-        sleep 20
-    done
-) &
-sleep 30
-for task in $TASKS; do
-    [ "$task" = ihvp-sequence-v4 ] && continue
-    V63_MODEL=$MODEL V63_ATTEMPT=$N V63_TASKS=$task scripts/rounds/v63-grade.sh \
-        >> var/stores/store/reruns/deepseek-flash-board-grade.log 2>&1 &
-done
-V4_ATTEMPT=$N V4_TAGS=dsflash V4_SETTINGS="single iterative" V4_REPORT=0 scripts/rounds/ihvp-v4-finals.sh \
-    >> var/stores/store/reruns/ihvp-v4-finals.log 2>&1 &
-wait
+# A log's mtime is its last event, not the start of the run. Use the brokered attempt's actual duration.
+state() {
+    python3 - "$1" "$2" <<'PY'
+import json, sys
+from pathlib import Path
+log, task = Path(sys.argv[1]), sys.argv[2]
+rows = [json.loads(line) for line in log.read_text().splitlines() if line.startswith('{')]
+start, end = rows[0], rows[-1]
+if (start.get('model'), start.get('task'), end.get('event'), end.get('run')) != (
+        'deepseek-flash', task, 'develop_finished', start['run']):
+    sys.exit('Not a finished DeepSeek attempt; leaving it untouched')
+run = Path('var/stores/store-v63/dev-runs') / end['run']
+result = json.loads((run / 'develop_result.json').read_text())
+if result['setting'] != 'single' or result['protocol'] != 'v6.3':
+    sys.exit('Wrong protocol/setting')
+status = end['status']
+if status == 'unmeasured' and end.get('agent_stop') == 'harness_exited':
+    with (run / 'cli.log').open(errors='replace') as f:
+        if any('last status: 429' in line and line.startswith('{"type":"error"') for line in f):
+            status = 'upstream429'
+print(status, int(result['development_seconds']), end.get('submission') or '-', end['run'])
+PY
+}
+
+one() {
+    local task=$1 base="$RERUNS/v63-dsflash-single-$1-1" status seconds sub run archive
+    if [[ -e $base.log ]]; then
+        read -r status seconds sub run < <(state "$base.log" "$task") || return 255
+        if [[ $status == upstream429 ]]; then
+            archive="$base.ratelimit-${run##*-}.log"
+            [[ ! -e $archive && ! -e $archive.claim ]] || return 255
+            mv "$base.log" "$archive"
+            if [[ -d $base.log.claim ]]; then mv "$base.log.claim" "$archive.claim"; fi
+            say "\"event\":\"archived_429\",\"task\":\"$task\",\"seconds\":$seconds"
+        fi
+    fi
+    if [[ ! -e $base.log ]]; then
+        say "\"event\":\"requested\",\"task\":\"$task\""
+        printf '%s single %s 1\n' "$V63_MODEL" "$task" | scripts/rounds/v63-lane.sh /dev/stdin 1 || :
+    fi
+    read -r status seconds sub run < <(state "$base.log" "$task") || return 255
+    say "\"event\":\"$status\",\"task\":\"$task\",\"seconds\":$seconds"
+    if [[ $status != frozen && $status != invalid_submission ]]; then
+        # 255 stops xargs before dispatching more jobs. Never kill another in-flight attempt.
+        [[ $status == upstream429 && $seconds -ge $DEAD_S ]] || return 255
+        return 1
+    fi
+    if [[ $task == ihvp-sequence-v4 && $status == frozen ]]; then
+        export FRONTIERAM_RUNTIME=$PWD/.runtime-recal
+        nexus/.venv/bin/python scripts/analyze/ihvp-v4-runs.py final "$sub" dsflash-single &&
+            nexus/.venv/bin/python scripts/analyze/ihvp-v4-runs.py scores dsflash-single
+    else
+        V63_TASKS=$task scripts/rounds/v63-grade.sh
+    fi
+}
+export -f one say state
+printf '%s\n' $TASKS > "$QUEUE"
+say '"event":"single_trial","cells":10'
+xargs -r -P "$MAX" -n 1 bash -euo pipefail -c 'one "$1"' _ < "$QUEUE"
 say '"event": "chain_done"'

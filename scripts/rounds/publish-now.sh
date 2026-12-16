@@ -8,6 +8,10 @@
 # Log: var/stores/store/reruns/publish.log
 set -uo pipefail
 cd "$(dirname "$0")/../.."
+# Local trials must not stage unrelated results, push, or even queue a later mirror sync.
+if [[ ${FRONTIERAM_LOCAL_ONLY:-0} == 1 ]]; then
+    exit 0
+fi
 exec 9> var/stores/store/reruns/publish.lock
 flock 9
 {
@@ -16,6 +20,7 @@ flock 9
     dirty=$(git diff --name-only HEAD -- "${pages[@]}" | tr '\n' ' ')
     if [ -n "$dirty" ]; then
         echo "{\"time\": \"$(date +%FT%T)\", \"event\": \"publish_skipped\", \"uncommitted\": \"$dirty\"}"
+        exit 0
     else
         nexus/.venv/bin/python scripts/analyze/ihvp-v4-runs.py scores
         python3 scripts/rounds/v63-publish.py

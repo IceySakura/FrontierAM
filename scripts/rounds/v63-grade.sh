@@ -201,6 +201,15 @@ PY
 }
 
 TASKS=${V63_TASKS:-"conic exponential-v3 galaxy-gravity-v3 galaxy-gravity-v4 polarization-demosaicking-v2 species-tree-v3 trajectory-covariance-v2 ihvp-sequence ihvp-sequence-v2 ihvp-sequence-v3"}
+# A trial can hand us one finished attempt synchronously. Don't wait on other lanes or on the unrequested setting.
+if [[ ${V63_GRADE_ONCE:-} == single || ${V63_GRADE_ONCE:-} == iterative ]]; then
+    anchors
+    for task in $TASKS; do
+        grade "$V63_GRADE_ONCE" "$task" || exit 1
+    done
+    wait
+    exit 0
+fi
 INFLIGHT=var/stores/store/reruns/v63-grade-inflight-$TAG-$(echo "$TASKS" | md5sum | cut -c1-8)   # per loop: one marker per background grading
 rm -rf "$INFLIGHT" && mkdir -p "$INFLIGHT"
 while :; do

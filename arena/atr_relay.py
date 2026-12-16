@@ -25,11 +25,7 @@ import time
 RETRY_BUDGET = 900.0
 # "credit balance is too low": the model gateway's bound upstream account ran dry; ATR rotates the affinity id and
 # answers 429, and a later request lands on another account (an opus attempt exited on it, 2026-11-17).
-# AI Hub 1010 (HTTP 429, PlatformRateLimitReached): the project's per-model RPM or TPM bucket is full, which on a
-# shared project is mostly other members' traffic; the gateway's retry policy marks it retryable (is_retryable: true,
-# "降低并发"). Its message is Chinese ("触发平台限流(bucket=project_rpm,limit=500)"), so it matched none of the markers
-# below and went straight to the agent's client: every deepseek-flash session of 2026-12-15 13:10 died on its second
-# request with "exceeded retry limit, last status: 429".
+# AI Hub 1010 (HTTP 429, PlatformRateLimitReached) uses the same type for RPM/TPM regardless of message language.
 TRANSIENT = (b'rate_limit_exceeded', b'Rate limit reached', b'rate limit', b'credit balance is too low',
              b'PlatformRateLimitReached')
 # AI Hub 1011 (HTTP 500, PlatformNoAvailableAccount): no upstream account was free for the model at that moment; the
@@ -56,7 +52,21 @@ def transient(status: int, body: bytes) -> bool:
         return True
     if status in GATEWAY and (body.lstrip()[:5].lower() == b'<html' or NO_CHANNEL in body):
         return True
-    return status == 429 and any(m in body for m in TRANSIENT) and b'insufficient_quota' not in body
+    if status != 429 or b'insufficient_quota' in body:
+        return False
+    if any(m in body for m in TRANSIENT):
+        return True
+    # DeepSeek's concurrent-request ceiling can drop while a request is in flight. Only retry that specific
+    # condition, not every rate_limit_error (a permanent balance/account error must reach the client).
+    if b'rate_limit_error' not in body:
+        return False
+    try:
+        payload = json.loads(body)
+    except ValueError:
+        return False
+    error = payload.get('error') if isinstance(payload, dict) else None
+    return (isinstance(error, dict) and error.get('type') == 'rate_limit_error'
+            and 'exceeds your concurrency limit' in str(error.get('message', '')).lower())
 
 
 def suggested_wait(body: bytes) -> float:

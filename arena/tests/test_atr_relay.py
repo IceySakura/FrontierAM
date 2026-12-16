@@ -40,11 +40,28 @@ def test_transient_rate_limit_is_retried_until_success():
 
 def test_quota_and_other_errors_are_returned_unchanged():
     quota = b'{"error":{"code":"insufficient_quota","message":"rate limit"}}'
-    for answer in ((429, quota), (500, b'{"error":"boom"}')):
+    balance = b'{"error":{"type":"rate_limit_error","message":"Insufficient balance"}}'
+    for answer in ((429, quota), (429, balance), (429, b'not json: rate_limit_error'), (500, b'{"error":"boom"}')):
         server, calls = upstream([answer])
         status, _, _, body = atr_relay.forward(server.server_address[1], 'POST', '/v1/responses', [], b'{}', lambda e: None,
                                                sleep=lambda s: None)
         assert (status, body) == answer and len(calls) == 1
+        server.shutdown()
+
+
+def test_platform_and_provider_concurrency_limits_share_the_bounded_retry():
+    platform = b'{"error":{"type":"PlatformRateLimitReached","code":"1010"}}'
+    provider = (b'{"error":{"message":"Too many requests. Your current concurrency is 17, which exceeds your '
+                b'concurrency limit of 9 based on your remaining balance.","type":"rate_limit_error"}}')
+    server, calls = upstream([(429, platform), (429, provider), (200, b'ok')])
+    events, waits = [], []
+    try:
+        status, _, _, body = atr_relay.forward(server.server_address[1], 'POST', '/v1/responses', [], b'{}',
+                                               events.append, sleep=waits.append)
+        assert (status, body) == (200, b'ok')
+        assert calls == [b'{}'] * 3 and waits == [1, 2]
+        assert [e['status'] for e in events] == [429, 429]
+    finally:
         server.shutdown()
 
 
