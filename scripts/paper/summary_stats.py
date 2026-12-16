@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import statistics
 from collections import defaultdict
 from pathlib import Path
@@ -29,7 +30,7 @@ def describe(cells):
                 minutes=statistics.fmean(float(c['seconds']) for c in cells) / 60,
                 tests=sum(int(c['tests']) for c in cells), priced=len(costs),
                 fully_observed=sum(c['coverage'] == 'observed' for c in cells),
-                observed_usd=sum(costs) if costs else None,
+                observed_usd=math.fsum(costs) if costs else None,
                 feedback_caveats=sum(c['feedback_caveat'] == 'True' for c in cells))
 
 

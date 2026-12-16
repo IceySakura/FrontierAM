@@ -58,6 +58,8 @@ class CaseTableTest(unittest.TestCase):
         self.assertEqual((summary['priced'], summary['observed_usd']), (2, 1.))
         self.assertAlmostEqual(summary['mean_score'], 50 / 3)
         self.assertEqual(summary_stats.rank({'a': 1, 'b': 2, 'c': 2}, 'c'), 1)
+        cents = [dict(common, status='ok', score='0', observed_cost_usd='0.1')] * 10
+        self.assertEqual(summary_stats.describe(cents)['observed_usd'], 1.)
 
     def test_case_ratio_with_failed_case_and_control(self):
         ratios = [{'case': i, 'valid': 'True', 'relative_time': 1., 'weight': 1/66} for i in range(66)]
