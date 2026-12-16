@@ -13,17 +13,21 @@ def read(path: Path):
     return json.loads(path.read_text())
 
 
-def panel(family: str, label: str | None = None):
+def panel(family: str, label: str | None = None, *, snapshot: Path | None = None):
     previous = PLANS[family][0]
-    meta = read(ROOT / 'tasks' / family / 'meta.json')
-    group, = (g for g in meta['result_groups'] if g.get('version') == previous and g.get('protocol') == 'v6.3')
+    if snapshot is None:
+        meta = read(ROOT / 'tasks' / family / 'meta.json')
+        group, = (g for g in meta['result_groups'] if g.get('version') == previous and g.get('protocol') == 'v6.3')
+        rows = group['results']
+    else:
+        rows = read(snapshot)
     task = family if family == 'conic' else f'{family}-{previous}'
     for setting, title in SETTINGS.items():
         for model in MODELS:
             key = f'{model}-{setting}'
             if label is not None and key != label:
                 continue
-            row, = (r for r in group['results'] if (r['model'], r['setting']) == (model, title))
+            row, = (r for r in rows if (r['model'], r['setting']) == (model, title))
             frozen = ROOT / row['store'] / 'submissions' / row['submission']
             record = read(frozen / 'meta.json')
             identity = (record['id'], record['model'], record['setting'], record['task'], record['protocol'])

@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from scripts.grade.conic_repeats import verified_cases
 from scripts.grade.experiment_panel import MODELS, SETTINGS, old_score, panel, read
+from scripts.seal.experiment_challenges import STUDIES, arm_options, directory
 from scripts.seal.experiment_variants import PLANS, home
 
 FORMAL = ROOT / 'var/stores/store-v63'
@@ -82,29 +83,36 @@ def separated(matrix, strata, draw_size=None):
     return {'pairs': math.comb(len(names), 2), 'nonzero_95pct': count}
 
 
-def controls(family, retuned=False):
+def controls(family, retuned=False, *, challenge=False):
     task = f'{family}-{PLANS[family][0]}'
     folder = FORMAL / 'baselines' / task
     active = (folder / 'ACTIVE').read_text().strip()
+    root = directory(family, challenge)
+    size = STUDIES[family][1][2] if challenge else PLANS[family][2][2]
     # A data-only comparison must retain its original reference after a board rescore.
     selected = active
     calibration = home(family) / 'controls/parent-r4/scored.json'
     if family == 'continuum-estimation' and calibration.exists():
-        selected = read(calibration)['baseline' if retuned else 'previous']
+        selected = read(calibration)['baseline' if retuned or challenge else 'previous']
+    if challenge and family == 'blackbox-cubature':
+        selected = read(home(family) / 'comparison.json')['controls']['base']
     base = read(folder / selected / 'baseline.json')
     if not base['qualified'] or base['task'] != task:
         raise ValueError('missing on-host control measurements')
     parts = base['metrics']['parts']
     control = {}
     for key in ('weak', 'strong'):
-        path = home(family) / 'replay' / f'{key}.json'
+        path = root / 'replay' / f'{key}.json'
         if retuned and key == 'strong':
             variant = {'continuum-estimation': 'r4', 'fluorescence-deconvolution': 'r4-fast'}[family]
             path = home(family) / 'controls' / variant / 'pilot.json'
         result = read(path)
-        if result['status'] != 'ok' or result['cases'] != PLANS[family][2][2]:
+        if result['status'] != 'ok' or result['cases'] != size or len(result['losses']) != size:
             raise ValueError('incomplete pilot control')
         control[key] = result
+    expected = set(read(root / 'pilot-labels.json'))
+    if any(set(c['losses']) != expected for c in control.values()):
+        raise ValueError('pilot controls differ from the planned observations')
     if family == 'blackbox-cubature':
         before = {k: cube_errors(parts[k]) for k in control}
         after = {k: control[k]['losses'] for k in control}
@@ -159,9 +167,10 @@ def measure(losses, ref, anchors):
             'score': linear(e, anchors['U'], anchors['W'])}, losses
 
 
-def continuous(family, records, retuned=False, iterations_only=False):
-    anchors, refs, controls_info = controls(family, retuned)
-    strata = read(home(family) / 'pilot-labels.json')
+def continuous(family, records, retuned=False, iterations_only=False, *, challenge=False):
+    root = directory(family, challenge)
+    anchors, refs, controls_info = controls(family, retuned, challenge=challenge)
+    strata = read(root / 'pilot-labels.json')
     cells, paired = {}, {}
     original = None
     for key, _, row in records:
@@ -170,12 +179,12 @@ def continuous(family, records, retuned=False, iterations_only=False):
             if original and original != groups:
                 raise ValueError('different case assignment across original runs')
             original = groups
-        pilot = read(home(family) / 'replay' / f'{key}.json')
+        pilot = read(root / 'replay' / f'{key}.json')
         if (pilot['status'] not in ('ok', 'submission_failure', 'invalid_submission')
                 or pilot.get('submission', row['submission']) != row['submission']):
             raise ValueError(f'{key}: unmeasured or mismatched source')
         after = pilot['losses'] if pilot['status'] == 'ok' else None
-        if after and set(after) != set(strata):
+        if after is not None and set(after) != set(strata):
             raise ValueError(f'{key}: incomplete pilot')
         a, old_values = measure(before, refs[0], anchors[0])
         b, new_values = measure(after, refs[1], anchors[1])
@@ -184,8 +193,9 @@ def continuous(family, records, retuned=False, iterations_only=False):
         cells[key] = {'attempt': row['attempt'], 'submission': row['submission'], 'base': a, 'pilot': b}
         if old_values and new_values:
             paired[key] = (old_values, new_values)
+    matched = challenge or family == 'blackbox-cubature'
     return summarize(cells, paired, (original, strata), controls_info, iterations_only=iterations_only,
-                     matched_size=min(len(original), len(strata)) if family == 'blackbox-cubature' else None)
+                     matched_size=min(len(original), len(strata)) if matched else None)
 
 
 def summarize(cells, paired, strata, controls_info, *, iterations_only=False, matched_size=None):
@@ -274,22 +284,31 @@ def conic(records):
     return summarize(cells, paired, None, {'base': hits[0], 'addon': [weak_extra, strong_extra], 'counts': totals})
 
 
-def compare(family, retuned=False, iterations_only=False):
+def compare(family, retuned=False, iterations_only=False, *, challenge=False):
     if retuned and family not in ('continuum-estimation', 'fluorescence-deconvolution'):
         raise ValueError(f'no alternate anchor for {family}')
-    records = list(panel(family))
+    if challenge and (retuned or family not in STUDIES):
+        raise ValueError('no matching second-round comparison')
+    root = directory(family, challenge)
+    snapshot = directory(family, challenge or 'initial') / 'frozen-panel.json' if family in STUDIES else None
+    # The v4 feedback repair replaces two live rows, never the programs used in either pilot.
+    records = list(panel(family, snapshot=snapshot if challenge or (snapshot and snapshot.exists()) else None))
     if iterations_only:
-        if family != 'blackbox-cubature':
+        if not challenge and family != 'blackbox-cubature':
             raise ValueError('matched iterative interim report is specific to cubature')
         records = [record for record in records if record[0].endswith('-iterative')]
-    result = conic(records) if family == 'conic' else continuous(family, records, retuned, iterations_only)
-    result.update(family=family, versions=list(PLANS[family][:2]), role='frozen replay diagnostic only',
+    result = conic(records) if family == 'conic' else continuous(family, records, retuned, iterations_only,
+                                                               challenge=challenge)
+    versions = [PLANS[family][0], STUDIES[family][0] if challenge else PLANS[family][1]]
+    result.update(family=family, versions=versions, role='frozen replay diagnostic only',
                   retuned=retuned, reference_score=50, maximum_score=100)
-    dest = home(family) / ('comparison-retuned.json' if retuned else 'comparison.json')
-    if family == 'blackbox-cubature':
+    dest = root / ('comparison-retuned.json' if retuned else 'comparison.json')
+    if challenge or family == 'blackbox-cubature':
         result.update(draws=BOOTSTRAPS, rng_seed=20261216)
+    if challenge:
+        result['arm'] = challenge
     if iterations_only:
-        dest = home(family) / 'comparison-iterative.json'
+        dest = root / 'comparison-iterative.json'
         result['scope'] = 'iterative only before feedback repairs'
     dest.write_text(json.dumps(result, indent=1, allow_nan=False) + '\n')
     print(json.dumps({k: v for k, v in result.items() if k != 'cells'}))
@@ -300,6 +319,7 @@ if __name__ == '__main__':
     parser.add_argument('families', nargs='+', choices=sorted(PLANS))
     parser.add_argument('--retuned', action='store_true', help='Separate follow-up with the frozen engineering candidates')
     parser.add_argument('--iterations-only', action='store_true', help='Cubature pilot before the single runs end')
+    arm_options(parser)
     args = parser.parse_args()
     for family in args.families:
-        compare(family, args.retuned, args.iterations_only)
+        compare(family, args.retuned, args.iterations_only, challenge=args.challenge)

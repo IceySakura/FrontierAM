@@ -89,12 +89,14 @@ def sources(extra: tuple[str, ...] = (), paper_groups=PAPER_GROUPS) -> list[tupl
     if 'experiment' in extra:
         variants = RAW / 'experiment-variants'
         for family in ('continuum-estimation-v3', 'blackbox-cubature-v6', 'fluorescence-deconvolution-v3',
+                       'continuum-estimation-v4', 'blackbox-cubature-v7',
+                       'continuum-estimation-v4-coupled', 'blackbox-cubature-v7-coupled',
                        'conic-v4', 'conic-v4-final', 'fluorescence-deconvolution-v3-final'):
             root = variants / family
             if not root.is_dir():
                 continue
             files = [variants / f'.{family}.seed', root / '.seed', root / 'lock.json', root / 'seed.json',
-                     root / 'seeds.json', root / 'calibration.json', *root.glob('comparison*.json'),
+                     root / 'seeds.json', root / 'calibration.json', root / 'frozen-panel.json', *root.glob('comparison*.json'),
                      *root.glob('*-labels.json')]
             for split in ('samples', 'feedback', 'pilot', 'scored'):
                 files.extend(p for p in (root / split).rglob('*')
