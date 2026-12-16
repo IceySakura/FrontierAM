@@ -119,6 +119,28 @@ class CandidateTest(unittest.TestCase):
         self.assertEqual(separated({'m': values, 'n': values}, {'a': 1, 'b': 1})['nonzero_95pct'], 0)
         self.assertEqual(separated({'m': values, 'n': {'a': 2., 'b': 4.}}, {'a': 1, 'b': 1})['nonzero_95pct'], 1)
 
+    def test_equal_draw_diagnostic_preserves_both_settings_and_original_counts(self):
+        from scripts.analyze import variant_effects as effects
+
+        full = {str(i): i // 2 for i in range(4)}
+        short = {'a': 0, 'b': 1}
+        cells, paired = {}, {}
+        for setting in effects.SETTINGS:
+            for i, model in enumerate(effects.MODELS):
+                key = f'{model}-{setting}'
+                cells[key] = {arm: dict(score=i, status='ok') for arm in ('base', 'pilot')}
+                paired[key] = (dict.fromkeys(full, float(i)), dict.fromkeys(short, float(i)))
+        report = effects.summarize(cells, paired, (full, short), {}, matched_size=2)
+        self.assertEqual(set(report['settings']), {'single', 'iterative'})
+        for arms in report['settings'].values():
+            for row in arms.values():
+                self.assertEqual(row['nonzero_95pct'], row['pairs'])
+                self.assertEqual(row['matched_draw']['size'], 2)
+                self.assertEqual(row['matched_draw']['nonzero_95pct'], row['pairs'])
+                self.assertEqual(row['matched_draw']['base_top3']['nonzero_95pct'], 3)
+        with self.assertRaises(ValueError):
+            separated({'x': dict.fromkeys(full, 0.)}, full, draw_size=3)
+
     @unittest.skipUnless(HAS_SCIPY and HAS_INTERNAL_DATA, 'requires operator Python and internal generators')
     def test_bad_quadrature_draw_is_rejected(self):
         g = generator('continuum-estimation')

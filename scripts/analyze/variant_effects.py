@@ -184,10 +184,11 @@ def continuous(family, records, retuned=False, iterations_only=False):
         cells[key] = {'attempt': row['attempt'], 'submission': row['submission'], 'base': a, 'pilot': b}
         if old_values and new_values:
             paired[key] = (old_values, new_values)
-    return summarize(cells, paired, (original, strata), controls_info, iterations_only=iterations_only)
+    return summarize(cells, paired, (original, strata), controls_info, iterations_only=iterations_only,
+                     matched_size=min(len(original), len(strata)) if family == 'blackbox-cubature' else None)
 
 
-def summarize(cells, paired, strata, controls_info, *, iterations_only=False):
+def summarize(cells, paired, strata, controls_info, *, iterations_only=False, matched_size=None):
     result = {'controls': controls_info, 'settings': {}, 'cells': cells}
     for setting in (('iterative',) if iterations_only else SETTINGS):
         keys = [f'{m}-{setting}' for m in MODELS]
@@ -200,11 +201,15 @@ def summarize(cells, paired, strata, controls_info, *, iterations_only=False):
             if strata is not None:
                 metrics.update(separated({k: paired[k][i] for k in valid}, strata[i]))
                 metrics['base_top3'] = separated({k: paired[k][i] for k in leaders}, strata[i])
-                if iterations_only:
+                if matched_size is not None:
                     # Separate sensitivity analysis; the preregistered full-pool diagnostic above is unchanged.
-                    n = min(map(len, strata))
-                    metrics['matched_draw'] = dict(size=n, **separated({k: paired[k][i] for k in valid}, strata[i], n),
-                                                  base_top3=separated({k: paired[k][i] for k in leaders}, strata[i], n))
+                    if matched_size == len(strata[i]):
+                        metrics['matched_draw'] = {k: metrics[k] for k in ('pairs', 'nonzero_95pct', 'base_top3')}
+                        metrics['matched_draw']['size'] = matched_size
+                    else:
+                        same = separated({k: paired[k][i] for k in valid}, strata[i], matched_size)
+                        top = separated({k: paired[k][i] for k in leaders}, strata[i], matched_size)
+                        metrics['matched_draw'] = dict(size=matched_size, **same, base_top3=top)
             stats[arm] = metrics
         result['settings'][setting] = stats
     return result
@@ -281,9 +286,11 @@ def compare(family, retuned=False, iterations_only=False):
     result.update(family=family, versions=list(PLANS[family][:2]), role='frozen replay diagnostic only',
                   retuned=retuned, reference_score=50, maximum_score=100)
     dest = home(family) / ('comparison-retuned.json' if retuned else 'comparison.json')
+    if family == 'blackbox-cubature':
+        result.update(draws=BOOTSTRAPS, rng_seed=20261216)
     if iterations_only:
         dest = home(family) / 'comparison-iterative.json'
-        result.update(scope='iterative only before feedback repairs', draws=BOOTSTRAPS, rng_seed=20261216)
+        result['scope'] = 'iterative only before feedback repairs'
     dest.write_text(json.dumps(result, indent=1, allow_nan=False) + '\n')
     print(json.dumps({k: v for k, v in result.items() if k != 'cells'}))
 
