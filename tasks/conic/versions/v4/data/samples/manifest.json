@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "purpose": "public_development_inputs",
+  "protocol": "candidate-v1",
+  "data_version": "conic-v4",
+  "path_base": "directory containing this manifest",
+  "instances": [
+    {
+      "id": "dev-03815674e04a",
+      "group": "quadratic",
+      "status": "converted",
+      "path": "inputs/dev-03815674e04a.npz",
+      "sha256": "812b3947306cb1b32dd9fa1e52e0af87d5e7fde449f8e701d398317250bbff46",
+      "dims": {
+        "n": 27,
+        "m": 32,
+        "nnz_P": 19,
+        "nnz_A": 67
+      },
+      "cone_types": [
+        "nonnegative",
+        "zero"
+      ],
+      "time_limit_seconds": 1,
+      "memory_limit_bytes": 8589934592
+    },
+    {
+      "id": "dev-4a42fbac0fcf",
+      "group": "soc",
+      "status": "converted",
+      "path": "inputs/dev-4a42fbac0fcf.npz",
+      "sha256": "cbb3ad06cd6abb4ee8289788a8e01c6289bae7bf16822512b5c358a91f7cfc11",
+      "dims": {
+        "nnz_A": 2506,
+        "m": 1576,
+        "nnz_P": 0,
+        "n": 335
+      },
+      "cone_types": [
+        "nonnegative",
+        "soc",
+        "zero"
+      ],
+      "time_limit_seconds": 1,
+      "memory_limit_bytes": 8589934592
+    },
+    {
+      "id": "dev-610c3f371053",
+      "group": "exponential",
+      "status": "converted",
+      "path": "inputs/dev-610c3f371053.npz",
+      "sha256": "35c3f5db8fde57d38590e34aff7bdd7064756ba841b2ae44d93b19caac62bb00",
+      "dims": {
+        "n": 80,
+        "m": 113,
+        "nnz_P": 0,
+        "nnz_A": 236
+      },
+      "cone_types": [
+        "exponential",
+        "nonnegative",
+        "zero"
+      ],
+      "time_limit_seconds": 1,
+      "memory_limit_bytes": 8589934592
+    },
+    {
+      "id": "dev-8396c2285236",
+      "group": "linear",
+      "status": "converted",
+      "path": "inputs/dev-8396c2285236.npz",
+      "sha256": "a557d48a39577d00ae4a3ae2a39d776fcebc2a17e1b5d23e479ea6d8fdd3e2cb",
+      "dims": {
+        "n": 78,
+        "m": 128,
+        "nnz_P": 0,
+        "nnz_A": 226
+      },
+      "cone_types": [
+        "nonnegative",
+        "zero"
+      ],
+      "time_limit_seconds": 1,
+      "memory_limit_bytes": 8589934592
+    },
+    {
+      "id": "dev-afa1453420cc",
+      "group": "psd",
+      "status": "converted",
+      "path": "inputs/dev-afa1453420cc.npz",
+      "sha256": "5422b95c50333c80506a1cd75ec0c05346aea9014a1bf11b713bad9d47685641",
+      "dims": {
+        "n": 104,
+        "m": 1275,
+        "nnz_P": 0,
+        "nnz_A": 153
+      },
+      "cone_types": [
+        "psd"
+      ],
+      "time_limit_seconds": 18.0,
+      "memory_limit_bytes": 8589934592
+    },
+    {
+      "id": "dev-bf22cd7eeb64",
+      "group": "linear",
+      "path": "inputs/dev-bf22cd7eeb64.npz",
+      "sha256": "70338a507e3b17136a99489a52528d0b8c3870a0779fdef2de40cbd6016e288b",
+      "dims": {
+        "n": 64,
+        "m": 80,
+        "nnz_P": 0,
+        "nnz_A": 5120
+      },
+      "cone_types": [
+        "nonnegative",
+        "zero"
+      ],
+      "time_limit_seconds": 1.0,
+      "memory_limit_bytes": 8589934592,
+      "status": "converted"
+    },
+    {
+      "id": "dev-94a2ff3ad68d",
+      "group": "soc",
+      "path": "inputs/dev-94a2ff3ad68d.npz",
+      "sha256": "367404c594f0fea38cebfa31e2f8fc3aa3f93261ef68595934b434fe1dc57d9f",
+      "dims": {
+        "n": 24,
+        "m": 99,
+        "nnz_P": 228,
+        "nnz_A": 402
+      },
+      "cone_types": [
+        "nonnegative",
+        "soc",
+        "zero"
+      ],
+      "time_limit_seconds": 1.0,
+      "memory_limit_bytes": 8589934592,
+      "status": "converted"
+    },
+    {
+      "id": "dev-aa604daf19d3",
+      "group": "quadratic",
+      "path": "inputs/dev-aa604daf19d3.npz",
+      "sha256": "997f72473ea6cc51f91d0e805380ec763b347866ce5860d6c415bfee567cac44",
+      "dims": {
+        "n": 24,
+        "m": 66,
+        "nnz_P": 70,
+        "nnz_A": 138
+      },
+      "cone_types": [
+        "nonnegative",
+        "zero"
+      ],
+      "time_limit_seconds": 1.0,
+      "memory_limit_bytes": 8589934592,
+      "status": "converted"
+    },
+    {
+      "id": "dev-5204c459367d",
+      "group": "quadratic",
+      "path": "inputs/dev-5204c459367d.npz",
+      "sha256": "649b6348b65ce1c7b127d5453212f686953308ea17b0cb90326e1e06b03e09ea",
+      "dims": {
+        "n": 224,
+        "m": 616,
+        "nnz_P": 2412,
+        "nnz_A": 1428
+      },
+      "cone_types": [
+        "nonnegative",
+        "zero"
+      ],
+      "time_limit_seconds": 1.0,
+      "memory_limit_bytes": 8589934592,
+      "status": "converted"
+    },
+    {
+      "id": "dev-419782936b42",
+      "group": "quadratic",
+      "path": "inputs/dev-419782936b42.npz",
+      "sha256": "11f0fe61c5cb0f7b94e1fcbeb88c6100302c44749b473c0720603ebd3087dfbb",
+      "dims": {
+        "n": 120,
+        "m": 330,
+        "nnz_P": 1236,
+        "nnz_A": 690
+      },
+      "cone_types": [
+        "nonnegative",
+        "zero"
+      ],
+      "time_limit_seconds": 1.0,
+      "memory_limit_bytes": 8589934592,
+      "status": "converted"
+    },
+    {
+      "id": "dev-6db3c496e02a",
+      "group": "quadratic",
+      "path": "inputs/dev-6db3c496e02a.npz",
+      "sha256": "6121bcd142752287d66807342241d05549662bf14e9b7be00380975c638f7bc7",
+      "dims": {
+        "n": 64,
+        "m": 176,
+        "nnz_P": 4096,
+        "nnz_A": 368
+      },
+      "cone_types": [
+        "nonnegative",
+        "zero"
+      ],
+      "time_limit_seconds": 1.0,
+      "memory_limit_bytes": 8589934592,
+      "status": "converted"
+    }
+  ],
+  "time_budget_note": "每个开发实例公开自己的开发时限。该清单用于暴露正式评测的时间压力，正式评测仍使用私有固定清单。",
+  "time_budget_policy": "development_proxy_v1"
+}

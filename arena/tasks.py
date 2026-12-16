@@ -379,11 +379,25 @@ class Conic(Task):
         return result
 
 
+class ConicV4(Conic):
+    """The v4 manifests have their own calibrated limits and feedback runtime."""
+
+    name = 'conic-v4'
+    instruction = ('Read /workspace/PILOT.md and /workspace/INSTRUCTION.md in full, then inspect '
+                   '/workspace/resources.yaml and samples/. Implement the conic solver.')
+
+    def suite(self, runtime):
+        if Path(runtime['profile_path']).resolve().parent.name not in ('.runtime-conic-v4', '.runtime-conic-v4-public'):
+            raise ValueError('Select the conic-v4 runtime for this version')
+        return super().suite(runtime)
+
+
 TASKS: dict[str, Task] = {task.name: task for task in (Exponential(), Conic())}
 
 from .operator_tasks import operator_tasks  # noqa: E402  (operator tasks subclass Task)
 
 TASKS.update(operator_tasks())
+TASKS[ConicV4.name] = ConicV4()
 
 from .exponential_v2 import ExponentialDualV2, ExponentialV2, ExponentialV3, ExponentialV31  # noqa: E402
 
@@ -408,6 +422,10 @@ from .operator_drivers.fluorescence_v2 import FluorescenceDeconvolutionV2  # noq
 if 'fluorescence-deconvolution-v2' in TASKS:
     TASKS['fluorescence-deconvolution-v2'] = FluorescenceDeconvolutionV2(TASKS['fluorescence-deconvolution-v2'].spec)
 
+if 'fluorescence-deconvolution-v3' in TASKS:
+    from .operator_drivers.fluorescence_v3 import FluorescenceDeconvolutionV3
+    TASKS['fluorescence-deconvolution-v3'] = FluorescenceDeconvolutionV3(TASKS['fluorescence-deconvolution-v3'].spec)
+
 from .operator_drivers.blackbox_cubature_v4 import BlackboxCubatureV4  # noqa: E402
 
 if 'blackbox-cubature-v4' in TASKS:
@@ -417,6 +435,10 @@ from .operator_drivers.blackbox_cubature_v5 import BlackboxCubatureV5  # noqa: E
 
 if 'blackbox-cubature-v5' in TASKS:
     TASKS['blackbox-cubature-v5'] = BlackboxCubatureV5(TASKS['blackbox-cubature-v5'].spec)
+
+if 'blackbox-cubature-v6' in TASKS:
+    from .operator_drivers.blackbox_cubature_v6 import BlackboxCubatureV6
+    TASKS['blackbox-cubature-v6'] = BlackboxCubatureV6(TASKS['blackbox-cubature-v6'].spec)
 
 
 def placement_record(placement: Placement) -> dict[str, Any]:

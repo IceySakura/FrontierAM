@@ -1,0 +1,41 @@
+{
+  "name": "fluorescence-deconvolution-v3",
+  "title": "固定 CPU 预算下的三维荧光反卷积（v3：多尺度交叉结构与轴向成像退化）",
+  "status": "candidate",
+  "status_reason": "Independent final draw under data/private/generation/PLAN.md: 32 equal strata of PSF family, photon band and spatial detail. The pilot source is retained; none of its data are reused. The 32 examples, 96 feedback cases and 192 scored cases are independent. The references, noise model, per-case container and deadline are fixed before calibration.",
+  "derived_from": "fluorescence-deconvolution-v2",
+  "case_limit_s": 1.25,
+  "images": {
+    "task": {
+      "tag": "frontieram-fluorescence-deconvolution:amd64-1.1.0-r1",
+      "dockerfile": "../v1/Dockerfile.amd64",
+      "replaces": [
+        "sha256:a6b284cc36eae921c992756ccba69dd42e804fb3ca1c95e16db22f8a62bad784"
+      ]
+    }
+  },
+  "references": {
+    "weak": "repo:tasks/fluorescence-deconvolution/references/v3-rl20",
+    "strong": "repo:var/raw/fluorescence-v3-fast/source"
+  },
+  "data": {
+    "samples": "var/raw/experiment-variants/fluorescence-deconvolution-v3-final/samples",
+    "public": "var/raw/experiment-variants/fluorescence-deconvolution-v3-final/feedback",
+    "private": "var/raw/experiment-variants/fluorescence-deconvolution-v3-final/scored"
+  },
+  "scoring": {
+    "raw": "E = mean_i min(1, mean((estimate_i - clean_i)^2) / max(mean(clean_i^2), 1e-12))",
+    "mapping": "On this host and split, U = RL20 error, W = frozen MoDL-USRNet-3D r4 direct error. For U > W > 0: E >= U: 0; W <= E < U: 50 (U - E) / (U - W); E < W: 100 - 50 E / W.",
+    "validity": "Any submission-caused build or case failure, including a timeout, scores zero for the entire submission. Infrastructure failures are unmeasured."
+  },
+  "submission_note": "Put solution.py, README.md and any offline assets in /workspace/submission, plus an optional executable no-argument build.sh. The evaluator builds once offline and runs `python3 -I -B solution.py INPUT OUTPUT` per case in a fresh process in a clean copy of this environment without the agent tools.",
+  "instruction": "Read /workspace/problem.md and inspect /workspace/public-dev. Implement the deconvolution program described there.",
+  "feedback": {
+    "task": "fluorescence-deconvolution-v3",
+    "category": null,
+    "accuracy": "nMSE capped at 1",
+    "lower_is_better": true,
+    "timed": false,
+    "note": "One failed or late case invalidates the entire submission (1.25 s per case including startup). Feedback uses the same mapping with both references measured on the 96 held-out feedback cases."
+  }
+}

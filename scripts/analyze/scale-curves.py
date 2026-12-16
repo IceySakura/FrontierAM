@@ -53,20 +53,28 @@ TASKS = {'continuum-estimation-v2': ('continuum-estimation', 'v2'),
          'polarization-demosaicking-v3': ('polarization-demosaicking', 'v3'), 'conic': ('conic', 'v3'),
          'trajectory-covariance-v2': ('trajectory-covariance', 'v2'), 'species-tree-v3': ('species-tree', 'v3'),
          'exponential-v3': ('exponential', 'v3'), 'galaxy-gravity-v4': ('galaxy-gravity', 'v4')}
-SUITE_TASKS = {'conic', 'trajectory-covariance-v2', 'species-tree-v3', 'exponential-v3',
+NEW_TASKS = {'conic-v4', 'blackbox-cubature-v6', 'fluorescence-deconvolution-v3'}
+for _task in NEW_TASKS:
+    _family, _version = _task.rsplit('-', 1)
+    _groups = json.loads((ROOT / 'tasks' / _family / 'meta.json').read_text())['result_groups']
+    if _groups[0]['version'] == _version:
+        TASKS = {(_task if family == _family else key): (family, _version if family == _family else version)
+                 for key, (family, version) in TASKS.items()}
+SUITE_TASKS = {'conic', 'conic-v4', 'trajectory-covariance-v2', 'species-tree-v3', 'exponential-v3',
                'galaxy-gravity-v4', 'exponential-v3.1', 'exponential-dual-v2'}
 # scored against a reference suite, which their scorers read from the candidate's store (scripts/rounds/v63-grade.sh)
 REFERENCE_TASKS = {'trajectory-covariance-v2', 'species-tree-v3', 'galaxy-gravity-v4'}
 EXP_PANEL = ('var/stores/store', 'suite-exponential-v2-20261109T032227Z-c09381')   # as scripts/rounds/v63-grade.sh
 # Linear-anchor tasks: every snapshot is scored from its raw error on the formal store's active anchors, so a reference
 # that changes after the snapshot was graded is followed, as the formal rescoring did (scripts/rounds/*-rescore.py).
-LINEAR_TASKS = {'continuum-estimation-v2', 'fluorescence-deconvolution-v2', 'polarization-demosaicking-v3'}
-RESCORED_TASKS = {'polarization-demosaicking-v3'}   # reference changed after its snapshots were graded (r3)
+LINEAR_TASKS = {'continuum-estimation-v2', 'fluorescence-deconvolution-v2', 'fluorescence-deconvolution-v3',
+                'polarization-demosaicking-v3'}
+RESCORED_TASKS = {'polarization-demosaicking-v3', 'continuum-estimation-v2', 'trajectory-covariance-v2'}
 # Costly tasks (results/OPEN_ITEMS.md, 11-27 plan): only the latest snapshot at each checkpoint is graded, so their curves
 # are exact at the checkpoints; conic on a fixed stratified third of its instances, scored against the reference's and
 # the weak anchor's rates on the same instances.
 CHECKPOINTS = (15, 30, 60, 90, 120, 180, 240, 300, 360)
-CHECKPOINT_TASKS = {'conic', 'trajectory-covariance-v2', 'species-tree-v3', 'exponential-v3', 'galaxy-gravity-v4',
+CHECKPOINT_TASKS = {'conic', 'conic-v4', 'trajectory-covariance-v2', 'species-tree-v3', 'exponential-v3', 'galaxy-gravity-v4',
                     'exponential-v3.1', 'exponential-dual-v2'}
 # Dual (experiment plus theory) tasks: the experiment (program) part only (user, 2026-12-02). A cell's snapshots are
 # graded as the program task of its submission (exponential-v3.1 and exponential-dual-v2 keep v3's program grading;
@@ -76,6 +84,7 @@ DUAL_MINUTES = 360
 DUAL_MARKS = (60, 120, 180, 240, 300, 360)
 EXP_TASKS = {'exponential-v3', 'exponential-v3.1', 'exponential-dual-v2'}   # suites scored per case on the panel
 CONIC_RUNTIME = ROOT / '.runtime-conic-v3'
+CONIC_RUNTIMES = {'conic': CONIC_RUNTIME, 'conic-v4': ROOT / '.runtime-conic-v4'}
 CONIC_MANIFEST = CONIC_RUNTIME / 'tasks/conic/original/tests/private/data/manifest.json'
 CONIC_WEAK = FORMAL / 'suites/suite-conic-20261126T100025Z-507120.report.json'   # HiGHS weak anchor, 165 of 650
 DIRECT_TASKS = {'ihvp-sequence-v4'}            # graded by the operator driver on private, outside the job queue
@@ -184,7 +193,7 @@ def prepare_store(task: str) -> None:
     """The curves store grades with the formal store's active baseline (anchors, paired reference)."""
     from arena.store import Store
     Store(CURVES)
-    if task in DIRECT_TASKS or task == 'conic' or task in EXP_TASKS:   # scored from the formal records directly
+    if task in DIRECT_TASKS or task in CONIC_RUNTIMES or task in EXP_TASKS:
         return
     if task in REFERENCE_TASKS:
         record = FORMAL / 'suites' / f'{anchor_suite(task)}.json'
@@ -209,8 +218,9 @@ def register(tasks: list[str], rows: list[dict] | None = None) -> None:
     from arena.store import Store
     from arena.tasks import TASKS as ARENA_TASKS
     runtime, store, registry = load_runtime(), Store(CURVES), load('registry.json')
-    if 'conic' in tasks and runtime['profile_path'] != str(CONIC_RUNTIME / 'conic-profile.json'):
-        raise SystemExit(f'register conic with FRONTIERAM_RUNTIME={CONIC_RUNTIME}')
+    for name in set(tasks) & CONIC_RUNTIMES.keys():
+        if runtime['profile_path'] != str(CONIC_RUNTIMES[name] / 'conic-profile.json'):
+            raise SystemExit(f'register {name} with FRONTIERAM_RUNTIME={CONIC_RUNTIMES[name]}')
     if rows is None:
         rows = load('inventory.json')
     for row in rows:
@@ -253,14 +263,22 @@ def bench(*args: str, runtime: Path | None = None) -> list[dict]:
     return rows
 
 
-def conic_subset() -> Path:
+def conic_subset(task='conic') -> Path:
     """A fixed third of the 650 conic instances, every third by hash within each cone family x reference-solved stratum
     (the reference left unsolved exactly the instances whose limit is the 18 s unsolved limit)."""
-    path = OUT / 'conic-subset.json'
+    path = OUT / f'{task}-subset.json'
     if not path.exists():
         strata: dict[tuple, list[str]] = {}
-        for row in json.loads(CONIC_MANIFEST.read_text())['instances']:
-            strata.setdefault((row['group'], row['time_limit_seconds'] == 18.0), []).append(row['id'])
+        if task == 'conic-v4':
+            from scripts.grade.conic_v4 import load_anchors
+            anchors = load_anchors()
+            profile = json.loads((CONIC_RUNTIMES[task] / 'conic-profile.json').read_text())
+            manifest = Path(profile['task_root']) / 'tests/private/data/manifest.json'
+        else:
+            manifest = CONIC_MANIFEST
+        for row in json.loads(manifest.read_text())['instances']:
+            solved = anchors['strong'][row['id']] if task == 'conic-v4' else row['time_limit_seconds'] != 18.
+            strata.setdefault((row['group'], solved), []).append(row['id'])
         chosen = [i for ids in strata.values() for i in sorted(ids, key=lambda x: hashlib.sha256(x.encode()).hexdigest())[::3]]
         path.write_text(json.dumps(sorted(chosen)) + '\n')
     return path
@@ -268,7 +286,13 @@ def conic_subset() -> Path:
 
 def conic_score(report: dict) -> dict:
     """Weak-anchor mapping (scripts/rounds/v63-grade.sh) with p, p0 and p_B all on the subset's instances."""
-    subset = set(json.loads(conic_subset().read_text()))
+    version = report.get('task', 'conic')
+    subset = set(json.loads(conic_subset(version).read_text()))
+    if version == 'conic-v4':
+        from scripts.grade.conic_v4 import load_anchors, rate_record
+        if not report.get('complete') or {r['case_id'] for r in report['cases']} != subset:
+            return {'score': None, 'status': 'incomplete'}
+        return rate_record(report['cases'], load_anchors())
     solved_by_reference = {r['id'] for r in json.loads(CONIC_MANIFEST.read_text())['instances'] if r['time_limit_seconds'] != 18.0}
     weak = {c['case_id'] for c in json.loads(CONIC_WEAK.read_text())['cases'] if c['success']}
     cases = [c for c in report['cases'] if c['case_id'] in subset]
@@ -294,9 +318,9 @@ def grade(tasks: list[str], workers: int, queue_only: bool = False, rows: list[d
             continue
         for submission in pending:
             if task in SUITE_TASKS:
-                subset = ['--cases', str(conic_subset())] if task == 'conic' else []
+                subset = ['--cases', str(conic_subset(task))] if task in CONIC_RUNTIMES else []
                 record = bench('suite', '--task', task, '--submission', submission, '--shards', '7', '--isolation', 'shared',
-                               '--cap-s', '3600', *subset, runtime=CONIC_RUNTIME if task == 'conic' else None)
+                               '--cap-s', '3600', *subset, runtime=CONIC_RUNTIMES.get(task))
                 queued[submission] = {'suite': record[-1]['id']}
             else:
                 isolation = 'dev_idle' if task in DEV_IDLE_TASKS else 'shared'
@@ -304,7 +328,7 @@ def grade(tasks: list[str], workers: int, queue_only: bool = False, rows: list[d
                                                            note='scale-curves')}
             record_queued({submission: queued[submission]})
         if pending and not queue_only:
-            env = {**os.environ, 'FRONTIERAM_RUNTIME': str(CONIC_RUNTIME)} if task == 'conic' else None
+            env = {**os.environ, 'FRONTIERAM_RUNTIME': str(CONIC_RUNTIMES[task])} if task in CONIC_RUNTIMES else None
             subprocess.run([str(ROOT / 'bench'), '--store', str(CURVES), 'grade-worker', '--task', task, '--workers',
                             str(workers), '--drain'], cwd=ROOT, check=False, env=env)
 
@@ -319,7 +343,7 @@ def rerun_rows(logs: list[str]) -> list[dict]:
         end = events[-1]
         meta = json.loads((FORMAL / 'submissions' / end['submission'] / 'meta.json').read_text())
         task = meta['task']
-        if task not in TASKS or meta['setting'] != 'iterative' or meta['protocol'] != 'v6.3' or meta['smoke']:
+        if task not in TASKS.keys() | NEW_TASKS or meta['setting'] != 'iterative' or meta['protocol'] != 'v6.3' or meta['smoke']:
             raise ValueError(f'{log.name}: not a formal v6.3 iteration')
         cell = dict(model=meta['model'], attempt=int(log.stem.rsplit('-', 1)[1]), submission=end['submission'])
         rows.extend(r for r in snapshot_rows(task, task, cell, meta['dev_run'], None) if not r.get('final'))
@@ -500,8 +524,8 @@ def collect() -> None:
                 # of 12-09 had written no README.md yet): frozen then, it would have scored 0, which is what the curve
                 # shows. Without this the suite reports zero cases for ever and the task never finishes grading.
                 out.write_text(json.dumps({'status': 'invalid_submission', 'score': 0.0}) + '\n')
-            if not out.exists() and task == 'conic':
-                bench('suite-report', '--suite', q['suite'], runtime=CONIC_RUNTIME)
+            if not out.exists() and task in CONIC_RUNTIMES:
+                bench('suite-report', '--suite', q['suite'], runtime=CONIC_RUNTIMES[task])
                 report = CURVES / 'suites' / f'{q["suite"]}.report.json'
                 result = conic_score(json.loads(report.read_text())) if report.exists() else {'status': 'incomplete'}
                 if result['status'] == 'ok':
@@ -779,7 +803,7 @@ def export() -> None:
         if task in CHECKPOINT_TASKS:
             notes.append('只评每个检查点（' + '、'.join(map(str, CHECKPOINTS)) + ' 分钟）时最新的快照，曲线在检查点上是准确的'
                          + ('；在固定的三分之一实例（按锥族与参照是否解出分层）上评，0 分点与参照解出率取同一批实例上的值'
-                            if task == 'conic' else '') + '。')
+                            if task in CONIC_RUNTIMES else '') + '。')
         if task in RESCORED_TASKS:
             notes.append('本题此后换了参照：快照分按现行参照的锚点由原始误差重算，与正式成绩一致。')
         if task == 'exponential-v3':
@@ -850,7 +874,9 @@ def main() -> None:
             parser.error('rerun requires at least one finished attempt log')
         rows = rerun_rows(args.tasks)
         tasks = sorted({grade_task(r) for r in rows})
-        register(tasks, rows)
+        with (OUT / 'register.lock').open('a') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            register(tasks, rows)
         grade(tasks, args.workers, args.queue_only, rows)
     elif args.command == 'spare':
         spare(tasks, args.workers)

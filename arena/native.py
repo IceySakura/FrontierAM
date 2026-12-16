@@ -1145,7 +1145,9 @@ SCORING_DISCLOSURE['trajectory-covariance'] = (
 # unless they define their own (galaxy-gravity-v3).
 V63_VERSIONS = {'polarization-demosaicking-v3': 'polarization-demosaicking', 'ihvp-sequence-v2': 'ihvp-sequence', 'ihvp-sequence-v3': 'ihvp-sequence', 'ihvp-sequence-v4': 'ihvp-sequence', 'ihvp-sequence-v5': 'ihvp-sequence-v4', 'polarization-demosaicking-v2': 'polarization-demosaicking', 'species-tree-v3': 'species-tree-v2',
                 'trajectory-covariance-v2': 'trajectory-covariance', 'exponential-v3': 'exponential-v2', 'conic-v3': 'conic',
-                'exponential-v3.1': 'exponential-v2', 'exponential-dual-v2': 'exponential-v2'}
+                'exponential-v3.1': 'exponential-v2', 'exponential-dual-v2': 'exponential-v2',
+                'conic-v4': 'conic', 'blackbox-cubature-v6': 'blackbox-cubature-v4',
+                'fluorescence-deconvolution-v3': 'fluorescence-deconvolution-v2'}
 for _new, _old in V63_VERSIONS.items():
     HARNESS_IMAGES.setdefault(_new, HARNESS_IMAGES[_old])
     if _old in SCORING_DISCLOSURE:

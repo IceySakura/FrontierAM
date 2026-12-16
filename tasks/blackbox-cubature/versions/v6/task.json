@@ -1,0 +1,39 @@
+{
+  "name": "blackbox-cubature-v6",
+  "title": "固定查询预算下的黑盒多维积分（v6：独立混合函数实验）",
+  "status": "candidate",
+  "status_reason": "Data-only experiment against the single-program v4 task. Keep its interface, resources, public-selected references, dimension-balanced paired gain and whole-submission failure rule. The new independent samples, held-out feedback and scored pools are served or graded on the host only.",
+  "derived_from": "blackbox-cubature-v4",
+  "case_limit_s": 30,
+  "images": {
+    "task": {
+      "tag": "frontieram-blackbox-cubature:amd64-v5-r1",
+      "dockerfile": "../v2/Dockerfile.amd64",
+      "replaces": []
+    }
+  },
+  "references": {
+    "weak": "repo:tasks/blackbox-cubature/references/r1/mc",
+    "strong": "repo:tasks/blackbox-cubature/references/v4-r2/source"
+  },
+  "data": {
+    "samples": "var/raw/experiment-variants/blackbox-cubature-v6/samples/cases.json",
+    "public": "var/raw/experiment-variants/blackbox-cubature-v6/feedback/cases.json",
+    "private": "var/raw/experiment-variants/blackbox-cubature-v6/scored/cases.json"
+  },
+  "scoring": {
+    "raw": "G = equal-weight mean across dimensions of the mean per-case gain clip(e_reference - e, -2, 2), e = clip(log10(relative error), -15, 0)",
+    "mapping": "G >= 0: 50 + 25 G; G < 0: max(0, 50 (G - G0) / -G0), where G0 is plain Monte Carlo's gain against the same strong reference on the same cases",
+    "validity": "Any failed, timed-out or protocol-violating instance makes the submission score 0. Infrastructure failures are unmeasured."
+  },
+  "submission_note": "Put an executable run.sh and the complete source in /workspace/submission; each instance runs ./run.sh in a fresh process, speaking the JSON Lines protocol of problem.md on stdin/stdout.",
+  "instruction": "Read /workspace/problem.md in full and look at /workspace/samples, /workspace/tools and /workspace/examples. Implement the cubature program described there.",
+  "feedback": {
+    "task": "blackbox-cubature-v6",
+    "category": null,
+    "accuracy": "relative error",
+    "lower_is_better": true,
+    "timed": false,
+    "note": "Any failed, timed-out or protocol-violating instance makes the final score 0. Scores use the final paired-gain mapping with the references measured on the same 128 held-out instances."
+  }
+}

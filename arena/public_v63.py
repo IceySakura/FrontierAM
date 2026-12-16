@@ -35,6 +35,8 @@ PUBLIC = {
     # so the v2 public reference measurement in the same store anchors it.
     'conic': {'family': 'conic', 'store': ROOT / 'var/stores/store-public-conic',
               'env': {'FRONTIERAM_RUNTIME': str(ROOT / '.runtime-conic-v3-public')}},
+    'conic-v4': {'family': 'conic', 'store': ROOT / 'var/stores/store-public-conic-v4',
+                 'env': {'FRONTIERAM_RUNTIME': str(ROOT / '.runtime-conic-v4-public')}},
     'exponential-v2': {'family': 'exponential', 'store': ROOT / 'var/stores/store-public-exp2',
                        'env': {'FRONTIERAM_EXP2_SEAL': str(ROOT / '.runtime-exp2-public')}},
     # Same public cases (a subset) and panel as v2, so the v2 public panel measurement is the reference.
@@ -72,6 +74,7 @@ PUBLIC = {
     # v4: the 128 held-out feedback instances, independent draws of the scored mixture (operator_drivers/blackbox_cubature_v4.py)
     'blackbox-cubature-v4': {'family': 'blackbox-cubature', 'store': STORE, 'env': {'FRONTIERAM_CUBATURE_DATA': 'public'}},
     'blackbox-cubature-v5': {'family': 'blackbox-cubature', 'store': STORE, 'env': {'FRONTIERAM_CUBATURE_DATA': 'public'}},
+    'blackbox-cubature-v6': {'family': 'blackbox-cubature', 'store': STORE, 'env': {'FRONTIERAM_CUBATURE_DATA': 'public'}},
     'weakly-convex-oracle-v1': {'family': 'weakly-convex-oracle', 'store': STORE, 'env': {'FRONTIERAM_WCO_DATA': 'public'}},
     'weakly-convex-oracle-v2': {'family': 'weakly-convex-oracle', 'store': STORE, 'env': {'FRONTIERAM_WCO_DATA': 'public'}},
     'continuum-estimation': {'family': 'continuum-estimation', 'store': STORE, 'env': {'FRONTIERAM_CONTINUUM_DATA': 'public'}},
@@ -82,6 +85,8 @@ PUBLIC = {
     # v2: the 96 held-out feedback cases, independent draws of the scored mixture (arena/operator_drivers/fluorescence_v2.py)
     'fluorescence-deconvolution-v2': {'family': 'fluorescence-deconvolution', 'store': STORE,
                                       'env': {'FRONTIERAM_FLUOR_V2_DATA': 'feedback'}},
+    'fluorescence-deconvolution-v3': {'family': 'fluorescence-deconvolution', 'store': STORE,
+                                      'env': {'FRONTIERAM_FLUOR_V3_DATA': 'feedback'}},
     # pdhcg-qp has one reference (score 100 p / (1 + g / g_ref)); its public baseline keeps the reference rows as strong.
     'pdhcg-qp-v1': {'family': 'pdhcg-qp', 'store': STORE, 'env': {'FRONTIERAM_QP_DATA': 'public'}},
     'species-tree-v2': {'family': 'species-tree', 'store': STORE, 'env': {'FRONTIERAM_SPECIES_V2_DATA': 'public'}},
@@ -427,7 +432,7 @@ def _rows(task, store: Store, record: dict, partial: dict, which: str = 'candida
         for r in rows:
             if r['accuracy'] is not None:
                 r['accuracy'] = 12 + math.log10(min(1.0, max(1e-12, r['accuracy'])))
-    if task.name == 'fluorescence-deconvolution-v2':   # the nMSE capped at 1, as the formal mean
+    if task.name in ('fluorescence-deconvolution-v2', 'fluorescence-deconvolution-v3'):
         for r in rows:
             if r['accuracy'] is not None:
                 r['accuracy'] = min(1.0, r['accuracy'])
@@ -562,6 +567,31 @@ def mapped(task: str, rows: list[dict], weak: list[dict], strong: list[dict]) ->
 
 
 # Public baselines ------------------------------------------------------------------------------------------------
+
+def conic_v4_baseline(task, store, runtime, slot):
+    from .cli import cmd_suite, freeze_reference
+    from .conic_v4 import feedback_scorer
+
+    require_public(task)
+    expected = {c['id'] for c in task.suite(runtime)}
+    base = {'task': task.name, 'created_utc': utc(), 'suites': {}}
+    for arm in ('strong', 'weak'):
+        cfg = runtime if arm == 'strong' else dict(runtime, conic_reference_root=str(ROOT / 'tasks/conic/references/weak-highs'))
+        submission = freeze_reference(store, cfg, task, kind='suite')
+        record = cmd_suite(Namespace(store=store.root, task=task.name, shards=1, cases=None, slots=slot,
+                                     reference=False, submission=submission, isolation='shared', hold=False))
+        _run(store, runtime, [record['shards'][0]['job']], None)
+        rows = _conic(store, record, {})
+        if {r['id'] for r in rows} != expected or len(rows) != len(expected):
+            raise RuntimeError(f'{arm}: conic-v4 feedback calibration incomplete')
+        base['suites'][arm] = record['id']
+        base[arm] = rows
+        base[f'{arm}_raw'] = sum(r['accuracy'] for r in rows) / len(rows)
+    if feedback_scorer(dict(rows=base['strong'], weak=base['weak']))(base['strong'], None) != 50:
+        raise RuntimeError('conic-v4 feedback anchors not ordered')
+    return base
+
+
 def cmd_public_baseline_v63(args) -> None:
     """Measure the task's references on its public set on one grade slot; the rows anchor every test's feedback."""
     from .runtime import load_runtime
@@ -571,7 +601,9 @@ def cmd_public_baseline_v63(args) -> None:
     if baseline_path(task.name).exists() and not args.replace:
         raise SystemExit(f'{task.name} already has a v6.3 public baseline; pass --replace to measure another')
     store = Store(PUBLIC[task.name]['store'])
-    if family(task.name) in SUITE_FAMILIES:  # measured for v6.2 in the task's public store (arena/public_eval.py)
+    if task.name == 'conic-v4':
+        baseline = conic_v4_baseline(task, store, runtime, args.slot)
+    elif family(task.name) in SUITE_FAMILIES:  # measured for v6.2 in the task's public store (arena/public_eval.py)
         old = read_json(store.root / 'public-baselines' / f'{PUBLIC[task.name].get("baseline_task", task.name)}.json')
         baseline = {'task': task.name, 'suite': old['suite'], 'source': 'v6.2 public baseline', 'created_utc': utc()}
     else:
@@ -594,6 +626,8 @@ def cmd_public_baseline_v63(args) -> None:
 def _reference(task, store: Store) -> dict:
     """Reference rows (and, for the suite tasks, what their scoring needs) from the task's public baseline."""
     baseline = read_json(baseline_path(task.name))
+    if task.name == 'conic-v4':
+        return {'rows': baseline['strong'], 'weak': baseline['weak']}
     if family(task.name) == 'conic':
         record = read_json(store.root / 'suites' / f'{baseline["suite"]}.json')
         return {'rows': _conic(store, record, {})}
@@ -704,7 +738,10 @@ def report_from(task, store: Store, record: dict, partial: dict, unfinished: lis
     ref_rows = [r for r in reference['rows'] if r['id'] in ids]
     total_cases = len(universe)
 
-    if family(task.name) == 'conic':
+    if task.name == 'conic-v4':
+        from .conic_v4 import feedback_scorer
+        score_of = feedback_scorer(reference)
+    elif family(task.name) == 'conic':
         def score_of(mine, theirs):
             return conic_score(sum(r['accuracy'] for r in mine) / len(mine), sum(r['accuracy'] for r in theirs) / len(theirs)) \
                 if mine and theirs else None
@@ -721,7 +758,8 @@ def report_from(task, store: Store, record: dict, partial: dict, unfinished: lis
             return mapped(task.name, mine, [weak[r['id']] for r in mine if r['id'] in weak], theirs)
 
     total = score_of(rows, ref_rows)
-    if task.name in ('blackbox-cubature-v2', 'blackbox-cubature-v4', 'blackbox-cubature-v5') and total is None:
+    if task.name in ('blackbox-cubature-v2', 'blackbox-cubature-v4', 'blackbox-cubature-v5', 'blackbox-cubature-v6',
+                     'conic-v4') and total is None:
         return feedback.unmeasured(task.name, 'incomplete paired measurements or invalid public anchors')
     if family(task.name) == 'exponential':
         from .exponential_v2 import per_case_score

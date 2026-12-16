@@ -78,17 +78,26 @@ def separated(matrix, strata):
     return {'pairs': math.comb(len(names), 2), 'nonzero_95pct': count}
 
 
-def controls(family):
+def controls(family, retuned=False):
     task = f'{family}-{PLANS[family][0]}'
     folder = FORMAL / 'baselines' / task
     active = (folder / 'ACTIVE').read_text().strip()
-    base = read(folder / active / 'baseline.json')
+    # A data-only comparison must retain its original reference after a board rescore.
+    selected = active
+    calibration = home(family) / 'controls/parent-r4/scored.json'
+    if family == 'continuum-estimation' and calibration.exists():
+        selected = read(calibration)['baseline' if retuned else 'previous']
+    base = read(folder / selected / 'baseline.json')
     if not base['qualified'] or base['task'] != task:
         raise ValueError('missing on-host control measurements')
     parts = base['metrics']['parts']
     control = {}
     for key in ('weak', 'strong'):
-        result = read(home(family) / 'replay' / f'{key}.json')
+        path = home(family) / 'replay' / f'{key}.json'
+        if retuned and key == 'strong':
+            variant = {'continuum-estimation': 'r4', 'fluorescence-deconvolution': 'r4-fast'}[family]
+            path = home(family) / 'controls' / variant / 'pilot.json'
+        result = read(path)
         if result['status'] != 'ok' or result['cases'] != PLANS[family][2][2]:
             raise ValueError('incomplete pilot control')
         control[key] = result
@@ -107,7 +116,7 @@ def controls(family):
                     'W': statistics.fmean(control['strong']['losses'].values())})
     limit = read(ROOT / 'tasks' / family / 'versions' / PLANS[family][0] / 'task.json')['case_limit_s']
     timing = {name: arm['max_wall_s'] for name, arm in control.items()}
-    return anchors, refs, {'base': active, 'pilot_max_seconds': timing, 'margin_limit': 0.8 * limit,
+    return anchors, refs, {'base': selected, 'active': active, 'pilot_max_seconds': timing, 'margin_limit': 0.8 * limit,
                            'margin_pass': all(t <= 0.8 * limit for t in timing.values())}
 
 
@@ -146,8 +155,8 @@ def measure(losses, ref, anchors):
             'score': linear(e, anchors['U'], anchors['W'])}, losses
 
 
-def continuous(family, records):
-    anchors, refs, controls_info = controls(family)
+def continuous(family, records, retuned=False):
+    anchors, refs, controls_info = controls(family, retuned)
     strata = read(home(family) / 'pilot-labels.json')
     cells, paired = {}, {}
     original = None
@@ -166,7 +175,7 @@ def continuous(family, records):
             raise ValueError(f'{key}: incomplete pilot')
         a, old_values = measure(before, refs[0], anchors[0])
         b, new_values = measure(after, refs[1], anchors[1])
-        if abs(a['score'] - row['score']) > 0.00051:
+        if controls_info['base'] == controls_info['active'] and abs(a['score'] - row['score']) > 0.00051:
             raise ValueError(f'{key}: original score cannot be reproduced')
         cells[key] = {'attempt': row['attempt'], 'submission': row['submission'], 'base': a, 'pilot': b}
         if old_values and new_values:
@@ -251,12 +260,14 @@ def conic(records):
     return summarize(cells, paired, None, {'base': hits[0], 'addon': [weak_extra, strong_extra], 'counts': totals})
 
 
-def compare(family):
+def compare(family, retuned=False):
+    if retuned and family not in ('continuum-estimation', 'fluorescence-deconvolution'):
+        raise ValueError(f'no alternate anchor for {family}')
     records = list(panel(family))
-    result = conic(records) if family == 'conic' else continuous(family, records)
+    result = conic(records) if family == 'conic' else continuous(family, records, retuned)
     result.update(family=family, versions=list(PLANS[family][:2]), role='frozen replay diagnostic only',
-                  reference_score=50, maximum_score=100)
-    dest = home(family) / 'comparison.json'
+                  retuned=retuned, reference_score=50, maximum_score=100)
+    dest = home(family) / ('comparison-retuned.json' if retuned else 'comparison.json')
     dest.write_text(json.dumps(result, indent=1, allow_nan=False) + '\n')
     print(json.dumps({k: v for k, v in result.items() if k != 'cells'}))
 
@@ -264,5 +275,7 @@ def compare(family):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('families', nargs='+', choices=sorted(PLANS))
-    for family in parser.parse_args().families:
-        compare(family)
+    parser.add_argument('--retuned', action='store_true', help='Separate follow-up with the frozen engineering candidates')
+    args = parser.parse_args()
+    for family in args.families:
+        compare(family, args.retuned)

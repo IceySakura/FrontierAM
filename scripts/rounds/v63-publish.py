@@ -305,6 +305,13 @@ for _task, (_family, _folder) in NEW_VERSIONS.items():
     VERSION_NOTE[_task] = '新生成器（每例结构随机，样例、留出反馈与计分集同分布），2026-12-14 全部模型跑齐后替代原版本'
     RERUN[(_task, 'single', 'gpt-6.2-sol')] = (2, '第 1 次是在加难前的抽样上做的试跑，已作废；本格为加难重抽后的第 2 次试跑。')
 
+for _task, _description in (
+        ('conic-v4', '原集合与分难度的结构化 QP、混合二阶锥和证书题'),
+        ('blackbox-cubature-v6', '曲面间断、振荡、局部峰与普通混合函数'),
+        ('fluorescence-deconvolution-v3', '四种光学场景、光子预算与空间细节分层')):
+    TASKS[_task], SUBFOLDER[_task] = _task.rsplit('-', 1)
+    CANDIDATE[_task] = _description + '。新版正在补测，未计入原版主榜。'
+
 # Keep attempt 1 visible with a caveat until the new attempts, their feedback and their TTS have been verified.
 for _model in ('minimax-m4', 'glm-5.4'):
     NOTES[('blackbox-cubature-v4', 'iterative', _model)] = (
@@ -332,6 +339,8 @@ def baseline_anchors(task: str) -> dict:
 CUBATURE_FAMILY = {'fourier_ridge': 'fourier', 'kinked_ridge_sum': '折点 ridge', 'product_peak': '乘积峰', 'polynomial_ridge': '多项式'}
 # the 50-point reference of a new version as the board names it; follows the active baseline when a reference changes
 REFERENCE_LABEL = {'fluorescence-deconvolution-v2': '参照 r4（公开数据上从若干已发表经典与学习型去卷积法中选定：模型展开去卷积网络，仅用题面模拟数据训练）',
+                   'fluorescence-deconvolution-v3': '参照 r4-fast（MoDL-USRNet-3D，直接 SIMD 卷积）',
+                   'blackbox-cubature-v6': '参照 v4-r2（2 维 Gauss 张量积，3、5、8 维核求积）',
                    'blackbox-cubature-v4': '参照 r2（公开数据上从近百个已发表配置中按维度选定：\\(d=2\\) Gauss 张量积，\\(d=3,5,8\\) 贝叶斯/核求积）'}
 
 
@@ -347,7 +356,7 @@ def cell(task: str, score: dict) -> tuple[str, str]:
     if family == 'blackbox-cubature':
         if score.get('status') == 'submission_failure':
             return f'无效提交（{(score.get("reasons") or ["有用例失败"])[0]}）', '任一用例失败、超时或违反协议记 0'
-        if task == 'blackbox-cubature-v4':   # the driver's gain and anchors, or those of a rescore on new anchors
+        if task in ('blackbox-cubature-v4', 'blackbox-cubature-v6'):
             scored = score.get('rescored') or json.loads(
                 (ROOT / 'var/stores/store-v63/results' / score['id'] / 'score.json').read_text())
             candidate = score.get('candidate') or {}
@@ -424,9 +433,12 @@ def cell(task: str, score: dict) -> tuple[str, str]:
         if candidate.get('status') == 'submission_failure':
             return f'无效提交（{candidate.get("reason") or "有用例失败"}）', '任一用例无效、缺失、超时或失败记 0'
         if task == 'continuum-estimation-v2':
+            source = json.loads((ROOT / 'tasks/continuum-estimation/versions/v2/task.json').read_text())['references']['strong']
+            label = ('概率幂级数 Richardson 参照 r4（两轮公开选型）' if '/r4/' in source
+                     else 'GRE 参照 r3（68 个配置中按公开数据选定）')
             return (f'对数损失 \\(E = {raw:.4f}\\)（逐例误差 \\(|z-t|/\\max(1,|t|)\\) 截断到 \\([10^{{-12}}, 1]\\) 后 log10 的均值加 12），'
                     f'{candidate.get("cases")} 例，单例最长 {candidate.get("max_wall_s") or 0:.1f} 秒（一阶 Richardson：'
-                    f'\\(U = {anchors["weak"]:.4f}\\)，GRE 参照 r3（68 个配置中按公开数据选定）：\\(W = {anchors["strong"]:.4f}\\)）', LINEAR)
+                    f'\\(U = {anchors["weak"]:.4f}\\)，{label}：\\(W = {anchors["strong"]:.4f}\\)）', LINEAR)
         return (f'损失 \\(E = {raw:.6g}\\)，{candidate.get("cases")} 例，单例最长 {candidate.get("max_wall_s") or 0:.1f} 秒'
                 f'（一阶 Richardson：\\(U = {anchors["weak"]:.6g}\\)，GRE 参照 r2（只保留两个光滑核）：\\(W = {anchors["strong"]:.6g}\\)）', LINEAR)
     if family == 'fluorescence-deconvolution':
@@ -487,12 +499,12 @@ def main():
                         reasons = [r for r in reasons if r]
                         score['score'] = 0.0
                         raw, mapping = f'无效提交（{reasons[0] if reasons else "提交失败"}）', '任一用例失败或提交检查未通过记 0'
-                    elif TASKS[task] == 'conic' and score.get('complete') is False and score.get('cases'):
-                        raw = f'未测（评分不完整：{score["cases"]} / 650 例有结果，缺的分片在评测侧出错）'
+                    elif TASKS[task] == 'conic' and score.get('complete') is False:
+                        raw = f'未测（评分不完整：{score.get("cases", 0)} / {score.get("expected", 650)} 例有结果，缺的分片在评测侧出错）'
                         mapping, score['score'] = '评测方问题，记未测（不记 0）', None
                     elif TASKS[task] == 'conic' and score.get('p') is None:
                         score['score'] = 0.0
-                        raw, mapping = '无效提交（提交检查未通过，650 例均未运行）', '无效提交记 0'
+                        raw, mapping = '无效提交（提交检查未通过，未运行用例）', '无效提交记 0'
                     else:
                         raw, mapping = cell(task, score)
                 except Exception as error:  # one malformed cell must not stop the others from being published
