@@ -58,7 +58,7 @@ def checkpoint(args):
     for key in ('GH_TOKEN', 'GITHUB_TOKEN'):
         env.pop(key, None)
     with lock('paper-checkpoint.lock'):
-        run(PY, 'scripts/ops/with_lease.py', '--kind', 'dev', '--pin', '--timeout', '43200',
+        run(PY, 'scripts/ops/with_lease.py', '--kind', args.kind, '--pin', '--timeout', '43200',
             '--memory-gib', '2', '--label', 'paper checkpoint', '--', PY, __file__, '--stage', env=env)
         if args.sync:
             with lock('databack.lock'):
@@ -89,6 +89,8 @@ def on_finish(args):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--after', type=int, nargs='+', default=[])
+    parser.add_argument('--kind', choices=('dev', 'grade'), default='dev',
+                        help='Use a shared non-priority grade slot when development slots are saturated')
     parser.add_argument('--sync', action='store_true')
     parser.add_argument('--token-file', type=Path, help='Optional path to the GitHub CLI token, never its contents')
     parser.add_argument('--stage', action='store_true', help=argparse.SUPPRESS)

@@ -14,6 +14,7 @@ import numpy as np
 
 import arena.tasks  # noqa: F401  (operator plugins register in order)
 from arena.operator_drivers.fluorescence_v3 import COUNTS, VERSION, FluorescenceDeconvolutionV3
+from scripts.ops import databack
 from scripts.seal import prepare_fluorescence_v3 as seal
 
 
@@ -80,6 +81,25 @@ class SamplingTests(unittest.TestCase):
 
 
 class DriverTests(unittest.TestCase):
+    def test_backup_detaches_old_reference_links_and_preserves_executable_mode(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp) / 'raw'
+            source = raw / 'fluorescence-v3-fast/source/build.sh'
+            source.parent.mkdir(parents=True)
+            source.write_bytes(b'#!/bin/sh\nexit 0\n')
+            source.chmod(0o755)
+            backup = Path(tmp) / 'saved-build.sh'
+            os.link(source, backup)
+            with patch.object(databack, 'RAW', raw):
+                databack.place(source, backup)
+                self.assertEqual(source.stat().st_nlink, 1)
+                self.assertEqual(backup.read_bytes(), source.read_bytes())
+                self.assertEqual(backup.stat().st_mode, source.stat().st_mode)
+                backup.write_bytes(b'old backup')
+                databack.place(source, backup)
+                self.assertEqual(source.stat().st_nlink, 1)
+                self.assertEqual(backup.read_bytes(), b'#!/bin/sh\nexit 0\n')
+
     def test_only_the_v3_feedback_switch_selects_feedback(self):
         t = task()
         with patch.dict(os.environ, {'FRONTIERAM_FLUOR_V2_DATA': 'feedback'}, clear=True):

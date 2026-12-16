@@ -5,7 +5,7 @@ the GitHub mirror by scripts/ops/sync_github.sh) and the raw task data kept only
 
 Files under 100 MiB are plain Git objects, so they use no LFS storage or bandwidth; only files at or above GitHub's
 100 MiB hard limit go to Git LFS. Archives whose every member is present extracted are not stored; EXCLUDED.md lists
-them with size and SHA-256. The staging repository holds hard links (no extra disk for the working tree); commits are
+them with size and SHA-256. Staging uses hard links except for sources requiring single-link files; commits are
 cut at about 1.0 GiB of new content and pushed one at a time (GitHub refuses pushes over 2 GB). Rerunning adds or
 updates changed files only. Text files are scanned for credentials before anything is committed.
 
@@ -17,8 +17,10 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -140,7 +142,14 @@ def scan_secrets(pairs):
 
 
 def place(src: Path, dest: Path) -> bool:
-    """Hard-link src at dest; True when dest changed."""
+    """Stage a copy or link without changing a live reference's file contract."""
+    if src.parent == RAW / 'fluorescence-v3-fast/source':
+        # The author grader reads this directory directly and requires st_nlink == 1.
+        # Replace even an existing hard link, without ever writing through it.
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+            shutil.copy2(src, Path(tmp) / dest.name).replace(dest)
+        return True
     if dest.exists() and os.path.samefile(src, dest):
         return False
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -149,7 +158,6 @@ def place(src: Path, dest: Path) -> bool:
     try:
         os.link(src, dest)
     except OSError:
-        import shutil
         shutil.copy2(src, dest)
     return True
 

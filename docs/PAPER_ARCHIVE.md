@@ -113,4 +113,6 @@ python3 scripts/ops/package_release.py restore trajectory --out recovered/raw
 
 ## 5. 仍在原机时追加新结果
 
-在有完整工作代码的原机执行 `python3 scripts/paper/checkpoint.py`，它自行领取单核租约，更新补测索引、脱敏轨迹、提交、评测增量、工作区及标定材料。加 `--sync` 通过已登录的 GitHub CLI 写入私库；也可通过 `--token-file` 指定已有凭证文件路径。加 `--after PID ...` 则在指定的本轮控制进程退出时依次收存；它不发起评测、不重试模型、不改公开榜单，也无常驻服务。旧评测增量保留，回算同一篇论文时固定使用同一对仓库截面。
+在有完整工作代码的原机执行 `python3 scripts/paper/checkpoint.py`，它自行领取单核租约，更新补测索引、脱敏轨迹、提交、评测增量、工作区及标定材料。开发槽满载时可加 `--kind grade` 使用非优先的共享评分槽。加 `--sync` 通过已登录的 GitHub CLI 写入私库；也可通过 `--token-file` 指定已有凭证文件路径。加 `--after PID ...` 则在指定的本轮控制进程退出时依次收存；它不发起评测、不重试模型、不改公开榜单，也无常驻服务。旧评测增量保留，回算同一篇论文时固定使用同一对仓库截面。
+
+`raw/fluorescence-v3-fast/source` 是可直接评测的参照目录，备份及恢复时必须使用独立文件副本。原评测器要求每个源码文件只有一个硬链接，不能用 `cp -al` 从私库挂回这个目录。
