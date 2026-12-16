@@ -1,8 +1,8 @@
 {
   "name": "continuum-estimation-v2",
   "title": "由正离散步长的观测估计连续极限（v2：六种数值计算机制、每例结构随机，按 log 误差计分）",
-  "status": "candidate",
-  "status_reason": "User decision 2026-12-02: v1 drew every case from one formula (y = t + a x^p + b x^q + c x^(q+3/2)) and its public truth files carried p and q, so submissions rebuilt the formula; its heavy-tailed loss also made feedback unreliable. v2 draws each case from one of six numerical-calculation mechanisms with random structure (data/private/generation/generate.py); samples, held-out feedback and scored cases are independent draws of the same mixture and truth files hold only the limit. Raw metric R = 12 + mean log10 relative error (clipped to [1e-12, 1]); anchors: first-order Richardson (weak) and r3, generalized Richardson by variable projection selected among 68 configurations of four human families on the public cases (strong).",
+  "status": "formal",
+  "status_reason": "The current experiment has independent examples, feedback and scored cases from the same six-mechanism mixture. Reference r4 uses probabilistic power-series Richardson extrapolation with model averaging. The data, relative log loss and time limit are unchanged; see references/r4/SELECTION.md for public selection.",
   "derived_from": "continuum-estimation",
   "case_limit_s": 60,
   "images": {
@@ -14,7 +14,7 @@
   },
   "references": {
     "weak": "repo:tasks/continuum-estimation/references/zero",
-    "strong": "repo:tasks/continuum-estimation/references/r3/source"
+    "strong": "repo:tasks/continuum-estimation/references/r4/source"
   },
   "data": {
     "samples": "versions/v2/workspace/public/dev (8 examples with their limits; data/samples holds the same cases)",

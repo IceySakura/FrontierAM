@@ -152,6 +152,23 @@ def dual():
                        seconds=r['development_seconds'], stop=r['stop'])
 
 
+def behaviour(experiment):
+    """Join counts, not command strings. Do not accidentally join a superseded attempt."""
+    source = ROOT / 'var/raw/agent-behavior.json'
+    if not source.is_file():
+        return
+    keys = ('task', 'model', 'setting', 'attempt')
+    counts = ('commands', 'failed_commands', 'edits', 'submit_test', 'submit_status', 'submit_final',
+              'compile', 'local_check', 'timing', 'read_task', 'tokens_per_s', 'model_share', 'first_test_minute')
+    by_cell = {tuple(b[k] for k in keys): b for b in read(source)}
+    for cell in experiment:
+        b = by_cell.get(tuple(cell[k] for k in keys))
+        if b:
+            solution = b.get('submission') or {}
+            yield {**{k: cell[k] for k in (*keys, 'run', 'submission')}, **{k: b.get(k) for k in counts},
+                   **{k: solution.get(k) for k in ('main_language', 'total_lines', 'files')}}
+
+
 def timelines(experiment, research, costs):
     scores = read(SCALE / 'scores.json')
     for kind, cells in [('experiment', experiment), ('dual', research)]:
@@ -211,6 +228,7 @@ def main():
     tests = list(timelines(experiment, research, costs))
     scale = read(ROOT / 'dashboard/scale.json')
     counts = dict(experiment=write('experiment.csv', experiment), dual=write('dual.csv', research),
+                  behaviour=write('behaviour.csv', behaviour(experiment)),
                   snapshots=write('snapshots.csv', tests),
                   exponential=write('exponential.csv', time_ratios(experiment)),
                   tts=write('tts.csv', [dict(task=t['task'], **{k: v for k, v in r.items() if k not in ('first', 'last')})

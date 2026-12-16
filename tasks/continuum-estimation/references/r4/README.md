@@ -1,6 +1,6 @@
-# continuum-estimation r4 候选：幂级数概率 Richardson 外推
+# continuum-estimation r4：幂级数概率 Richardson 外推
 
-仅作公开选择，未激活。可直接交给评测器的独立目录：v2 用 `source/`，
+下文为公开选择；[正式镜像标定](CALIBRATION.md)单列。可直接交给评测器的独立目录：v2 用 `source/`，
 v3 提案用 `source-v3/`。两份程序相同，各自只带本版公开集选出的
 `config.json`，无数据文件、训练状态或跨版本选择。运行 `/bin/sh run.sh`
 或 `/bin/sh run.sh INPUT OUTPUT`。程序只依赖 Python 标准库和 NumPy。

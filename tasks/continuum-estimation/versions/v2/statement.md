@@ -56,8 +56,8 @@ case lowers R by one. An invalid, missing, late or unsuccessful output on any ca
 zero. Evaluation infrastructure errors produce no score and are reported separately.
 
 Two references are rerun on the evaluation machine: first-order Richardson extrapolation through the two finest
-levels (R_U, 0 points) and a generalized Richardson extrapolation with unknown exponents fitted by variable projection,
-tuned on public data only (R_W, 50 points), with R_U > R_W > 0. The score is 0 when R >= R_U,
+levels (R_U, 0 points) and probabilistic Richardson extrapolation with model averaging over asymptotic expansions,
+tuned on public data only (r4, R_W, 50 points), with R_U > R_W > 0. The score is 0 when R >= R_U,
 50 (R_U - R) / (R_U - R_W) when R_W <= R < R_U, and 100 - 50 R / R_W when R < R_W.
 
 # Development materials and data entry

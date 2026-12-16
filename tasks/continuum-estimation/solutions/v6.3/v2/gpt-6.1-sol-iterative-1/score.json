@@ -9,7 +9,7 @@
  "claimed_utc": "2026-12-03T13:16:13+00:00",
  "worker_pid": 914217,
  "status": "ok",
- "score": 56.129863942523706,
+ "score": 50.39814211027019,
  "finished_utc": "2026-12-03T13:23:08+00:00",
  "candidate": {
   "status": "ok",
@@ -21,5 +21,13 @@
   "max_wall_s": 1.747,
   "mean_loss": 0.002236644657195187,
   "data": "scored"
+ },
+ "rescored": {
+  "baseline": "continuum-estimation-v2-20261216T082023Z-b1e181",
+  "raw_error": 6.539767142938146,
+  "anchors": {
+   "weak": 9.073420782891008,
+   "strong": 6.592260271255104
+  }
  }
 }

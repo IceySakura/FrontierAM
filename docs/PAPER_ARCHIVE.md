@@ -2,6 +2,8 @@
 
 **先取公开仓库，不需要原服务器、API Key、Docker 或 GPU 就能复算已发布的分数和 TTS。** 有授权的维护者需要逐例记录、作答过程或原始数据时，再从私有仓库取对应目录。请勿把私有仓库或其中的材料提供给参评模型。
 
+首个固定分析版本：[paper-20261216-a](https://github.com/IceySakura/FrontierAM/releases/tag/paper-20261216-a)，在连续极限换 r4 之前。可直接下载[离线看板](https://github.com/IceySakura/FrontierAM/releases/download/paper-20261216-a/FrontierAM-dashboard.zip)并打开 `index.html`，或将[代码补充包](https://github.com/IceySakura/FrontierAM/releases/download/paper-20261216-a/FrontierAM-code-supplement.zip)解压到该标签的全新检出目录。补充包保留了当时工作目录中的双考十题、打分与网页依赖，包括在研代码；论文的测量分母以对应标签下的 CSV 为准。若要在旧版复算，先执行 `git switch --detach paper-20261216-a`，不要把不同标签的表混在一起。
+
 ## 1. 从公开表复算
 
 ```bash
@@ -16,6 +18,7 @@ python3 -I scripts/paper/reproduce.py
 公开分析数据的粒度：
 
 - [`experiment.csv`](../results/paper/experiment.csv)：一个正式作答一行，含版本、设置、尝试号、`run`、`submission`、原始指标、换算、终分、实际秒数、测试数、标价成本、token 和覆盖状态。基础设施未测不会充当模型零分；`invalid_submission` 与 `submission_failure` 是提交原因。`feedback_caveat` 标记历史反馈受影响但私测有效的作答。
+- [`behaviour.csv`](../results/paper/behaviour.csv)：按 `run` 对齐的命令、失败、编辑、编译、计时、测试与提交语言统计（首版标签后补）。命令类别基于规则识别、可以重叠，不能直接相加。`model_share` 是响应耗时之和除以开发用时，不是精确的空闲占比。
 - [`dual.csv`](../results/paper/dual.csv)：已经判决的双考终稿，含程序原始指标、双锚、耦合 G、核验 V、贡献 B 和判决。`P` 按该题同机原始指标换算，`T=V×B`，`S=G×√(P×T)`，空卷按规则记 0。没有判决不写成 0。评审档位须回到相应题面和独立评审材料看，不能从程序分推断。
 - [`snapshots.csv`](../results/paper/snapshots.csv)：一次测试请求一行，按 `run` 与终稿表关联。`submission` 指该次作答的**终稿**，测试快照的键是 `(run, test)`。`requested_at_seconds` 是提交时刻，`finished_at_seconds` 是反馈完成时刻。`public_score` 是当时的回执，`feedback_score` 是截至交卷可获得的反馈，不能推断模型一定读过。`private_score` 是独立评测的程序分，`actual_score` 是用于分析的实评分；双考没有快照评审时二者不能混用。空值不是 0。
 - [`exponential.csv`](../results/paper/exponential.csv)：匿名计分会话的时间比、有效性和分层权重。令 \(r_i\) 为本解用时除以同机参照组该例最快合格成员的用时，合格例 \(100/(1+r_i)\)，失败例 0，按权重求和；控制例未通过整格 0。`experiment.csv` 里的总体比值 R 不可直接代入该公式。
