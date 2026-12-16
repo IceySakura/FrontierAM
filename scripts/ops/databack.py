@@ -9,7 +9,7 @@ them with size and SHA-256. The staging repository holds hard links (no extra di
 cut at about 1.0 GiB of new content and pushed one at a time (GitHub refuses pushes over 2 GB). Rerunning adds or
 updates changed files only. Text files are scanned for credentials before anything is committed.
 
-Usage: databack.py [--dry-run] [--no-push]
+Usage: databack.py [--dry-run] [--no-push] [--with experiment] [--with dual] [--with paper]
 """
 
 import argparse
@@ -25,12 +25,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 STAGE = Path('/data/workspace/FrontierAM_databack')
-# HTTPS: pushes over SSH from this host stall after ~80 MiB (2026-11-23), HTTPS uploads run at full speed; the
-# credential helper reads the token file at push time, so no token is written to the config or a command line
-REMOTE = 'https://github.com/IceySakura/FrontierAM_databack.git'
-TOKEN_FILE = '/root/.frontieram/github.token'
+PROJECT = 'IceySakura/FrontierAM_databack'
+REMOTE = f'https://github.com/{PROJECT}.git'
 LFS_ABOVE = 100 * 2**20 - 1  # GitHub hard-rejects >=100 MiB; keep everything smaller off LFS
-BATCH = int(1.0 * 2**30)  # stay well under GitHub's ~2 GB push cap; 1.5 GiB still tripped postBuffer
+BATCH = 256 * 2**20
 # the paths sync_github.sh removes from the GitHub mirror
 TRACKED = re.compile(r'/tests/private/|/data/private/|/data/public/|/cases/private/|/docker_eval/private_pilot/'
                      r'|private_seeds\.json$|synthetic_private_manifest\.json$|suitesparse_private_provenance\.json$')
@@ -49,7 +47,7 @@ RAW_INCLUDE = [
     'species-tree-public-v1(1).zip', 'trajectory-covariance-public-v1(1).tar.gz',
 ]
 # large groups added only on request (--with): the set-aside IHVP v5 real-trace data (21 GiB, plain Git)
-OPTIONAL = {'ihvp-v5': ['ihvp-sequence-v5', 'ihvp-v5-data']}
+OPTIONAL = {'ihvp-v5': ['ihvp-sequence-v5', 'ihvp-v5-data'], 'experiment': [], 'dual': [], 'paper': []}
 # archives whose members are all present extracted next to them (checked 2026-11-23 by name and size)
 EXTRACTED = {
     'ihvp-v4/ihvp-hard-v4-with-guide.zip': 'raw/ihvp-v4, raw/ihvp-sequence-v4',
@@ -85,7 +83,34 @@ def sources(extra: tuple[str, ...] = ()) -> list[tuple[Path, str]]:
             rel = p.relative_to(RAW).as_posix()
             if rel not in EXTRACTED and not p.name.startswith('._'):
                 pairs.append((p, 'raw/' + rel))
-    return [(s, d) for s, d in pairs if s.exists()]
+    if 'experiment' in extra:
+        variants = RAW / 'experiment-variants'
+        for family in ('continuum-estimation-v3', 'blackbox-cubature-v6', 'fluorescence-deconvolution-v3',
+                       'conic-v4', 'conic-v4-final', 'fluorescence-deconvolution-v3-final'):
+            root = variants / family
+            if not root.is_dir():
+                continue
+            files = [variants / f'.{family}.seed', root / 'lock.json', root / 'seed.json', root / 'seeds.json',
+                     root / 'comparison.json', *root.glob('*-labels.json')]
+            for split in ('samples', 'feedback', 'pilot', 'scored'):
+                files.extend(p for p in (root / split).rglob('*') if p.suffix in ('.json', '.npy', '.npz'))
+            files.extend((root / 'replay').glob('*.json'))
+            files.extend((root / 'controls').glob('*/*.json'))
+            pairs += [(p, 'raw/' + str(p.relative_to(RAW))) for p in files]
+        for name in ('traj-r2-select', 'traj-r2-select-verify-20261216', 'fluorescence-v3-fast'):
+            pairs += [(p, 'raw/' + str(p.relative_to(RAW))) for p in (RAW / name).glob('*.json*')]
+    if 'dual' in extra:
+        for root in (ROOT / 'var/dual-ten').glob('*-v[0-9]*'):
+            if root.is_dir() and not root.is_symlink():
+                for name in ('samples.json', 'public.json', 'private.json', 'seeds.json', 'inputs.json'):
+                    pairs.append((root / name, f'dual-ten/{root.name}/{name}'))
+    if 'paper' in extra:
+        paper = ROOT / 'var/paper'
+        for name in ('statistics', 'evaluations', 'traces', 'submissions', 'reproducibility'):
+            pairs += [(p, 'paper/' + str(p.relative_to(paper))) for p in (paper / name).rglob('*')
+                      if not any(x.startswith('.') for x in p.relative_to(paper).parts)
+                      and p.suffix not in ('.tmp', '.log', '.lock', '.key', '.pem', '.part')]
+    return [(s, d) for s, d in pairs if s.is_file() and not s.is_symlink()]
 
 
 def sha256(path: Path) -> str:
@@ -132,13 +157,13 @@ def ensure_repo():
     helper = f'credential.{REMOTE.split("/IceySakura")[0]}.helper'
     git('config', '--unset-all', helper, check=False)
     git('config', '--add', helper, '')
-    git('config', '--add', helper,
-        f'!f() {{ test "$1" = get && echo username=x-access-token && echo "password=$(cat {TOKEN_FILE})"; }}; f')
+    git('config', '--add', helper, '!gh auth git-credential')
     git('lfs', 'install', '--local', quiet=True)
     for key, value in (('user.name', git('config', 'user.name', cwd=ROOT, quiet=True).strip()),
                        ('user.email', git('config', 'user.email', cwd=ROOT, quiet=True).strip()),
-                       ('core.compression', '1'), ('pack.window', '0'), ('core.bigFileThreshold', '50m'),
-                       ('http.postBuffer', str(2 * 2**30)), ('http.version', 'HTTP/1.1')):
+                       ('core.compression', '1'), ('pack.window', '0'), ('pack.threads', '1'),
+                       ('core.bigFileThreshold', '50m'), ('http.postBuffer', str(320 * 2**20)),
+                       ('http.version', 'HTTP/1.1')):
         git('config', key, value)
 
 
@@ -147,7 +172,9 @@ def push_pending(push: bool):
     if not push:
         return
     known = git('ls-remote', 'origin', 'refs/heads/main', quiet=True).split()
-    base = known[0] if known and subprocess.run(['git', 'cat-file', '-e', known[0]], cwd=STAGE).returncode == 0 else None
+    base = known[0] if known else None
+    if base and subprocess.run(['git', 'merge-base', '--is-ancestor', base, 'HEAD'], cwd=STAGE).returncode:
+        raise SystemExit('Remote backup has moved: reconcile it before pushing')
     commits = git('rev-list', '--reverse', 'HEAD' if base is None else f'{base}..HEAD', quiet=True).split()
     for sha in commits:
         git('push', '-q', 'origin', f'{sha}:refs/heads/main', quiet=True)
@@ -190,7 +217,7 @@ def set_lfs(big: list[str], sizes: dict, push: bool):
         write_attributes(current)
         commit_and_push(['.gitattributes'], 'LFS for files >=100 MiB', push)
     dropped = sorted(p for p in current - set(big) if (STAGE / p).is_file())
-    with ThreadPoolExecutor(8) as pool:
+    with ThreadPoolExecutor(2) as pool:
         digests = dict(zip(dropped, pool.map(lambda d: sha256(STAGE / d), dropped)))
     seen, batch, size = set(), [], 0
     for i, p in enumerate(dropped):
@@ -224,18 +251,34 @@ def main():
         raise SystemExit(f'credential-like strings found, nothing staged: {hits[:5]}')
     if args.dry_run:
         return
+    if not args.no_push:
+        repo = json.loads(subprocess.check_output(['gh', 'api', f'repos/{PROJECT}']))
+        if not repo['private'] or not repo['permissions']['push']:
+            raise SystemExit('Backup requires a private repository with write access')
     ensure_repo()
+    if git('diff', '--cached', '--name-only', quiet=True).strip():
+        raise SystemExit('Staging repository already has staged work')
     push_pending(not args.no_push)
+    manifest = STAGE / 'MANIFEST.sha256'
+    previous = {}
+    if manifest.exists():
+        for line in manifest.read_text().splitlines():
+            digest, path = line.split('  ', 1)
+            previous[path] = digest
     for s, d in pairs:
         place(s, STAGE / d)
+    # An incremental run must not demote or forget a previous optional data group.
+    big.extend(d for d in previous if d not in sizes and (STAGE / d).is_file()
+               and (STAGE / d).stat().st_size > LFS_ABOVE)
     set_lfs(big, sizes, not args.no_push)
     pending = set(git('ls-files', '-z', '--others', '--modified', '--exclude-standard', quiet=True).split('\0'))
     changed = [d for s, d in pairs if d in pending]
     print(json.dumps({'to_commit': len(changed)}), flush=True)
     # LFS files first (their upload does not count against the 2 GB pack limit), then plain files in ~1.0 GiB batches;
     # content seen before (by SHA-256) adds no new pack data
-    with ThreadPoolExecutor(8) as pool:
-        digests = dict(zip(changed, pool.map(lambda d: sha256(STAGE / d), changed)))
+    to_hash = list(dict.fromkeys([*changed, *(d for d in sizes if d not in previous)]))
+    with ThreadPoolExecutor(2) as pool:
+        digests = dict(zip(to_hash, pool.map(lambda d: sha256(STAGE / d), to_hash)))
     bigset = set(big)
     lfs_changed = [d for d in changed if d in bigset]
     if lfs_changed:
@@ -253,20 +296,11 @@ def main():
         n += 1
         commit_and_push(batch, f'data: batch {n}', not args.no_push)
     # manifest of everything in the backup, and the archives left out
-    all_digests = {}
-    with ThreadPoolExecutor(8) as pool:
-        for d, h in zip(sizes, pool.map(lambda d: digests.get(d) or sha256(STAGE / d), sizes)):
-            all_digests[d] = h
-    (STAGE / 'MANIFEST.sha256').write_text(''.join(f'{all_digests[d]}  {d}\n' for d in sorted(all_digests)))
-    rows = []
-    for rel, where in EXTRACTED.items():
-        p = RAW / rel
-        if p.exists():
-            rows.append(f'| `raw/{rel}` | {p.stat().st_size / 2**30:.2f} GiB | `{sha256(p)}` | {where} |')
-    (STAGE / 'EXCLUDED.md').write_text(
-        '# Archives not stored\n\nEvery member of these archives is stored extracted (checked by name and size on '
-        '2026-11-23), so the archives themselves are left out to keep large files out of Git LFS.\n\n'
-        '| archive | size | SHA-256 | members stored under |\n| --- | --- | --- | --- |\n' + '\n'.join(rows) + '\n')
+    all_digests = {**previous, **digests}
+    manifest.write_text(''.join(f'{all_digests[d]}  {d}\n' for d in sorted(all_digests)))
+    excluded = STAGE / 'EXCLUDED.md'
+    if not excluded.exists():
+        excluded.write_text('# Source archives\n\nSee scripts/ops/databack.py and the private releases for original packages.\n')
     (STAGE / 'README.md').write_text(
         '# FrontierAM data backup (private)\n\nPublic-feedback and held-out evaluation data of '
         '[FrontierAM](https://github.com/IceySakura/FrontierAM), which its GitHub mirror leaves out. Do not make this '
@@ -275,8 +309,11 @@ def main():
         '`scripts/ops/sync_github.sh` removes), at their paths in the main repository.\n'
         '- `raw/...`: raw task data from `var/raw` (author packages and the IHVP real-trace data), which is not in Git.\n'
         f'- Files >=100 MiB use Git LFS (`.gitattributes`, {len(big)} files); everything else is plain Git.\n'
-        '- `MANIFEST.sha256`: SHA-256 of every file (`sha256sum -c MANIFEST.sha256`). `EXCLUDED.md`: archives left out '
-        'because their contents are stored extracted.\n\n'
+        '- `dual-ten/`: evaluation pools and seeds. Restore to `var/dual-ten/`.\n'
+        '- `paper/`: research tables, evaluation evidence, sanitized trajectories and submitted programs. '
+        'See `docs/PAPER_ARCHIVE.md` in the main repository for layout, coverage and analysis instructions.\n'
+        '- `MANIFEST.sha256`: tracked dataset files (`sha256sum -c MANIFEST.sha256`). `EXCLUDED.md` describes '
+        'legacy package exclusions. See private Releases for large original packages.\n\n'
         'Restore: copy `tasks/` over a checkout of the main repository and `raw/` to `var/raw/`, after `git lfs pull` '
         'for the LFS files. Updated by `scripts/ops/databack.py` in the main repository.\n')
     commit_and_push(['MANIFEST.sha256', 'EXCLUDED.md', 'README.md'], 'manifest, excluded archives, README', not args.no_push)

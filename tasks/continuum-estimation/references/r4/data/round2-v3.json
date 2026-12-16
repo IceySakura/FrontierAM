@@ -1,0 +1,2534 @@
+{
+  "public_selection": "v3",
+  "round": 2,
+  "count": 168,
+  "metric": "R = 12 + mean(log10(clip(abs(z-t)/max(1,abs(t)),1e-12,1)))",
+  "control": {
+    "id": "r3",
+    "config": {
+      "family": "gre",
+      "r": "fine",
+      "s": "smooth",
+      "ell": "log16",
+      "select": "ml",
+      "nugget": 1e-08
+    },
+    "R": 8.0489756331452
+  },
+  "selected": {
+    "id": 99,
+    "config": {
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "both",
+      "odds": 0.03125,
+      "eta": 1e-11
+    },
+    "R": 7.37625802058526
+  },
+  "paired": {
+    "delta_R": -0.6727176125599338,
+    "SE_descriptive": 0.09636864813130405,
+    "lower_loss": 123,
+    "equal_loss": 0,
+    "higher_loss": 45,
+    "delta_from_round1": -0.013254803244178603
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "cpu_s": 25.510576244,
+    "wall_s": 25.513991685118526,
+    "max_rss_kib": 109364,
+    "max_control_s": 0.023504239972680807,
+    "max_shared_sweep_s": 0.14536622120067477
+  },
+  "round1_incumbent": {
+    "id": 129,
+    "config": {
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log"
+    },
+    "R": 7.389512823829438
+  },
+  "grid": [
+    {
+      "id": 1,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.389512823829438
+    },
+    {
+      "id": 2,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "em",
+      "odds": 0.03125,
+      "eta": 1e-11,
+      "R": 7.430214122029394
+    },
+    {
+      "id": 3,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "em",
+      "odds": 0.03125,
+      "eta": 1e-11,
+      "R": 7.378130638174977
+    },
+    {
+      "id": 4,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "em",
+      "odds": 0.03125,
+      "eta": 1e-11,
+      "R": 7.452107583443941
+    },
+    {
+      "id": 5,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "em",
+      "odds": 0.03125,
+      "eta": 1e-11,
+      "R": 7.405161751046176
+    },
+    {
+      "id": 6,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "em",
+      "odds": 0.03125,
+      "eta": 1e-06,
+      "R": 7.430214122020717
+    },
+    {
+      "id": 7,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "em",
+      "odds": 0.03125,
+      "eta": 1e-06,
+      "R": 7.378131055994808
+    },
+    {
+      "id": 8,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "em",
+      "odds": 0.03125,
+      "eta": 1e-06,
+      "R": 7.4521075834442865
+    },
+    {
+      "id": 9,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "em",
+      "odds": 0.03125,
+      "eta": 1e-06,
+      "R": 7.401857346330814
+    },
+    {
+      "id": 10,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "em",
+      "odds": 0.03125,
+      "eta": 0.001,
+      "R": 7.425759977570216
+    },
+    {
+      "id": 11,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "em",
+      "odds": 0.03125,
+      "eta": 0.001,
+      "R": 7.3892148082142155
+    },
+    {
+      "id": 12,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "em",
+      "odds": 0.03125,
+      "eta": 0.001,
+      "R": 7.438830775635301
+    },
+    {
+      "id": 13,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "em",
+      "odds": 0.03125,
+      "eta": 0.001,
+      "R": 7.3984560894551565
+    },
+    {
+      "id": 14,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "em",
+      "odds": 0.125,
+      "eta": 1e-11,
+      "R": 7.451674597677433
+    },
+    {
+      "id": 15,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "em",
+      "odds": 0.125,
+      "eta": 1e-11,
+      "R": 7.400075300796398
+    },
+    {
+      "id": 16,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "em",
+      "odds": 0.125,
+      "eta": 1e-11,
+      "R": 7.45987493469646
+    },
+    {
+      "id": 17,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "em",
+      "odds": 0.125,
+      "eta": 1e-11,
+      "R": 7.4107811207430405
+    },
+    {
+      "id": 18,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "em",
+      "odds": 0.125,
+      "eta": 1e-06,
+      "R": 7.45167718323072
+    },
+    {
+      "id": 19,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "em",
+      "odds": 0.125,
+      "eta": 1e-06,
+      "R": 7.400080460836664
+    },
+    {
+      "id": 20,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "em",
+      "odds": 0.125,
+      "eta": 1e-06,
+      "R": 7.459874934878512
+    },
+    {
+      "id": 21,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "em",
+      "odds": 0.125,
+      "eta": 1e-06,
+      "R": 7.410781136348729
+    },
+    {
+      "id": 22,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "em",
+      "odds": 0.125,
+      "eta": 0.001,
+      "R": 7.451769543305614
+    },
+    {
+      "id": 23,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "em",
+      "odds": 0.125,
+      "eta": 0.001,
+      "R": 7.4134244003538425
+    },
+    {
+      "id": 24,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "em",
+      "odds": 0.125,
+      "eta": 0.001,
+      "R": 7.448672777073871
+    },
+    {
+      "id": 25,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "em",
+      "odds": 0.125,
+      "eta": 0.001,
+      "R": 7.405774542315358
+    },
+    {
+      "id": 26,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "em",
+      "odds": 0.5,
+      "eta": 1e-11,
+      "R": 7.45101347522483
+    },
+    {
+      "id": 27,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "em",
+      "odds": 0.5,
+      "eta": 1e-11,
+      "R": 7.411293340671426
+    },
+    {
+      "id": 28,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "em",
+      "odds": 0.5,
+      "eta": 1e-11,
+      "R": 7.461167414810717
+    },
+    {
+      "id": 29,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "em",
+      "odds": 0.5,
+      "eta": 1e-11,
+      "R": 7.423837255989083
+    },
+    {
+      "id": 30,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "em",
+      "odds": 0.5,
+      "eta": 1e-06,
+      "R": 7.451016083423809
+    },
+    {
+      "id": 31,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "em",
+      "odds": 0.5,
+      "eta": 1e-06,
+      "R": 7.41130365376077
+    },
+    {
+      "id": 32,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "em",
+      "odds": 0.5,
+      "eta": 1e-06,
+      "R": 7.46116741483516
+    },
+    {
+      "id": 33,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "em",
+      "odds": 0.5,
+      "eta": 1e-06,
+      "R": 7.423836437233563
+    },
+    {
+      "id": 34,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "em",
+      "odds": 0.5,
+      "eta": 0.001,
+      "R": 7.452437376648662
+    },
+    {
+      "id": 35,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "em",
+      "odds": 0.5,
+      "eta": 0.001,
+      "R": 7.423958257043996
+    },
+    {
+      "id": 36,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "em",
+      "odds": 0.5,
+      "eta": 0.001,
+      "R": 7.4524386110819
+    },
+    {
+      "id": 37,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "em",
+      "odds": 0.5,
+      "eta": 0.001,
+      "R": 7.418330544607487
+    },
+    {
+      "id": 38,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "em",
+      "odds": 2,
+      "eta": 1e-11,
+      "R": 7.4626031839172455
+    },
+    {
+      "id": 39,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "em",
+      "odds": 2,
+      "eta": 1e-11,
+      "R": 7.447432608474586
+    },
+    {
+      "id": 40,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "em",
+      "odds": 2,
+      "eta": 1e-11,
+      "R": 7.467256915026486
+    },
+    {
+      "id": 41,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "em",
+      "odds": 2,
+      "eta": 1e-11,
+      "R": 7.442840077897062
+    },
+    {
+      "id": 42,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "em",
+      "odds": 2,
+      "eta": 1e-06,
+      "R": 7.462661588105938
+    },
+    {
+      "id": 43,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "em",
+      "odds": 2,
+      "eta": 1e-06,
+      "R": 7.447542561297922
+    },
+    {
+      "id": 44,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "em",
+      "odds": 2,
+      "eta": 1e-06,
+      "R": 7.467256929658321
+    },
+    {
+      "id": 45,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "em",
+      "odds": 2,
+      "eta": 1e-06,
+      "R": 7.442840069702876
+    },
+    {
+      "id": 46,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "em",
+      "odds": 2,
+      "eta": 0.001,
+      "R": 7.474294445251491
+    },
+    {
+      "id": 47,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "em",
+      "odds": 2,
+      "eta": 0.001,
+      "R": 7.453040895934383
+    },
+    {
+      "id": 48,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "em",
+      "odds": 2,
+      "eta": 0.001,
+      "R": 7.469914137075996
+    },
+    {
+      "id": 49,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "em",
+      "odds": 2,
+      "eta": 0.001,
+      "R": 7.462208607972859
+    },
+    {
+      "id": 50,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "shift",
+      "odds": 0.03125,
+      "eta": 1e-11,
+      "R": 7.43153233928831
+    },
+    {
+      "id": 51,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "shift",
+      "odds": 0.03125,
+      "eta": 1e-11,
+      "R": 7.377652468784042
+    },
+    {
+      "id": 52,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "shift",
+      "odds": 0.03125,
+      "eta": 1e-11,
+      "R": 7.455550328362521
+    },
+    {
+      "id": 53,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "shift",
+      "odds": 0.03125,
+      "eta": 1e-11,
+      "R": 7.400480180902225
+    },
+    {
+      "id": 54,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "shift",
+      "odds": 0.03125,
+      "eta": 1e-06,
+      "R": 7.431527208799046
+    },
+    {
+      "id": 55,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "shift",
+      "odds": 0.03125,
+      "eta": 1e-06,
+      "R": 7.380115366471554
+    },
+    {
+      "id": 56,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "shift",
+      "odds": 0.03125,
+      "eta": 1e-06,
+      "R": 7.4555503283624125
+    },
+    {
+      "id": 57,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "shift",
+      "odds": 0.03125,
+      "eta": 1e-06,
+      "R": 7.397369161239893
+    },
+    {
+      "id": 58,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "shift",
+      "odds": 0.03125,
+      "eta": 0.001,
+      "R": 7.429406242471246
+    },
+    {
+      "id": 59,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "shift",
+      "odds": 0.03125,
+      "eta": 0.001,
+      "R": 7.380544259402186
+    },
+    {
+      "id": 60,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "shift",
+      "odds": 0.03125,
+      "eta": 0.001,
+      "R": 7.44517694192155
+    },
+    {
+      "id": 61,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "shift",
+      "odds": 0.03125,
+      "eta": 0.001,
+      "R": 7.395139815910797
+    },
+    {
+      "id": 62,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "shift",
+      "odds": 0.125,
+      "eta": 1e-11,
+      "R": 7.430402965265234
+    },
+    {
+      "id": 63,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "shift",
+      "odds": 0.125,
+      "eta": 1e-11,
+      "R": 7.407638010160755
+    },
+    {
+      "id": 64,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "shift",
+      "odds": 0.125,
+      "eta": 1e-11,
+      "R": 7.427135060570454
+    },
+    {
+      "id": 65,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "shift",
+      "odds": 0.125,
+      "eta": 1e-11,
+      "R": 7.392790717625595
+    },
+    {
+      "id": 66,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "shift",
+      "odds": 0.125,
+      "eta": 1e-06,
+      "R": 7.4303918182064095
+    },
+    {
+      "id": 67,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "shift",
+      "odds": 0.125,
+      "eta": 1e-06,
+      "R": 7.405502690926518
+    },
+    {
+      "id": 68,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "shift",
+      "odds": 0.125,
+      "eta": 1e-06,
+      "R": 7.427135061051243
+    },
+    {
+      "id": 69,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "shift",
+      "odds": 0.125,
+      "eta": 1e-06,
+      "R": 7.392790704589092
+    },
+    {
+      "id": 70,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "shift",
+      "odds": 0.125,
+      "eta": 0.001,
+      "R": 7.430681062342919
+    },
+    {
+      "id": 71,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "shift",
+      "odds": 0.125,
+      "eta": 0.001,
+      "R": 7.4059664491293775
+    },
+    {
+      "id": 72,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "shift",
+      "odds": 0.125,
+      "eta": 0.001,
+      "R": 7.416953139086668
+    },
+    {
+      "id": 73,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "shift",
+      "odds": 0.125,
+      "eta": 0.001,
+      "R": 7.388803706250552
+    },
+    {
+      "id": 74,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "shift",
+      "odds": 0.5,
+      "eta": 1e-11,
+      "R": 7.46558025828547
+    },
+    {
+      "id": 75,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "shift",
+      "odds": 0.5,
+      "eta": 1e-11,
+      "R": 7.448655501114434
+    },
+    {
+      "id": 76,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "shift",
+      "odds": 0.5,
+      "eta": 1e-11,
+      "R": 7.448419890159677
+    },
+    {
+      "id": 77,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "shift",
+      "odds": 0.5,
+      "eta": 1e-11,
+      "R": 7.441828887829324
+    },
+    {
+      "id": 78,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "shift",
+      "odds": 0.5,
+      "eta": 1e-06,
+      "R": 7.465567384168374
+    },
+    {
+      "id": 79,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "shift",
+      "odds": 0.5,
+      "eta": 1e-06,
+      "R": 7.438203312517645
+    },
+    {
+      "id": 80,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "shift",
+      "odds": 0.5,
+      "eta": 1e-06,
+      "R": 7.448419890528508
+    },
+    {
+      "id": 81,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "shift",
+      "odds": 0.5,
+      "eta": 1e-06,
+      "R": 7.441828758040996
+    },
+    {
+      "id": 82,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "shift",
+      "odds": 0.5,
+      "eta": 0.001,
+      "R": 7.4665241171647585
+    },
+    {
+      "id": 83,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "shift",
+      "odds": 0.5,
+      "eta": 0.001,
+      "R": 7.438014236357333
+    },
+    {
+      "id": 84,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "shift",
+      "odds": 0.5,
+      "eta": 0.001,
+      "R": 7.439854796267117
+    },
+    {
+      "id": 85,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "shift",
+      "odds": 0.5,
+      "eta": 0.001,
+      "R": 7.419928216701088
+    },
+    {
+      "id": 86,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "shift",
+      "odds": 2,
+      "eta": 1e-11,
+      "R": 7.4783756529105005
+    },
+    {
+      "id": 87,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "shift",
+      "odds": 2,
+      "eta": 1e-11,
+      "R": 7.464236934932782
+    },
+    {
+      "id": 88,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "shift",
+      "odds": 2,
+      "eta": 1e-11,
+      "R": 7.480238236643759
+    },
+    {
+      "id": 89,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "shift",
+      "odds": 2,
+      "eta": 1e-11,
+      "R": 7.466035389081939
+    },
+    {
+      "id": 90,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "shift",
+      "odds": 2,
+      "eta": 1e-06,
+      "R": 7.478327603769879
+    },
+    {
+      "id": 91,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "shift",
+      "odds": 2,
+      "eta": 1e-06,
+      "R": 7.4579979190401025
+    },
+    {
+      "id": 92,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "shift",
+      "odds": 2,
+      "eta": 1e-06,
+      "R": 7.480238237011471
+    },
+    {
+      "id": 93,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "shift",
+      "odds": 2,
+      "eta": 1e-06,
+      "R": 7.4491081690862515
+    },
+    {
+      "id": 94,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "shift",
+      "odds": 2,
+      "eta": 0.001,
+      "R": 7.482084437385044
+    },
+    {
+      "id": 95,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "shift",
+      "odds": 2,
+      "eta": 0.001,
+      "R": 7.472164862007558
+    },
+    {
+      "id": 96,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "shift",
+      "odds": 2,
+      "eta": 0.001,
+      "R": 7.481665902008757
+    },
+    {
+      "id": 97,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "shift",
+      "odds": 2,
+      "eta": 0.001,
+      "R": 7.455255853782469
+    },
+    {
+      "id": 98,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "both",
+      "odds": 0.03125,
+      "eta": 1e-11,
+      "R": 7.4260797185491425
+    },
+    {
+      "id": 99,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "both",
+      "odds": 0.03125,
+      "eta": 1e-11,
+      "R": 7.37625802058526
+    },
+    {
+      "id": 100,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "both",
+      "odds": 0.03125,
+      "eta": 1e-11,
+      "R": 7.440272945100081
+    },
+    {
+      "id": 101,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "both",
+      "odds": 0.03125,
+      "eta": 1e-11,
+      "R": 7.393787126413361
+    },
+    {
+      "id": 102,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "both",
+      "odds": 0.03125,
+      "eta": 1e-06,
+      "R": 7.426077154572953
+    },
+    {
+      "id": 103,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "both",
+      "odds": 0.03125,
+      "eta": 1e-06,
+      "R": 7.377130663191217
+    },
+    {
+      "id": 104,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "both",
+      "odds": 0.03125,
+      "eta": 1e-06,
+      "R": 7.440272945100175
+    },
+    {
+      "id": 105,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "both",
+      "odds": 0.03125,
+      "eta": 1e-06,
+      "R": 7.398333193318696
+    },
+    {
+      "id": 106,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "both",
+      "odds": 0.03125,
+      "eta": 0.001,
+      "R": 7.425109543531964
+    },
+    {
+      "id": 107,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "both",
+      "odds": 0.03125,
+      "eta": 0.001,
+      "R": 7.381631743108732
+    },
+    {
+      "id": 108,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "both",
+      "odds": 0.03125,
+      "eta": 0.001,
+      "R": 7.432195950734213
+    },
+    {
+      "id": 109,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "both",
+      "odds": 0.03125,
+      "eta": 0.001,
+      "R": 7.399905386954154
+    },
+    {
+      "id": 110,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "both",
+      "odds": 0.125,
+      "eta": 1e-11,
+      "R": 7.4368641983111505
+    },
+    {
+      "id": 111,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "both",
+      "odds": 0.125,
+      "eta": 1e-11,
+      "R": 7.400652540697477
+    },
+    {
+      "id": 112,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "both",
+      "odds": 0.125,
+      "eta": 1e-11,
+      "R": 7.445550643202955
+    },
+    {
+      "id": 113,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "both",
+      "odds": 0.125,
+      "eta": 1e-11,
+      "R": 7.390524113737017
+    },
+    {
+      "id": 114,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "both",
+      "odds": 0.125,
+      "eta": 1e-06,
+      "R": 7.43685907704125
+    },
+    {
+      "id": 115,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "both",
+      "odds": 0.125,
+      "eta": 1e-06,
+      "R": 7.391871355546375
+    },
+    {
+      "id": 116,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "both",
+      "odds": 0.125,
+      "eta": 1e-06,
+      "R": 7.4455506437435535
+    },
+    {
+      "id": 117,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "both",
+      "odds": 0.125,
+      "eta": 1e-06,
+      "R": 7.39390555694241
+    },
+    {
+      "id": 118,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "both",
+      "odds": 0.125,
+      "eta": 0.001,
+      "R": 7.439439009090183
+    },
+    {
+      "id": 119,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "both",
+      "odds": 0.125,
+      "eta": 0.001,
+      "R": 7.40122921874045
+    },
+    {
+      "id": 120,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "both",
+      "odds": 0.125,
+      "eta": 0.001,
+      "R": 7.437994552098651
+    },
+    {
+      "id": 121,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "both",
+      "odds": 0.125,
+      "eta": 0.001,
+      "R": 7.3969472083440575
+    },
+    {
+      "id": 122,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "both",
+      "odds": 0.5,
+      "eta": 1e-11,
+      "R": 7.44334659846259
+    },
+    {
+      "id": 123,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "both",
+      "odds": 0.5,
+      "eta": 1e-11,
+      "R": 7.4212241126029195
+    },
+    {
+      "id": 124,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "both",
+      "odds": 0.5,
+      "eta": 1e-11,
+      "R": 7.46166102929763
+    },
+    {
+      "id": 125,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "both",
+      "odds": 0.5,
+      "eta": 1e-11,
+      "R": 7.414842537707438
+    },
+    {
+      "id": 126,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "both",
+      "odds": 0.5,
+      "eta": 1e-06,
+      "R": 7.443340595122413
+    },
+    {
+      "id": 127,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "both",
+      "odds": 0.5,
+      "eta": 1e-06,
+      "R": 7.414337982421989
+    },
+    {
+      "id": 128,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "both",
+      "odds": 0.5,
+      "eta": 1e-06,
+      "R": 7.461661029725353
+    },
+    {
+      "id": 129,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "both",
+      "odds": 0.5,
+      "eta": 1e-06,
+      "R": 7.413863403262192
+    },
+    {
+      "id": 130,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "both",
+      "odds": 0.5,
+      "eta": 0.001,
+      "R": 7.451927037690659
+    },
+    {
+      "id": 131,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "both",
+      "odds": 0.5,
+      "eta": 0.001,
+      "R": 7.417448465970742
+    },
+    {
+      "id": 132,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "both",
+      "odds": 0.5,
+      "eta": 0.001,
+      "R": 7.456198288958071
+    },
+    {
+      "id": 133,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "both",
+      "odds": 0.5,
+      "eta": 0.001,
+      "R": 7.413930606806544
+    },
+    {
+      "id": 134,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "both",
+      "odds": 2,
+      "eta": 1e-11,
+      "R": 7.462554947378785
+    },
+    {
+      "id": 135,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "both",
+      "odds": 2,
+      "eta": 1e-11,
+      "R": 7.4504042248997875
+    },
+    {
+      "id": 136,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "both",
+      "odds": 2,
+      "eta": 1e-11,
+      "R": 7.461083040970022
+    },
+    {
+      "id": 137,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "both",
+      "odds": 2,
+      "eta": 1e-11,
+      "R": 7.444546077960045
+    },
+    {
+      "id": 138,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "both",
+      "odds": 2,
+      "eta": 1e-06,
+      "R": 7.4625337588131355
+    },
+    {
+      "id": 139,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "both",
+      "odds": 2,
+      "eta": 1e-06,
+      "R": 7.447915939039211
+    },
+    {
+      "id": 140,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "both",
+      "odds": 2,
+      "eta": 1e-06,
+      "R": 7.461083041275753
+    },
+    {
+      "id": 141,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "both",
+      "odds": 2,
+      "eta": 1e-06,
+      "R": 7.437446048624226
+    },
+    {
+      "id": 142,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "tail": "both",
+      "odds": 2,
+      "eta": 0.001,
+      "R": 7.4739707687508234
+    },
+    {
+      "id": 143,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "tail": "both",
+      "odds": 2,
+      "eta": 0.001,
+      "R": 7.472969286401681
+    },
+    {
+      "id": 144,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "tail": "both",
+      "odds": 2,
+      "eta": 0.001,
+      "R": 7.468029467232815
+    },
+    {
+      "id": 145,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "tail": "both",
+      "odds": 2,
+      "eta": 0.001,
+      "R": 7.446842119072138
+    }
+  ]
+}

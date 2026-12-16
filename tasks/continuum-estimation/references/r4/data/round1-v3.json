@@ -1,0 +1,5344 @@
+{
+  "public_selection": "v3",
+  "round": 1,
+  "count": 168,
+  "metric": "R = 12 + mean(log10(clip(abs(z-t)/max(1,abs(t)),1e-12,1)))",
+  "control": {
+    "id": "r3",
+    "config": {
+      "family": "gre",
+      "r": "fine",
+      "s": "smooth",
+      "ell": "log16",
+      "select": "ml",
+      "nugget": 1e-08
+    },
+    "R": 8.0489756331452
+  },
+  "selected": {
+    "id": 129,
+    "config": {
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log"
+    },
+    "R": 7.389512823829438
+  },
+  "paired": {
+    "delta_R": -0.659462809315755,
+    "SE_descriptive": 0.09439574409359719,
+    "lower_loss": 124,
+    "equal_loss": 0,
+    "higher_loss": 44
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "cpu_s": 31.400866947,
+    "wall_s": 31.445160132832825,
+    "max_rss_kib": 131332,
+    "max_control_s": 0.030863096937537193,
+    "max_shared_sweep_s": 0.19238249491900206
+  },
+  "grid": [
+    {
+      "id": 1,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.114620023819246
+    },
+    {
+      "id": 2,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.93945366927325
+    },
+    {
+      "id": 3,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.956642551951443
+    },
+    {
+      "id": 4,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 8.062326382799155
+    },
+    {
+      "id": 5,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.952420287775366
+    },
+    {
+      "id": 6,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.931212832615239
+    },
+    {
+      "id": 7,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 8.03006464587497
+    },
+    {
+      "id": 8,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.957549067528065
+    },
+    {
+      "id": 9,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.936461445811483
+    },
+    {
+      "id": 10,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.148472218512607
+    },
+    {
+      "id": 11,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.9396590112144665
+    },
+    {
+      "id": 12,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.9691894187070575
+    },
+    {
+      "id": 13,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 8.071762922182607
+    },
+    {
+      "id": 14,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.9403126176943015
+    },
+    {
+      "id": 15,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.947544584584694
+    },
+    {
+      "id": 16,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 8.049512855353223
+    },
+    {
+      "id": 17,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.94609593911067
+    },
+    {
+      "id": 18,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.933138443678179
+    },
+    {
+      "id": 19,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.070561116855934
+    },
+    {
+      "id": 20,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.917072708722482
+    },
+    {
+      "id": 21,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.9260269218997905
+    },
+    {
+      "id": 22,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 8.046792415794451
+    },
+    {
+      "id": 23,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.931519125340701
+    },
+    {
+      "id": 24,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.916693554632529
+    },
+    {
+      "id": 25,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 8.01616221898469
+    },
+    {
+      "id": 26,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.943444070415193
+    },
+    {
+      "id": 27,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.907706140169038
+    },
+    {
+      "id": 28,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.142548088062256
+    },
+    {
+      "id": 29,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.958281936570448
+    },
+    {
+      "id": 30,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.9254252851688465
+    },
+    {
+      "id": 31,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 8.080216055285801
+    },
+    {
+      "id": 32,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.9612133024677165
+    },
+    {
+      "id": 33,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.926333891713499
+    },
+    {
+      "id": 34,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 8.016370928856382
+    },
+    {
+      "id": 35,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.95704804188069
+    },
+    {
+      "id": 36,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.931938557553319
+    },
+    {
+      "id": 37,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.176412146352614
+    },
+    {
+      "id": 38,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.959403986387959
+    },
+    {
+      "id": 39,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.936632456880354
+    },
+    {
+      "id": 40,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 8.113619016220138
+    },
+    {
+      "id": 41,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.947054941815901
+    },
+    {
+      "id": 42,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.926138832860711
+    },
+    {
+      "id": 43,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 8.048946764207471
+    },
+    {
+      "id": 44,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.961224223032252
+    },
+    {
+      "id": 45,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.934157086981403
+    },
+    {
+      "id": 46,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.104994947803878
+    },
+    {
+      "id": 47,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.9349634821546875
+    },
+    {
+      "id": 48,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.909027813188501
+    },
+    {
+      "id": 49,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 8.050519195595404
+    },
+    {
+      "id": 50,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.939522140503729
+    },
+    {
+      "id": 51,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.913412134323091
+    },
+    {
+      "id": 52,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 8.012457049463531
+    },
+    {
+      "id": 53,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.941842318783598
+    },
+    {
+      "id": 54,
+      "mix": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.908202213286878
+    },
+    {
+      "id": 55,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 7.814161379533408
+    },
+    {
+      "id": 56,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.458591559695201
+    },
+    {
+      "id": 57,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.429117405121056
+    },
+    {
+      "id": 58,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.685095276237878
+    },
+    {
+      "id": 59,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.478648748989651
+    },
+    {
+      "id": 60,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.457690075570509
+    },
+    {
+      "id": 61,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.618681568951841
+    },
+    {
+      "id": 62,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.487066922085854
+    },
+    {
+      "id": 63,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.472559284201966
+    },
+    {
+      "id": 64,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 7.905194747137226
+    },
+    {
+      "id": 65,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.441988657683246
+    },
+    {
+      "id": 66,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.414842851300735
+    },
+    {
+      "id": 67,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.743020609328102
+    },
+    {
+      "id": 68,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.469713785849083
+    },
+    {
+      "id": 69,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.452642796759655
+    },
+    {
+      "id": 70,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.631138541111984
+    },
+    {
+      "id": 71,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.475992023647558
+    },
+    {
+      "id": 72,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.465513070964603
+    },
+    {
+      "id": 73,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 7.7635246357293095
+    },
+    {
+      "id": 74,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.437941497737638
+    },
+    {
+      "id": 75,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.414058385422681
+    },
+    {
+      "id": 76,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.694225496000673
+    },
+    {
+      "id": 77,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.46733601649375
+    },
+    {
+      "id": 78,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.429968019164015
+    },
+    {
+      "id": 79,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.6069025601233795
+    },
+    {
+      "id": 80,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.490397557167581
+    },
+    {
+      "id": 81,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.461816919644369
+    },
+    {
+      "id": 82,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 7.774710140713408
+    },
+    {
+      "id": 83,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.461406079960733
+    },
+    {
+      "id": 84,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.428458928807859
+    },
+    {
+      "id": 85,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.662708531231895
+    },
+    {
+      "id": 86,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.4965651529938
+    },
+    {
+      "id": 87,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.43156441885737
+    },
+    {
+      "id": 88,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.606090643913769
+    },
+    {
+      "id": 89,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.473863560560364
+    },
+    {
+      "id": 90,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.469852182061131
+    },
+    {
+      "id": 91,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 7.861725249042097
+    },
+    {
+      "id": 92,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.457634473093374
+    },
+    {
+      "id": 93,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.432150186620207
+    },
+    {
+      "id": 94,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.725769518557732
+    },
+    {
+      "id": 95,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.46000578210368
+    },
+    {
+      "id": 96,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.425249512232985
+    },
+    {
+      "id": 97,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.617406222279617
+    },
+    {
+      "id": 98,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.4819594424203615
+    },
+    {
+      "id": 99,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.469408657315567
+    },
+    {
+      "id": 100,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 7.713051621339498
+    },
+    {
+      "id": 101,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.44605026538054
+    },
+    {
+      "id": 102,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.43127980753933
+    },
+    {
+      "id": 103,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.683706751632703
+    },
+    {
+      "id": 104,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.474949699041671
+    },
+    {
+      "id": 105,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.420378088293977
+    },
+    {
+      "id": 106,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.602129812593993
+    },
+    {
+      "id": 107,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.479836347840499
+    },
+    {
+      "id": 108,
+      "mix": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.467975492966968
+    },
+    {
+      "id": 109,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 7.8025627817206304
+    },
+    {
+      "id": 110,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.453162920065294
+    },
+    {
+      "id": 111,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.414624534131271
+    },
+    {
+      "id": 112,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.712931272026465
+    },
+    {
+      "id": 113,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.474468200271964
+    },
+    {
+      "id": 114,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.433323168690997
+    },
+    {
+      "id": 115,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.671572382764644
+    },
+    {
+      "id": 116,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.468221226029104
+    },
+    {
+      "id": 117,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.484785132370072
+    },
+    {
+      "id": 118,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 7.911589869301469
+    },
+    {
+      "id": 119,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.460202738477833
+    },
+    {
+      "id": 120,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.408099454882148
+    },
+    {
+      "id": 121,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.75492297809645
+    },
+    {
+      "id": 122,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.469704850288336
+    },
+    {
+      "id": 123,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.429217200735314
+    },
+    {
+      "id": 124,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.658101094931622
+    },
+    {
+      "id": 125,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.48139231752787
+    },
+    {
+      "id": 126,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.476797233001045
+    },
+    {
+      "id": 127,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 7.806429454114361
+    },
+    {
+      "id": 128,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.438996347371345
+    },
+    {
+      "id": 129,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.389512823829438
+    },
+    {
+      "id": 130,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.7198556050990526
+    },
+    {
+      "id": 131,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.447839506438026
+    },
+    {
+      "id": 132,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.406921544429622
+    },
+    {
+      "id": 133,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.657841695594264
+    },
+    {
+      "id": 134,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.46007485655927
+    },
+    {
+      "id": 135,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.4531967122115335
+    },
+    {
+      "id": 136,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 7.782302129425046
+    },
+    {
+      "id": 137,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.459077166881051
+    },
+    {
+      "id": 138,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.441034224058644
+    },
+    {
+      "id": 139,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.685574348722624
+    },
+    {
+      "id": 140,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.486513272092602
+    },
+    {
+      "id": 141,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.432865868889267
+    },
+    {
+      "id": 142,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.657480400998989
+    },
+    {
+      "id": 143,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.477430205416526
+    },
+    {
+      "id": 144,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.489122632623414
+    },
+    {
+      "id": 145,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 7.89496408785851
+    },
+    {
+      "id": 146,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.496703287126529
+    },
+    {
+      "id": 147,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.4347234850945245
+    },
+    {
+      "id": 148,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.759871279270178
+    },
+    {
+      "id": 149,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.4582086208327985
+    },
+    {
+      "id": 150,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.452848047928013
+    },
+    {
+      "id": 151,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.656712688382352
+    },
+    {
+      "id": 152,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.4890194316052145
+    },
+    {
+      "id": 153,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.4895358546341875
+    },
+    {
+      "id": 154,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 7.778600904348487
+    },
+    {
+      "id": 155,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.462829049416789
+    },
+    {
+      "id": 156,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.4102451724152285
+    },
+    {
+      "id": 157,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.709506795432188
+    },
+    {
+      "id": 158,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.454629415365484
+    },
+    {
+      "id": 159,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.40676167471003
+    },
+    {
+      "id": 160,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.657563839886761
+    },
+    {
+      "id": 161,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.4768085500037875
+    },
+    {
+      "id": 162,
+      "mix": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.426795457583254
+    },
+    {
+      "id": 163,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.025368051840992
+    },
+    {
+      "id": 164,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.467730426159293
+    },
+    {
+      "id": 165,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.468886898217589
+    },
+    {
+      "id": 166,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.837573469022665
+    },
+    {
+      "id": 167,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.479176635953177
+    },
+    {
+      "id": 168,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.479123254527478
+    },
+    {
+      "id": 169,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.665519062256041
+    },
+    {
+      "id": 170,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.501556712716414
+    },
+    {
+      "id": 171,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.50764918912403
+    },
+    {
+      "id": 172,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.11549807961857
+    },
+    {
+      "id": 173,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.472033596546699
+    },
+    {
+      "id": 174,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.432786368075721
+    },
+    {
+      "id": 175,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.894316383254217
+    },
+    {
+      "id": 176,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.440031673815022
+    },
+    {
+      "id": 177,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.424398309734151
+    },
+    {
+      "id": 178,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.674363240414631
+    },
+    {
+      "id": 179,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.471327352713515
+    },
+    {
+      "id": 180,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.509906808441098
+    },
+    {
+      "id": 181,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.047813164656427
+    },
+    {
+      "id": 182,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.43707301135588
+    },
+    {
+      "id": 183,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.440803602033986
+    },
+    {
+      "id": 184,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.839468230631354
+    },
+    {
+      "id": 185,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.43784435115554
+    },
+    {
+      "id": 186,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.426958580189437
+    },
+    {
+      "id": 187,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.68454811591013
+    },
+    {
+      "id": 188,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.503289215155398
+    },
+    {
+      "id": 189,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.496794945425724
+    },
+    {
+      "id": 190,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.02086493355232
+    },
+    {
+      "id": 191,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.481571697523641
+    },
+    {
+      "id": 192,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.486296658833871
+    },
+    {
+      "id": 193,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.787036262865746
+    },
+    {
+      "id": 194,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.508194477997087
+    },
+    {
+      "id": 195,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.494835362823643
+    },
+    {
+      "id": 196,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.652659827610511
+    },
+    {
+      "id": 197,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.500525724245081
+    },
+    {
+      "id": 198,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.509104128495117
+    },
+    {
+      "id": 199,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.094189274073827
+    },
+    {
+      "id": 200,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.516209896227638
+    },
+    {
+      "id": 201,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.51589767989007
+    },
+    {
+      "id": 202,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.8862076643625745
+    },
+    {
+      "id": 203,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.462177987973594
+    },
+    {
+      "id": 204,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.47906699324598
+    },
+    {
+      "id": 205,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.677488681756361
+    },
+    {
+      "id": 206,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.502192987888668
+    },
+    {
+      "id": 207,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.508428407120507
+    },
+    {
+      "id": 208,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 7.991930157108783
+    },
+    {
+      "id": 209,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.477521611798743
+    },
+    {
+      "id": 210,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.466239233030261
+    },
+    {
+      "id": 211,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.78665070315048
+    },
+    {
+      "id": 212,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.440811879399521
+    },
+    {
+      "id": 213,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.446988282179426
+    },
+    {
+      "id": 214,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.684461729216222
+    },
+    {
+      "id": 215,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.449355492776412
+    },
+    {
+      "id": 216,
+      "mix": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.446281436292928
+    },
+    {
+      "id": 217,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 7.951113367079588
+    },
+    {
+      "id": 218,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.471453192216539
+    },
+    {
+      "id": 219,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.482746293051621
+    },
+    {
+      "id": 220,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.7765674248554415
+    },
+    {
+      "id": 221,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.459269243415065
+    },
+    {
+      "id": 222,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.48006079611507
+    },
+    {
+      "id": 223,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.621306267632344
+    },
+    {
+      "id": 224,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.509601143782292
+    },
+    {
+      "id": 225,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.496400386958041
+    },
+    {
+      "id": 226,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.010253609287128
+    },
+    {
+      "id": 227,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.446381020998186
+    },
+    {
+      "id": 228,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.465329437674065
+    },
+    {
+      "id": 229,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.822346095577696
+    },
+    {
+      "id": 230,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.4323782178803794
+    },
+    {
+      "id": 231,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.435142526691599
+    },
+    {
+      "id": 232,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.626893785332383
+    },
+    {
+      "id": 233,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.47286650906654
+    },
+    {
+      "id": 234,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.481982836232037
+    },
+    {
+      "id": 235,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 7.953764862552167
+    },
+    {
+      "id": 236,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.435296662886093
+    },
+    {
+      "id": 237,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.456331181192607
+    },
+    {
+      "id": 238,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.756853546876603
+    },
+    {
+      "id": 239,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.422608438419579
+    },
+    {
+      "id": 240,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.4495457204441315
+    },
+    {
+      "id": 241,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.627310965250816
+    },
+    {
+      "id": 242,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.470274891016022
+    },
+    {
+      "id": 243,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.457933056832419
+    },
+    {
+      "id": 244,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 7.948625619577081
+    },
+    {
+      "id": 245,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.517541699000922
+    },
+    {
+      "id": 246,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.492870490982919
+    },
+    {
+      "id": 247,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.735283496834041
+    },
+    {
+      "id": 248,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.4718456841317895
+    },
+    {
+      "id": 249,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.483435997436674
+    },
+    {
+      "id": 250,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.629166205237162
+    },
+    {
+      "id": 251,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.484633301741029
+    },
+    {
+      "id": 252,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.494928364830692
+    },
+    {
+      "id": 253,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 7.991327989463413
+    },
+    {
+      "id": 254,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.515868636964173
+    },
+    {
+      "id": 255,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.508062860289212
+    },
+    {
+      "id": 256,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.79798779962779
+    },
+    {
+      "id": 257,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.488239819022942
+    },
+    {
+      "id": 258,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.460674510834818
+    },
+    {
+      "id": 259,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.64508937946773
+    },
+    {
+      "id": 260,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.4876653717476715
+    },
+    {
+      "id": 261,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.503175922698866
+    },
+    {
+      "id": 262,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 7.944579821930086
+    },
+    {
+      "id": 263,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.46955701932534
+    },
+    {
+      "id": 264,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.477921345448085
+    },
+    {
+      "id": 265,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.742790480979817
+    },
+    {
+      "id": 266,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.430725834951356
+    },
+    {
+      "id": 267,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.458485736865329
+    },
+    {
+      "id": 268,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.646012641251922
+    },
+    {
+      "id": 269,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.447699835760632
+    },
+    {
+      "id": 270,
+      "mix": [
+        6,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.4373981936592
+    },
+    {
+      "id": 271,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.029649425995526
+    },
+    {
+      "id": 272,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.49237800246417
+    },
+    {
+      "id": 273,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.465104056393229
+    },
+    {
+      "id": 274,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.8242689222958495
+    },
+    {
+      "id": 275,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.4981003859465165
+    },
+    {
+      "id": 276,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.485263295319352
+    },
+    {
+      "id": 277,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.726362963753625
+    },
+    {
+      "id": 278,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.533506711526144
+    },
+    {
+      "id": 279,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.53979335852484
+    },
+    {
+      "id": 280,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.10511972837188
+    },
+    {
+      "id": 281,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.49087902054265
+    },
+    {
+      "id": 282,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.459943642766829
+    },
+    {
+      "id": 283,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.898350297707881
+    },
+    {
+      "id": 284,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.487476510595845
+    },
+    {
+      "id": 285,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.478003214534257
+    },
+    {
+      "id": 286,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.724566554646611
+    },
+    {
+      "id": 287,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.505942197157298
+    },
+    {
+      "id": 288,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.496611608578307
+    },
+    {
+      "id": 289,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.009970687101552
+    },
+    {
+      "id": 290,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.465036620699459
+    },
+    {
+      "id": 291,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.436330769877888
+    },
+    {
+      "id": 292,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.829652837153718
+    },
+    {
+      "id": 293,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.4564387261236345
+    },
+    {
+      "id": 294,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.414528675739781
+    },
+    {
+      "id": 295,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.706728570258801
+    },
+    {
+      "id": 296,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.498485423775525
+    },
+    {
+      "id": 297,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.493495875532083
+    },
+    {
+      "id": 298,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.003633481391356
+    },
+    {
+      "id": 299,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.507831731738096
+    },
+    {
+      "id": 300,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.463176420511843
+    },
+    {
+      "id": 301,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.829266442338875
+    },
+    {
+      "id": 302,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.499757356431091
+    },
+    {
+      "id": 303,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.49842836722782
+    },
+    {
+      "id": 304,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.71249983445795
+    },
+    {
+      "id": 305,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.52705706802367
+    },
+    {
+      "id": 306,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.535243340873558
+    },
+    {
+      "id": 307,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.099396933087483
+    },
+    {
+      "id": 308,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.484038024774481
+    },
+    {
+      "id": 309,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.487158500662271
+    },
+    {
+      "id": 310,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.8943587712725884
+    },
+    {
+      "id": 311,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.442130599831085
+    },
+    {
+      "id": 312,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.452086422201257
+    },
+    {
+      "id": 313,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.700844423223027
+    },
+    {
+      "id": 314,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.504945564658005
+    },
+    {
+      "id": 315,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.514003679638034
+    },
+    {
+      "id": 316,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 7.98882343459366
+    },
+    {
+      "id": 317,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.481116269253854
+    },
+    {
+      "id": 318,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.439392386703807
+    },
+    {
+      "id": 319,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 7.829084307291243
+    },
+    {
+      "id": 320,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.4329359087228575
+    },
+    {
+      "id": 321,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.432934031292855
+    },
+    {
+      "id": 322,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.690111604765383
+    },
+    {
+      "id": 323,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.487988757361312
+    },
+    {
+      "id": 324,
+      "mix": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.451489591424386
+    },
+    {
+      "id": 325,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.178922671332638
+    },
+    {
+      "id": 326,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.699085331683794
+    },
+    {
+      "id": 327,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.674529567063261
+    },
+    {
+      "id": 328,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 8.009963222771567
+    },
+    {
+      "id": 329,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.6645796668049195
+    },
+    {
+      "id": 330,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.647330098925892
+    },
+    {
+      "id": 331,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.827452508206325
+    },
+    {
+      "id": 332,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.729029436412867
+    },
+    {
+      "id": 333,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.728592000881298
+    },
+    {
+      "id": 334,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.301430457739693
+    },
+    {
+      "id": 335,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.679249415940966
+    },
+    {
+      "id": 336,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.589287730664772
+    },
+    {
+      "id": 337,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 8.105705991777192
+    },
+    {
+      "id": 338,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.621356536023102
+    },
+    {
+      "id": 339,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.599234881600818
+    },
+    {
+      "id": 340,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.854752579549723
+    },
+    {
+      "id": 341,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.688474966172434
+    },
+    {
+      "id": 342,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.713281691385241
+    },
+    {
+      "id": 343,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.21389379464135
+    },
+    {
+      "id": 344,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.6757522698364955
+    },
+    {
+      "id": 345,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.620326696660787
+    },
+    {
+      "id": 346,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 8.019739798961947
+    },
+    {
+      "id": 347,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.632656744621299
+    },
+    {
+      "id": 348,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.605767697836198
+    },
+    {
+      "id": 349,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.8559303458601475
+    },
+    {
+      "id": 350,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.697610908206684
+    },
+    {
+      "id": 351,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "flat",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.708563261762417
+    },
+    {
+      "id": 352,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.20382425759902
+    },
+    {
+      "id": 353,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.692195675571294
+    },
+    {
+      "id": 354,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.679675592865837
+    },
+    {
+      "id": 355,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 8.010483371527815
+    },
+    {
+      "id": 356,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.685253293611954
+    },
+    {
+      "id": 357,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.713948772127576
+    },
+    {
+      "id": 358,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.828171704875971
+    },
+    {
+      "id": 359,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.7279255682437515
+    },
+    {
+      "id": 360,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "flat",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.733788904430655
+    },
+    {
+      "id": 361,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.307226995839143
+    },
+    {
+      "id": 362,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.704116369904049
+    },
+    {
+      "id": 363,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.646663436726174
+    },
+    {
+      "id": 364,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 8.133245525382373
+    },
+    {
+      "id": 365,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.666915799164625
+    },
+    {
+      "id": 366,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.640306565099797
+    },
+    {
+      "id": 367,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.88955224863888
+    },
+    {
+      "id": 368,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.691407243023586
+    },
+    {
+      "id": 369,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "sqrt",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.69467119025896
+    },
+    {
+      "id": 370,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "mean",
+      "R": 8.215217408182728
+    },
+    {
+      "id": 371,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "median",
+      "R": 7.677402648509284
+    },
+    {
+      "id": 372,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 0.8,
+      "action": "log",
+      "R": 7.649011151603754
+    },
+    {
+      "id": 373,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "mean",
+      "R": 8.004528452526316
+    },
+    {
+      "id": 374,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "median",
+      "R": 7.647166450242345
+    },
+    {
+      "id": 375,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.0,
+      "action": "log",
+      "R": 7.637395566572714
+    },
+    {
+      "id": 376,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "mean",
+      "R": 7.88260751063887
+    },
+    {
+      "id": 377,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "median",
+      "R": 7.679521369777045
+    },
+    {
+      "id": 378,
+      "mix": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "integer": "classic",
+      "scale": "central",
+      "beta": 1.3,
+      "action": "log",
+      "R": 7.698586629252816
+    }
+  ]
+}

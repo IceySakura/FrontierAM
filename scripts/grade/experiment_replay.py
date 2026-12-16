@@ -23,11 +23,13 @@ from scripts.grade.experiment_panel import MODELS, SETTINGS, panel, read
 from scripts.seal.experiment_variants import PLANS, home, sha, source
 
 
-def driver(family):
-    """Bind a *new* instance to the pilot paths and hashes. Never patch the registered task or its globals."""
+def driver(family, split='pilot'):
+    """Use the original grading image on a candidate's pilot or reference feedback pool."""
+    if split not in ('feedback', 'pilot'):
+        raise ValueError('only pilot and feedback are available for evaluation')
     base = TASKS[f'{family}-{PLANS[family][0]}']
     lock = read(home(family) / 'lock.json')
-    pool = home(family) / 'pilot'
+    pool = home(family) / split
     if family == 'blackbox-cubature':
         which = 'public'
         paths = {'oracle': source(family).parents[1] / 'grader/oracle.py', 'public': pool / 'cases.json'}
@@ -35,9 +37,9 @@ def driver(family):
     else:
         which = 'feedback'
         paths = {'feedback': pool, 'scored': pool}
-        hashes = {which: lock['pools']['pilot']['sha256']}
+        hashes = {which: lock['pools'][split]['sha256']}
     frozen = {**base.lock(), 'data': {k: str(v) for k, v in paths.items()}, 'data_sha256': hashes,
-              'cases': {which: lock['pools']['pilot']['count']}}
+              'cases': {which: lock['pools'][split]['count']}}
 
     class Pilot(type(base)):
         case_paths = paths
