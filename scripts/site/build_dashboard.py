@@ -405,10 +405,13 @@ def monitor_page() -> str:
 
 def task_page(task: dict) -> str:
     status = '<span class="tag stop">评测暂停</span>' if task.get('status') == 'paused' else ''
+    # The experiment board can still be using a program-only version of a newer dual task.
+    version = task['result_groups'][0]['version'] if task['result_groups'] else task['current_version']
+    problem = task.get('statements_by_version', {}).get(version, task['statement'])
     body = [f'<h1>{html.escape(task.get("name", task["title"]))} {status}</h1><p class="lead">{html.escape(task["category"])} · '
             f'{md(task["summary"])[3:-4]}</p>',
             '<h2>题目背景</h2>', md(task['background_md']),
-            f'<details><summary>公开题面原文（给模型的版本）</summary><div class="md">{md(statement(task["statement"]))}</div></details>',
+            f'<details><summary>公开题面原文（给模型的版本）</summary><div class="md">{md(statement(problem))}</div></details>',
             '<h2>评测依据</h2>', md(task['judge_md']),
             '<h2>Baseline：做法与本机实测结果</h2>', md(task['baseline_md']),
             *(['<h2>结果解读</h2>', insight_rows(task)] if task.get('insights') else []),

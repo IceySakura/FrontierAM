@@ -13,10 +13,10 @@
       "tasks/blackbox-cubature/versions/v5/workspace/task/THEORY_PROBLEM.md"
     ]
   },
-  "background_md": "多维数值积分（cubature）。函数只能通过查询得到，考察在固定查询预算下怎样选点和估计：准蒙特卡洛（Sobol、数字网）、自适应求积（Genz–Malik、pcubature）、周期函数的格点与梯形规则，以及先识别函数结构再换专门方法。隐藏函数有三族：周期 ridge（fourier）、Genz 乘积峰，以及 2–3 条方向各异、带折点的 ridge 叠加。",
-  "judge_md": "- **协议**：程序经标准输入输出按 JSON Lines 查询函数值，每次最多 512 个点，每例最多 2048 个点。\n- **正式集**：144 例（出题人 B、C 两组切分），三族 × 四个维度。\n- **资源**：每例全新进程，1 CPU、2 GiB、30 秒墙钟；任一例失败、超时或违反协议，整份提交记 0 分。\n- **原始指标**：每例 log10 相对误差截到 \\([-15, 0]\\)，与本机重跑的 HumanPortfolio-v1 同例配对，增益截到 \\([-2, 2]\\)，按族×维度平均、维度平均、三族平均得 \\(G\\)。\n- **换算**：\\(G \\ge 0\\) 为 \\(50 + 25\\,G\\)；\\(G < 0\\) 为 \\(\\max(0,\\,50\\,(G - G_0)/(-G_0))\\)，\\(G_0\\) 为普通蒙特卡洛的增益。",
-  "baseline_md": "| 参照 | 方法 | 增益 \\(G\\) | 记分 | 单例最长 |\n| --- | --- | --- | --- | --- |\n| 弱参照 | 普通蒙特卡洛（2048 个独立均匀点取平均） | −0.713 | 0 | 0.20 秒 |\n| 强参照 | HumanPortfolio-v1（2、5 维 pcubature，3、8 维 QMCPy 数字网） | 0 | 50 | 0.92 秒 |\n\n本机评测核实测（private 144 例）。",
-  "notes_md": "- v2 用同种子的折点 ridge 叠加替换出题人的 4 次多项式 ridge（认出方向即可精确积分）；fourier 与乘积峰原样保留。\n- 出题人原指标（三族中位数的中位数）只由 fourier 一族决定、参照顺序在切分间反转，改用配对增益；两处改动待出题人确认。\n- 给模型的样例是出题人的 12 例试跑包（Genz 风格族），public 反馈为 A 组每个（族，维度）2 例共 24 例。",
+  "background_md": "多维黑盒积分考察在固定查询预算下如何选点、估计积分。实验题 v4 混合随机方向的样条、平面波、可分离项与局域峰。程序只通过逐点查询获得函数值，看不到公式和参数。双考 v5 的理论要求与逐例失败规则不用于本榜。",
+  "judge_md": "- **协议**：标准输入输出 JSON Lines，每批最多 512 个点，每例最多 2048 个点。\n- **实验题 v4**：2、3、5、8 维各 64 个计分例，共 256 例。24 个样例可通过服务查询，128 个留出例用于反馈。\n- **资源与失败**：每例全新进程，单核、2 GiB、30 秒墙钟。任一例提交失败、超时或违反协议使整份得 0；设施故障未测。\n- **原始指标**：每例的 log10 相对误差截到 \\([-15,0]\\)。以同例强参照误差减去本解误差，截到 \\([-2,2]\\)，先在各维度内平均，再对四个维度等权平均得 \\(G\\)。\n- **换算**：\\(G\\ge0\\) 得 \\(50+25G\\)；否则得 \\(\\max(0,50(G-G_0)/(-G_0))\\)。满分 100，强参照 50。",
+  "baseline_md": "本机 256 例：普通蒙特卡洛的配对增益 \\(G_0=-1.121905\\)，得 0；强参照 v4-r2 的 \\(G=0\\)，得 50。最慢分别为 0.920 和 8.822 秒。\n\n在 152 个公开样例与反馈例上按维度从近百个配置中选择。2 维使用张量 Gauss–Legendre，3、5、8 维使用贝叶斯核求积。见 `references/v4-r2/CALIBRATION.md`。",
+  "notes_md": "实验榜按 v4 的私有集计算终评和 TTS。公开测试回执展示模型开发时实际收到的分数，不用事后重算结果替换。",
   "result_groups": [
     {
       "title": "协议 v6.3（单轮 1 小时 / 迭代 4 小时；2026-11-10 起） · 新生成器（每例结构随机，样例、留出反馈与计分集同分布），2026-12-14 全部模型跑齐后替代原版本",
@@ -641,7 +641,7 @@
     {
       "dir": "v2",
       "registry": "blackbox-cubature-v2",
-      "note": "多项式族换成折点 ridge 叠加，三族都计分（当前版本）"
+      "note": "多项式族换成折点 ridge 叠加，三族都计分"
     },
     {
       "dir": "v3",
@@ -696,7 +696,7 @@
     {
       "dir": "v4",
       "registry": "blackbox-cubature-v4",
-      "note": "只有程序半边：随机混合函数类（2–7 个分量：spline_ridge / peak / wave_field / separable），d∈{2,3,5,8} 每维 64 例，预算 2048；按维度配对增益计分，强参照为按维度挑的已发表方法组合，朴素蒙特卡洛为 0 分锚点。公开基线 2026-12-03 合格（G0 = −1.2344）。当时失败即整份 0 分"
+      "note": "当前实验主榜版本：每维 64 个随机混合函数，按维度等权平均配对增益，强参照 v4-r2。任一例提交失败整份记 0。"
     },
     {
       "dir": "v5",
@@ -705,20 +705,19 @@
     }
   ],
   "locations": {
-    "statement": "versions/v5/workspace/task/{DUAL,problem,THEORY_PROBLEM}.md",
-    "public": "versions/v5/data/public/（不给模型的反馈集，只在内部仓库）",
-    "private": "versions/v5/data/private/（只在内部仓库）",
-    "grader": "arena/operator_drivers/blackbox_cubature_v5.py（继承 v4，开 --failures-capped）",
-    "references": "references/r1/mc（0 分）、references/r1/portfolio（50 分）",
+    "statement": "实验题 versions/v4/workspace/problem.md；双考题 versions/v5/workspace/task/{DUAL,problem,THEORY_PROBLEM}.md",
+    "public": "实验题 versions/v4/workspace/samples/（样例表和精确积分，函数只可查询）",
+    "private": "实验题 versions/v4/data/public/（反馈）和 versions/v4/data/private/（计分），仅维护端",
+    "grader": "实验题 arena/operator_drivers/blackbox_cubature_v4.py；双考题另用 v5",
+    "references": "实验题 references/r1/mc/（普通 MC）、references/v4-r2/source/（逐维求积）",
     "frontier": "frontier/FRONTIER.md（理论前沿表的出处与核对状态）"
   },
   "v63_data": {
     "samples": [
-      "出题人试跑包 12 例（environment/public-dev）",
-      "示例提交（Sobol）"
+      "24 个可查询样例，每维 6 个"
     ],
-    "public": "A 组 24 例（三族 × 四个维度 × 2）",
-    "groups": "折点 ridge 叠加、fourier ridge、乘积峰",
+    "public": "128 个留出例，每维 32 个",
+    "groups": null,
     "feedback": {
       "task": "blackbox-cubature-v2",
       "category": "family",
@@ -729,5 +728,14 @@
     }
   },
   "insights": [],
-  "board": true
+  "board": true,
+  "statements_by_version": {
+    "v4": {
+      "kind": "tar",
+      "path": ".runtime-ops/blackbox-cubature-v4/public.tar",
+      "members": [
+        "problem.md"
+      ]
+    }
+  }
 }

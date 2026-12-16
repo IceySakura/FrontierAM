@@ -17,4 +17,4 @@
 
 ## 处置
 
-可用 `scripts/analyze/cubature_feedback_audit.py` 核对当前面板并定位异动。`scripts/rounds/cubature-v4-feedback-reruns.sh --check` 检查原尝试及 128 例反馈锚点；正式修复任务先等待共用资源释放，只给上述两个模型安排 v4 第 2 次迭代。保留第 1 次；第 2 次按原时限和原客户端重新开发，不按分数择优。新尝试须逐份复核反馈、完成私有终评并重画本次尝试的 TTS 才能切换；不自动发布。独立 v6 候选回放评估的是原冻结面板，不能与本次 v4 重测混用。
+可用 `scripts/analyze/cubature_feedback_audit.py` 核对当前面板并定位异动。`scripts/rounds/cubature-v4-feedback-reruns.sh --check` 检查原尝试及 128 例反馈锚点。12-16 15:37（UTC+8）两个模型同时启动 v4 第 2 次迭代，使用独立开发槽，与参照扫描和 Flash 单轮并行。保留第 1 次；第 2 次按原时限和原客户端重新开发，不按分数择优。新尝试须完成私有终评、核对实际反馈并重画本次尝试的 TTS 才能切换；不自动发布。独立 v6 候选回放评估的是原冻结面板，不能与本次 v4 重测混用。

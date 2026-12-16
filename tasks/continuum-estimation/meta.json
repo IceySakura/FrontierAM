@@ -4,18 +4,18 @@
   "name": "continuum-estimation",
   "title": "由正离散步长的观测估计连续极限",
   "category": "数值分析 / 外推",
-  "summary": "给出 4–5 个正离散步长上的数值结果，估计步长趋于 0 时的极限值；每例 60 秒，按相对误差的批量平均计分。",
+  "summary": "根据 4–5 个正步长上的观测估计连续极限。每例 60 秒，按 256 例的平均截断对数误差计分。",
   "statement": {
     "kind": "tar",
-    "path": ".runtime-ops/continuum-estimation/public.tar",
+    "path": ".runtime-ops/continuum-estimation-v2/public.tar",
     "members": [
       "problem.md"
     ]
   },
   "background_md": "数值计算常在若干离散步长上给出近似值，需要外推到连续极限（Richardson 外推）。收敛阶未知、网格不均匀时，经典的一阶外推误差较大；概率外推（如基于高斯过程的 GRE）对收敛阶和误差结构建模，能更稳健地估计极限。",
-  "judge_md": "- **输入**：x、y 两个等长数组（4 或 5 个值，x 为不同的正数，未排序）。\n- **正式集**：45 例。原 60 个 primary 例按真值排序每 4 个取 1 的 15 例，自 2026-11-26 起改作迭代设置的留出反馈集（此前反馈用的是工作区里带真值的 8 个样例，正式集为全部 60 例）；另有 15 例不利情形只作诊断，不计分。\n- **资源**：每例全新受限进程（Landlock + seccomp），1 CPU、2 GiB 内存 + 2 GiB swap、60 秒墙钟（含启动）。\n- **有效性**：任一例输出无效、缺失、超时或失败，整份提交记 0 分。\n- **原始指标**：每例 \\(|z-t|/\\max(1,|t|)\\)，45 例等权平均得 \\(E\\)。\n- **换算**：一阶 Richardson 的误差为 \\(U\\)、GRE（参照 r2，2026-11-30 起）为 \\(W\\)：\\(E \\ge U\\) 记 0；\\(W \\le E < U\\) 为 \\(50\\,(U-E)/(U-W)\\)；\\(E < W\\) 为 \\(100 - 50\\,E/W\\)。",
-  "baseline_md": "| 参照 | 方法 | 整批损失（45 例） | 记分 |\n| --- | --- | --- | --- |\n| 弱参照 | 一阶 Richardson（最小两个步长） | 0.0176266 | 0 |\n| 强参照 r2 | GRE（Oates 等 2024），网格在 23 个公开例上调过：收敛阶与长度尺度网格不变，只保留 Matérn 5/2 与高斯两个光滑核 | 0.00151877 | 50 |\n\n本机评测核在 45 个计分例上实测（2026-11-30）。选择规则与调参记录见 `tasks/continuum-estimation/references/r2/`；出题人原网格（r1，四个核）为 0.00160119，旧分数留档为各格的 `score.gre-r1.json`。",
-  "notes_md": "- 原包要求原生 ARM64；本机用同版本（Python 3.11.15 / NumPy 1.26.4 / SciPy 1.12.0）在 x86-64 上重建运行时，评分器只改架构检查，并为 v6.3 反馈加一个由 8 个公开例子组成的 public 分区。\n- 出题人说明 1.0.1 未重跑参照；按本仓库约定在本机重跑，强参照与记录相差 0.5%。\n- 题面中“开发限 300 秒”一句已去掉，开发时限由协议规定。",
+  "judge_md": "- **输入**：4 或 5 个互异的正步长及其观测值，不保证排序。离散化的阶数、余项结构与大小未知。\n- **数据**：每例从六类数值计算机制中抽取。8 个样例、128 个反馈例、256 个计分例独立抽样，真值文件只含极限。\n- **资源与失败**：每例全新进程，单核、2 GiB、60 秒墙钟（含启动）；任何一例无效、缺失或超时使整份提交得 0，设施故障未测。\n- **原始指标**：\\(E=12+\\mathrm{mean}\\log_{10}\\mathrm{clip}(|z-t|/\\max(1,|t|),10^{-12},1)\\)。\\(E\\) 每降低 1，截断误差的几何均值缩小 10 倍。\n- **换算**：\\(E\\ge U\\) 得 0；\\(W\\le E<U\\) 得 \\(50(U-E)/(U-W)\\)；\\(E<W\\) 得 \\(100-50E/W\\)。满分 100，强参照 50。",
+  "baseline_md": "本机 256 个计分例：一阶 Richardson（最细两层）\\(U=9.073421\\)，得 0；强参照 r3 为概率 Richardson 外推 GRE（Oates 等，2024），\\(W=7.453552\\)，得 50。\n\n在 136 个公开样例和反馈例上从四类文献方法的 68 个配置中选定。使用细阶数网格、Matérn 5/2 与高斯核、对数长度尺度网格和剖面似然。选择过程见 `references/r3/CALIBRATION.md`。",
+  "notes_md": "原题面中对强参照的描述仍是首次抽样选中的变量投影法。重新抽样后同一规则选中了 GRE，当前的反馈和终评均使用 GRE。上方保留评测时实际提供的题面。",
   "result_groups": [
     {
       "title": "协议 v6.3（单轮 1 小时 / 迭代 4 小时；2026-11-10 起） · 新生成器（每例结构随机，样例、留出反馈与计分集同分布），2026-12-14 全部模型跑齐后替代原版本",
@@ -608,26 +608,31 @@
       ]
     }
   ],
-  "current_version": "v1",
+  "current_version": "v2",
   "versions": [
     {
       "dir": "v1",
       "registry": "continuum-estimation",
-      "note": "出题人 1.0.1，移植到 x86-64，本机重测锚点（当前版本）"
+      "note": "出题人 1.0.1，移植到 x86-64，本机重测锚点"
+    },
+    {
+      "dir": "v2",
+      "registry": "continuum-estimation-v2",
+      "note": "实验主榜：六类数值计算机制，8 个样例、128 个留出反馈例、256 个计分例。按平均对数误差计分。"
     }
   ],
   "locations": {
-    "statement": "versions/v1/statement.md",
-    "public": "公开包 task/environment/public（8 个例子含真值，给模型，也是 public 反馈集）",
-    "private": "维护包 task/tests/private（primary 60 例、audit 15 例，只在内部机器）",
-    "grader": "维护包 task/tests/grade.py（移植改动见 versions/v1/task.json）；arena/operator_drivers/continuum.py",
-    "references": "维护包 operator/references/zero（0 分）、five（50 分）"
+    "statement": "versions/v2/statement.md",
+    "public": "versions/v2/workspace/public/dev/（含真值的样例）",
+    "private": "versions/v2/data/public/（反馈）、versions/v2/data/private/scored/（计分），仅维护端",
+    "grader": "arena/operator_drivers/continuum_v2.py",
+    "references": "references/zero/（一阶 Richardson）、references/r3/source/（GRE）"
   },
   "v63_data": {
     "samples": [
       "8 个公开例子（public/dev，含真值）"
     ],
-    "public": "15 个不发给模型的反馈例（60 个 primary 例按真值排序每 4 个取 1，正式计分只用其余 45 例；2026-11-26 前为与样例相同的 8 例）",
+    "public": "128 个留出例，独立于样例和正式集",
     "groups": null,
     "feedback": {
       "task": "continuum-estimation",

@@ -377,7 +377,9 @@ def cell(task: str, score: dict) -> tuple[str, str]:
             valid, scored = score['valid_scored_cases'], score['scored_cases']
             whole = (f'，总体 \\(R = {score["relative_time"]:.3f}\\)' if score.get('relative_time') is not None
                      else f'；不合格：{reasons}')
-            return (f'{valid}/{scored} 个计分例合格{whole}（\\(r\\)：逐例用时 ÷ 7 方法参照组该例最快成员）',
+            count = len(score.get('member_valid_cases') or {})
+            panel = f'{count} 方法参照组' if count else '参照组'
+            return (f'{valid}/{scored} 个计分例合格{whole}（\\(r\\)：逐例用时 ÷ {panel}该例最快成员）',
                     '逐例 \\(100/(1+r)\\)，不合格例记 0；按精度、场景、族、母矩阵逐层等权平均')
         if score.get('status') != 'ok':
             return f'无效提交（{len(failed)} 例不合格）', '任一用例不合格记 0'
