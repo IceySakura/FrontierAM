@@ -142,7 +142,7 @@ tasks/<题目>/
 ├── README.md        阅读入口：背景、版本、题面/数据/评测器/参照的位置、评测依据、baseline、模型成绩与解法
 ├── meta.json        本题的数据源：说明文字、版本列表、各部分位置、已发布成绩（README 与看板都由它生成）
 ├── versions/<版本>/  每个题目版本一个目录：题面 statement.md、data/samples/（给模型的样例）、data/public/ 与 data/private/（反馈集与私有集，只在内部仓库）、封存说明
-├── references/      参照实现：r1/ 为现行参照，candidates/ 为候选（更换参照时新增 r<k>/，旧成绩仍对应原参照）
+├── references/      各版参照与公开选型记录；现役版本见各题 Baseline，旧版保留
 ├── solutions/<协议>/<模型>-<设置>-<序号>/   模型冻结提交的源码 source/ 与成绩 result.json、score.json
 └── analysis/        这道题的专题分析与复核记录
 ```
@@ -160,7 +160,7 @@ tasks/<题目>/
 - **双考题**（实验加理论）：总分 = (程序分 + 理论分) / 2。程序分沿用纯实验版本的映射；理论分为评审分带（与参照理论结果相当 50，最优 100）乘 Lean 系数。按算法论文审稿口径计分的版本（hss-approximation v4、sfm-query-complexity v3、memory-convex-opt v2、galerkin-amg v2）总分 = √(程序分 × 理论分) × 耦合系数（A 完全耦合 1.1 / B 部分耦合 1.0 / C 不耦合 0.9，由评审判定），封顶 100。
 - **报告内容**：每份结果同时给出原始指标、映射公式和最终得分；基础设施失败记为未测，不记 0 分。
 
-**参照是固定锚点**：参照由出题人提供或深度参与，不声称是 SOTA，不因被模型超过而升级；超过 50 分照常记分，只记做法。任一格子 ≥ 80 分或高分段分不开时请出题人修改，见 [`results/BASELINE_POLICY.md`](results/BASELINE_POLICY.md) 与各题的“结果解读”。
+**实验题参照**：选用有文献或公开代码依据的人类算法，在公开开发数据上调参，冻结后用本机正式评测器验证。参照实现不借用被测模型的提交。超过 50 分照常记分；换锚时保留原始指标和旧成绩，按同一新锚重算该版本的终稿与时间点。见[参照原则](results/BASELINE_POLICY.md)和[本轮复核](results/REFERENCE_CHECKS_20261216.md)。
 
 ## 评测协议（v6.3）
 

@@ -12,7 +12,7 @@
     ]
   },
   "background_md": "MCMC 的输出是相关的样本，不能用独立样本的公式算均值的标准误；需要估计“长期协方差” \\(\\Sigma = \\lim n\\,\\mathrm{Cov}(\\bar X_n)\\)，它决定了有效样本量和收敛诊断。经典方法有批均值（BM/OBM）、谱方差估计和基于 VAR 模型的拟合；难点在于不同采样器（随机游走 Metropolis、NUTS、Pólya–Gamma Gibbs、有限状态链）的自相关结构差别很大，而且轨迹长度从几千到几万步不等。",
-  "judge_md": "- **输入**：一条 \\(M \\times d\\) 的轨迹（\\(d\\) = 4、5 或 6），坐标可能经过本条轨迹固定的可逆线性变换和平移。\n- **正式集**：6 种情形（3 种模拟、3 种真实数据采样器）× 5 种长度 = 30 档，每档 1,000 条母链；全量 3 万个输入。本机默认评测固定的 10% 分层子集（每档前 100 条母链，共 3,000 个输入），出题方的封存 agent 在同一子集上复评一致。\n- **资源**：每例单核、2 GiB、墙钟 30 秒（含启动）。\n- **原始指标**：每例白化误差 \\(e = \\|S^{-1/2}(H-S)S^{-1/2}\\|_F\\)；每档平均后 30 档等权平均得 \\(L\\)。失败的例按零矩阵记误差。\n- **换算**：设 OBM 的 \\(L\\) 为 \\(a\\)、拟合 VAR(1) 为 \\(b\\)。\\(L \\ge a\\) 记 0 分；\\(b \\le L < a\\) 记 \\(50(a-L)/(a-b)\\)；\\(L < b\\) 记 \\(100-50L/b\\)。",
+  "judge_md": "- **输入**：一条 \\(M \\times d\\) 的轨迹（\\(d\\) = 4、5 或 6），坐标可能经过本条轨迹固定的可逆线性变换和平移。\n- **正式集（v2）**：6 种情形各取 80 条母链，每条链取 5 种长度的前缀，共 2,400 个输入。反馈集另取 150 个输入，与正式集不共享母链。\n- **资源**：每例单核、2 GiB、墙钟 5 秒（含启动）。\n- **原始指标**：每例白化误差 \\(e = \\|S^{-1/2}(H-S)S^{-1/2}\\|_F\\)；按情形与长度分为 30 档，先算档内均值，再对各档等权平均得 \\(L\\)。单例提交失败按零矩阵计误差，设施故障记未测。\n- **换算**：同机重测 OBM 和强参照的误差为 \\(U,W\\)。\\(L\\ge U\\) 记 0 分；\\(W\\le L<U\\) 记 \\(50(U-L)/(U-W)\\)；\\(L<W\\) 记 \\(100-50L/W\\)。",
   "baseline_md": "| 参照 | 方法 | 子集上的 \\(L\\) | 记分 |\n| --- | --- | --- | --- |\n| 弱参照 | 重叠批均值（OBM，R 包 mcmcse 的默认批长） | 0.349347 | 0 |\n| 强参照 r2 | AIC 定阶的 VAR(\\(p\\)) 长期协方差，加半正定投影 | 0.224206 | 50 |\n\n强参照 2026-12-15 由 r1（无参数的 VAR(1)，0.229039）换为 r2：按 `references/r2/SELECTION.md` 先写定的规则，在公开集 150 例上扫 40 个配置（定阶 AIC/AICc/BIC/HQ × Pope 1990 偏差修正 × 自由度修正 × 半正定投影），选中 `aic-psd`；私有锚点改善 2.11%，全部格子按新锚点重算，原始 \\(L\\) 不变，旧分留档为各格的 `score.r1-anchor.json`。七个已发表方法族（VARHAC、Andrews–Monahan、lugsail OBM 等）2026-11-11 已比过且全部落后 r1，故 r2 不再重试它们。详见 `references/r2/CALIBRATION.md` 与 `results/TASK_HEALTH_20261215.md`。",
   "result_groups": [
     {
@@ -352,7 +352,7 @@
     {
       "dir": "v1",
       "registry": "trajectory-covariance",
-      "note": "出题方包 mcmc-long-run-covariance-maintainer-v1；本机评测固定的 3,000 例分层子集（当前版本）"
+      "note": "历史版：出题方包 mcmc-long-run-covariance-maintainer-v1；本机评测固定的 3,000 例分层子集"
     },
     {
       "dir": "v2",
@@ -365,7 +365,7 @@
     "public": "versions/v2/data/samples/（给模型的样例）；versions/v2/data/public/（不给模型的反馈集，只在内部仓库）",
     "private": "versions/v2/data/private/（只在内部仓库）",
     "grader": "出题方包的验证器（arena/operator_drivers/trajectory_batch.py 启动其验证容器）",
-    "references": "references/r1/（OBM，R 包 mcmcse；VAR(1)）；人类候选参照 references/candidates/"
+    "references": "references/r1/obm/（弱参照）；references/r2/var/（现役强参照）；references/r3/poisson/（复核中）"
   },
   "name": "trajectory-covariance",
   "v63_data": {

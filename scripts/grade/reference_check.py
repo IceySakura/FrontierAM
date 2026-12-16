@@ -49,14 +49,25 @@ def pair(task, runtime, split, n, version, out):
     if not previous:
         raise ValueError('no incumbent in this partition')
     old = read_json(baseline_path(task.name)) if public else None
-    job = enqueue_reference(store, runtime, task, kind='baseline', note=f'candidate {version} {split}', isolation='shared')
-    write_json(out / f'{split}-job.json', dict(job=job, previous=previous['id']))
-    run_workers(SimpleNamespace(store=store.root, workers=1, drain=True), job_ids=[job])
+    receipt = out / f'{split}-job.json'
+    if receipt.is_file():
+        prior_job = read_json(receipt)
+        if prior_job['previous'] != previous['id']:
+            raise RuntimeError(f'{split}: incumbent changed since the original measurement')
+        job = prior_job['job']
+    else:
+        job = enqueue_reference(store, runtime, task, kind='baseline', note=f'candidate {version} {split}',
+                                isolation='shared')
+        write_json(receipt, dict(job=job, previous=previous['id']))
+    if not (store.root / 'jobs/done' / f'{job}.json').is_file():
+        run_workers(SimpleNamespace(store=store.root, workers=1, drain=True), job_ids=[job])
     done = read_json(store.root / 'jobs/done' / f'{job}.json')
-    if store.active_baseline(task.name)['id'] != previous['id'] or not done.get('qualified'):
+    baseline = read_json(store.baseline_root(task.name) / done['submission'] / 'baseline.json')
+    if (store.active_baseline(task.name)['id'] != previous['id'] or not done.get('qualified')
+            or baseline['job'] != job or done['task'] != task.name):
         raise RuntimeError(f'{split}: incumbent changed or no usable pair, see {job}')
-    parts = read_json(store.result_dir(job) / 'grade/metrics.json')['parts']
-    result = dict(task=task.name, reference_version=version, job=job, slot=done['slot'], baseline=done['submission'],
+    parts = baseline['metrics']['parts']
+    result = dict(task=task.name, reference_version=version, job=job, slot=baseline['slot'], baseline=done['submission'],
                   previous=previous['id'], cases=n, max_s={})
     for which in ('weak', 'strong'):
         part = parts[which]
@@ -88,13 +99,17 @@ def trajectory_suite(task, n, version, out):
                            submission=None, isolation='shared', cap_s=3600, hold=False)
     # Only this scheduling process uses the candidate when freezing the two source trees.
     # Graders read the frozen pair; no configuration or pointer is changed in the repository.
-    old = TASKS[TRAJ]
-    try:
-        TASKS[TRAJ] = task
-        record = cmd_suite(args)
-    finally:
-        TASKS[TRAJ] = old
-    write_json(out / 'scored-job.json', dict(suite=record['id'], previous=OLD_TRAJ))
+    receipt = out / 'scored-job.json'
+    if receipt.is_file():
+        record = read_json(FORMAL / 'suites' / (read_json(receipt)['suite'] + '.json'))
+    else:
+        old = TASKS[TRAJ]
+        try:
+            TASKS[TRAJ] = task
+            record = cmd_suite(args)
+        finally:
+            TASKS[TRAJ] = old
+        write_json(receipt, dict(suite=record['id'], previous=OLD_TRAJ))
     jobs = [s['job'] for s in record['shards']]
     run_workers(SimpleNamespace(store=FORMAL, workers=1, drain=True), job_ids=jobs)
     times = {'weak': [], 'strong': []}
@@ -132,14 +147,12 @@ def run(target):
     out = OUT / f'{name}-{version}'
     out.mkdir(parents=True, exist_ok=True)
     with (out / 'measure.lock').open('a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.flock(lock, fcntl.LOCK_EX)
         for split, n in [('feedback', public_n), ('scored', private_n)]:
             dest = out / f'{split}.json'
             if dest.is_file():
                 result = read_json(dest)
             else:
-                if (out / f'{split}-job.json').exists():
-                    raise RuntimeError(f'{split}: inspect previous job before any retry')
                 for key, value in PUBLIC[name]['env'].items():
                     if split == 'feedback':
                         os.environ[key] = value

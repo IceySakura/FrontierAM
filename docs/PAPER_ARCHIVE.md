@@ -115,4 +115,6 @@ python3 scripts/ops/package_release.py restore trajectory --out recovered/raw
 
 在有完整工作代码的原机执行 `python3 scripts/paper/checkpoint.py`，它自行领取单核租约，更新补测索引、脱敏轨迹、提交、评测增量、工作区及标定材料。开发槽满载时可加 `--kind grade` 使用非优先的共享评分槽。加 `--sync` 通过已登录的 GitHub CLI 写入私库；也可通过 `--token-file` 指定已有凭证文件路径。加 `--after PID ...` 则在指定的本轮控制进程退出时依次收存；它不发起评测、不重试模型、不改公开榜单，也无常驻服务。旧评测增量保留，回算同一篇论文时固定使用同一对仓库截面。
 
-`raw/fluorescence-v3-fast/source` 是可直接评测的参照目录，备份及恢复时必须使用独立文件副本。原评测器要求每个源码文件只有一个硬链接，不能用 `cp -al` 从私库挂回这个目录。
+长轮次同时用 `nexus/.venv/bin/python scripts/paper/checkpoint.py --milestones 11 --after PID ... --kind grade --sync` 监听这三条新版评测队列的进度。开发结束数或有最终判决的格数每跨过 11 的倍数时做一次增量备份；首次启动与已归档的 `attempts.csv` 比对，按题、模型和设置去重。无效提交是终局，设施故障不是。`--milestones` 是中途备份，保留不加该选项的 `--after` 收尾进程；两者共用同一把备份锁。本轮结束后自动退出。
+
+候选的公开选型和正式复核见[人类参照复核](../results/REFERENCE_CHECKS_20261216.md)。`raw/fluorescence-v3-fast/source` 与 `raw/fluor-v3-r5/source` 是可直接评测的参照目录，备份及恢复时必须使用独立文件副本。原评测器要求每个源码文件只有一个硬链接，不能用 `cp -al` 从私库挂回这些目录。
