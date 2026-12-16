@@ -2,7 +2,8 @@
 (results/BASELINE_POLICY.md: every cell of the task is rescored on the new anchors). The candidates' per-case results
 do not change; only the anchors move.
 
-fluorescence-deconvolution-v2: E (mean of min(1, nMSE)) is mapped with the active baseline's U (weak) and W (strong).
+continuum-estimation-v2 and fluorescence-deconvolution-v2: the original log loss or capped nMSE is mapped
+with the active baseline's U (weak) and W (strong).
 blackbox-cubature-v4: the paired gain G is recomputed from the candidate's per-case log10 errors against the active
 baseline's strong rows and G0 from its weak rows, and mapped as the driver maps them.
 
@@ -23,7 +24,8 @@ from arena.tasks import TASKS
 
 ROOT = Path(__file__).resolve().parents[2]
 STORE = ROOT / 'var/stores/store-v63'
-CELLS = {'fluorescence-deconvolution-v2': 'fluorescence-deconvolution/solutions/v6.3/v2',
+CELLS = {'continuum-estimation-v2': 'continuum-estimation/solutions/v6.3/v2',
+         'fluorescence-deconvolution-v2': 'fluorescence-deconvolution/solutions/v6.3/v2',
          'blackbox-cubature-v4': 'blackbox-cubature/solutions/v6.3/v4'}
 
 
@@ -44,7 +46,7 @@ def rescore(task: str, cell: dict, parts: dict) -> dict | None:
     candidate = cell.get('candidate') or {}
     if candidate.get('status') != 'ok':
         return None                      # an invalid submission keeps its 0
-    if task == 'fluorescence-deconvolution-v2':
+    if task in ('continuum-estimation-v2', 'fluorescence-deconvolution-v2'):
         weak, strong = parts['weak']['raw_error'], parts['strong']['raw_error']
         return {'score': score_100(candidate['raw_error'], weak, strong), 'raw_error': candidate['raw_error'],
                 'anchors': {'weak': weak, 'strong': strong}}
