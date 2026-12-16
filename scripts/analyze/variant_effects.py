@@ -57,7 +57,7 @@ def spread(scores):
             'zeros': scores.count(0.), 'n': len(scores)}
 
 
-def separated(matrix, strata, draw_size=None):
+def paired_draws(matrix, strata, draw_size=None):
     """Paired, stratified resampling; no independence assumption between two algorithms on the same input."""
     if not matrix or any(set(values) != set(strata) for values in matrix.values()):
         raise ValueError('missing or unaligned observations')
@@ -76,11 +76,48 @@ def separated(matrix, strata, draw_size=None):
             raise ValueError('requested draw size would change stratum proportions')
         draws = rng.multinomial(count, np.full(n, 1 / n), size=BOOTSTRAPS)
         samples += draws @ values / draw_size
+    return samples
+
+
+def separated(matrix, strata, draw_size=None):
+    samples = paired_draws(matrix, strata, draw_size)
     count = 0
-    for i, j in itertools.combinations(range(len(names)), 2):
+    for i, j in itertools.combinations(range(len(matrix)), 2):
         lo, hi = np.quantile(samples[:, i] - samples[:, j], [.025, .975])
         count += int(lo > 0 or hi < 0)
-    return {'pairs': math.comb(len(names), 2), 'nonzero_95pct': count}
+    return {'pairs': math.comb(len(matrix), 2), 'nonzero_95pct': count}
+
+
+def continuum_validation(root):
+    """Compare the two frozen extrapolators on exactly the same pilot in the task image."""
+    strata = read(root / 'pilot-labels.json')
+    records = [read(root / p) for p in ('replay/weak.json', 'replay/strong.json', 'controls/tuned-validation/pilot.json')]
+    if len(strata) != 144 or any(r['status'] != 'ok' or r['cases'] != 144 or set(r['losses']) != set(strata)
+                                 for r in records):
+        raise ValueError('three complete matched measurements required')
+    weak, base, tuned = (r['losses'] for r in records)
+    u, w, e = (statistics.fmean(x.values()) for x in (weak, base, tuned))
+    delta = {k: tuned[k] - base[k] for k in strata}
+    samples = paired_draws({'delta': delta}, strata)[:, 0]
+    return dict(cases=len(delta), U=u, W=w, E=e, mapping=LINEAR, score=linear(e, u, w), reference=50, maximum=100,
+                change=e-w, error_ratio=10**(e-w), paired_95=np.quantile(samples, [.025, .975]).tolist(),
+                improved=sum(v < 0 for v in delta.values()), tied=sum(v == 0 for v in delta.values()),
+                max_times=[r['max_wall_s'] for r in records], reserve_pass=all(r['max_wall_s'] <= 48 for r in records))
+
+
+def cubature_validation(root):
+    labels = read(root / 'pilot-labels.json')
+    weak, strong = (read(root / f'replay/{arm}.json')['losses'] for arm in ('weak', 'strong'))
+    if set(weak) != set(labels) or set(strong) != set(labels) or len(labels) != 128:
+        raise ValueError('incomplete v7 controls')
+    result = {}
+    for dimension in ('all', '2', '3', '5', '8'):
+        keys = [k for k, label in labels.items() if dimension == 'all' or label.split('/')[0] == dimension]
+        result[dimension] = dict(n=len(keys), wins=sum(strong[k] < weak[k] for k in keys),
+                                 below_point_two=sum(weak[k] - strong[k] < .2 for k in keys),
+                                 hits=[sum(loss[k] <= -4 for k in keys) for loss in (weak, strong)],
+                                 mean_log10=[statistics.fmean(loss[k] for k in keys) for loss in (weak, strong)])
+    return dict(by_dimension=result, order=['weak', 'strong'], threshold=1e-4)
 
 
 def controls(family, retuned=False, *, challenge=False):
@@ -307,6 +344,9 @@ def compare(family, retuned=False, iterations_only=False, *, challenge=False):
         result.update(draws=BOOTSTRAPS, rng_seed=20261216)
     if challenge:
         result['arm'] = challenge
+    if challenge == 'coupled':
+        check = continuum_validation if family == 'continuum-estimation' else cubature_validation
+        result['reference_validation'] = check(root)
     if iterations_only:
         dest = root / 'comparison-iterative.json'
         result['scope'] = 'iterative only before feedback repairs'

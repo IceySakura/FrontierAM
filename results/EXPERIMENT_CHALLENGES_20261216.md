@@ -45,3 +45,12 @@
 复现：从配套数据仓库恢复 `tasks/` 和 `raw/experiment-variants/`，`raw/` 对应工作树 `var/raw/`。`scripts/seal/experiment_challenges.py` 生成，`scripts/analyze/challenge_probes.py` 做低成本检验，两者均先不带参数标志跑初版，再加 `--coupled` 跑修订版。每次传 `continuum-estimation blackbox-cubature` 两个任务名。`scripts/seal/test_experiment_challenges.py` 检验截面积分、奇性源的 Duhamel 积分、独立数值积分、收敛性和探针。生成、测试及分析须在单线程 `with_lease.py --pin` 下运行。
 
 `scripts/grade/experiment_replay.py --coupled TASK` 自行申请非优先共享评分槽；`scripts/analyze/variant_effects.py --coupled TASK` 从逐例损失生成配对比较。每题 `raw/experiment-variants/<题名>-<版本>-coupled/` 下 `frozen-panel.json` 固定回放程序，`comparison-screen.json` 记录四组诊断，`replay/` 保存同机参照与各程序逐例误差，齐备后才写 `comparison.json`。这一组没有正式计分池。
+
+## 独立验证池的同机参照
+
+上述初筛结束后，在两题原镜像中运行原始参照。以下均不是反馈池数据，也不是新版模型开发成绩。
+
+- **积分 v7 耦合版**：弱、强各 128/128 合格，最长 0.570、9.220 秒，均小于 24 秒。强参照逐例胜 115 次；普通 MC 和 v4-r2 的平均截断 log10 相对误差分别为 −2.46926、−3.28449。逐例截断配对收益后，\(G_0=-0.79411555\)，MC 按负段 \(50(G-G_0)/(-G_0)\) 得 **0/100**，v4-r2 的 \(G=0\) 按 \(50+25G\) 得 **50/100**。两者达到 \(10^{-4}\) 的分别为 5、23 例。与 MC 的差距小于 0.2 个十进位（含倒挂）的有 24/128 例，按 2、3、5、8 维分别为 2、5、5、12 例。8 维上两者都没有达到 \(10^{-4}\)，但 32 例中强参照仍胜 27 次。不能用该绝对阈值作统一的合格线。
+- **连续极限 v4 耦合版**：按[原网格重选](../tasks/continuum-estimation/references/r4/README.md)后，同机独立验证池上，原始一阶法 \(U=9.53402997\)，原 r4 \(W=7.07336389\)，新配置 \(E=7.07766187\)，按 \(50(U-E)/(U-W)\) 得 **49.913/100**；原 r4 为 **50/100**。三份程序各 144/144 合格，最慢 0.837 秒（余量线 48 秒）。逐例严格改善 53、持平 34、退步 57。保留原锚和原协议，不根据留出结果调整候选。`comparison.json` 的 `reference_validation` 只作对照，不参与任何程序评分。
+
+两项均通过基本的参照次序和限时检查。是否能更好地区分参赛程序，仍取决于完整回放；不根据上述结果改动个例。
