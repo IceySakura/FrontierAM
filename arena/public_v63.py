@@ -472,9 +472,12 @@ def galaxy_score(raw: float, weak: float, strong: float) -> float:
 
 def cubature_score(task: str, rows: list[dict], weak: list[dict], strong: list[dict]) -> float | None:
     """The final paired-gain mapping (arena/operator_drivers/blackbox_cubature.py) on feedback rows."""
-    from .operator_drivers.blackbox_cubature import gain, score_100 as paired_score
+    from .operator_drivers.blackbox_cubature import paired_result
 
-    if any(r['status'] != 'passed' for r in rows):
+    capped = getattr(TASKS[task], 'FAILURES_CAPPED', False)
+    if any(r.get('status') not in feedback.STATUSES for r in rows):
+        return None
+    if not capped and any(r['status'] != 'passed' for r in rows):
         return 0.0
     if not weak or not strong:
         return None
@@ -487,14 +490,16 @@ def cubature_score(task: str, rows: list[dict], weak: list[dict], strong: list[d
         if candidate['gain'] < 0 <= mc['gain']:
             return None
         return score_v3(candidate, mc)
-    as_driver = lambda rs: [{'id': r['id'], 'family': r['category'], 'dimension': r['dimension'],
-                             'log10_rel_error': r['log10_rel_error']} for r in rs]
-    guard = TASKS[task].guard
-    candidate = gain(as_driver(rows), as_driver(strong), guard)
-    mc = gain(as_driver(weak), as_driver(strong), guard)
-    if candidate['gain'] < 0 <= mc['gain']:  # Monte Carlo is not below the reference here: no 0-point anchor
+
+    def as_driver(rs):
+        return [{'id': r['id'], 'family': r['category'], 'dimension': r['dimension'],
+                 'ok': r['status'] == 'passed', 'log10_rel_error': r.get('log10_rel_error')} for r in rs]
+
+    try:
+        return paired_result(as_driver(rows), as_driver(weak), as_driver(strong), TASKS[task].guard,
+                             failures_capped=capped)['score']
+    except (ValueError, KeyError):
         return None
-    return paired_score(candidate, mc)
 
 
 def mapped(task: str, rows: list[dict], weak: list[dict], strong: list[dict]) -> float | None:
@@ -716,6 +721,8 @@ def report_from(task, store: Store, record: dict, partial: dict, unfinished: lis
             return mapped(task.name, mine, [weak[r['id']] for r in mine if r['id'] in weak], theirs)
 
     total = score_of(rows, ref_rows)
+    if task.name in ('blackbox-cubature-v2', 'blackbox-cubature-v4', 'blackbox-cubature-v5') and total is None:
+        return feedback.unmeasured(task.name, 'incomplete paired measurements or invalid public anchors')
     if family(task.name) == 'exponential':
         from .exponential_v2 import per_case_score
         cases = [c for c in task.cases() if c['id'] in ids]

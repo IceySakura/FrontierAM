@@ -17,7 +17,7 @@ import shutil
 from pathlib import Path
 
 import arena.tasks  # noqa: F401  (registers the task classes)
-from arena.operator_drivers.blackbox_cubature import gain, score_100 as paired_score
+from arena.operator_drivers.blackbox_cubature import paired_result
 from arena.operator_tasks import score_100
 from arena.tasks import TASKS
 
@@ -40,11 +40,6 @@ def scored_on(cell: dict) -> str | None:
     return json.loads(result.read_text()).get('baseline') if result.exists() else None
 
 
-def rows(part: dict) -> list[dict]:
-    return [{'id': r['id'], 'family': r['family'], 'dimension': r['dimension'], 'log10_rel_error': r['log10_rel_error']}
-            for r in part['rows']]
-
-
 def rescore(task: str, cell: dict, parts: dict) -> dict | None:
     candidate = cell.get('candidate') or {}
     if candidate.get('status') != 'ok':
@@ -53,10 +48,11 @@ def rescore(task: str, cell: dict, parts: dict) -> dict | None:
         weak, strong = parts['weak']['raw_error'], parts['strong']['raw_error']
         return {'score': score_100(candidate['raw_error'], weak, strong), 'raw_error': candidate['raw_error'],
                 'anchors': {'weak': weak, 'strong': strong}}
-    guard = TASKS[task].guard
-    result = gain(rows(candidate), rows(parts['strong']), guard)
-    mc = gain(rows(parts['weak']), rows(parts['strong']), guard)
-    return {'score': paired_score(result, mc), 'raw_error': result['gain'], 'anchors': {'weak': mc['gain'], 'strong': 0.0}}
+    # Preserve the per-instance `ok` verdict: the paired scorer assigns the error cap to failed cases.
+    measurements = (candidate, parts['weak'], parts['strong'])
+    if any(part.get('status') != 'ok' or len(part['rows']) != part['cases'] for part in measurements):
+        raise ValueError('incomplete cubature measurement')
+    return paired_result(*(part['rows'] for part in measurements), guard=TASKS[task].guard)
 
 
 def main() -> None:

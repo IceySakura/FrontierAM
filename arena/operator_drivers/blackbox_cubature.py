@@ -212,6 +212,31 @@ def score_100(candidate: dict, mc: dict) -> float:
     return max(0.0, 50.0 * (g - g0) / -g0)
 
 
+def paired_result(rows, weak, strong, guard, *, failures_capped=False):
+    """Use the driver's row contract for feedback and offline rescoring. Missing evidence is not a failed case."""
+    def keys(part, allow_failures):
+        for r in part:
+            if type(r.get('ok')) is not bool or (not r['ok'] and not allow_failures):
+                raise ValueError('missing case verdict or failed anchor')
+            error = r.get('log10_rel_error')
+            if r['ok'] and (not isinstance(error, (int, float)) or not math.isfinite(error)):
+                raise ValueError('missing or nonfinite log error')
+        signature = {r['id']: (r['family'], r['dimension']) for r in part}
+        if not signature or len(signature) != len(part):
+            raise ValueError('empty or duplicate case IDs')
+        return signature
+
+    expected = keys(strong, False)
+    if keys(weak, False) != expected or keys(rows, failures_capped) != expected:
+        raise ValueError('unpaired cubature measurements')
+    mc = gain(weak, strong, guard)
+    if not mc['gain'] < 0:
+        raise ValueError('MC is not below the strong reference on these cases')
+    result = gain(rows, strong, guard)
+    return {'score': score_100(result, mc), 'raw_error': result['gain'],
+            'anchors': {'weak': mc['gain'], 'strong': 0.0}}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('oracle', type=Path)
