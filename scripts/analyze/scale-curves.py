@@ -799,6 +799,8 @@ def export() -> None:
         if task in RESCORED_TASKS:
             notes.append('本题此后换了参照：快照分按现行参照的锚点由原始误差重算，与正式成绩一致。')
         if task == 'exponential-v3':
+            if (ROOT / 'tasks/exponential/references/r3/private-measurement.json').is_file():
+                notes.append('快照与终稿按同机 r3 九成员参照组逐例重算，开发时实际收到的 r1 反馈不变。')
             notes.append('快照不做正式评分中的 CPU 复查（需要长时间空闲的机器）。')
         if family in pending_reruns:
             notes.append('本题的迭代格正在重跑（12-01 修复了测试反馈的换算）；重跑出结果后，曲线换成新的尝试。')

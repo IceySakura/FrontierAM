@@ -56,21 +56,25 @@ def spread(scores):
             'zeros': scores.count(0.), 'n': len(scores)}
 
 
-def separated(matrix, strata):
+def separated(matrix, strata, draw_size=None):
     """Paired, stratified resampling; no independence assumption between two algorithms on the same input."""
     if not matrix or any(set(values) != set(strata) for values in matrix.values()):
         raise ValueError('missing or unaligned observations')
     rng = np.random.default_rng(20261216)
     names = sorted(matrix)
     samples = np.zeros((BOOTSTRAPS, len(names)))
+    draw_size = len(strata) if draw_size is None else draw_size
     for group in sorted(set(strata.values())):
         keys = sorted(k for k in strata if strata[k] == group)
         values = np.array([[matrix[name][key] for name in names] for key in keys])
         if not np.isfinite(values).all():
             raise ValueError('non-finite observation')
         n = len(keys)
-        draws = rng.multinomial(n, np.full(n, 1 / n), size=BOOTSTRAPS)
-        samples += draws @ values / len(strata)
+        count, remainder = divmod(n * draw_size, len(strata))
+        if remainder or count <= 0:
+            raise ValueError('requested draw size would change stratum proportions')
+        draws = rng.multinomial(count, np.full(n, 1 / n), size=BOOTSTRAPS)
+        samples += draws @ values / draw_size
     count = 0
     for i, j in itertools.combinations(range(len(names)), 2):
         lo, hi = np.quantile(samples[:, i] - samples[:, j], [.025, .975])
@@ -155,7 +159,7 @@ def measure(losses, ref, anchors):
             'score': linear(e, anchors['U'], anchors['W'])}, losses
 
 
-def continuous(family, records, retuned=False):
+def continuous(family, records, retuned=False, iterations_only=False):
     anchors, refs, controls_info = controls(family, retuned)
     strata = read(home(family) / 'pilot-labels.json')
     cells, paired = {}, {}
@@ -180,12 +184,12 @@ def continuous(family, records, retuned=False):
         cells[key] = {'attempt': row['attempt'], 'submission': row['submission'], 'base': a, 'pilot': b}
         if old_values and new_values:
             paired[key] = (old_values, new_values)
-    return summarize(cells, paired, (original, strata), controls_info)
+    return summarize(cells, paired, (original, strata), controls_info, iterations_only=iterations_only)
 
 
-def summarize(cells, paired, strata, controls_info):
+def summarize(cells, paired, strata, controls_info, *, iterations_only=False):
     result = {'controls': controls_info, 'settings': {}, 'cells': cells}
-    for setting in SETTINGS:
+    for setting in (('iterative',) if iterations_only else SETTINGS):
         keys = [f'{m}-{setting}' for m in MODELS]
         valid = [k for k in keys if k in paired]
         leaders = sorted(valid, key=lambda k: -cells[k]['base']['score'])[:3]
@@ -196,6 +200,11 @@ def summarize(cells, paired, strata, controls_info):
             if strata is not None:
                 metrics.update(separated({k: paired[k][i] for k in valid}, strata[i]))
                 metrics['base_top3'] = separated({k: paired[k][i] for k in leaders}, strata[i])
+                if iterations_only:
+                    # Separate sensitivity analysis; the preregistered full-pool diagnostic above is unchanged.
+                    n = min(map(len, strata))
+                    metrics['matched_draw'] = dict(size=n, **separated({k: paired[k][i] for k in valid}, strata[i], n),
+                                                  base_top3=separated({k: paired[k][i] for k in leaders}, strata[i], n))
             stats[arm] = metrics
         result['settings'][setting] = stats
     return result
@@ -260,14 +269,21 @@ def conic(records):
     return summarize(cells, paired, None, {'base': hits[0], 'addon': [weak_extra, strong_extra], 'counts': totals})
 
 
-def compare(family, retuned=False):
+def compare(family, retuned=False, iterations_only=False):
     if retuned and family not in ('continuum-estimation', 'fluorescence-deconvolution'):
         raise ValueError(f'no alternate anchor for {family}')
     records = list(panel(family))
-    result = conic(records) if family == 'conic' else continuous(family, records, retuned)
+    if iterations_only:
+        if family != 'blackbox-cubature':
+            raise ValueError('matched iterative interim report is specific to cubature')
+        records = [record for record in records if record[0].endswith('-iterative')]
+    result = conic(records) if family == 'conic' else continuous(family, records, retuned, iterations_only)
     result.update(family=family, versions=list(PLANS[family][:2]), role='frozen replay diagnostic only',
                   retuned=retuned, reference_score=50, maximum_score=100)
     dest = home(family) / ('comparison-retuned.json' if retuned else 'comparison.json')
+    if iterations_only:
+        dest = home(family) / 'comparison-iterative.json'
+        result.update(scope='iterative only before feedback repairs', draws=BOOTSTRAPS, rng_seed=20261216)
     dest.write_text(json.dumps(result, indent=1, allow_nan=False) + '\n')
     print(json.dumps({k: v for k, v in result.items() if k != 'cells'}))
 
@@ -276,6 +292,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('families', nargs='+', choices=sorted(PLANS))
     parser.add_argument('--retuned', action='store_true', help='Separate follow-up with the frozen engineering candidates')
+    parser.add_argument('--iterations-only', action='store_true', help='Cubature pilot before the single runs end')
     args = parser.parse_args()
     for family in args.families:
-        compare(family, args.retuned)
+        compare(family, args.retuned, args.iterations_only)

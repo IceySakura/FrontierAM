@@ -41,7 +41,10 @@ def merged_parts(store: Path, suite: str, out: Path) -> dict:
         for name, part in metrics['parts'].items():
             merged = parts.setdefault(name, {'status': 'ok', 'aggregates': {}, 'runs': [], 'reasons': []})
             if part.get('status') != 'ok':
-                merged['status'] = part.get('status')
+                if part.get('status') in (None, 'unmeasured', 'infrastructure_failure'):
+                    merged['status'] = 'infrastructure_failure'
+                elif merged['status'] != 'infrastructure_failure':
+                    merged['status'] = part['status']
                 merged['reasons'].append(part.get('reason'))
                 continue
             merged['aggregates'].update(part['aggregates'])
@@ -80,17 +83,19 @@ def main():
         panel_spec = PANEL_R3
     elif args.panel_r2 or (args.task == 'exponential-v3' and PANEL_R2.exists() and not args.panel_r1):
         panel_spec = PANEL_R2
+    extras = args.extra_panel
     if panel_spec:
         definition = json.loads(panel_spec.read_text())
         args.drop_member += definition['drop']
-        args.extra_panel += [f"{ROOT / definition['store']}:{suite}:{member}" for member, suite in definition['members'].items()]
+        # Retain the incumbent on exact timing ties, including in a pre-activation r3 rescore.
+        extras = [f"{ROOT / definition['store']}:{suite}:{member}" for member, suite in definition['members'].items()] + extras
     args.out.mkdir(parents=True, exist_ok=True)
     task = TASKS[args.task]
     cases = task.cases()
     panel = {'kind': 'panel', 'parts': merged_parts(args.panel_store or args.store, args.panel, args.out)}
     for member in args.drop_member:
         panel['parts'].pop(member)
-    for extra in args.extra_panel:
+    for extra in extras:
         store, suite, *name = extra.split(':')
         parts = merged_parts(Path(store), suite, args.out)
         panel['parts'].update({name[0]: parts['candidate']} if name else parts)
@@ -102,13 +107,15 @@ def main():
     ok, reason = task.baseline_ok(panel)
     reference, winners, uncovered = task.virtual_best(panel)
     result = {'panel_suite': args.panel, 'candidate_suite': args.candidate, 'panel_ok': ok, 'panel_reason': reason,
-              **({'panel_extra': args.extra_panel, 'panel_dropped': args.drop_member}
-                 if args.extra_panel or args.drop_member else {}),
+              **({'panel_extra': extras, 'panel_dropped': args.drop_member}
+                 if extras or args.drop_member else {}),
               'uncovered_cases': uncovered,
               'member_valid_cases': {m: sum(a['valid'] for a in p['aggregates'].values())
                                      for m, p in panel['parts'].items()},
               **({'rechecked_cases': rechecked} if rechecked else {})}
-    if candidate['status'] != 'ok':
+    if candidate['status'] == 'infrastructure_failure':
+        result.update(status='unmeasured', score=None, reason=candidate['reasons'])
+    elif candidate['status'] != 'ok':
         result.update(status='invalid_submission', score=0.0, reason=candidate['reasons'])
     elif uncovered:
         result.update(status='unmeasured', score=None, reason='panel does not cover every case')

@@ -2,12 +2,13 @@
   "panel_suite": "suite-exponential-v2-20261109T032227Z-c09381",
   "candidate_suite": "suite-exponential-v3-20261116T044258Z-1dbb07",
   "panel_ok": true,
-  "panel_reason": "virtual best covers all 74 cases; wins per member {'kiops': 0, 'expmv': 0, 'scipy': 0, 'exputils': 0, 'lanczos-phi': 55, 'chebyshev-r2': 17, 'expokit-r2': 2, 'slepc-r2': 0}",
+  "panel_reason": "virtual best covers all 74 cases; wins per member {'kiops': 0, 'expmv': 0, 'scipy': 0, 'exputils': 0, 'lanczos-phi': 42, 'chebyshev-r2': 17, 'expokit-r2': 1, 'slepc-r2': 0, 'rational': 14}",
   "panel_extra": [
     "/data/workspace/FrontierAM/var/stores/store-v63:suite-exponential-v3-20261130T104200Z-66e615:lanczos-phi",
     "/data/workspace/FrontierAM/var/stores/store-v63:suite-exponential-v3-20261130T105223Z-9b8650:chebyshev-r2",
     "/data/workspace/FrontierAM/var/stores/store-v63:suite-exponential-v3-20261130T110353Z-0dea3a:expokit-r2",
-    "/data/workspace/FrontierAM/var/stores/store-v63:suite-exponential-v3-20261130T112032Z-cb2b2f:slepc-r2"
+    "/data/workspace/FrontierAM/var/stores/store-v63:suite-exponential-v3-20261130T112032Z-cb2b2f:slepc-r2",
+    "/data/workspace/FrontierAM/var/stores/store-v63:suite-exponential-v3-20261216T085135Z-118d59:rational"
   ],
   "panel_dropped": [
     "chebyshev",
@@ -23,10 +24,11 @@
     "lanczos-phi": 74,
     "chebyshev-r2": 74,
     "expokit-r2": 71,
-    "slepc-r2": 64
+    "slepc-r2": 64,
+    "rational": 73
   },
   "status": "ok",
-  "score": 61.4277102571202,
+  "score": 54.74672401055699,
   "relative_time": null,
   "failed_cases": {
     "syn_geometric_p10_k16": "accuracy_failure"
@@ -48,7 +50,7 @@
     "standard_SNAP_cit-HepPh_p4_k16": "lanczos-phi",
     "standard_SNAP_cit-HepPh_p7_k1": "lanczos-phi",
     "standard_SNAP_cit-HepPh_p7_k16": "lanczos-phi",
-    "standard_SNAP_cit-HepPh_p10_k1": "lanczos-phi",
+    "standard_SNAP_cit-HepPh_p10_k1": "rational",
     "standard_SNAP_cit-HepPh_p10_k16": "lanczos-phi",
     "standard_SNAP_email-Enron_p4_k1": "chebyshev-r2",
     "standard_SNAP_email-Enron_p4_k16": "lanczos-phi",
@@ -65,21 +67,21 @@
     "syn_diffusion2d_p4_k1": "lanczos-phi",
     "syn_diffusion2d_p4_k16": "lanczos-phi",
     "syn_diffusion2d_p7_k1": "lanczos-phi",
-    "syn_diffusion2d_p7_k16": "lanczos-phi",
-    "syn_diffusion2d_p10_k1": "lanczos-phi",
-    "syn_diffusion2d_p10_k16": "lanczos-phi",
+    "syn_diffusion2d_p7_k16": "rational",
+    "syn_diffusion2d_p10_k1": "rational",
+    "syn_diffusion2d_p10_k16": "rational",
     "syn_diffusion3d_p4_k1": "chebyshev-r2",
     "syn_diffusion3d_p4_k16": "lanczos-phi",
     "syn_diffusion3d_p7_k1": "chebyshev-r2",
     "syn_diffusion3d_p7_k16": "lanczos-phi",
     "syn_diffusion3d_p10_k1": "lanczos-phi",
     "syn_diffusion3d_p10_k16": "lanczos-phi",
-    "syn_geometric_p4_k1": "lanczos-phi",
-    "syn_geometric_p4_k16": "lanczos-phi",
-    "syn_geometric_p7_k1": "lanczos-phi",
-    "syn_geometric_p7_k16": "lanczos-phi",
-    "syn_geometric_p10_k1": "lanczos-phi",
-    "syn_geometric_p10_k16": "lanczos-phi",
+    "syn_geometric_p4_k1": "rational",
+    "syn_geometric_p4_k16": "rational",
+    "syn_geometric_p7_k1": "rational",
+    "syn_geometric_p7_k16": "rational",
+    "syn_geometric_p10_k1": "rational",
+    "syn_geometric_p10_k16": "rational",
     "syn_heavytail_p4_k1": "chebyshev-r2",
     "syn_heavytail_p4_k16": "chebyshev-r2",
     "syn_heavytail_p7_k1": "lanczos-phi",
@@ -96,16 +98,16 @@
     "syn_signed_p4_k16": "lanczos-phi",
     "syn_signed_p7_k1": "chebyshev-r2",
     "syn_signed_p7_k16": "lanczos-phi",
-    "syn_signed_p10_k1": "lanczos-phi",
+    "syn_signed_p10_k1": "rational",
     "syn_signed_p10_k16": "lanczos-phi",
     "control_zero": "lanczos-phi",
-    "control_time_zero": "lanczos-phi",
+    "control_time_zero": "rational",
     "control_diagonal": "lanczos-phi",
     "control_positive_offdiag": "lanczos-phi",
     "control_reuse": "lanczos-phi",
     "control_scalar_stiff": "lanczos-phi",
-    "control_b0_zero": "expokit-r2",
-    "control_b1_zero": "lanczos-phi"
+    "control_b0_zero": "rational",
+    "control_b1_zero": "rational"
   },
   "speed_ratio": null,
   "case_results": {
@@ -289,12 +291,12 @@
       "valid": true,
       "reason": "passed",
       "role": "scored",
-      "relative_time": 0.7032888573102557,
+      "relative_time": 0.8478786334669116,
       "relative_time_overflow": false,
       "time_seconds": 0.07300184690393507,
       "memory_bytes": 29548544.0,
-      "reference_time_seconds": 0.10380065906792879,
-      "reference_memory_bytes": 37089280.0
+      "reference_time_seconds": 0.08609940623864532,
+      "reference_memory_bytes": 43782144.0
     },
     "standard_SNAP_cit-HepPh_p10_k16": {
       "valid": true,
@@ -476,34 +478,34 @@
       "valid": true,
       "reason": "passed",
       "role": "scored",
-      "relative_time": 0.4034351903728051,
+      "relative_time": 0.4433496131846599,
       "relative_time_overflow": false,
       "time_seconds": 2.855259498814121,
       "memory_bytes": 52723712.0,
-      "reference_time_seconds": 7.077368476893753,
-      "reference_memory_bytes": 581619712.0
+      "reference_time_seconds": 6.440198466181755,
+      "reference_memory_bytes": 112226304.0
     },
     "syn_diffusion2d_p10_k1": {
       "valid": true,
       "reason": "passed",
       "role": "scored",
-      "relative_time": 0.25813053950121423,
+      "relative_time": 0.3336214888803937,
       "relative_time_overflow": false,
       "time_seconds": 0.2914687190204859,
       "memory_bytes": 52449280.0,
-      "reference_time_seconds": 1.1291524032130837,
-      "reference_memory_bytes": 626659328.0
+      "reference_time_seconds": 0.8736509149894118,
+      "reference_memory_bytes": 114540544.0
     },
     "syn_diffusion2d_p10_k16": {
       "valid": true,
       "reason": "passed",
       "role": "scored",
-      "relative_time": 0.3618388086356397,
+      "relative_time": 0.38651897737071683,
       "relative_time_overflow": false,
       "time_seconds": 3.2840270039159805,
       "memory_bytes": 52510720.0,
-      "reference_time_seconds": 9.075939135160297,
-      "reference_memory_bytes": 652505088.0
+      "reference_time_seconds": 8.496418536175042,
+      "reference_memory_bytes": 120377344.0
     },
     "syn_diffusion3d_p4_k1": {
       "valid": true,
@@ -575,56 +577,56 @@
       "valid": true,
       "reason": "passed",
       "role": "scored",
-      "relative_time": 0.18749091276814264,
+      "relative_time": 1.2803567497459605,
       "relative_time_overflow": false,
       "time_seconds": 0.4536520601250231,
       "memory_bytes": 60506112.0,
-      "reference_time_seconds": 2.4195949202403426,
-      "reference_memory_bytes": 711995392.0
+      "reference_time_seconds": 0.35431692004203796,
+      "reference_memory_bytes": 74366976.0
     },
     "syn_geometric_p4_k16": {
       "valid": true,
       "reason": "passed",
       "role": "scored",
-      "relative_time": 0.26948638876379616,
+      "relative_time": 4.944992342307612,
       "relative_time_overflow": false,
       "time_seconds": 9.140888758003712,
       "memory_bytes": 60370944.0,
-      "reference_time_seconds": 33.919667705427855,
-      "reference_memory_bytes": 1567019008.0
+      "reference_time_seconds": 1.8485142393037677,
+      "reference_memory_bytes": 81932288.0
     },
     "syn_geometric_p7_k1": {
       "valid": true,
       "reason": "passed",
       "role": "scored",
-      "relative_time": 0.2648190876111579,
+      "relative_time": 2.2251214150766585,
       "relative_time_overflow": false,
       "time_seconds": 0.9181547199841589,
       "memory_bytes": 61538304.0,
-      "reference_time_seconds": 3.4671017420478165,
-      "reference_memory_bytes": 974495744.0
+      "reference_time_seconds": 0.41263129003345966,
+      "reference_memory_bytes": 82149376.0
     },
     "syn_geometric_p7_k16": {
       "valid": true,
       "reason": "passed",
       "role": "scored",
-      "relative_time": 0.19573145881869064,
+      "relative_time": 4.886696862615905,
       "relative_time_overflow": false,
       "time_seconds": 11.201845722971484,
       "memory_bytes": 60968960.0,
-      "reference_time_seconds": 57.23068632185459,
-      "reference_memory_bytes": 1901559808.0
+      "reference_time_seconds": 2.2923144279047847,
+      "reference_memory_bytes": 81035264.0
     },
     "syn_geometric_p10_k1": {
       "valid": true,
       "reason": "passed",
       "role": "scored",
-      "relative_time": 0.17477021122612357,
+      "relative_time": 2.175620341271974,
       "relative_time_overflow": false,
       "time_seconds": 0.9040604049805552,
       "memory_bytes": 60497920.0,
-      "reference_time_seconds": 5.172851818613708,
-      "reference_memory_bytes": 1850617856.0
+      "reference_time_seconds": 0.41554143792018294,
+      "reference_memory_bytes": 82309120.0
     },
     "syn_geometric_p10_k16": {
       "valid": false,
@@ -634,8 +636,8 @@
       "relative_time_overflow": false,
       "time_seconds": null,
       "memory_bytes": null,
-      "reference_time_seconds": 57.70193213829771,
-      "reference_memory_bytes": 2699689984.0
+      "reference_time_seconds": 3.263905144762248,
+      "reference_memory_bytes": 89018368.0
     },
     "syn_heavytail_p4_k1": {
       "valid": true,
@@ -817,12 +819,12 @@
       "valid": true,
       "reason": "passed",
       "role": "scored",
-      "relative_time": 0.5228537553692192,
+      "relative_time": 0.6462613760914504,
       "relative_time_overflow": false,
       "time_seconds": 0.07410243502818048,
       "memory_bytes": 33255424.0,
-      "reference_time_seconds": 0.1417268868535757,
-      "reference_memory_bytes": 66879488.0
+      "reference_time_seconds": 0.1146632581949234,
+      "reference_memory_bytes": 44158976.0
     },
     "syn_signed_p10_k16": {
       "valid": true,
@@ -850,12 +852,12 @@
       "valid": true,
       "reason": "passed",
       "role": "control",
-      "relative_time": 1.4898447360157492,
+      "relative_time": 1.8416485134112015,
       "relative_time_overflow": false,
       "time_seconds": 0.00919080595485866,
       "memory_bytes": 15003648.0,
-      "reference_time_seconds": 0.006168968975543976,
-      "reference_memory_bytes": 15351808.0
+      "reference_time_seconds": 0.00499053206294775,
+      "reference_memory_bytes": 15904768.0
     },
     "control_diagonal": {
       "valid": true,
@@ -905,23 +907,23 @@
       "valid": true,
       "reason": "passed",
       "role": "control",
-      "relative_time": 1.9064902648406057,
+      "relative_time": 1.920888087641018,
       "relative_time_overflow": false,
       "time_seconds": 0.009890477173030376,
       "memory_bytes": 15519744.0,
-      "reference_time_seconds": 0.005187793169170618,
-      "reference_memory_bytes": 15273984.0
+      "reference_time_seconds": 0.005148908589035273,
+      "reference_memory_bytes": 27230208.0
     },
     "control_b1_zero": {
       "valid": true,
       "reason": "passed",
       "role": "control",
-      "relative_time": 1.9332108227019347,
+      "relative_time": 2.08707574397718,
       "relative_time_overflow": false,
       "time_seconds": 0.009857242926955223,
       "memory_bytes": 15527936.0,
-      "reference_time_seconds": 0.005098897032439709,
-      "reference_memory_bytes": 15540224.0
+      "reference_time_seconds": 0.0047229924239218235,
+      "reference_memory_bytes": 15310848.0
     }
   },
   "rule": "per-case",

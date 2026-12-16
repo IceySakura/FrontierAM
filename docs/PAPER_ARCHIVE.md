@@ -2,11 +2,24 @@
 
 **先取公开仓库，不需要原服务器、API Key、Docker 或 GPU 就能复算已发布的分数和 TTS。** 有授权的维护者需要逐例记录、作答过程或原始数据时，再从私有仓库取对应目录。请勿把私有仓库或其中的材料提供给参评模型。
 
+## 推荐分析截面：[paper-20261216-c](https://github.com/IceySakura/FrontierAM/releases/tag/paper-20261216-c)
+
+下载[论文数据和复算脚本](https://github.com/IceySakura/FrontierAM/releases/download/paper-20261216-c/FrontierAM-paper.zip)、[离线看板](https://github.com/IceySakura/FrontierAM/releases/download/paper-20261216-c/FrontierAM-dashboard.zip)或[工作代码补充包](https://github.com/IceySakura/FrontierAM/releases/download/paper-20261216-c/FrontierAM-code-supplement.zip)。使用完整工作代码时，在该标签的新检出目录覆盖解压补充包，保留文件执行权限。私有测量配套版本：[databack bbef3a2c](https://github.com/IceySakura/FrontierAM_databack/commit/bbef3a2c19a6e9aca2af3222c45d9b2cc6690552)。后续批次会继续追加，请固定版本后再分析。
+
+- 实验榜 11 个模型 × 10 题 × 2 个设置。207 格有可按单位复算的测量，13 格按提交规则无效（包括 5 个未冻结出合规提交）；单轮和迭代共 110 对。相对 B，开发尝试、时长及标价均未改变，19 个指数终稿因参照改为 r3 而变分，此外两次 IHVP 中途测量已修正。
+- 1,050 次实验测试中，按既定抽点评测 762 次（735 个可复算、27 个无效提交），其他 288 次不填数。私库 `paper/statistics/paired/` 的两张表可直接分析，共 83,564 个终稿计分单位、199,991 个快照单位、790 个双考程序单位。284,345 是计分行数，不是独立样本数。
+- 29 个双考判决按 `five-level-equal25-20261216` 显示，历史签署结论仍保留。14 份显示总分与原签署版本不同；计价与表格按现行判决换算，不改变程序分。只有源码与终稿相同的快照沿用该判决；`archived_actual_score` 保存当时原值。249 格均有标价估算，155 格用量记录完整，94 格有不同程度的缺失，不能当作 249 张已核销的账单。
+- 这不是新版 66 格的完整结果。两次原版积分迭代因旧反馈问题标记了 `feedback_caveat`；三道新版另列，见[标定说明与初步回放结果](../results/EXPERIMENT_CALIBRATION_20261216.md)。
+
+## 历史截面
+
 首个固定分析版本：[paper-20261216-a](https://github.com/IceySakura/FrontierAM/releases/tag/paper-20261216-a)，在连续极限换 r4 之前。可直接下载[离线看板](https://github.com/IceySakura/FrontierAM/releases/download/paper-20261216-a/FrontierAM-dashboard.zip)并打开 `index.html`，或将[代码补充包](https://github.com/IceySakura/FrontierAM/releases/download/paper-20261216-a/FrontierAM-code-supplement.zip)解压到该标签的全新检出目录。补充包保留了当时工作目录中的双考十题、打分与网页依赖，包括在研代码；论文的测量分母以对应标签下的 CSV 为准。若要在旧版复算，先执行 `git switch --detach paper-20261216-a`，不要把不同标签的表混在一起。
 
 **换锚后截面**：[paper-20261216-b](https://github.com/IceySakura/FrontierAM/releases/tag/paper-20261216-b) 使用连续极限 r4，新增 220 行行为统计。可下载对应的[离线看板](https://github.com/IceySakura/FrontierAM/releases/download/paper-20261216-b/FrontierAM-dashboard.zip)和[代码补充包](https://github.com/IceySakura/FrontierAM/releases/download/paper-20261216-b/FrontierAM-code-supplement.zip)。A、B 都早于新数据版整轮出分，不能用二者之差衡量模型学习。需要复原 B 当时的完整工作代码时，在**新的检出目录**选择同名标签后，再覆盖解压 B 的代码补充包。
 
 **A、B 的 IHVP 时间曲线勘误**：两张中间快照被旧合分程序错误地按已跑完的条目求了平均。GPT-6 Astra 的 test-08 只评完 16/30 条序列，GPT-6.1 Sol 的 test-01 只评完 12/30 条，两份原始评测均返回设施故障。原点应视为未测。影响约在 78.3–89.9 和 2.6–14.1 分钟，涉及两条曲线、面积及对应成本时间点，不影响四个整点读数和任一正式终分。历史快照能重算出旧数字，并不表示这两次测量有效。不要把当时标为已评的 762 个点全部当作有效测量。
+
+**补测结果。** 两份都使用当时冻结的程序，在同一台机器上重跑完整 30 条序列，不重新向模型提问。\(U=0.248309546\)，\(W=0.147756852\)。GPT-6 Astra 的 test-08 测得 \(E=0.123182245\)，按 \(100-50E/W\) 得 **58.315894/100**；GPT-6.1 Sol 的 test-01 测得 \(E=0.152389857\)，按 \(50(U-E)/(U-W)\) 得 **47.696230/100**。强参照 50。旧测量仍按设施中断保留；归档中的 `superseded_direct` 用于追溯。
 
 ## 1. 从公开表复算
 
@@ -28,6 +41,8 @@ python3 -I scripts/paper/reproduce.py
 - [`snapshots.csv`](../results/paper/snapshots.csv)：一次测试请求一行，按 `run` 与终稿表关联。`submission` 指该次作答的**终稿**，测试快照的键是 `(run, test)`。`requested_at_seconds` 是提交时刻，`finished_at_seconds` 是反馈完成时刻。`public_score` 是当时的回执，`feedback_score` 是截至交卷可获得的反馈，不能推断模型一定读过。`private_score` 是独立评测的程序分，`actual_score` 是用于分析的实评分；双考没有快照评审时二者不能混用。空值不是 0。
 - [`exponential.csv`](../results/paper/exponential.csv)：匿名计分会话的时间比、有效性和分层权重。`test` 为空时为终稿，否则对应测试序号。令 \(r_i\) 为本解用时除以同机参照组该例最快合格成员的用时，合格例 \(100/(1+r_i)\)，失败例 0，按权重求和；控制例未通过整格 0。`experiment.csv` 里的总体比值 R 不可直接代入该公式。
 - [`tts.csv`](../results/paper/tts.csv)、[`averages.csv`](../results/paper/averages.csv)：正式迭代的逐题和跨题时间点、时间加权均值与终分。每个已测快照从请求时刻起生效，未评的沿用上个已评分，第一次之前为 0；交卷后保持终分。AUARC 按 `[0,240分钟)` 每 15 秒等距采样。昂贵题只测指定检查点所需快照，详见 [`dashboard/scale.json`](../dashboard/scale.json)。各题均值与排行榜采用已公布的三位小数格子分，不做 best-of。
+- [`models.csv`](../results/paper/models.csv)、[`tasks.csv`](../results/paper/tasks.csv)：按模型或题目分设置汇总。`mean_score` 为所有格子的算术平均；`valid_iqr` 只计有效提交，保留不及弱参照的合法零分。模型的 `best_rank_without_one_task` 与 `worst_rank_without_one_task` 是分别去掉一道题后重排的名次范围，同分同名次。这是对题目选择的敏感性，不是置信区间。
+- [`paired_settings.csv`](../results/paper/paired_settings.csv)：同模型、同版本的两次独立作答，`delta` 是迭代减单轮，`both_valid` 可用于区分未提交效应。两种设置同时改变时长和反馈，差值不能单独归因于反馈。`downward_steps` 只比较相邻**实测**快照，`best_measured_test` 不用于选终稿；各题采样密度不同。三张汇总表可用 `python3 -I scripts/paper/summary_stats.py --out ./derived` 重算。
 - [`coverage.json`](../results/paper/coverage.json)：本次导出真实分母。成本按可核实用量和当时标价估算，不等于账单。成本缺失不改变得分，不应被当成免费；双考、单轮和迭代分别比较。
 
 分数均为 0–100，正式强参照 50。同一题不同版本、题型或锚点不要混算。优先以表中的 `task/version`、`raw`、`mapping` 和 `score` 解释格子。两段线性误差映射为 \(E\ge U\) 得 0，\(W\le E<U\) 得 \(50(U-E)/(U-W)\)，\(E<W\) 得 \(100-50E/W\)。锥规划的原始量是解出率，方向相反。积分用配对增益，星系用对数比；见各行公式。表内数据足够重算分数，不等于可以在其他机器上重现原 CPU 用时。
@@ -40,10 +55,13 @@ python3 -I scripts/paper/reproduce.py
 
 ```bash
 GIT_LFS_SKIP_SMUDGE=1 gh repo clone IceySakura/FrontierAM_databack ../FrontierAM_databack -- --filter=blob:none --sparse
-git -C ../FrontierAM_databack sparse-checkout set paper
+GIT_LFS_SKIP_SMUDGE=1 git -C ../FrontierAM_databack switch --detach bbef3a2c19a6e9aca2af3222c45d9b2cc6690552
+GIT_LFS_SKIP_SMUDGE=1 git -C ../FrontierAM_databack sparse-checkout set --no-cone \
+  '/paper/evaluations/' '/paper/traces/index.csv' '/paper/submissions/index.json' '/paper/statistics/paired/' \
+  '/paper/statistics/rounds/' '/tasks/exponential/versions/v3/data/private/manifest.json'
 ```
 
-恢复原题时按需增加 `tasks`、`raw`、`dual-ten` 路径，使用 `git lfs pull --include=...` 取大文件。`tasks/` 按相同路径对应主仓库，`raw/` 对应原 `var/raw/`，`dual-ten/` 对应原 `var/dual-ten/`。`MANIFEST.sha256` 为实际已入库文件清单。不同批次的统计和大包分开上传，以 GitHub 远端提交和实际文件为准。
+上面只取配对表和关联器所需的数据。若要直接恢复源码或读取事件，执行 `git -C ../FrontierAM_databack sparse-checkout add '/paper/submissions/' '/paper/traces/'`。恢复原题时按需增加 `/tasks/`、`/raw/`、`/dual-ten/` 路径，使用 `git lfs pull --include=...` 取大文件。`tasks/` 按相同路径对应主仓库，`raw/` 对应原 `var/raw/`，`dual-ten/` 对应原 `var/dual-ten/`。`MANIFEST.sha256` 为实际已入库文件清单。不同批次的统计和大包分开上传，以 GitHub 远端提交和实际文件为准。
 
 - `paper/statistics/tts/`：两类按 run 的时间线、成本 CSV、价格表、覆盖与置信度分析。`paper/statistics/scale-curves/`：快照清单、登记表、评分与合并后的曲线。`paper/statistics/analysis/`：历史行为统计等中间结果，须先确认题目版本。
 - `paper/statistics/rounds/`：单列新版本 66 格、原版反馈复测 2 格、Flash 单轮 10 格，`attempts.csv` 按 `kind` 区分。`planned`、`requested`、`started` 只是截面状态，`frozen` 已交卷但尚无终评，`graded` 有成绩，`invalid_submission` 无有效提交，`unmeasured` 为未测。不要按行数当作已评分数，也不要直接并入原榜；`snapshots.csv` 只在有结束的迭代后产生。
@@ -64,10 +82,9 @@ python3 -I ../FrontierAM_databack/paper/submissions/restore.py restore --run "$R
 
 ### 从原始测量生成配对分析表
 
-仅在有权使用私库的本地目录运行。使用与公开截面相配的私库提交，保留 `paper/evaluations` 的主卷及增量。仅需额外取指数的私有清单：
+仅在有权使用私库的本地目录运行。使用与公开截面相配的私库提交，保留 `paper/evaluations` 的主卷及增量和指数的私有清单：
 
 ```bash
-GIT_LFS_SKIP_SMUDGE=1 git -C ../FrontierAM_databack sparse-checkout add tasks/exponential/versions/v3/data/private
 python3 -I scripts/paper/case_table.py ../FrontierAM_databack/paper --out ../private-units
 ```
 

@@ -2,7 +2,7 @@
 import unittest
 from unittest.mock import patch
 
-from scripts.paper import case_table as cases, reproduce
+from scripts.paper import case_table as cases, reproduce, summary_stats
 
 
 class CaseTableTest(unittest.TestCase):
@@ -39,6 +39,25 @@ class CaseTableTest(unittest.TestCase):
         with patch.object(cases, 'indexed', lambda f, include: filter(include, [record])):
             selected = cases.gather(['base'], refs)[key]
         self.assertEqual(selected, [dict(scene='dataset/scene', mean_rmse=.2)])
+
+    def test_adopt_regrade_after_recording_it_in_an_earlier_cut(self):
+        key = ('run', '8')
+        ref = dict(store='store-curves', task='ihvp-sequence-v4', direct_id='ihvp-v4/choice-retry-20261216-private')
+        earlier = dict(**ref, method='choice-retry-20261216', type='direct', split='private',
+                       parts={'candidate': {'cases': [{'energy_loss': .2}]}})
+        with patch.object(cases, 'indexed', lambda f, include: filter(include, [earlier] if f == 'base' else [])):
+            self.assertEqual(cases.gather(['base', 'delta'], {key: ref})[key], [{'energy_loss': .2}])
+
+    def test_descriptive_stats_keep_legal_zeros_and_drop_missing_costs(self):
+        common = dict(seconds='120', tests='1', coverage='observed', feedback_caveat='False')
+        rows = [dict(common, score='0', status='submission_failure', observed_cost_usd=''),
+                dict(common, score='0', status='ok', observed_cost_usd='0'),
+                dict(common, score='50', score_unrounded='50.0001', status='ok', observed_cost_usd='1')]
+        summary = summary_stats.describe(rows)
+        self.assertEqual((summary['invalid'], summary['valid_at_floor'], summary['above_reference']), (1, 1, 1))
+        self.assertEqual((summary['priced'], summary['observed_usd']), (2, 1.))
+        self.assertAlmostEqual(summary['mean_score'], 50 / 3)
+        self.assertEqual(summary_stats.rank({'a': 1, 'b': 2, 'c': 2}, 'c'), 1)
 
     def test_case_ratio_with_failed_case_and_control(self):
         ratios = [{'case': i, 'valid': 'True', 'relative_time': 1., 'weight': 1/66} for i in range(66)]

@@ -96,8 +96,6 @@ r1 按剩余墙钟分配工作量，最长约 28.5 秒，符合题面 30 秒，�
 | GLM-5.4 | 迭代 | \(E = 0.1431\)，最长序列 28.3 秒（CG：\(U = 0.2483\)，L-BFGS-PCG：\(W = 0.1478\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 51.6 | 8 次提交，113 分钟 | [`v4/glm-5.4-iterative-3/`](solutions/v6.3/v4/glm-5.4-iterative-3/) |
 | GLM-5.3 | 单轮 | \(E = 0.1515\)，最长序列 28.5 秒（CG：\(U = 0.2483\)，L-BFGS-PCG：\(W = 0.1478\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 48.2 | 45 分钟 | [`v4/glm-5.3-single-1/`](solutions/v6.3/v4/glm-5.3-single-1/) |
 | GLM-5.3 | 迭代 | \(E = 0.1438\)，最长序列 28.0 秒（CG：\(U = 0.2483\)，L-BFGS-PCG：\(W = 0.1478\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 51.3 | 8 次提交，184 分钟 | [`v4/glm-5.3-iterative-1/`](solutions/v6.3/v4/glm-5.3-iterative-1/) |
-| Intern S2 | 单轮 | \(E = 0.2255\)，最长序列 28.7 秒（CG：\(U = 0.2483\)，L-BFGS-PCG：\(W = 0.1478\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 11.3 | 60 分钟 | [`v4/intern-s2-single-1/`](solutions/v6.3/v4/intern-s2-single-1/) |
-| Intern S2 | 迭代 | \(E = 0.7302\)，最长序列 4.9 秒（CG：\(U = 0.2483\)，L-BFGS-PCG：\(W = 0.1478\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 0.0 | 0 次提交，240 分钟 | [`v4/intern-s2-iterative-1/`](solutions/v6.3/v4/intern-s2-iterative-1/) |
 | MiniMax M4 | 单轮 | \(E = 0.181\)，最长序列 24.1 秒（CG：\(U = 0.2483\)，L-BFGS-PCG：\(W = 0.1478\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 33.5 | 23 分钟 | [`v4/minimax-m4-single-1/`](solutions/v6.3/v4/minimax-m4-single-1/) |
 | MiniMax M4 | 迭代 | \(E = 0.1333\)，最长序列 28.1 秒（CG：\(U = 0.2483\)，L-BFGS-PCG：\(W = 0.1478\)） | \(E \ge U\) 记 0；\(W \le E < U\) 为 \(50\,(U-E)/(U-W)\)；\(E < W\) 为 \(100 - 50\,E/W\) | 54.9 | 9 次提交，172 分钟 | [`v4/minimax-m4-iterative-1/`](solutions/v6.3/v4/minimax-m4-iterative-1/) |
 
@@ -219,18 +217,6 @@ public 分数随测试提交：43.8（48 分钟） → 47.2（86 分钟） → 4
 
 源码 [`solutions/v6.3/v4/glm-5.3-iterative-1/source/`](solutions/v6.3/v4/glm-5.3-iterative-1/source/)（提交 `ihvp-sequence-v4-20261130T081811Z-b559a5`）。
 
-### Intern S2（单轮，v6.3）
-
-带 L-BFGS 预条件器的 PCG 加子空间投影、按剩余时间分配迭代，没有识别矩阵结构；误差只略好于冷启动 CG。 书生 S2 端点生成约每秒 16–25 个 token（opus 约 90、hy4 约 50、qwen 约 37），单轮时间多耗在等生成上；迭代 7 次均未调用测试反馈、3 次缺 README 或 run.sh。11-17 以最多 2 个并发、模型卡采样参数复核 4 个单轮（polarization、trajectory 无提交，galaxy 提交不完整，ihvp 发散），均为 0 分，不替换正式结果（results/OPEN_ITEMS.md）。
-
-源码 [`solutions/v6.3/v4/intern-s2-single-1/source/`](solutions/v6.3/v4/intern-s2-single-1/source/)（提交 `ihvp-sequence-v4-20261115T175832Z-cab8b2`）。
-
-### Intern S2（迭代，v6.3）
-
-书生 S2 端点生成约每秒 16–25 个 token（opus 约 90、hy4 约 50、qwen 约 37），单轮时间多耗在等生成上；迭代 7 次均未调用测试反馈、3 次缺 README 或 run.sh。11-17 以最多 2 个并发、模型卡采样参数复核 4 个单轮（polarization、trajectory 无提交，galaxy 提交不完整，ihvp 发散），均为 0 分，不替换正式结果（results/OPEN_ITEMS.md）。
-
-源码 [`solutions/v6.3/v4/intern-s2-iterative-1/source/`](solutions/v6.3/v4/intern-s2-iterative-1/source/)（提交 `ihvp-sequence-v4-20261116T093358Z-8cc53a`）。
-
 ### MiniMax M4（单轮，v6.3）
 
 源码 [`solutions/v6.3/v4/minimax-m4-single-1/source/`](solutions/v6.3/v4/minimax-m4-single-1/source/)（提交 `ihvp-sequence-v4-20261210T124506Z-eade12`）。
@@ -250,18 +236,18 @@ public 分数随测试提交：50.0（36 分钟） → 52.9（64 分钟） → 5
 | 模型 | 测试次数（已评 / 应评） | 首次测试（分钟） | 首个已评快照 | 60 分钟 | 120 分钟 | 180 分钟 | 240 分钟 | AUARC | 正式成绩 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | GPT-6.2 Sol | 5（5 / 5） | 1 | 50.7 | 61.3 | 61.3 | 61.3 | 61.3 | 60.0 | 61.3 |
-| GPT-6 Astra | 9（9 / 9） | 1 | 51.3 | 60.5 | 63.2 | 63.2 | 63.2 | 61.4 | 63.2 |
+| GPT-6 Astra | 9（9 / 9） | 1 | 51.3 | 60.5 | 63.2 | 63.2 | 63.2 | 61.1 | 63.2 |
 | GPT-6.1 Sol | 8（8 / 8） | 3 | 47.7 | 58.6 | 61.1 | 63.0 | 63.0 | 59.4 | 63.0 |
 | Claude Opus 5.5 | 8（8 / 8） | 23 | 48.1 | 48.1 | 59.0 | 60.2 | 60.2 | 51.4 | 60.2 |
 | Hunyuan 4 | 4（4 / 4） | 33 | 46.2 | 46.2 | 53.4 | 54.0 | 56.1 | 44.5 | 56.1 |
 | Qwen4 Max | 6（6 / 6） | 6 | 49.4 | 60.2 | 60.2 | 60.2 | 60.2 | 58.0 | 60.2 |
 | Qwen3.8 Max | 4（4 / 4） | 75 | 48.1 | 0.0 | 48.1 | 51.8 | 51.8 | 34.4 | 51.8 |
+| MiniMax M4 | 9（9 / 9） | 36 | 50.4 | 50.4 | 54.8 | 54.9 | 54.9 | 45.9 | 54.9 |
 | GLM-5.4 | 8（8 / 8） | 9 | 0.0 | 51.0 | 51.6 | 51.6 | 51.6 | 46.3 | 51.6 |
 | GLM-5.3 | 8（8 / 8） | 48 | 49.1 | 49.1 | 50.1 | 51.2 | 51.3 | 40.5 | 51.3 |
 | MiniMax M3.1 Flash | 6（6 / 6） | 22 | 49.8 | 49.8 | 51.7 | 53.5 | 53.5 | 47.2 | 53.5 |
-| Intern S2 | 0（0 / 0） | — | — | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 
-数据更新于 2026-12-14 22:19；各题平均与全部曲线见[总榜](../../README.md)。
+数据更新于 2026-12-16 17:39；各题平均与全部曲线见[总榜](../../README.md)。
 
 <details><summary>旧版本的成绩与解法</summary>
 

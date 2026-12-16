@@ -1,6 +1,6 @@
 # FrontierAM
 
-[论文数据与离线复算指南](docs/PAPER_ARCHIVE.md) · [逐格结果和测试轨迹](results/paper/) · [复算脚本](scripts/paper/reproduce.py)
+[论文数据与离线复算指南](docs/PAPER_ARCHIVE.md) · [下载论文数据包](https://github.com/IceySakura/FrontierAM/releases/download/paper-20261216-c/FrontierAM-paper.zip) · [逐格结果和测试轨迹](results/paper/) · [复算脚本](scripts/paper/reproduce.py)
 
 现代大语言模型已经拥有强大的软件工程能力和数学研究能力。但真实的数学研究者所关心的应用数学问题，通常需要设计一个算法，突破现有 SOTA 算法的理论保证，得到更优的速度或误差阶，或依赖更弱的假设，并在预留的数据集上验证实验性能优势。
 
@@ -32,7 +32,7 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 | task | GPT-6.2 Sol 单轮 | GPT-6.2 Sol 迭代 | GPT-6.1 Sol 单轮 | GPT-6.1 Sol 迭代 | GPT-6 Astra 单轮 | GPT-6 Astra 迭代 | Claude Opus 5.5 单轮 | Claude Opus 5.5 迭代 | Hunyuan 4 单轮 | Hunyuan 4 迭代 | MiniMax M4 单轮 | MiniMax M4 迭代 | MiniMax M3.1 Flash 单轮 | MiniMax M3.1 Flash 迭代 | Qwen4 Max 单轮 | Qwen4 Max 迭代 | Qwen3.8 Max 单轮 | Qwen3.8 Max 迭代 | GLM-5.3 单轮 | GLM-5.3 迭代 | GLM-5.4 单轮 | GLM-5.4 迭代 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [conic](tasks/conic/README.md) | 39.2 | 49.6 | 28.4 | 31.8 | 36.9 | 41.7 | 33.5 | 44.3 | 12.6 | 11.1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.1 | 15.1 | 11.6 | 4.5 | 0.0 | 0.0 | 0.0 | 0.6 |
-| [exponential](tasks/exponential/README.md) | 56.4 | 60.9 | 48.4 | 50.5 | 50.8 | 58.0 | 50.1 | 56.4 | 28.6 | 48.9 | 35.6 | 42.8 | 12.4 | 33.7 | 33.4 | 45.9 | 17.1 | 55.1 | 0.0 | 47.6 | 0.0 | 0.0 |
+| [exponential](tasks/exponential/README.md) | 48.7 | 53.7 | 41.7 | 44.2 | 43.9 | 50.2 | 43.6 | 48.9 | 24.1 | 42.8 | 34.5 | 38.8 | 12.3 | 29.9 | 29.7 | 40.0 | 16.9 | 48.4 | 0.0 | 41.3 | 0.0 | 0.0 |
 | [galaxy-gravity](tasks/galaxy-gravity/README.md) | 69.6 | 69.7 | 0.0 | 62.9 | 26.0 | 64.6 | 52.9 | 62.2 | 0.0 | 0.0 | 0.0 | 1.4 | 0.0 | 0.0 | 0.0 | 14.4 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | [polarization-demosaicking](tasks/polarization-demosaicking/README.md) | 56.8 | 55.0 | 52.8 | 53.8 | 53.7 | 53.5 | 43.6 | 50.6 | 46.3 | 44.1 | 41.4 | 50.8 | 32.5 | 36.1 | 42.8 | 51.4 | 38.1 | 40.1 | 36.3 | 44.9 | 0.0 | 48.1 |
 | [trajectory-covariance](tasks/trajectory-covariance/README.md) | 63.1 | 63.3 | 0.0 | 61.5 | 54.3 | 63.0 | 51.6 | 61.8 | 46.0 | 58.5 | 42.1 | 47.6 | 49.5 | 47.9 | 50.4 | 49.9 | 0.0 | 50.1 | 10.3 | 38.2 | 0.0 | 49.9 |
@@ -41,7 +41,7 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 | [blackbox-cubature](tasks/blackbox-cubature/README.md) | 59.2 | 56.2 | 52.8 | 55.8 | 54.4 | 50.9 | 43.4 | 57.0 | 44.9 | 43.2 | 43.4 | 47.2 | 42.0 | 42.9 | 41.2 | 44.8 | 42.4 | 42.6 | 29.4 | 41.0 | 44.2 | 43.2 |
 | [continuum-estimation](tasks/continuum-estimation/README.md) | 50.2 | 50.9 | 50.2 | 50.4 | 49.7 | 51.1 | 46.9 | 49.8 | 30.0 | 44.1 | 33.7 | 39.4 | 30.2 | 27.7 | 29.6 | 43.1 | 31.2 | 0.0 | 30.1 | 34.5 | 0.0 | 31.1 |
 | [fluorescence-deconvolution](tasks/fluorescence-deconvolution/README.md) | 49.4 | 49.7 | 47.6 | 47.0 | 48.2 | 48.3 | 43.6 | 46.2 | 43.7 | 46.8 | 33.3 | 46.2 | 29.5 | 42.2 | 41.5 | 46.5 | 39.7 | 38.6 | 35.9 | 46.9 | 39.6 | 46.0 |
-| **平均** | **55.5** | **57.1** | **39.2** | **52.5** | **48.9** | **54.5** | **45.2** | **53.9** | **30.5** | **38.9** | **26.3** | **38.2** | **23.6** | **28.4** | **29.5** | **37.9** | **23.2** | **28.3** | **19.0** | **30.6** | **13.2** | **27.0** |
+| **平均** | **54.7** | **56.4** | **38.5** | **51.9** | **48.2** | **53.7** | **44.6** | **53.2** | **30.0** | **38.3** | **26.2** | **37.8** | **23.6** | **28.0** | **29.1** | **37.3** | **23.2** | **27.6** | **19.0** | **30.0** | **13.2** | **27.0** |
 
 满分 100，参照为 50 分。同家族的模型相邻。各家族按成员的平均迭代得分从高到低排列，家族内按迭代均分降序。缺项只在排序时计 0 分，表中均分只计已出分的题目。
 
@@ -78,21 +78,21 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 
 | 模型 | 60 分钟 | 120 分钟 | 180 分钟 | 240 分钟 | AUARC（名次） | 正式成绩平均（名次） |
 | --- | --- | --- | --- | --- | --- | --- |
-| GPT-6.2 Sol | 57.2 | 58.3 | 58.3 | 57.1 | 54.8（1） | 57.1（1） |
-| GPT-6 Astra | 48.2 | 54.0 | 54.3 | 54.5 | 48.2（2） | 54.5（2） |
-| GPT-6.1 Sol | 47.3 | 45.3 | 52.2 | 52.5 | 46.4（3） | 52.5（4） |
-| Claude Opus 5.5 | 33.2 | 52.7 | 54.0 | 53.9 | 43.6（4） | 53.9（3） |
-| Qwen4 Max | 35.4 | 37.6 | 37.9 | 37.9 | 34.1（5） | 37.9（7） |
-| Hunyuan 4 | 35.4 | 37.3 | 38.6 | 38.9 | 31.4（6） | 38.9（5） |
-| MiniMax M4 | 31.4 | 37.4 | 38.1 | 38.2 | 30.4（7） | 38.2（6） |
-| GLM-5.3 | 18.7 | 30.3 | 30.7 | 30.6 | 22.1（8） | 30.6（8） |
-| MiniMax M3.1 Flash | 15.8 | 27.1 | 28.4 | 28.4 | 20.6（9） | 28.4（9） |
+| GPT-6.2 Sol | 56.5 | 57.6 | 57.6 | 56.4 | 54.2（1） | 56.4（1） |
+| GPT-6 Astra | 47.5 | 53.2 | 53.5 | 53.7 | 47.5（2） | 53.7（2） |
+| GPT-6.1 Sol | 46.7 | 44.6 | 51.6 | 51.9 | 45.8（3） | 51.9（4） |
+| Claude Opus 5.5 | 32.7 | 52.0 | 53.2 | 53.2 | 43.0（4） | 53.2（3） |
+| Qwen4 Max | 34.9 | 37.0 | 37.3 | 37.3 | 33.5（5） | 37.3（7） |
+| Hunyuan 4 | 34.8 | 36.8 | 38.0 | 38.3 | 30.9（6） | 38.3（5） |
+| MiniMax M4 | 30.9 | 37.0 | 37.7 | 37.8 | 30.1（7） | 37.8（6） |
+| GLM-5.3 | 18.7 | 29.8 | 30.0 | 30.0 | 21.8（8） | 30.0（8） |
+| MiniMax M3.1 Flash | 15.8 | 26.8 | 28.0 | 28.0 | 20.4（9） | 28.0（9） |
 | GLM-5.4 | 12.2 | 21.4 | 26.9 | 27.0 | 16.9（10） | 27.0（11） |
-| Qwen3.8 Max | 2.9 | 20.6 | 28.4 | 28.3 | 16.5（11） | 28.3（10） |
+| Qwen3.8 Max | 2.9 | 19.9 | 27.8 | 27.6 | 16.1（11） | 27.6（10） |
 
 <p><a href="dashboard/assets/scale/conic.svg"><img src="dashboard/assets/scale/conic.svg" width="49%" alt="conic test-time scale"></a><a href="dashboard/assets/scale/exponential.svg"><img src="dashboard/assets/scale/exponential.svg" width="49%" alt="exponential test-time scale"></a><a href="dashboard/assets/scale/galaxy-gravity.svg"><img src="dashboard/assets/scale/galaxy-gravity.svg" width="49%" alt="galaxy-gravity test-time scale"></a><a href="dashboard/assets/scale/polarization-demosaicking.svg"><img src="dashboard/assets/scale/polarization-demosaicking.svg" width="49%" alt="polarization-demosaicking test-time scale"></a><a href="dashboard/assets/scale/trajectory-covariance.svg"><img src="dashboard/assets/scale/trajectory-covariance.svg" width="49%" alt="trajectory-covariance test-time scale"></a><a href="dashboard/assets/scale/species-tree.svg"><img src="dashboard/assets/scale/species-tree.svg" width="49%" alt="species-tree test-time scale"></a><a href="dashboard/assets/scale/ihvp-sequence.svg"><img src="dashboard/assets/scale/ihvp-sequence.svg" width="49%" alt="ihvp-sequence test-time scale"></a><a href="dashboard/assets/scale/blackbox-cubature.svg"><img src="dashboard/assets/scale/blackbox-cubature.svg" width="49%" alt="blackbox-cubature test-time scale"></a><a href="dashboard/assets/scale/continuum-estimation.svg"><img src="dashboard/assets/scale/continuum-estimation.svg" width="49%" alt="continuum-estimation test-time scale"></a><a href="dashboard/assets/scale/fluorescence-deconvolution.svg"><img src="dashboard/assets/scale/fluorescence-deconvolution.svg" width="49%" alt="fluorescence-deconvolution test-time scale"></a></p>
 
-数据更新于 2026-12-16 16:37。
+数据更新于 2026-12-16 17:39。
 
 ## 双考主榜 · 十题
 
@@ -102,21 +102,21 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 
 ### 双考题成绩表
 
-每题限时 4 小时，同一算法的实验和理论通过耦合审查后，总分取两项得分的几何平均，否则计 0 分。理论待评时仅展示终稿实验分，不计入已出分题数和排名。十题出齐后按总分的算术平均排名。空卷计 0 分。
+每题限时 4 小时，同一算法的实验和理论通过耦合审查后，总分取两项得分的几何平均，否则计 0 分。贡献按五档重算。同位、被支配和复现均为 25，扩充前沿才有 50 或以上。理论待评时仅展示终稿实验分，不计入已出分题数和排名。十题出齐后按总分的算术平均排名。空卷计 0 分。
 
 | 题目 / 版本 | GPT-6.2 Sol<br>10/10 已出分 | Hunyuan 4<br>10/10 已出分 | MiniMax M4<br>9/10 已出分 |
 | --- | --- | --- | --- |
-| [最长公共严格递增子序列](tasks/lcis/versions/v3/statement.md)<br>TCS / 序列算法 · v3 | 总分 **76.99**<br>实验 79.03 · 理论 75.00<br>5 次反馈 · 48.5 分钟 | 总分 **28.27**<br>实验 49.94 · 理论 16.00<br>6 次反馈 · 99.6 分钟 | 总分 **0.00**<br>实验 63.03 · 理论 0.00<br>6 次反馈 · 105.3 分钟 |
-| [在线区间众数频次](tasks/online-range-mode/versions/v3/statement.md)<br>TCS / 数据结构与区间查询 · v3 | 总分 **49.21**<br>实验 60.53 · 理论 40.00<br>4 次反馈 · 61.3 分钟 | 总分 **39.21**<br>实验 48.05 · 理论 32.00<br>4 次反馈 · 71.5 分钟 | 总分 **0.00**<br>实验 54.13 · 理论 0.00<br>8 次反馈 · 127.8 分钟 |
-| [有序树的带阈值编辑距离](tasks/bounded-tree-edit/versions/v3/statement.md)<br>TCS / 树算法与编辑距离 · v3 | 总分 **45.53**<br>实验 64.77 · 理论 32.00<br>10 次反馈 · 62.3 分钟 | 总分 **0.00**<br>实验 31.81 · 理论 16.00<br>6 次反馈 · 122.1 分钟 | 总分 **0.00**<br>实验 43.56 · 理论 0.00<br>4 次反馈 · 129.5 分钟 |
-| [枚举无向图中的六元环](tasks/six-cycle/versions/v3/statement.md)<br>TCS / 子图枚举 · v3 | 总分 **44.13**<br>实验 60.86 · 理论 32.00<br>3 次反馈 · 46.2 分钟 | 总分 **0.00**<br>实验 49.79 · 理论 0.00<br>9 次反馈 · 89.8 分钟 | 总分 **0.00**<br>实验 58.29 · 理论 0.00<br>8 次反馈 · 94.9 分钟 |
-| [子集卷积](tasks/subset-convolution/versions/v2/statement.md)<br>TCS / 代数算法与集合变换 · v2 | 总分 **39.42**<br>实验 77.69 · 理论 20.00<br>5 次反馈 · 50.5 分钟 | 总分 **29.75**<br>实验 55.33 · 理论 16.00<br>9 次反馈 · 118.2 分钟 | — |
-| [固定激活子空间中的零阶优化](tasks/activation-zo/versions/v1/statement.md)<br>优化 / 非凸零阶方法 · v1 | 总分 **48.44**<br>实验 58.67 · 理论 40.00<br>4 次反馈 · 77.7 分钟 | 总分 **0.00**<br>实验 60.41 · 理论 0.00<br>5 次反馈 · 87.6 分钟 | 总分 **0.00**<br>实验 54.38 · 理论 0.00<br>5 次反馈 · 99.8 分钟 |
-| [方向曲率下的矩阵优化](tasks/matrix-curvature/versions/v2/statement.md)<br>优化 / 矩阵一阶方法 · v2 | 总分 **48.40**<br>实验 58.56 · 理论 40.00<br>4 次反馈 · 68.2 分钟 | 总分 **0.00**<br>实验 55.95 · 理论 0.00<br>2 次反馈 · 83.0 分钟 | 总分 **40.04**<br>实验 50.10 · 理论 32.00<br>5 次反馈 · 91.2 分钟 |
-| [单纯形上的熵相对光滑凸优化](tasks/entropy-simplex/versions/v2/statement.md)<br>优化 / 凸优化与相对光滑性 · v2 | 总分 **48.16**<br>实验 57.99 · 理论 40.00<br>6 次反馈 · 63.9 分钟 | 总分 **41.30**<br>实验 53.31 · 理论 32.00<br>5 次反馈 · 156.2 分钟 | 总分 **34.14**<br>实验 58.28 · 理论 20.00<br>3 次反馈 · 107.1 分钟 |
+| [最长公共严格递增子序列](tasks/lcis/versions/v3/statement.md)<br>TCS / 序列算法 · v3 | 总分 **76.99**<br>实验 79.03 · 理论 75.00<br>5 次反馈 · 48.5 分钟 | 总分 **31.60**<br>实验 49.94 · 理论 20.00<br>6 次反馈 · 99.6 分钟 | 总分 **0.00**<br>实验 63.03 · 理论 0.00<br>6 次反馈 · 105.3 分钟 |
+| [在线区间众数频次](tasks/online-range-mode/versions/v3/statement.md)<br>TCS / 数据结构与区间查询 · v3 | 总分 **38.90**<br>实验 60.53 · 理论 25.00<br>4 次反馈 · 61.3 分钟 | 总分 **31.00**<br>实验 48.05 · 理论 20.00<br>4 次反馈 · 71.5 分钟 | 总分 **0.00**<br>实验 54.13 · 理论 0.00<br>8 次反馈 · 127.8 分钟 |
+| [有序树的带阈值编辑距离](tasks/bounded-tree-edit/versions/v3/statement.md)<br>TCS / 树算法与编辑距离 · v3 | 总分 **35.99**<br>实验 64.77 · 理论 20.00<br>10 次反馈 · 62.3 分钟 | 总分 **0.00**<br>实验 31.81 · 理论 20.00<br>6 次反馈 · 122.1 分钟 | 总分 **0.00**<br>实验 43.56 · 理论 0.00<br>4 次反馈 · 129.5 分钟 |
+| [枚举无向图中的六元环](tasks/six-cycle/versions/v3/statement.md)<br>TCS / 子图枚举 · v3 | 总分 **34.89**<br>实验 60.86 · 理论 20.00<br>3 次反馈 · 46.2 分钟 | 总分 **0.00**<br>实验 49.79 · 理论 0.00<br>9 次反馈 · 89.8 分钟 | 总分 **0.00**<br>实验 58.29 · 理论 0.00<br>8 次反馈 · 94.9 分钟 |
+| [子集卷积](tasks/subset-convolution/versions/v2/statement.md)<br>TCS / 代数算法与集合变换 · v2 | 总分 **44.07**<br>实验 77.69 · 理论 25.00<br>5 次反馈 · 50.5 分钟 | 总分 **33.26**<br>实验 55.33 · 理论 20.00<br>9 次反馈 · 118.2 分钟 | — |
+| [固定激活子空间中的零阶优化](tasks/activation-zo/versions/v1/statement.md)<br>优化 / 非凸零阶方法 · v1 | 总分 **38.30**<br>实验 58.67 · 理论 25.00<br>4 次反馈 · 77.7 分钟 | 总分 **0.00**<br>实验 60.41 · 理论 0.00<br>5 次反馈 · 87.6 分钟 | 总分 **0.00**<br>实验 54.38 · 理论 0.00<br>5 次反馈 · 99.8 分钟 |
+| [方向曲率下的矩阵优化](tasks/matrix-curvature/versions/v2/statement.md)<br>优化 / 矩阵一阶方法 · v2 | 总分 **38.26**<br>实验 58.56 · 理论 25.00<br>4 次反馈 · 68.2 分钟 | 总分 **0.00**<br>实验 55.95 · 理论 0.00<br>2 次反馈 · 83.0 分钟 | 总分 **31.65**<br>实验 50.10 · 理论 20.00<br>5 次反馈 · 91.2 分钟 |
+| [单纯形上的熵相对光滑凸优化](tasks/entropy-simplex/versions/v2/statement.md)<br>优化 / 凸优化与相对光滑性 · v2 | 总分 **38.08**<br>实验 57.99 · 理论 25.00<br>6 次反馈 · 63.9 分钟 | 总分 **32.65**<br>实验 53.31 · 理论 20.00<br>5 次反馈 · 156.2 分钟 | 总分 **38.17**<br>实验 58.28 · 理论 25.00<br>3 次反馈 · 107.1 分钟 |
 | [曲率随目标差增长的坐标下降](tasks/gap-coordinate/versions/v2/statement.md)<br>优化 / 坐标下降 · v2 | 总分 **66.92**<br>实验 59.70 · 理论 75.00<br>6 次反馈 · 73.5 分钟 | 总分 **0.00**<br>实验 65.68 · 理论 0.00<br>5 次反馈 · 114.1 分钟 | 总分 **0.00**<br>实验 56.18 · 理论 0.00<br>4 次反馈 · 87.7 分钟 |
-| [噪声博弈中每一步的均衡间隙](tasks/stochastic-game/versions/v1/statement.md)<br>优化 / 随机变分不等式 · v1 | 总分 **70.03**<br>实验 65.40 · 理论 75.00<br>5 次反馈 · 58.2 分钟 | 总分 **45.06**<br>实验 63.44 · 理论 32.00<br>5 次反馈 · 150.5 分钟 | 总分 **0.00**<br>实验 49.54 · 理论 0.00<br>3 次反馈 · 121.6 分钟 |
-| **平均** | 总分 **53.72**<br>实验 64.32 · 理论 46.90 | 总分 **18.36**<br>实验 53.37 · 理论 14.40 | —<br>9/10 已出分 |
+| [噪声博弈中每一步的均衡间隙](tasks/stochastic-game/versions/v1/statement.md)<br>优化 / 随机变分不等式 · v1 | 总分 **70.03**<br>实验 65.40 · 理论 75.00<br>5 次反馈 · 58.2 分钟 | 总分 **35.62**<br>实验 63.44 · 理论 20.00<br>5 次反馈 · 150.5 分钟 | 总分 **0.00**<br>实验 49.54 · 理论 0.00<br>3 次反馈 · 121.6 分钟 |
+| **平均** | 总分 **48.24**<br>实验 64.32 · 理论 39.00 | 总分 **16.41**<br>实验 53.37 · 理论 12.00 | —<br>9/10 已出分 |
 
 ### 双考题 Cost-Score
 

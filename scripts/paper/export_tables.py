@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+from scripts.paper import summary_stats
 from scripts.site.board_stats import HIDDEN, experiment_tasks
 from scripts.site.dual_ten import entries
 
@@ -254,10 +255,18 @@ def timelines(experiment, research, costs):
                         weak, strong = short.get('p0'), short.get('p_B')
                     else:
                         weak, strong = anchors[cell['task']]
+                actual = test.get('actual_score')
+                identical = kind == 'dual' and test.get('actual_source') == 'identical_final'
+                if identical:
+                    if test.get('source_sha256') != timeline['final']['source_sha256']:
+                        raise ValueError(f'wrong final linked to snapshot: {run}/test-{n:02d}')
+                    actual = cell['score']
                 yield dict(kind=kind, **{k: cell[k] for k in ('task', 'model', 'run', 'submission')},
                            **{k: test.get(k) for k in ('test', 'requested_at_seconds', 'finished_at_seconds',
                                                        'ready_by_end', 'public_status', 'public_score', 'feedback_score',
-                                                       'private_score', 'actual_score', 'checkpoint')},
+                                                       'private_score', 'checkpoint')},
+                           actual_score=actual, actual_source=test.get('actual_source'),
+                           archived_actual_score=test.get('actual_score') if identical else None,
                            private_status=status, snapshot_metric=case.get('raw_error'), snapshot_U=weak,
                            snapshot_W=strong, cost_usd=cost.get('observed_cost_usd'),
                            coverage=cost.get('coverage'), output_tokens=cost.get('output_tokens'))
@@ -310,6 +319,7 @@ def main():
     counts['snapshots_by_kind'] = dict(Counter(r['kind'] for r in tests))
     counts['snapshot_actuals'] = dict(Counter(r['kind'] for r in tests if r['actual_score'] is not None))
     counts['costed_finals'] = sum(bool(r['observed_cost_usd']) for r in experiment + research)
+    counts['statistics'] = summary_stats.export(PUBLIC, PUBLIC)
     (PUBLIC / 'coverage.json').write_text(json.dumps(counts, indent=2) + '\n')
     stage_statistics(costdir)
     print(json.dumps(counts, ensure_ascii=False))

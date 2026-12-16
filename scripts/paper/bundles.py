@@ -74,12 +74,17 @@ def public(site):
             # Preserve the relative layout so the standard-library reader runs immediately.
             paths = ['docs/PAPER_ARCHIVE.md', 'results/PROTOCOL_V63.md', 'results/BASELINE_POLICY.md',
                      'results/TASK_HEALTH_20261215.md', 'results/EXPERIMENT_VARIANTS_20261216.md',
+                     'results/EXPERIMENT_CALIBRATION_20261216.md', 'tasks/exponential/references/r3/README.md',
+                     'tasks/continuum-estimation/references/r4/CALIBRATION.md',
+                     'tasks/trajectory-covariance/references/r2/CALIBRATION.md',
                      'results/CUBATURE_FEEDBACK_20261216.md', 'dashboard/scale.json',
-                     'scripts/paper/reproduce.py', 'scripts/paper/link_archive.py', 'scripts/paper/case_table.py',
+                     'scripts/paper/reproduce.py', 'scripts/paper/summary_stats.py', 'scripts/paper/link_archive.py',
+                     'scripts/paper/case_table.py',
                      'scripts/paper/EVALUATIONS.md', 'scripts/paper/SUBMISSIONS.md', 'scripts/paper/TRACES.md',
                      'results/paper/coverage.json']
             paths += [f'results/paper/{name}.csv' for name in
-                      ('experiment', 'dual', 'behaviour', 'conditions', 'snapshots', 'exponential', 'tts', 'averages')]
+                      ('experiment', 'dual', 'behaviour', 'conditions', 'snapshots', 'exponential', 'tts', 'averages',
+                       'models', 'tasks', 'paired_settings')]
             for label in paths:
                 archive.writestr(label, safe_text(ROOT / label))
             print('standalone paper tables, data dictionary and offline readers', len(paths), flush=True)
@@ -125,10 +130,24 @@ def machine():
 
 def selection_history(archive):
     """Historical human-method searches, replay summaries and source questions. No run logs."""
+    from scripts.paper.evaluations import clean, symbol
+
     root = ROOT / 'var/raw'
+    # The conic pilot has its own store outside var/stores; its all-model index
+    # is only written after the last job. Preserve completed individual shards too.
+    variants = root / 'experiment-variants'
+    for stage in ('conic-v4/calibration/store', 'conic-v4/replay/store', 'conic-v4-final/scored/measurements'):
+        store = variants / stage
+        for path in sorted((store / 'jobs/done').glob('job-*.json')):
+            job = json.loads(path.read_bytes())
+            summary = store / 'results' / path.stem / 'grade/verifier/summary.json'
+            if summary.is_file():
+                data = dict(job=path.stem, suite=symbol(job.get('suite')), verdict=clean(json.loads(summary.read_bytes())))
+                archive.writestr(f'conic-addons/{stage}/{path.name}', json.dumps(data) + '\n')
     for glob in ('polarization-v[456]/bounds-*.json', 'polarization-v[456]/in-*.json', 'polarization-lab/*.json',
                  'cubature-v4/pilot/*/summary.json', 'continuum-v2/*.json', 'conic-regrade/*.json',
                  'exp-panel-r3/superseded-r2/*.json', 'experiment-variants/*/sample-smoke-dev.json',
+                 'experiment-variants/conic-v4/*/task/tests/private/data/manifest.json',
                  'fluorescence-v2/private-*/*/summary.json', 'fluorescence-v2/private-*/*/records.json',
                  'fluorescence-v2-r4/work/*.py', 'cubature-v4-r2/work/*.py', 'experiment-variants/*.py'):
         for p in sorted(root.glob(glob)):
@@ -180,10 +199,8 @@ def private():
     for path in ('var/stores/store-v63/ihvp-v4/r3-tuning/rev3/selection.json',
                  'var/stores/store-v63/ihvp-v4/r4-tuning/selection.json'):
         selections.append(ROOT / path)
-    for p in (ROOT / 'tasks').glob('*/analysis/**/*.json'):
-        selections.append(p)
-    for p in ROOT.glob('tasks/*/solutions/v6.3/**/score*.json'):
-        selections.append(p)
+    for pattern in ('tasks/*/analysis/**/*.json', 'tasks/*/meta.json', 'tasks/*/solutions/v6.3/**/score*.json'):
+        selections.extend(ROOT.glob(pattern))
     for p in (ROOT / '.runtime-ops').glob('*/lock.json'):
         selections.append(p)
     package = PRIVATE / 'decisions-and-calibrations.zip'

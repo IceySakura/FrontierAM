@@ -634,6 +634,17 @@ def _reference(task, store: Store) -> dict:
     if family(task.name) == 'exponential':
         record = read_json(store.root / 'suites' / f'{baseline["suite"]}.json')
         panel, _ = exp2_parts(store, record)
+        r3 = ROOT / 'tasks/exponential/references/r3/private-measurement.json'
+        if task.name == 'exponential-v3' and r3.is_file():
+            # Only the public suites enter feedback. The private panel file is the activation marker.
+            replacements = read_json(r3.with_name('public-members.json'))
+            for name in replacements['drop']:
+                panel.pop(name)
+            for name, suite in replacements['members'].items():
+                parts, missing = exp2_parts(store, read_json(store.root / 'suites' / f'{suite}.json'))
+                if missing:
+                    raise ValueError(f'Incomplete public reference {name}')
+                panel[name] = parts['candidate']
         best, _, _ = task.virtual_best({'parts': panel})
         rows = [{'id': c['id'], 'category': c['family'], 'status': 'passed', 'accuracy': None,
                  'seconds': best[c['id']]['time_seconds']} for c in task.cases() if c['id'] in best]
