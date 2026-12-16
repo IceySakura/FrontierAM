@@ -305,9 +305,16 @@ for _task, (_family, _folder) in NEW_VERSIONS.items():
     VERSION_NOTE[_task] = '新生成器（每例结构随机，样例、留出反馈与计分集同分布），2026-12-14 全部模型跑齐后替代原版本'
     RERUN[(_task, 'single', 'gpt-6.2-sol')] = (2, '第 1 次是在加难前的抽样上做的试跑，已作废；本格为加难重抽后的第 2 次试跑。')
 
+# Keep attempt 1 visible with a caveat until the new attempts, their feedback and their TTS have been verified.
+for _model in ('minimax-m4', 'glm-5.4'):
+    NOTES[('blackbox-cubature-v4', 'iterative', _model)] = (
+        '本次迭代的公开测试分因评测端转换错误误报为 50。私有终评与快照分已独立核对；'
+        '开发过程受影响，待修复后复测。原回执按当时记录展示。')
+
+# DeepSeek Flash is a single-only trial. Kimi was cancelled. Neither belongs in the experiment panel.
 MODELS = [('gpt-6.2-sol', 'sol62'), ('gpt-6-astra', 'astra'), ('gpt-6.1-sol', 'sol'), ('claude-opus-5-5', 'opus'), ('hy4', 'hy4'),
           ('qwen4-max', 'qwen4'), ('qwen3.8-max-0902', 'qwen'), ('minimax-m3.1-flash', 'minimax'), ('glm-5.4', 'glm'),
-          ('glm-5.3', 'glm53'), ('intern-s2', 'intern'), ('minimax-m4', 'minimax4'), ('deepseek-flash', 'dsflash'), ('kimi-k3.1-pro', 'k31pro')]
+          ('glm-5.3', 'glm53'), ('intern-s2', 'intern'), ('minimax-m4', 'minimax4')]
 
 
 def submission_of(task: str, setting: str, n: int, tag: str = 'sol') -> str | None:
