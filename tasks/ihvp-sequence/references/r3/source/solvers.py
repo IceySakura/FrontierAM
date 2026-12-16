@@ -7,10 +7,10 @@ Written from the papers named in references/r3/SELECTION.md, without looking at 
            Galerkin solution in range(U) so that U'r = 0, and A-orthogonalises every search direction against U. The
            space is refreshed from the harmonic Ritz vectors of the Krylov space just built, as in Parks,
            de Sturler, Mackey, Johnson & Maiti, SISC 28(5) 2006.
-  nystrom  Frangella, Tropp & Udell, SIMAX 44(2) 2023, algorithm 2.1 and section 5.2: a randomised Nystrom sketch of
-           the current operator gives P^-1 = (lambda_k + mu) U (Lambda + mu)^-1 U' + (I - U U'), used inside CG.
-  lbfgs    Morales & Nocedal, SIOPT 10(4) 2000: the limited-memory secant preconditioner, built from the (s, y) pairs
-           the CG iteration itself produces. The incumbent r1 method, kept as the control.
+  gcrodr   Parks et al. (2006): restarted minimum residual iteration with harmonic Ritz recycling. This is
+           specialised to SPD matrices so both recyclers can use the same symmetric projected eigenproblem.
+  nystrom  Frangella, Tropp & Udell (2023): approximate H - mu I before preconditioning H.
+  lbfgs    Morales & Nocedal (2000): refresh the previous step's secants, then fix them throughout this PCG solve.
 
 Work is counted in Hessian-vector products, never in wall clock: a sequence gets `mean_hvps` x steps products, each
 step may spend the remaining products divided by the remaining steps, and products saved by early convergence pass to
@@ -33,159 +33,211 @@ class _Counter:
     def __init__(self, hvp, allowance: int, deadline: float, margin: float = 0.05):
         self._hvp, self.left, self.used = hvp, int(allowance), 0
         self.deadline, self.margin = float(deadline), margin
+        self.guard_hit = False
 
     def __call__(self, v: np.ndarray) -> np.ndarray:
-        if not self.available:
+        cost = 1 if v.ndim == 1 else v.shape[1]
+        if cost > self.left or not self.available:
             raise BudgetExceeded('step allowance')
-        self.left -= 1
-        self.used += 1
-        return np.asarray(self._hvp(v), dtype=np.float64)
+        if cost > 64:
+            return np.column_stack([self(v[:, i:i + 64]) for i in range(0, cost, 64)])
+        result = np.asarray(self._hvp(v), dtype=np.float64)
+        self.left -= cost
+        self.used += cost
+        return result
 
     @property
     def available(self) -> bool:
-        return self.left > 0 and time.monotonic() < self.deadline - self.margin
+        if self.left and time.monotonic() >= self.deadline - self.margin:
+            self.guard_hit = True
+        return self.left > 0 and not self.guard_hit
 
 
-def _orthonormalise(columns: np.ndarray) -> np.ndarray:
-    """Column-orthonormal basis, dropping numerically dependent columns."""
-    q, r = np.linalg.qr(columns)
-    diagonal = np.abs(np.diag(r))
-    keep = diagonal > 1e-10 * max(1.0, float(diagonal.max(initial=0.0)))
-    return np.ascontiguousarray(q[:, keep])
+def _whiten(gram):
+    """Return a thin Z with Z' gram Z = I on the resolved positive eigenspace."""
+    eig, vec = np.linalg.eigh((gram + gram.T) * 0.5)
+    keep = eig > np.finfo(float).eps * len(eig) * max(0.0, eig[-1])
+    return vec[:, keep] / np.sqrt(eig[keep])
+
+
+def _harmonic(v, av, rank):
+    """Smallest harmonic Ritz values: (AV)'AV y = theta V'AV y, H symmetric positive definite.
+
+    Whiten the left Gramian before eigh. Its inverse times the right Gramian is NOT symmetric.
+    Return a pair U, C = A U with orthonormal C so restarts require no extra products.
+    """
+    z = _whiten(av.T @ av)
+    if z.shape[1] == 0:
+        return v[:, :0], av[:, :0]
+    reduced = z.T @ (v.T @ av) @ z
+    _, vec = np.linalg.eigh((reduced + reduced.T) * 0.5)
+    weights = z @ vec[:, ::-1][:, :rank]
+    return v @ weights, av @ weights
 
 
 class _Recycler:
-    """The recycle space: U spans it; against the current operator W = A U and G = U'A U = R'R."""
+    """Keep only directions between systems; their images belong to the previous operator."""
 
     def __init__(self, rank: int, update: str):
         self.rank, self.update, self.u = int(rank), update, None
+        self.used_rank = 0
+        self.refreshed = False
 
     def wanted(self, context: dict) -> bool:
         return self.update == 'step' or bool(context.get('phase_changed')) or self.u is None
 
-    def build(self, hvp: _Counter):
-        """(U, W, R) for the current operator, or None when nothing is carried or the budget is too small."""
-        if self.u is None or self.u.shape[1] == 0:
-            return None
-        columns = min(self.u.shape[1], max(0, hvp.left // 2))   # never spend over half the step rebuilding W
-        if columns == 0:
-            return None
-        u = np.ascontiguousarray(self.u[:, :columns])
-        try:
-            w = np.column_stack([hvp(u[:, j]) for j in range(columns)])
-        except BudgetExceeded:
-            return None
-        gram = u.T @ w
-        gram = (gram + gram.T) / 2
-        try:
-            factor = np.linalg.cholesky(gram + 1e-14 * np.eye(len(gram)) * max(1.0, float(np.trace(gram))))
-        except np.linalg.LinAlgError:
-            return None
-        return u, w, factor
+    def build(self, hvp, d, *, minres=False):
+        self.refreshed = False
+        self.used_rank = 0
+        width = min(self.u.shape[1], hvp.left // 2) if self.u is not None else 0
+        if not width:
+            empty = np.empty((d, 0))
+            return empty, empty
+        u = self.u[:, :width]
+        au = hvp(u)
+        # DCG needs U'AU = I; GCRO-DR needs (AU)'AU = I instead.
+        z = _whiten((au if minres else u).T @ au)
+        self.used_rank = z.shape[1]
+        return u @ z, au @ z
 
-    def refresh(self, basis: list[np.ndarray], images: list[np.ndarray]) -> None:
-        """Harmonic Ritz vectors of the space just built: the pencil (V'A'A V) y = theta^-1 (V'A V) y, keeping the
-        vectors of smallest harmonic Ritz value (Parks et al. 2006, section 3)."""
-        if len(basis) < 2:
-            return
-        v, av = np.column_stack(basis), np.column_stack(images)
-        left, right = av.T @ av, v.T @ av
-        left, right = (left + left.T) / 2, (right + right.T) / 2
-        try:
-            values, vectors = np.linalg.eigh(np.linalg.solve(left + 1e-12 * np.eye(len(left)) * max(1.0, float(np.trace(left))), right))
-        except np.linalg.LinAlgError:
-            return
-        order = np.argsort(-np.real(values))[:self.rank]   # largest of (V'A'AV)^-1 V'AV = smallest harmonic Ritz
-        self.u = _orthonormalise(v @ np.real(vectors[:, order]))
+    def refresh(self, v, av):
+        u, c = _harmonic(v, av, self.rank)
+        self.u = np.linalg.qr(u, mode='reduced')[0] if u.shape[1] else None
+        self.refreshed = True
+        return u, c
 
 
-def _deflated_cg(hvp: _Counter, b: np.ndarray, x0: np.ndarray, recycler: _Recycler, tol: float,
-                 keep: int = 64) -> np.ndarray:
-    """Deflated CG (Saad et al. 2000) with the recycle space, refreshing it from the Krylov space built here."""
-    built = recycler.build(hvp)
-    x = np.array(x0, dtype=np.float64, copy=True)
-    if built is None:
-        remove = lambda vec: vec                       # no deflation: plain CG
-    else:
-        u, w, factor = built
-        solve_gram = lambda rhs: np.linalg.solve(factor.T, np.linalg.solve(factor, rhs))
-        # A-orthogonal projection of a direction onto the complement of range(U)
-        remove = lambda vec: vec - u @ solve_gram(w.T @ vec)
-    try:
-        r = b - hvp(x)
-    except BudgetExceeded:
-        return x
-    if built is not None:
-        u, w, factor = built
-        x = x + u @ solve_gram(u.T @ r)                # Galerkin solution in range(U): afterwards U'r = 0
-        r = r - w @ solve_gram(u.T @ r)
-    p = remove(r)
-    rr = float(r @ r)
-    target = (tol * float(np.linalg.norm(b))) ** 2
-    basis, images = [], []
-    while rr > target and hvp.available:
-        try:
-            ap = hvp(p)
-        except BudgetExceeded:
-            break
-        if len(basis) < keep:
-            norm = float(np.linalg.norm(p))
-            if norm > 0:
-                basis.append(p / norm)
-                images.append(ap / norm)
-        curvature = float(p @ ap)
-        if not np.isfinite(curvature) or curvature <= 0:
-            break
-        alpha = rr / curvature
-        x = x + alpha * p
-        r = r - alpha * ap
-        new = float(r @ r)
-        if not np.isfinite(new):
-            break
-        p = remove(r) + (new / rr) * p
-        rr = new
-    recycler.refresh(basis, images)
+def _deflated_cg(hvp, x, r, target, recycler, context):
+    """Galerkin coarse correction followed by CG in the A-orthogonal complement of U."""
+    u, au = recycler.build(hvp, len(x))
+    coarse = u.T @ r
+    x += u @ coarse
+    r -= au @ coarse
+    refresh = recycler.wanted(context)
+    basis, images = [u], [au]
+
+    def project(v):
+        return v - u @ (au.T @ v)
+
+    def collect(p, ap):
+        if len(basis) <= max(64, recycler.rank):
+            norm = np.linalg.norm(p)
+            basis.append(p / norm)
+            images.append(ap / norm)
+
+    x = _pcg(hvp, x, r, target, project, collect if refresh else None)
+    if refresh and len(basis) > 1:
+        recycler.refresh(np.column_stack(basis), np.column_stack(images))
     return x
 
 
-def _nystrom(hvp: _Counter, d: int, rank: int, mu: float, rng: np.random.Generator):
-    """Randomised Nystrom preconditioner (Frangella, Tropp & Udell 2023)."""
-    rank = min(int(rank), max(0, hvp.left // 2), d)
-    if rank == 0:
-        return None
-    omega = _orthonormalise(rng.standard_normal((d, rank)))
-    try:
-        sketch = np.column_stack([hvp(omega[:, j]) for j in range(omega.shape[1])])
-    except BudgetExceeded:
-        return None
-    shift = float(np.sqrt(d) * np.finfo(float).eps * max(float(np.linalg.norm(sketch)), 1.0))
-    sketch = sketch + shift * omega
-    try:
-        factor = np.linalg.cholesky(omega.T @ sketch)
-    except np.linalg.LinAlgError:
-        return None
-    u, singular, _ = np.linalg.svd(np.linalg.solve(factor, sketch.T).T, full_matrices=False)
-    values = np.maximum(singular ** 2 - shift, 0.0)
-    smallest = float(values[-1])
+def _gcrodr(hvp, x, r, target, recycler, restart):
+    """Restarted GCRO-DR. For C = AU, Arnoldi uses (I-CC')A; the corresponding direction is v-U(C'Av)."""
+    u, c = recycler.build(hvp, len(x), minres=True)
+    while hvp.available:
+        correction = c.T @ r
+        x += u @ correction
+        r -= c @ correction
+        beta = np.linalg.norm(r)
+        if beta <= target:
+            break
+        m = min(restart, hvp.left)
+        v = np.empty((len(x), m + 1), order='F')
+        v[:, 0] = r / beta
+        h = np.zeros((m + 1, m))
+        coupling = np.empty((c.shape[1], m))
+        for j in range(m):
+            w = hvp(v[:, j])
+            coupling[:, j] = c.T @ w
+            w = w - c @ coupling[:, j]
+            q = v[:, :j + 1]
+            for _ in range(2):
+                coeff = q.T @ w
+                h[:j + 1, j] += coeff
+                w -= q @ coeff
+            h[j + 1, j] = np.linalg.norm(w)
+            if h[j + 1, j] <= np.finfo(float).eps * np.linalg.norm(h[:j + 1, j]):
+                m = j + 1
+                v[:, m] = 0
+                break
+            v[:, j + 1] = w / h[j + 1, j]
+        rhs = np.zeros(m + 1)
+        rhs[0] = beta
+        h = h[:m + 1, :m]
+        y = np.linalg.lstsq(h, rhs, rcond=None)[0]
+        directions = v[:, :m] - u @ coupling[:, :m]
+        images = v[:, :m + 1] @ h
+        x += directions @ y
+        r -= images @ y
+        u, c = recycler.refresh(np.column_stack((u, directions)), np.column_stack((c, images)))
+    return x
 
-    def apply(vec: np.ndarray) -> np.ndarray:
-        projection = u.T @ vec
-        return u @ (((smallest + mu) / (values + mu)) * projection) + (vec - u @ projection)
 
-    return apply
+def _nystrom(hvp, d, rank, mu, upper, rng):
+    """Grow the PSD sketch without recomputing earlier columns. Count all norm-estimation probes."""
+    remaining = hvp.left // 2
+    cap = min(rank, remaining, d)
+    if cap == 0:
+        return None, 0
+    omega = np.linalg.qr(rng.standard_normal((d, cap)), mode='reduced')[0]
+    sketch = np.empty_like(omega)
+    previous, size = 0, min(8, cap)
+    while True:
+        block = omega[:, previous:size]
+        sketch[:, previous:size] = hvp(block) - mu * block
+        remaining -= size - previous
+        q, y = omega[:, :size], sketch[:, :size]
+        shift = np.sqrt(d) * np.finfo(float).eps * upper
+        shifted = y + shift * q
+        gram = q.T @ shifted
+        factor = np.linalg.cholesky((gram + gram.T) * 0.5)
+        u, singular, _ = np.linalg.svd(np.linalg.solve(factor, shifted.T).T, full_matrices=False)
+        values = np.maximum(singular**2 - shift, 0.0)
+        if size == cap or remaining <= 2:
+            break
+        probe = rng.standard_normal(d)
+        for _ in range(2):
+            probe /= np.linalg.norm(probe)
+            probe = hvp(probe) - mu * probe - u @ (values * (u.T @ probe))
+            remaining -= 1
+            error = np.linalg.norm(probe)
+            if error == 0:
+                break
+        if error <= mu:
+            break
+        previous, size = size, min(cap, size * 2, size + remaining)
+    gains = (values[-1] + mu) / (values + mu) - 1
+
+    def apply(vec):
+        return vec + u @ (gains * (u.T @ vec))
+
+    return apply, size
 
 
 class _LimitedMemory:
-    """Morales & Nocedal (2000): a limited-memory secant preconditioner built from the CG iteration's own pairs."""
+    """Keep directions, not stale images. New directions affect only the next linear system."""
 
     def __init__(self, memory: int):
-        self.memory, self.pairs = int(memory), []
+        self.memory, self.history, self.pairs = int(memory), [], []
 
-    def observe(self, s: np.ndarray, y: np.ndarray) -> None:
-        curvature = float(s @ y)
-        if curvature > 1e-14 * float(np.linalg.norm(s) * np.linalg.norm(y) + 1e-300):
-            self.pairs.append((s, y, curvature))
-            del self.pairs[:-self.memory]
+    def observe(self, p, ap):
+        self.history.append(p / np.linalg.norm(p))
+        del self.history[:-self.memory]
+
+    def rebuild(self, hvp, mu, upper):
+        width = min(len(self.history), hvp.left // 2)
+        self.pairs = []
+        if width:
+            directions = np.column_stack(self.history[-width:])
+            images = hvp(directions)
+            for s, y in zip(directions.T, images.T):
+                curvature = float(s @ y)
+                if curvature > np.finfo(float).eps * np.linalg.norm(y):
+                    self.pairs.append((s, y, curvature))
+        self.history.clear()
+        if self.pairs:
+            _, y, curvature = self.pairs[-1]
+            self.scale = np.clip(curvature / (y @ y), 1 / upper, 1 / mu)
 
     def apply(self, vec: np.ndarray) -> np.ndarray:
         if not self.pairs:
@@ -195,51 +247,38 @@ class _LimitedMemory:
             alpha = float(s @ q) / curvature
             alphas.append((alpha, s, y, curvature))
             q = q - alpha * y
-        s, y, curvature = self.pairs[-1]
-        q = q * (curvature / float(y @ y))
+        q *= self.scale
         for alpha, s, y, curvature in reversed(alphas):
             q = q + s * (alpha - float(y @ q) / curvature)
         return q
 
 
-def _pcg(hvp: _Counter, b: np.ndarray, x0: np.ndarray, apply, tol: float, secant: _LimitedMemory | None = None):
-    """Preconditioned CG; when `secant` is given, its (s, y) pairs are collected from this iteration."""
-    x = np.array(x0, dtype=np.float64, copy=True)
-    try:
-        r = b - hvp(x)
-    except BudgetExceeded:
-        return x
-    apply = apply or (lambda vec: vec)
-    z = apply(r)
-    p = np.array(z, dtype=np.float64, copy=True)
-    rz = float(r @ z)
-    target = (tol * float(np.linalg.norm(b))) ** 2
-    while float(r @ r) > target and hvp.available:
-        try:
-            ap = hvp(p)
-        except BudgetExceeded:
+def _pcg(hvp, x, r, target, apply, collect=None):
+    """PCG with a fixed preconditioner and a separate next-system collector."""
+    p, rz = None, 0.0
+    while float(r @ r) > target**2 and hvp.available:
+        z = apply(r) if apply is not None else r
+        new = float(r @ z)
+        if not np.isfinite(new) or new <= 0:
             break
+        p = z.copy() if p is None else z + (new / rz) * p
+        rz = new
+        ap = hvp(p)
         curvature = float(p @ ap)
-        if not np.isfinite(curvature) or curvature <= 0 or rz == 0:
+        if not np.isfinite(curvature) or curvature <= 0:
             break
         alpha = rz / curvature
-        if secant is not None:
-            secant.observe(alpha * p, alpha * ap)      # s = alpha p, y = A s
-        x = x + alpha * p
-        r = r - alpha * ap
-        z = apply(r)
-        new = float(r @ z)
-        if not np.isfinite(new):
-            break
-        p = z + (new / rz) * p
-        rz = new
+        if collect is not None:
+            collect(p, ap)
+        x += alpha * p
+        r -= alpha * ap
     return x
 
 
 class Solver:
     """One sequence: keeps the recycle space or the secant pairs across steps and spends an HVP budget."""
 
-    METHODS = ('dcg', 'nystrom', 'lbfgs')
+    METHODS = ('dcg', 'gcrodr', 'nystrom', 'lbfgs')
 
     def __init__(self, d: int, seed: int, options: dict):
         options = dict(options or {})
@@ -249,20 +288,24 @@ class Solver:
             raise ValueError(f'unknown method {self.method!r}; choose one of {self.METHODS}')
         self.rank = int(options.get('rank', 20))
         self.update = str(options.get('update', 'step'))
+        self.restart = int(options.get('restart', 20))
         self.refresh_every = options.get('refresh_every', 'phase')
         self.memory = int(options.get('memory', 12))
-        self.tol = float(options.get('tol', 1e-10))
+        self.tol = float(options.get('tol', 1e-8))
         self.mean_hvps = int(options.get('mean_hvps', 50))
+        if min(self.rank, self.memory, self.restart, self.mean_hvps) <= 0 or self.update not in ('step', 'phase'):
+            raise ValueError('invalid recycle parameters')
         self.rng = np.random.default_rng(seed)
         self.recycler = _Recycler(self.rank, self.update)
         self.secant = _LimitedMemory(self.memory)
         self.preconditioner = None
+        self.sketch_rank = 0
         self.spent = 0
         self.previous = None
 
     def _allowance(self, context: dict) -> int:
         steps, step = int(context['steps']), int(context['step'])
-        return max(1, (self.mean_hvps * steps - self.spent) // max(1, steps - step))
+        return (self.mean_hvps * steps - self.spent) // (steps - step)
 
     def _resketch(self, context: dict) -> bool:
         if self.preconditioner is None:
@@ -274,26 +317,47 @@ class Solver:
     def solve(self, hvp, b, context):
         b = np.asarray(b, dtype=np.float64)
         counter = _Counter(hvp, self._allowance(context), float(context.get('sequence_deadline', float('inf'))))
-        x0 = self.previous if self.previous is not None and self.previous.shape == b.shape else np.zeros_like(b)
+        changed = bool(context.get('phase_changed'))
+        if changed:
+            self.recycler.u = None
+            self.secant.history.clear()
+            self.preconditioner = None
+        mu, upper = float(context['mu']), float(context['L'])
+        norm_b = np.linalg.norm(b)
+        target = self.tol * norm_b
+        x, r = np.zeros_like(b), b.copy()
+        refreshed, effective = False, 0
         try:
-            if self.method == 'dcg':
-                x = _deflated_cg(counter, b, x0, self.recycler, self.tol)
+            if self.previous is not None and not changed:
+                warm = b - counter(self.previous)
+                if np.linalg.norm(warm) <= norm_b:
+                    x, r = self.previous.copy(), warm
+            if self.method in ('dcg', 'gcrodr'):
+                if self.method == 'dcg':
+                    x = _deflated_cg(counter, x, r, target, self.recycler, context)
+                else:
+                    x = _gcrodr(counter, x, r, target, self.recycler, self.restart)
+                refreshed, effective = self.recycler.refreshed, self.recycler.used_rank
             elif self.method == 'nystrom':
-                if self._resketch(context):
-                    self.preconditioner = _nystrom(counter, self.d, self.rank, float(context.get('mu', 0.0)), self.rng)
-                x = _pcg(counter, b, x0, self.preconditioner, self.tol)
+                refreshed = self._resketch(context)
+                if refreshed:
+                    self.preconditioner, self.sketch_rank = _nystrom(counter, self.d, self.rank, mu, upper, self.rng)
+                effective = self.sketch_rank
+                x = _pcg(counter, x, r, target, self.preconditioner)
             else:
-                if bool(context.get('phase_changed')):
-                    self.secant.pairs.clear()          # the operator changed shape: old curvature pairs are stale
-                x = _pcg(counter, b, x0, self.secant.apply, self.tol, secant=self.secant)
+                self.secant.rebuild(counter, mu, upper)
+                effective = len(self.secant.pairs)
+                refreshed = bool(effective)
+                x = _pcg(counter, x, r, target, self.secant.apply, self.secant.observe)
         except BudgetExceeded:
-            x = x0
+            counter.guard_hit = True
         self.spent += counter.used
-        x = np.asarray(x, dtype=np.float64)
-        if x.shape != b.shape or not np.all(np.isfinite(x)):
-            x = np.zeros_like(b)
         self.previous = x
-        return x, {'hvps': counter.used, 'allowance': counter.left + counter.used, 'method': self.method}
+        return x, {'hvps': counter.used, 'allowance': counter.left + counter.used, 'method': self.method,
+                   'guard_hit': counter.guard_hit, 'rank': self.rank, 'effective_rank': effective,
+                   'memory': self.memory, 'update': self.update, 'restart': self.restart,
+                   'mean_hvps': self.mean_hvps, 'refresh_every': self.refresh_every,
+                   'phase_changed': changed, 'refreshed': refreshed}
 
 
 def make_solver(d, seed, options):

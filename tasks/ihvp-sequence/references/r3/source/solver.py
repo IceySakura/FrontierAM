@@ -17,4 +17,5 @@ if _override.exists():
 
 
 def make_solver(d, seed, options):
-    return _make(d, seed, {**CONFIG, **(options or {})})
+    # evaluate.py supplies rank=16 to *all* solvers, including a sweep job whose frozen rank differs.
+    return _make(d, seed, {**(options or {}), **CONFIG})
