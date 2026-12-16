@@ -1,7 +1,7 @@
 """Measure frozen public winners with the actual weak solver. Never activate a reference.
 
-FRONTIERAM_RUNTIME=$PWD/.runtime-recal nexus/.venv/bin/python scripts/grade/reference_check.py trajectory
-or deconvolution. Run each target in a separate process. A failed official measurement stays unmeasured.
+FRONTIERAM_RUNTIME=$PWD/.runtime-recal nexus/.venv/bin/python scripts/grade/reference_check.py TARGET
+Run each target in a separate process. A failed official measurement stays unmeasured.
 """
 import argparse
 import fcntl
@@ -16,6 +16,7 @@ from types import SimpleNamespace
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from arena.cli import cmd_suite, context, enqueue_reference, run_workers
+from arena.operator_drivers.blackbox_cubature import clipped_error, paired_result
 from arena.operator_tasks import score_100
 from arena.public_v63 import PUBLIC, _rows, baseline_path, raw_error
 from arena.store import Store, read_json, write_json
@@ -25,10 +26,14 @@ FORMAL = ROOT / 'var/stores/store-v63'
 OUT = ROOT / 'var/raw/reference-checks'
 TRAJ = 'trajectory-covariance-v2'
 FLUOR = 'fluorescence-deconvolution-v3'
+CUBE = 'blackbox-cubature-v6'
+POLAR = 'polarization-demosaicking-v3'
 OLD_TRAJ = 'suite-trajectory-covariance-v2-20261215T080643Z-750cbe'
 TARGETS = {
     'trajectory': (TRAJ, 'r3', 'tasks/trajectory-covariance/references/r3/poisson', 150, 2400, 4.),
     'deconvolution': (FLUOR, 'r5', 'var/raw/fluor-v3-r5/source', 96, 192, 1.),
+    'cubature': (CUBE, 'r3', 'tasks/blackbox-cubature/references/v6-r3/source', 128, 256, 24.),
+    'polarization': (POLAR, 'r4', 'tasks/polarization-demosaicking/references/r4/source', 16, 116, .8),
 }
 FORMULA = 'E>=U:0; W<=E<U:50*(U-E)/(U-W); E<W:100-50*E/W'
 
@@ -39,6 +44,42 @@ def assessment(measured, old_u, old_w, limit):
         raise ValueError('inconsistent weak reference or invalid measurement')
     return dict(U=u, W=old_w, E=e, score=score_100(e, u, old_w), mapping=FORMULA, reference=50, maximum=100,
                 improved=e < old_w, margin_s=limit, margin_pass=max(measured['max_s'].values()) <= limit)
+
+
+def cubature_assessment(measured, parts, prior, limit):
+    """Evaluate the new rule against the old one, not against itself. No ratios of averages."""
+    weak, new = (parts[k]['rows'] for k in ('weak', 'strong'))
+    old = prior['strong']['rows']
+    guard = TASKS[CUBE].guard
+    paired = paired_result(new, weak, old, guard)
+    original = paired_result(old, prior['weak']['rows'], old, guard)
+    g0 = paired['anchors']['weak']
+    if not math.isclose(g0, original['anchors']['weak'], abs_tol=1e-10):
+        raise ValueError('the MC control changed on this pool')
+    g = paired['raw_error']
+    return dict(G=g, G0=g0, score=paired['score'], reference=50, maximum=100,
+                mapping='G>=0:50+25G; G<0:max(0,50*(G-G0)/(-G0))',
+                mean_e=math.fsum(map(clipped_error, new))/len(new),
+                incumbent_e=math.fsum(map(clipped_error, old))/len(old),
+                improved=g > 0, margin_s=limit, margin_pass=max(measured['max_s'].values()) <= limit)
+
+
+def valid_part(task, split, part, n):
+    if part.get('status') != 'ok':
+        return False
+    if task.name == POLAR:
+        scenes = set(read_json(task.split)[split])
+        return (part['mode'] == ('dev' if split == 'feedback' else 'formal')
+                and part['cases_passed'] == part['expected_cases'] == n == len(scenes)
+                and set(part['scene_rmse']) == scenes == set(part['scene_statuses'])
+                and all(v == 'ok' for v in part['scene_statuses'].values())
+                and math.isclose(part['raw_error'], math.fsum(part['scene_rmse'].values())/n, abs_tol=1e-10))
+    if part['cases'] != n or part['failures']:
+        return False
+    if task.name == CUBE:
+        return (part['data'] == ('public' if split == 'feedback' else 'private') and len(part['rows']) == n
+                and all(r['ok'] and 0 <= r['queries'] <= 2048 for r in part['rows']))
+    return task.name != FLUOR or part['data'] == split
 
 
 def pair(task, runtime, split, n, version, out):
@@ -56,8 +97,9 @@ def pair(task, runtime, split, n, version, out):
             raise RuntimeError(f'{split}: incumbent changed since the original measurement')
         job = prior_job['job']
     else:
+        isolation = 'dev_idle' if task.name == POLAR and not public else 'shared'
         job = enqueue_reference(store, runtime, task, kind='baseline', note=f'candidate {version} {split}',
-                                isolation='shared')
+                                isolation=isolation)
         write_json(receipt, dict(job=job, previous=previous['id']))
     if not (store.root / 'jobs/done' / f'{job}.json').is_file():
         run_workers(SimpleNamespace(store=store.root, workers=1, drain=True), job_ids=[job])
@@ -71,23 +113,29 @@ def pair(task, runtime, split, n, version, out):
                   previous=previous['id'], cases=n, max_s={})
     for which in ('weak', 'strong'):
         part = parts[which]
-        if part['status'] != 'ok' or part['cases'] != n or part['failures']:
+        if not valid_part(task, split, part, n):
             raise ValueError(f'{job}: incomplete {which} reference')
-        if task.name == FLUOR and part['data'] != split:
-            raise ValueError('wrong fluorescence split')
         result['max_s'][which] = part['max_wall_s']
         result[which + '_raw'] = part['raw_error']
         if public:
             rows = _rows(task, store, {'shards': [{'job': job}]}, {}, which)
+            # The cubature adapter uses the individual log errors, not this diagnostic mean.
+            if task.name == CUBE:
+                result[which + '_raw'] = raw_error(task.name, rows)
             if (len(rows) != n or {r['id'] for r in rows} != {r['id'] for r in old[which]}
                     or not all(r['status'] == 'passed' and math.isfinite(r['accuracy']) for r in rows)
-                    or not math.isclose(raw_error(task.name, rows), part['raw_error'], abs_tol=1e-10)):
+                    or not math.isclose(raw_error(task.name, rows), result[which + '_raw'], abs_tol=1e-10)):
                 raise ValueError(f'{job}: feedback records do not match official grader')
             result[which] = rows
     if public:
         result['previous_job'] = old['job']
-        return result, old['weak_raw'], old['strong_raw']
     prior = previous['metrics']['parts']
+    if task.name == CUBE:
+        if public and old['job'] != previous['job']:
+            raise ValueError('cubature feedback and the active control do not match')
+        return result, parts, prior
+    if public:
+        return result, old['weak_raw'], old['strong_raw']
     return result, prior['weak']['raw_error'], prior['strong']['raw_error']
 
 
@@ -163,7 +211,8 @@ def run(target):
                     result, u, w = trajectory_suite(task, n, version, out)
                 else:
                     result, u, w = pair(task, runtime, split, n, version, out)
-                result.update(assessment(result, u, w, limit))
+                compare = cubature_assessment if name == CUBE else assessment
+                result.update(compare(result, u, w, limit))
                 write_json(dest, result)
             print(split, json.dumps({k: v for k, v in result.items() if k not in ('weak', 'strong')}), flush=True)
             if not result['improved'] or not result['margin_pass']:

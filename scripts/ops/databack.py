@@ -104,14 +104,15 @@ def sources(extra: tuple[str, ...] = (), paper_groups=PAPER_GROUPS) -> list[tupl
             files.extend((root / 'replay').glob('*.json'))
             files.extend((root / 'controls').glob('*/*.json'))
             pairs += [(p, 'raw/' + str(p.relative_to(RAW))) for p in files]
-        for name in ('traj-r2-select', 'traj-r2-select-verify-20261216', 'fluorescence-v3-fast', 'fluor-v3-r5'):
+        for name in ('traj-r2-select', 'traj-r2-select-verify-20261216', 'fluorescence-v3-fast', 'fluor-v3-r5',
+                     'cubature-v6-r3', 'polar-v3-r4'):
             pairs += [(p, 'raw/' + str(p.relative_to(RAW))) for p in (RAW / name).glob('*.json*')]
         for name in ('fluorescence-v3-fast', 'fluor-v3-r5'):
             for p in (RAW / name / 'source').glob('*'):
                 if p.suffix in ('.md', '.sh', '.py', '.json', '.npy', '.c'):
                     pairs.append((p, 'raw/' + str(p.relative_to(RAW))))
         for pattern in ('traj-v2-r3/*/*.json', 'traj-v2-r3/*/*.np[yz]', 'fluor-v3-r5/prior-*.npy',
-                        'reference-checks/*/*.json'):
+                        'cubature-v6-r3/cache/*/*/*.npy', 'reference-checks/*/*.json'):
             pairs += [(p, 'raw/' + str(p.relative_to(RAW))) for p in RAW.glob(pattern)]
     if 'dual' in extra:
         for root in (ROOT / 'var/dual-ten').glob('*-v[0-9]*'):

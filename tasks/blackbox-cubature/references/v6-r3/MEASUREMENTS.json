@@ -1,0 +1,70 @@
+{
+  "source": "Aggregate fields from the independently measured samples-{r2,mc,r3} and feedback-{r2,mc,r3} summaries in var/raw/cubature-v6-r3",
+  "dimensions": [2, 3, 5, 8],
+  "metric": "e=clip(log10(abs(estimate-I)/abs(I)),-15,0); g=clip(e_r2-e,-2,2); G=mean_d(mean(g|d)); G0=G(MC)",
+  "mapping": "failure:0; G>=0:50+25*G; G<0:max(0,50*(G-G0)/(-G0))",
+  "interval": "95% percentile interval from 10000 paired bootstrap draws stratified by dimension",
+  "samples": {
+    "cases": 32,
+    "used_for_selection": true,
+    "G0": -1.1688745820997446,
+    "mc": {
+      "e": -2.2470794551300353,
+      "G": -1.1688745820997446,
+      "score": 0,
+      "failures": 0,
+      "max_seconds": 0.12691111117601395
+    },
+    "r2": {
+      "e": -3.9304020255566825,
+      "G": 0,
+      "score": 50,
+      "failures": 0,
+      "max_seconds": 7.9165509468875825
+    },
+    "r3": {
+      "e": -4.429602934914807,
+      "G": 0.3539583099989447,
+      "score": 58.848957749973614,
+      "interval_G": [0.09843655906505142, 0.6223796978247981],
+      "g_by_d": [0, 0.4150550736361402, 0.5999771714292496, 0.40080099493038907],
+      "failures": 0,
+      "max_seconds": 3.5283700097352266,
+      "max_queries": 2048,
+      "max_batch": 512
+    }
+  },
+  "feedback": {
+    "cases": 128,
+    "used_for_selection": false,
+    "G0": -0.9607616631276266,
+    "mc": {
+      "e": -2.4635513565878138,
+      "G": -0.9607616631276266,
+      "score": 0,
+      "failures": 0,
+      "max_seconds": 0.1339247259311378
+    },
+    "r2": {
+      "e": -3.697440747040055,
+      "e_by_d": [-4.5781676850532165, -3.719185001351127, -3.3689587713390776, -3.1234515304167996],
+      "G": 0,
+      "score": 50,
+      "failures": 0,
+      "max_seconds": 9.67306661279872
+    },
+    "r3": {
+      "e": -3.843095337148284,
+      "e_by_d": [-4.5781676850532165, -4.047085552354467, -3.5174313090352607, -3.229696802150192],
+      "G": 0.07721164609661377,
+      "score": 51.93029115241534,
+      "interval_G": [-0.05107535687867352, 0.20678914162876785],
+      "g_by_d": [0, 0.21404577449508408, 0.1280421610863945, -0.033241351195023465],
+      "wins_by_d": [0, 19, 16, 14],
+      "failures": 0,
+      "max_seconds": 3.643907462246716,
+      "max_queries": 2048,
+      "max_batch": 512
+    }
+  }
+}
