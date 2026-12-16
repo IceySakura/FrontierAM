@@ -31,20 +31,22 @@ def tree_sha(path: Path) -> str:
 
 
 class FluorescenceDeconvolutionV2(FluorescenceDeconvolution):
+    case_paths = DATA
+
     def data_set(self) -> str:
         return 'feedback' if os.environ.get('FRONTIERAM_FLUOR_V2_DATA') == 'feedback' else 'scored'
 
     def run_grader(self, source, out, placement):
         out.parent.mkdir(parents=True, exist_ok=True)
         which = self.data_set()
-        if tree_sha(DATA[which]) != self.lock()['data_sha256'][which]:
+        if tree_sha(self.case_paths[which]) != self.lock()['data_sha256'][which]:
             return {'status': 'infrastructure_failure', 'raw_error': None,
-                    'reason': f'{self.name}: {DATA[which]} differs from the sealed cases'}
+                    'reason': f'{self.name}: {self.case_paths[which]} differs from the sealed cases'}
         self.warm_image(placement, out.parent / f'{out.name}-warmup.json')
         command = [str(GRADER_PYTHON), '-B', str(ROOT / 'arena/operator_drivers/fluorescence.py'), str(self.root() / 'runtime'),
-                   str(DATA['scored']), str(source), str(out)]
+                   str(self.case_paths['scored']), str(source), str(out)]
         if which == 'feedback':
-            command += ['--public', str(DATA['feedback'])]
+            command += ['--public', str(self.case_paths['feedback'])]
         env = self.shim_environment(placement, out.parent / f'{out.name}-docker.jsonl')
         done = subprocess.run(command, env=env, capture_output=True, text=True, timeout=self.grade_timeout)
         (out.parent / f'{out.name}-grader.log').write_text(done.stdout + done.stderr)

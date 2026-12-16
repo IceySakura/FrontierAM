@@ -42,27 +42,18 @@ PY
 )" = wait ]; do
     sleep 30
 done
-python3 - "$STORE" "$FIRST" "$id" "$CELL" "$P_B" "$P_0" <<'PY' || { say "\"event\": \"fill_incomplete\", \"suite\": \"$id\""; exit 1; }
-import glob, json, os, sys
+python3 - "$STORE" "$FIRST" "$id" "$CELL" "$P_B" "$P_0" "$SUB" "$RT" <<'PY' || { say "\"event\": \"fill_incomplete\", \"suite\": \"$id\""; exit 1; }
+import json, os, sys
+from pathlib import Path
+from scripts.grade.conic_repeats import merge, read
+
 store, first, fill, cell, p_b, p_0 = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], float(sys.argv[5]), float(sys.argv[6])
-outcome = {}
-for suite in (first, fill):
-    for shard in json.load(open(f'{store}/suites/{suite}.json'))['shards']:
-        result = f'{store}/results/{shard["job"]}'
-        try:
-            if json.load(open(f'{result}/grade/grading_result.json')).get('exit_status') != 'finished':
-                continue
-        except OSError:
-            continue
-        ids = set(json.load(open(f'{result}/spec.json'))['case_ids'])
-        for path in glob.glob(f'{result}/grade/verifier/cases/*/repeat-1/record.json'):
-            record = json.load(open(path))
-            if record['case_id'] in ids:
-                outcome.setdefault(record['case_id'], record['outcome'])
-if len(outcome) != 650:
-    print(json.dumps({'graded': len(outcome), 'missing': 650 - len(outcome)}))
-    sys.exit(1)
-successes = sum(v == 'accepted' for v in outcome.values())
+profile = read(Path(sys.argv[8]) / 'conic-profile.json')
+manifest = read(Path(profile['task_root']) / 'tests/private/data/manifest.json')['instances']
+limits = {c['id']: c['time_limit_seconds'] for c in manifest}
+if len(limits) != 650 or len(manifest) != 650:
+    sys.exit('v3 requires exactly 650 distinct cases')
+successes = sum(merge(Path(store), (first, fill), sys.argv[7], limits).values())
 p = successes / 650
 score = 0.0 if p <= p_0 else 50 * (p - p_0) / (p_b - p_0) if p <= p_b else 50 + 50 * (p - p_b) / (1 - p_b)
 if not os.path.exists(f'{cell}/score.incomplete.json'):

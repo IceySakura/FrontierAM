@@ -28,19 +28,20 @@ def _sha(path: Path) -> str:
 
 class BlackboxCubatureV4(BlackboxCubatureV2):
     VERSION = VERSION
+    case_paths = FILES
 
     def oracle(self) -> Path:
-        return FILES['oracle']
+        return self.case_paths['oracle']
 
     def cases(self) -> list[dict]:
-        return json.loads(FILES[self.data_set()].read_text())['cases']
+        return json.loads(self.case_paths[self.data_set()].read_text())['cases']
 
     def run_grader(self, source, out, placement, case_ids=None):
         sealed = self.lock()['data_sha256']
         for key in ('oracle', self.data_set()):
-            if _sha(FILES[key]) != sealed[key]:
+            if _sha(self.case_paths[key]) != sealed[key]:
                 return {'status': 'infrastructure_failure', 'raw_error': None,
-                        'reason': f'{self.name}: {FILES[key]} differs from the sealed file'}
+                        'reason': f'{self.name}: {self.case_paths[key]} differs from the sealed file'}
         return super().run_grader(source, out, placement, case_ids)
 
     def dev_service(self, output: Path):

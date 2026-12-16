@@ -37,6 +37,7 @@ def tree_sha(path: Path) -> str:
 class ContinuumEstimationV2(OperatorTask):
     grade_memory = 3 * GIB
     grade_timeout = 6 * 3600
+    case_paths = DATA  # A separate pilot instance can bind its own hash-locked dataset.
 
     def data_set(self) -> str:
         return 'feedback' if os.environ.get('FRONTIERAM_CONTINUUM_V2_DATA') == 'feedback' else 'scored'
@@ -46,7 +47,7 @@ class ContinuumEstimationV2(OperatorTask):
         grader = VERSION / 'grader/grade.py'
         if hashlib.sha256(grader.read_bytes()).hexdigest() != lock['grader_sha256']['grade.py']:
             raise RuntimeError(f'{self.name}: grader/grade.py differs from the sealed grader')
-        cases = DATA[self.data_set()]
+        cases = self.case_paths[self.data_set()]
         if tree_sha(cases) != lock['data_sha256'][self.data_set()]:
             raise RuntimeError(f'{self.name}: {cases} differs from the sealed cases')
         return lock, cases

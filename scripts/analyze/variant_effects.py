@@ -1,0 +1,276 @@
+"""Compare the preregistered data pilots to the matching frozen programs. Never publish a pilot as a board result.
+
+Usage: .venv-ops/bin/python scripts/analyze/variant_effects.py FAMILY [FAMILY ...]
+Writes aggregate, non-case-level results to the local campaign folder. Missing measurements abort the comparison.
+"""
+import argparse
+import itertools
+import json
+import math
+import statistics
+import sys
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from scripts.grade.conic_repeats import merge, verified_cases
+from scripts.grade.experiment_panel import MODELS, SETTINGS, old_score, panel, read
+from scripts.seal.experiment_variants import PLANS, home, sha, verify
+
+FORMAL = ROOT / 'var/stores/store-v63'
+BOOTSTRAPS = 4096
+LINEAR = 'E>=U: 0; W<=E<U: 50*(U-E)/(U-W); E<W: 100-50*E/W'
+PAIRED = 'G>=0: 50+25*G; G<0: max(0,50*(G-G0)/(-G0))'
+SUCCESS = 'p<=p0: 0; p0<p<=pB: 50*(p-p0)/(pB-p0); p>pB: 50+50*(p-pB)/(1-pB)'
+
+
+def linear(e, u, w):
+    if not (math.isfinite(e) and 0 <= e and u > w > 0):
+        raise ValueError('invalid metric or anchors')
+    return 0. if e >= u else 50 * (u - e) / (u - w) if e >= w else 100 - 50 * e / w
+
+
+def gain_scores(losses, ref):
+    """The four dimensions are equally populated in both versions."""
+    if set(losses) != set(ref):
+        raise ValueError('unpaired case IDs')
+    return {key: min(2., max(-2., ref[key] - value)) for key, value in losses.items()}
+
+
+def conic_score(p, p0, pb):
+    if not (0 <= p <= 1 and 0 <= p0 < pb < 1):
+        raise ValueError('invalid conic rates')
+    return 0. if p <= p0 else 50 * (p - p0) / (pb - p0) if p <= pb else 50 + 50 * (p - pb) / (1 - pb)
+
+
+def invalid():
+    return {'status': 'invalid_submission', 'raw': 'invalid submission', 'mapping': 'invalid submission: 0', 'score': 0.}
+
+
+def spread(scores):
+    low, high = np.quantile(scores, [.25, .75], method='linear')
+    return {'iqr': float(high - low), 'sd': statistics.pstdev(scores),
+            'zeros': scores.count(0.), 'n': len(scores)}
+
+
+def separated(matrix, strata):
+    """Paired, stratified resampling; no independence assumption between two algorithms on the same input."""
+    if not matrix or any(set(values) != set(strata) for values in matrix.values()):
+        raise ValueError('missing or unaligned observations')
+    rng = np.random.default_rng(20261216)
+    names = sorted(matrix)
+    samples = np.zeros((BOOTSTRAPS, len(names)))
+    for group in sorted(set(strata.values())):
+        keys = sorted(k for k in strata if strata[k] == group)
+        values = np.array([[matrix[name][key] for name in names] for key in keys])
+        if not np.isfinite(values).all():
+            raise ValueError('non-finite observation')
+        n = len(keys)
+        draws = rng.multinomial(n, np.full(n, 1 / n), size=BOOTSTRAPS)
+        samples += draws @ values / len(strata)
+    count = 0
+    for i, j in itertools.combinations(range(len(names)), 2):
+        lo, hi = np.quantile(samples[:, i] - samples[:, j], [.025, .975])
+        count += int(lo > 0 or hi < 0)
+    return {'pairs': math.comb(len(names), 2), 'nonzero_95pct': count}
+
+
+def controls(family):
+    task = f'{family}-{PLANS[family][0]}'
+    folder = FORMAL / 'baselines' / task
+    active = (folder / 'ACTIVE').read_text().strip()
+    base = read(folder / active / 'baseline.json')
+    if not base['qualified'] or base['task'] != task:
+        raise ValueError('missing on-host control measurements')
+    parts = base['metrics']['parts']
+    control = {}
+    for key in ('weak', 'strong'):
+        result = read(home(family) / 'replay' / f'{key}.json')
+        if (result['status'] != 'ok' or result['freeze']['pilot_lock'] != sha(home(family) / 'lock.json')
+                or result['cases'] != PLANS[family][2][2]):
+            raise ValueError('incomplete pilot control')
+        control[key] = result
+    if family == 'blackbox-cubature':
+        before = {k: cube_errors(parts[k]) for k in control}
+        after = {k: control[k]['losses'] for k in control}
+        old, new = [statistics.fmean(gain_scores(pair['weak'], pair['strong']).values()) for pair in (before, after)]
+        if not old < 0 or not new < 0:
+            raise ValueError('unordered cubature anchors')
+        refs = (before['strong'], after['strong'])
+        anchors = ({'G0': old, 'G50': 0}, {'G0': new, 'G50': 0})
+    else:
+        refs = (None, None)
+        anchors = ({'U': parts['weak']['raw_error'], 'W': parts['strong']['raw_error']},
+                   {'U': statistics.fmean(control['weak']['losses'].values()),
+                    'W': statistics.fmean(control['strong']['losses'].values())})
+    limit = read(ROOT / 'tasks' / family / 'versions' / PLANS[family][0] / 'task.json')['case_limit_s']
+    timing = {name: arm['max_wall_s'] for name, arm in control.items()}
+    return anchors, refs, {'base': active, 'pilot_max_seconds': timing, 'margin_limit': 0.8 * limit,
+                           'margin_pass': all(t <= 0.8 * limit for t in timing.values())}
+
+
+def cube_errors(part):
+    rows = part['rows']
+    if len(rows) != 256 or any(not r['ok'] for r in rows) or set(Counter(r['dimension'] for r in rows).values()) != {64}:
+        raise ValueError('missing dimension or cubature case')
+    return {r['id']: min(0., max(-15., r['log10_rel_error'])) for r in rows}
+
+
+def before_losses(family, record):
+    if not record or record['candidate']['status'] != 'ok':
+        if record and record['candidate']['status'] != 'submission_failure':
+            raise ValueError('old program is unmeasured')
+        return None, None
+    path = FORMAL / 'results' / record['id'] / 'grade/candidate'
+    if family == 'continuum-estimation':
+        rows = read(path / 'summary.json')['per_case']
+        return ({r['case_id']: 12 + math.log10(r['loss']) for r in rows}, {r['case_id']: 'iid' for r in rows})
+    if family == 'fluorescence-deconvolution':
+        rows = read(path / 'records.json')
+        return ({r['case_id']: min(1., r['nmse']) for r in rows}, {r['case_id']: r['stratum'] for r in rows})
+    return cube_errors(record['candidate']), {r['id']: r['dimension'] for r in record['candidate']['rows']}
+
+
+def measure(losses, ref, anchors):
+    if losses is None:
+        return invalid(), None
+    if ref is not None:
+        observations = gain_scores(losses, ref)
+        g, g0 = statistics.fmean(observations.values()), anchors['G0']
+        s = 50 + 25 * g if g >= 0 else max(0., 50 * (g - g0) / (-g0))
+        return {'status': 'ok', 'raw': {'G': g}, **anchors, 'mapping': PAIRED, 'score': s}, observations
+    e = statistics.fmean(losses.values())
+    return {'status': 'ok', 'raw': {'E': e}, **anchors, 'mapping': LINEAR,
+            'score': linear(e, anchors['U'], anchors['W'])}, losses
+
+
+def continuous(family, records):
+    anchors, refs, controls_info = controls(family)
+    strata = read(home(family) / 'pilot-labels.json')
+    cells, paired = {}, {}
+    original = None
+    for key, archive, row in records:
+        before, groups = before_losses(family, old_score(family, row))
+        if groups:
+            if original and original != groups:
+                raise ValueError('different case assignment across original runs')
+            original = groups
+        pilot = read(home(family) / 'replay' / f'{key}.json')
+        if (pilot['status'] not in ('ok', 'submission_failure', 'invalid_submission')
+                or pilot['freeze']['archive_sha256'] != (sha(archive) if archive else None)
+                or pilot['freeze']['pilot_lock'] != sha(home(family) / 'lock.json')):
+            raise ValueError(f'{key}: unmeasured or mismatched source')
+        after = pilot['losses'] if pilot['status'] == 'ok' else None
+        if after and set(after) != set(strata):
+            raise ValueError(f'{key}: incomplete pilot')
+        a, old_values = measure(before, refs[0], anchors[0])
+        b, new_values = measure(after, refs[1], anchors[1])
+        if abs(a['score'] - row['score']) > 0.00051:
+            raise ValueError(f'{key}: original score cannot be reproduced')
+        cells[key] = {'attempt': row['attempt'], 'base': a, 'pilot': b}
+        if old_values and new_values:
+            paired[key] = (old_values, new_values)
+    return summarize(cells, paired, (original, strata), controls_info)
+
+
+def summarize(cells, paired, strata, controls_info):
+    result = {'controls': controls_info, 'settings': {}, 'cells': cells}
+    for setting in SETTINGS:
+        keys = [f'{m}-{setting}' for m in MODELS]
+        valid = [k for k in keys if k in paired]
+        stats = {}
+        for i, arm in enumerate(('base', 'pilot')):
+            metrics = spread([cells[k][arm]['score'] for k in valid])
+            metrics['invalid'] = sum(cells[k][arm]['status'] != 'ok' for k in keys)
+            if strata is not None:
+                metrics.update(separated({k: paired[k][i] for k in valid}, strata[i]))
+            stats[arm] = metrics
+        result['settings'][setting] = stats
+    return result
+
+
+def conic(records):
+    directory = home('conic')
+    measured = read(directory / 'replay/index.json')
+    labels = read(directory / 'pilot-labels.json')
+    ids = set(labels)
+    manifest = read(ROOT / '.runtime-conic-v3/tasks/conic/original/tests/private/data/manifest.json')['instances']
+    limits = {r['id']: r['time_limit_seconds'] for r in manifest}
+    weak = read(FORMAL / 'suites/suite-conic-20261126T100025Z-507120.report.json')
+    if (not weak['complete'] or len(limits) != 650 or len(manifest) != 650 or len(labels) != 120
+            or len(weak['cases']) != 650 or set(limits) != {c['case_id'] for c in weak['cases']}):
+        raise ValueError('invalid existing conic calibration')
+    # In the frozen v3 time-budget policy exactly the unsolved cases have the fallback limit.
+    n0, nb = weak['successes'], sum(r['time_limit_seconds'] != 18. for r in manifest)
+    stage = directory / 'replay'
+    pilot = read(stage / 'task/tests/private/data/manifest.json')['instances']
+    pilot_limits = {r['id']: r['time_limit_seconds'] for r in pilot}
+    if (set(pilot_limits) != ids or len(pilot) != len(ids)
+            or {r['sha256'] for r in pilot} & {r['sha256'] for r in manifest}):
+        raise ValueError('unexpected pilot or overlap with original scored cases')
+
+    def count(label):
+        arm = measured[label]
+        rows = arm['cases']
+        if arm['status'] != 'ok' or len(rows) != len(ids) or {r['case_id'] for r in rows} != ids:
+            raise ValueError(f'{label}: incomplete conic pilot')
+        out = stage / 'store/results' / arm['job']
+        receipt = read(out / 'result.json')
+        if (receipt['runtime_lock_sha256'] != sha(stage / 'runtime-lock.json')
+                or read(stage / 'store/submissions' / receipt['submission'] / 'meta.json')['label'] != label):
+            raise ValueError(f'{label}: pilot runtime or submission drift')
+        verified = verified_cases(read(out / 'grade/verifier/summary.json'), ids, pilot_limits)
+        if verified != {r['case_id']: r['success'] for r in rows}:
+            raise ValueError(f'{label}: three-repeat verdict mismatch')
+        return sum(verified.values())
+
+    weak_extra, strong_extra = count('weak'), count('strong')
+    totals = (len(manifest), len(manifest) + len(ids))
+    hits = ((n0, nb), (n0 + weak_extra, nb + strong_extra))
+    cells, paired = {}, {}
+    for key, archive, row in records:
+        old = old_score('conic', row)
+        if archive is None:
+            if measured[key]['status'] != 'invalid_submission':
+                raise ValueError('invalid submission changed status')
+            cells[key] = {'attempt': row['attempt'], 'base': invalid(), 'pilot': invalid()}
+            continue
+        if (not old['complete'] or old['cases'] != totals[0] or measured[key]['source'] != sha(archive)
+                or not math.isclose(old['p0'], n0 / totals[0]) or not math.isclose(old['p_B'], nb / totals[0])):
+            raise ValueError(f'{key}: conic archive or anchor mismatch')
+        suites = [old['suite']] + ([old['fill_suite']] if old.get('fill_suite') else [])
+        if sum(merge(FORMAL, suites, row['submission'], limits).values()) != old['successes']:
+            raise ValueError(f'{key}: original three-repeat count cannot be reproduced')
+        addon = count(key)
+        cell = {'attempt': row['attempt'], 'addon_successes': addon, 'net_over_highs': addon - weak_extra}
+        for index, arm in enumerate(('base', 'pilot')):
+            n = totals[index]
+            solved = old['successes'] + index * addon
+            p, p0, pb = solved / n, hits[index][0] / n, hits[index][1] / n
+            cell[arm] = {'status': 'ok', 'raw': {'p': p, 'successes': solved, 'cases': n},
+                         'p0': p0, 'pB': pb, 'mapping': SUCCESS, 'score': conic_score(p, p0, pb)}
+        if abs(cell['base']['score'] - row['score']) > 0.00051:
+            raise ValueError(f'{key}: original conic score cannot be reproduced')
+        cells[key], paired[key] = cell, True
+    return summarize(cells, paired, None, {'base': hits[0], 'addon': [weak_extra, strong_extra], 'counts': totals})
+
+
+def compare(family):
+    verify(family, ('pilot',))
+    records = list(panel(family))
+    result = conic(records) if family == 'conic' else continuous(family, records)
+    result.update(family=family, versions=list(PLANS[family][:2]), role='frozen replay diagnostic only',
+                  pilot_lock=sha(home(family) / 'lock.json'), reference_score=50, maximum_score=100)
+    dest = home(family) / 'comparison.json'
+    dest.write_text(json.dumps(result, indent=1, allow_nan=False) + '\n')
+    print(json.dumps({k: v for k, v in result.items() if k != 'cells'}))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('families', nargs='+', choices=sorted(PLANS))
+    for family in parser.parse_args().families:
+        compare(family)
