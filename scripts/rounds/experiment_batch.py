@@ -42,39 +42,39 @@ def panel(task):
     return [(model, mode) for mode in ('single', 'iterative') for model in models]
 
 
-def readiness(task):
-    from arena.public_v63 import baseline_path, cubature_score
-    from arena.tasks import TASKS as registered
+def readiness(task, *, singles_only=False):
+    from arena.tasks import TASKS as registered  # load the registry before its operator plugins
     from arena.cli import context
+    from arena.public_v63 import baseline_path, cubature_score
 
     _, _, runtime = context()
     target = registered[task]
-    public = read_json(baseline_path(task))
+    public = None if singles_only else read_json(baseline_path(task))
     if task == 'conic-v4':
         from scripts.grade.conic_v4 import load_anchors
         private = load_anchors()
         universe = {r['id'] for r in target.suite(runtime)}
         if (any(set(x) != universe for x in private.values())
                 or not sum(private['strong'].values()) > sum(private['weak'].values())
-                or not public['strong_raw'] > public['weak_raw']):
+                or (public is not None and not public['strong_raw'] > public['weak_raw'])):
             raise ValueError('new conic calibration incomplete')
-        return len(universe), len(public['strong'])
+        return len(universe), None if public is None else len(public['strong'])
     base = Store(FORMAL).active_baseline(task)
-    if not base or not base['qualified'] or public.get('provisional'):
+    if not base or not base['qualified'] or (public and public.get('provisional')):
         raise ValueError('missing qualified reference pair')
     parts = base['metrics']['parts']
     counts = target.lock()['cases']
     if task == 'blackbox-cubature-v6':
         n, m = counts['private'], counts['public']
-        if cubature_score(task, public['strong'], public['weak'], public['strong']) != 50:
+        if public is not None and cubature_score(task, public['strong'], public['weak'], public['strong']) != 50:
             raise ValueError('cubature public anchors invalid')
     else:
         n, m = counts['scored'], counts['feedback']
-        if not public['weak_raw'] > public['strong_raw'] > 0:
+        if public is not None and not public['weak_raw'] > public['strong_raw'] > 0:
             raise ValueError('deconvolution public anchors invalid')
-    if any(parts[a]['cases'] != n or len(public[a]) != m for a in ('weak', 'strong')):
+    if any(parts[a]['cases'] != n or (public is not None and len(public[a]) != m) for a in ('weak', 'strong')):
         raise ValueError('incomplete anchor set')
-    return n, m
+    return n, None if public is None else m
 
 
 def develop(task, model, mode, key_file):
@@ -144,12 +144,13 @@ def run(args):
     os.environ.update(FRONTIERAM_RUNTIME=str(runtime), FRONTIERAM_LOCAL_ONLY='1', PYTHONPATH=str(ROOT),
                       PYTHONDONTWRITEBYTECODE='1', OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1',
                       MKL_NUM_THREADS='1', NUMEXPR_NUM_THREADS='1')
-    n, m = readiness(task)
+    n, m = readiness(task, singles_only=args.start_singles > 0)
     log('ready', task=task, private=n, feedback=m, models=len(MODELS))
     if args.check:
         return
     with (RERUNS / f'{task}-round.lock').open('a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        # A full round can be requested while the first singles are still in development.
+        fcntl.flock(lock, fcntl.LOCK_EX)
         failed = []
         grading = {}
         blocked = set()
@@ -174,8 +175,11 @@ def run(args):
                 else:
                     yield model, mode, value
 
+        batch = panel(task)
+        if args.start_singles:
+            batch = batch[:args.start_singles]
         with ThreadPoolExecutor(max_workers=1) as graders, ThreadPoolExecutor(max_workers=args.lanes) as developers:
-            jobs = {developers.submit(one, model, mode): (model, mode) for model, mode in panel(task)}
+            jobs = {developers.submit(one, model, mode): (model, mode) for model, mode in batch}
             for model, mode, (path, event) in completed(jobs):
                 log('development_finished', task=task, model=model, setting=mode, status=event['status'])
                 grading[graders.submit(finish, task, model, mode, path, event)] = model, mode
@@ -191,5 +195,7 @@ if __name__ == '__main__':
     parser.add_argument('task', choices=TASKS)
     parser.add_argument('--key-file', type=Path, default=Path('/root/.frontieram/aihub.key'))
     parser.add_argument('--lanes', choices=(1, 2), type=int, default=2)
+    parser.add_argument('--start-singles', type=int, choices=range(1, len(MODELS) + 1), default=0,
+                        help='Run the first N singles on calibrated private data while public anchors are measured')
     parser.add_argument('--check', action='store_true', help='Check the public/private calibrations only')
     run(parser.parse_args())
