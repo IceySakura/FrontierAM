@@ -312,11 +312,12 @@ for _task, _description in (
     TASKS[_task], SUBFOLDER[_task] = _task.rsplit('-', 1)
     CANDIDATE[_task] = _description + '。新版正在补测，未计入原版主榜。'
 
-# Keep attempt 1 visible with a caveat until the new attempts, their feedback and their TTS have been verified.
-for _model in ('minimax-m4', 'glm-5.4'):
+# Keep attempt 1 visible with a caveat until both replacements, their feedback and their TTS have been verified.
+REPAIR_MODELS = {'minimax-m4', 'glm-5.4'}
+for _model in REPAIR_MODELS:
     NOTES[('blackbox-cubature-v4', 'iterative', _model)] = (
         '本次迭代的公开测试分因评测端转换错误误报为 50。私有终评与快照分已独立核对；'
-        '开发过程受影响，待修复后复测。原回执按当时记录展示。')
+        '开发过程受影响，已复测，待全部时间点核对后一起切换。原回执按当时记录展示。')
 
 # DeepSeek Flash is a single-only trial. Kimi was cancelled. Neither belongs in the experiment panel.
 MODELS = [('gpt-6.2-sol', 'sol62'), ('gpt-6-astra', 'astra'), ('gpt-6.1-sol', 'sol'), ('claude-opus-5-5', 'opus'), ('hy4', 'hy4'),
@@ -460,9 +461,33 @@ def cell(task: str, score: dict) -> tuple[str, str]:
     return f'{name} \\(E = {raw:.4f}\\)（\\(U = {weak:.4f}\\)，\\(W = {strong:.4f}\\)）', LINEAR
 
 
-def main():
-    import sys
-    chosen = sys.argv[1:] or list(TASKS)
+def repair_selection(old, accept):
+    """Only an explicit, verified decision can switch the pair. Preserve it on future site rebuilds."""
+    key = 'blackbox-cubature-v4'
+    current = {r['model'] for r in (old or {}).get('results', [])
+               if r['model'] in REPAIR_MODELS and r['setting'] == '迭代' and r['attempt'] == 2}
+    if accept:
+        sys.path.insert(0, str(ROOT))
+        from scripts.analyze.cubature_feedback_audit import repairs
+        report = repairs()
+        if (not report['ready'] or set(report['repairs']) != REPAIR_MODELS
+                or sum(item['tests'] for item in report['repairs'].values()) != 15):
+            raise ValueError('both repaired finals, actual feedback and all 15 TTS measurements are required')
+    elif not current:
+        return
+    elif current != REPAIR_MODELS:
+        raise ValueError('inconsistent cubature attempt selection')
+    for model in REPAIR_MODELS:
+        score = ROOT / 'tasks/blackbox-cubature/solutions/v6.3/v4' / f'{model}-iterative-2/score.json'
+        sub = submission_of(key, 'iterative', 2, dict(MODELS)[model])
+        if not sub or json.loads(score.read_text())['submission'] != sub:
+            raise ValueError(f'{model}: replacement is missing or differs from its frozen submission')
+        RERUN[key, 'iterative', model] = (
+            2, '第 1 次开发的反馈转换有误。修复后独立重做第 2 次迭代，已核对终评、实际反馈和全部私有快照；不按分数择优。')
+
+
+def main(chosen=None, *, accept_repairs=False):
+    chosen = chosen or sys.argv[1:] or list(TASKS)
     for task, family in TASKS.items():
         if task not in chosen:
             continue
@@ -472,6 +497,8 @@ def main():
                    'continuum-estimation': 'v1', 'fluorescence-deconvolution': 'v1', 'pdhcg-qp': 'v1'}.get(family, 'v3')
         version = SUBFOLDER.get(task, version)
         old = next((g for g in meta['result_groups'] if g.get('protocol') == 'v6.3' and g.get('version') == version), None)
+        if task == 'blackbox-cubature-v4':
+            repair_selection(old, accept_repairs)
         reviews = {(r['model'], r['setting']): {k: r[k] for k in ('review',) if k in r}
                    for r in (old or {}).get('results', [])}
         results = []
@@ -532,6 +559,10 @@ def main():
                                 'submission': submission_of(task, setting, n, tag), 'store': 'var/stores/store-v63', 'raw': raw,
                                 'mapping': mapping, 'score': None if value is None or (isinstance(value, float) and math.isnan(value)) else round(value, 3),
                                 'notes_md': note, **({'folder': name} if task in SUBFOLDER else {}), **reviews.get((model, SETTING[setting]), {})})
+        if task == 'blackbox-cubature-v4' and any((task, 'iterative', m) in RERUN for m in REPAIR_MODELS):
+            selected = {r['model'] for r in results if r['setting'] == '迭代' and r['attempt'] == 2}
+            if not REPAIR_MODELS <= selected:
+                raise ValueError('refusing a partial cubature update')
         if not results:
             continue
         note_of = CANDIDATE.get(task) or VERSION_NOTE.get(task)

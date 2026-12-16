@@ -118,3 +118,9 @@ python3 scripts/ops/package_release.py restore trajectory --out recovered/raw
 长轮次同时用 `nexus/.venv/bin/python scripts/paper/checkpoint.py --milestones 11 --after PID ... --kind grade --sync` 监听这三条新版评测队列的进度。开发结束数或有最终判决的格数每跨过 11 的倍数时做一次增量备份；首次启动与已归档的 `attempts.csv` 比对，按题、模型和设置去重。无效提交是终局，设施故障不是。`--milestones` 是中途备份，保留不加该选项的 `--after` 收尾进程；两者共用同一把备份锁。本轮结束后自动退出。
 
 候选的公开选型和正式复核见[人类参照复核](../results/REFERENCE_CHECKS_20261216.md)。`raw/fluorescence-v3-fast/source` 与 `raw/fluor-v3-r5/source` 是可直接评测的参照目录，备份及恢复时必须使用独立文件副本。原评测器要求每个源码文件只有一个硬链接，不能用 `cp -al` 从私库挂回这些目录。
+
+## 6. 实验主榜修订
+
+`nexus/.venv/bin/python scripts/rounds/board_revision.py cubature` 检查修复后的两个开发尝试、真实反馈和 15 份私测快照。`trajectory` 检查新参照的公开和私有复核结果，并校验全部终稿与快照能否从原始误差重算。只在评分进程结束后执行可加 `--after PID ...`，等待时不占评分槽。
+
+只有显式加 `--apply` 才切换主榜。重建时持有发布锁，一起更新成绩、时间曲线、成本点图和论文表，复算 11 个模型 × 10 道实验题 × 两种设置后才刷新服务。换锚保留旧成绩和开发回执；积分修复固定采用第二次尝试，不比较两次分数。发布成功后再执行上一节的 `checkpoint.py --sync`，不覆盖已发布的历史 Release。

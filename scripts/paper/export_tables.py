@@ -33,7 +33,9 @@ REFERENCES = {
     'species-tree-v3': 'TREE-QMC 3.0.4 weighted',
     'ihvp-sequence-v4': 'r1 L-BFGS-PCG',
     'polarization-demosaicking-v3': 'r3 LEIC',
-    'trajectory-covariance-v2': 'r2 AIC-PSD',
+    'trajectory-covariance-v2': ('r3 Poisson projection' if '/references/r3/poisson' in json.loads(
+        (ROOT / 'tasks/trajectory-covariance/versions/v2/task.json').read_text())['references']['strong']
+        else 'r2 AIC-PSD'),
     'blackbox-cubature-v4': 'v4-r2 Gauss / kernel',
     'blackbox-cubature-v6': 'v4-r2 Gauss / kernel',
     'fluorescence-deconvolution-v2': 'r4 MoDL-USRNet-3D',
