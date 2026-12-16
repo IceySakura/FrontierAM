@@ -1,7 +1,7 @@
 """Run the public-selected references on brokered grading cores, before switching any scores.
 
 FRONTIERAM_RUNTIME=$PWD/.runtime-recal nexus/.venv/bin/python scripts/grade/experiment_references.py \
-    continuum-v2 | continuum-v3 | fluorescence-v3
+    continuum-v2 | continuum-v3 | continuum-v4-coupled | fluorescence-v3
 """
 import argparse
 import os
@@ -17,12 +17,14 @@ from arena.store import Store, write_json
 from arena.tasks import TASKS
 from scripts.grade.experiment_panel import read
 from scripts.grade.experiment_replay import driver, errors
+from scripts.seal.experiment_challenges import directory
 from scripts.seal.experiment_variants import home
 
 CONTINUUM = 'continuum-estimation'
 R4 = ROOT / 'tasks/continuum-estimation/references/r4'
 VARIANTS = {
     'continuum-v3': (CONTINUUM, R4 / 'source-v3', 'r4'),
+    'continuum-v4-coupled': (CONTINUUM, directory(CONTINUUM, 'coupled') / 'controls/tuned-r4', 'tuned-validation'),
     'fluorescence-v3': ('fluorescence-deconvolution', ROOT / 'var/raw/fluorescence-v3-fast/source', 'r4-fast'),
 }
 
@@ -75,17 +77,26 @@ def continuum_v2():
 def alternate(name):
     family, source, version = VARIANTS[name]
     layout, broker, _ = context()
-    dest = home(family) / 'controls' / version
+    challenge = 'coupled' if name == 'continuum-v4-coupled' else None
+    if challenge:
+        public = read(R4 / 'data/replay-v4-coupled.json')
+        winner = read(R4 / 'data/round2-v4-coupled.json')['selected']
+        if (public['valid'] != 168 or public['max_wall_s'] > 48 or public['R'] >= public['W']
+                or public['round2_id'] != winner['id'] or read(source / 'config.json') != winner['config']):
+            raise ValueError('no qualifying public winner')
+    dest = directory(family, challenge) / 'controls' / version
     dest.mkdir(parents=True, exist_ok=True)
-    for split in ('feedback', 'pilot'):
-        task = driver(family, split)
+    for split in (('pilot',) if challenge else ('feedback', 'pilot')):
+        if challenge and (dest / f'{split}.json').exists():
+            raise ValueError('independent validation already measured')
+        task = driver(family, split, challenge=challenge)
         with broker.acquire('grade', task.grade_memory, f'{name} {version} {split}') as lease:
             part = task.run_grader(source, dest / split, placement_for(lease, layout))
         print(name, split, {k: part.get(k) for k in ('status', 'cases', 'raw_error', 'max_wall_s', 'reason')}, flush=True)
         if part['status'] != 'ok':
             raise RuntimeError(part.get('reason') or part['status'])
         if split == 'pilot':
-            part['losses'] = errors(family, part, dest / split)
+            part['losses'] = errors(family, part, dest / split, challenge=challenge)
             if name == 'fluorescence-v3':
                 control = read(home(family) / 'replay/strong.json')['losses']
                 part['max_case_delta'] = max(abs(value - control[k]) for k, value in part['losses'].items())

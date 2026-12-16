@@ -133,3 +133,24 @@ prior. Add `EM`, `Shift`, or their equal mixture at odds
 action in `{median, log}`. 144 configurations plus the unaltered round 1
 incumbent and freshly rerun r3. Keep the incumbent on ties. This is the
 last planned round; results are still public selection errors.
+
+## Independent v4-coupled distribution (2026-12-16, before its first sweep)
+
+This is an operator rerun of the original human-method grids and unchanged
+solver, not an extension of the candidate algorithms. The fixed v2 configuration
+was already evaluated for accuracy on the new feedback set; no pilot was
+consulted to choose the grid. Use **only** `continuum-estimation-v4-coupled`
+samples (24) and feedback (144). Evaluate all 378 round-1 settings and the
+same 144 round-2 additions around the round-1 winner. Retain the round-1
+winner and both pre-existing frozen public configurations (v2 and v3) as
+additional round-2 options. Keep the existing v2 setting for a tie within
+1e-10 of the best, otherwise use the first minimum. The former r3 control
+must be beaten. Count grid labels separately from unique configurations.
+
+Use the same error, resource bounds and source as above. Check every
+selected prediction in a new process and measure the unchanged first-order
+Richardson reference alongside it. Compare aggregate public error to the
+rerun v2 r4 setting on the same 168 examples, not to a historical anchor.
+Keep the selected configuration outside `source/` and `source-v3/`.
+The data-only frozen-panel replay always uses the incumbent v2 r4, never
+the retuned configuration. Independent validation of the latter is separate.

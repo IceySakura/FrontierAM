@@ -93,6 +93,36 @@ def improved(candidate, controls):
                for c in controls)
 
 
+def confirm_limit(root, probes, threshold):
+    """Use the unmodified v2 r4 winner, separately from retuning on the new public examples."""
+    path = ROOT / 'tasks/continuum-estimation/references/r4/source/reference.py'
+    spec = importlib.util.spec_from_file_location('extrapolation_r4', path)
+    ref = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ref)
+    losses = {}
+    for key, simple in probes.items():
+        folder = root / 'feedback' / key
+        prediction = ref.estimate(**read(folder / 'input.json'))
+        truth = read(folder / 'truth.json')['truth']
+        losses[key] = [simple['rich1'], abs(prediction - truth) / max(1., abs(truth))]
+    data = np.asarray(list(losses.values()))
+    if not np.isfinite(data).all():
+        raise ValueError('invalid r4 prediction')
+    u, w = 12 + np.log10(np.clip(data, 1e-12, 1.)).mean(axis=0)
+    if not 0 < w < u:
+        raise ValueError('r4 does not separate from first-order Richardson')
+    result = dict(split='feedback', method='r4 vs first order Richardson; pinned host accuracy only',
+                  U=u, W=w, raw='E=12+mean(log10(clip(err,1e-12,1)))',
+                  mapping='E>=U:0; W<=E<U:50*(U-E)/(U-W); E<W:100-50*E/W',
+                  weak=0, strong=50, maximum=100, hits=int((data[:, 1] <= threshold).sum()),
+                  wins=int((data[:, 1] < data[:, 0]).sum()),
+                  new_hits=sum(int(err <= threshold < min(probes[k].values())) for k, (_, err) in losses.items()))
+    print(json.dumps(result), flush=True)
+    target = root / 'controls/r4/feedback-check.json'
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(dict(result, relative_errors=losses), indent=1, allow_nan=False) + '\n')
+
+
 def check(family, *, coupled=False):
     current, prior = PLANS[family][:2]
     challenge, sizes = STUDIES[family]
@@ -129,6 +159,8 @@ def check(family, *, coupled=False):
         result['pools'][version] = {**report, 'relative_errors': observations}
         print(family, version, 'threshold', threshold, json.dumps(report), flush=True)
     (root / 'comparison-screen.json').write_text(json.dumps(result, allow_nan=False, indent=1) + '\n')
+    if coupled and family == 'continuum-estimation' and result['screen_pass']:
+        confirm_limit(root, observations, threshold)
 
 
 if __name__ == '__main__':

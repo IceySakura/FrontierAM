@@ -115,10 +115,13 @@ def measurements(root, task, row, setting):
             status = 'partial_group_failure' if len(score['failed_cells']) < count else 'submission_failure'
     if 'weak' in score:
         anchors = {k: score[k]['raw_error'] for k in ('weak', 'strong')}
-    if 'id' in score:
-        result = ROOT / row['store'] / 'results' / score['id'] / 'score.json'
-        detail = score.get('rescored') or (read(result) if result.exists() else {})
+    if 'id' in score or (task == 'blackbox-cubature-v6' and score.get('rescored')):
+        # A merged private suite has a candidate_suite and no single grading job.
         if task.startswith('blackbox-cubature'):
+            detail = score.get('rescored')
+            if not detail:
+                result = ROOT / row['store'] / 'results' / score['id'] / 'score.json'
+                detail = read(result) if result.exists() else {}
             raw = detail.get('raw_error')
             anchors = dict(weak=detail.get('anchors', {}).get('weak'), strong=0)
         else:

@@ -95,6 +95,10 @@ def grade(task, submission):
     if task == 'conic-v4':
         from scripts.grade.conic_v4 import suite
         return suite(submission, workers=2)
+    if task == 'blackbox-cubature-v6':
+        # 256 × 30 s can exceed the whole-job cap. Keep it on each of four equal shards.
+        from scripts.grade.cubature_v6 import suite
+        return suite(submission, workers=2)
     from arena.cli import run_workers
     store = Store(FORMAL)
     job = store.enqueue(submission, kind='candidate', isolation='shared', extra={'cap_s': 3600})

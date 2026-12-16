@@ -1,0 +1,20 @@
+{
+  "public_replay": "v4-coupled",
+  "source": "tuned-r4",
+  "round2_id": 1,
+  "valid": 168,
+  "R": 7.061627339290295,
+  "fresh_process_per_case": true,
+  "median_wall_s": 0.19129168754443526,
+  "max_wall_s": 0.24636755604296923,
+  "sum_wall_s": 32.82081834087148,
+  "child_cpu_s": 91.897719,
+  "peak_child_rss_kib": 89420,
+  "U": 9.53505816867403,
+  "W": 7.118370426749612,
+  "reference": 50,
+  "maximum": 100,
+  "mapping": "R>=U:0; W<=R<U:50*(U-R)/(U-W); R<W:100-50*R/W",
+  "score": 50.39856795908012,
+  "scope": "168 public development inputs; selection, not a board score"
+}

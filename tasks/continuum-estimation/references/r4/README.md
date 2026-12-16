@@ -66,3 +66,11 @@ r4 sweep.py v3 --round 1
 r4 sweep.py v3 --round 2
 r4 freeze.py v3
 ```
+
+## v4 耦合版的独立公开选型（2026-12-16）
+
+沿用上述文献实现和两轮网格。24 个样例和 144 个反馈例共 168 个输入。第一轮 378 个标签中选中 293（I:F:E:L = 1:2:2:1，整数阶等权，尺度先验 central，β=1，取中位数）。第二轮 144 个扩展中 β 的两个选项恰好相等，实际只有 72 个不同扩展；保留第一轮胜者并与 v2、v3 的两个冻结配置比较。两轮合计 **452 份不同的参数字典**，不等于 452 种算法。第二轮没有超过第一轮胜者。全记录见 `data/round1-v4-coupled.json`、`data/round2-v4-coupled.json` 和 `data/replay-v4-coupled.json`。
+
+同机 \(R=12+\mathrm{mean}\log_{10}\mathrm{clip}(|z-t|/\max(1,|t|),10^{-12},1)\)，一阶法 \(U=9.53505817\)，v2 冻结 r4 \(W=7.11837043\)。\(R\ge U\) 记 0，\(W\le R<U\) 用 \(50(U-R)/(U-W)\)，否则用 \(100-50R/W\)。因此这份 r4 为 **50/100**，新配置 \(R=7.06162734\) 为 **50.399/100**，早期 r3 \(R=7.86671060\) 为 **34.517/100**。新配置的截断误差几何均值较现役配置低 12.25%，逐例严格胜出 66/168；不代表多数用例改善。胜者 168 次独立进程复核均成功，最长 0.2464 秒，未超过 48 秒余量线。这里只是公开选型结果。
+
+用上面的 `r4` 命令依次执行 `sweep.py v4-coupled --round 1`、`sweep.py v4-coupled --round 2`、`freeze.py v4-coupled`。新配置仅写入本地 `var/raw/experiment-variants/continuum-estimation-v4-coupled/controls/tuned-r4/`。`scripts/grade/experiment_references.py continuum-v4-coupled` 只对冻结胜者做一次独立镜像验证，不更改 v2，也不改[数据回放](../../../../results/EXPERIMENT_CHALLENGES_20261216.md)的两份对照。

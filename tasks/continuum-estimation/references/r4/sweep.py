@@ -21,8 +21,10 @@ ROOT = HERE.parents[3]
 DATA = HERE / "data"
 V2 = HERE.parents[1] / "versions/v2/data"
 V3 = ROOT / "var/raw/experiment-variants/continuum-estimation-v3"
+V4 = ROOT / "var/raw/experiment-variants/continuum-estimation-v4-coupled"
 PUBLIC = {"v2": [(V2 / "samples", 8), (V2 / "public", 128)],
-          "v3": [(V3 / "samples", 24), (V3 / "feedback", 144)]}
+          "v3": [(V3 / "samples", 24), (V3 / "feedback", 144)],
+          "v4-coupled": [(V4 / "samples", 24), (V4 / "feedback", 144)]}
 
 
 def public_inputs(version):
@@ -79,6 +81,9 @@ def sweep(version, stage):
     if stage == 2:
         previous = json.loads((DATA / f"round1-{version}.json").read_text())["selected"]
     configs = grid(previous["config"] if previous else None)
+    compare_frozen = version == "v4-coupled" and stage == 2
+    if compare_frozen:
+        configs += [json.loads((HERE / folder / "config.json").read_text()) for folder in ("source", "source-v3")]
     rows, times = [], []
     for path, truth in public_inputs(version):
         case = json.loads(path.read_text())
@@ -96,6 +101,8 @@ def sweep(version, stage):
     losses = np.asarray(rows)
     averages = losses.mean(axis=0)
     best = int(averages.argmin())
+    if compare_frozen and averages[-2] <= averages[best] + 1e-10:
+        best = len(averages) - 2
     diff = losses[:, best] - losses[:, 0]
     summary = {
         "public_selection": version, "round": stage, "count": len(rows),
@@ -115,6 +122,11 @@ def sweep(version, stage):
         assert abs(previous["R"] - averages[1]) < 1e-9
         summary["round1_incumbent"] = previous
         summary["paired"]["delta_from_round1"] = averages[best] - averages[1]
+    if compare_frozen:
+        summary["distinct_configs"] = len({json.dumps(c, sort_keys=True) for c in configs})
+        summary["same_pool"] = {"v2_r4": averages[-2], "v3_r4": averages[-1],
+                                "delta_from_v2": averages[best] - averages[-2],
+                                "wins_over_v2": int((losses[:, best] < losses[:, -2]).sum())}
     print(json.dumps(summary), flush=True)
     summary["grid"] = [dict(id=i, **cfg, R=averages[i]) for i, cfg in enumerate(configs, start=1)]
     write(DATA / f"round{stage}-{version}.json", summary)

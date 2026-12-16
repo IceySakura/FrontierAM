@@ -40,6 +40,8 @@
 
 这些是独立样本上的阈值计数，既不是逐例配对差，也不是主榜成绩。不能仅凭阈值通过率就判断题目可替换或榜首差异显著。
 
+**至少一部分难例仍然可解。** 在连续极限耦合版的 144 个反馈例上，同机 **未重调** 的 v2 r4 有 29 例达到 \(10^{-6}\)，其中 17 例是上述五法都没达标的例子。在 98/144 例上，它甚至低于五法事后逐例最小误差（该最小误差不作为参照）。一阶 Richardson 的 \(U=9.541231\)，r4 的 \(W=7.116932\)，按上文 \(E\) 分段映射分别为 **0、50/100**。r4 对一阶法逐例胜 134 次，截断误差几何均值约为其 1/266；相对五种简化法中整池最好的单幂次约为 1/18.6。这是同一主机直接调用的精度核查，未用来验收正式时限。
+
 复现：从配套数据仓库恢复 `tasks/` 和 `raw/experiment-variants/`，`raw/` 对应工作树 `var/raw/`。`scripts/seal/experiment_challenges.py` 生成，`scripts/analyze/challenge_probes.py` 做低成本检验，两者均先不带参数标志跑初版，再加 `--coupled` 跑修订版。每次传 `continuum-estimation blackbox-cubature` 两个任务名。`scripts/seal/test_experiment_challenges.py` 检验截面积分、奇性源的 Duhamel 积分、独立数值积分、收敛性和探针。生成、测试及分析须在单线程 `with_lease.py --pin` 下运行。
 
 `scripts/grade/experiment_replay.py --coupled TASK` 自行申请非优先共享评分槽；`scripts/analyze/variant_effects.py --coupled TASK` 从逐例损失生成配对比较。每题 `raw/experiment-variants/<题名>-<版本>-coupled/` 下 `frozen-panel.json` 固定回放程序，`comparison-screen.json` 记录四组诊断，`replay/` 保存同机参照与各程序逐例误差，齐备后才写 `comparison.json`。这一组没有正式计分池。

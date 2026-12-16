@@ -2,7 +2,9 @@
 
 Use the internal store only. Output contains aggregate scores and attempt labels, never individual hidden cases.
 PYTHONPATH=. nexus/.venv/bin/python scripts/analyze/cubature_feedback_audit.py
+Add --repairs to check the two fresh attempts against their own jobs before switching the board.
 """
+import argparse
 import collections
 import json
 import math
@@ -131,5 +133,69 @@ def audit():
     return {**counts, 'mismatches': mismatches, 'reference': 50, 'maximum': 100}
 
 
+def repairs():
+    """Audit the replacements without depending on the old board or its cached curve export."""
+    from scripts.paper.round_status import observe, plan
+
+    curves = ROOT / 'var/stores/store-curves'
+    public = read(PUBLIC / f'public-baselines/{TASK}.json')
+    base = STORE / 'baselines' / TASK
+    anchors = read(base / (base / 'ACTIVE').read_text().strip() / 'baseline.json')['metrics']['parts']
+    queue, registry = read(CURVES / 'queued.json'), read(CURVES / 'registry.json')
+    g0 = independent_gain(anchors['weak']['rows'], anchors['strong']['rows'])
+    report = {}
+    for entry in plan():
+        if entry[0] != 'feedback_repair':
+            continue
+        row, tests = observe(*entry)
+        model, run = row['model'], row['run']
+        if (row['task'], row['setting'], row['attempt'], row['state']) != (TASK, 'iterative', 2, 'graded'):
+            raise ValueError(f'{model}: expected a measured replacement')
+        folder = ROOT / 'tasks/blackbox-cubature/solutions/v6.3/v4' / f'{model}-iterative-2'
+        score = read(folder / 'score.json')
+        if score['submission'] != row['submission'] or score['candidate']['data'] != 'private':
+            raise ValueError('mismatched private final')
+        final = check(score['candidate'], anchors, score['score'])
+        stats = collections.Counter()
+        for t in tests:
+            item = feedback(t, run, row['seconds'], public)
+            stats['feedback_' + item['status']] += 1
+            if item.get('before_end'):
+                stats['feedback_before_end'] += 1
+            key = f'{run}/test-{t["n"]:02d}'
+            sub = registry.get(key)
+            if not sub:
+                stats['missing_archive'] += 1
+                continue
+            meta = read(curves / 'submissions' / sub / 'meta.json')
+            if (meta['task'], meta['run'], meta['model'], meta['test']) != (TASK, run, model, t['n']):
+                raise ValueError(f'{key}: different snapshot')
+            if meta['status'] == 'invalid_submission':
+                stats['private_invalid_submission'] += 1
+                continue
+            job = queue.get(sub, {}).get('job')
+            if not job or not (curves / 'jobs/done' / f'{job}.json').is_file():
+                stats['unmeasured_or_pending'] += 1
+                continue
+            result = curves / 'results' / job
+            record = read(curves / 'jobs/done' / f'{job}.json')
+            part = read(result / 'grade/metrics.json')['parts']['candidate']
+            if record['submission'] != sub or part['data'] != 'private':
+                raise ValueError(f'{key}: different job or split')
+            stats['private_' + check(part, anchors, record['score'])] += 1
+        ready = (len(tests) > 0 and not stats['feedback_mismatch'] and stats['feedback_before_end'] > 0
+                 and stats['private_matched'] + stats['private_invalid_submission'] == len(tests))
+        report[model] = dict(attempt=2, final=final, seconds=row['seconds'], tests=len(tests), **stats,
+                             G=row['metric'], G0=g0, mapping=FORMULA, score=row['score'], ready=ready)
+    return dict(repairs=report, ready=len(report) == 2 and all(r['ready'] for r in report.values()),
+                reference=50, maximum=100)
+
+
 if __name__ == '__main__':
-    print(json.dumps(audit(), ensure_ascii=False, indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--repairs', action='store_true')
+    args = parser.parse_args()
+    result = repairs() if args.repairs else audit()
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    if args.repairs and not result['ready']:
+        raise SystemExit(2)
