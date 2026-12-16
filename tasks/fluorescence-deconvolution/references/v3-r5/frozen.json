@@ -1,0 +1,30 @@
+{
+  "config": {
+    "shot": 0.5,
+    "bank": 10,
+    "relax": 1.0,
+    "scale": 1.06,
+    "views": [
+      0,
+      7,
+      10,
+      13
+    ],
+    "post": {
+      "data": {
+        "censor": "tobit",
+        "weighted": true,
+        "mobile": true,
+        "sensor": true,
+        "steps": 0,
+        "ridge": 0.0,
+        "exponent": 1.5,
+        "cap": 50.0
+      },
+      "amount": 0.05
+    }
+  },
+  "sha256": "116cde465bfdc19b223f3cc723a86d37cb19f7ae102ddb328b03b7b601d634c2",
+  "r4fast_sha256": "c8d3839e6dc8744e228f643e90bc5e0e67bd8a0128c170814e7bd7329f959b35",
+  "rl20_sha256": "06459365769184990e041222bcd9ce67029241d5fad02659799c3a6a4d9209f7"
+}

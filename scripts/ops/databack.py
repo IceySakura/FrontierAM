@@ -104,11 +104,15 @@ def sources(extra: tuple[str, ...] = (), paper_groups=PAPER_GROUPS) -> list[tupl
             files.extend((root / 'replay').glob('*.json'))
             files.extend((root / 'controls').glob('*/*.json'))
             pairs += [(p, 'raw/' + str(p.relative_to(RAW))) for p in files]
-        for name in ('traj-r2-select', 'traj-r2-select-verify-20261216', 'fluorescence-v3-fast'):
+        for name in ('traj-r2-select', 'traj-r2-select-verify-20261216', 'fluorescence-v3-fast', 'fluor-v3-r5'):
             pairs += [(p, 'raw/' + str(p.relative_to(RAW))) for p in (RAW / name).glob('*.json*')]
-        for p in (RAW / 'fluorescence-v3-fast/source').glob('*'):
-            if p.suffix in ('.md', '.sh', '.py', '.json', '.npy', '.c'):
-                pairs.append((p, 'raw/' + str(p.relative_to(RAW))))
+        for name in ('fluorescence-v3-fast', 'fluor-v3-r5'):
+            for p in (RAW / name / 'source').glob('*'):
+                if p.suffix in ('.md', '.sh', '.py', '.json', '.npy', '.c'):
+                    pairs.append((p, 'raw/' + str(p.relative_to(RAW))))
+        for pattern in ('traj-v2-r3/*/*.json', 'traj-v2-r3/*/*.np[yz]', 'fluor-v3-r5/prior-*.npy',
+                        'reference-checks/*/*.json'):
+            pairs += [(p, 'raw/' + str(p.relative_to(RAW))) for p in RAW.glob(pattern)]
     if 'dual' in extra:
         for root in (ROOT / 'var/dual-ten').glob('*-v[0-9]*'):
             if root.is_dir() and not root.is_symlink():
@@ -145,7 +149,7 @@ def scan_secrets(pairs):
 
 def place(src: Path, dest: Path) -> bool:
     """Stage a copy or link without changing a live reference's file contract."""
-    if src.parent == RAW / 'fluorescence-v3-fast/source':
+    if src.parent in (RAW / 'fluorescence-v3-fast/source', RAW / 'fluor-v3-r5/source'):
         # The author grader reads this directory directly and requires st_nlink == 1.
         # Replace even an existing hard link, without ever writing through it.
         dest.parent.mkdir(parents=True, exist_ok=True)
