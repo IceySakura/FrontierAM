@@ -11,6 +11,7 @@ score changes. The curve of a cell is the private score of its latest test snaps
   register TASK...   stage every snapshot into the curves store as a submission (re-validated like any archive)
   grade TASK...      grade the registered snapshots on private (slot broker; polarization only with development idle);
                      --queue-only queues them for `spare`
+  rerun LOG...       stage and grade finished iterative reruns before switching the published board and its curves
   spare TASK...      grade the queued jobs of TASK... only from memory the formal reruns leave over
   release            put a task's held shards back in the queue once none of its shards is pending or running
   collect            private score and raw metric per snapshot -> var/raw/scale-curves/scores.json
@@ -203,14 +204,16 @@ def prepare_store(task: str) -> None:
             shutil.copytree(src, dst, symlinks=True)
 
 
-def register(tasks: list[str]) -> None:
+def register(tasks: list[str], rows: list[dict] | None = None) -> None:
     from arena.runtime import load_runtime, sha
     from arena.store import Store
     from arena.tasks import TASKS as ARENA_TASKS
     runtime, store, registry = load_runtime(), Store(CURVES), load('registry.json')
     if 'conic' in tasks and runtime['profile_path'] != str(CONIC_RUNTIME / 'conic-profile.json'):
         raise SystemExit(f'register conic with FRONTIERAM_RUNTIME={CONIC_RUNTIME}')
-    for row in json.loads((OUT / 'inventory.json').read_text()):
+    if rows is None:
+        rows = load('inventory.json')
+    for row in rows:
         if row.get('final') or grade_task(row) not in tasks or key(row) in registry or not row['archive_present']:
             continue
         if grade_task(row) in CHECKPOINT_TASKS and not row.get('checkpoint'):
@@ -277,12 +280,14 @@ def conic_score(report: dict) -> dict:
     return {'score': score, 'status': 'ok', 'raw_error': p, 'p0': p0, 'p_B': pb, 'cases': len(subset)}
 
 
-def grade(tasks: list[str], workers: int, queue_only: bool = False) -> None:
+def grade(tasks: list[str], workers: int, queue_only: bool = False, rows: list[dict] | None = None) -> None:
     from arena.store import Store
     store, registry, queued = Store(CURVES), load('registry.json'), load('queued.json')
-    rows = [r for r in json.loads((OUT / 'inventory.json').read_text()) if not r.get('final') and grade_task(r) in tasks]
+    if rows is None:
+        rows = load('inventory.json')
     for task in tasks:
-        pending = [registry[key(r)] for r in rows if grade_task(r) == task and key(r) in registry and registry[key(r)] not in queued]
+        pending = [registry[key(r)] for r in rows if not r.get('final') and grade_task(r) == task
+                   and key(r) in registry and registry[key(r)] not in queued]
         pending = [s for s in pending if store.submission(s).get('status') == 'frozen']
         if task in DIRECT_TASKS:
             grade_direct(task, pending, workers)
@@ -302,6 +307,23 @@ def grade(tasks: list[str], workers: int, queue_only: bool = False) -> None:
             env = {**os.environ, 'FRONTIERAM_RUNTIME': str(CONIC_RUNTIME)} if task == 'conic' else None
             subprocess.run([str(ROOT / 'bench'), '--store', str(CURVES), 'grade-worker', '--task', task, '--workers',
                             str(workers), '--drain'], cwd=ROOT, check=False, env=env)
+
+
+def rerun_rows(logs: list[str]) -> list[dict]:
+    """Only completed attempts. The official inventory stays untouched until the new scores are ready."""
+    rows = []
+    for log in map(Path, logs):
+        events = [json.loads(line) for line in log.read_text().splitlines() if 'develop_finished' in line]
+        if not events or events[-1]['status'] not in ('frozen', 'invalid_submission'):
+            raise ValueError(f'{log.name}: development not finished or unmeasured')
+        end = events[-1]
+        meta = json.loads((FORMAL / 'submissions' / end['submission'] / 'meta.json').read_text())
+        task = meta['task']
+        if task not in TASKS or meta['setting'] != 'iterative' or meta['protocol'] != 'v6.3' or meta['smoke']:
+            raise ValueError(f'{log.name}: not a formal v6.3 iteration')
+        cell = dict(model=meta['model'], attempt=int(log.stem.rsplit('-', 1)[1]), submission=end['submission'])
+        rows.extend(r for r in snapshot_rows(task, task, cell, meta['dev_run'], None) if not r.get('final'))
+    return rows
 
 
 # Formal attempt lanes the spare leaves room for, by their queue file, with their concurrency: the conic rerun lane
@@ -810,7 +832,7 @@ def export() -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('command', choices=('inventory', 'register', 'grade', 'spare', 'release', 'regrade', 'collect',
+    parser.add_argument('command', choices=('inventory', 'register', 'grade', 'rerun', 'spare', 'release', 'regrade', 'collect',
                                             'curves', 'export'))
     parser.add_argument('tasks', nargs='*')
     parser.add_argument('--workers', type=int, default=3)
@@ -823,6 +845,13 @@ def main() -> None:
         register(tasks)
     elif args.command == 'grade':
         grade(tasks, args.workers, args.queue_only)
+    elif args.command == 'rerun':
+        if not args.tasks:
+            parser.error('rerun requires at least one finished attempt log')
+        rows = rerun_rows(args.tasks)
+        tasks = sorted({grade_task(r) for r in rows})
+        register(tasks, rows)
+        grade(tasks, args.workers, args.queue_only, rows)
     elif args.command == 'spare':
         spare(tasks, args.workers)
     elif args.command == 'release':
