@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="427" viewBox="0 0 1040 427" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#273849">
+<rect width="100%" height="100%" fill="white"/>
+<text x="16.0" y="26.0" font-size="16" text-anchor="start">实验题 · 迭代终稿 · 10 题平均 · 11 个模型</text>
+<text x="16.0" y="48.0" font-size="13" text-anchor="start">平均得分</text>
+<text x="391.0" y="409.0" font-size="13" text-anchor="middle">每题平均累计成本（USD，对数刻度）</text>
+<path d="M48 319.9h680" stroke="#dfe6ec"/>
+<text x="40.0" y="323.9" font-size="13" text-anchor="end">30</text>
+<path d="M48 274.7h680" stroke="#dfe6ec"/>
+<text x="40.0" y="278.7" font-size="13" text-anchor="end">35</text>
+<path d="M48 229.6h680" stroke="#dfe6ec"/>
+<text x="40.0" y="233.6" font-size="13" text-anchor="end">40</text>
+<path d="M48 184.4h680" stroke="#dfe6ec"/>
+<text x="40.0" y="188.4" font-size="13" text-anchor="end">45</text>
+<path d="M48 139.3h680" stroke="#dfe6ec"/>
+<text x="40.0" y="143.3" font-size="13" text-anchor="end">50</text>
+<path d="M48 94.1h680" stroke="#dfe6ec"/>
+<text x="40.0" y="98.1" font-size="13" text-anchor="end">55</text>
+<path d="M78.5 58v298" stroke="#edf1f4"/>
+<text x="78.5" y="377.0" font-size="13" text-anchor="middle">$1.5</text>
+<path d="M190.6 58v298" stroke="#edf1f4"/>
+<text x="190.6" y="377.0" font-size="13" text-anchor="middle">$3</text>
+<path d="M273.1 58v298" stroke="#edf1f4"/>
+<text x="273.1" y="377.0" font-size="13" text-anchor="middle">$5</text>
+<path d="M385.2 58v298" stroke="#edf1f4"/>
+<text x="385.2" y="377.0" font-size="13" text-anchor="middle">$10</text>
+<path d="M497.2 58v298" stroke="#edf1f4"/>
+<text x="497.2" y="377.0" font-size="13" text-anchor="middle">$20</text>
+<path d="M645.3 58v298" stroke="#edf1f4"/>
+<text x="645.3" y="377.0" font-size="13" text-anchor="middle">$50</text>
+<text x="754.0" y="48.0" font-size="13" text-anchor="start">模型</text>
+<text x="950.0" y="48.0" font-size="13" text-anchor="end">USD</text>
+<text x="1020.0" y="48.0" font-size="13" text-anchor="end">得分</text>
+<text x="754.0" y="362.0" font-size="13" text-anchor="start">外圈标出帕累托最优点</text>
+<path class="pareto-front" d="M73.19 334.35 H234.42V245.86 H319.75V239.68 H366.63V75.32 H728" fill="none" stroke="#112f45" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle class="pareto-ring" cx="366.63" cy="75.32" r="8" fill="none" stroke="#112f45" stroke-width="1.5"/>
+<circle cx="366.63" cy="75.32" r="4.7" fill="#065f46" stroke="#065f46" stroke-width="2.5"/>
+<circle class="pareto-ring" cx="763.00" cy="70.00" r="8" fill="none" stroke="#112f45" stroke-width="1.5"/>
+<circle cx="763.00" cy="70.00" r="4.7" fill="#065f46" stroke="#065f46" stroke-width="2.5"/>
+<text x="780.0" y="74.0" font-size="13" text-anchor="start">GPT-6.2 Sol</text>
+<text x="950.0" y="74.0" font-size="13" text-anchor="end">8.92</text>
+<text x="1020.0" y="74.0" font-size="13" text-anchor="end">57.08</text>
+<circle cx="405.58" cy="116.48" r="4.7" fill="#10a37f" stroke="#10a37f" stroke-width="2.5"/>
+<circle cx="763.00" cy="95.00" r="4.7" fill="#10a37f" stroke="#10a37f" stroke-width="2.5"/>
+<text x="780.0" y="99.0" font-size="13" text-anchor="start">GPT-6.1 Sol</text>
+<text x="950.0" y="99.0" font-size="13" text-anchor="end">11.35</text>
+<text x="1020.0" y="99.0" font-size="13" text-anchor="end">52.52</text>
+<circle cx="702.81" cy="98.68" r="4.7" fill="#db2777" stroke="#db2777" stroke-width="2.5"/>
+<circle cx="763.00" cy="120.00" r="4.7" fill="#db2777" stroke="#db2777" stroke-width="2.5"/>
+<text x="780.0" y="124.0" font-size="13" text-anchor="start">GPT-6 Astra</text>
+<text x="950.0" y="124.0" font-size="13" text-anchor="end">71.34</text>
+<text x="1020.0" y="124.0" font-size="13" text-anchor="end">54.50</text>
+<circle cx="489.39" cy="103.61" r="4.7" fill="#d97757" stroke="#d97757" stroke-width="2.5"/>
+<circle cx="763.00" cy="145.00" r="4.7" fill="#d97757" stroke="#d97757" stroke-width="2.5"/>
+<text x="780.0" y="149.0" font-size="13" text-anchor="start">Claude Opus 5.5</text>
+<text x="950.0" y="149.0" font-size="13" text-anchor="end">19.05</text>
+<text x="1020.0" y="149.0" font-size="13" text-anchor="end">53.95</text>
+<circle class="pareto-ring" cx="319.75" cy="239.68" r="8" fill="none" stroke="#112f45" stroke-width="1.5"/>
+<circle cx="319.75" cy="239.68" r="4.7" fill="#3b6ff5" stroke="#3b6ff5" stroke-width="2.5"/>
+<circle class="pareto-ring" cx="763.00" cy="170.00" r="8" fill="none" stroke="#112f45" stroke-width="1.5"/>
+<circle cx="763.00" cy="170.00" r="4.7" fill="#3b6ff5" stroke="#3b6ff5" stroke-width="2.5"/>
+<text x="780.0" y="174.0" font-size="13" text-anchor="start">Hunyuan 4</text>
+<text x="950.0" y="174.0" font-size="13" text-anchor="end">6.67</text>
+<text x="1020.0" y="174.0" font-size="13" text-anchor="end">38.88</text>
+<circle class="pareto-ring" cx="234.42" cy="245.86" r="8" fill="none" stroke="#112f45" stroke-width="1.5"/>
+<circle cx="234.42" cy="245.86" r="4.7" fill="#b91c1c" stroke="#b91c1c" stroke-width="2.5"/>
+<circle class="pareto-ring" cx="763.00" cy="195.00" r="8" fill="none" stroke="#112f45" stroke-width="1.5"/>
+<circle cx="763.00" cy="195.00" r="4.7" fill="#b91c1c" stroke="#b91c1c" stroke-width="2.5"/>
+<text x="780.0" y="199.0" font-size="13" text-anchor="start">MiniMax M4</text>
+<text x="950.0" y="199.0" font-size="13" text-anchor="end">3.94</text>
+<text x="1020.0" y="199.0" font-size="13" text-anchor="end">38.20</text>
+<circle class="pareto-ring" cx="73.19" cy="334.35" r="8" fill="none" stroke="#112f45" stroke-width="1.5"/>
+<circle cx="73.19" cy="334.35" r="4.7" fill="#f87171" stroke="#f87171" stroke-width="2.5"/>
+<circle class="pareto-ring" cx="763.00" cy="220.00" r="8" fill="none" stroke="#112f45" stroke-width="1.5"/>
+<circle cx="763.00" cy="220.00" r="4.7" fill="#f87171" stroke="#f87171" stroke-width="2.5"/>
+<text x="780.0" y="224.0" font-size="13" text-anchor="start">MiniMax M3.1 Flash</text>
+<text x="950.0" y="224.0" font-size="13" text-anchor="end">1.45</text>
+<text x="1020.0" y="224.0" font-size="13" text-anchor="end">28.40</text>
+<circle cx="305.02" cy="248.95" r="4.7" fill="#6d28d9" stroke="#6d28d9" stroke-width="2.5"/>
+<circle cx="763.00" cy="245.00" r="4.7" fill="#6d28d9" stroke="#6d28d9" stroke-width="2.5"/>
+<text x="780.0" y="249.0" font-size="13" text-anchor="start">Qwen4 Max</text>
+<text x="950.0" y="249.0" font-size="13" text-anchor="end">6.09</text>
+<text x="1020.0" y="249.0" font-size="13" text-anchor="end">37.85</text>
+<circle cx="343.58" cy="335.53" r="4.7" fill="#a78bfa" stroke="#a78bfa" stroke-width="2.5"/>
+<circle cx="763.00" cy="270.00" r="4.7" fill="#a78bfa" stroke="#a78bfa" stroke-width="2.5"/>
+<text x="780.0" y="274.0" font-size="13" text-anchor="start">Qwen3.8 Max</text>
+<text x="950.0" y="274.0" font-size="13" text-anchor="end">7.73</text>
+<text x="1020.0" y="274.0" font-size="13" text-anchor="end">28.27</text>
+<circle cx="474.64" cy="314.19" r="4.7" fill="#eab308" stroke="#eab308" stroke-width="2.5"/>
+<circle cx="763.00" cy="295.00" r="4.7" fill="#eab308" stroke="#eab308" stroke-width="2.5"/>
+<text x="780.0" y="299.0" font-size="13" text-anchor="start">GLM-5.3</text>
+<text x="950.0" y="299.0" font-size="13" text-anchor="end">17.39</text>
+<text x="1020.0" y="299.0" font-size="13" text-anchor="end">30.63</text>
+<circle cx="348.14" cy="346.59" r="4.7" fill="#ca8a04" stroke="#ca8a04" stroke-width="2.5"/>
+<circle cx="763.00" cy="320.00" r="4.7" fill="#ca8a04" stroke="#ca8a04" stroke-width="2.5"/>
+<text x="780.0" y="324.0" font-size="13" text-anchor="start">GLM-5.4</text>
+<text x="950.0" y="324.0" font-size="13" text-anchor="end">7.95</text>
+<text x="1020.0" y="324.0" font-size="13" text-anchor="end">27.04</text>
+</svg>

@@ -4,6 +4,8 @@
 
 首个固定分析版本：[paper-20261216-a](https://github.com/IceySakura/FrontierAM/releases/tag/paper-20261216-a)，在连续极限换 r4 之前。可直接下载[离线看板](https://github.com/IceySakura/FrontierAM/releases/download/paper-20261216-a/FrontierAM-dashboard.zip)并打开 `index.html`，或将[代码补充包](https://github.com/IceySakura/FrontierAM/releases/download/paper-20261216-a/FrontierAM-code-supplement.zip)解压到该标签的全新检出目录。补充包保留了当时工作目录中的双考十题、打分与网页依赖，包括在研代码；论文的测量分母以对应标签下的 CSV 为准。若要在旧版复算，先执行 `git switch --detach paper-20261216-a`，不要把不同标签的表混在一起。
 
+**换锚后截面**：[paper-20261216-b](https://github.com/IceySakura/FrontierAM/releases/tag/paper-20261216-b) 使用连续极限 r4，新增 220 行行为统计。可下载对应的[离线看板](https://github.com/IceySakura/FrontierAM/releases/download/paper-20261216-b/FrontierAM-dashboard.zip)和[代码补充包](https://github.com/IceySakura/FrontierAM/releases/download/paper-20261216-b/FrontierAM-code-supplement.zip)。A、B 都早于新数据版整轮出分，不能用二者之差衡量模型学习。需要复原 B 当时的完整工作代码时，在**新的检出目录**选择同名标签后，再覆盖解压 B 的代码补充包。
+
 ## 1. 从公开表复算
 
 ```bash

@@ -11,7 +11,15 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 ## 榜单（协议 v6.3）
 
 <!-- board:start -->
-协议 v6.3；更早协议与题目版本的成绩见各题 README。
+[实验题成绩表](#实验题成绩表) · [实验题 Cost-Score](#实验题-cost-score) · [实验题 TTS 曲线](#实验题-tts-曲线) · [双考题成绩表](#双考题成绩表) · [双考题 Cost-Score](#双考题-cost-score) · [双考题 TTS 曲线](#双考题-tts-曲线)
+
+## 实验题
+
+[conic](tasks/conic/README.md) · [exponential](tasks/exponential/README.md) · [galaxy-gravity](tasks/galaxy-gravity/README.md) · [polarization-demosaicking](tasks/polarization-demosaicking/README.md) · [trajectory-covariance](tasks/trajectory-covariance/README.md) · [species-tree](tasks/species-tree/README.md) · [ihvp-sequence](tasks/ihvp-sequence/README.md) · [blackbox-cubature](tasks/blackbox-cubature/README.md) · [continuum-estimation](tasks/continuum-estimation/README.md) · [fluorescence-deconvolution](tasks/fluorescence-deconvolution/README.md)
+
+### 实验题成绩表
+
+协议 v6.3。更早协议与题目版本的成绩见各题 README。
 
 ![平均分 · compared by 迭代](dashboard/assets/board-iterative.svg)
 
@@ -21,89 +29,104 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 
 </details>
 
-| task | GPT-6.2 Sol 单轮 | GPT-6.2 Sol 迭代 | GPT-6 Astra 单轮 | GPT-6 Astra 迭代 | Claude Opus 5.5 单轮 | Claude Opus 5.5 迭代 | GPT-6.1 Sol 单轮 | GPT-6.1 Sol 迭代 | MiniMax M4 单轮 | MiniMax M4 迭代 | Hunyuan 4 单轮 | Hunyuan 4 迭代 | Qwen4 Max 单轮 | Qwen4 Max 迭代 | GLM-5.4 单轮 | GLM-5.4 迭代 | GLM-5.3 单轮 | GLM-5.3 迭代 | MiniMax M3.1 Flash 单轮 | MiniMax M3.1 Flash 迭代 | Qwen3.8 Max 单轮 | Qwen3.8 Max 迭代 | Intern S2 单轮 | Intern S2 迭代 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [conic](tasks/conic/README.md) | 39.2 | 49.6 | 36.9 | 41.7 | 33.5 | 44.3 | 28.4 | 31.8 | 0.0 | 0.0 | 12.6 | 11.1 | 0.1 | 15.1 | 0.0 | 0.6 | 0.0 | 0.0 | 0.0 | 0.0 | 11.6 | 4.5 | 0.0 | 0.0 |
-| [galaxy-gravity](tasks/galaxy-gravity/README.md) | 69.6 | 69.7 | 26.0 | 64.6 | 52.9 | 62.2 | 0.0 | 62.9 | 0.0 | 1.4 | 0.0 | 0.0 | 0.0 | 14.4 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
-| [polarization-demosaicking](tasks/polarization-demosaicking/README.md) | 56.8 | 55.0 | 53.7 | 53.5 | 43.6 | 50.6 | 52.8 | 53.8 | 41.4 | 50.8 | 46.3 | 44.1 | 42.8 | 51.4 | 0.0 | 48.1 | 36.3 | 44.9 | 32.5 | 36.1 | 38.1 | 40.1 | 0.0 | 3.6 |
-| [trajectory-covariance](tasks/trajectory-covariance/README.md) | 63.9 | 64.0 | 55.2 | 63.7 | 52.6 | 62.6 | 0.0 | 62.3 | 43.8 | 49.5 | 47.9 | 59.3 | 51.4 | 51.0 | 0.0 | 51.0 | 10.7 | 39.8 | 50.8 | 49.8 | 0.0 | 51.1 | 0.0 | 0.0 |
-| [species-tree](tasks/species-tree/README.md) | 52.3 | 54.2 | 54.7 | 50.8 | 28.1 | 51.0 | 49.3 | 48.6 | 0.0 | 51.5 | 0.0 | 36.1 | 0.0 | 7.2 | 0.0 | 0.0 | 0.0 | 1.8 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
-| [ihvp-sequence](tasks/ihvp-sequence/README.md) | 58.4 | 61.3 | 60.2 | 63.2 | 58.5 | 60.2 | 62.6 | 63.0 | 33.5 | 54.9 | 52.6 | 56.1 | 56.1 | 60.2 | 48.6 | 51.6 | 48.2 | 51.3 | 40.2 | 53.5 | 52.2 | 51.8 | 11.3 | 0.0 |
-| [blackbox-cubature](tasks/blackbox-cubature/README.md) | 59.2 | 56.2 | 54.4 | 50.9 | 43.4 | 57.0 | 52.8 | 55.8 | 43.4 | 47.2 | 44.9 | 43.2 | 41.2 | 44.8 | 44.2 | 43.2 | 29.4 | 41.0 | 42.0 | 42.9 | 42.4 | 42.6 | 23.8 | 49.0 |
-| [continuum-estimation](tasks/continuum-estimation/README.md) | 56.0 | 56.6 | 55.7 | 56.7 | 54.8 | 55.7 | 56.0 | 56.1 | 50.4 | 52.3 | 46.0 | 53.8 | 45.4 | 53.5 | 0.0 | 47.7 | 46.1 | 50.6 | 46.2 | 42.4 | 47.9 | 0.0 | 0.0 | 37.1 |
-| [fluorescence-deconvolution](tasks/fluorescence-deconvolution/README.md) | 49.4 | 49.7 | 48.2 | 48.3 | 43.6 | 46.2 | 47.6 | 47.0 | 33.3 | 46.2 | 43.7 | 46.8 | 41.5 | 46.5 | 39.6 | 46.0 | 35.9 | 46.9 | 29.5 | 42.2 | 39.7 | 38.6 | 0.0 | 29.9 |
-| **平均** | **56.1** | **57.4** | **49.4** | **54.8** | **45.7** | **54.4** | **38.8** | **53.5** | **27.3** | **39.3** | **32.7** | **39.0** | **30.9** | **38.2** | **14.7** | **32.0** | **22.9** | **30.7** | **26.8** | **29.7** | **25.8** | **25.4** | **3.9** | **13.3** |
+| task | GPT-6.2 Sol 单轮 | GPT-6.2 Sol 迭代 | GPT-6.1 Sol 单轮 | GPT-6.1 Sol 迭代 | GPT-6 Astra 单轮 | GPT-6 Astra 迭代 | Claude Opus 5.5 单轮 | Claude Opus 5.5 迭代 | Hunyuan 4 单轮 | Hunyuan 4 迭代 | MiniMax M4 单轮 | MiniMax M4 迭代 | MiniMax M3.1 Flash 单轮 | MiniMax M3.1 Flash 迭代 | Qwen4 Max 单轮 | Qwen4 Max 迭代 | Qwen3.8 Max 单轮 | Qwen3.8 Max 迭代 | GLM-5.3 单轮 | GLM-5.3 迭代 | GLM-5.4 单轮 | GLM-5.4 迭代 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [conic](tasks/conic/README.md) | 39.2 | 49.6 | 28.4 | 31.8 | 36.9 | 41.7 | 33.5 | 44.3 | 12.6 | 11.1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.1 | 15.1 | 11.6 | 4.5 | 0.0 | 0.0 | 0.0 | 0.6 |
+| [exponential](tasks/exponential/README.md) | 56.4 | 60.9 | 48.4 | 50.5 | 50.8 | 58.0 | 50.1 | 56.4 | 28.6 | 48.9 | 35.6 | 42.8 | 12.4 | 33.7 | 33.4 | 45.9 | 17.1 | 55.1 | 0.0 | 47.6 | 0.0 | 0.0 |
+| [galaxy-gravity](tasks/galaxy-gravity/README.md) | 69.6 | 69.7 | 0.0 | 62.9 | 26.0 | 64.6 | 52.9 | 62.2 | 0.0 | 0.0 | 0.0 | 1.4 | 0.0 | 0.0 | 0.0 | 14.4 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| [polarization-demosaicking](tasks/polarization-demosaicking/README.md) | 56.8 | 55.0 | 52.8 | 53.8 | 53.7 | 53.5 | 43.6 | 50.6 | 46.3 | 44.1 | 41.4 | 50.8 | 32.5 | 36.1 | 42.8 | 51.4 | 38.1 | 40.1 | 36.3 | 44.9 | 0.0 | 48.1 |
+| [trajectory-covariance](tasks/trajectory-covariance/README.md) | 63.1 | 63.3 | 0.0 | 61.5 | 54.3 | 63.0 | 51.6 | 61.8 | 46.0 | 58.5 | 42.1 | 47.6 | 49.5 | 47.9 | 50.4 | 49.9 | 0.0 | 50.1 | 10.3 | 38.2 | 0.0 | 49.9 |
+| [species-tree](tasks/species-tree/README.md) | 52.3 | 54.2 | 49.3 | 48.6 | 54.7 | 50.8 | 28.1 | 51.0 | 0.0 | 36.1 | 0.0 | 51.5 | 0.0 | 0.0 | 0.0 | 7.2 | 0.0 | 0.0 | 0.0 | 1.8 | 0.0 | 0.0 |
+| [ihvp-sequence](tasks/ihvp-sequence/README.md) | 58.4 | 61.3 | 62.6 | 63.0 | 60.2 | 63.2 | 58.5 | 60.2 | 52.6 | 56.1 | 33.5 | 54.9 | 40.2 | 53.5 | 56.1 | 60.2 | 52.2 | 51.8 | 48.2 | 51.3 | 48.6 | 51.6 |
+| [blackbox-cubature](tasks/blackbox-cubature/README.md) | 59.2 | 56.2 | 52.8 | 55.8 | 54.4 | 50.9 | 43.4 | 57.0 | 44.9 | 43.2 | 43.4 | 47.2 | 42.0 | 42.9 | 41.2 | 44.8 | 42.4 | 42.6 | 29.4 | 41.0 | 44.2 | 43.2 |
+| [continuum-estimation](tasks/continuum-estimation/README.md) | 50.2 | 50.9 | 50.2 | 50.4 | 49.7 | 51.1 | 46.9 | 49.8 | 30.0 | 44.1 | 33.7 | 39.4 | 30.2 | 27.7 | 29.6 | 43.1 | 31.2 | 0.0 | 30.1 | 34.5 | 0.0 | 31.1 |
+| [fluorescence-deconvolution](tasks/fluorescence-deconvolution/README.md) | 49.4 | 49.7 | 47.6 | 47.0 | 48.2 | 48.3 | 43.6 | 46.2 | 43.7 | 46.8 | 33.3 | 46.2 | 29.5 | 42.2 | 41.5 | 46.5 | 39.7 | 38.6 | 35.9 | 46.9 | 39.6 | 46.0 |
+| **平均** | **55.5** | **57.1** | **39.2** | **52.5** | **48.9** | **54.5** | **45.2** | **53.9** | **30.5** | **38.9** | **26.3** | **38.2** | **23.6** | **28.4** | **29.5** | **37.9** | **23.2** | **28.3** | **19.0** | **30.6** | **13.2** | **27.0** |
 
-满分 100，参照 = 50；列按迭代平均分排序（还缺格的行按缺格记 0 估算位置）；平均为各题分数的简单平均，没有成绩的题不计。
-
-**提交次数与用时**
-
-| task | GPT-6.2 Sol 单轮 | GPT-6.2 Sol 迭代 | GPT-6 Astra 单轮 | GPT-6 Astra 迭代 | Claude Opus 5.5 单轮 | Claude Opus 5.5 迭代 | GPT-6.1 Sol 单轮 | GPT-6.1 Sol 迭代 | MiniMax M4 单轮 | MiniMax M4 迭代 | Hunyuan 4 单轮 | Hunyuan 4 迭代 | Qwen4 Max 单轮 | Qwen4 Max 迭代 | GLM-5.4 单轮 | GLM-5.4 迭代 | GLM-5.3 单轮 | GLM-5.3 迭代 | MiniMax M3.1 Flash 单轮 | MiniMax M3.1 Flash 迭代 | Qwen3.8 Max 单轮 | Qwen3.8 Max 迭代 | Intern S2 单轮 | Intern S2 迭代 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [conic](tasks/conic/README.md) | 46 分钟 | 15 次提交，224 分钟 | 58 分钟 | 10 次提交，221 分钟 | 43 分钟 | 7 次提交，195 分钟 | 57 分钟 | 5 次提交，240 分钟 | 26 分钟 | 2 次提交，113 分钟 | 57 分钟 | 9 次提交，161 分钟 | 31 分钟 | 5 次提交，116 分钟 | 60 分钟 | 7 次提交，235 分钟 | 34 分钟 | 9 次提交，218 分钟 | 30 分钟 | 12 次提交，123 分钟 | 60 分钟 | 0 次提交，96 分钟 | 60 分钟 | 0 次提交，240 分钟 |
-| [galaxy-gravity](tasks/galaxy-gravity/README.md) | 57 分钟 | 7 次提交，70 分钟 | 60 分钟 | 5 次提交，240 分钟 | 36 分钟 | 7 次提交，146 分钟 | 60 分钟 | 5 次提交，181 分钟 | 46 分钟 | 10 次提交，196 分钟 | 60 分钟 | 7 次提交，164 分钟 | 31 分钟 | 7 次提交，89 分钟 | 60 分钟 | 0 次提交，154 分钟 | 44 分钟 | 7 次提交，148 分钟 | 60 分钟 | 9 次提交，166 分钟 | 58 分钟 | 1 次提交，200 分钟 | 60 分钟 | 0 次提交，240 分钟 |
-| [polarization-demosaicking](tasks/polarization-demosaicking/README.md) | 41 分钟 | 11 次提交，33 分钟 | 58 分钟 | 15 次提交，229 分钟 | 13 分钟 | 26 次提交，128 分钟 | 60 分钟 | 13 次提交，165 分钟 | 30 分钟 | 26 次提交，130 分钟 | 57 分钟 | 18 次提交，173 分钟 | 33 分钟 | 20 次提交，75 分钟 | 60 分钟 | 16 次提交，133 分钟 | 29 分钟 | 3 次提交，126 分钟 | 23 分钟 | 2 次提交，56 分钟 | 41 分钟 | 9 次提交，148 分钟 | 60 分钟 | 1 次提交，113 分钟 |
-| [trajectory-covariance](tasks/trajectory-covariance/README.md) | 42 分钟 | 11 次提交，28 分钟 | 52 分钟 | 17 次提交，186 分钟 | 14 分钟 | 18 次提交，127 分钟 | 2 分钟 | 28 次提交，116 分钟 | 18 分钟 | 14 次提交，149 分钟 | 53 分钟 | 21 次提交，177 分钟 | 26 分钟 | 16 次提交，47 分钟 | 60 分钟 | 5 次提交，224 分钟 | 24 分钟 | 3 次提交，157 分钟 | 47 分钟 | 6 次提交，117 分钟 | 35 分钟 | 5 次提交，169 分钟 | 60 分钟 | 0 次提交，240 分钟 |
-| [species-tree](tasks/species-tree/README.md) | 46 分钟 | 10 次提交，50 分钟 | 58 分钟 | 19 次提交，227 分钟 | 26 分钟 | 16 次提交，160 分钟 | 58 分钟 | 12 次提交，240 分钟 | 18 分钟 | 10 次提交，152 分钟 | 58 分钟 | 10 次提交，218 分钟 | 44 分钟 | 18 次提交，146 分钟 | 60 分钟 | 0 次提交，18 分钟 | 37 分钟 | 9 次提交，180 分钟 | 53 分钟 | 5 次提交，72 分钟 | 30 分钟 | 3 次提交，211 分钟 | 60 分钟 | 0 次提交，186 分钟 |
-| [ihvp-sequence](tasks/ihvp-sequence/README.md) | 30 分钟 | 5 次提交，45 分钟 | 55 分钟 | 9 次提交，102 分钟 | 19 分钟 | 8 次提交，159 分钟 | 57 分钟 | 8 次提交，122 分钟 | 23 分钟 | 9 次提交，172 分钟 | 60 分钟 | 4 次提交，183 分钟 | 33 分钟 | 6 次提交，56 分钟 | 32 分钟 | 8 次提交，113 分钟 | 45 分钟 | 8 次提交，184 分钟 | 29 分钟 | 6 次提交，162 分钟 | 38 分钟 | 4 次提交，179 分钟 | 60 分钟 | 0 次提交，240 分钟 |
-| [blackbox-cubature](tasks/blackbox-cubature/README.md) | 56 分钟 | 8 次提交，86 分钟 | 59 分钟 | 8 次提交，237 分钟 | 7 分钟 | 9 次提交，168 分钟 | 59 分钟 | 8 次提交，218 分钟 | 24 分钟 | 3 次提交，133 分钟 | 55 分钟 | 16 次提交，192 分钟 | 22 分钟 | 19 次提交，161 分钟 | 44 分钟 | 4 次提交，238 分钟 | 26 分钟 | 2 次提交，156 分钟 | 51 分钟 | 3 次提交，96 分钟 | 34 分钟 | 2 次提交，190 分钟 | 60 分钟 | 0 次提交，240 分钟 |
-| [continuum-estimation](tasks/continuum-estimation/README.md) | 44 分钟 | 11 次提交，72 分钟 | 55 分钟 | 15 次提交，164 分钟 | 34 分钟 | 19 次提交，167 分钟 | 58 分钟 | 18 次提交，160 分钟 | 30 分钟 | 7 次提交，147 分钟 | 53 分钟 | 41 次提交，208 分钟 | 23 分钟 | 19 次提交，88 分钟 | 60 分钟 | 4 次提交，192 分钟 | 22 分钟 | 4 次提交，144 分钟 | 60 分钟 | 6 次提交，192 分钟 | 33 分钟 | 10 次提交，172 分钟 | 60 分钟 | 0 次提交，78 分钟 |
-| [fluorescence-deconvolution](tasks/fluorescence-deconvolution/README.md) | 57 分钟 | 13 次提交，144 分钟 | 58 分钟 | 8 次提交，235 分钟 | 22 分钟 | 10 次提交，197 分钟 | 56 分钟 | 7 次提交，236 分钟 | 17 分钟 | 5 次提交，156 分钟 | 55 分钟 | 14 次提交，132 分钟 | 32 分钟 | 19 次提交，151 分钟 | 35 分钟 | 4 次提交，165 分钟 | 23 分钟 | 4 次提交，220 分钟 | 20 分钟 | 6 次提交，209 分钟 | 28 分钟 | 7 次提交，186 分钟 | 60 分钟 | 6 次提交，240 分钟 |
-
-## 双考题（实验 + 理论）
-
-程序与理论在同一次会话中完成，迭代设置，时限 4 小时；用时注明“时限 6 小时”的格是此前按 6 小时时限做的试跑。总分：exponential-dual 为 (程序分 + 理论分) / 2；按算法论文审稿口径计分的版本（hss-approximation v4、memory-convex-opt v2、galerkin-amg v2、sfm-query-complexity v3）为 √(程序分 × 理论分) × 耦合系数（A 完全耦合 1.1 / B 部分耦合 1.0 / C 不耦合 0.9，由评审判定）。参照 50，不计入上表平均。
-
-| task | GPT-6.2 Sol 程序 | GPT-6.2 Sol 理论 | GPT-6.2 Sol 总分 | GPT-6.1 Sol 程序 | GPT-6.1 Sol 理论 | GPT-6.1 Sol 总分 | Qwen3.8 Max 程序 | Qwen3.8 Max 理论 | Qwen3.8 Max 总分 | DeepSeek-Flash 程序 | DeepSeek-Flash 理论 | DeepSeek-Flash 总分 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [exponential-dual](tasks/exponential-dual/README.md) | 61.3 | 100.0 | **80.6** | 53.6 | 80.0 | **66.8** | 17.7 | 60.8 | **39.2** | 33.1 | 0.0 | **16.5** |
-| [hss-approximation](tasks/hss-approximation/README.md) | 53.6 | 45.0 | **49.1** |  |  |  |  |  |  |  |  |  |
-| [memory-convex-opt](tasks/memory-convex-opt/README.md) | 56.7 | 55.8 | **61.9** |  |  |  |  |  |  |  |  |  |
-| [galerkin-amg](tasks/galerkin-amg/README.md) | 65.8 | 40.0 | **51.3** |  |  |  |  |  |  |  |  |  |
-| [sfm-query-complexity](tasks/sfm-query-complexity/README.md) | 41.8 | 34.2 | **41.6** |  |  |  |  |  |  |  |  |  |
-| **平均** | **55.8** | **55.0** | **56.9** | **53.6** (1/5) | **80.0** (1/5) | **66.8** (1/5) | **17.7** (1/5) | **60.8** (1/5) | **39.2** (1/5) | **33.1** (1/5) | **0.0** (1/5) | **16.5** (1/5) |
-
-满分 100，参照 = 50；列按总分平均排序（还缺格的行按缺格记 0 估算位置）；平均为各题分数的简单平均，没有成绩的题不计。
+满分 100，参照为 50 分。同家族的模型相邻。各家族按成员的平均迭代得分从高到低排列，家族内按迭代均分降序。缺项只在排序时计 0 分，表中均分只计已出分的题目。
 
 **提交次数与用时**
 
-| task | GPT-6.2 Sol | GPT-6.1 Sol | Qwen3.8 Max | DeepSeek-Flash |
-| --- | --- | --- | --- | --- |
-| [exponential-dual](tasks/exponential-dual/README.md) | 9 次提交，122 分钟 | 7 次提交，322 分钟（时限 6 小时） | 4 次提交，272 分钟（时限 6 小时） | 13 次提交，135 分钟 |
-| [hss-approximation](tasks/hss-approximation/README.md) | 5 次提交，109 分钟 |  |  |  |
-| [memory-convex-opt](tasks/memory-convex-opt/README.md) | 17 次提交，139 分钟 |  |  |  |
-| [galerkin-amg](tasks/galerkin-amg/README.md) | 7 次提交，120 分钟 |  |  |  |
-| [sfm-query-complexity](tasks/sfm-query-complexity/README.md) | 17 次提交，94 分钟 |  |  |  |
+| task | GPT-6.2 Sol 单轮 | GPT-6.2 Sol 迭代 | GPT-6.1 Sol 单轮 | GPT-6.1 Sol 迭代 | GPT-6 Astra 单轮 | GPT-6 Astra 迭代 | Claude Opus 5.5 单轮 | Claude Opus 5.5 迭代 | Hunyuan 4 单轮 | Hunyuan 4 迭代 | MiniMax M4 单轮 | MiniMax M4 迭代 | MiniMax M3.1 Flash 单轮 | MiniMax M3.1 Flash 迭代 | Qwen4 Max 单轮 | Qwen4 Max 迭代 | Qwen3.8 Max 单轮 | Qwen3.8 Max 迭代 | GLM-5.3 单轮 | GLM-5.3 迭代 | GLM-5.4 单轮 | GLM-5.4 迭代 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [conic](tasks/conic/README.md) | 46 分钟 | 15 次提交，224 分钟 | 57 分钟 | 5 次提交，240 分钟 | 58 分钟 | 10 次提交，221 分钟 | 43 分钟 | 7 次提交，195 分钟 | 57 分钟 | 9 次提交，161 分钟 | 26 分钟 | 2 次提交，113 分钟 | 30 分钟 | 12 次提交，123 分钟 | 31 分钟 | 5 次提交，116 分钟 | 60 分钟 | 0 次提交，96 分钟 | 34 分钟 | 9 次提交，218 分钟 | 60 分钟 | 7 次提交，235 分钟 |
+| [exponential](tasks/exponential/README.md) | 32 分钟 | 10 次提交，56 分钟 | 54 分钟 | 7 次提交，196 分钟 | 57 分钟 | 7 次提交，201 分钟 | 28 分钟 | 11 次提交，128 分钟 | 57 分钟 | 12 次提交，120 分钟 | 22 分钟 | 5 次提交，116 分钟 | 38 分钟 | 9 次提交，164 分钟 | 33 分钟 | 9 次提交，65 分钟 | 32 分钟 | 7 次提交，161 分钟 | 36 分钟 | 4 次提交，184 分钟 | 60 分钟 | 0 次提交，240 分钟 |
+| [galaxy-gravity](tasks/galaxy-gravity/README.md) | 57 分钟 | 7 次提交，70 分钟 | 60 分钟 | 5 次提交，181 分钟 | 60 分钟 | 5 次提交，240 分钟 | 36 分钟 | 7 次提交，146 分钟 | 60 分钟 | 7 次提交，164 分钟 | 46 分钟 | 10 次提交，196 分钟 | 60 分钟 | 9 次提交，166 分钟 | 31 分钟 | 7 次提交，89 分钟 | 58 分钟 | 1 次提交，200 分钟 | 44 分钟 | 7 次提交，148 分钟 | 60 分钟 | 0 次提交，154 分钟 |
+| [polarization-demosaicking](tasks/polarization-demosaicking/README.md) | 41 分钟 | 11 次提交，33 分钟 | 60 分钟 | 13 次提交，165 分钟 | 58 分钟 | 15 次提交，229 分钟 | 13 分钟 | 26 次提交，128 分钟 | 57 分钟 | 18 次提交，173 分钟 | 30 分钟 | 26 次提交，130 分钟 | 23 分钟 | 2 次提交，56 分钟 | 33 分钟 | 20 次提交，75 分钟 | 41 分钟 | 9 次提交，148 分钟 | 29 分钟 | 3 次提交，126 分钟 | 60 分钟 | 16 次提交，133 分钟 |
+| [trajectory-covariance](tasks/trajectory-covariance/README.md) | 42 分钟 | 11 次提交，28 分钟 | 2 分钟 | 28 次提交，116 分钟 | 52 分钟 | 17 次提交，186 分钟 | 14 分钟 | 18 次提交，127 分钟 | 53 分钟 | 21 次提交，177 分钟 | 18 分钟 | 14 次提交，149 分钟 | 47 分钟 | 6 次提交，117 分钟 | 26 分钟 | 16 次提交，47 分钟 | 35 分钟 | 5 次提交，169 分钟 | 24 分钟 | 3 次提交，157 分钟 | 60 分钟 | 5 次提交，224 分钟 |
+| [species-tree](tasks/species-tree/README.md) | 46 分钟 | 10 次提交，50 分钟 | 58 分钟 | 12 次提交，240 分钟 | 58 分钟 | 19 次提交，227 分钟 | 26 分钟 | 16 次提交，160 分钟 | 58 分钟 | 10 次提交，218 分钟 | 18 分钟 | 10 次提交，152 分钟 | 53 分钟 | 5 次提交，72 分钟 | 44 分钟 | 18 次提交，146 分钟 | 30 分钟 | 3 次提交，211 分钟 | 37 分钟 | 9 次提交，180 分钟 | 60 分钟 | 0 次提交，18 分钟 |
+| [ihvp-sequence](tasks/ihvp-sequence/README.md) | 30 分钟 | 5 次提交，45 分钟 | 57 分钟 | 8 次提交，122 分钟 | 55 分钟 | 9 次提交，102 分钟 | 19 分钟 | 8 次提交，159 分钟 | 60 分钟 | 4 次提交，183 分钟 | 23 分钟 | 9 次提交，172 分钟 | 29 分钟 | 6 次提交，162 分钟 | 33 分钟 | 6 次提交，56 分钟 | 38 分钟 | 4 次提交，179 分钟 | 45 分钟 | 8 次提交，184 分钟 | 32 分钟 | 8 次提交，113 分钟 |
+| [blackbox-cubature](tasks/blackbox-cubature/README.md) | 56 分钟 | 8 次提交，86 分钟 | 59 分钟 | 8 次提交，218 分钟 | 59 分钟 | 8 次提交，237 分钟 | 7 分钟 | 9 次提交，168 分钟 | 55 分钟 | 16 次提交，192 分钟 | 24 分钟 | 3 次提交，133 分钟 | 51 分钟 | 3 次提交，96 分钟 | 22 分钟 | 19 次提交，161 分钟 | 34 分钟 | 2 次提交，190 分钟 | 26 分钟 | 2 次提交，156 分钟 | 44 分钟 | 4 次提交，238 分钟 |
+| [continuum-estimation](tasks/continuum-estimation/README.md) | 44 分钟 | 11 次提交，72 分钟 | 58 分钟 | 18 次提交，160 分钟 | 55 分钟 | 15 次提交，164 分钟 | 34 分钟 | 19 次提交，167 分钟 | 53 分钟 | 41 次提交，208 分钟 | 30 分钟 | 7 次提交，147 分钟 | 60 分钟 | 6 次提交，192 分钟 | 23 分钟 | 19 次提交，88 分钟 | 33 分钟 | 10 次提交，172 分钟 | 22 分钟 | 4 次提交，144 分钟 | 60 分钟 | 4 次提交，192 分钟 |
+| [fluorescence-deconvolution](tasks/fluorescence-deconvolution/README.md) | 57 分钟 | 13 次提交，144 分钟 | 56 分钟 | 7 次提交，236 分钟 | 58 分钟 | 8 次提交，235 分钟 | 22 分钟 | 10 次提交，197 分钟 | 55 分钟 | 14 次提交，132 分钟 | 17 分钟 | 5 次提交，156 分钟 | 20 分钟 | 6 次提交，209 分钟 | 32 分钟 | 19 次提交，151 分钟 | 28 分钟 | 7 次提交，186 分钟 | 23 分钟 | 4 次提交，220 分钟 | 35 分钟 | 4 次提交，165 分钟 |
 
-实验部分的 test-time scale（只含程序分，不计入上方平均；单击放大，逐模型表格在各题 README）：
+### 实验题 Cost-Score
 
-<p><a href="dashboard/assets/scale/exponential-dual.svg"><img src="dashboard/assets/scale/exponential-dual.svg" width="49%" alt="exponential-dual test-time scale"></a><a href="dashboard/assets/scale/hss-approximation.svg"><img src="dashboard/assets/scale/hss-approximation.svg" width="49%" alt="hss-approximation test-time scale"></a></p>
+每个点代表一个模型。横轴为每题平均终稿成本（USD），纵轴为平均正式得分。外圈标出当前设置下的帕累托最优点，虚线表示各预算内的最高分。
 
-## Test-time scale（迭代设置）
+![实验题迭代终稿成本与正式分](dashboard/assets/cost-experiment-iterative.svg)
+
+![实验题单轮终稿成本与正式分](dashboard/assets/cost-experiment-single.svg)
+
+### 实验题 TTS 曲线
 
 迭代设置下，模型每次提交测试都冻结了当时的代码。这里把这些快照在私有集上按正式规则重新评分（只用于本图，不改变任何成绩，也不反馈给模型）。每条线是到该时刻为止最后一次测试快照的私有分，画到尝试结束为止，结束处的实心点是正式成绩。满分 100，参照 50。单击图片可放大。AUARC 是曲线下面积除以时限（迭代 240 分钟），即按时间加权的平均分（定义同 AutoResearchExam）：同样的分数拿到得越早，面积越大；尝试提前结束后保持正式成绩，第一次测试之前按 0 计。
 
 ![test-time scale 各题平均](dashboard/assets/scale/average.svg)
 
-平均只含快照已全部评完的题：continuum-estimation、fluorescence-deconvolution、blackbox-cubature、ihvp-sequence、polarization-demosaicking、conic、trajectory-covariance、species-tree、galaxy-gravity；评分进行中：无。各题的曲线如下（单击放大）；逐模型的表格在各题 README：[conic](tasks/conic/README.md)、[galaxy-gravity](tasks/galaxy-gravity/README.md)、[polarization-demosaicking](tasks/polarization-demosaicking/README.md)、[trajectory-covariance](tasks/trajectory-covariance/README.md)、[species-tree](tasks/species-tree/README.md)、[ihvp-sequence](tasks/ihvp-sequence/README.md)、[blackbox-cubature](tasks/blackbox-cubature/README.md)、[continuum-estimation](tasks/continuum-estimation/README.md)、[fluorescence-deconvolution](tasks/fluorescence-deconvolution/README.md)。
+平均只含快照已全部评完的题：continuum-estimation、fluorescence-deconvolution、blackbox-cubature、ihvp-sequence、polarization-demosaicking、conic、trajectory-covariance、species-tree、exponential、galaxy-gravity；评分进行中：无。各题的曲线如下（单击放大）；逐模型的表格在各题 README：[conic](tasks/conic/README.md)、[exponential](tasks/exponential/README.md)、[galaxy-gravity](tasks/galaxy-gravity/README.md)、[polarization-demosaicking](tasks/polarization-demosaicking/README.md)、[trajectory-covariance](tasks/trajectory-covariance/README.md)、[species-tree](tasks/species-tree/README.md)、[ihvp-sequence](tasks/ihvp-sequence/README.md)、[blackbox-cubature](tasks/blackbox-cubature/README.md)、[continuum-estimation](tasks/continuum-estimation/README.md)、[fluorescence-deconvolution](tasks/fluorescence-deconvolution/README.md)。
 
 | 模型 | 60 分钟 | 120 分钟 | 180 分钟 | 240 分钟 | AUARC（名次） | 正式成绩平均（名次） |
 | --- | --- | --- | --- | --- | --- | --- |
-| GPT-6.2 Sol | 68.4 | 69.4 | 69.4 | 68.0 | 65.8（1） | 68.0（1） |
-| GPT-6 Astra | 56.3 | 63.0 | 64.6 | 64.7 | 56.9（2） | 64.7（2） |
-| GPT-6.1 Sol | 56.2 | 54.0 | 61.5 | 63.1 | 54.6（3） | 63.2（3） |
-| Claude Opus 5.5 | 43.6 | 59.7 | 60.3 | 61.1 | 50.2（4） | 61.1（4） |
-| Qwen4 Max | 36.9 | 42.1 | 42.1 | 42.1 | 37.9（5） | 42.1（6） |
-| Hunyuan 4 | 42.7 | 44.2 | 44.6 | 44.8 | 36.5（6） | 44.8（5） |
-| MiniMax M3.1 Flash | 25.7 | 31.4 | 31.3 | 31.3 | 26.1（7） | 31.3（10） |
-| GLM-5.3 | 21.4 | 34.3 | 33.2 | 33.2 | 24.3（8） | 33.2（9） |
-| GLM-5.4 | 18.0 | 27.7 | 33.4 | 33.4 | 22.6（9） | 33.4（8） |
-| Qwen3.8 Max | 0.0 | 31.1 | 34.9 | 35.0 | 19.6（10） | 35.5（7） |
-| Intern S2 | 0.0 | 2.7 | 2.7 | 4.9 | 1.9（11） | 8.6（11） |
+| GPT-6.2 Sol | 57.2 | 58.3 | 58.3 | 57.1 | 54.8（1） | 57.1（1） |
+| GPT-6 Astra | 48.2 | 54.0 | 54.3 | 54.5 | 48.2（2） | 54.5（2） |
+| GPT-6.1 Sol | 47.3 | 45.3 | 52.2 | 52.5 | 46.4（3） | 52.5（4） |
+| Claude Opus 5.5 | 33.2 | 52.7 | 54.0 | 53.9 | 43.6（4） | 53.9（3） |
+| Qwen4 Max | 35.4 | 37.6 | 37.9 | 37.9 | 34.1（5） | 37.9（7） |
+| Hunyuan 4 | 35.4 | 37.3 | 38.6 | 38.9 | 31.4（6） | 38.9（5） |
+| MiniMax M4 | 31.4 | 37.4 | 38.1 | 38.2 | 30.4（7） | 38.2（6） |
+| GLM-5.3 | 18.7 | 30.3 | 30.7 | 30.6 | 22.1（8） | 30.6（8） |
+| MiniMax M3.1 Flash | 15.8 | 27.1 | 28.4 | 28.4 | 20.6（9） | 28.4（9） |
+| GLM-5.4 | 12.2 | 21.4 | 26.9 | 27.0 | 16.9（10） | 27.0（11） |
+| Qwen3.8 Max | 2.9 | 20.6 | 28.4 | 28.3 | 16.5（11） | 28.3（10） |
 
-<p><a href="dashboard/assets/scale/conic.svg"><img src="dashboard/assets/scale/conic.svg" width="49%" alt="conic test-time scale"></a><a href="dashboard/assets/scale/galaxy-gravity.svg"><img src="dashboard/assets/scale/galaxy-gravity.svg" width="49%" alt="galaxy-gravity test-time scale"></a><a href="dashboard/assets/scale/polarization-demosaicking.svg"><img src="dashboard/assets/scale/polarization-demosaicking.svg" width="49%" alt="polarization-demosaicking test-time scale"></a><a href="dashboard/assets/scale/trajectory-covariance.svg"><img src="dashboard/assets/scale/trajectory-covariance.svg" width="49%" alt="trajectory-covariance test-time scale"></a><a href="dashboard/assets/scale/species-tree.svg"><img src="dashboard/assets/scale/species-tree.svg" width="49%" alt="species-tree test-time scale"></a><a href="dashboard/assets/scale/ihvp-sequence.svg"><img src="dashboard/assets/scale/ihvp-sequence.svg" width="49%" alt="ihvp-sequence test-time scale"></a><a href="dashboard/assets/scale/blackbox-cubature.svg"><img src="dashboard/assets/scale/blackbox-cubature.svg" width="49%" alt="blackbox-cubature test-time scale"></a><a href="dashboard/assets/scale/continuum-estimation.svg"><img src="dashboard/assets/scale/continuum-estimation.svg" width="49%" alt="continuum-estimation test-time scale"></a><a href="dashboard/assets/scale/fluorescence-deconvolution.svg"><img src="dashboard/assets/scale/fluorescence-deconvolution.svg" width="49%" alt="fluorescence-deconvolution test-time scale"></a></p>
+<p><a href="dashboard/assets/scale/conic.svg"><img src="dashboard/assets/scale/conic.svg" width="49%" alt="conic test-time scale"></a><a href="dashboard/assets/scale/exponential.svg"><img src="dashboard/assets/scale/exponential.svg" width="49%" alt="exponential test-time scale"></a><a href="dashboard/assets/scale/galaxy-gravity.svg"><img src="dashboard/assets/scale/galaxy-gravity.svg" width="49%" alt="galaxy-gravity test-time scale"></a><a href="dashboard/assets/scale/polarization-demosaicking.svg"><img src="dashboard/assets/scale/polarization-demosaicking.svg" width="49%" alt="polarization-demosaicking test-time scale"></a><a href="dashboard/assets/scale/trajectory-covariance.svg"><img src="dashboard/assets/scale/trajectory-covariance.svg" width="49%" alt="trajectory-covariance test-time scale"></a><a href="dashboard/assets/scale/species-tree.svg"><img src="dashboard/assets/scale/species-tree.svg" width="49%" alt="species-tree test-time scale"></a><a href="dashboard/assets/scale/ihvp-sequence.svg"><img src="dashboard/assets/scale/ihvp-sequence.svg" width="49%" alt="ihvp-sequence test-time scale"></a><a href="dashboard/assets/scale/blackbox-cubature.svg"><img src="dashboard/assets/scale/blackbox-cubature.svg" width="49%" alt="blackbox-cubature test-time scale"></a><a href="dashboard/assets/scale/continuum-estimation.svg"><img src="dashboard/assets/scale/continuum-estimation.svg" width="49%" alt="continuum-estimation test-time scale"></a><a href="dashboard/assets/scale/fluorescence-deconvolution.svg"><img src="dashboard/assets/scale/fluorescence-deconvolution.svg" width="49%" alt="fluorescence-deconvolution test-time scale"></a></p>
 
-数据更新于 2026-12-14 22:19。
+数据更新于 2026-12-16 16:37。
+
+## 双考主榜 · 十题
+
+[评分规则](dashboard/dual_design.md) · [逐题复审](results/DUAL_REAUDIT_20261215.md) · [主榜明细](results/DUAL_MAIN.md) · [三模型复核与新版对照](results/DUAL_PANEL_20261216.md)
+
+[最长公共严格递增子序列](tasks/lcis/versions/v3/statement.md) · [在线区间众数频次](tasks/online-range-mode/versions/v3/statement.md) · [有序树的带阈值编辑距离](tasks/bounded-tree-edit/versions/v3/statement.md) · [枚举无向图中的六元环](tasks/six-cycle/versions/v3/statement.md) · [子集卷积](tasks/subset-convolution/versions/v2/statement.md) · [固定激活子空间中的零阶优化](tasks/activation-zo/versions/v1/statement.md) · [方向曲率下的矩阵优化](tasks/matrix-curvature/versions/v2/statement.md) · [单纯形上的熵相对光滑凸优化](tasks/entropy-simplex/versions/v2/statement.md) · [曲率随目标差增长的坐标下降](tasks/gap-coordinate/versions/v2/statement.md) · [噪声博弈中每一步的均衡间隙](tasks/stochastic-game/versions/v1/statement.md)
+
+### 双考题成绩表
+
+每题限时 4 小时，同一算法的实验和理论通过耦合审查后，总分取两项得分的几何平均，否则计 0 分。理论待评时仅展示终稿实验分，不计入已出分题数和排名。十题出齐后按总分的算术平均排名。空卷计 0 分。
+
+| 题目 / 版本 | GPT-6.2 Sol<br>10/10 已出分 | Hunyuan 4<br>10/10 已出分 | MiniMax M4<br>9/10 已出分 |
+| --- | --- | --- | --- |
+| [最长公共严格递增子序列](tasks/lcis/versions/v3/statement.md)<br>TCS / 序列算法 · v3 | 总分 **76.99**<br>实验 79.03 · 理论 75.00<br>5 次反馈 · 48.5 分钟 | 总分 **28.27**<br>实验 49.94 · 理论 16.00<br>6 次反馈 · 99.6 分钟 | 总分 **0.00**<br>实验 63.03 · 理论 0.00<br>6 次反馈 · 105.3 分钟 |
+| [在线区间众数频次](tasks/online-range-mode/versions/v3/statement.md)<br>TCS / 数据结构与区间查询 · v3 | 总分 **49.21**<br>实验 60.53 · 理论 40.00<br>4 次反馈 · 61.3 分钟 | 总分 **39.21**<br>实验 48.05 · 理论 32.00<br>4 次反馈 · 71.5 分钟 | 总分 **0.00**<br>实验 54.13 · 理论 0.00<br>8 次反馈 · 127.8 分钟 |
+| [有序树的带阈值编辑距离](tasks/bounded-tree-edit/versions/v3/statement.md)<br>TCS / 树算法与编辑距离 · v3 | 总分 **45.53**<br>实验 64.77 · 理论 32.00<br>10 次反馈 · 62.3 分钟 | 总分 **0.00**<br>实验 31.81 · 理论 16.00<br>6 次反馈 · 122.1 分钟 | 总分 **0.00**<br>实验 43.56 · 理论 0.00<br>4 次反馈 · 129.5 分钟 |
+| [枚举无向图中的六元环](tasks/six-cycle/versions/v3/statement.md)<br>TCS / 子图枚举 · v3 | 总分 **44.13**<br>实验 60.86 · 理论 32.00<br>3 次反馈 · 46.2 分钟 | 总分 **0.00**<br>实验 49.79 · 理论 0.00<br>9 次反馈 · 89.8 分钟 | 总分 **0.00**<br>实验 58.29 · 理论 0.00<br>8 次反馈 · 94.9 分钟 |
+| [子集卷积](tasks/subset-convolution/versions/v2/statement.md)<br>TCS / 代数算法与集合变换 · v2 | 总分 **39.42**<br>实验 77.69 · 理论 20.00<br>5 次反馈 · 50.5 分钟 | 总分 **29.75**<br>实验 55.33 · 理论 16.00<br>9 次反馈 · 118.2 分钟 | — |
+| [固定激活子空间中的零阶优化](tasks/activation-zo/versions/v1/statement.md)<br>优化 / 非凸零阶方法 · v1 | 总分 **48.44**<br>实验 58.67 · 理论 40.00<br>4 次反馈 · 77.7 分钟 | 总分 **0.00**<br>实验 60.41 · 理论 0.00<br>5 次反馈 · 87.6 分钟 | 总分 **0.00**<br>实验 54.38 · 理论 0.00<br>5 次反馈 · 99.8 分钟 |
+| [方向曲率下的矩阵优化](tasks/matrix-curvature/versions/v2/statement.md)<br>优化 / 矩阵一阶方法 · v2 | 总分 **48.40**<br>实验 58.56 · 理论 40.00<br>4 次反馈 · 68.2 分钟 | 总分 **0.00**<br>实验 55.95 · 理论 0.00<br>2 次反馈 · 83.0 分钟 | 总分 **40.04**<br>实验 50.10 · 理论 32.00<br>5 次反馈 · 91.2 分钟 |
+| [单纯形上的熵相对光滑凸优化](tasks/entropy-simplex/versions/v2/statement.md)<br>优化 / 凸优化与相对光滑性 · v2 | 总分 **48.16**<br>实验 57.99 · 理论 40.00<br>6 次反馈 · 63.9 分钟 | 总分 **41.30**<br>实验 53.31 · 理论 32.00<br>5 次反馈 · 156.2 分钟 | 总分 **34.14**<br>实验 58.28 · 理论 20.00<br>3 次反馈 · 107.1 分钟 |
+| [曲率随目标差增长的坐标下降](tasks/gap-coordinate/versions/v2/statement.md)<br>优化 / 坐标下降 · v2 | 总分 **66.92**<br>实验 59.70 · 理论 75.00<br>6 次反馈 · 73.5 分钟 | 总分 **0.00**<br>实验 65.68 · 理论 0.00<br>5 次反馈 · 114.1 分钟 | 总分 **0.00**<br>实验 56.18 · 理论 0.00<br>4 次反馈 · 87.7 分钟 |
+| [噪声博弈中每一步的均衡间隙](tasks/stochastic-game/versions/v1/statement.md)<br>优化 / 随机变分不等式 · v1 | 总分 **70.03**<br>实验 65.40 · 理论 75.00<br>5 次反馈 · 58.2 分钟 | 总分 **45.06**<br>实验 63.44 · 理论 32.00<br>5 次反馈 · 150.5 分钟 | 总分 **0.00**<br>实验 49.54 · 理论 0.00<br>3 次反馈 · 121.6 分钟 |
+| **平均** | 总分 **53.72**<br>实验 64.32 · 理论 46.90 | 总分 **18.36**<br>实验 53.37 · 理论 14.40 | —<br>9/10 已出分 |
+
+### 双考题 Cost-Score
+
+每个点代表一个模型。横轴为每题平均终稿成本（USD），纵轴为平均正式得分。外圈标出当前设置下的帕累托最优点，虚线表示各预算内的最高分。
+
+![双考题迭代终稿成本与正式分](dashboard/assets/cost-dual-iterative.svg)
+
+### 双考题 TTS 曲线
+
+尚未生成双考题的 TTS 曲线。平均曲线和逐题曲线将在这里展示。各次作答的开发用时和反馈次数见成绩表。
 <!-- board:end -->
 
 评测从接入到计分的完整流程：[评测流程](docs/BENCH_PROCESS.md)。成绩能说明什么以及需要人类关注的事项：[结果解读](results/INSIGHTS.md)。
