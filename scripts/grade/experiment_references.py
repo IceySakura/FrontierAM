@@ -54,6 +54,10 @@ def continuum_v2():
         summary = dict(job=job, slot=baseline['slot'], cases=n, previous=old['id'], baseline=baseline['id'],
                        old_W=old['metrics']['parts']['strong']['raw_error'], U=parts['weak']['raw_error'],
                        W=parts['strong']['raw_error'], max_s=parts['strong']['max_wall_s'])
+        if split == 'feedback':
+            # Earlier public calibrations could update the feedback file without moving ACTIVE.
+            previous = read(folder / 'public-baselines' / f'{task.name}.json')
+            summary.update(old_W=previous['strong_raw'], previous_job=previous['job'])
         print(split, summary, flush=True)
         write_json(output / f'{split}.json', summary)
         if summary['max_s'] > 48:

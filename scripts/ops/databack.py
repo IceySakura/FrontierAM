@@ -48,6 +48,7 @@ RAW_INCLUDE = [
 ]
 # large groups added only on request (--with): the set-aside IHVP v5 real-trace data (21 GiB, plain Git)
 OPTIONAL = {'ihvp-v5': ['ihvp-sequence-v5', 'ihvp-v5-data'], 'experiment': [], 'dual': [], 'paper': []}
+PAPER_GROUPS = ('statistics', 'evaluations', 'traces', 'submissions', 'reproducibility')
 # archives whose members are all present extracted next to them (checked 2026-11-23 by name and size)
 EXTRACTED = {
     'ihvp-v4/ihvp-hard-v4-with-guide.zip': 'raw/ihvp-v4, raw/ihvp-sequence-v4',
@@ -69,7 +70,7 @@ def git(*args, cwd=STAGE, check=True, quiet=False):
     return result.stdout
 
 
-def sources(extra: tuple[str, ...] = ()) -> list[tuple[Path, str]]:
+def sources(extra: tuple[str, ...] = (), paper_groups=PAPER_GROUPS) -> list[tuple[Path, str]]:
     """(source file, destination path in the backup) for every file to keep; symlinked entries are skipped."""
     pairs = []
     tracked = subprocess.run(['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True, check=True).stdout.decode().split('\0')
@@ -106,7 +107,7 @@ def sources(extra: tuple[str, ...] = ()) -> list[tuple[Path, str]]:
                     pairs.append((root / name, f'dual-ten/{root.name}/{name}'))
     if 'paper' in extra:
         paper = ROOT / 'var/paper'
-        for name in ('statistics', 'evaluations', 'traces', 'submissions', 'reproducibility'):
+        for name in paper_groups:
             pairs += [(p, 'paper/' + str(p.relative_to(paper))) for p in (paper / name).rglob('*')
                       if not any(x.startswith('.') for x in p.relative_to(paper).parts)
                       and p.suffix not in ('.tmp', '.log', '.lock', '.key', '.pem', '.part')]
@@ -240,8 +241,12 @@ def main():
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--no-push', action='store_true')
     parser.add_argument('--with', dest='extra', action='append', default=[], choices=sorted(OPTIONAL))
+    parser.add_argument('--paper-group', action='append', choices=PAPER_GROUPS,
+                        help='Include a completed export without waiting on other groups')
     args = parser.parse_args()
-    pairs = sources(tuple(args.extra))
+    if args.paper_group:
+        args.extra.append('paper')
+    pairs = sources(tuple(args.extra), args.paper_group or PAPER_GROUPS)
     sizes = {d: s.stat().st_size for s, d in pairs}
     big = sorted(d for d, n in sizes.items() if n > LFS_ABOVE)
     print(json.dumps({'files': len(pairs), 'GiB': round(sum(sizes.values()) / 2**30, 2), 'lfs_files': len(big),
