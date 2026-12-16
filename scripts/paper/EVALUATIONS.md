@@ -13,6 +13,8 @@
 - 两个 IHVP 私有曲线快照的原分数非空，但直接评测摘要为 `infrastructure_failure`。两条 `direct` 与两条关联 `curve_score` 都标为 `measurement=unmeasured`，分析用 `score` 留空，原数值另存于 `recorded_score` 便于审计。不要将其当零分或有效得分。
 - 可复核的 725 组 trajectory 分片均值、1,231 个 conic 成功率、412 个 IHVP 均值、8,158 个序列 HVP 总数、38 个双任务总分均与明细一致。合计数见 `checks/manifest.json`；核查仅针对留存字段足以复算的记录。
 
+**主卷的指数勘误。** 旧字段筛选把一个标准网络矩阵的名称当作联系方式。受影响的指数套件原本有 74 例，首批投影只留下 68 例，逐次计时也可能缺少 ID。原评测、主榜和公开 `exponential.csv` 使用全部计分例，不受此问题影响。逐例分析必须按键并入 `--refresh-exponential` 生成的增量；不能只用主卷分片求均值。`panel-r2` 与 `panel-r3` 是不同参照，区分同名面板的 `split`。IHVP 补测的 `direct_id` 指向重新评测的同一份代码，`superseded_direct` 指向中断的原测量。
+
 ## 文件与完整性
 
 - 根目录是主快照，`checks/` 是配套数值检查。两者各有 `manifest.json`、`index.csv`、`coverage.csv` 和 `evidence-*.jsonl.gz`。增量快照为 `delta-<UTC>/`，内部结构相同。读取时保留快照目录，分卷文件名只在各自目录内唯一。
@@ -59,5 +61,6 @@ PYTHONPATH=. FRONTIERAM_RUNTIME=$PWD/.runtime-recal PYTHONDONTWRITEBYTECODE=1 OM
 
 - 追加 `--verify`：只校验已提交快照和检查卷。主快照完成但配套检查还没有时用 `--checks-only`。`--test-first` 使用输出目录内的合成夹具，不接触真实作答。
 - 追加 `--since 2026-12-16T08:00:00+00:00`（示例）：以最后一次主快照或增量的 `started_utc` 为起点，建议留重叠。保留全部小型目录、评分与反馈，作业按队列、`result.json`、`score.json` 或 `grade/metrics.json` 的 mtime 筛选，运行中和待执行项始终纳入，直接评测按目录或摘要变更筛选。按 `manifest.started_utc` 先后读取；小型目录用最新一批，job/direct 和对应重复、数值检查按上述键整组替换。不跟踪删除；只改旧的内部用例文件而未触及索引文件时需要重新全量抽取。
+- 在 `--since` 后加 `--refresh-exponential`，另行提取历史指数套件的全部分片及其重复检查。该选项不触发重新计时。
 - 活库按顺序扫描，非全局事务，分片和反馈写完时间可不同。源端已丢失、被清理、解析失败、超过 48 MiB 的单个文档或不在白名单中的格式均不会臆造。主库与检查卷的 `errors`、`stats` 和分任务覆盖表用于核查，不把覆盖记录数解释成可比试验数。
 - 只读取指定控制面与评测文件；嵌在 JSON 的输出尾部、调试和诊断字段在解码前跳过，最终只投影定型字段，程序异常只保留类别。路径由固定结构与校验过的 ID 构造，仓库内来源用相对位置，不跟随符号链接。没有原始输入、源码、候选大输出、任意日志、个人身份、请求/回复、思维链或凭证；重跑程序需另备的输入、代码、环境及终稿归档。

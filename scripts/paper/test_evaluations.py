@@ -58,6 +58,20 @@ class EvaluationEvidence(unittest.TestCase):
         for name in ('/data/workspace/a', 'someone/other/file.txt/more', '../x', 'root/24/tight/1'):
             self.assertNotIn('id', ev.clean({'id': name}))
 
+    def test_matrix_names_survive_the_exponential_delta(self):
+        mother = 'standard_TEST_email-graph'
+        names = [f'{mother}_p{p}_k{k}' for p in (4, 7, 10) for k in (1, 16)]
+        projected = ev.clean(dict(mother=mother, case_results={name: {'valid': True} for name in names}))
+        self.assertEqual(projected['mother'], mother)
+        self.assertEqual(set(projected['case_results']), set(names))
+        self.assertIsNone(ev.category('email-contact'))
+        self.assertIsNone(ev.category('standard_TEST_email-contact@domain'))
+        job = 'job-20261213T010004Z-123abc'
+        self.write(self.store / f'jobs/done/{job}.json', {'task': 'exponential-v3'})
+        args = (self.store, {}, {job: {'task': 'exponential-v3'}}, 1e11, ev.Counter())
+        self.assertEqual(list(ev.job_items(*args)), [])
+        self.assertEqual([rec[1] for rec in ev.job_items(*args, refresh_exponential=True)], [job])
+
     def test_mixed_artifact(self):
         raw = {'id': 'example', 'stderr': 'omitted', 'log_tail': ['omitted', {'status': 'omitted'}],
                'headers': {'nested': ['omitted', None, 1]},
@@ -148,6 +162,36 @@ class EvaluationEvidence(unittest.TestCase):
                     self.assertEqual(row['measurement'], 'unmeasured')
                     self.assertEqual(row['recorded_score'], 47.1)
                     self.assertIsNone(row.get('score'))
+
+    def test_retry_is_linked_to_the_new_direct_measurement(self):
+        sub = 'ihvp-sequence-v4-20261214T110101Z-9a9a9a'
+        original, retry = f'ihvp-v4/{sub}-private', f'ihvp-v4/{sub}-retry-20261216-private'
+        store = self.store.parent / 'store-curves'
+        self.write(store / original / 'summary.json', {'status': 'infrastructure_failure'})
+        self.write(store / retry / 'summary.json', {'status': 'ok', 'raw_error': .2})
+        key = f'dev-{sub}/test-04'
+        curves = self.root / 'var/raw/scale-curves'
+        self.write(curves / 'registry.json', {key: sub})
+        self.write(curves / 'queued.json', {sub: dict(direct=retry, superseded_direct=original)})
+        self.write(curves / 'scores.json', {key: dict(submission=sub, status='ok', score=49.)})
+        rows = self.rows()
+        curve, = (r for r in rows if r['type'] == 'curve_score')
+        self.assertEqual((curve['direct_id'], curve['superseded_direct']), (retry, original))
+        direct = {r['direct_id']: r for r in rows if r['type'] == 'direct'}
+        self.assertEqual(direct[retry]['score'], curve['score'])
+        self.assertEqual(direct[original]['measurement'], 'unmeasured')
+        self.assertNotIn('score', direct[original])
+
+    def test_panel_versions_keep_feedback_separate(self):
+        base = self.root / 'tasks/exponential/references'
+        for version in ('r2', 'r3'):
+            self.write(base / version / 'private-measurement.json', {'members': {'m': 'private-' + version}})
+        self.write(base / 'r3/public-members.json', {'members': {'m': 'feedback'}})
+        self.store.mkdir(parents=True)
+        panels = {(r['method'], r['split']): r['evidence']['members']['m']
+                  for r in self.rows() if r['type'] == 'calibration'}
+        self.assertEqual(panels, {('panel-r2', 'private'): 'private-r2', ('panel-r3', 'private'): 'private-r3',
+                                 ('panel-r3', 'public'): 'feedback'})
 
     def test_failed_and_repeated_shard(self):
         stamp = '20261213T010002Z-c0ffee'

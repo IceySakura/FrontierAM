@@ -38,6 +38,25 @@ def assets(tag):
     return {a['name']: a for a in release['assets']}
 
 
+def upload_part(tag, target, checksum):
+    # A disconnected transfer may still finish on GitHub. Never replace it or
+    # retry permission/usage errors. A stalled upload should not block later parts.
+    for attempt in range(3):
+        try:
+            subprocess.run(['gh', 'release', 'upload', tag, str(target), '-R', PROJECT],
+                           check=True, timeout=180)
+            return
+        except subprocess.TimeoutExpired:
+            remote = assets(tag).get(target.name)
+            if remote:
+                if remote.get('digest') == 'sha256:' + checksum:
+                    return
+                raise SystemExit(f'Unexpected remote asset: {target.name}')
+            if attempt == 2:
+                raise
+            print(f'{target.name}: transfer timed out, resuming this part', flush=True)
+
+
 def upload(tag, package, work):
     repo = json.loads(gh('api', f'repos/{PROJECT}'))
     if not repo['private'] or not repo['permissions']['push']:
@@ -73,7 +92,7 @@ def upload(tag, package, work):
                 checksum = digest(target)
                 if name in remote:
                     raise SystemExit(f'{name} already exists without a matching size or digest; not overwriting')
-                gh('release', 'upload', tag, str(target), '-R', PROJECT)
+                upload_part(tag, target, checksum)
                 target.unlink()
                 print(f'{name}: uploaded {start + length:,}/{size:,} bytes', flush=True)
             manifest['parts'].append(dict(name=name, bytes=length, sha256=checksum))

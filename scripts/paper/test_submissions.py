@@ -131,7 +131,7 @@ class SourceTest(unittest.TestCase):
                     z.writestr('name.npy', magic[:8] + len(h).to_bytes(2, 'little') + h + label.encode('utf-32-le'))
             return b.getvalue()
         freeze(self.sub, {'weights.npz': npz(b'<f4'), 'object.npz': npz(b'|O4'),
-                          'names.npz': npz(b'<f4', 'filter_0'), 'bad.npz': npz(b'<f4', 'public_cases')})
+                          'names.npz': npz(b'<f4', 'filter_0*2'), 'bad.npz': npz(b'<f4', 'public_cases')})
         self.assertEqual(self.build()['verified_blobs'], 2)
         row = s.load_index(self.pack)['sources'][0]
         self.assertEqual({e[0] for e in row['files']}, {'weights.npz', 'names.npz'})
@@ -152,6 +152,23 @@ class SourceTest(unittest.TestCase):
         self.assertFalse(s.sensitive(b'token=read_word()'))
         self.assertFalse(s.sensitive(b'\x93\nPWD=\x82\x00', binary=True))
         self.assertTrue(s.sensitive(b'\x93\nPWD=\x82\x00\nPATH=/usr/local/bin', binary=True))
+
+    def test_solver_source_and_build_inputs(self):
+        sample = b'```sh\nPATH=/workspace/venv/bin:$PATH python run.py\n```\n'
+        keep = {'README.md': sample, 'kkt.hpp': b'std::unique_ptr<System> sys;',
+                'profile.py': b'print(0)', 'final_eval.py': b'pass',
+                'mem.c': b'fopen("/proc/self/smaps_rollup", "r");',
+                '.buildstamp': b'x86_64-linux-gnu-' + 64 * b'f' + b'\n',
+                'fftw.wisdom': b'(fftw-3.3.10 fftw_wisdom #x123 (plan 0))\n'}
+        freeze(self.sub, {**keep, 'a.py': sample, 'b.c': b'fopen("/proc/self/environ", "r");',
+                          'c.cpp': b'auto sys = make_unique<System>();\n<system>omit',
+                          'd.py': b'<system>omit', 'profile.log': b'example'})
+        freeze(self.run / 'evaluations/test-02', {'.buildstamp': b'other text', 'fftw.wisdom': b'other text',
+                                                 'README.md': sample + b'\nPATH=/root/other'})
+        self.build()
+        final, snapshot = sorted(s.load_index(self.pack)['sources'], key=lambda r: bool(r.get('test')))
+        self.assertEqual({name for name, _, _ in final['files']}, set(keep))
+        self.assertFalse(snapshot['files'])
 
     def test_small_volumes_corruption_and_safe_destination(self):
         import random

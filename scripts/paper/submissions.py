@@ -246,12 +246,23 @@ HINTS = (b'sk- ghp_ gho_ ghu_ ghs_ ghr_ github_pat tai_pat akia asia aiza xoxb x
          b'home= path= pwd= shell= ssh_auth_sock=').split()
 
 
-def sensitive(block, *, binary=False):
+def sensitive(block, *, binary=False, artifact=None):
     low = block.lower()
     # Avoid running a large regex over every byte of a floating-point tensor.
     if len(low) > 4096 and not any(hint in low for hint in HINTS):
         return False
     for hit in SECRET.finditer(low):
+        # Solver code may contain these literal strings, never the contents of
+        # the referenced files. Keep looking for other matches in the same file.
+        if artifact in ('elf', 'text') and hit[0] == b'/proc/self/':
+            if re.match(rb'(?:status|smaps_rollup|exe)(?=["\x00])', low[hit.end():]):
+                continue
+        if artifact == 'text' and hit[0] == b'<system>' and low[:hit.start()].endswith(
+                (b'unique_ptr', b'make_unique')):
+            continue
+        if artifact == 'readme' and hit[0].strip() == b'path=' and re.match(
+                rb'"?/workspace/[a-z0-9_.-]{1,32}/bin:\$path"?[ \t]', low[hit.end():]):
+            continue  # Public workspace command in a README, not an environment dump.
         # Random tensor bytes sometimes contain a short environment *name*.
         # Without a printable value this is not a serialized environment line.
         if (binary and hit[0].strip() in (b'home=', b'path=', b'pwd=', b'shell=', b'pythonpath=', b'ssh_auth_sock=')
@@ -263,10 +274,15 @@ def sensitive(block, *, binary=False):
 
 def kind_for(name):
     path = Path(name.lower())
+    if name == '.buildstamp':
+        return 'buildstamp'
+    if name == 'fftw.wisdom':
+        return 'fftw'
     # The task's Lean declaration list is itself a required solver deliverable,
     # distinct from an evaluator, dataset or frozen-source manifest.
     declarations = path.as_posix() == 'theory/formal/manifest.json'
-    policy_path = str(path.parent) if declarations or path.name == 'lake-manifest.json' else name
+    source = name in ('build_cache.py', 'profile.py', 'final_eval.py')
+    policy_path = str(path.parent) if declarations or source or path.name == 'lake-manifest.json' else name
     if (not safe_path(name) or any(p.startswith('.') for p in name.split('/'))
             or EXCLUDE.search(policy_path) or sensitive(name.encode())):
         return None
@@ -320,7 +336,7 @@ def checked_array(f, size, *, allow_labels=False):
     check(allow_labels and 0 < length <= 16384)
     encoding = 'ascii' if scalar == b'S' else ('utf-32-be' if dtype[1] == b'>' else 'utf-32-le')
     labels = f.read(length).decode(encoding).replace('\0', ' ')
-    check(re.fullmatch(r'[A-Za-z0-9 .,+_():;-]+', labels) and not sensitive(labels.encode()))
+    check(re.fullmatch(r'[A-Za-z0-9 .,+_()*:;-]+', labels) and not sensitive(labels.encode()))
     check(not re.search(r'(?i)public|private|session|password|secret|credential|http|case[_-]?\d+', labels))
     return False
 
@@ -333,9 +349,9 @@ def scan_stream(f, size, kind, *, digest=True):
         block = f.read(min(size, MIB))
         check(block)
         raw = carry + block
-        if sensitive(raw, binary=kind in ('weight', 'npy', 'npz')):
+        if sensitive(raw, binary=kind in ('weight', 'npy', 'npz'), artifact=kind):
             return None
-        if kind == 'text' and b'\0' in block:
+        if kind in ('text', 'readme') and b'\0' in block:
             return None
         if sha:
             sha.update(block)
@@ -406,6 +422,15 @@ def checked_archive(f, name):
 def inspect_file(f, name, size, kind):
     head = f.read(32)
     f.seek(0)
+    if kind in ('buildstamp', 'fftw'):
+        check(size < MIB)
+        if kind == 'buildstamp':
+            check(re.fullmatch(rb'x86_64-linux-gnu-[a-f0-9]{64}\n?', f.read()))
+        else:
+            check(re.fullmatch(rb'\(fftw[f]?-3\.[0-9.]+ [a-z0-9_]+ [a-zA-Z0-9 #()._\n-]+\)\s*', f.read()))
+        kind = 'text'
+    if kind == 'text' and name == 'README.md':
+        kind = 'readme'
     if kind == 'program':
         if head.startswith(b'\x7fELF'):
             kind = 'elf'
@@ -610,6 +635,9 @@ class Pack:
         self.rows = {self.key(r): r for r in self.data['sources']}
         self.n = max((p for _, spans in self.blobs.values() for p, _, _ in spans), default=0)
         self.current = None
+        # Storage is deduplicated by content, but admissible syntax also depends
+        # on the filename (e.g. a README command is not a script).
+        self.checked = {(digest, name) for r in self.rows.values() for name, _, digest in r['files']}
         self.rejected = {}
         # A killed export can leave unpublished volumes after the last checkpoint.
         # Only touch our reserved numeric names, never a published volume.
@@ -716,10 +744,10 @@ class Pack:
                     if hashes and (not isinstance(expected, str) or not HEX.fullmatch(expected)):
                         gaps['manifest_mismatch'] += 1
                         continue
-                    if expected in self.blobs and self.blobs[expected][0] == m.size:
+                    if (expected, m.name) in self.checked and self.blobs[expected][0] == m.size:
                         digest = expected
-                    elif (expected, kind) in self.rejected:
-                        gaps[self.rejected[expected, kind]] += 1
+                    elif (expected, m.name) in self.rejected:
+                        gaps[self.rejected[expected, m.name]] += 1
                         continue
                     else:
                         stream = tar.extractfile(m)
@@ -733,12 +761,13 @@ class Pack:
                             issue += '_' + kind
                             gaps[issue] += 1
                             if expected:
-                                self.rejected[expected, kind] = issue
+                                self.rejected[expected, m.name] = issue
                             continue
                         if expected and digest != expected:
                             gaps['manifest_mismatch'] += 1
                             continue
                         self.put(stream, m.size, digest)
+                        self.checked.add((digest, m.name))
                     files.append([m.name, m.mode & 0o777, digest])
                 missing = len(hashes.keys() - seen)
                 if missing:

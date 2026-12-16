@@ -91,15 +91,20 @@ def sources(extra: tuple[str, ...] = (), paper_groups=PAPER_GROUPS) -> list[tupl
             root = variants / family
             if not root.is_dir():
                 continue
-            files = [variants / f'.{family}.seed', root / 'lock.json', root / 'seed.json', root / 'seeds.json',
-                     root / 'comparison.json', *root.glob('*-labels.json')]
+            files = [variants / f'.{family}.seed', root / '.seed', root / 'lock.json', root / 'seed.json',
+                     root / 'seeds.json', root / 'calibration.json', *root.glob('comparison*.json'),
+                     *root.glob('*-labels.json')]
             for split in ('samples', 'feedback', 'pilot', 'scored'):
-                files.extend(p for p in (root / split).rglob('*') if p.suffix in ('.json', '.npy', '.npz'))
+                files.extend(p for p in (root / split).rglob('*')
+                             if p.suffix in ('.json', '.npy', '.npz') and 'measurements' not in p.parts)
             files.extend((root / 'replay').glob('*.json'))
             files.extend((root / 'controls').glob('*/*.json'))
             pairs += [(p, 'raw/' + str(p.relative_to(RAW))) for p in files]
         for name in ('traj-r2-select', 'traj-r2-select-verify-20261216', 'fluorescence-v3-fast'):
             pairs += [(p, 'raw/' + str(p.relative_to(RAW))) for p in (RAW / name).glob('*.json*')]
+        for p in (RAW / 'fluorescence-v3-fast/source').glob('*'):
+            if p.suffix in ('.md', '.sh', '.py', '.json', '.npy', '.c'):
+                pairs.append((p, 'raw/' + str(p.relative_to(RAW))))
     if 'dual' in extra:
         for root in (ROOT / 'var/dual-ten').glob('*-v[0-9]*'):
             if root.is_dir() and not root.is_symlink():

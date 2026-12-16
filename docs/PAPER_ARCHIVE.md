@@ -54,7 +54,9 @@ git -C ../FrontierAM_databack sparse-checkout set paper
 python3 -I ../FrontierAM_databack/paper/submissions/restore.py restore --run "$RUN" --test test-01 --out ./recovered-test
 ```
 
-第一批导出对应换锚后 220 个实验格和 29 份双考判决：249 份作答均有可见事件。实验终稿中 174 份完整、26 份只省略缓存、15 份另缺部分文件、5 份无合规冻结包；双考终稿 28 份完整、1 份只省略缓存。实验的 1,050 个测试点与双考的 154 个测试点均至少留有一个文件，其中 73 个实验快照存在缓存以外的省略。这些数字是可恢复性，不是有效得分的分母。私库还保留了不在当前榜单的历史版本和重跑。
+以 [私库 c9a1d896](https://github.com/IceySakura/FrontierAM_databack/commit/c9a1d896461b6c7c605d45c8642c35b673dfc9a4) 对齐 B 的 220 个实验格和 29 份双考判决：249 份作答均有可见事件。215 份有冻结包的实验终稿中，186 份完整、28 份只省略缓存、1 份只省略日志；另 5 格在开发结束时没有合规冻结包。双考终稿 28 份完整、1 份只省略缓存。实验的 1,050 个测试点与双考的 154 个测试点都可还原提交文件，其中 33 个实验快照在缓存外还省略了日志或临时预测树。计分用的评测结果保存在 `evaluations/`；这些数字是可恢复性，不是有效得分的分母。私库还保留了不在当前榜单的历史版本和重跑。
+
+已用两库的远端文件在新目录做过一次抽查：`experiment.csv` 中 `blackbox-cubature-v4` 的 GPT-6.2 Sol 迭代，取回 723 条事件、17 个终稿文件和 3 个 `test-01` 文件，规范化 tar 均与对应冻结记录一致。此检查没有执行提交。只取某一次作答时，先取 `paper/submissions/{index.json,restore.py}`，再按该条记录 `files` 中每个文件对应的 `blobs` 编号取分卷，见[存储格式](../scripts/paper/SUBMISSIONS.md)。用 `gh api` 读压缩卷时可用 Git blob 接口并解码 Base64；不要把二进制当成文本读写。
 
 ## 3. 超大原包
 

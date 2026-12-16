@@ -55,6 +55,10 @@ def category(value):
     """Allow split/cell labels (e.g. model/length and family · size), not filesystem paths."""
     if not isinstance(value, str) or not 0 < len(value) <= 160:
         return None
+    # A SuiteSparse graph name, not an e-mail address. Losing the matrix
+    # silently drops all three precision levels in both workload scenarios.
+    if re.fullmatch(r'standard_[A-Za-z0-9]{1,16}_email-[A-Za-z0-9]{1,24}(?:_p(?:4|7|10)_k(?:1|16))?', value):
+        return value
     pieces = re.split(' · |/', value)
     if len(pieces) <= 3 and all(symbol(p) for p in pieces):
         return value
@@ -204,7 +208,7 @@ ROWS = fields('cases rows records runs paired_runs scene_rows per_case shards re
 MAPS = fields("""
     groups categories cells cell_sums families scene_rmse scene_statuses wins failures
     per_group_cells repeat_outcomes parts aggregates paired_aggregates case_results
-    member_valid_cases winners rechecked_cases failed_cases members stratum_means memory_events
+    member_valid_cases winners rechecked_cases failed_cases members measured stratum_means memory_events
     mc_families tracks successful_status_counts counts coverage_by_confidence trials budgets repeats
 """)
 
@@ -831,7 +835,7 @@ def bounded_map(pool, fn, items):
 def origin(meta):
     setting = meta.get('origin')
     if setting in ('reference', 'archive', 'manual', 'agent', 'scale-snapshot', 'dual-tts',
-                   'v6.3 test', 'public-eval', 'exponential panel r2 member'):
+                   'v6.3 test', 'public-eval', 'exponential panel r2 member', 'exponential panel r3 member'):
         return setting
     return 'other'
 
@@ -857,7 +861,7 @@ def submission_record(path):
             row['dev_run'] = meta['run']
         if match := re.fullmatch(r'test-(\d+)', str(meta.get('test'))):
             row['test'] = int(match[1])
-    elif row['origin'] == 'exponential panel r2 member':
+    elif row['origin'] in ('exponential panel r2 member', 'exponential panel r3 member'):
         row['method'] = symbol(meta.get('label'))
     if row.get('dev_run') and not RUN.fullmatch(row['dev_run']):
         row.pop('dev_run')
@@ -973,7 +977,7 @@ def newer(since, *paths):
     return False
 
 
-def job_items(store, subs, shards, since, errors):
+def job_items(store, subs, shards, since, errors, refresh_exponential=False):
     locations = {}
     # In a live store a worker can move a pending job between scans. A terminal
     # record takes precedence over the pre-rename snapshot, not the reverse.
@@ -995,10 +999,13 @@ def job_items(store, subs, shards, since, errors):
                 locations.setdefault(path.name, None)
     for jid in shards:
         locations.setdefault(jid, None)
+    def refresh(jid):
+        return refresh_exponential and shards.get(jid, {}).get('task', '').startswith('exponential')
+
     for jid, path in sorted(locations.items()):
         state = path.parent.name if path else 'result_only'
         base = store / 'results' / jid
-        if state not in ('pending', 'running', 'held') and not newer(
+        if not refresh(jid) and state not in ('pending', 'running', 'held') and not newer(
                 since, path or base, base / 'result.json', base / 'score.json', base / 'grade/metrics.json'):
             continue
         queue = clean(load(path, errors)) if path else {}
@@ -1012,7 +1019,7 @@ def job_items(store, subs, shards, since, errors):
         sub = subs.get(queue.get('submission') or shard.get('submission'), {})
         yield store, jid, state, queue, base, sub, shard
     for jid, state, path in extra:
-        if newer(since, path, path / 'result.json', path / 'score.json'):
+        if refresh(jid) or newer(since, path, path / 'result.json', path / 'score.json'):
             lineage = {}
             if locations.get(jid):
                 queue = clean(load(locations[jid], errors))
@@ -1189,11 +1196,16 @@ def calibration_records(root, family, errors):
         row['score'] = data.get('score')
         yield row
     if family.name == 'exponential':
-        path = family / 'references/r2/private-measurement.json'
-        data = clean(load(path, errors))
-        if data:
-            yield context('store-v63', 'exponential-v3', 'calibration', method='panel-r2',
-                          evidence=data, file=str(path.relative_to(root)))
+        for version in ('r2', 'r3'):
+            path = family / 'references' / version / 'private-measurement.json'
+            data = clean(load(path, errors))
+            if data:
+                yield context('store-v63', 'exponential-v3', 'calibration', method='panel-' + version,
+                              evidence=data, file=str(path.relative_to(root)))
+        public = family / 'references/r3/public-members.json'
+        if data := clean(load(public, errors)):
+            yield context('store-public-exp2', 'exponential-v3', 'calibration', method='panel-r3',
+                          split='public', evidence=data, file=str(public.relative_to(root)))
 
 
 def curve_records(root, suites, subs, errors):
@@ -1213,8 +1225,13 @@ def curve_records(root, suites, subs, errors):
         row = context('store-curves', sub.rsplit('-', 2)[0], 'curve_score', submission=sub,
                       dev_run=match[1], test=int(match[2]), job_id=symbol(queue.get('job')),
                       superseded=symbol(queue.get('superseded')), suite=symbol(queue.get('suite')))
-        if queue.get('direct') == f'ihvp-v4/{sub}-private':
+        original = f'ihvp-v4/{sub}-private'
+        if queue.get('direct') == original:
             row['direct_id'] = queue['direct']
+        elif (queue.get('superseded_direct') == original
+              and re.fullmatch(fr'ihvp-v4/{re.escape(sub)}-retry-\d{{8}}-private', queue.get('direct') or '')):
+            row['direct_id'] = queue['direct']
+            row['superseded_direct'] = original
         row.update(select(subs.get(sub, {}), 'model protocol setting public_score t_s'))
         score_link(row, data, suites, subs)
         yield row
@@ -1272,7 +1289,7 @@ def fresh_archive(out, budget, since):
     return Archive(out, budget, since)
 
 
-def export(root, out, since=None, budget=MAX_BYTES, verbose=False):
+def export(root, out, since=None, budget=MAX_BYTES, verbose=False, refresh_exponential=False):
     safe_parent.cache_clear()
     paths = stores(root)
     if not paths:
@@ -1331,7 +1348,7 @@ def export(root, out, since=None, budget=MAX_BYTES, verbose=False):
                                   'submission dev_run model setting attempt test score weak strong'))
                 row.update(select(local.get(row.get('submission'), {}), 'dev_run test model setting protocol'))
                 archive.write(row)
-            jobs = job_items(store, local, shards[store.name], cutoff, archive.errors)
+            jobs = job_items(store, local, shards[store.name], cutoff, archive.errors, refresh_exponential)
             for row, errors in bounded_map(pool, job_record, jobs):
                 archive.errors.update(errors)
                 if row['task'].startswith('conic'):
@@ -1555,6 +1572,8 @@ def main():
     mode.add_argument('--verify', action='store_true', help='verify the base export and all deltas only')
     mode.add_argument('--checks-only', action='store_true', help='complete the second pass on an existing base export')
     parser.add_argument('--test-first', action='store_true', help='check local fixtures on this same lease')
+    parser.add_argument('--refresh-exponential', action='store_true',
+                        help='Also rebuild all exponential suite shards in a delta (corrected matrix labels)')
     args = parser.parse_args()
     if not os.environ.get('LEASE_CPUSET'):
         raise RuntimeError('dev lease required')
@@ -1578,7 +1597,8 @@ def main():
         since = dt.replace(tzinfo=dt.tzinfo or timezone.utc).astimezone(timezone.utc).isoformat()
         destination = OUT / datetime.now(timezone.utc).strftime('delta-%Y%m%dT%H%M%SZ')
     if not args.checks_only:
-        export(ROOT, destination, since=since, budget=MAX_BYTES - disk_used(OUT), verbose=True)
+        export(ROOT, destination, since=since, budget=MAX_BYTES - disk_used(OUT), verbose=True,
+               refresh_exponential=args.refresh_exponential)
     details = checks(ROOT, destination, MAX_BYTES - disk_used(OUT))
     manifest = json.loads((destination / 'manifest.json').read_bytes())
     progress('checks', volumes=len(details['volumes']), stats=details['stats'],
