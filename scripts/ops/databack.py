@@ -115,7 +115,8 @@ def sources(extra: tuple[str, ...] = (), paper_groups=PAPER_GROUPS) -> list[tupl
                         'ihvp-v4-r5/r5-*/**/*.json', 'ihvp-v4-r5/r5-*/**/solver.py',
                         'ihvp-v4-r5/r5-public-*/*/out/run/*__candidate__r0.npy',
                         'cubature-v6-r3/cache/*/*/*.npy', 'reference-checks/*/*.json',
-                        'experiment-recovery-*/interrupted.json'):
+                        'experiment-recovery-*/interrupted.json', 'exp-panel-r4/feedback/*.json',
+                        'exp-panel-r4/*.json', 'exp-panel-r4/superseded-r3/*.json'):
             pairs += [(p, 'raw/' + str(p.relative_to(RAW))) for p in RAW.glob(pattern)]
     if 'dual' in extra:
         for root in (ROOT / 'var/dual-ten').glob('*-v[0-9]*'):

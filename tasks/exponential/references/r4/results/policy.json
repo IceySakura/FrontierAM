@@ -1,0 +1,359 @@
+{
+ "protocol": "FAMEXP2 local pinned public dev, wait4 (not sealed grader)",
+ "cases": 9,
+ "repeats": 1,
+ "commands": [
+  "adaptive=fused-cheb --trace",
+  "tight=fused-cheb --trace --divisor 0 --safety 64 --power 8",
+  "serial=fused-cheb --trace --slice 0 --power 0 --serial-rows --divisor 64"
+ ],
+ "sha256": {
+  "adaptive": "70a23f55a06aa9166b6881c8a777f026f2f2c883fe79f671ef418dee35248560",
+  "tight": "70a23f55a06aa9166b6881c8a777f026f2f2c883fe79f671ef418dee35248560",
+  "serial": "70a23f55a06aa9166b6881c8a777f026f2f2c883fe79f671ef418dee35248560"
+ },
+ "rows": {
+  "syn_diffusion2d_p4_k16": {
+   "adaptive": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.11646507401019335,
+     "cpu": 0.10371599999999999,
+     "rss": 79380480,
+     "trace": "eta=78.037402 dia=9 compact=1 slice=0 endpoint=0\ndegree=33\ndegree=44\ndegree=44\ndegree=44\ndegree=44\ndegree=33\ndegree=39\ndegree=39\ndegree=39\ndegree=39\ndegree=0\ndegree=43\ndegree=43\ndegree=40\ndegree=40\ndegree=33",
+     "scaled_max": 0.0006854374922834244,
+     "worst_request": 12
+    }
+   ],
+   "tight": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.11813738523051143,
+     "cpu": 0.108682,
+     "rss": 80224256,
+     "trace": "eta=77.891768 dia=9 compact=1 slice=0 endpoint=0\ndegree=34\ndegree=45\ndegree=45\ndegree=45\ndegree=45\ndegree=33\ndegree=40\ndegree=40\ndegree=40\ndegree=40\ndegree=0\ndegree=44\ndegree=44\ndegree=41\ndegree=41\ndegree=34",
+     "scaled_max": 0.000685470373446824,
+     "worst_request": 12
+    }
+   ],
+   "serial": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.12844350887462497,
+     "cpu": 0.11849699999999999,
+     "rss": 80224256,
+     "trace": "eta=100 dia=9 compact=1 slice=0 endpoint=0\ndegree=38\ndegree=46\ndegree=46\ndegree=46\ndegree=46\ndegree=37\ndegree=40\ndegree=40\ndegree=40\ndegree=40\ndegree=0\ndegree=46\ndegree=46\ndegree=43\ndegree=42\ndegree=45\ndegree=38",
+     "scaled_max": 0.000795064678359489,
+     "worst_request": 14
+    }
+   ]
+  },
+  "syn_diffusion2d_p7_k16": {
+   "adaptive": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.12893094215542078,
+     "cpu": 0.11914699999999999,
+     "rss": 113545216,
+     "trace": "eta=78.037402 dia=9 compact=1 slice=0 endpoint=0\ndegree=41\ndegree=51\ndegree=51\ndegree=51\ndegree=51\ndegree=40\ndegree=46\ndegree=46\ndegree=46\ndegree=46\ndegree=0\ndegree=50\ndegree=50\ndegree=47\ndegree=47\ndegree=41",
+     "scaled_max": 0.0003988003452917906,
+     "worst_request": 14
+    }
+   ],
+   "tight": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.1335792848840356,
+     "cpu": 0.123477,
+     "rss": 113545216,
+     "trace": "eta=77.891768 dia=9 compact=1 slice=0 endpoint=0\ndegree=42\ndegree=51\ndegree=51\ndegree=51\ndegree=51\ndegree=41\ndegree=47\ndegree=47\ndegree=47\ndegree=47\ndegree=0\ndegree=51\ndegree=51\ndegree=48\ndegree=48\ndegree=42",
+     "scaled_max": 0.00039978467666502163,
+     "worst_request": 14
+    }
+   ],
+   "serial": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.15049857879057527,
+     "cpu": 0.139765,
+     "rss": 113545216,
+     "trace": "eta=100 dia=9 compact=1 slice=0 endpoint=0\ndegree=46\ndegree=54\ndegree=54\ndegree=54\ndegree=54\ndegree=45\ndegree=49\ndegree=49\ndegree=49\ndegree=49\ndegree=0\ndegree=53\ndegree=53\ndegree=51\ndegree=50\ndegree=53\ndegree=46",
+     "scaled_max": 0.0007844344680506309,
+     "worst_request": 14
+    }
+   ]
+  },
+  "syn_diffusion2d_p10_k1": {
+   "adaptive": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.027725304942578077,
+     "cpu": 0.027006,
+     "rss": 113545216,
+     "trace": "eta=100 dia=9 compact=1 slice=0 endpoint=0\ndegree=60",
+     "scaled_max": 0.0002067084562793262,
+     "worst_request": 1
+    }
+   ],
+   "tight": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.024797583930194378,
+     "cpu": 0.024248,
+     "rss": 113545216,
+     "trace": "eta=100 dia=9 compact=1 slice=0 endpoint=0\ndegree=61",
+     "scaled_max": 0.00020090203896810916,
+     "worst_request": 1
+    }
+   ],
+   "serial": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.02596187312155962,
+     "cpu": 0.024998,
+     "rss": 113545216,
+     "trace": "eta=100 dia=9 compact=1 slice=0 endpoint=0\ndegree=58",
+     "scaled_max": 0.0011523046846407996,
+     "worst_request": 1
+    }
+   ]
+  },
+  "syn_diffusion3d_p10_k1": {
+   "adaptive": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.07267614686861634,
+     "cpu": 0.071965,
+     "rss": 113545216,
+     "trace": "eta=8031.3628 dia=7 compact=1 slice=0 endpoint=0\ndegree=496",
+     "scaled_max": 0.0011510458843058142,
+     "worst_request": 1
+    }
+   ],
+   "tight": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.07873224513605237,
+     "cpu": 0.077845,
+     "rss": 113545216,
+     "trace": "eta=7885.3241 dia=7 compact=1 slice=0 endpoint=0\ndegree=531",
+     "scaled_max": 0.0011518751680841325,
+     "worst_request": 1
+    }
+   ],
+   "serial": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.07846079673618078,
+     "cpu": 0.07790899999999999,
+     "rss": 113545216,
+     "trace": "eta=10000 dia=7 compact=1 slice=0 endpoint=0\ndegree=554",
+     "scaled_max": 0.001204120046118186,
+     "worst_request": 1
+    }
+   ]
+  },
+  "syn_logspectrum_p10_k16": {
+   "adaptive": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.047469668090343475,
+     "cpu": 0.033693999999999995,
+     "rss": 113545216,
+     "trace": "eta=1 dia=3 compact=1 slice=0 endpoint=0\ndegree=10\ndegree=11\ndegree=11\ndegree=11\ndegree=11\ndegree=10\ndegree=10\ndegree=10\ndegree=10\ndegree=10\ndegree=2\ndegree=11\ndegree=11\ndegree=10\ndegree=10\ndegree=10",
+     "scaled_max": 0.00016610253188616643,
+     "worst_request": 15
+    }
+   ],
+   "tight": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.048083395697176456,
+     "cpu": 0.034817,
+     "rss": 113545216,
+     "trace": "eta=1 dia=3 compact=1 slice=0 endpoint=0\ndegree=12\ndegree=12\ndegree=12\ndegree=12\ndegree=12\ndegree=12\ndegree=12\ndegree=11\ndegree=11\ndegree=11\ndegree=2\ndegree=12\ndegree=12\ndegree=12\ndegree=12\ndegree=12",
+     "scaled_max": 9.541186980252975e-05,
+     "worst_request": 4
+    }
+   ],
+   "serial": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.04671658715233207,
+     "cpu": 0.034199999999999994,
+     "rss": 113545216,
+     "trace": "eta=1 dia=3 compact=1 slice=0 endpoint=0\ndegree=11\ndegree=11\ndegree=11\ndegree=11\ndegree=11\ndegree=11\ndegree=11\ndegree=10\ndegree=10\ndegree=10\ndegree=2\ndegree=11\ndegree=11\ndegree=11\ndegree=11\ndegree=11",
+     "scaled_max": 9.342412251497705e-05,
+     "worst_request": 4
+    }
+   ]
+  },
+  "syn_heavytail_p10_k16": {
+   "adaptive": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.12405323097482324,
+     "cpu": 0.11045799999999999,
+     "rss": 133611520,
+     "trace": "eta=0.01 dia=0 compact=0 slice=0 endpoint=0\ndegree=3\ndegree=4\ndegree=4\ndegree=4\ndegree=4\ndegree=3\ndegree=4\ndegree=4\ndegree=4\ndegree=4\ndegree=0\ndegree=4\ndegree=4\ndegree=4\ndegree=4\ndegree=3",
+     "scaled_max": 0.00013125461150609462,
+     "worst_request": 14
+    }
+   ],
+   "tight": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.13737977901473641,
+     "cpu": 0.125156,
+     "rss": 133611520,
+     "trace": "eta=0.01 dia=0 compact=0 slice=0 endpoint=0\ndegree=3\ndegree=5\ndegree=5\ndegree=5\ndegree=5\ndegree=3\ndegree=5\ndegree=5\ndegree=5\ndegree=5\ndegree=0\ndegree=5\ndegree=5\ndegree=5\ndegree=5\ndegree=3",
+     "scaled_max": 0.0001347829612777638,
+     "worst_request": 14
+    }
+   ],
+   "serial": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.13099195016548038,
+     "cpu": 0.118224,
+     "rss": 133611520,
+     "trace": "eta=0.01 dia=0 compact=0 slice=0 endpoint=0\ndegree=3\ndegree=5\ndegree=5\ndegree=5\ndegree=5\ndegree=3\ndegree=4\ndegree=4\ndegree=4\ndegree=4\ndegree=0\ndegree=5\ndegree=5\ndegree=4\ndegree=4\ndegree=3",
+     "scaled_max": 0.00013125461150609462,
+     "worst_request": 14
+    }
+   ]
+  },
+  "standard_HB_bcsstk17_p10_k16": {
+   "adaptive": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.15775188710540533,
+     "cpu": 0.155803,
+     "rss": 133611520,
+     "trace": "eta=6.8607384 dia=0 compact=0 slice=0 endpoint=0\ndegree=11\ndegree=19\ndegree=19\ndegree=19\ndegree=19\ndegree=10\ndegree=17\ndegree=17\ndegree=17\ndegree=17\ndegree=0\ndegree=19\ndegree=19\ndegree=18\ndegree=18\ndegree=11",
+     "scaled_max": 0.0020102747780498314,
+     "worst_request": 7
+    }
+   ],
+   "tight": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.16919532185420394,
+     "cpu": 0.167651,
+     "rss": 133611520,
+     "trace": "eta=6.776545 dia=0 compact=0 slice=0 endpoint=0\ndegree=11\ndegree=21\ndegree=21\ndegree=21\ndegree=21\ndegree=11\ndegree=19\ndegree=19\ndegree=19\ndegree=19\ndegree=0\ndegree=21\ndegree=21\ndegree=20\ndegree=20\ndegree=11",
+     "scaled_max": 0.0001901586553736127,
+     "worst_request": 12
+    }
+   ],
+   "serial": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.12731912406161427,
+     "cpu": 0.125796,
+     "rss": 133611520,
+     "trace": "eta=10 dia=0 compact=0 slice=0 endpoint=0\ndegree=13\ndegree=23\ndegree=23\ndegree=23\ndegree=23\ndegree=12\ndegree=21\ndegree=21\ndegree=21\ndegree=21\ndegree=0\ndegree=23\ndegree=23\ndegree=21\ndegree=21\ndegree=13",
+     "scaled_max": 0.0009186557489704085,
+     "worst_request": 14
+    }
+   ]
+  },
+  "syn_signed_p10_k16": {
+   "adaptive": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.30966923106461763,
+     "cpu": 0.300637,
+     "rss": 133611520,
+     "trace": "eta=5.968838 dia=0 compact=0 slice=8 endpoint=0\ndegree=17\ndegree=18\ndegree=18\ndegree=18\ndegree=18\ndegree=17\ndegree=17\ndegree=16\ndegree=16\ndegree=16\ndegree=1\ndegree=18\ndegree=18\ndegree=18\ndegree=18\ndegree=17",
+     "scaled_max": 0.0034297709528645086,
+     "worst_request": 10
+    }
+   ],
+   "tight": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.3269456550478935,
+     "cpu": 0.317849,
+     "rss": 133611520,
+     "trace": "eta=5.8073894 dia=0 compact=0 slice=8 endpoint=0\ndegree=18\ndegree=20\ndegree=20\ndegree=20\ndegree=20\ndegree=17\ndegree=19\ndegree=19\ndegree=19\ndegree=19\ndegree=2\ndegree=20\ndegree=20\ndegree=20\ndegree=20\ndegree=18",
+     "scaled_max": 0.0003244196941830107,
+     "worst_request": 2
+    }
+   ],
+   "serial": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.36778851691633463,
+     "cpu": 0.358831,
+     "rss": 133611520,
+     "trace": "eta=10 dia=0 compact=0 slice=0 endpoint=0\ndegree=21\ndegree=23\ndegree=23\ndegree=23\ndegree=23\ndegree=21\ndegree=21\ndegree=21\ndegree=21\ndegree=21\ndegree=2\ndegree=23\ndegree=23\ndegree=22\ndegree=22\ndegree=21",
+     "scaled_max": 0.0003244196941830107,
+     "worst_request": 2
+    }
+   ]
+  },
+  "syn_geometric_p10_k1": {
+   "adaptive": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.8366990257054567,
+     "cpu": 0.835821,
+     "rss": 133611520,
+     "trace": "eta=18630.651 dia=0 compact=0 slice=8 endpoint=0\ndegree=747",
+     "scaled_max": 0.0026563372738065585,
+     "worst_request": 1
+    }
+   ],
+   "tight": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 1.0622432972304523,
+     "cpu": 1.061352,
+     "rss": 133611520,
+     "trace": "eta=18314.385 dia=0 compact=0 slice=8 endpoint=0\ndegree=816",
+     "scaled_max": 0.0026553460661966452,
+     "worst_request": 1
+    }
+   ],
+   "serial": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 1.5281854588538408,
+     "cpu": 1.5270329999999999,
+     "rss": 133611520,
+     "trace": "eta=30000 dia=0 compact=0 slice=0 endpoint=0\ndegree=948",
+     "scaled_max": 0.002698959201032829,
+     "worst_request": 1
+    }
+   ]
+  }
+ }
+}

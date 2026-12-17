@@ -1,0 +1,245 @@
+{
+ "protocol": "FAMEXP2 local pinned public dev, wait4 (not sealed grader)",
+ "cases": 6,
+ "repeats": 1,
+ "commands": [
+  "abs=fused-cheb --trace --divisor 0",
+  "scaled=fused-cheb --trace --divisor 64 --power 4 --safety 64",
+  "ordinary=fused-cheb --trace --divisor 64 --power 4 --safety 64 --endpoint inf"
+ ],
+ "sha256": {
+  "abs": "f0c7456865be81ba2044c4a3a77122639d757d3fd08f9eb4d808e2c86a593e27",
+  "scaled": "f0c7456865be81ba2044c4a3a77122639d757d3fd08f9eb4d808e2c86a593e27",
+  "ordinary": "f0c7456865be81ba2044c4a3a77122639d757d3fd08f9eb4d808e2c86a593e27"
+ },
+ "rows": {
+  "syn_diffusion2d_p7_k16": {
+   "abs": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.2830670503899455,
+     "cpu": 0.264499,
+     "rss": 79491072,
+     "trace": "eta=100 dia=9 endpoint=0\ndegree=46\ndegree=57\ndegree=57\ndegree=57\ndegree=57\ndegree=45\ndegree=52\ndegree=52\ndegree=52\ndegree=52\ndegree=0\ndegree=56\ndegree=56\ndegree=53\ndegree=53\ndegree=46",
+     "scaled_max": 0.00039927881043466733,
+     "worst_request": 14
+    }
+   ],
+   "scaled": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.23420191137120128,
+     "cpu": 0.218462,
+     "rss": 80171008,
+     "trace": "eta=100 dia=9 endpoint=0\ndegree=47\ndegree=55\ndegree=55\ndegree=55\ndegree=55\ndegree=46\ndegree=50\ndegree=50\ndegree=50\ndegree=50\ndegree=0\ndegree=54\ndegree=54\ndegree=51\ndegree=54\ndegree=51\ndegree=54\ndegree=47",
+     "scaled_max": 0.0003998809317671863,
+     "worst_request": 14
+    }
+   ],
+   "ordinary": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.23240452399477363,
+     "cpu": 0.215626,
+     "rss": 80171008,
+     "trace": "eta=100 dia=9 endpoint=0\ndegree=47\ndegree=55\ndegree=55\ndegree=55\ndegree=55\ndegree=46\ndegree=50\ndegree=50\ndegree=50\ndegree=50\ndegree=0\ndegree=54\ndegree=54\ndegree=51\ndegree=54\ndegree=51\ndegree=54\ndegree=47",
+     "scaled_max": 0.0003998809317671863,
+     "worst_request": 14
+    }
+   ]
+  },
+  "syn_diffusion2d_p10_k1": {
+   "abs": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.04058003984391689,
+     "cpu": 0.039449,
+     "rss": 87248896,
+     "trace": "eta=100 dia=9 endpoint=0\ndegree=60",
+     "scaled_max": 0.0002067084562793262,
+     "worst_request": 1
+    }
+   ],
+   "scaled": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.04843180812895298,
+     "cpu": 0.047161999999999996,
+     "rss": 87248896,
+     "trace": "eta=100 dia=9 endpoint=0\ndegree=58\ndegree=61",
+     "scaled_max": 0.00020090203896810916,
+     "worst_request": 1
+    }
+   ],
+   "ordinary": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.042812209110707045,
+     "cpu": 0.042232,
+     "rss": 87248896,
+     "trace": "eta=100 dia=9 endpoint=0\ndegree=58\ndegree=61",
+     "scaled_max": 0.00020090203896810916,
+     "worst_request": 1
+    }
+   ]
+  },
+  "syn_diffusion2d_b_p7_k1": {
+   "abs": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.03112941700965166,
+     "cpu": 0.0312,
+     "rss": 87248896,
+     "trace": "eta=1000 dia=5 endpoint=0\ndegree=159",
+     "scaled_max": 0.00036067793808584837,
+     "worst_request": 1
+    }
+   ],
+   "scaled": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.02985174534842372,
+     "cpu": 0.029647999999999997,
+     "rss": 87248896,
+     "trace": "eta=752.03952 dia=5 endpoint=0\ndegree=132",
+     "scaled_max": 0.000268228298446962,
+     "worst_request": 1
+    }
+   ],
+   "ordinary": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.02943915408104658,
+     "cpu": 0.029190999999999998,
+     "rss": 87248896,
+     "trace": "eta=752.03952 dia=5 endpoint=0\ndegree=132",
+     "scaled_max": 0.000268228298446962,
+     "worst_request": 1
+    }
+   ]
+  },
+  "syn_diffusion3d_p10_k1": {
+   "abs": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.2252276297658682,
+     "cpu": 0.224817,
+     "rss": 87248896,
+     "trace": "eta=10000 dia=7 endpoint=1\ndegree=593",
+     "scaled_max": 0.0011672169179830212,
+     "worst_request": 1
+    }
+   ],
+   "scaled": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.19273630203679204,
+     "cpu": 0.192411,
+     "rss": 87248896,
+     "trace": "eta=8031.3628 dia=7 endpoint=1\ndegree=502",
+     "scaled_max": 0.0011618265734239521,
+     "worst_request": 1
+    }
+   ],
+   "ordinary": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.0722743640653789,
+     "cpu": 0.07181799999999999,
+     "rss": 87248896,
+     "trace": "eta=8031.3628 dia=7 endpoint=0\ndegree=502",
+     "scaled_max": 0.001136948060074403,
+     "worst_request": 1
+    }
+   ]
+  },
+  "syn_geometric_p10_k1": {
+   "abs": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 3.119232738856226,
+     "cpu": 3.1176269999999997,
+     "rss": 87248896,
+     "trace": "eta=30000 dia=0 endpoint=1\ndegree=1035",
+     "scaled_max": 0.0026491014582541916,
+     "worst_request": 1
+    }
+   ],
+   "scaled": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 1.8032459588721395,
+     "cpu": 1.8027650000000002,
+     "rss": 87248896,
+     "trace": "eta=18630.651 dia=0 endpoint=1\ndegree=755",
+     "scaled_max": 0.0026482093714052697,
+     "worst_request": 1
+    }
+   ],
+   "ordinary": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 1.522413152270019,
+     "cpu": 1.5212409999999998,
+     "rss": 87248896,
+     "trace": "eta=18630.651 dia=0 endpoint=0\ndegree=755",
+     "scaled_max": 0.0026626810025100036,
+     "worst_request": 1
+    }
+   ]
+  },
+  "syn_geometric_b_p10_k1": {
+   "abs": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 4.395042915828526,
+     "cpu": 4.393141,
+     "rss": 87248896,
+     "trace": "eta=100000 dia=0 endpoint=1\ndegree=1913",
+     "scaled_max": 0.002949179610867108,
+     "worst_request": 1
+    }
+   ],
+   "scaled": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 3.6161047043278813,
+     "cpu": 3.61469,
+     "rss": 87248896,
+     "trace": "eta=61467.23 dia=0 endpoint=1\ndegree=1368",
+     "scaled_max": 0.0029535971381253264,
+     "worst_request": 1
+    }
+   ],
+   "ordinary": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 2.506569694261998,
+     "cpu": 2.504913,
+     "rss": 87248896,
+     "trace": "eta=61467.23 dia=0 endpoint=0\ndegree=1368",
+     "scaled_max": 0.0033465649977042324,
+     "worst_request": 1
+    }
+   ]
+  }
+ }
+}

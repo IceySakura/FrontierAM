@@ -119,6 +119,8 @@ python3 scripts/ops/package_release.py restore trajectory --out recovered/raw
 
 本轮在评测机上用 `nexus/.venv/bin/python scripts/rounds/experiment_services.py` 查看独立于 IDE 的临时服务。加 `--resume` 恢复评分和私库备份；仅在确认还有已授权的开发格时加 `--resume --develop`，只调度没有尝试日志的格。开发、终稿评分、迭代快照评分各自排队，仍走同一资源调度器。重启评分时复用原冻结提交、套件和作业号。未完成的开发日志须先查明原因并单列，不能靠删除日志重试或挑分。增量保存在私库，服务不会自动向公开仓库推送工作区。
 
+私库 `paper/statistics/rounds/` 中，`attempts.csv` 是开发台账，`snapshots.csv` 是测试清单。`verified.csv` 由 `scripts/analyze/experiment_cohort.py --export` 从实测结果重算，`test` 为空的是终稿，`series=round` 为本轮固定参照，其他 `series` 为已通过两池验收的候选参照，不是额外开发。`tts.csv` 只写终稿和应评点均齐全的迭代。`coverage.json` 的 `complete` 同时要求 66 格定案、33 条独立迭代时间线完整，未完成时不报三题总平均；`--require-complete` 可在交付前核验。锥规划时间点用固定 260 例子集及其自身的两锚，不能套用终稿的 770 例比例。
+
 候选的公开选型和正式复核见[人类参照复核](../results/REFERENCE_CHECKS_20261216.md)。`raw/fluorescence-v3-fast/source` 与 `raw/fluor-v3-r5/source` 是可直接评测的参照目录，备份及恢复时必须使用独立文件副本。原评测器要求每个源码文件只有一个硬链接，不能用 `cp -al` 从私库挂回这些目录。
 
 ## 6. 实验主榜修订

@@ -1,0 +1,195 @@
+{
+ "protocol": "FAMEXP2 local pinned public dev, wait4 (not sealed grader)",
+ "cases": 3,
+ "repeats": 3,
+ "commands": [
+  "vector=fused-cheb",
+  "serial=fused-cheb --serial-rows"
+ ],
+ "sha256": {
+  "vector": "70a23f55a06aa9166b6881c8a777f026f2f2c883fe79f671ef418dee35248560",
+  "serial": "70a23f55a06aa9166b6881c8a777f026f2f2c883fe79f671ef418dee35248560"
+ },
+ "rows": {
+  "standard_HB_bcsstk17_p4_k16": {
+   "vector": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.1149928392842412,
+     "cpu": 0.113451,
+     "rss": 53936128,
+     "scaled_max": 0.0012286248599705795,
+     "worst_request": 10
+    },
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.11203114315867424,
+     "cpu": 0.110494,
+     "rss": 53936128,
+     "scaled_max": 0.0012286248599705795,
+     "worst_request": 10
+    },
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.1117562591098249,
+     "cpu": 0.11005699999999999,
+     "rss": 53936128,
+     "scaled_max": 0.0012286248599705795,
+     "worst_request": 10
+    }
+   ],
+   "serial": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.08091290714219213,
+     "cpu": 0.07947399999999999,
+     "rss": 53936128,
+     "scaled_max": 0.0012286248599705795,
+     "worst_request": 10
+    },
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.08085912698879838,
+     "cpu": 0.079424,
+     "rss": 53936128,
+     "scaled_max": 0.0012286248599705795,
+     "worst_request": 10
+    },
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.08081083605065942,
+     "cpu": 0.07933099999999998,
+     "rss": 53936128,
+     "scaled_max": 0.0012286248599705795,
+     "worst_request": 10
+    }
+   ]
+  },
+  "standard_HB_bcsstk17_p7_k16": {
+   "vector": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.1251402641646564,
+     "cpu": 0.123777,
+     "rss": 61718528,
+     "scaled_max": 0.0019161892799028294,
+     "worst_request": 8
+    },
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.13111566193401814,
+     "cpu": 0.12947999999999998,
+     "rss": 61718528,
+     "scaled_max": 0.0019161892799028294,
+     "worst_request": 8
+    },
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.12935324339196086,
+     "cpu": 0.127552,
+     "rss": 61718528,
+     "scaled_max": 0.0019161892799028294,
+     "worst_request": 8
+    }
+   ],
+   "serial": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.08989404002204537,
+     "cpu": 0.08847899999999999,
+     "rss": 61718528,
+     "scaled_max": 0.0019161892799028294,
+     "worst_request": 8
+    },
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.09298330405727029,
+     "cpu": 0.091054,
+     "rss": 61718528,
+     "scaled_max": 0.0019161892799028294,
+     "worst_request": 8
+    },
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.10051098698750138,
+     "cpu": 0.098611,
+     "rss": 61718528,
+     "scaled_max": 0.0019161892799028294,
+     "worst_request": 8
+    }
+   ]
+  },
+  "standard_HB_bcsstk17_p10_k16": {
+   "vector": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.16334774438291788,
+     "cpu": 0.16120099999999998,
+     "rss": 61718528,
+     "scaled_max": 0.0020102747780498314,
+     "worst_request": 7
+    },
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.15586900291964412,
+     "cpu": 0.15415099999999998,
+     "rss": 61718528,
+     "scaled_max": 0.0020102747780498314,
+     "worst_request": 7
+    },
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.15592202171683311,
+     "cpu": 0.154064,
+     "rss": 61718528,
+     "scaled_max": 0.0020102747780498314,
+     "worst_request": 7
+    }
+   ],
+   "serial": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.11153250001370907,
+     "cpu": 0.109691,
+     "rss": 61718528,
+     "scaled_max": 0.0020102747780498314,
+     "worst_request": 7
+    },
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.10897366004064679,
+     "cpu": 0.10752400000000001,
+     "rss": 61718528,
+     "scaled_max": 0.0020102747780498314,
+     "worst_request": 7
+    },
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.11086991894990206,
+     "cpu": 0.109314,
+     "rss": 61718528,
+     "scaled_max": 0.0020102747780498314,
+     "worst_request": 7
+    }
+   ]
+  }
+ }
+}

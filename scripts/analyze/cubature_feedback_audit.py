@@ -59,7 +59,7 @@ def check(part, anchors, score):
     return 'matched'
 
 
-def feedback(test, run, end, baseline):
+def feedback(test, run, end, baseline, task=TASK):
     shown = test.get('score')
     if shown is None:
         return {'status': 'unmeasured'}
@@ -75,7 +75,7 @@ def feedback(test, run, end, baseline):
     part = read(grade / 'metrics.json')['parts']['candidate']
     if part['data'] != 'public' or part['status'] not in ('ok', 'submission_failure'):
         raise ValueError(f'{run}: wrong split or missing measurements')
-    actual = cubature_score(TASK, _cubature(grade / 'candidate'), baseline['weak'], baseline['strong'])
+    actual = cubature_score(task, _cubature(grade / 'candidate'), baseline['weak'], baseline['strong'])
     if part['status'] == 'submission_failure':
         if actual != 0. or shown != 0.:
             raise ValueError(f'{run}: inconsistent failure verdict')

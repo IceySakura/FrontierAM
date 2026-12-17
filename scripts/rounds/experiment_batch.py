@@ -137,6 +137,10 @@ def finish(task, model, mode, path, event, *, workers=2, snapshots=True):
         value = measured['score']
         if measured.get('invalid'):
             raw, mapping = measured['invalid'], '无效提交记 0'
+        elif (measured.get('candidate') or {}).get('status') == 'submission_failure':
+            if value != 0:
+                raise ValueError('a failed submission must have a zero verdict')
+            raw, mapping = '提交未通过评测', '无效提交记 0'
         else:
             raw, mapping = PUBLISH['cell'](task, measured)
     log('measured', task=task, model=model, setting=mode, submission=event['submission'],

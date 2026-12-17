@@ -47,6 +47,13 @@ def stage():
         run(ROOT / 'nexus/.venv/bin/python', '-c',
             'import runpy; runpy.run_path("scripts/analyze/scale-curves.py")["collect"]()')
         run(PY, 'scripts/paper/round_status.py')
+        # Preserve the raw evidence even if a score or a feedback receipt fails reconciliation.
+        try:
+            run(PY, 'scripts/analyze/experiment_cohort.py', '--export')
+        except subprocess.CalledProcessError:
+            path = ROOT / 'var/paper/statistics/rounds/coverage.json'
+            path.write_text(json.dumps(dict(complete=False, verification='failed')) + '\n')
+            print('Cohort check failed: retaining original jobs and traces; no final panel.', flush=True)
     run(PY, 'scripts/paper/traces.py')
     run(PY, 'scripts/paper/traces.py', '--verify', '--clear-numeric')
     run(PY, 'scripts/paper/submissions.py', 'export')

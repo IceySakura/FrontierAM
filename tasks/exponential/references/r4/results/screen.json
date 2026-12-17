@@ -1,0 +1,609 @@
+{
+ "protocol": "FAMEXP2 local pinned public dev, wait4 (not sealed grader)",
+ "cases": 16,
+ "repeats": 1,
+ "commands": [
+  "auto=fused-cheb --trace",
+  "csr=fused-cheb --trace --dia 0",
+  "r2=chebyshev-r2"
+ ],
+ "sha256": {
+  "auto": "f0c7456865be81ba2044c4a3a77122639d757d3fd08f9eb4d808e2c86a593e27",
+  "csr": "f0c7456865be81ba2044c4a3a77122639d757d3fd08f9eb4d808e2c86a593e27",
+  "r2": "08c8cd7a9e41cf8fb6b9a465300af8b630f5f050b05170d71816862bd3db7e97"
+ },
+ "rows": {
+  "control_b0_zero": {
+   "auto": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.00044786790385842323,
+     "cpu": 0.0025139999999999997,
+     "rss": 36061184,
+     "trace": "eta=30 dia=0 endpoint=0",
+     "scaled_max": 0.0,
+     "worst_request": 1
+    }
+   ],
+   "csr": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.0003572092391550541,
+     "cpu": 0.002088,
+     "rss": 36380672,
+     "trace": "eta=30 dia=0 endpoint=0",
+     "scaled_max": 0.0,
+     "worst_request": 1
+    }
+   ],
+   "r2": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.0002614688128232956,
+     "cpu": 0.001044,
+     "rss": 36380672,
+     "scaled_max": 0.03705868624797171,
+     "worst_request": 1
+    }
+   ]
+  },
+  "control_b1_zero": {
+   "auto": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.0004167710430920124,
+     "cpu": 0.00231,
+     "rss": 36380672,
+     "trace": "eta=30 dia=0 endpoint=0",
+     "scaled_max": 0.0,
+     "worst_request": 1
+    }
+   ],
+   "csr": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.00042318226769566536,
+     "cpu": 0.002247,
+     "rss": 36380672,
+     "trace": "eta=30 dia=0 endpoint=0",
+     "scaled_max": 0.0,
+     "worst_request": 1
+    }
+   ],
+   "r2": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.00027463398873806,
+     "cpu": 0.001179,
+     "rss": 36380672,
+     "scaled_max": 0.031145754647140977,
+     "worst_request": 1
+    }
+   ]
+  },
+  "control_diagonal": {
+   "auto": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.0003954297862946987,
+     "cpu": 0.002361,
+     "rss": 36380672,
+     "trace": "eta=2 dia=0 endpoint=0",
+     "scaled_max": 0.0,
+     "worst_request": 1
+    }
+   ],
+   "csr": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.00041405484080314636,
+     "cpu": 0.002277,
+     "rss": 36380672,
+     "trace": "eta=2 dia=0 endpoint=0",
+     "scaled_max": 0.0,
+     "worst_request": 1
+    }
+   ],
+   "r2": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.0002901027910411358,
+     "cpu": 0.001148,
+     "rss": 36380672,
+     "scaled_max": 0.0038066243459115513,
+     "worst_request": 1
+    }
+   ]
+  },
+  "control_positive_offdiag": {
+   "auto": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.00043806107714772224,
+     "cpu": 0.002562,
+     "rss": 36380672,
+     "trace": "eta=1.5 dia=0 endpoint=0\ndegree=11",
+     "scaled_max": 0.00010892307215214963,
+     "worst_request": 1
+    }
+   ],
+   "csr": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.0005304929800331593,
+     "cpu": 0.00217,
+     "rss": 36380672,
+     "trace": "eta=1.5 dia=0 endpoint=0\ndegree=11",
+     "scaled_max": 0.00010892307215214963,
+     "worst_request": 1
+    }
+   ],
+   "r2": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.0002496270462870598,
+     "cpu": 0.001018,
+     "rss": 36380672,
+     "scaled_max": 0.01138162317011385,
+     "worst_request": 1
+    }
+   ]
+  },
+  "control_reuse": {
+   "auto": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.0006613880395889282,
+     "cpu": 0.002614,
+     "rss": 36380672,
+     "trace": "eta=1 dia=0 endpoint=0\ndegree=10\ndegree=10\ndegree=10\ndegree=10\ndegree=10\ndegree=10\ndegree=10\ndegree=10\ndegree=9\ndegree=9\ndegree=10\ndegree=10\ndegree=10\ndegree=10\ndegree=10\ndegree=10",
+     "scaled_max": 0.0010555513124489097,
+     "worst_request": 10
+    }
+   ],
+   "csr": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.0006212531588971615,
+     "cpu": 0.002137,
+     "rss": 36380672,
+     "trace": "eta=1 dia=0 endpoint=0\ndegree=10\ndegree=10\ndegree=10\ndegree=10\ndegree=10\ndegree=10\ndegree=10\ndegree=10\ndegree=9\ndegree=9\ndegree=10\ndegree=10\ndegree=10\ndegree=10\ndegree=10\ndegree=10",
+     "scaled_max": 0.0010555513124489097,
+     "worst_request": 10
+    }
+   ],
+   "r2": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.0005055270157754421,
+     "cpu": 0.0012029999999999999,
+     "rss": 36380672,
+     "scaled_max": 0.04379244721545074,
+     "worst_request": 10
+    }
+   ]
+  },
+  "control_scalar_stiff": {
+   "auto": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.0003612660802900791,
+     "cpu": 0.0022459999999999997,
+     "rss": 36380672,
+     "trace": "eta=100000 dia=0 endpoint=0",
+     "scaled_max": 0.0,
+     "worst_request": 1
+    }
+   ],
+   "csr": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.0003444547764956951,
+     "cpu": 0.0019399999999999999,
+     "rss": 36380672,
+     "trace": "eta=100000 dia=0 endpoint=0",
+     "scaled_max": 0.0,
+     "worst_request": 1
+    }
+   ],
+   "r2": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.000570779200643301,
+     "cpu": 0.001353,
+     "rss": 36380672,
+     "scaled_max": 9.08038382129131e-05,
+     "worst_request": 1
+    }
+   ]
+  },
+  "control_time_zero": {
+   "auto": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.000355325173586607,
+     "cpu": 0.0021809999999999998,
+     "rss": 36380672,
+     "trace": "eta=0 dia=0 endpoint=0",
+     "scaled_max": 1.7487667795918973e-06,
+     "worst_request": 1
+    }
+   ],
+   "csr": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.0003119939938187599,
+     "cpu": 0.001972,
+     "rss": 36380672,
+     "trace": "eta=0 dia=0 endpoint=0",
+     "scaled_max": 1.7487667795918973e-06,
+     "worst_request": 1
+    }
+   ],
+   "r2": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.00024119112640619278,
+     "cpu": 0.001042,
+     "rss": 36380672,
+     "scaled_max": 1.7487667795918973e-06,
+     "worst_request": 1
+    }
+   ]
+  },
+  "control_zero": {
+   "auto": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.0004116208292543888,
+     "cpu": 0.0024019999999999996,
+     "rss": 36380672,
+     "trace": "eta=0 dia=0 endpoint=0",
+     "scaled_max": 0.0,
+     "worst_request": 1
+    }
+   ],
+   "csr": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.00035727908834815025,
+     "cpu": 0.002235,
+     "rss": 36380672,
+     "trace": "eta=0 dia=0 endpoint=0",
+     "scaled_max": 0.0,
+     "worst_request": 1
+    }
+   ],
+   "r2": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.00024158228188753128,
+     "cpu": 0.001094,
+     "rss": 36380672,
+     "scaled_max": 0.0,
+     "worst_request": 1
+    }
+   ]
+  },
+  "syn_diffusion2d_p4_k1": {
+   "auto": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.02580302581191063,
+     "cpu": 0.024654,
+     "rss": 53501952,
+     "trace": "eta=100 dia=9 endpoint=0\ndegree=37",
+     "scaled_max": 0.00012595563850977337,
+     "worst_request": 1
+    }
+   ],
+   "csr": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.03268935810774565,
+     "cpu": 0.032232,
+     "rss": 53501952,
+     "trace": "eta=100 dia=0 endpoint=0\ndegree=37",
+     "scaled_max": 0.00012595563850977337,
+     "worst_request": 1
+    }
+   ],
+   "r2": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.03102445136755705,
+     "cpu": 0.029429,
+     "rss": 53501952,
+     "scaled_max": 0.0002699589260611978,
+     "worst_request": 1
+    }
+   ]
+  },
+  "syn_diffusion2d_p7_k16": {
+   "auto": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.22072931798174977,
+     "cpu": 0.21001899999999998,
+     "rss": 90411008,
+     "trace": "eta=100 dia=9 endpoint=0\ndegree=46\ndegree=52\ndegree=52\ndegree=52\ndegree=52\ndegree=45\ndegree=47\ndegree=47\ndegree=47\ndegree=47\ndegree=0\ndegree=52\ndegree=52\ndegree=49\ndegree=53\ndegree=49\ndegree=53\ndegree=46",
+     "scaled_max": 0.00039927881043466733,
+     "worst_request": 14
+    }
+   ],
+   "csr": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.5455205487087369,
+     "cpu": 0.533902,
+     "rss": 90411008,
+     "trace": "eta=100 dia=0 endpoint=0\ndegree=46\ndegree=52\ndegree=52\ndegree=52\ndegree=52\ndegree=45\ndegree=47\ndegree=47\ndegree=47\ndegree=47\ndegree=0\ndegree=52\ndegree=52\ndegree=49\ndegree=53\ndegree=49\ndegree=53\ndegree=46",
+     "scaled_max": 0.00039927810784268073,
+     "worst_request": 14
+    }
+   ],
+   "r2": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 1.2524240440689027,
+     "cpu": 1.23455,
+     "rss": 90411008,
+     "scaled_max": 0.014114356802238265,
+     "worst_request": 8
+    }
+   ]
+  },
+  "syn_diffusion2d_p10_k1": {
+   "auto": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.06334373587742448,
+     "cpu": 0.062536,
+     "rss": 90411008,
+     "trace": "eta=100 dia=9 endpoint=0\ndegree=56\ndegree=60",
+     "scaled_max": 0.0002067084562793262,
+     "worst_request": 1
+    }
+   ],
+   "csr": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.13822412863373756,
+     "cpu": 0.13799099999999997,
+     "rss": 90411008,
+     "trace": "eta=100 dia=0 endpoint=0\ndegree=56\ndegree=60",
+     "scaled_max": 0.00020593426730449726,
+     "worst_request": 1
+    }
+   ],
+   "r2": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.2265934869647026,
+     "cpu": 0.22460699999999997,
+     "rss": 90411008,
+     "scaled_max": 0.0011551171680259204,
+     "worst_request": 1
+    }
+   ]
+  },
+  "syn_diffusion2d_b_p7_k1": {
+   "auto": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.02668685093522072,
+     "cpu": 0.026971000000000002,
+     "rss": 90411008,
+     "trace": "eta=1000 dia=5 endpoint=0\ndegree=146",
+     "scaled_max": 0.00030931702717535597,
+     "worst_request": 1
+    }
+   ],
+   "csr": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.07597313914448023,
+     "cpu": 0.076001,
+     "rss": 90411008,
+     "trace": "eta=1000 dia=0 endpoint=0\ndegree=146",
+     "scaled_max": 0.00030931702717535597,
+     "worst_request": 1
+    }
+   ],
+   "r2": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.0871443822979927,
+     "cpu": 0.08520099999999999,
+     "rss": 90411008,
+     "scaled_max": 0.02727819636043882,
+     "worst_request": 1
+    }
+   ]
+  },
+  "syn_diffusion3d_p10_k1": {
+   "auto": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.5569104333408177,
+     "cpu": 0.5560809999999999,
+     "rss": 90411008,
+     "trace": "eta=10000 dia=7 endpoint=1\ndegree=542\ndegree=593",
+     "scaled_max": 0.0011672169179830212,
+     "worst_request": 1
+    }
+   ],
+   "csr": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.7570821130648255,
+     "cpu": 0.756292,
+     "rss": 90411008,
+     "trace": "eta=10000 dia=0 endpoint=1\ndegree=542\ndegree=593",
+     "scaled_max": 0.0011676315598721802,
+     "worst_request": 1
+    }
+   ],
+   "r2": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.9592113709077239,
+     "cpu": 0.957394,
+     "rss": 90411008,
+     "scaled_max": 0.00118255866788191,
+     "worst_request": 1
+    }
+   ]
+  },
+  "standard_DIMACS10_fe_4elt2_p7_k16": {
+   "auto": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.011366828810423613,
+     "cpu": 0.011466,
+     "rss": 90411008,
+     "trace": "eta=0.01 dia=0 endpoint=0\ndegree=3\ndegree=4\ndegree=4\ndegree=4\ndegree=4\ndegree=3\ndegree=3\ndegree=3\ndegree=3\ndegree=3\ndegree=0\ndegree=3\ndegree=3\ndegree=3\ndegree=3\ndegree=3",
+     "scaled_max": 7.005828929952796e-05,
+     "worst_request": 3
+    }
+   ],
+   "csr": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.010459501296281815,
+     "cpu": 0.010433999999999999,
+     "rss": 90411008,
+     "trace": "eta=0.01 dia=0 endpoint=0\ndegree=3\ndegree=4\ndegree=4\ndegree=4\ndegree=4\ndegree=3\ndegree=3\ndegree=3\ndegree=3\ndegree=3\ndegree=0\ndegree=3\ndegree=3\ndegree=3\ndegree=3\ndegree=3",
+     "scaled_max": 7.005828929952796e-05,
+     "worst_request": 3
+    }
+   ],
+   "r2": [
+    {
+     "status": "ok",
+     "requests": 16,
+     "seconds": 0.013124309945851564,
+     "cpu": 0.011446999999999999,
+     "rss": 90411008,
+     "scaled_max": 0.028978313320829504,
+     "worst_request": 8
+    }
+   ]
+  },
+  "syn_heavytail_p4_k1": {
+   "auto": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.021248288918286562,
+     "cpu": 0.019930999999999997,
+     "rss": 90411008,
+     "trace": "eta=0.01 dia=0 endpoint=0\ndegree=1",
+     "scaled_max": 4.222566554106824e-15,
+     "worst_request": 1
+    }
+   ],
+   "csr": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.019134672358632088,
+     "cpu": 0.017854,
+     "rss": 90411008,
+     "trace": "eta=0.01 dia=0 endpoint=0\ndegree=1",
+     "scaled_max": 4.222566554106824e-15,
+     "worst_request": 1
+    }
+   ],
+   "r2": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 0.022120190784335136,
+     "cpu": 0.019225,
+     "rss": 90411008,
+     "scaled_max": 4.222566554106824e-15,
+     "worst_request": 1
+    }
+   ]
+  },
+  "syn_geometric_p10_k1": {
+   "auto": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 2.385004319716245,
+     "cpu": 2.383524,
+     "rss": 90411008,
+     "trace": "eta=30000 dia=0 endpoint=1\ndegree=927",
+     "scaled_max": 0.002662581881749012,
+     "worst_request": 1
+    }
+   ],
+   "csr": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 2.099943608045578,
+     "cpu": 2.098643,
+     "rss": 90411008,
+     "trace": "eta=30000 dia=0 endpoint=1\ndegree=927",
+     "scaled_max": 0.002662581881749012,
+     "worst_request": 1
+    }
+   ],
+   "r2": [
+    {
+     "status": "ok",
+     "requests": 1,
+     "seconds": 6.946996972896159,
+     "cpu": 6.9438130000000005,
+     "rss": 90411008,
+     "scaled_max": 0.002636116638564328,
+     "worst_request": 1
+    }
+   ]
+  }
+ }
+}
