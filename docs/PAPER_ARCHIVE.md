@@ -119,6 +119,8 @@ python3 scripts/ops/package_release.py restore trajectory --out recovered/raw
 
 本轮在评测机上用 `nexus/.venv/bin/python scripts/rounds/experiment_services.py` 查看独立于 IDE 的临时服务。加 `--resume` 恢复评分和私库备份；仅在确认还有已授权的开发格时加 `--resume --develop`，只调度没有尝试日志的格。开发、终稿评分、迭代快照评分各自排队，仍走同一资源调度器。重启评分时复用原冻结提交、套件和作业号。未完成的开发日志须先查明原因并单列，不能靠删除日志重试或挑分。增量保存在私库，服务不会自动向公开仓库推送工作区。
 
+开发并发起始为积分两路、去卷积和锥规划各一路。积分的全部开发结束后，`experiment_tail.py` 把这两个位置分别给另两题，只在该题单轮均已结束时从队尾领取尚无日志的迭代格，队首两格留给原队列。有未测开发的队列不做分流。开发总上限仍为四路，等待阶段不持有评测槽。
+
 私库 `paper/statistics/rounds/` 中，`attempts.csv` 是开发台账，`snapshots.csv` 是测试清单。`verified.csv` 由 `scripts/analyze/experiment_cohort.py --export` 从实测结果重算，`test` 为空的是终稿，`series=round` 为本轮固定参照，其他 `series` 为已通过两池验收的候选参照，不是额外开发。`tts.csv` 只写终稿和应评点均齐全的迭代。`coverage.json` 的 `complete` 同时要求 66 格定案、33 条独立迭代时间线完整，未完成时不报三题总平均；`--require-complete` 可在交付前核验。锥规划时间点用固定 260 例子集及其自身的两锚，不能套用终稿的 770 例比例。
 
 当 `complete` 为真时，`comparison.json` 给出两个版本各自独立开发的对照，和 `raw/experiment-variants/*/comparison*.json` 的同程序回放分开。无效提交与有效零分分别计数，分差只比较两次都有效的模型。积分和去卷积分层同例重抽 4,096 次，既报原样本量，也报两边等样本量；区间不包含重新开发的随机性，不作因果解释。

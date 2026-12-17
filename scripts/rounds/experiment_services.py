@@ -46,6 +46,16 @@ def start(unit, log, *args, backup=False):
     return pid(unit)
 
 
+def lend_idle_lanes():
+    """Only the two lanes of the completed cubature queue can be reassigned."""
+    source = pid('dev-' + TASKS[0])
+    if not source:
+        return {}
+    return {'tail-' + task: start('tail-' + task, f'experiment-{task}.jsonl',
+                                  'scripts/rounds/experiment_tail.py', task, '--after', source, '--develop')
+            for task in TASKS[1:] if pid('dev-' + task)}
+
+
 def resume(develop):
     active = {}
     for task in TASKS:
@@ -64,6 +74,8 @@ def resume(develop):
             active[unit] = start(unit, log, 'scripts/rounds/experiment_grading.py', task, phase,
                                  *(['--developer', developer] if developer else []),
                                  *(['--after', prior] if prior else []))
+    if develop:
+        active.update(lend_idle_lanes())
     processes = sorted({n for n in active.values() if n})
     if processes:
         for name, options in (('milestones', ['--milestones', '11']), ('cuts', [])):

@@ -174,6 +174,9 @@ def run(args):
         def one(model, mode):
             if model in blocked:
                 raise RuntimeError(f'{model}: waiting for resolution of earlier unmeasured attempt')
+            if args.develop_only and (RERUNS / f'v63-{TAGS[model]}-{mode}-{task}-1.log').exists():
+                # The released cubature lane may already own this assignment.
+                return None
             try:
                 return develop(task, model, mode, args.key_file)
             except Exception:
@@ -189,7 +192,8 @@ def run(args):
                     failed.append((model, mode))
                     log('unmeasured', task=task, model=model, setting=mode, error=str(exc))
                 else:
-                    yield model, mode, value
+                    if value is not None:
+                        yield model, mode, value
 
         batch = panel(task)
         if args.start_singles:

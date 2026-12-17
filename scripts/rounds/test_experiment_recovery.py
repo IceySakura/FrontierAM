@@ -11,7 +11,7 @@ from scripts.analyze import experiment_cohort as cohort
 from scripts.analyze import experiment_comparison as comparison
 from scripts.grade.experiment_panel import existing_suite
 from scripts.grade.reference_check import check_trajectory_losses
-from scripts.rounds import exp_panel_r4, polar_r4
+from scripts.rounds import exp_panel_r4, experiment_tail, polar_r4
 from scripts.rounds import experiment_grading as grading
 
 
@@ -41,6 +41,21 @@ class RecoveryTests(unittest.TestCase):
                 actual = grading.process(cohort.CUBE, 'hy4', 'single', 'final', None, 1)
                 self.assertEqual(actual, state == 'graded')
             finish.assert_not_called()
+
+    def test_released_lanes_use_only_new_tail_assignments(self):
+        source = {('x', 'iterative'): 'frozen'}
+        target = {(m, 'iterative'): 'planned' for m in 'abcde'}
+        target['a', 'single'] = 'started'
+        self.assertIsNone(experiment_tail.next_cell(source, target))
+        target['a', 'single'] = 'graded'
+        target['e', 'iterative'] = 'requested'
+        self.assertIsNone(experiment_tail.next_cell({('x', 'iterative'): 'started'}, target))
+        self.assertEqual(experiment_tail.next_cell(source, target), ('d', 'iterative'))
+        target['d', 'iterative'] = 'unmeasured'
+        self.assertIsNone(experiment_tail.next_cell(source, target))
+        target['d', 'iterative'] = 'graded'
+        target['a', 'iterative'] = 'started'
+        self.assertIsNone(experiment_tail.next_cell(source, target))
 
     def test_comparison_keeps_valid_zero_distinct_from_invalid(self):
         with self.assertRaises(ValueError):
