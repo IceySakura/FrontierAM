@@ -38,10 +38,10 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 | [trajectory-covariance](tasks/trajectory-covariance/README.md) | 63.1 | 63.3 | 0.0 | 61.5 | 54.3 | 63.0 | 51.6 | 61.8 | 46.0 | 58.5 | 42.1 | 47.6 | 49.5 | 47.9 | 50.4 | 49.9 | 0.0 | 50.1 | 10.3 | 38.2 | 0.0 | 49.9 |
 | [species-tree](tasks/species-tree/README.md) | 52.3 | 54.2 | 49.3 | 48.6 | 54.7 | 50.8 | 28.1 | 51.0 | 0.0 | 36.1 | 0.0 | 51.5 | 0.0 | 0.0 | 0.0 | 7.2 | 0.0 | 0.0 | 0.0 | 1.8 | 0.0 | 0.0 |
 | [ihvp-sequence](tasks/ihvp-sequence/README.md) | 58.4 | 61.3 | 62.6 | 63.0 | 60.2 | 63.2 | 58.5 | 60.2 | 52.6 | 56.1 | 33.5 | 54.9 | 40.2 | 53.5 | 56.1 | 60.2 | 52.2 | 51.8 | 48.2 | 51.3 | 48.6 | 51.6 |
-| [blackbox-cubature](tasks/blackbox-cubature/README.md) | 59.2 | 56.2 | 52.8 | 55.8 | 54.4 | 50.9 | 43.4 | 57.0 | 44.9 | 43.2 | 43.4 | 47.2 | 42.0 | 42.9 | 41.2 | 44.8 | 42.4 | 42.6 | 29.4 | 41.0 | 44.2 | 43.2 |
+| [blackbox-cubature](tasks/blackbox-cubature/README.md) | 59.2 | 56.2 | 52.8 | 55.8 | 54.4 | 50.9 | 43.4 | 57.0 | 44.9 | 43.2 | 43.4 | 42.3 | 42.0 | 42.9 | 41.2 | 44.8 | 42.4 | 42.6 | 29.4 | 41.0 | 44.2 | 40.1 |
 | [continuum-estimation](tasks/continuum-estimation/README.md) | 50.2 | 50.9 | 50.2 | 50.4 | 49.7 | 51.1 | 46.9 | 49.8 | 30.0 | 44.1 | 33.7 | 39.4 | 30.2 | 27.7 | 29.6 | 43.1 | 31.2 | 0.0 | 30.1 | 34.5 | 0.0 | 31.1 |
 | [fluorescence-deconvolution](tasks/fluorescence-deconvolution/README.md) | 49.4 | 49.7 | 47.6 | 47.0 | 48.2 | 48.3 | 43.6 | 46.2 | 43.7 | 46.8 | 33.3 | 46.2 | 29.5 | 42.2 | 41.5 | 46.5 | 39.7 | 38.6 | 35.9 | 46.9 | 39.6 | 46.0 |
-| **平均** | **54.7** | **56.4** | **38.5** | **51.9** | **48.2** | **53.7** | **44.6** | **53.2** | **30.0** | **38.3** | **26.2** | **37.8** | **23.6** | **28.0** | **29.1** | **37.3** | **23.2** | **27.6** | **19.0** | **30.0** | **13.2** | **27.0** |
+| **平均** | **54.7** | **56.4** | **38.5** | **51.9** | **48.2** | **53.7** | **44.6** | **53.2** | **30.0** | **38.3** | **26.2** | **37.3** | **23.6** | **28.0** | **29.1** | **37.3** | **23.2** | **27.6** | **19.0** | **30.0** | **13.2** | **26.7** |
 
 满分 100，参照为 50 分。同家族的模型相邻。各家族按成员的平均迭代得分从高到低排列，家族内按迭代均分降序。缺项只在排序时计 0 分，表中均分只计已出分的题目。
 
@@ -56,7 +56,7 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 | [trajectory-covariance](tasks/trajectory-covariance/README.md) | 42 分钟 | 11 次提交，28 分钟 | 2 分钟 | 28 次提交，116 分钟 | 52 分钟 | 17 次提交，186 分钟 | 14 分钟 | 18 次提交，127 分钟 | 53 分钟 | 21 次提交，177 分钟 | 18 分钟 | 14 次提交，149 分钟 | 47 分钟 | 6 次提交，117 分钟 | 26 分钟 | 16 次提交，47 分钟 | 35 分钟 | 5 次提交，169 分钟 | 24 分钟 | 3 次提交，157 分钟 | 60 分钟 | 5 次提交，224 分钟 |
 | [species-tree](tasks/species-tree/README.md) | 46 分钟 | 10 次提交，50 分钟 | 58 分钟 | 12 次提交，240 分钟 | 58 分钟 | 19 次提交，227 分钟 | 26 分钟 | 16 次提交，160 分钟 | 58 分钟 | 10 次提交，218 分钟 | 18 分钟 | 10 次提交，152 分钟 | 53 分钟 | 5 次提交，72 分钟 | 44 分钟 | 18 次提交，146 分钟 | 30 分钟 | 3 次提交，211 分钟 | 37 分钟 | 9 次提交，180 分钟 | 60 分钟 | 0 次提交，18 分钟 |
 | [ihvp-sequence](tasks/ihvp-sequence/README.md) | 30 分钟 | 5 次提交，45 分钟 | 57 分钟 | 8 次提交，122 分钟 | 55 分钟 | 9 次提交，102 分钟 | 19 分钟 | 8 次提交，159 分钟 | 60 分钟 | 4 次提交，183 分钟 | 23 分钟 | 9 次提交，172 分钟 | 29 分钟 | 6 次提交，162 分钟 | 33 分钟 | 6 次提交，56 分钟 | 38 分钟 | 4 次提交，179 分钟 | 45 分钟 | 8 次提交，184 分钟 | 32 分钟 | 8 次提交，113 分钟 |
-| [blackbox-cubature](tasks/blackbox-cubature/README.md) | 56 分钟 | 8 次提交，86 分钟 | 59 分钟 | 8 次提交，218 分钟 | 59 分钟 | 8 次提交，237 分钟 | 7 分钟 | 9 次提交，168 分钟 | 55 分钟 | 16 次提交，192 分钟 | 24 分钟 | 3 次提交，133 分钟 | 51 分钟 | 3 次提交，96 分钟 | 22 分钟 | 19 次提交，161 分钟 | 34 分钟 | 2 次提交，190 分钟 | 26 分钟 | 2 次提交，156 分钟 | 44 分钟 | 4 次提交，238 分钟 |
+| [blackbox-cubature](tasks/blackbox-cubature/README.md) | 56 分钟 | 8 次提交，86 分钟 | 59 分钟 | 8 次提交，218 分钟 | 59 分钟 | 8 次提交，237 分钟 | 7 分钟 | 9 次提交，168 分钟 | 55 分钟 | 16 次提交，192 分钟 | 24 分钟 | 12 次提交，197 分钟 | 51 分钟 | 3 次提交，96 分钟 | 22 分钟 | 19 次提交，161 分钟 | 34 分钟 | 2 次提交，190 分钟 | 26 分钟 | 2 次提交，156 分钟 | 44 分钟 | 3 次提交，222 分钟 |
 | [continuum-estimation](tasks/continuum-estimation/README.md) | 44 分钟 | 11 次提交，72 分钟 | 58 分钟 | 18 次提交，160 分钟 | 55 分钟 | 15 次提交，164 分钟 | 34 分钟 | 19 次提交，167 分钟 | 53 分钟 | 41 次提交，208 分钟 | 30 分钟 | 7 次提交，147 分钟 | 60 分钟 | 6 次提交，192 分钟 | 23 分钟 | 19 次提交，88 分钟 | 33 分钟 | 10 次提交，172 分钟 | 22 分钟 | 4 次提交，144 分钟 | 60 分钟 | 4 次提交，192 分钟 |
 | [fluorescence-deconvolution](tasks/fluorescence-deconvolution/README.md) | 57 分钟 | 13 次提交，144 分钟 | 56 分钟 | 7 次提交，236 分钟 | 58 分钟 | 8 次提交，235 分钟 | 22 分钟 | 10 次提交，197 分钟 | 55 分钟 | 14 次提交，132 分钟 | 17 分钟 | 5 次提交，156 分钟 | 20 分钟 | 6 次提交，209 分钟 | 32 分钟 | 19 次提交，151 分钟 | 28 分钟 | 7 次提交，186 分钟 | 23 分钟 | 4 次提交，220 分钟 | 35 分钟 | 4 次提交，165 分钟 |
 
@@ -84,15 +84,15 @@ FrontierAM 收集**有明确对错、可复现评分**的数值算法题，让 A
 | Claude Opus 5.5 | 32.7 | 52.0 | 53.2 | 53.2 | 43.0（4） | 53.2（3） |
 | Qwen4 Max | 34.9 | 37.0 | 37.3 | 37.3 | 33.5（5） | 37.3（7） |
 | Hunyuan 4 | 34.8 | 36.8 | 38.0 | 38.3 | 30.9（6） | 38.3（5） |
-| MiniMax M4 | 30.9 | 37.0 | 37.7 | 37.8 | 30.1（7） | 37.8（6） |
+| MiniMax M4 | 30.1 | 36.6 | 37.2 | 37.3 | 29.2（7） | 37.3（6） |
 | GLM-5.3 | 18.7 | 29.8 | 30.0 | 30.0 | 21.8（8） | 30.0（8） |
 | MiniMax M3.1 Flash | 15.8 | 26.8 | 28.0 | 28.0 | 20.4（9） | 28.0（9） |
-| GLM-5.4 | 12.2 | 21.4 | 26.9 | 27.0 | 16.9（10） | 27.0（11） |
+| GLM-5.4 | 12.2 | 17.5 | 26.4 | 26.7 | 16.3（10） | 26.7（11） |
 | Qwen3.8 Max | 2.9 | 19.9 | 27.8 | 27.6 | 16.1（11） | 27.6（10） |
 
 <p><a href="dashboard/assets/scale/conic.svg"><img src="dashboard/assets/scale/conic.svg" width="49%" alt="conic test-time scale"></a><a href="dashboard/assets/scale/exponential.svg"><img src="dashboard/assets/scale/exponential.svg" width="49%" alt="exponential test-time scale"></a><a href="dashboard/assets/scale/galaxy-gravity.svg"><img src="dashboard/assets/scale/galaxy-gravity.svg" width="49%" alt="galaxy-gravity test-time scale"></a><a href="dashboard/assets/scale/polarization-demosaicking.svg"><img src="dashboard/assets/scale/polarization-demosaicking.svg" width="49%" alt="polarization-demosaicking test-time scale"></a><a href="dashboard/assets/scale/trajectory-covariance.svg"><img src="dashboard/assets/scale/trajectory-covariance.svg" width="49%" alt="trajectory-covariance test-time scale"></a><a href="dashboard/assets/scale/species-tree.svg"><img src="dashboard/assets/scale/species-tree.svg" width="49%" alt="species-tree test-time scale"></a><a href="dashboard/assets/scale/ihvp-sequence.svg"><img src="dashboard/assets/scale/ihvp-sequence.svg" width="49%" alt="ihvp-sequence test-time scale"></a><a href="dashboard/assets/scale/blackbox-cubature.svg"><img src="dashboard/assets/scale/blackbox-cubature.svg" width="49%" alt="blackbox-cubature test-time scale"></a><a href="dashboard/assets/scale/continuum-estimation.svg"><img src="dashboard/assets/scale/continuum-estimation.svg" width="49%" alt="continuum-estimation test-time scale"></a><a href="dashboard/assets/scale/fluorescence-deconvolution.svg"><img src="dashboard/assets/scale/fluorescence-deconvolution.svg" width="49%" alt="fluorescence-deconvolution test-time scale"></a></p>
 
-数据更新于 2026-12-16 17:39。
+数据更新于 2026-12-16 21:11。
 
 ## 双考主榜 · 十题
 
