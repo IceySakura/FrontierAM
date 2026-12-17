@@ -66,13 +66,15 @@
 
 ## 处置
 
-### trajectory-covariance v2 → 新参照 r2（已切换）
+### trajectory-covariance v2 → r2（12-16），随后 r3（12-17）
 
 规则先写定于 `tasks/trajectory-covariance/references/r2/SELECTION.md`：不再重试那七个已输的方法族，而是把 VAR 族按文献做到位——定阶（AIC/AICc/BIC/HQ，\(p_{\max} = \lfloor M^{1/3} \rfloor\)）× Pope 1990 偏差修正（伴随形式，Kilian 1998 平稳化回缩）× 自由度修正 × 半正定投影，共 40 个配置，只在公开集 150 例上选，逐例须 ≤ 0.8 × 5 = 4.0 秒。
 
 结果见 `references/r2/CALIBRATION.md`：选中 `aic-psd`，公开集 \(L\) = 0.226060 对 r1 的 0.229089，**只好 1.32%**；Pope 偏差修正反而更差（0.2335–0.2367）。三次资源复核最长逐例 0.39 / 0.37 / 0.58 秒。
 
 12-16 在单个开发槽复核全部 6,000 次公开估计，再在评分槽核对 150 例反馈。私有集 2,400 例的 \(W\) 由 0.229039 降至 0.224206。原始误差不变；已核对 26 份有旧分的记录和 41 个 TTS 快照。详见[双锚标定与映射](../tasks/trajectory-covariance/references/r2/CALIBRATION.md)。结论只适用于本次网格，不能证明整个 VAR 族已达到极限。
+
+12-17 的 [Poisson 投影与收缩 r3](../tasks/trajectory-covariance/references/r3/RESULTS.md) 在同机 2,400 个正式输入上将 \(L\) 降至 0.171234；以 r2 的 \(W=0.224206\) 为 50，按 \(100-50L/W\) 得 **61.81/100**。现役 r3 的 \(W=0.171234\) 对应 **50/100**。弱锚算法未变，工程实现的逐例误差与用时通过复核；27 份历史终稿、41 个快照统一重算。
 
 ### ihvp-sequence v4 → 公开筛选 r3、r4、r5（已完成，未替换 r1）
 

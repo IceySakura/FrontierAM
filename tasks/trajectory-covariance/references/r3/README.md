@@ -1,4 +1,8 @@
-# trajectory-covariance v2 — r3 public experiment
+# trajectory-covariance v2 — r3 reference
+
+The active pair is `obm/` and `poisson/`. See [the official calibration](RESULTS.md)
+and the [paired OBM validation](OBM_VALIDATION.md). Both implementations use the
+same single-trajectory interface. Reproduce the initial selection separately:
 
 `poisson/` is the standalone program. `SELECTION.md` specifies the fixed
 grid and parent-blocked validation. `tune.py` evaluates the grid, writes

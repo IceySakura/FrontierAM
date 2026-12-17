@@ -130,7 +130,12 @@ def apply(changes, feedback, scored):
 
 def run(command):
     if command == 'audit':
-        _, report = prepare(OLD_TRAJ)
+        active = runpy.run_path(str(ROOT / 'scripts/analyze/scale-curves.py'))['anchor_suite'](TRAJ)
+        if active != OLD_TRAJ and active != qualification()[1]['suite']:
+            raise ValueError('unknown trajectory anchor')
+        changes, report = prepare(active)
+        if any(read_json(path)['reference_suite'] != active for path in changes):
+            raise ValueError('mixed trajectory references in finals and TTS')
     else:
         public, scored = qualification()
         changes, report = prepare(scored['suite'])
