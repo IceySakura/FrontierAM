@@ -44,6 +44,12 @@
 
 **工程对照，不替换上面的锚。** 旧诊断池直接从源码目录执行，首次因备份硬链接在构建前被拒，没有运行任何实例，记设施未测。改用独立备份文件后，以相同的 SIMD 实现补测，原反馈池和 pilot 各 96/96 通过，最慢分别为 0.518 秒、0.539 秒。相同 96 个 pilot 例中，原实现最慢 1.214 秒；封顶 nMSE 均值从 0.2016789009 变为 0.2016789018，逐例最大绝对变化 \(3.46\times10^{-8}\) 以内。按以上双锚映射重算 22 份冻结程序，分数最大绝对变化小于 \(9\times10^{-8}\) 分。原始对照与提速对照分别存为 `comparison.json`、`comparison-retuned.json`。
 
+## 12 月 17 日中断与续跑
+
+00:03（北京时间）控制进程中断时，66 格中 19 格有终评分、1 格未交合规程序，7 格程序已冻结，4 格开发中断，35 格尚未开发。继续采用已定案的 20 格。其余 7 份冻结程序只续评，保留所有已完成分片。积分的 11 个已登记时间点沿用原始快照与作业号。
+
+中断的是积分 GPT-6 Astra、GPT-6.1 Sol 两份迭代，以及锥规划 Hunyuan 4 和去卷积 GPT-6 Astra 两份单轮。四者均未生成有效终稿；原开发记设施未测，另行开发，不按分数选取。私库 `raw/experiment-recovery-20261217/interrupted.json` 按原运行号列出这四条，程序轨迹、已提交的测试及回执按原号关联；临时工作区未取回源码。新的 39 次开发与未动的 27 份共同构成本轮面板。
+
 ## 归档入口
 
 生成脚本和数据分区对应关系见 `scripts/seal/prepare_conic_v4.py`、`scripts/seal/prepare_cubature_v6.py`、`scripts/seal/prepare_fluorescence_v3.py`。按[归档指南](../docs/PAPER_ARCHIVE.md)恢复私库 `raw/experiment-variants/`，最终分区分别在 `conic-v4-final`、`blackbox-cubature-v6`、`fluorescence-deconvolution-v3-final`。同名前缀的试验池、正式池和历史分数必须分开。`paper/evaluations/` 按作业号关联，独立锥规划回放另见 `paper/reproducibility/decisions-and-calibrations.zip` 的 `conic-addons/`。

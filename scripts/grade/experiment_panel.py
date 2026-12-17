@@ -13,6 +13,24 @@ def read(path: Path):
     return json.loads(path.read_text())
 
 
+def existing_suite(args):
+    """Recover the original full suite, never choose between attempts by score."""
+    folder = Path(args.store) / 'suites'
+    hits = []
+    for path in folder.glob(f'suite-{args.task}-*.json'):
+        if path.name.endswith('.report.json'):
+            continue
+        record = read(path)
+        if record.get('submission') == args.submission:
+            hits.append(record)
+    if not hits:
+        return None
+    if (len(hits) != 1 or hits[0]['task'] != args.task or hits[0].get('reference')
+            or len(hits[0]['shards']) != args.shards):
+        raise ValueError(f'{args.submission}: ambiguous or unexpected previous suite')
+    return hits[0]
+
+
 def panel(family: str, label: str | None = None, *, snapshot: Path | None = None):
     previous = PLANS[family][0]
     if snapshot is None:

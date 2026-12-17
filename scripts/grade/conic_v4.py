@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from arena.conic_v4 import paired_rates, score
 from arena.store import Store, read_json, write_json
+from scripts.grade.experiment_panel import existing_suite
 
 TASK = 'conic-v4'
 STORE = ROOT / 'var/stores/store-v63'
@@ -67,7 +68,7 @@ def suite(submission, workers=1):
         raise ValueError('wrong task')
     args = SimpleNamespace(store=STORE, task=TASK, shards=7, slots=None, cases=None, reference=False,
                            submission=submission, isolation='shared', cap_s=3600, hold=False)
-    record = cmd_suite(args)
+    record = existing_suite(args) or cmd_suite(args)
     jobs = [s['job'] for s in record['shards']]
     run_workers(SimpleNamespace(store=STORE, workers=workers, drain=True), job_ids=jobs)
     cmd_suite_report(SimpleNamespace(store=STORE, suite=record['id']))

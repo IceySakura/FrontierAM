@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT))
 from arena.store import Store, read_json, write_json
 from arena.tasks import TASKS
 from arena.operator_drivers.blackbox_cubature import paired_result
+from scripts.grade.experiment_panel import existing_suite
 
 TASK = 'blackbox-cubature-v6'
 STORE = ROOT / 'var/stores/store-v63'
@@ -76,7 +77,7 @@ def suite(submission, workers=2):
         raise ValueError('not a private v6 candidate')
     args = SimpleNamespace(store=STORE, task=TASK, shards=SHARDS, slots=None, cases=None,
                            reference=False, submission=submission, isolation='shared', cap_s=3600, hold=False)
-    record = cmd_suite(args)
+    record = existing_suite(args) or cmd_suite(args)
     jobs = [s['job'] for s in record['shards']]
     run_workers(SimpleNamespace(store=STORE, workers=workers, drain=True), job_ids=jobs)
     shards = []

@@ -29,8 +29,10 @@ FLUOR = 'fluorescence-deconvolution-v3'
 CUBE = 'blackbox-cubature-v6'
 POLAR = 'polarization-demosaicking-v3'
 OLD_TRAJ = 'suite-trajectory-covariance-v2-20261215T080643Z-750cbe'
+OBM = 'repo:tasks/trajectory-covariance/references/r3/obm'
 TARGETS = {
     'trajectory': (TRAJ, 'r3', 'tasks/trajectory-covariance/references/r3/poisson', 150, 2400, 4.),
+    'trajectory-obm': (TRAJ, 'r3', 'tasks/trajectory-covariance/references/r3/poisson', 150, 2400, 4.),
     'deconvolution': (FLUOR, 'r5', 'var/raw/fluor-v3-r5/source', 96, 192, 1.),
     'cubature': (CUBE, 'r3', 'tasks/blackbox-cubature/references/v6-r3/source', 128, 256, 24.),
     'polarization': (POLAR, 'r4', 'tasks/polarization-demosaicking/references/r4/source', 16, 116, .8),
@@ -187,12 +189,52 @@ def trajectory_suite(task, n, version, out):
     return result, prior['weak']['raw_error'], prior['strong']['raw_error']
 
 
+def check_trajectory_losses(old, new, count):
+    """Strictly compare both arms against the previous R/Poisson measurement, not just the winners."""
+    if len(old) != count or set(new) != set(old):
+        raise ValueError('different trajectory set')
+    errors = [abs(new[key] - old[key]) for key in old]
+    if not all(math.isfinite(e) and e <= 1e-9 for e in errors):
+        raise ValueError('per-case trajectory error changed')
+    return max(errors)
+
+
+def verify_obm(result, split):
+    previous = read_json(OUT / f'{TRAJ}-r3' / f'{split}.json')
+
+    def losses(rec, role):
+        if split == 'feedback':
+            rows = rec[role]
+            if len(rows) != rec['cases'] or any(r['status'] != 'passed' for r in rows):
+                raise ValueError('incomplete feedback')
+            return {r['id']: r['accuracy'] for r in rows}
+        suite = read_json(FORMAL / 'suites' / (rec['suite'] + '.json'))
+        cases = {}
+        for shard in suite['shards']:
+            receipt = FORMAL / 'results' / shard['job'] / 'grade' / role / 'verifier/receipt.json'
+            for row in read_json(receipt)['cases']:
+                if row['id'] in cases or row['status'] != 'ok':
+                    raise ValueError('duplicate or invalid trajectory measurement')
+                cases[row['id']] = row['loss']
+        return cases
+
+    peak = {}
+    for role in ('weak', 'strong'):
+        if abs(previous[role + '_raw'] - result[role + '_raw']) > 1e-11:
+            raise ValueError('aggregate loss changed')
+        peak[role] = check_trajectory_losses(losses(previous, role), losses(result, role), result['cases'])
+    return dict(weak_source=OBM, paired_max_error=peak)
+
+
 def run(target):
     name, version, source, public_n, private_n, limit = TARGETS[target]
     original = TASKS[name]
     refs = dict(original.spec['references'], strong='repo:' + source)
+    fast = target == 'trajectory-obm'
+    if fast:
+        refs['weak'] = OBM
     task = type(original)(dict(original.spec, references=refs))
-    out = OUT / f'{name}-{version}'
+    out = OUT / (f'{name}-{version}' + ('-obm' if fast else ''))
     out.mkdir(parents=True, exist_ok=True)
     with (out / 'measure.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
@@ -213,6 +255,8 @@ def run(target):
                     result, u, w = pair(task, runtime, split, n, version, out)
                 compare = cubature_assessment if name == CUBE else assessment
                 result.update(compare(result, u, w, limit))
+                if fast:
+                    result.update(verify_obm(result, split))
                 write_json(dest, result)
             print(split, json.dumps({k: v for k, v in result.items() if k not in ('weak', 'strong')}), flush=True)
             if not result['improved'] or not result['margin_pass']:

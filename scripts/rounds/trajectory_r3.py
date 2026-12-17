@@ -16,12 +16,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from scripts.grade.reference_check import FORMAL, OLD_TRAJ, OUT, PUBLIC, TRAJ, baseline_path, score_100
+from scripts.grade.reference_check import FORMAL, OBM, OLD_TRAJ, OUT, PUBLIC, TRAJ, baseline_path, score_100, verify_obm
 from arena.store import Store, read_json, utc, write_json
 
 FAMILY = ROOT / 'tasks/trajectory-covariance'
 TTS = ROOT / 'var/raw/scale-curves/suite-scores'
-WORK = OUT / f'{TRAJ}-r3'
+WORK = OUT / f'{TRAJ}-r3-obm'
 EVENTS = ROOT / 'var/stores/store/reruns/v63-grade.log'
 MERGE = runpy.run_path(str(ROOT / 'scripts/grade/trajectory-suite-score.py'))['merged']
 
@@ -71,11 +71,13 @@ def prepare(suite):
 
 def qualification():
     feedback, scored = (read_json(WORK / f'{name}.json') for name in ('feedback', 'scored'))
-    for rec, n in ((feedback, 150), (scored, 2400)):
+    for rec, n, split in ((feedback, 150, 'feedback'), (scored, 2400, 'scored')):
         if (rec['task'] != TRAJ or rec['reference_version'] != 'r3' or rec['cases'] != n
                 or not rec['margin_pass'] or max(rec['max_s'].values()) > 4
                 or not rec['improved'] or not 0 < rec['E'] < rec['W'] < rec['U']):
             raise ValueError('reference does not qualify on both partitions')
+        if rec.get('weak_source') != OBM or rec['paired_max_error'] != verify_obm(rec, split)['paired_max_error']:
+            raise ValueError('missing OBM equivalence measurement')
     if scored['previous'] != OLD_TRAJ:
         raise ValueError('not a comparison with the incumbent')
     return feedback, scored
@@ -113,14 +115,16 @@ def apply(changes, feedback, scored):
             stream.write(json.dumps(dict(time=datetime.now().isoformat(timespec='seconds'), event='anchor',
                                          label=TRAJ, suite=scored['suite'])) + '\n')
     scale['prepare_store'](TRAJ)
+    spec['references']['weak'] = OBM
     spec['references']['strong'] = 'repo:tasks/trajectory-covariance/references/r3/poisson'
     write_json(spec_path, spec)
     meta['baseline_md'] = (
         f"本机 2,400 例：弱参照 OBM 的 \\(U={scored['U']:.6f}\\)，得 0 分；"
         f"强参照 r3 的 \\(W={scored['E']:.6f}\\)，得 50 分。\n\n"
+        "OBM 的 NumPy 实现与原 R 版本已在 150 个反馈和 2,400 个正式输入上逐例核对白化误差。"
         "r3 用配对矩的 Poisson 方程投影和收缩估计长期协方差。仅在 150 个反馈输入上按母链做五折选型。"
         "正式计分和时间点用原始白化误差重算，历史开发回执不变。见 `references/r3/RESULTS.md`。")
-    meta['locations']['references'] = 'references/r1/obm/（弱参照）；references/r3/poisson/（强参照）；references/r2/var/（历史）'
+    meta['locations']['references'] = 'references/r3/obm/（弱参照）；references/r3/poisson/（强参照）；references/r1/、references/r2/（历史）'
     write_json(FAMILY / 'meta.json', meta)
 
 

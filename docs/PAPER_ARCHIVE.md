@@ -117,6 +117,8 @@ python3 scripts/ops/package_release.py restore trajectory --out recovered/raw
 
 长轮次同时用 `nexus/.venv/bin/python scripts/paper/checkpoint.py --milestones 11 --after PID ... --kind grade --sync` 监听这三条新版评测队列的进度。开发结束数或有最终判决的格数每跨过 11 的倍数时做一次增量备份；首次启动与已归档的 `attempts.csv` 比对，按题、模型和设置去重。无效提交是终局，设施故障不是。`--milestones` 是中途备份，保留不加该选项的 `--after` 收尾进程；两者共用同一把备份锁。本轮结束后自动退出。
 
+本轮在评测机上用 `nexus/.venv/bin/python scripts/rounds/experiment_services.py` 查看独立于 IDE 的临时服务。加 `--resume` 恢复评分和私库备份；仅在确认还有已授权的开发格时加 `--resume --develop`，只调度没有尝试日志的格。开发、终稿评分、迭代快照评分各自排队，仍走同一资源调度器。重启评分时复用原冻结提交、套件和作业号。未完成的开发日志须先查明原因并单列，不能靠删除日志重试或挑分。增量保存在私库，服务不会自动向公开仓库推送工作区。
+
 候选的公开选型和正式复核见[人类参照复核](../results/REFERENCE_CHECKS_20261216.md)。`raw/fluorescence-v3-fast/source` 与 `raw/fluor-v3-r5/source` 是可直接评测的参照目录，备份及恢复时必须使用独立文件副本。原评测器要求每个源码文件只有一个硬链接，不能用 `cp -al` 从私库挂回这些目录。
 
 ## 6. 实验主榜修订

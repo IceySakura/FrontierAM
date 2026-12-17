@@ -1,6 +1,7 @@
 """Run a new v6.3 experiment version, leaving its incumbent and all prior attempts in place.
 
 Use nexus/.venv/bin/python scripts/rounds/experiment_batch.py TASK [--lanes 2] [--check].
+With --develop-only the independent scoring service owns all final and TTS jobs.
 Only the eleven formal models are scheduled. Existing completed development is reusable after a grading failure.
 """
 from __future__ import annotations
@@ -31,8 +32,10 @@ SCALE = ROOT / 'scripts/analyze/scale-curves.py'
 
 
 def log(event, **fields):
-    print(json.dumps(dict(time=datetime.now().isoformat(timespec='seconds'), event=event, **fields),
-                     ensure_ascii=False), flush=True)
+    line = json.dumps(dict(time=datetime.now().isoformat(timespec='seconds'), event=event, **fields),
+                      ensure_ascii=False)
+    sys.stdout.write(line + '\n')
+    sys.stdout.flush()
 
 
 def panel(task):
@@ -91,17 +94,22 @@ def develop(task, model, mode, key_file):
     return path, events[-1]
 
 
-def grade(task, submission):
+def grade(task, submission, workers=2):
     if task == 'conic-v4':
         from scripts.grade.conic_v4 import suite
-        return suite(submission, workers=2)
+        return suite(submission, workers=workers)
     if task == 'blackbox-cubature-v6':
         # 256 × 30 s can exceed the whole-job cap. Keep it on each of four equal shards.
         from scripts.grade.cubature_v6 import suite
-        return suite(submission, workers=2)
+        return suite(submission, workers=workers)
     from arena.cli import run_workers
     store = Store(FORMAL)
-    job = store.enqueue(submission, kind='candidate', isolation='shared', extra={'cap_s': 3600})
+    existing = {r['id'] for state in ('running', 'pending', 'done', 'failed') for r in store.jobs(state)
+                if r['kind'] == 'candidate' and r['submission'] == submission}
+    if len(existing) > 1:
+        raise RuntimeError(f'{submission}: multiple previous grader jobs; review before reuse')
+    job = (existing.pop() if existing else
+           store.enqueue(submission, kind='candidate', isolation='shared', extra={'cap_s': 3600}))
     run_workers(SimpleNamespace(store=FORMAL, workers=1, drain=True), job_ids=[job])
     path = store.root / 'jobs/done' / f'{job}.json'
     if not path.is_file():
@@ -113,7 +121,7 @@ def grade(task, submission):
     return result
 
 
-def finish(task, model, mode, path, event):
+def finish(task, model, mode, path, event, *, workers=2, snapshots=True):
     family, version = task.rsplit('-', 1)
     directory = ROOT / 'tasks' / family / 'solutions/v6.3' / version / f'{model}-{mode}-1'
     directory.mkdir(parents=True, exist_ok=True)
@@ -124,7 +132,7 @@ def finish(task, model, mode, path, event):
         value, raw, mapping = 0., '未交出合规提交', '无效提交记 0'
     else:
         if not score_path.is_file():
-            write_json(score_path, grade(task, event['submission']))
+            write_json(score_path, grade(task, event['submission'], workers))
         measured = read_json(score_path)
         value = measured['score']
         if measured.get('invalid'):
@@ -137,7 +145,7 @@ def finish(task, model, mode, path, event):
         fcntl.flock(lock, fcntl.LOCK_EX)
         subprocess.run([sys.executable, str(ROOT / 'scripts/rounds/v63-publish.py'), task], cwd=ROOT,
                        stdout=subprocess.DEVNULL, check=True)
-    if mode == 'iterative':
+    if mode == 'iterative' and snapshots:
         subprocess.run([sys.executable, str(SCALE), 'rerun', str(path), '--workers', '1'], cwd=ROOT, check=True)
         log('snapshots_graded', task=task, model=model)
 
@@ -182,11 +190,16 @@ def run(args):
         batch = panel(task)
         if args.start_singles:
             batch = batch[:args.start_singles]
+        if args.develop_only:
+            batch = [(model, mode) for model, mode in batch
+                     if not (RERUNS / f'v63-{TAGS[model]}-{mode}-{task}-1.log').is_file()]
+            log('remaining_developments', task=task, count=len(batch))
         with ThreadPoolExecutor(max_workers=1) as graders, ThreadPoolExecutor(max_workers=args.lanes) as developers:
             jobs = {developers.submit(one, model, mode): (model, mode) for model, mode in batch}
             for model, mode, (path, event) in completed(jobs):
                 log('development_finished', task=task, model=model, setting=mode, status=event['status'])
-                grading[graders.submit(finish, task, model, mode, path, event)] = model, mode
+                if not args.develop_only:
+                    grading[graders.submit(finish, task, model, mode, path, event)] = model, mode
             for _ in completed(grading):
                 pass
         log('batch_finished', task=task, missing=failed)
@@ -199,6 +212,7 @@ if __name__ == '__main__':
     parser.add_argument('task', choices=TASKS)
     parser.add_argument('--key-file', type=Path, default=Path('/root/.frontieram/aihub.key'))
     parser.add_argument('--lanes', choices=(1, 2), type=int, default=2)
+    parser.add_argument('--develop-only', action='store_true', help='Schedule missing developments; do not grade')
     parser.add_argument('--start-singles', type=int, choices=range(1, len(MODELS) + 1), default=0,
                         help='Run the first N singles on calibrated private data while public anchors are measured')
     parser.add_argument('--check', action='store_true', help='Check the public/private calibrations only')
