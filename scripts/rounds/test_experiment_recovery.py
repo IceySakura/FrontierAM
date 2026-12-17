@@ -8,8 +8,10 @@ from unittest.mock import patch
 
 from arena.store import write_json
 from scripts.analyze import experiment_cohort as cohort
+from scripts.analyze import experiment_comparison as comparison
 from scripts.grade.experiment_panel import existing_suite
 from scripts.grade.reference_check import check_trajectory_losses
+from scripts.rounds import exp_panel_r4, polar_r4
 from scripts.rounds import experiment_grading as grading
 
 
@@ -40,12 +42,59 @@ class RecoveryTests(unittest.TestCase):
                 self.assertEqual(actual, state == 'graded')
             finish.assert_not_called()
 
+    def test_comparison_keeps_valid_zero_distinct_from_invalid(self):
+        with self.assertRaises(ValueError):
+            comparison.series_comparison(cohort.CONIC, 'round', [], {})
+        cells = {f'{model}-{setting}': {'base': dict(score=20.), 'new': dict(score=30.)}
+                 for model in comparison.MODELS for setting in comparison.SETTINGS}
+        cells['hy4-single']['base'] = None
+        cells['hy4-single']['new']['score'] = 0.
+        cells['glm-5.4-single']['new'] = None
+        result = comparison.summarize(cells, {})['single']
+        self.assertEqual(result['base']['paired']['n'], 9)
+        self.assertEqual(result['new']['paired']['n'], 9)
+        self.assertEqual(result['new']['invalid'], 1)
+        self.assertEqual(result['new']['valid_at_floor'], 1)
+        self.assertEqual(result['new']['paired']['zeros'], 0)
+
     def test_obm_cannot_trade_errors_between_cases(self):
         old = {'a': 1., 'b': 2.}
         self.assertAlmostEqual(check_trajectory_losses(old, dict(old, a=1.+1e-12), 2), 1e-12)
         for new in ({'a': 2., 'b': 1.}, {'a': 1.}, dict(old, c=0.), dict(old, a=float('nan'))):
             with self.assertRaises(ValueError):
                 check_trajectory_losses(old, new, 2)
+
+    def test_polarization_requires_all_scored_scenes(self):
+        candidate = dict(status='ok', mode='formal', raw_error=1.5, scene_rmse={'a': 1., 'b': 2.},
+                         scene_statuses={'a': 'ok', 'b': 'ok'}, cases_passed=2, expected_cases=2)
+        self.assertEqual(polar_r4.verify(candidate, {'a', 'b'}, 2., 1., 25.), 1.5)
+        with self.assertRaises(ValueError):
+            polar_r4.verify(candidate, {'a', 'feedback'}, 2., 1., 25.)
+        with self.assertRaises(ValueError):
+            polar_r4.verify(dict(candidate, status='unmeasured'), {'a', 'b'}, 2., 1., 0.)
+        self.assertIsNone(polar_r4.verify(dict(status='submission_failure'), {'a', 'b'}, 2., 1., 0.))
+
+    def test_exponential_control_wins_alone_do_not_qualify(self):
+        cases = [dict(id=i, role='scored' if i < 66 else 'control', scenario='one_shot',
+                      family='mesh', mother='a', precision='p4') for i in range(74)]
+        old = {i: dict(time_seconds=1., max_cpu_seconds=1.) for i in range(74)}
+        new = dict(old)
+        winners = {i: 'old' for i in range(74)}
+        member = exp_panel_r4.MEMBER
+        old_names = {f'old{i}': {} for i in range(9)}
+        definition = dict(drop=[], members={member: 'new'}, measured={member: {}})
+        task = SimpleNamespace(cases=lambda: cases,
+                               virtual_best=lambda p: (new if member in p['parts'] else old, winners, []))
+        with patch.dict(exp_panel_r4.TASKS, {exp_panel_r4.TASK: task}), \
+                patch.object(exp_panel_r4, 'parts', side_effect=lambda _, k: {'candidate': {}} if k == 'new' else dict(old_names)):
+            for i in (72, 4):
+                new[i] = dict(time_seconds=.5, max_cpu_seconds=.5)
+                winners[i] = member
+                result = exp_panel_r4.comparison(definition)
+                self.assertEqual(result['qualified'], i == 4)
+                self.assertEqual(result['faster'], int(i == 4))
+            new[4]['max_cpu_seconds'] = 12.1
+            self.assertFalse(exp_panel_r4.comparison(definition)['qualified'])
 
     def test_conic_uses_paired_subset_not_final_anchors(self):
         ref = {'strong': {str(i): i < 400 for i in range(770)}, 'weak': {str(i): i < 100 for i in range(770)}}

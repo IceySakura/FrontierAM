@@ -247,6 +247,9 @@ def audit(export=False):
     if export:
         write('verified.csv', rows, OUT)
         write('tts.csv', times, OUT)
+        if complete:
+            from scripts.analyze.experiment_comparison import compare_round
+            write_json(OUT / 'comparison.json', compare_round(rows, anchors))
         write_json(OUT / 'coverage.json', report)
     return report
 

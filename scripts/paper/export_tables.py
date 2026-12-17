@@ -32,7 +32,9 @@ REFERENCES = {
     'galaxy-gravity-v4': 'r5 FMM',
     'species-tree-v3': 'TREE-QMC 3.0.4 weighted',
     'ihvp-sequence-v4': 'r1 L-BFGS-PCG',
-    'polarization-demosaicking-v3': 'r3 LEIC',
+    'polarization-demosaicking-v3': ('r4 directional residual' if '/references/r4/source' in json.loads(
+        (ROOT / 'tasks/polarization-demosaicking/versions/v3/task.json').read_text())['references']['strong']
+        else 'r3 LEIC'),
     'trajectory-covariance-v2': ('r3 Poisson projection' if '/references/r3/poisson' in json.loads(
         (ROOT / 'tasks/trajectory-covariance/versions/v2/task.json').read_text())['references']['strong']
         else 'r2 AIC-PSD'),
@@ -41,7 +43,8 @@ REFERENCES = {
     'fluorescence-deconvolution-v2': 'r4 MoDL-USRNet-3D',
     'fluorescence-deconvolution-v3': 'r4-fast MoDL-USRNet-3D',
     'continuum-estimation-v2': 'r4 probabilistic Richardson',
-    'exponential-v3': 'r3 virtual best (9)',
+    'exponential-v3': ('r4 virtual best (10)' if (ROOT / 'tasks/exponential/references/r4/private-measurement.json').is_file()
+                       else 'r3 virtual best (9)'),
 }
 USAGE = ('observed_cost_usd', 'coverage', 'price_as_of', 'responses', 'reported', 'prompt_tokens',
          'uncached_tokens', 'read_tokens', 'write_tokens', 'output_tokens', 'reasoning_tokens',

@@ -1,6 +1,6 @@
 """Promote a verified experiment revision and rebuild its dependent views as one publication.
 
-Use nexus/.venv/bin/python scripts/rounds/board_revision.py cubature|trajectory
+Use nexus/.venv/bin/python scripts/rounds/board_revision.py cubature|trajectory|exponential|polarization
 with --after PID ... to start on completion of existing grade queues. The default
 is a readiness check. --apply updates the board only after all evidence is present.
 No developer session, model API or request to regrade a submission.
@@ -18,11 +18,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from scripts.analyze.cubature_feedback_audit import TASK as CUBE, audit, repairs
+from scripts.rounds import exp_panel_r4, polar_r4
 from scripts.rounds.experiment_batch import PUBLISH, RERUNS, SCALE
 from scripts.rounds.trajectory_r3 import TRAJ, run as trajectory
 
 OPS = ROOT / '.venv-ops/bin/python'
-TASKS = {'cubature': CUBE, 'trajectory': TRAJ}
+TASKS = {'cubature': CUBE, 'trajectory': TRAJ, 'exponential': exp_panel_r4.TASK,
+         'polarization': polar_r4.POLAR}
 
 
 def wait_for(pids):
@@ -43,6 +45,8 @@ def rebuild(task):
     scale = runpy.run_path(str(SCALE))
     scale['inventory']()
     scale['collect']()
+    if task == polar_r4.POLAR:
+        polar_r4.check_snapshots()
     scale['build_curves']()
     state = scale['load']('curves.json')
     if len(state['complete']) != 10 or len(state['average_at']) != 11:
@@ -69,12 +73,16 @@ def revise(task, apply):
         print(json.dumps(verification), flush=True)
         if not verification['ready']:
             raise SystemExit('cubature TTS incomplete; both original attempts remain on the board')
-    else:
+    elif task == TRAJ:
         trajectory('stage')
+    elif task == polar_r4.POLAR:
+        polar_r4.upgrade(apply)
     if not apply:
         return
     if task == TRAJ:
         trajectory('apply')
+    elif task == exp_panel_r4.TASK:
+        exp_panel_r4.activate()
     PUBLISH['main']([task], accept_repairs=task == CUBE)
     rebuild(task)
     subprocess.run(['systemctl', 'restart', 'frontieram-dashboard-build.service'], check=True)
@@ -90,6 +98,12 @@ def main():
     if args.leased:
         if not os.environ.get('LEASE_CPUSET'):
             raise SystemExit('missing pinned worker')
+        # Hierarchical timing resampling is expensive. Only lock publication for the final swap.
+        if args.target == 'exponential':
+            with (RERUNS / 'exp-panel-r4-stage.lock').open('a') as stage:
+                fcntl.flock(stage, fcntl.LOCK_EX)
+                if not exp_panel_r4.stage():
+                    return
         with (RERUNS / 'publish.lock').open('a') as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             revise(TASKS[args.target], args.apply)

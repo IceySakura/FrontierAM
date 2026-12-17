@@ -192,6 +192,15 @@ class EvaluationEvidence(unittest.TestCase):
                   for r in self.rows() if r['type'] == 'calibration'}
         self.assertEqual(panels, {('panel-r2', 'private'): 'private-r2', ('panel-r3', 'private'): 'private-r3',
                                  ('panel-r3', 'public'): 'feedback'})
+        self.write(base / 'r3/public-members.r3.json', {'members': {'m': 'feedback'}})
+        self.write(base / 'r3/public-members.json', {'members': {'m': 'new-feedback'}, 'active': 'r4'})
+        self.write(base / 'r4/public-members.json', {'members': {'m': 'new-feedback'}})
+        self.write(base / 'r4/private-measurement.json', {'members': {'m': 'private-r4'}})
+        self.out = self.root / 'revised'
+        revised = {(r['method'], r['split']): r['evidence']['members']['m']
+                   for r in self.rows() if r['type'] == 'calibration'}
+        self.assertEqual(revised, {**panels, ('panel-r4', 'private'): 'private-r4',
+                                   ('panel-r4', 'public'): 'new-feedback'})
 
     def test_failed_and_repeated_shard(self):
         stamp = '20261213T010002Z-c0ffee'

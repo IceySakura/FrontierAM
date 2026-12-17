@@ -121,10 +121,14 @@ python3 scripts/ops/package_release.py restore trajectory --out recovered/raw
 
 私库 `paper/statistics/rounds/` 中，`attempts.csv` 是开发台账，`snapshots.csv` 是测试清单。`verified.csv` 由 `scripts/analyze/experiment_cohort.py --export` 从实测结果重算，`test` 为空的是终稿，`series=round` 为本轮固定参照，其他 `series` 为已通过两池验收的候选参照，不是额外开发。`tts.csv` 只写终稿和应评点均齐全的迭代。`coverage.json` 的 `complete` 同时要求 66 格定案、33 条独立迭代时间线完整，未完成时不报三题总平均；`--require-complete` 可在交付前核验。锥规划时间点用固定 260 例子集及其自身的两锚，不能套用终稿的 770 例比例。
 
+当 `complete` 为真时，`comparison.json` 给出两个版本各自独立开发的对照，和 `raw/experiment-variants/*/comparison*.json` 的同程序回放分开。无效提交与有效零分分别计数，分差只比较两次都有效的模型。积分和去卷积分层同例重抽 4,096 次，既报原样本量，也报两边等样本量；区间不包含重新开发的随机性，不作因果解释。
+
 候选的公开选型和正式复核见[人类参照复核](../results/REFERENCE_CHECKS_20261216.md)。`raw/fluorescence-v3-fast/source` 与 `raw/fluor-v3-r5/source` 是可直接评测的参照目录，备份及恢复时必须使用独立文件副本。原评测器要求每个源码文件只有一个硬链接，不能用 `cp -al` 从私库挂回这些目录。
 
 ## 6. 实验主榜修订
 
 `nexus/.venv/bin/python scripts/rounds/board_revision.py cubature` 检查修复后的两个开发尝试、真实反馈和 15 份私测快照。`trajectory` 检查新参照的公开和私有复核结果，并校验全部终稿与快照能否从原始误差重算。只在评分进程结束后执行可加 `--after PID ...`，等待时不占评分槽。
+
+`polarization` 等待 116 景正式标定和最后一份单轮试跑，核对全部已测的逐景误差后才换锚。`exponential` 检查 r4 的 43 例反馈与 74 例三次正式计时，保留原九成员，只在新组满足用时余量且至少一个计分会话提速时重算。所有合格与失败判定、逐例用时和已批准的 CPU 复测必须保持一致。按指定旧组复核时用 `scripts/grade/exp2-suite-score.py --panel-r3`；历史双考仍用 r2。
 
 只有显式加 `--apply` 才切换主榜。重建时持有发布锁，一起更新成绩、时间曲线、成本点图和论文表，复算 11 个模型 × 10 道实验题 × 两种设置后才刷新服务。换锚保留旧成绩和开发回执；积分修复固定采用第二次尝试，不比较两次分数。发布成功后再执行上一节的 `checkpoint.py --sync`，不覆盖已发布的历史 Release。

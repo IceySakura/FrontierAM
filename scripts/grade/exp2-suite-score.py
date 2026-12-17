@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # private cases as a formal candidate (scripts/grade/exp-panel-r2-private.py)
 PANEL_R2 = ROOT / 'tasks/exponential/references/r2/private-measurement.json'
 PANEL_R3 = ROOT / 'tasks/exponential/references/r3/private-measurement.json'
+PANEL_R4 = ROOT / 'tasks/exponential/references/r4/private-measurement.json'
 sys.path.insert(0, str(ROOT))
 
 import arena.tasks  # noqa: E402,F401  (registers the tasks)
@@ -68,6 +69,7 @@ def main():
                         help='another panel measurement (e.g. one added member) joining the virtual best; NAME '
                              'names a member measured as a submission (its candidate part)')
     versions = parser.add_mutually_exclusive_group()
+    versions.add_argument('--panel-r4', action='store_true', help='r3 plus the fused Clenshaw member')
     versions.add_argument('--panel-r3', action='store_true', help='r2 plus the calibrated rational Krylov member')
     versions.add_argument('--panel-r2', action='store_true', help='retain r2 even after r3 is activated')
     versions.add_argument('--panel-r1', action='store_true', help='exponential-v3 with the r1 panel only')
@@ -79,10 +81,14 @@ def main():
                              'its aggregates replace those of the same cases')
     args = parser.parse_args()
     panel_spec = None
-    if args.panel_r3 or (args.task == 'exponential-v3' and PANEL_R3.exists() and not (args.panel_r1 or args.panel_r2)):
+    if args.panel_r4:
+        panel_spec = PANEL_R4
+    elif args.panel_r3:
         panel_spec = PANEL_R3
-    elif args.panel_r2 or (args.task == 'exponential-v3' and PANEL_R2.exists() and not args.panel_r1):
+    elif args.panel_r2:
         panel_spec = PANEL_R2
+    elif args.task == 'exponential-v3' and not args.panel_r1:
+        panel_spec = next((p for p in (PANEL_R4, PANEL_R3, PANEL_R2) if p.exists()), None)
     extras = args.extra_panel
     if panel_spec:
         definition = json.loads(panel_spec.read_text())

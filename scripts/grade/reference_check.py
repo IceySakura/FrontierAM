@@ -27,6 +27,8 @@ OUT = ROOT / 'var/raw/reference-checks'
 TRAJ = 'trajectory-covariance-v2'
 FLUOR = 'fluorescence-deconvolution-v3'
 CUBE = 'blackbox-cubature-v6'
+FLUOR_OLD = 'fluorescence-deconvolution-v2'
+CUBE_OLD = 'blackbox-cubature-v4'
 POLAR = 'polarization-demosaicking-v3'
 OLD_TRAJ = 'suite-trajectory-covariance-v2-20261215T080643Z-750cbe'
 OBM = 'repo:tasks/trajectory-covariance/references/r3/obm'
@@ -35,6 +37,8 @@ TARGETS = {
     'trajectory-obm': (TRAJ, 'r3', 'tasks/trajectory-covariance/references/r3/poisson', 150, 2400, 4.),
     'deconvolution': (FLUOR, 'r5', 'var/raw/fluor-v3-r5/source', 96, 192, 1.),
     'cubature': (CUBE, 'r3', 'tasks/blackbox-cubature/references/v6-r3/source', 128, 256, 24.),
+    'deconvolution-v2': (FLUOR_OLD, 'r5', 'var/raw/fluor-v3-r5/source', 96, 96, 1.),
+    'cubature-v4': (CUBE_OLD, 'r3', 'tasks/blackbox-cubature/references/v6-r3/source', 128, 256, 24.),
     'polarization': (POLAR, 'r4', 'tasks/polarization-demosaicking/references/r4/source', 16, 116, .8),
 }
 FORMULA = 'E>=U:0; W<=E<U:50*(U-E)/(U-W); E<W:100-50*E/W'
@@ -52,7 +56,7 @@ def cubature_assessment(measured, parts, prior, limit):
     """Evaluate the new rule against the old one, not against itself. No ratios of averages."""
     weak, new = (parts[k]['rows'] for k in ('weak', 'strong'))
     old = prior['strong']['rows']
-    guard = TASKS[CUBE].guard
+    guard = TASKS[measured['task']].guard
     paired = paired_result(new, weak, old, guard)
     original = paired_result(old, prior['weak']['rows'], old, guard)
     g0 = paired['anchors']['weak']
@@ -78,10 +82,10 @@ def valid_part(task, split, part, n):
                 and math.isclose(part['raw_error'], math.fsum(part['scene_rmse'].values())/n, abs_tol=1e-10))
     if part['cases'] != n or part['failures']:
         return False
-    if task.name == CUBE:
+    if task.name in (CUBE, CUBE_OLD):
         return (part['data'] == ('public' if split == 'feedback' else 'private') and len(part['rows']) == n
                 and all(r['ok'] and 0 <= r['queries'] <= 2048 for r in part['rows']))
-    return task.name != FLUOR or part['data'] == split
+    return task.name not in (FLUOR, FLUOR_OLD) or part['data'] == split
 
 
 def pair(task, runtime, split, n, version, out):
@@ -122,7 +126,7 @@ def pair(task, runtime, split, n, version, out):
         if public:
             rows = _rows(task, store, {'shards': [{'job': job}]}, {}, which)
             # The cubature adapter uses the individual log errors, not this diagnostic mean.
-            if task.name == CUBE:
+            if task.name in (CUBE, CUBE_OLD):
                 result[which + '_raw'] = raw_error(task.name, rows)
             if (len(rows) != n or {r['id'] for r in rows} != {r['id'] for r in old[which]}
                     or not all(r['status'] == 'passed' and math.isfinite(r['accuracy']) for r in rows)
@@ -132,9 +136,15 @@ def pair(task, runtime, split, n, version, out):
     if public:
         result['previous_job'] = old['job']
     prior = previous['metrics']['parts']
-    if task.name == CUBE:
-        if public and old['job'] != previous['job']:
-            raise ValueError('cubature feedback and the active control do not match')
+    if task.name in (CUBE, CUBE_OLD):
+        if public:
+            # v4 feedback switched to r2 on Dec 4 while the store's original ACTIVE
+            # still points to Dec 3. Read the pair used to score real requests.
+            prior = read_json(store.result_dir(old['job']) / 'grade/metrics.json')['parts']
+            for which in ('weak', 'strong'):
+                values = {r['id']: r['log10_rel_error'] for r in prior[which]['rows'] if r['ok']}
+                if len(values) != n or any(values.get(r['id']) != r['log10_rel_error'] for r in old[which]):
+                    raise ValueError('feedback reference differs from its measured log errors')
         return result, parts, prior
     if public:
         return result, old['weak_raw'], old['strong_raw']
@@ -253,7 +263,7 @@ def run(target):
                     result, u, w = trajectory_suite(task, n, version, out)
                 else:
                     result, u, w = pair(task, runtime, split, n, version, out)
-                compare = cubature_assessment if name == CUBE else assessment
+                compare = cubature_assessment if name in (CUBE, CUBE_OLD) else assessment
                 result.update(compare(result, u, w, limit))
                 if fast:
                     result.update(verify_obm(result, split))
@@ -267,4 +277,9 @@ def run(target):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('target', choices=TARGETS)
-    run(parser.parse_args().target)
+    parser.add_argument('--after', nargs='+', type=int, help='Let earlier grade queues finish first')
+    args = parser.parse_args()
+    if args.after:
+        from scripts.rounds.board_revision import wait_for
+        wait_for(args.after)
+    run(args.target)

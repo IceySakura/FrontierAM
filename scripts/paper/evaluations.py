@@ -835,7 +835,8 @@ def bounded_map(pool, fn, items):
 def origin(meta):
     setting = meta.get('origin')
     if setting in ('reference', 'archive', 'manual', 'agent', 'scale-snapshot', 'dual-tts',
-                   'v6.3 test', 'public-eval', 'exponential panel r2 member', 'exponential panel r3 member'):
+                   'v6.3 test', 'public-eval', 'exponential panel r2 member', 'exponential panel r3 member',
+                   'exponential panel r4 member'):
         return setting
     return 'other'
 
@@ -861,7 +862,7 @@ def submission_record(path):
             row['dev_run'] = meta['run']
         if match := re.fullmatch(r'test-(\d+)', str(meta.get('test'))):
             row['test'] = int(match[1])
-    elif row['origin'] in ('exponential panel r2 member', 'exponential panel r3 member'):
+    elif row['origin'] in ('exponential panel r2 member', 'exponential panel r3 member', 'exponential panel r4 member'):
         row['method'] = symbol(meta.get('label'))
     if row.get('dev_run') and not RUN.fullmatch(row['dev_run']):
         row.pop('dev_run')
@@ -1196,16 +1197,19 @@ def calibration_records(root, family, errors):
         row['score'] = data.get('score')
         yield row
     if family.name == 'exponential':
-        for version in ('r2', 'r3'):
+        for version in ('r2', 'r3', 'r4'):
             path = family / 'references' / version / 'private-measurement.json'
             data = clean(load(path, errors))
             if data:
                 yield context('store-v63', 'exponential-v3', 'calibration', method='panel-' + version,
                               evidence=data, file=str(path.relative_to(root)))
-        public = family / 'references/r3/public-members.json'
-        if data := clean(load(public, errors)):
-            yield context('store-public-exp2', 'exponential-v3', 'calibration', method='panel-r3',
-                          split='public', evidence=data, file=str(public.relative_to(root)))
+        for version in ('r3', 'r4'):
+            public = family / 'references' / version / 'public-members.json'
+            if version == 'r3' and public.with_name('public-members.r3.json').is_file():
+                public = public.with_name('public-members.r3.json')
+            if data := clean(load(public, errors)):
+                yield context('store-public-exp2', 'exponential-v3', 'calibration', method='panel-' + version,
+                              split='public', evidence=data, file=str(public.relative_to(root)))
 
 
 def curve_records(root, suites, subs, errors):

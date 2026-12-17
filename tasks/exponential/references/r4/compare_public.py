@@ -18,7 +18,8 @@ from bench import FEEDBACK, HERE, ROOT
 STORE = ROOT / "var/stores/store-public-exp2"
 BASELINE = "suite-exponential-v2-20261109T080413Z-5a0343"
 RETAINED = ("kiops", "expmv", "scipy", "exputils")
-PUBLIC = json.loads((HERE.parent / "r3/public-members.json").read_text())["members"]
+ORIGINAL = HERE.parent / "r3/public-members.r3.json"
+PUBLIC = json.loads((ORIGINAL if ORIGINAL.is_file() else HERE.parent / "r3/public-members.json").read_text())["members"]
 assert set(PUBLIC) == {"lanczos-phi", "chebyshev-r2", "expokit-r2", "slepc-r2", "rational"}
 _spec = importlib.util.spec_from_file_location(
     "public_scoring", ROOT / ".runtime-exp3-public/public/tools/scoring.py")

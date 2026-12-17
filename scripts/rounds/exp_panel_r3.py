@@ -26,11 +26,15 @@ RECORD = ROOT / 'var/stores/store/reruns/exp-panel-r3.json'
 
 
 def measurement():
-    row = read_json(RECORD)['rational']
+    return add_member(R2, RECORD, 'rational')
+
+
+def add_member(previous, receipt, member):
+    row = read_json(receipt)[member]
     suite = read_json(FORMAL / 'suites' / f"{row['suite']}.json")
     if (not row.get('done') or row.get('missing') or suite['task'] != 'exponential-v3'
             or suite['submission'] != row['submission']):
-        raise ValueError('rational measurement still running or does not match the selected member')
+        raise ValueError(f'{member} measurement incomplete or not the selected member')
     cases = {}
     for shard in suite['shards']:
         job = shard['job']
@@ -39,12 +43,12 @@ def measurement():
             raise RuntimeError(f'{job}: unmeasured panel member')
         cases.update(part['aggregates'])
     if len(cases) != 74 or any(r['repeat_count'] != 3 for r in cases.values()):
-        raise RuntimeError('Rational panel measurement must include all 74 cases, three runs each')
-    definition = read_json(R2)
-    definition['members']['rational'] = suite['id']
-    definition['measured']['rational'] = dict(suite=suite['id'], submission=suite['submission'], status='ok',
-                                               cases=len(cases), valid_cases=sum(x['valid'] for x in cases.values()),
-                                               missing_shards=[])
+        raise RuntimeError(f'{member} measurement must include all 74 cases, three runs each')
+    definition = read_json(previous)
+    definition['members'][member] = suite['id']
+    definition['measured'][member] = dict(suite=suite['id'], submission=suite['submission'], status='ok',
+                                          cases=len(cases), valid_cases=sum(x['valid'] for x in cases.values()),
+                                          missing_shards=[])
     return definition
 
 
@@ -95,30 +99,34 @@ def paths():
             yield score, CURVES
 
 
-def rescore(path, store, suite):
+def rescore(path, store, suite, *, work=WORK, member='rational', previous='r2'):
     old = read_json(path)
-    output = WORK / 'scores' / path.relative_to(ROOT)
+    output = work / 'scores' / path.relative_to(ROOT)
     if not output.exists():
         # Reuse the exact candidate suite and its approved CPU rechecks. Do not rerun the candidate.
-        scratch = WORK / 'scratch'
+        scratch = work / 'scratch'
         command = [sys.executable, str(ROOT / 'scripts/grade/exp2-suite-score.py'), '--task', 'exponential-v3',
                    '--store', str(store), '--panel-store', str(ROOT / 'var/stores/store'), '--panel', PANEL,
-                   '--candidate', old['candidate_suite'], '--out', str(scratch), '--per-case', '--panel-r2',
-                   '--extra-panel', f'{FORMAL}:{suite}:rational']
+                   '--candidate', old['candidate_suite'], '--out', str(scratch), '--per-case', f'--panel-{previous}',
+                   '--extra-panel', f'{FORMAL}:{suite}:{member}']
         for repeat in sorted(set(old.get('rechecked_cases', {}).values())):
             command.extend(['--recheck', repeat])
         subprocess.run(command, cwd=ROOT, stdout=subprocess.DEVNULL, check=True)
         new = read_json(scratch / 'score.json')
-        if (not new['panel_ok'] or new['controls_valid'] != old['controls_valid'] or
-                new['valid_scored_cases'] != old['valid_scored_cases'] or new['score'] > old['score'] + 1e-8):
-            raise ValueError(f'{path}: candidate validation changed or r3 panel slower than r2')
-        for name, case in old['case_results'].items():
-            if new['case_results'][name]['time_seconds'] != case['time_seconds']:
-                raise ValueError(f'{path}: candidate time changed')
-        write_json(output, new)
-    new = read_json(output)
+    else:
+        new = read_json(output)
     if new['candidate_suite'] != old['candidate_suite'] or not any(suite in s for s in new['panel_extra']):
         raise ValueError(f'{path}: new measurements require a new staging directory')
+    if (not new['panel_ok'] or new['controls_valid'] != old['controls_valid'] or
+            new['valid_scored_cases'] != old['valid_scored_cases'] or new['score'] > old['score'] + 1e-8 or
+            new['case_results'].keys() != old['case_results'].keys()):
+        raise ValueError(f'{path}: candidate validation changed or panel slower than {previous}')
+    for name, case in old['case_results'].items():
+        after = new['case_results'][name]
+        if after['time_seconds'] != case['time_seconds'] or after['valid'] != case['valid']:
+            raise ValueError(f'{path}: candidate time or validity changed')
+    if not output.exists():
+        write_json(output, new)
     return new
 
 
