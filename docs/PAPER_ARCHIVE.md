@@ -2,7 +2,15 @@
 
 **先取公开仓库，不需要原服务器、API Key、Docker 或 GPU 就能复算已发布的分数和 TTS。** 有授权的维护者需要逐例记录、作答过程或原始数据时，再从私有仓库取对应目录。请勿把私有仓库或其中的材料提供给参评模型。
 
-## 推荐分析截面：[paper-20261216-c](https://github.com/IceySakura/FrontierAM/releases/tag/paper-20261216-c)
+## 实验主榜暂停截面（2026-12-17）
+
+本次取[主仓成绩表 7ec5367e](https://github.com/IceySakura/FrontierAM/tree/7ec5367e158c809c5474e84c3d13e40eec095eac/results/paper)和[配套私库 2e3c1e14](https://github.com/IceySakura/FrontierAM_databack/tree/2e3c1e1475ae49b1b8f1555605b57c0375df3354/paper/statistics/rounds/pause-20261217)。按题采用最后完整核准的版本：11 个模型 × 10 题 × 2 种设置，220 格，110 条迭代时间线，1,058 次测试中应评的 770 个时间点全部有结果。相对下方 C，积分 v4 的两次修复迭代与轨迹协方差 v2 的 r3 参照已生效。复算使用第 1 节的公开 CSV；不要拼入 C 的 762 点配对表。暂停时未重新生成 `paper/statistics/paired/`。
+
+私库 `paper/statistics/rounds/pause-20261217/` 是补测的独立存档，**不是主榜的额外样本**。`handoff.json` 记录 16 个挂起的私评作业、3 个中途停止的开发和已完成分片；`candidates/` 保留未上榜的三题分组，`completed/` 保留 9 个完整分片与 4 个新版时间点。`traces/` 为本次停止的三份脱敏轨迹，`submissions/` 为其中可恢复的三份积分测试程序；可用 `scripts/paper/submissions.py restore --bundle <暂停目录>/submissions --run RUN --test test-03 --out ./test-03` 取出。它们不是终稿。`cancelled` 不记零分。
+
+没有自动续跑。只有明确恢复后才按 `handoff.json` 中逐个作业的原 `store` 和 `job` 解挂，不批量释放其他历史 `held` 作业。开发中断的记录保留 `CANCELLED.json` 与原始日志，须另行确认重新开发；已冻结的作答只续评。第 5、6 节仅为操作说明。
+
+## 上一版便携论文包：[paper-20261216-c](https://github.com/IceySakura/FrontierAM/releases/tag/paper-20261216-c)
 
 下载[论文数据和复算脚本](https://github.com/IceySakura/FrontierAM/releases/download/paper-20261216-c/FrontierAM-paper.zip)、[离线看板](https://github.com/IceySakura/FrontierAM/releases/download/paper-20261216-c/FrontierAM-dashboard.zip)或[工作代码补充包](https://github.com/IceySakura/FrontierAM/releases/download/paper-20261216-c/FrontierAM-code-supplement.zip)。使用完整工作代码时，在该标签的新检出目录覆盖解压补充包，保留文件执行权限。私有测量配套版本：[databack bbef3a2c](https://github.com/IceySakura/FrontierAM_databack/commit/bbef3a2c19a6e9aca2af3222c45d9b2cc6690552)。后续批次会继续追加，请固定版本后再分析。
 

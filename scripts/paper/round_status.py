@@ -59,6 +59,8 @@ def observe(kind, task, model, setting, attempt):
     run = start['run']
     row.update(run=run, state='started')
     if end['event'] != 'develop_finished':
+        if (FORMAL / 'dev-runs' / run / 'CANCELLED.json').is_file():
+            row.update(state='cancelled', stop='cancelled', raw='unmeasured')
         return row, []
     if end['run'] != run:
         raise ValueError(f'inconsistent run in {log.name}')
