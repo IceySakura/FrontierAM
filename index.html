@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="noindex,nofollow" name="robots"/>
 <title>中文稿件 · FrontierAM</title><link href="mark.svg?v=fa1349b2d0" rel="icon" type="image/svg+xml"/>
-<link href="style.css?v=0ec3566044" rel="stylesheet"/><script defer="" src="index-search.js"></script><script defer="" src="reader.js?v=f02f7fc029"></script>
+<link href="style.css?v=0ec3566044" rel="stylesheet"/><script defer="" src="index-search.js?v=f5b4166057"></script><script defer="" src="reader.js?v=f02f7fc029"></script>
 </head><body class="index"><header><div class="top"><a class="brand" href="index.html"><img alt="腾讯混元" height="30" src="hunyuan.svg" title="Tencent Hunyuan" width="31"/><span>FrontierAM</span></a>
 <nav aria-label="主要页面" class="tabs"><a class="current" href="index.html">中文稿件</a><a class="" href="english.html">英文 ACL 稿</a></nav><div class="actions">
 <button aria-haspopup="dialog" aria-label="搜索论文与图表" id="search-button" title="搜索论文与图表" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 20l-4.6-4.6 M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0"></path></svg></button>
@@ -24,7 +24,7 @@
 <p>GPT-6.2 Sol 在自己构造的无六环图上发现，程序花了大量时间搜索，却找不到一对能成环的路径。哪些配对可以提前排除？图 1b 中，k 条路径都从 x 进入 d，任意两条都共用 x，所有配对必然失败。</p>
 <p>为在配对前识别这种情形，智能体先找出从 a 走两步可达的所有顶点 x。无论有多少条路径到达同一个 x，程序都只扫描一次 x 的邻接表，给每个邻居做一次标记。若 d 只收到一个标记，从 a 到 d 的所有三步路径就都经过同一个 x，<strong>无需尝试任何配对</strong>（图 1c）。</p>
 <figure id="fig1"><button aria-label="放大查看两条三步路径只在端点相交时组成六环。若所有路径都从 x 进入 d，程序可跳过全部配对。" class="illustration"><img alt="两条三步路径只在端点相交时组成六环。若所有路径都从 x 进入 d，程序可跳过全部配对。" height="646" loading="lazy" src="figures/draft-six-cycle.png" width="2284"/><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>图 1　六环枚举中的配对剪枝。</strong> (a) 两条三步路径只在 a 和 d 相交，组成六环。(b) k 条路径都从 x 进入 d，k(k−1)/2 种配对全部失败。(c) d 只收到 x 的一个标记，程序可直接跳过全部配对。</figcaption></figure>
-<p>加入这一步剪枝并调整顶点访问顺序后，程序在这张测试图上的用时约减半。智能体将标记和后续搜索的开销一并计入分析，<strong>为改进后的算法证明了更优的最坏情况时间界</strong>。边数 m 的指数从<a href="https://arxiv.org/abs/2411.07499" rel="noopener noreferrer" target="_blank">文献中的最优值 8/5</a> 降至 11/7，输出项仍为线性（附录 A.1）。</p>
+<p>加入这一步剪枝并调整顶点访问顺序后，程序在这张测试图上的用时约减半。智能体将标记和后续搜索的开销一并计入分析，<strong>为改进后的算法证明了更优的最坏情况时间界</strong>。完成顶点初始化后，时间复杂度从<a href="https://arxiv.org/abs/2411.07499" rel="noopener noreferrer" target="_blank">文献中的最优界</a> <span style="white-space:nowrap"><i>Õ</i>(<i>m</i><sup>8/5</sup> + <i>t</i>)</span> 降至 <span style="white-space:nowrap"><i>Õ</i>(<i>m</i><sup>11/7</sup> + <i>t</i>)</span>，其中 m 为边数，t 为六环数（附录 A.1）。</p>
 <p>在六环问题上，实测暴露的瓶颈促使智能体分析两条路径成环的必要条件。智能体又把这一条件转化为剪枝规则，在下一轮实验中检验改进的效果。<strong>面对其他前沿研究问题，LLM 智能体能否通过这样的迭代，在同一个算法上取得更好的实测表现和更强的理论保证？</strong></p>
 <p>为评价这种能力，我们提出 FrontierAM（AM 指 Applied Mathematics，应用数学）。领域专家从自己的研究中提出问题，并提供强参照实现。十道实验题考察智能体能把程序优化到什么水平。另十道双考题要求智能体在四小时内交付算法说明、代码与证明。我们核对代码和证明是否对应同一算法，再综合评价两项成果。</p>
 <p>最强的两个模型各自在十道实验题中的八道上超过人类强实现。双考的 117 次作答中，只有 6 次综合成绩超过人类参照。尤其值得注意的是，两份理论贡献最高的答卷在实测中也都超过了强参照，但两份程序都改变了证明所依赖的决策规则。</p>
