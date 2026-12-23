@@ -231,10 +231,10 @@ if(byId('replay-data')){
    byId('replay-count').textContent=peaks+' / '+rows.length+' 超过 50';
    let svg='<svg role="img" aria-label="'+current().name+'在四小时内的变化" viewBox="0 0 '+width+' '+height+'">';
    for (const s of (average?[0,20,40,50,60]:[0,25,50,75,100])){
-     svg+='<path d="M32 '+y(s)+'H'+x(240)+'" '+(s===50?'stroke="#617571" stroke-dasharray="5 4"':'stroke="#dfe7e6"')+'/><text x="24" y="'+(y(s)+4)+'" text-anchor="end">'+s+'</text>';
+     svg+='<path d="M32 '+y(s)+'H'+x(240)+'" '+(s===50?'stroke="#596b86" stroke-dasharray="5 4"':'stroke="#dce5f3"')+'/><text x="24" y="'+(y(s)+4)+'" text-anchor="end">'+s+'</text>';
    }
-   for(const m of [0,60,120,180,240])svg+='<path d="M'+x(m)+' 18V'+y(0)+'" stroke="#dfe7e6"/><text x="'+x(m)+'" y="'+(height-8)+'" text-anchor="middle">'+m+'</text>';
-   svg+='<path stroke="#586664" d="M'+x(t)+' 11V'+y(0)+'"/>';
+   for(const m of [0,60,120,180,240])svg+='<path d="M'+x(m)+' 18V'+y(0)+'" stroke="#dce5f3"/><text x="'+x(m)+'" y="'+(height-8)+'" text-anchor="middle">'+m+'</text>';
+   svg+='<path stroke="#506381" d="M'+x(t)+' 11V'+y(0)+'"/>';
    for(const row of rows.slice().reverse().sort((a,b)=>Number(a.model===model.value)-Number(b.model===model.value))){
      const focus=row.model===model.value,dim=model.value&&!focus;
      const d=row.steps.map(([s,v])=>'H'+x(s/60)+'V'+y(v)).join('');
