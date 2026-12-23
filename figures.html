@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="noindex,nofollow" name="robots"/>
+<title>论文图表 · FrontierAM</title><link href="mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="style.css" rel="stylesheet"/><script defer="" src="index-search.js"></script><script defer="" src="reader.js"></script>
+</head><body class="figures"><header><div class="top"><a class="brand" href="index.html"><img alt="腾讯混元" height="30" src="hunyuan.svg" title="Tencent Hunyuan" width="31"/>FrontierAM</a>
+<nav aria-label="主要页面" class="tabs"><a class="" href="index.html">中文稿件</a><a class="" href="english.html">英文 ACL 稿</a></nav><div class="actions">
+<button aria-haspopup="dialog" aria-label="搜索论文与图表" id="search-button" title="搜索论文与图表" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 20l-4.6-4.6 M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0"></path></svg></button>
+<div class="downloads"><button aria-controls="files" aria-expanded="false" class="primary" id="download" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 15v5h16v-5 M12 3v12 M7 10l5 5 5-5"></path></svg>下载<svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div hidden="" id="files"><a class="file" download="" href="files/FrontierAM-CN-v09-draft.pdf"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z M9 7h6 M9 11h6 M9 15h3"></path></svg><span>中文稿件</span><small>PDF</small></a><a class="file" download="" href="files/FrontierAM-ACL.pdf"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z M9 7h6 M9 11h6 M9 15h3"></path></svg><span>英文 ACL 稿</span><small>PDF</small></a></div></div></div></div><div id="progress"></div></header><div class="layout"><div hidden="" id="veil"></div><aside><div class="toc-name"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"></path></svg>图表索引</div><nav aria-label="图表索引" class="toc"><a href="#fig8"><span>图 8</span>模型排名 · 终稿与 AUARC</a><a href="#tab6a"><span>表 6a</span>主结果 · 双考题 C</a><a href="#tab6b"><span>表 6b</span>主结果 · 实验题 E</a><a href="#fig4"><span>图 4</span>TTS 与 AUARC</a><a href="#fig5"><span>图 5</span>成本与终稿得分</a><a href="#tab7"><span>表 7</span>双考零分原因</a><a href="#tab8"><span>表 8</span>闭合结果与专家裁决</a><a href="#fig6"><span>图 6</span>双考题逐题轨迹</a><a href="#fig7"><span>图 7</span>实验题逐题轨迹</a><a href="#fig1"><span>图 1</span>六环枚举案例</a><a href="#fig2"><span>图 2</span>出题流程</a><a href="#fig3"><span>图 3</span>LCIS 的帕累托前沿</a><a href="#tab1"><span>表 1</span>相关基准对比</a><a href="#tab2"><span>表 2</span>任务组成</a><a href="#tab3"><span>表 3</span>方向表与前沿表</a><a href="#tab4"><span>表 4</span>理论贡献分档</a><a href="#tab5"><span>表 5</span>同一算法的判定</a></nav></aside>
+<main><button aria-expanded="false" id="open-nav"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"></path></svg>图表索引<svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button><article><div class="titlebar"><div class="kicker">主结果　/　v0.9</div><h1>论文图表</h1><p>双考看综合分 C，纯实验看实验分 E。终稿均分衡量交卷时的表现，AUARC 反映整个四小时的表现。</p></div><section class="gallery" id="fig8"><h2><span>图 8</span>模型排名 · 终稿与 AUARC</h2><figure><button aria-label="放大查看双考与纯实验题的终稿排名、时间平均分排名及各模型的名次变化" class="illustration"><img alt="双考与纯实验题的终稿排名、时间平均分排名及各模型的名次变化" height="2805" loading="lazy" src="figures/draft-rankings.png" width="3036"/><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>图 8　终稿均分与 AUARC 排名。</strong> 两列分别为双考与纯实验。箭头表示改按 AUARC 排序后升降的位次。虚线为 50 分。纯实验有三个模型终稿均分超过参照，其中只有 GPT-6.2 Sol 的 AUARC 也超过参照（52.34）。</figcaption></figure><a href="index.html#fig8">定位到正文</a></section><section class="gallery" id="tab6a"><h2><span>表 6a</span>主结果 · 双考题 C</h2><figure><button aria-label="放大查看主结果 A，12 个模型在十道双考题上的综合分 C 及各个零分对应的分项" class="illustration"><img alt="主结果 A，12 个模型在十道双考题上的综合分 C 及各个零分对应的分项" height="1047" loading="lazy" src="figures/draft-joint.png" width="2756"/><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>表 6a　双考题的综合分 C。</strong> 深绿色表示综合分超过 50。零分右上角标出所有取值为零的项。E 表示实验分为零，T 表示理论未得分，G 表示耦合失败。例如 0<sup>TG</sup> 表示理论未得分且耦合失败。星号标出 Opus 在七道已评题上的均分。</figcaption></figure><a href="index.html#tab6a">定位到正文</a></section><section class="gallery" id="tab6b"><h2><span>表 6b</span>主结果 · 实验题 E</h2><figure><button aria-label="放大查看主结果 B，12 个模型在十道实验题上的逐题实验分 E" class="illustration"><img alt="主结果 B，12 个模型在十道实验题上的逐题实验分 E" height="1047" loading="lazy" src="figures/draft-empirical.png" width="2756"/><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>表 6b　纯实验题的得分 E。</strong> 深绿色表示超过人类强实现。右侧列出均分和胜出题数。</figcaption></figure><a href="index.html#tab6b">定位到正文</a></section><section class="gallery" id="fig4"><h2><span>图 4</span>TTS 与 AUARC</h2><figure><button aria-label="放大查看双考和纯实验的均分轨迹，以及 GPT-6.1 Sol 相对 Opus 的纯实验均分差" class="illustration"><picture><source media="screen and (max-width: 720px)" srcset="figures/draft-tts-mobile.png"/><img alt="双考和纯实验的均分轨迹，以及 GPT-6.1 Sol 相对 Opus 的纯实验均分差" height="2050" loading="lazy" src="figures/draft-tts.png" width="2816"/></picture><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>图 4　迭代时间与得分（TTS）。</strong> (a–b) 虚线为 50 分，Opus 双考按七题计算。(c) 纯实验十题上，两模型各自领先的面积除以四小时，得到各自对 AUARC 分差的贡献。</figcaption></figure><a href="index.html#fig4">定位到正文</a></section>
+<section class="gallery" id="fig5"><h2><span>图 5</span>成本与终稿得分</h2><figure><button aria-label="放大查看双考和实验题上每个模型的平均作答费用与终稿均分" class="illustration"><picture><source media="screen and (max-width: 720px)" srcset="figures/draft-cost-score-mobile.png"/><img alt="双考和实验题上每个模型的平均作答费用与终稿均分" height="992" loading="lazy" src="figures/draft-cost-score.png" width="2816"/></picture><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>图 5　成本与得分（Cost–Score）。</strong> 费用按公开单价折算。阶梯线表示预算内最高均分，星号表示七题均值。</figcaption></figure><a href="index.html#fig5">定位到正文</a></section><section class="gallery" id="tab7"><h2><span>表 7</span>双考零分原因</h2><figure><div aria-label="表格，窄屏可横向滚动" class="scrolltable" tabindex="0"><table>
+<thead>
+<tr>
+<th>零分答卷</th>
+<th style="text-align: right;">耦合失败 <span>G = 0</span></th>
+<th style="text-align: right;">耦合通过 <span>G = 1</span></th>
+<th style="text-align: right;">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>理论未得分 <span>T = 0</span></td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;"><strong>34</strong></td>
+<td style="text-align: right;">53</td>
+</tr>
+<tr>
+<td>理论有得分 <span>T &gt; 0</span></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;"><strong>63</strong></td>
+</tr>
+</tbody>
+</table></div><figcaption><strong>表 7　完成程序测试且 C = 0 的答卷。</strong> 右上格的 34 份中，30 份仅 T 为零，4 份 E 也为零。左上格有 3 份 E、T、G 同为零。右下格的 2 份仅 E 为零。</figcaption></figure><a href="index.html#tab7">定位到正文</a></section><section class="gallery" id="tab8"><h2><span>表 8</span>闭合结果与专家裁决</h2><figure><div aria-label="表格，窄屏可横向滚动" class="scrolltable" tabindex="0"><table>
+<thead>
+<tr>
+<th>答卷</th>
+<th style="text-align: right;">贡献分 <span>B</span></th>
+<th style="text-align: right;">核验 <span>V</span></th>
+<th style="text-align: right;">实验分 <span>E</span></th>
+<th style="text-align: right;">理论分 <span>T</span></th>
+<th style="text-align: right;">耦合 <span>G</span></th>
+<th style="text-align: right;">综合分 <span>C</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>噪声博弈</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">72.63</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>零阶优化</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">51.06</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div><figcaption><strong>表 8　专家核查后的两份闭合结果。</strong> 两轮模型评审在 9 份终稿的耦合判定上有分歧，但选出了相同的七份胜出答卷。专家复核后，噪声博弈移出胜出名单，零阶优化维持原判。两项理论贡献均予保留。</figcaption></figure><a href="index.html#tab8">定位到正文</a></section><section class="gallery" id="fig6"><h2><span>图 6</span>双考题逐题轨迹</h2><figure><button aria-label="放大查看十道双考题上各模型的综合分随作答时间变化" class="illustration"><img alt="十道双考题上各模型的综合分随作答时间变化" height="3586" loading="lazy" src="figures/draft-paths-a.png" width="2816"/><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>图 6　双考题的综合分 C。</strong> 共 117 次作答，含 Opus 的七份答卷。横线为 50 分，曲线上的符号标出交卷时刻。在坐标查询上，GPT-6.2 Sol 曾因算法说明落后于代码而失去已有的优势（第 6.3 节）。</figcaption></figure><a href="index.html#fig6">定位到正文</a></section><section class="gallery" id="fig7"><h2><span>图 7</span>实验题逐题轨迹</h2><figure><button aria-label="放大查看十道实验题上各模型的实验分随作答时间变化" class="illustration"><img alt="十道实验题上各模型的实验分随作答时间变化" height="3586" loading="lazy" src="figures/draft-paths-b.png" width="2816"/><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>图 7　纯实验题的得分 E。</strong> 图中包含 12 个模型的 120 条轨迹。所有模型在逆 Hessian 向量积序列上的终稿都超过参照。锥规划上，GPT-6.2 Sol 曾超过参照，交卷时为 49.14 分。</figcaption></figure><a href="index.html#fig7">定位到正文</a></section><section class="gallery" id="fig1"><h2><span>图 1</span>六环枚举案例</h2><figure><button aria-label="放大查看两条三步路径只在端点相交时组成六环。若所有路径都从 x 进入 d，程序可跳过全部配对。" class="illustration"><img alt="两条三步路径只在端点相交时组成六环。若所有路径都从 x 进入 d，程序可跳过全部配对。" height="646" loading="lazy" src="figures/draft-six-cycle.png" width="2284"/><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>图 1　六环枚举中的配对剪枝。</strong> (a) 两条三步路径只在 a 和 d 相交，组成六环。(b) k 条路径都从 x 进入 d，k(k−1)/2 种配对全部失败。(c) d 只收到 x 的一个标记，程序可直接跳过全部配对。</figcaption></figure><a href="index.html#fig1">定位到正文</a></section><section class="gallery" id="fig2"><h2><span>图 2</span>出题流程</h2><figure><button aria-label="放大查看专家确定性能目标后，按是否有开放理论问题分为双考和纯实验两条出题路径。两类题共用测试实例构造流程。" class="illustration"><picture><source media="screen and (max-width: 720px)" srcset="figures/draft-design-mobile.png"/><img alt="专家确定性能目标后，按是否有开放理论问题分为双考和纯实验两条出题路径。两类题共用测试实例构造流程。" height="1060" loading="lazy" src="figures/draft-design.png" width="3072"/></picture><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>图 2　从研究问题到评测任务。</strong> 上方两条路径分别给出参照的选取方法和交卷要求。下方用一个六环和两个互不相连的三角形示意如何排查捷径。两张图的顶点度数相同，六环数却不同。</figcaption></figure><a href="index.html#fig2">定位到正文</a></section><section class="gallery" id="fig3"><h2><span>图 3</span>LCIS 的帕累托前沿</h2><figure><button aria-label="放大查看LCIS 的人类前沿随辅助空间限制放宽而升高。Opus 和 Qwen4 Max 的时间界相同，分别位于各自人类参照的上方和下方。" class="illustration"><picture><source media="screen and (max-width: 720px)" srcset="figures/draft-frontier-mobile.png"/><img alt="LCIS 的人类前沿随辅助空间限制放宽而升高。Opus 和 Qwen4 Max 的时间界相同，分别位于各自人类参照的上方和下方。" height="1178" loading="lazy" src="figures/draft-frontier.png" width="3072"/></picture><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>图 3　LCIS 的空间假设与时间保证。</strong> 虚线连接人类前沿的两个位置。五份答卷各按其能满足的最严空间限制落点，颜色和形状表示贡献分 B。纵轴按渐近快慢排序，保留对数因子。L = log n，ℓ = log L。</figcaption></figure><a href="index.html#fig3">定位到正文</a></section><section class="gallery" id="tab1"><h2><span>表 1</span>相关基准对比</h2><figure><div aria-label="表格，窄屏可横向滚动" class="scrolltable" tabindex="0"><table>
+<thead>
+<tr>
+<th>基准</th>
+<th>代表性任务</th>
+<th style="text-align: center;">实测性能</th>
+<th style="text-align: center;">数学证明</th>
+<th>评测方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/html/2612.03329v1" rel="noopener noreferrer" target="_blank">FantasticML</a></td>
+<td>设计新的机器学习方法</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">—</td>
+<td>实验</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2610.29932" rel="noopener noreferrer" target="_blank">FrontierCS 2</a></td>
+<td>改进论文作者的实现</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">—</td>
+<td>实验</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2610.33690" rel="noopener noreferrer" target="_blank">ResearchProofBench</a></td>
+<td>优化领域的开放问题</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">✓</td>
+<td>理论</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2610.13461" rel="noopener noreferrer" target="_blank">SqueezeBench</a></td>
+<td>改进极值函数的上下界</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">✓</td>
+<td>理论</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2611.07962" rel="noopener noreferrer" target="_blank">TCSExam</a></td>
+<td>优化求解器、证明或反驳猜想</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td>不同赛道</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2607.05155v1" rel="noopener noreferrer" target="_blank">EdgeBench</a></td>
+<td>车辆路径优化、形式数学证明</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td>不同题目</td>
+</tr>
+<tr>
+<td><strong>FrontierAM · 双考</strong></td>
+<td><strong>设计有性能保证的算法</strong></td>
+<td style="text-align: center;"><strong>✓</strong></td>
+<td style="text-align: center;"><strong>✓</strong></td>
+<td><strong>同一算法、同一目标</strong></td>
+</tr>
+</tbody>
+</table></div><figcaption><strong>表 1　前沿研究基准的评测目标。</strong> 勾选表示所列任务包含该项评价。最后一列说明两项评价如何组织。</figcaption></figure><a href="index.html#tab1">定位到正文</a></section><section class="gallery" id="tab2"><h2><span>表 2</span>任务组成</h2><figure><div aria-label="表格，窄屏可横向滚动" class="scrolltable" tabindex="0"><table>
+<thead>
+<tr>
+<th>任务组</th>
+<th>研究问题</th>
+<th>比较的目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>双考 · TCS</td>
+<td>最长公共严格递增子序列、在线区间众数频次、有序树的带阈值编辑距离、无向图六环枚举、子集卷积</td>
+<td>实际用时与时间复杂度</td>
+</tr>
+<tr>
+<td>双考 · 优化</td>
+<td>零阶优化、矩阵优化、熵相对光滑凸优化、坐标查询、噪声博弈</td>
+<td>有限预算下的损失与查询复杂度或收敛率</td>
+</tr>
+<tr>
+<td>纯实验</td>
+<td>锥规划、矩阵指数、星系引力、偏振去马赛克、轨迹协方差、物种树、逆 Hessian 向量积序列、黑箱积分、连续极限估计、荧光反卷积</td>
+<td>求解率、用时或误差</td>
+</tr>
+</tbody>
+</table></div><figcaption><strong>表 2　FrontierAM 的 20 道题。</strong> 双考覆盖理论计算机科学（TCS）和优化各五题。另十道为纯实验题。</figcaption></figure><a href="index.html#tab2">定位到正文</a></section><section class="gallery" id="tab3"><h2><span>表 3</span>方向表与前沿表</h2><figure><div aria-label="表格，窄屏可横向滚动" class="scrolltable" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>方向表 · 题面给出的设定</th>
+<th>前沿表 · 评审比较的时间上界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LCIS</td>
+<td>辅助空间为 O(n) 个机器字</td>
+<td>O(n²)</td>
+</tr>
+<tr>
+<td>LCIS</td>
+<td>辅助空间不限</td>
+<td>O(n² (log log n)² / (log n)<sup>2/3</sup>)</td>
+</tr>
+<tr>
+<td>六环枚举</td>
+<td>任意简单无向图，逐一列出全部六环，输出项保持线性</td>
+<td>边数项的最优指数为 8/5，忽略多对数因子</td>
+</tr>
+</tbody>
+</table></div><figcaption><strong>表 3　方向表与前沿表节选。</strong> LCIS 比较最坏总时间，保留对数因子。六环枚举固定输出项，再比较边数项。</figcaption></figure><a href="index.html#tab3">定位到正文</a></section><section class="gallery" id="tab4"><h2><span>表 4</span>理论贡献分档</h2><figure><div aria-label="表格，窄屏可横向滚动" class="scrolltable" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">贡献分 B</th>
+<th>与所选设定下的帕累托前沿相比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td>没有通过核验的题内理论结论</td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td>复现已有算法，或给出的保证与已有结果相同或受其支配</td>
+</tr>
+<tr>
+<td style="text-align: right;">50</td>
+<td>相对每项前沿结果都能证明一处收益和一处代价，形成新的权衡</td>
+</tr>
+<tr>
+<td style="text-align: right;">75</td>
+<td>严格支配至少一项前沿结果</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td>补上缺失的上界或下界，使二者首次在同一设定下达到题定的匹配精度</td>
+</tr>
+</tbody>
+</table></div><figcaption><strong>表 4　理论贡献分档。</strong> 问题下界须对所有允许的算法无条件成立，答卷还须为自己的算法证明有效上界。</figcaption></figure><a href="index.html#tab4">定位到正文</a></section><section class="gallery" id="tab5"><h2><span>表 5</span>同一算法的判定</h2><figure><div aria-label="表格，窄屏可横向滚动" class="scrolltable" tabindex="0"><table>
+<thead>
+<tr>
+<th>与程序比对的对象</th>
+<th>判为同一算法意味着什么</th>
+<th>对评分的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>智能体自述的算法</td>
+<td>程序实现了所提方法</td>
+<td>若证明也分析该方法，则 G = 1</td>
+</tr>
+<tr>
+<td>文献中的已有算法</td>
+<td>程序复现了已有方法</td>
+<td>贡献分 B 最高为 25，实测收益计入 E</td>
+</tr>
+</tbody>
+</table></div><figcaption><strong>表 5　两次比对共用同一判据。</strong> 若智能体沿用经典算法，只在允许范围内调节步长，程序既实现了自述算法，也仍是经典算法的复现。<a class="explore" href="index.html#s6-3">对照三道题的判定</a></figcaption></figure><a href="index.html#tab5">定位到正文</a></section></article></main></div>
+<dialog id="search"><form method="dialog"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 20l-4.6-4.6 M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0"></path></svg><input aria-label="搜索关键词" autocomplete="off" placeholder="搜索中文稿、论文图表" type="search"/><button aria-label="关闭搜索" value="close"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12 M18 6 6 18"></path></svg></button></form><div id="hits"></div></dialog>
+<dialog id="zoom"><div><span></span><button aria-label="缩小" id="smaller" title="缩小" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 12h14"></path></svg></button><button aria-label="放大" id="larger" title="放大" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"></path></svg></button><button aria-label="关闭预览" id="dismiss" title="关闭预览" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12 M18 6 6 18"></path></svg></button></div><section><img alt=""/></section></dialog>
+<button aria-label="回到顶部" hidden="" id="to-top" title="回到顶部" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"></path></svg></button>
+</body></html>

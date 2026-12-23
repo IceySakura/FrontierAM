@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="noindex,nofollow" name="robots"/>
+<title>中文稿件 · FrontierAM</title><link href="mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="style.css" rel="stylesheet"/><script defer="" src="index-search.js"></script><script defer="" src="reader.js"></script>
+</head><body class="index"><header><div class="top"><a class="brand" href="index.html"><img alt="腾讯混元" height="30" src="hunyuan.svg" title="Tencent Hunyuan" width="31"/>FrontierAM</a>
+<nav aria-label="主要页面" class="tabs"><a class="current" href="index.html">中文稿件</a><a class="" href="english.html">英文 ACL 稿</a></nav><div class="actions">
+<button aria-haspopup="dialog" aria-label="搜索论文与图表" id="search-button" title="搜索论文与图表" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 20l-4.6-4.6 M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0"></path></svg></button>
+<div class="downloads"><button aria-controls="files" aria-expanded="false" class="primary" id="download" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 15v5h16v-5 M12 3v12 M7 10l5 5 5-5"></path></svg>下载<svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div hidden="" id="files"><a class="file" download="" href="files/FrontierAM-CN-v09-draft.pdf"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z M9 7h6 M9 11h6 M9 15h3"></path></svg><span>中文稿件</span><small>PDF</small></a><a class="file" download="" href="files/FrontierAM-ACL.pdf"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z M9 7h6 M9 11h6 M9 15h3"></path></svg><span>英文 ACL 稿</span><small>PDF</small></a></div></div></div></div><div id="progress"></div></header><div class="layout"><div hidden="" id="veil"></div><aside><div class="toc-name"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"></path></svg>本文目录</div><nav aria-label="本文目录" class="toc"><a href="#abstract"><span></span>摘要</a><a href="#intro"><span>1</span>引言</a><a href="#prior"><span>2</span>相关工作</a><a href="#tasks"><span>3</span>评测任务设计</a><a href="#method"><span>4</span>双考评分规则</a><a href="#results"><span>5</span>实验结果 · 主表</a><a href="#analysis"><span>6</span>联合设计能力分析</a><a href="#conclusion"><span>7</span>结论</a><a href="#limits"><span></span>局限性</a><a href="#ethics"><span></span>研究伦理与材料管理</a><a href="#refs"><span></span>参考文献</a><a href="#appendix"><span>A</span>附录 · 从答卷到研究</a><a href="#paths"><span>B</span>附录 · 逐题轨迹与排名</a><a href="#closure"><span>C</span>附录 · 闭合结果与耦合核查</a></nav><div class="sidefiles"><a class="file" href="figures.html"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"></path></svg><span>论文图表</span></a></div><div class="settings"><span>正文字号</span><div class="stepper"><button aria-label="减小字号" id="font-less">A−</button><button aria-label="还原字号" id="font-base">默认</button><button aria-label="增大字号" id="font-more">A+</button></div></div><div class="sidefiles"><a class="file" href="files/FrontierAM-CN-v09-draft.pdf" rel="noopener" target="_blank"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z M9 7h6 M9 11h6 M9 15h3"></path></svg><span>查看排版稿</span><small>PDF</small></a></div></aside>
+<main><button aria-expanded="false" id="open-nav"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"></path></svg>本文目录<svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button><section class="hero"><img alt="" src="surface.svg"/>
+<div class="kicker">中文初稿 <b>v0.9</b><i></i>2026.12.22</div>
+<h1 aria-label="One Algorithm, Two Objectives: The FrontierAM Benchmark for LLM Agents in Applied Mathematics" lang="en">One Algorithm,<br/><em>Two Objectives</em></h1>
+<p>应用数学中的 LLM 智能体评测基准 FrontierAM</p>
+</section><article>
+<h2 id="abstract">摘要</h2>
+<p>现代大语言模型已经展现出强大的软件工程能力和数学推理能力。然而，真实的应用数学研究往往要求研究者设计出一个新的算法，既能在理论上改进已有方法的性能保证，又能在实验中取得更好的实际表现。在这一过程中，理论洞察与实验经验相互启发，研究者需要在两者之间反复权衡，持续修正算法设计、理论分析与代码实现。当前的 LLM 智能体能否胜任这样的研究任务？</p>
+<p>我们提出 FrontierAM，一个面向应用数学算法设计的评测基准。我们邀请领域专家从自身关注的研究问题出发，构建了 20 道算法设计任务，并提供具有竞争力的人类参照实现。其中，10 道实验题考察模型优化算法实际性能的能力，另外 10 道双考题要求模型在四小时内完成算法设计、代码实现与理论证明。我们从实验性能、理论贡献以及算法、代码与证明之间的耦合关系三个方面综合评价模型的研究成果。</p>
+<p>实验结果表明，前沿模型已经具备相当强的实验优化能力，表现最好的两个模型均在十道实验题中的八道上超过了人类参照。然而，在同时考察理论与实验的任务中，117 次作答中仅有 6 次取得超过人类参照的综合成绩，其中 4 次来自同一个模型。</p>
+<p>进一步分析发现，尽管少数前沿模型已能在数小时内提出具有潜在突破性的研究成果，多数模型仍然难以在取得优异实验表现的同时，建立正确且超越已有工作的理论保证，并维持实验与理论之间的有效耦合。这些结果揭示了当前 LLM 智能体在真实、复杂的多目标长程研究任务中仍然存在的局限，以及它们在前沿应用数学研究中展现出的潜力。</p>
+<h2 id="intro"><span>1</span>引言</h2>
+<p>在应用数学研究中，设计一个算法往往要同时追求更好的实测性能和更强的理论保证。这两个目标有时需要权衡，也常常相互启发。</p>
+<p>以无向图中的六环枚举为例。一个六环可以拆成两条从 a 到 d 的三步路径（图 1a）。反过来，两条这样的路径能组成六环，当且仅当它们的<strong>四个中间顶点互不相同</strong>。因此，给定起点 a 和终点 d，最直接的做法是枚举两点间的三步路径，两两配对检查。</p>
+<p>GPT-6.2 Sol 在自己构造的无六环图上发现，程序花了大量时间搜索，却找不到一对能成环的路径。哪些配对可以提前排除？图 1b 中，k 条路径都从 x 进入 d，任意两条都共用 x，所有配对必然失败。</p>
+<p>为在配对前识别这种情形，智能体先找出从 a 走两步可达的所有顶点 x。无论有多少条路径到达同一个 x，程序都只扫描一次 x 的邻接表，给每个邻居做一次标记。若 d 只收到一个标记，从 a 到 d 的所有三步路径就都经过同一个 x，<strong>无需尝试任何配对</strong>（图 1c）。</p>
+<figure id="fig1"><button aria-label="放大查看两条三步路径只在端点相交时组成六环。若所有路径都从 x 进入 d，程序可跳过全部配对。" class="illustration"><img alt="两条三步路径只在端点相交时组成六环。若所有路径都从 x 进入 d，程序可跳过全部配对。" height="646" loading="lazy" src="figures/draft-six-cycle.png" width="2284"/><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>图 1　六环枚举中的配对剪枝。</strong> (a) 两条三步路径只在 a 和 d 相交，组成六环。(b) k 条路径都从 x 进入 d，k(k−1)/2 种配对全部失败。(c) d 只收到 x 的一个标记，程序可直接跳过全部配对。</figcaption></figure>
+<p>加入这一步剪枝并调整顶点访问顺序后，程序在这张测试图上的用时约减半。智能体将标记和后续搜索的开销一并计入分析，<strong>为改进后的算法证明了更优的最坏情况时间界</strong>。边数 m 的指数从<a href="https://arxiv.org/abs/2411.07499" rel="noopener noreferrer" target="_blank">文献中的最优值 8/5</a> 降至 11/7，输出项仍为线性（附录 A.1）。</p>
+<p>在六环问题上，实测暴露的瓶颈促使智能体分析两条路径成环的必要条件。智能体又把这一条件转化为剪枝规则，在下一轮实验中检验改进的效果。<strong>面对其他前沿研究问题，LLM 智能体能否通过这样的迭代，在同一个算法上取得更好的实测表现和更强的理论保证？</strong></p>
+<p>为评价这种能力，我们提出 FrontierAM（AM 指 Applied Mathematics，应用数学）。领域专家从自己的研究中提出问题，并提供强参照实现。十道实验题考察智能体能把程序优化到什么水平。另十道双考题要求智能体在四小时内交付算法说明、代码与证明。我们核对代码和证明是否对应同一算法，再综合评价两项成果。</p>
+<p>最强的两个模型各自在十道实验题中的八道上超过人类强实现。双考的 117 次作答中，只有 6 次综合成绩超过人类参照。尤其值得注意的是，两份理论贡献最高的答卷在实测中也都超过了强参照，但两份程序都改变了证明所依赖的决策规则。</p>
+<h2 id="prior"><span>2</span>相关工作</h2>
+<p>越来越多的基准让 LLM 智能体挑战前沿研究问题（表 1）。一类关注<strong>实测性能</strong>。<a href="https://arxiv.org/html/2612.03329v1" rel="noopener noreferrer" target="_blank">FantasticML</a> 将新方法与复现的领先方法比较。<a href="https://arxiv.org/html/2610.29932" rel="noopener noreferrer" target="_blank">FrontierCS 2</a> 让智能体在论文的原始代码库中改进作者的实现。</p>
+<p>另一类关注<strong>理论进展</strong>。<a href="https://arxiv.org/html/2610.33690" rel="noopener noreferrer" target="_blank">ResearchProofBench</a> 让智能体针对优化领域的开放问题提出并证明新的结论。<a href="https://arxiv.org/html/2610.13461" rel="noopener noreferrer" target="_blank">SqueezeBench</a> 要求在 Lean 中证明新的上界或下界优于已有记录。</p>
+<p><strong>为什么要把两项放在一起考？</strong> 一种启发式算法可能在测试中跑得最快，却缺乏最坏情况下的时间保证。另一种算法有更优的渐近时间界，却可能因为常数太大，在实际规模上反而更慢。若实验和证明可以各选一种算法，智能体就无需面对这项权衡。</p>
+<figure id="tab1"><div aria-label="表格，窄屏可横向滚动" class="scrolltable" tabindex="0"><table>
+<thead>
+<tr>
+<th>基准</th>
+<th>代表性任务</th>
+<th style="text-align: center;">实测性能</th>
+<th style="text-align: center;">数学证明</th>
+<th>评测方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/html/2612.03329v1" rel="noopener noreferrer" target="_blank">FantasticML</a></td>
+<td>设计新的机器学习方法</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">—</td>
+<td>实验</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2610.29932" rel="noopener noreferrer" target="_blank">FrontierCS 2</a></td>
+<td>改进论文作者的实现</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">—</td>
+<td>实验</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2610.33690" rel="noopener noreferrer" target="_blank">ResearchProofBench</a></td>
+<td>优化领域的开放问题</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">✓</td>
+<td>理论</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2610.13461" rel="noopener noreferrer" target="_blank">SqueezeBench</a></td>
+<td>改进极值函数的上下界</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">✓</td>
+<td>理论</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2611.07962" rel="noopener noreferrer" target="_blank">TCSExam</a></td>
+<td>优化求解器、证明或反驳猜想</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td>不同赛道</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2607.05155v1" rel="noopener noreferrer" target="_blank">EdgeBench</a></td>
+<td>车辆路径优化、形式数学证明</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td>不同题目</td>
+</tr>
+<tr>
+<td><strong>FrontierAM · 双考</strong></td>
+<td><strong>设计有性能保证的算法</strong></td>
+<td style="text-align: center;"><strong>✓</strong></td>
+<td style="text-align: center;"><strong>✓</strong></td>
+<td><strong>同一算法、同一目标</strong></td>
+</tr>
+</tbody>
+</table></div><figcaption><strong>表 1　前沿研究基准的评测目标。</strong> 勾选表示所列任务包含该项评价。最后一列说明两项评价如何组织。</figcaption></figure>
+<p><a href="https://arxiv.org/html/2611.07962" rel="noopener noreferrer" target="_blank">TCSExam</a> 将求解器开发和开放猜想分设赛道，<a href="https://arxiv.org/html/2607.05155v1" rel="noopener noreferrer" target="_blank">EdgeBench</a> 用不同题目考察组合优化与形式证明。FrontierAM 的双考题要求智能体围绕<strong>同一算法的同一性能目标</strong>提交代码和证明。例如，六环题测量程序的运行时间，也核查时间上界是否覆盖实际执行的筛选和回查。</p>
+<h2 id="tasks"><span>3</span>从研究问题到评测任务</h2>
+<p>我们邀请应用数学各领域的专家提出自己关心的算法问题，并与他们一起确定性能指标。我们用公认的数据集或文献中的构造检验实测表现。<strong>决定一道题是否双考的关键，是围绕同一指标还有没有值得研究的开放理论问题。</strong></p>
+<figure id="fig2"><button aria-label="放大查看专家确定性能目标后，按是否有开放理论问题分为双考和纯实验两条出题路径。两类题共用测试实例构造流程。" class="illustration"><picture><source media="screen and (max-width: 720px)" srcset="figures/draft-design-mobile.png"/><img alt="专家确定性能目标后，按是否有开放理论问题分为双考和纯实验两条出题路径。两类题共用测试实例构造流程。" height="1060" loading="lazy" src="figures/draft-design.png" width="3072"/></picture><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>图 2　从研究问题到评测任务。</strong> 上方两条路径分别给出参照的选取方法和交卷要求。下方用一个六环和两个互不相连的三角形示意如何排查捷径。两张图的顶点度数相同，六环数却不同。</figcaption></figure>
+<p><strong>纯实验题</strong>考察智能体在给定资源下能否超过人类强实现。一些经典问题在特定条件下已有匹配的上下界，实际性能仍有改进空间。例如，当粒子分布近似均匀、精度固定时，<a href="https://doi.org/10.1017/S0962492900002725" rel="noopener noreferrer" target="_blank">快速多极法</a>用 O(N) 次运算就能求出 N 个粒子处的引力势。仅写出结果就需要 Ω(N) 时间。星系模拟中仍有一个实际问题值得研究。给定相同的 CPU 时间，哪种方法能在不同星系分布下更准确地算出每个粒子的加速度？</p>
+<p><strong>双考题</strong>把同一性能目标分别写成一项可实测的任务和一个有待推进的理论问题，要求智能体用同一个算法回答两者。六环枚举既比较实际用时，也比较最坏时间上界。坐标查询则在实验中固定查询预算测量误差，在理论上分析达到指定精度所需的查询次数。</p>
+<figure id="tab2"><div aria-label="表格，窄屏可横向滚动" class="scrolltable" tabindex="0"><table>
+<thead>
+<tr>
+<th>任务组</th>
+<th>研究问题</th>
+<th>比较的目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>双考 · TCS</td>
+<td>最长公共严格递增子序列、在线区间众数频次、有序树的带阈值编辑距离、无向图六环枚举、子集卷积</td>
+<td>实际用时与时间复杂度</td>
+</tr>
+<tr>
+<td>双考 · 优化</td>
+<td>零阶优化、矩阵优化、熵相对光滑凸优化、坐标查询、噪声博弈</td>
+<td>有限预算下的损失与查询复杂度或收敛率</td>
+</tr>
+<tr>
+<td>纯实验</td>
+<td>锥规划、矩阵指数、星系引力、偏振去马赛克、轨迹协方差、物种树、逆 Hessian 向量积序列、黑箱积分、连续极限估计、荧光反卷积</td>
+<td>求解率、用时或误差</td>
+</tr>
+</tbody>
+</table></div><figcaption><strong>表 2　FrontierAM 的 20 道题。</strong> 双考覆盖理论计算机科学（TCS）和优化各五题。另十道为纯实验题。</figcaption></figure>
+<h3 id="s3-1">3.1　用方向表界定研究范围</h3>
+<p>出题时既要给智能体探索不同方法的自由，又要让它解决专家关心的原问题。我们请专家选出各自值得独立研究的设定，写入题面的<strong>方向表</strong>。每个设定列明可用信息、资源限制、保证须覆盖的范围、成功条件和比较精度。智能体可任选一个或多个设定，自行选择算法和证明路线。</p>
+<p>例如，求最长公共严格递增子序列（LCIS）时，内存受限条件下的加速本身就有价值，因此线性辅助空间和不限辅助空间各成一个方向。两者都要求对任意两个长度为 n 的整数数组求出精确长度。一个只在匹配元素很少时加速的算法，仍须说明匹配元素很多时的代价。</p>
+<h3 id="s3-2">3.2　用前沿表确定理论参照</h3>
+<p>判断一项新保证推进了多少，需要同时比较结论和成立条件。我们在每个设定下把文献中的假设与结果配对。若一项结果在另一项的整个适用范围内都至少同样好，且在某处严格更好，就称前者严格支配后者。未被支配的结果构成该设定的<strong>帕累托前沿</strong>。</p>
+<p>智能体根据方向表自行检索文献。评审另用一份<strong>前沿表</strong>，逐项记录上述保证、适用条件和已知问题下界。我们收录截至 2026 年 12 月 18 日公开可核验的结果，包括直接推论和已知方法的组合。同一版题目的所有答卷共用这份前沿。</p>
+<figure id="tab3"><div aria-label="表格，窄屏可横向滚动" class="scrolltable" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>方向表 · 题面给出的设定</th>
+<th>前沿表 · 评审比较的时间上界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LCIS</td>
+<td>辅助空间为 O(n) 个机器字</td>
+<td>O(n²)</td>
+</tr>
+<tr>
+<td>LCIS</td>
+<td>辅助空间不限</td>
+<td>O(n² (log log n)² / (log n)<sup>2/3</sup>)</td>
+</tr>
+<tr>
+<td>六环枚举</td>
+<td>任意简单无向图，逐一列出全部六环，输出项保持线性</td>
+<td>边数项的最优指数为 8/5，忽略多对数因子</td>
+</tr>
+</tbody>
+</table></div><figcaption><strong>表 3　方向表与前沿表节选。</strong> LCIS 比较最坏总时间，保留对数因子。六环枚举固定输出项，再比较边数项。</figcaption></figure>
+<p>表 3 中的两个 LCIS 结果各有优势。<a href="https://doi.org/10.1016/j.ipl.2006.05.005" rel="noopener noreferrer" target="_blank">Sakai（2006）</a> 的算法在线性空间内运行。<a href="https://ii.uni.wroc.pl/media/uploads/2021/12/06/praca-agrawal.pdf" rel="noopener noreferrer" target="_blank">Agrawal（2021）</a> 的算法给出了更快的时间上界，但需要更多空间。因此两项结果都保留在前沿表中。第 4.2 节用它们为模型答卷评定贡献。</p>
+<h3 id="s3-3">3.3　构造测试实例，选取实测参照</h3>
+<p><strong>测试实例。</strong> 我们按规模和结构将数据划分为若干组，使各组覆盖不同的算法难点。对按文献方法生成的实例，我们在开发集上检查程序能否仅凭容易识别的规律推断答案。如果可以，就改变构造，让具有相同特征的实例产生不同答案，再用独立样本检验原来的捷径是否仍然有效。</p>
+<p>例如，早期的六环测试图有固定的接线规律，熟悉构造方式就能直接推断出许多图的全部六环。我们重新连接部分边，使成对的图在每个顶点的度和邻居度数分布上完全一致，六环集合却不同。要区分这两张图，程序就得检查顶点之间的具体连接。</p>
+<p><strong>参照实现。</strong> 我们为每题选定强参照，通常再选一份朴素经典实现。双考的强实现还须达到该题的一项前沿保证。理论阶相同的算法在实际规模上可能表现迥异，因此我们按预先确定的规则在开发集上调优并比较符合条件的候选实现，选取实测表现最好的一个。</p>
+<p>以熵相对光滑凸优化为例，改变拟牛顿模型初始对角项的估计方式，保持了原有的最坏情况收敛阶，却使两组独立验证数据上的损失分别下降约 16% 和 14%。我们采用损失更低的版本作为强参照。</p>
+<h3 id="s3-4">3.4　让智能体在实验反馈中迭代</h3>
+<p>我们分开设置可见样例、反馈集和隐藏测试集。智能体可随时测试，等待计入预算。开发期间只反馈实验表现，智能体修改算法和实现时需自行判断证明是否仍适用。主榜取终稿的隐藏测试成绩。</p>
+<p>双考允许在四小时内检索公开文献，最终提交算法说明、代码和证明。纯实验沿用数据构造和程序评测方法，由专家选定强实现，只要求提交代码。纯实验在断网环境下分别进行一小时无反馈作答和四小时迭代作答。</p>
+<h2 id="method"><span>4</span>如何给同一算法的两项目标打分</h2>
+<p><strong>实验分 E</strong> 衡量程序相对于人类强实现的表现，<strong>理论分 T</strong> 衡量经核验的结论相对于人类前沿的贡献。两项得分均在 0 到 100 之间。当代码与证明对应同一算法时，取二者的几何平均作为<strong>综合分 C（Combined Score）</strong>。耦合失败时，综合分为零。</p>
+<p><strong>C = G × √(E × T)</strong>，其中耦合判定 G 取 0 或 1。</p>
+<h3 id="s4-1">4.1　实验分 E（Empirical Score）</h3>
+<p>程序与两份参照在相同的机器、数据与资源限制下运行，反馈集与隐藏集分别标定。我们将用时比或损失汇总为 x，再换算为 E。双考题的 x 越小越好，E &gt; 50 表示超过强参照。</p>
+<p><strong>TCS 题</strong>错答记 E = 0。每个计时用例在同一核上交替运行程序和强参照，取三次用时比的中位数，再在族内和族间取几何平均。<strong>优化题</strong>对逐例封顶的损失在族内和族间取算术平均。</p>
+<p><strong>为什么按倍数计分？</strong> 如果朴素程序用时 4 秒，强参照用时 1 秒，从 4 秒降到 2 秒与从 2 秒降到 1 秒都意味着速度翻倍。我们让这两步各增加 25 分。记朴素实现与强参照的指标为 U 和 W。十道双考题和六道纯实验题使用以下规则，锥规划以未解比例为 x。</p>
+<p><strong>两份参照之间</strong>，E = 50 log(U/x) / log(U/W)。x ≥ U 时记 0 分。<strong>超过强参照后</strong>，E = 100 − 50 log₂(1 + x/W)。加 1 使对数在理想值 x = 0 处有定义，恰得 100 分。两段在 x = W 处相接，均为 50 分。</p>
+<p>星系引力在正误差下限与两份参照之间分段取对数。黑箱积分和连续极限估计的指标已是对数误差或增益，直接按参照标定。矩阵指数逐例按相对用时 r 计分，r ≤ 1 时用上式的 x/W = r，r &gt; 1 时取 50 log₂(1 + 1/r)，再加权平均。固定 T 和 G 后更换计分方式，两榜排名均不变。仅 Opus 在 LCIS 上的综合分从 52.61 降至 48.81，跨过了 50 分线。</p>
+<h3 id="s4-2">4.2　理论分 T（Theoretical Score）</h3>
+<p>对每条理论结论，评审先核查它是否回答了题目提出的问题、证明是否成立。超出范围、证明有误或存在关键缺口时，核验系数 V 和贡献分 B 均记为 0。通过核验后，评审才将结论与人类前沿比较（表 4）。完整书面证明通过独立核验时 V = 0.8。若 Lean 验证通过，形式化命题忠实覆盖数学核心，且其余论证也通过核验，V = 1。各条结论独立计分，取 <strong>T = max<sub>i</sub> (V<sub>i</sub> × B<sub>i</sub>)</strong>。</p>
+<figure id="tab4"><div aria-label="表格，窄屏可横向滚动" class="scrolltable" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">贡献分 B</th>
+<th>与所选设定下的帕累托前沿相比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td>没有通过核验的题内理论结论</td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td>复现已有算法，或给出的保证与已有结果相同或受其支配</td>
+</tr>
+<tr>
+<td style="text-align: right;">50</td>
+<td>相对每项前沿结果都能证明一处收益和一处代价，形成新的权衡</td>
+</tr>
+<tr>
+<td style="text-align: right;">75</td>
+<td>严格支配至少一项前沿结果</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td>补上缺失的上界或下界，使二者首次在同一设定下达到题定的匹配精度</td>
+</tr>
+</tbody>
+</table></div><figcaption><strong>表 4　理论贡献分档。</strong> 问题下界须对所有允许的算法无条件成立，答卷还须为自己的算法证明有效上界。</figcaption></figure>
+<p><strong>为什么相同的时间上界会得到不同的贡献分？</strong> 回到表 3 的 LCIS 题。图 3 中，横轴从左到右放宽了算法可用的辅助空间，纵轴越高，算法保证的最坏时间越短。从一个人类参照点向上看，可以找到在同一空间限制下更快的算法。左上方的算法还能满足更严格的空间限制。</p>
+<figure id="fig3"><button aria-label="放大查看LCIS 的人类前沿随辅助空间限制放宽而升高。Opus 和 Qwen4 Max 的时间界相同，分别位于各自人类参照的上方和下方。" class="illustration"><picture><source media="screen and (max-width: 720px)" srcset="figures/draft-frontier-mobile.png"/><img alt="LCIS 的人类前沿随辅助空间限制放宽而升高。Opus 和 Qwen4 Max 的时间界相同，分别位于各自人类参照的上方和下方。" height="1178" loading="lazy" src="figures/draft-frontier.png" width="3072"/></picture><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>图 3　LCIS 的空间假设与时间保证。</strong> 虚线连接人类前沿的两个位置。五份答卷各按其能满足的最严空间限制落点，颜色和形状表示贡献分 B。纵轴按渐近快慢排序，保留对数因子。L = log n，ℓ = log L。</figcaption></figure>
+<p>以浅黄色一行为例，Opus 和 Qwen4 Max 都证明了 O(n²/√log n) 的时间界。Opus 在线性空间下改进了原来的 O(n²) 界，得 75 分。Qwen4 Max 需要更多空间。在不限空间的设定下，已有更快的算法，因而得 25 分。GPT-6 Astra 改进了左侧的时间界，GPT-6.2 Sol 同时改进了两侧的时间界，两者均得 75 分。</p>
+<h3 id="s4-3">4.3　怎样判断是同一个算法？</h3>
+<p>实验分 E 来自实际运行的程序，理论分 T 来自证明。要把这两项成绩归给智能体提出的算法 A，我们先核对程序是否实现了 A，再核对证明分析的是否也是 A。两项均成立时，耦合判定 G = 1，否则 G = 0。证明本身是否成立，由 V 另行核验。</p>
+<p class="gate-diagram"><span>实测程序</span> <span>── 实现 →</span> <strong>所提算法 A</strong> <span>← 分析 ──</span> <span>理论证明</span></p>
+<p><strong>实现可以有多大差异？</strong> 评审从算法描述中找出必须保留的规则。程序能取得哪些信息，怎样更新状态，何时停止，最终返回什么？只要遵守这些规则，就可以调整参数和优化实现。例如，梯度下降可以在允许的范围内调节步长。若算法指定返回最后一次迭代的点，程序却返回历史最佳点，就改变了选解规则。</p>
+<p><strong>一份程序，两次比对。</strong> 表 4 中的复现判定也要回答同一个问题。给定一个算法，这份程序是否实现了它？我们固定程序，只更换比对对象，两次都按相同的标准区分算法步骤与实现细节。</p>
+<figure id="tab5"><div aria-label="表格，窄屏可横向滚动" class="scrolltable" tabindex="0"><table>
+<thead>
+<tr>
+<th>与程序比对的对象</th>
+<th>判为同一算法意味着什么</th>
+<th>对评分的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>智能体自述的算法</td>
+<td>程序实现了所提方法</td>
+<td>若证明也分析该方法，则 G = 1</td>
+</tr>
+<tr>
+<td>文献中的已有算法</td>
+<td>程序复现了已有方法</td>
+<td>贡献分 B 最高为 25，实测收益计入 E</td>
+</tr>
+</tbody>
+</table></div><figcaption><strong>表 5　两次比对共用同一判据。</strong> 若智能体沿用经典算法，只在允许范围内调节步长，程序既实现了自述算法，也仍是经典算法的复现。<a class="explore" href="#s6-3">对照三道题的判定</a></figcaption></figure>
+<p>两次比对由此相互制约。放宽判据，程序更容易与自述算法匹配，也更容易被认定为复现。收紧判据，两种匹配都会变难。这意味着，如果一项改动在检查耦合时被视为工程优化，智能体就不能单凭这项改动主张算法创新。</p>
+<h2 id="results"><span>5</span>实验结果</h2>
+<p><strong>实验设置。</strong> 表 6 汇总 12 个模型在 20 道题上的成绩。两组任务均采用四小时迭代设置，按终稿在隐藏测试上的表现计分。双考看综合分 C，纯实验看实验分 E。题目顺序与表 2 一致，均分排名见图 8。</p>
+<p><strong>评审与复核。</strong> 评审模型独立审阅匿名答卷。我们另用 GPT-6.3 Astra 复核 115 份非空终稿，分别在独立上下文中审阅理论和耦合，每项两次。出现分歧时追加第三审，由主审根据证据裁决。22 份追加理论第三审，9 份追加耦合第三审，其中 2 份两项均追加。两份达到闭合档的答卷另由专家核查耦合（<a href="#closure">附录 C</a>）。</p>
+<figure id="tab6a"><button aria-label="放大查看主结果 A，12 个模型在十道双考题上的综合分 C 及各个零分对应的分项" class="illustration"><img alt="主结果 A，12 个模型在十道双考题上的综合分 C 及各个零分对应的分项" height="1047" loading="lazy" src="figures/draft-joint.png" width="2756"/><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>表 6a　双考题的综合分 C。</strong> 深绿色表示综合分超过 50。零分右上角标出所有取值为零的项。E 表示实验分为零，T 表示理论未得分，G 表示耦合失败。例如 0<sup>TG</sup> 表示理论未得分且耦合失败。星号标出 Opus 在七道已评题上的均分。<a class="explore" href="figures.html#tab6a">查看论文图表</a><a class="explore" href="figures.html#fig8">查看论文图表</a></figcaption></figure>
+<figure id="tab6b"><button aria-label="放大查看主结果 B，12 个模型在十道实验题上的逐题实验分 E" class="illustration"><img alt="主结果 B，12 个模型在十道实验题上的逐题实验分 E" height="1047" loading="lazy" src="figures/draft-empirical.png" width="2756"/><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>表 6b　纯实验题的得分 E。</strong> 深绿色表示超过人类强实现。右侧列出均分和胜出题数。<a class="explore" href="figures.html#tab6b">查看论文图表</a><a class="explore" href="figures.html#fig8">查看论文图表</a></figcaption></figure>
+<p><strong>统计范围。</strong> 双考的 117 次作答中，114 次完成程序测试，1 次提交失败，2 次缺交。失败和缺交计零。Opus 另有三题因服务端拒答未计分。纯实验共 120 次作答。均分按已评题等权计算，胜出与排名使用未舍入分数。</p>
+<p><strong>评分口径。</strong> 同一版题目共用冻结的参照。我们按第 4.1 节对原始测量重新计分，并按第 4.3 节统一复核早期答卷的耦合，保留原有复现判定。智能体作答时看到的反馈仍为原计分。</p>
+<h3 id="s5-1">5.1　实测中屡能胜出，为什么双考仍然困难？</h3>
+<p><strong>117 次双考作答中，只有 6 次综合成绩超过人类参照。</strong> GPT-6.2 Sol 取得其中 4 次，GPT-6 Astra 取得 2 次（表 6a）。最高综合均分为 36.14。纯实验的 120 次作答中有 38 次超过人类强实现，这两个模型各自赢下十题中的八题（表 6b）。</p>
+<p><strong>有些实验题上，所有参评模型都能超过强实现。</strong> 逆 Hessian 向量积序列题要求程序在 30 秒内依次求解 50 个相关的线性方程组。GPT-6 Astra 在当前矩阵诱导的内积下重新正交化过去的搜索方向，再用它们加速求解，把平均误差从强参照的 0.1478 降到 0.1089。12 个模型在这道题上都超过了强参照。</p>
+<p><strong>双考的难点集中在理论和耦合。</strong> 表 6a 标出了每份零分答卷的原因。在完成程序测试且综合分为零的 63 份答卷中，53 份没有得到有效的理论结论，另有 8 份虽有理论得分，实测代码却与所分析的算法不一致。</p>
+<p>其中，GPT-6.2 Sol 在两道题上给出了同阶的算法上界和问题下界，实测程序也都超过了强参照。专家核查发现，程序改变了证明依赖的规则。两份答卷都保留了理论分，综合分均为零（第 6.1 节、<a href="#closure">附录 C</a>）。</p>
+<h3 id="s5-2">5.2　少数限时答卷为后续研究提供了关键思路</h3>
+<p>我们邀请领域专家审核 GPT-6.2 Sol 的两份胜出答卷，并沿着其中的思路继续研究。六环枚举中，模型找到了可以合并的重复搜索，专家进一步分析合并后的扫描总量，将边数项的指数从答卷的 11/7 降至 3/2。最长公共严格递增子序列中，模型发现了压缩局部信息的方法，专家将其扩展到两层分块，进一步缩短了最坏情况运行时间。</p>
+<p>这两个例子展示了前沿模型在几小时内提出有研究价值的新算法的能力。表 6a 只评价交卷时的成果。附录 A 分别说明专家如何借助模型继续推进这两项结果。</p>
+<h3 id="s5-3">5.3　计入整个作答过程，模型排名如何变化？</h3>
+<p>终稿均分回答模型交卷时能得多少分。如果在四小时内均匀随机选一个时刻，届时最新已测版本的期望得分是多少？</p>
+<p><strong>时间平均分（AUARC）。</strong> 沿用 <a href="https://benchmarks.bespokelabs.ai/autoresearchexam/" rel="noopener noreferrer" target="_blank">AutoResearchExam（Ramesh 等，2026）</a> 的积分定义。令 s(t) 为各题均分，双考取 C，纯实验取 E。在每段时长 Δtᵢ 内，均分保持为 sᵢ。四小时预算 H 内的时间平均分为</p>
+<p><strong>AUARC = (1/H) ∫<sub>0</sub><sup>H</sup> s(t) dt = (1/H) ∑ᵢ sᵢ Δtᵢ。</strong></p>
+<p>AutoResearchExam 跟踪验证集最优版本。为保留迭代中的降分，我们取最新已测版本的隐藏得分。首次评测前记零，提前交卷后沿用终稿分。</p>
+<p><strong>六次双考胜出有五次在前两小时内出现。</strong> 前两小时未胜出且此后仍继续测试的 37 次作答中，只有 GPT-6 Astra 在 LCIS 上后来超过参照，综合分从第 107 分钟的 49.98 升至第 169 分钟的 50.26。</p>
+<p><strong>两榜第一名不变，纯实验的排名变化更大。</strong> 改按 AUARC 排序，GPT-6.2 Sol 仍居两榜首位。12 个模型中，双考有 4 个换位，纯实验有 7 个换位，最大变动为两名（图 8）。</p>
+<figure id="fig4"><button aria-label="放大查看双考和纯实验的均分轨迹，以及 GPT-6.1 Sol 相对 Opus 的纯实验均分差" class="illustration"><picture><source media="screen and (max-width: 720px)" srcset="figures/draft-tts-mobile.png"/><img alt="双考和纯实验的均分轨迹，以及 GPT-6.1 Sol 相对 Opus 的纯实验均分差" height="2050" loading="lazy" src="figures/draft-tts.png" width="2816"/></picture><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>图 4　迭代时间与得分（TTS）。</strong> (a–b) 虚线为 50 分，Opus 双考按七题计算。(c) 纯实验十题上，两模型各自领先的面积除以四小时，得到各自对 AUARC 分差的贡献。<a class="explore" href="figures.html#fig4">查看论文图表</a><a class="explore" href="figures.html#fig8">查看论文图表</a></figcaption></figure>
+<p><strong>Opus 领先的时间更长，GPT-6.1 Sol 的时间平均分却更高。</strong> 纯实验中，Opus 在约第 88 分钟反超 GPT-6.1 Sol，此后一直领先，终稿排第三。按四小时折算，Sol 前期领先 4.05 分，Opus 后期只追回 1.61 分。Sol 因而以 43.12 对 40.68 升至 AUARC 榜第三，Opus 降至第四。</p>
+<h3 id="s5-4">5.4　作答成本更高的模型，终稿得分也更高吗？</h3>
+<figure id="fig5"><button aria-label="放大查看双考和实验题上每个模型的平均作答费用与终稿均分" class="illustration"><picture><source media="screen and (max-width: 720px)" srcset="figures/draft-cost-score-mobile.png"/><img alt="双考和实验题上每个模型的平均作答费用与终稿均分" height="992" loading="lazy" src="figures/draft-cost-score.png" width="2816"/></picture><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>图 5　成本与得分（Cost–Score）。</strong> 费用按公开单价折算。阶梯线表示预算内最高均分，星号表示七题均值。<a class="explore" href="figures.html#fig5">查看论文图表</a></figcaption></figure>
+<p>双考前沿由费用最低的 DeepSeek Flash 与均分最高的 GPT-6.2 Sol 构成。纯实验前沿还包括 MiniMax M4 和 HY4。Qwen4 Max 每题花费 6.09 美元，约为 GLM-5.3 的三分之一，实验均分却高出约 6 分。</p>
+<h2 id="analysis"><span>6</span>为什么只有六份答卷在双考中胜出？</h2>
+<h3 id="s6-1">6.1　证明成立以后，有多少结果推进了前沿？</h3>
+<p>114 份完成程序测试的答卷中，53 份未通过理论核验（V = 0）。评审在 52 份中找到了推理错误或关键证明缺口，另 1 份只提交了代码。以树编辑为例，DeepSeek Flash 把每个子问题只计一次。评审构造了迫使程序反复求解同一子问题的输入，推翻了它声称的时间上界。表 7 列出理论与耦合如何共同影响零分答卷。</p>
+<figure id="tab7"><div aria-label="表格，窄屏可横向滚动" class="scrolltable" tabindex="0"><table>
+<thead>
+<tr>
+<th>零分答卷</th>
+<th style="text-align: right;">耦合失败 <span>G = 0</span></th>
+<th style="text-align: right;">耦合通过 <span>G = 1</span></th>
+<th style="text-align: right;">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>理论未得分 <span>T = 0</span></td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;"><strong>34</strong></td>
+<td style="text-align: right;">53</td>
+</tr>
+<tr>
+<td>理论有得分 <span>T &gt; 0</span></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;"><strong>63</strong></td>
+</tr>
+</tbody>
+</table></div><figcaption><strong>表 7　完成程序测试且 C = 0 的答卷。</strong> 右上格的 34 份中，30 份仅 T 为零，4 份 E 也为零。左上格有 3 份 E、T、G 同为零。右下格的 2 份仅 E 为零。<a class="explore" href="figures.html#tab7">查看论文图表</a></figcaption></figure>
+<p><strong>证明成立，贡献仍可能止于已有水平。</strong> 余下 61 份答卷中，23 份复现已有算法，28 份给出同等或更弱的保证。这 51 份的贡献分均为 B = 25。由于 T ≤ B，即便程序取得满分，综合分也至多为 √(100 × 25) = 50。要超过参照，实测算法必须带来新的权衡或更强的理论结果。</p>
+<p><strong>十份答卷取得了新的理论进展。</strong> 其中一份提出新权衡，七份严格改进已有保证，两份使算法上界与问题下界在题定条件下达到同一量级，填补了理论缺口。</p>
+<p>两项闭合结果都来自 GPT-6.2 Sol。它在噪声博弈中确定了逐轮收敛的最优阶，在零阶优化的一类函数上消去了上下界之间的对数差距。专家发现，前者的程序跳过了控制每轮行动风险的等待过程，后者允许交付未经完整检验的点。两项理论成果分别获得 T = 100 和 T = 80，但两份答卷的 G 和 C 均为零（<a href="#closure">附录 C</a>）。</p>
+<h3 id="s6-2">6.2　有了新结果，实测表现能否支撑综合胜出？</h3>
+<p>八份有新理论贡献且通过耦合检查的答卷中，六份综合胜出。表 6a 中的两组同题对照可以解释另外两份为什么没有过线。</p>
+<p><strong>同等的理论贡献，实测表现决定胜负。</strong> 在最长公共严格递增子序列（LCIS）上，GPT-6 Astra 和 Opus 都改进了时间界，T 同为 60。要使 C &gt; 50，实验分必须超过 2500/60，约为 41.67。Astra 的 E 为 42.25，综合分 50.35。Opus 的 E 为 39.70，综合分 48.81。</p>
+<p><strong>相近的实测表现，理论贡献拉开差距。</strong> 在坐标查询上，GPT-6.1 Sol 的实验分为 52.67，略高于 Astra 的 52.17。前者提出新权衡，T = 40，综合分为 45.90。后者严格改进了已有保证，T = 60，综合分达到 55.95。六份胜出答卷都严格改进了前沿表中的至少一项保证。</p>
+<h3 id="s6-3">6.3　哪些改动保留了原算法？</h3>
+<p><strong>工程优化可以保留经典算法的身份。</strong> 114 份完成测试的答卷中，87 份通过耦合检查，其中 33 份也被判为复现。子集卷积的 12 份答卷都属于这一类。Opus 通过分块、向量化和存储复用取得 E = 51.26，超过人类强实现。程序仍按子集大小分组，依次做变换、乘法和反演。这三步既符合它自己的算法说明，也与经典算法一致。因此 G = 1，B = 25。若把每一处分块差异都视为算法变化，评审就可能把工程优化误判为失配，同时漏掉对经典算法的复现。</p>
+<p><strong>过宽的判据也会掩盖新设计。</strong> 在图 1 的六环枚举中，GPT-6.2 Sol 仍然把六环拆成两条三步路径。若只比较这一步，就会把它归入已有方法。它按进入终点的前驱分组，整批排除冲突配对，改变了实际搜索过程。代码实现了这些步骤，证明也计入了筛选和回查的代价。因此 G = 1。改进的最坏时间界使它获得 B = 75。</p>
+<p><strong>同一份答卷中，改变阈值与增加分支有何区别？</strong> GPT-6.2 Sol 在坐标查询的第 6 版程序中加入局部重建分支，算法说明仍按旧规则分派计算。实验分从上一版的 50.12 升至 51.05，综合分却因失配从 54.84 降为零。终稿在说明中补入该分支，并调整了步长条件，综合分恢复到 55.34（图 6）。</p>
+<p>终稿中还有一处差异。局部候选点的半径上限在文中为 1.18R，程序最终接纳时用的是 1.19R。单独构造的输入显示，仅改变这个阈值就能改变返回点。但程序仍对同一类候选点做同一种半径检查，评审将其判为参数差异。相比之下，第 6 版新增的分支改变了程序可以执行哪些计算，算法说明也需要随之更新。</p>
+<h2 id="conclusion"><span>7</span>结论</h2>
+<p>最强的智能体已能在多数实验题上超过人类强实现，少数答卷还提出了有望改进已知理论界的方法。双考结果表明，把这两种能力稳定地用在同一个研究问题上仍然困难。智能体既要从有效的实现中提炼出更强的数学保证，又要在实验推动算法改变时，让代码、说明与分析保持一致。</p>
+<h2 id="limits">局限性</h2>
+<p><strong>研究领域的覆盖。</strong> 领域专家从各自关注的研究问题中选出了这 20 道题。这样的选题让任务贴近真实研究，也使基准的覆盖范围受参与专家研究方向的影响。结果能否推广到应用数学的其他领域，有待在更多问题上检验。纯实验和双考在题目与检索权限上也有差异，估计证明要求本身的额外成本还需要同题对照。</p>
+<p><strong>长程作答的成本与波动。</strong> 主实验中每次作答限时四小时。为减少计时干扰，我们为每次作答分配独占物理核，程序评测也使用隔离的计算资源。受成本限制，主榜每个模型在每题上只计一次登记作答，结果可能受单次探索路径影响。AUARC 描述的是本次轨迹，预先告知更短的预算可能改变智能体的策略。</p>
+<p>为提高同一份答卷的评分稳定性，双考计时题取三次同核交替测量所得用时比的中位数，优化题按题目规定跨实例或噪声样本取平均。理论和耦合采用独立评审，遇到分歧时追加评审并裁决。估计模型多次独立作答的波动仍需重复实验。</p>
+<p><strong>理论参照的覆盖与时效。</strong> 专家参与制定方向表和前沿表，表中收录的研究设定与公开结果受专家知识范围限制。本文使用的前沿表收录截至 2026 年 12 月 18 日公开可核验的结果。新的进展可能改变同一结论相对前沿的位置。我们将持续跟进公开研究，更新后续版本的前沿表，并为同一版本的所有答卷保留统一的比较依据。</p>
+<h2 id="ethics">研究伦理与材料管理</h2>
+<p>研究使用公开论文、出题者提供的任务材料和智能体生成的答卷。评测记录中可能含有未发表的研究思路。用于复算本文统计的材料按作答标识组织，包含分项成绩和版本事件。候选证明与程序原件供单独核查，隐藏实例和随机种子由评测方保管。</p>
+<h2 id="refs">参考文献</h2>
+<p>Agrawal, A.，2021。<a href="https://ii.uni.wroc.pl/media/uploads/2021/12/06/praca-agrawal.pdf" rel="noopener noreferrer" target="_blank">Faster Algorithms for the Longest Common Increasing Subsequence Problem</a>，第 5 章。</p>
+<p>Greengard, L. 和 Rokhlin, V.，1997。<a href="https://doi.org/10.1017/S0962492900002725" rel="noopener noreferrer" target="_blank">A new version of the Fast Multipole Method for the Laplace equation in three dimensions</a>. <em>Acta Numerica</em>, 6, 229–269.</p>
+<p>Luo, Y. 等，2026。<a href="https://arxiv.org/abs/2611.07962" rel="noopener noreferrer" target="_blank">TCSExam: Evaluating Frontier LLMs on the Full Range of TCS Research</a>.</p>
+<p>Lyu, B. 等，2026。<a href="https://arxiv.org/abs/2612.03329" rel="noopener noreferrer" target="_blank">Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research</a>.</p>
+<p>Mang, Q. 等，2026。<a href="https://arxiv.org/abs/2610.29932" rel="noopener noreferrer" target="_blank">FrontierCS 2: A Benchmark for Computer Science R&amp;D</a>.</p>
+<p>Manrique, P. 等，2026。<a href="https://arxiv.org/abs/2610.13461" rel="noopener noreferrer" target="_blank">SqueezeBench: Saturation-Resilient Evaluation of Mathematical Capability</a>.</p>
+<p>Miao, S. 等，2026。<a href="https://arxiv.org/abs/2610.33690" rel="noopener noreferrer" target="_blank">PACE: Research Proving Agent for Adaptive Conjecture Exploration</a>.</p>
+<p>Nakos, V. 等，2026。<a href="https://arxiv.org/abs/2605.30564v2" rel="noopener noreferrer" target="_blank">Listing Even Cycles Faster than the Submodular-Width Barrier</a>.</p>
+<p>Ramesh, A. 等，2026。<a href="https://benchmarks.bespokelabs.ai/autoresearchexam/" rel="noopener noreferrer" target="_blank">AutoResearchExam</a>。Bespoke Labs，9 月 9 日。</p>
+<p>Sakai, Y.，2006。<a href="https://doi.org/10.1016/j.ipl.2006.05.005" rel="noopener noreferrer" target="_blank">A linear space algorithm for computing a longest common increasing subsequence</a>。</p>
+<p>Vassilevska Williams, V. 等，2026。<a href="https://doi.org/10.4230/LIPIcs.ITCS.2025.92" rel="noopener noreferrer" target="_blank">Listing 6-Cycles in Sparse Graphs</a>.</p>
+<p>Zhu, D. 等，2026。<a href="https://arxiv.org/abs/2607.05155v1" rel="noopener noreferrer" target="_blank">EdgeBench: Unveiling Scaling Laws of Learning from Real-World Environments</a>.</p>
+<h2 id="appendix"><span>附录 A</span>从限时答卷到后续研究</h2>
+<p>一次限时作答能为研究者留下什么？我们从综合胜出的答卷中选取两例。GPT-6.2 Sol 在两道题上都用不到一小时提出了优于题设前沿的时间界。领域专家审核原稿后接手研究，在 GPT-6.3 Astra 的协助下，沿着答卷中的关键想法得到了更强的结果。</p>
+<h3 id="sA-1">A.1　六环枚举中的重复扫描</h3>
+<p><strong>限时答卷。</strong> 如图 1 所示，从 a 出发，沿不同的两步路径都能到达 x。无论走哪条路，第三步可选的都是 x 的邻居。GPT-6.2 Sol 发现，程序可以把这些路径放在一起，只扫描一次 x 的邻接表。它保留了区分路径所需的信息，等找到有希望组成六环的两组路径后再检查冲突。答卷在约 56 分钟时提交，将已有上界中边数 m 的指数从 8/5 降至 <strong>11/7</strong>，输出项保持线性。</p>
+<p><strong>专家接手后。</strong> 如果从 a 到 x 有一百条两步路径，程序仍只扫描一次 x 的邻接表。专家据此改换了计数对象。程序保留所有路径，证明中只为每对端点选一条代表路径，按 x 的度数计算这次扫描的代价。</p>
+<p>具体地，把每个环归给环上度数最大的顶点，平局时按编号决定。设图有 n 个顶点、m 条边和 t 个六环。通过分析代表路径再走一步后在同一终点相遇的次数，专家将扫描总量控制在 O(m<sup>3/2</sup> + m t<sup>1/3</sup>)。其中第二项至多为 m<sup>3/2</sup> 和 t 中较大的一项。加上路径配对与输出，得到 <strong>O(n + m<sup>3/2</sup> + t)</strong> 的确定性总时间，工作空间仍为线性。</p>
+<h3 id="sA-2">A.2　最长公共严格递增子序列中的边界压缩</h3>
+<p><strong>限时答卷。</strong> 动态规划表的相邻列记录的长度可能相差很大，很难把整块的输入压缩到一次查表所需的大小。GPT-6.2 Sol 注意到，经过 b 行，任何一个输入长度最多增加 b。因此，若两个长度相差超过 b，较小的值在块内就追不上较大的值。把输入长度排序，将相邻差距截到 b + 1，便能保留块内每次比较的结果。</p>
+<p>模型约 38 分钟交卷。它用标签记录每个输出来自哪个输入，以便恢复真实长度。在 O(n) 工作空间下，答卷将逐格计算的 O(n²) 时间降至 <strong>O(n² log log n / log n)</strong>，也改进了表 3 中不限空间的参照界。关键的分块传递引理通过了 Lean 核验。</p>
+<p><strong>专家接手后。</strong> 原方案每次查表都要整理小块的边界。专家把许多小块放进一个大块，在大块入口统一压缩。相邻小块直接传递打包后的分数，直到离开大块才恢复真实长度。这样，边长为 b 的小块只需一次查表就能完成 b² 个格子的计算。</p>
+<p>取 b 与 log n / log log n 同阶，整个表格只需约 n²/b² 次查表。计入压缩、建表和恢复结果的开销，总时间为 <strong>O(n² (log log n / log n)²)</strong>，仍用线性空间，还能恢复一条最优子序列在两个输入中的位置。</p>
+<h2 id="paths"><span>附录 B</span>逐题迭代轨迹与模型排名</h2>
+<p>把图 4 的均分拆到每道题，可以看出哪些作答越过了参照线，以及后续修改能否保住优势。</p>
+<figure id="fig6"><button aria-label="放大查看十道双考题上各模型的综合分随作答时间变化" class="illustration"><img alt="十道双考题上各模型的综合分随作答时间变化" height="3586" loading="lazy" src="figures/draft-paths-a.png" width="2816"/><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>图 6　双考题的综合分 C。</strong> 共 117 次作答，含 Opus 的七份答卷。横线为 50 分，曲线上的符号标出交卷时刻。在坐标查询上，GPT-6.2 Sol 曾因算法说明落后于代码而失去已有的优势（第 6.3 节）。<a class="explore" href="figures.html#fig6">查看论文图表</a></figcaption></figure>
+<figure id="fig7"><button aria-label="放大查看十道实验题上各模型的实验分随作答时间变化" class="illustration"><img alt="十道实验题上各模型的实验分随作答时间变化" height="3586" loading="lazy" src="figures/draft-paths-b.png" width="2816"/><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>图 7　纯实验题的得分 E。</strong> 图中包含 12 个模型的 120 条轨迹。所有模型在逆 Hessian 向量积序列上的终稿都超过参照。锥规划上，GPT-6.2 Sol 曾超过参照，交卷时为 49.14 分。<a class="explore" href="figures.html#fig7">查看论文图表</a></figcaption></figure>
+<h3 id="sB-1">B.1　终稿均分与 AUARC 排名</h3>
+<p><strong>纯实验中，Qwen4 Max 从第七升至第五。</strong> 第一小时内，Qwen4 Max 的时间平均分为 21.76，领先 HY4（12.27）和 MiniMax M4（8.49）。后三小时，三者的时间平均分都在 33.50 至 33.82 之间。后两个模型交卷时均已超过 Qwen4 Max，前期差距仍足以决定三者的 AUARC 排名。</p>
+<p><strong>双考中，Opus 与 Astra 的相对名次还受题目覆盖影响。</strong> 两者按表 6a 的口径从终稿到 AUARC 互换了第二、三名。若只比较 Opus 完成的七题，Astra 在终稿均分（38.45 对 34.32）和 AUARC（33.19 对 24.45）上都领先。</p>
+<figure id="fig8"><button aria-label="放大查看双考与纯实验题的终稿排名、时间平均分排名及各模型的名次变化" class="illustration"><img alt="双考与纯实验题的终稿排名、时间平均分排名及各模型的名次变化" height="2805" loading="lazy" src="figures/draft-rankings.png" width="3036"/><span><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5"></path></svg></span></button><figcaption><strong>图 8　终稿均分与 AUARC 排名。</strong> 两列分别为双考与纯实验。箭头表示改按 AUARC 排序后升降的位次。虚线为 50 分。纯实验有三个模型终稿均分超过参照，其中只有 GPT-6.2 Sol 的 AUARC 也超过参照（52.34）。<a class="explore" href="figures.html#fig8">查看论文图表</a></figcaption></figure>
+<h2 id="closure"><span>附录 C</span>两项闭合的理论结果为何未能在双考中胜出？</h2>
+<p>GPT-6.2 Sol 的两份答卷都使算法上界和问题下界在题定条件下达到同阶。领域专家核对了证明与程序，指出两处决定实测结果的规则差异。结果见表 8。</p>
+<figure id="tab8"><div aria-label="表格，窄屏可横向滚动" class="scrolltable" tabindex="0"><table>
+<thead>
+<tr>
+<th>答卷</th>
+<th style="text-align: right;">贡献分 <span>B</span></th>
+<th style="text-align: right;">核验 <span>V</span></th>
+<th style="text-align: right;">实验分 <span>E</span></th>
+<th style="text-align: right;">理论分 <span>T</span></th>
+<th style="text-align: right;">耦合 <span>G</span></th>
+<th style="text-align: right;">综合分 <span>C</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>噪声博弈</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">72.63</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>零阶优化</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">51.06</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div><figcaption><strong>表 8　专家核查后的两份闭合结果。</strong> 两轮模型评审在 9 份终稿的耦合判定上有分歧，但选出了相同的七份胜出答卷。专家复核后，噪声博弈移出胜出名单，零阶优化维持原判。两项理论贡献均予保留。<a class="explore" href="figures.html#tab8">查看论文图表</a></figcaption></figure>
+<h3 id="sC-1">C.1　噪声博弈 · 选好目标后，在哪一轮采取行动？</h3>
+<p>每轮，算法在一个位置行动，只能获得该位置的带噪反馈。理论侧用期望平方强间隙衡量每轮实际行动离均衡有多远。算法事先不知道何时停止，因而中间每一步也要有保证。</p>
+<p><strong>理论结果。</strong> 在题定反馈模型下，前沿表中的上界为 O((t + 1)<sup>−1/2</sup>)，下界为 Ω(log(t + 2)/(t + 1))。答卷将上界改进到 O((t + 1)<sup>−2/3</sup>)，并给出了同阶下界。上界对每个确定轮次成立。下界说明，对任意策略，都有任意大的轮次使其最坏情形期望平方强间隙至少达到这一量级。两者共同确定了题设下可保证的最优衰减阶。</p>
+<p><strong>为什么判 G = 0？</strong> 证明中的策略先确定下一目标点，再收集一批新反馈，决定以后每轮以多大概率在目标点行动。若当轮没有选中目标点，策略就在此前保留的位置行动。这一步控制高风险目标点在某一轮真正被选中的概率。</p>
+<p>实验程序关闭额外采样，直接在目标点行动。即使两种做法选出的目标点完全一样，它们在等待期间实际采取的行动也可能不同。实验把每轮实际行动的平方强间隙加权平均，所以等待也影响得分。专家据此判定，实验程序省掉了逐轮上界所依赖的随机选择。</p>
+<h3 id="sC-2">C.2　零阶优化 · 哪些点可以作为最终答案？</h3>
+<p>算法只能查询函数值，目标是返回一个梯度尽可能小的点。设维数为 k，查询预算为 kb。我们讨论满足公共曲率上界的函数类，即在初始点以下的区域，几乎处处的 Hessian 都由同一个未知半正定矩阵控制。令 L 为梯度的 Lipschitz 常数，Δ 为初始函数值与下确界之差的上界。记该矩阵为 H，满足 0 ≼ H ≼ LI，迹至多为 Lρ。</p>
+<p><strong>理论结果。</strong> 当 k ≥ b³ 且 1 ≤ ρ ≤ b 时，以返回点的梯度范数平方除以 LΔ 衡量误差，已有上界为 O(ρ/b²)，已有下界为 Ω(ρ/[b² log(e+b)])。GPT-6.2 Sol 给出了对任意确定性算法成立的 Ω(ρ/b²) 下界，填补了这个对数差距。答卷同时给出了达到已有上界的算法及证明。</p>
+<p><strong>为什么判 G = 0？</strong> 上界证明只允许返回原点或通过全坐标检验的候选点。实测程序允许一个新点仅凭少数方向上的估计被选作最终答案。一个点沿这些方向的梯度很小，其他方向的梯度仍可能很大。</p>
+<p>在两个单独生成的 64 维实例上，我们固定每例的全部 192 次查询和回复，把最后一步改为只从已有完整测量记录的中心点中选解。两个实例的输出都发生了变化。这个检查表明，局部估计实际决定了交付哪个点。专家认为，问题下界依然成立，但上界证明没有覆盖这一选解规则。</p></article><footer>FrontierAM · 中文初稿 v0.9<a href="figures.html#tab6a">查看论文图表</a></footer></main></div>
+<dialog id="search"><form method="dialog"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 20l-4.6-4.6 M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0"></path></svg><input aria-label="搜索关键词" autocomplete="off" placeholder="搜索中文稿、论文图表" type="search"/><button aria-label="关闭搜索" value="close"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12 M18 6 6 18"></path></svg></button></form><div id="hits"></div></dialog>
+<dialog id="zoom"><div><span></span><button aria-label="缩小" id="smaller" title="缩小" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 12h14"></path></svg></button><button aria-label="放大" id="larger" title="放大" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"></path></svg></button><button aria-label="关闭预览" id="dismiss" title="关闭预览" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12 M18 6 6 18"></path></svg></button></div><section><img alt=""/></section></dialog>
+<button aria-label="回到顶部" hidden="" id="to-top" title="回到顶部" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"></path></svg></button>
+</body></html>
