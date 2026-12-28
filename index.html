@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="noindex,nofollow" name="robots"/>
 <title>中文稿件 · FrontierAM</title><link href="mark.svg?v=fa1349b2d0" rel="icon" type="image/svg+xml"/>
-<link href="style.css?v=d2275d536e" rel="stylesheet"/><script defer="" src="index-search.js?v=5c12351573"></script><script defer="" src="reader.js?v=f02f7fc029"></script>
+<link href="style.css?v=lcisdemo01" rel="stylesheet"/><script defer="" src="index-search.js?v=5c12351573"></script><script defer="" src="reader.js?v=f02f7fc029"></script>
 </head><body class="index"><header><div class="top"><a class="brand" href="index.html"><img alt="腾讯混元" height="30" src="hunyuan.svg" title="Tencent Hunyuan" width="31"/><span>FrontierAM</span></a>
 <nav aria-label="主要页面" class="tabs"><a class="current" href="index.html">中文稿件</a><a class="" href="english.html">英文 ACL 稿</a></nav><div class="actions">
 <button aria-haspopup="dialog" aria-label="搜索论文与图表" id="search-button" title="搜索论文与图表" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 20l-4.6-4.6 M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0"></path></svg></button>
@@ -12,7 +12,46 @@
 <div class="kicker">中文初稿 <b>v0.9 增补版</b><i></i>2026.12.29</div>
 <h1 aria-label="One Algorithm, Two Objectives: The FrontierAM Benchmark for LLM Agents in Applied Mathematics" lang="en">One Algorithm,<br/><em>Two Objectives</em></h1>
 <p>应用数学中的 LLM 智能体评测基准 FrontierAM</p>
-</section><div class="kit"><a href="#lcis">LCIS 评分示例</a><a href="#rounds">初评与复评对照</a><a href="https://github.com/IceySakura/FrontierAM/tree/main/examples/lcis">LCIS 题面与解法 ↗</a><a download href="files/lcis.zip">下载示例 ZIP</a></div><article>
+</section><section class="lc-lab" id="try-lcis" aria-label="LCIS 交互示例">
+<div class="lc-heading"><strong>答案都是 3，证明覆盖了哪段代码？</strong><span>LCIS · 交互示例</span></div>
+<div class="lc-grid">
+<div class="lc-pair" aria-label="最长公共严格递增子序列">
+<div>A <b>1</b><b>2</b><i>2</i><b>4</b></div>
+<div>B <b>1</b><i>1</i><b>2</b><b>4</b></div>
+<small>公共严格递增子序列　1 → 2 → 4</small>
+</div>
+<div class="lc-choices">
+<div role="group" aria-label="选择程序"><span>程序</span><button type="button" aria-pressed="false">逐行扫描</button><button type="button" aria-pressed="true">有序时归并</button></div>
+<div role="group" aria-label="选择方案与证明"><span>方案与证明</span><button type="button" aria-pressed="true">逐行扫描</button><button type="button" aria-pressed="false">含归并分支</button></div>
+</div></div>
+<div class="lc-result" aria-live="polite"><strong>不一致　G = 0</strong><span>两个数组都有序，程序直接数出三个不同的公共值。证明分析的四轮扫描一次也没有执行。</span></div>
+<div class="lc-tail"><span>示例评分　E = 25　T = 20　<b>C = 0</b></span><a href="https://github.com/IceySakura/FrontierAM/tree/main/examples/lcis">题面与证明 ↗</a><a href="files/lcis.zip" download>下载示例 ZIP</a></div>
+</section>
+<script>
+(()=>{
+ const box=document.getElementById('try-lcis');
+ const groups=Array.from(box.querySelectorAll('[role="group"]'));
+ const result=box.querySelector('.lc-result');
+ const descriptions=[
+ '程序逐行处理 A 的四个元素，最后一行是 [1, 1, 2, 3]。证明说明了每次更新为什么只依赖较小的键。',
+ '方案规定有序时归并，程序仍然逐行扫描。这组输入触发了方案里的归并条件，代码却没有这个分支。',
+ '两个数组都有序，程序直接数出三个不同的公共值。证明分析的四轮扫描一次也没有执行。',
+ '归并时每个公共值只计一次。因为两个数组都有序，取出所有不同的公共值就能达到上界。证明也覆盖了无序时的逐行扫描。'
+ ];
+ const state=[1,0];
+ groups.forEach((group,k)=>group.querySelectorAll('button').forEach((btn,v)=>btn.addEventListener('click',()=>{
+   state[k]=v;
+   group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+   const same=state[0]===state[1];
+   result.classList.toggle('matched',same);
+   result.querySelector('strong').textContent=same?'一致　G = 1':'不一致　G = 0';
+   result.querySelector('span').textContent=descriptions[2*state[0]+state[1]];
+   box.querySelector('.lc-tail b').textContent=same?'C = 22.36':'C = 0';
+ })));
+})();
+</script>
+
+<article>
 <h2 id="abstract">摘要</h2>
 <p>现代大语言模型已经展现出强大的软件工程能力和数学推理能力。然而，真实的应用数学研究往往要求研究者设计出一个新的算法，既能在理论上改进已有方法的性能保证，又能在实验中取得更好的实际表现。在这一过程中，理论洞察与实验经验相互启发，研究者需要在两者之间反复权衡，持续修正算法设计、理论分析与代码实现。当前的 LLM 智能体能否胜任这样的研究任务？</p>
 <p>我们提出 FrontierAM，一个面向应用数学算法设计的评测基准。我们邀请领域专家从自身关注的研究问题出发，构建了 20 道算法设计任务，并提供具有竞争力的人类参照实现。其中，10 道实验题考察模型优化算法实际性能的能力，另外 10 道双考题要求模型在四小时内完成算法设计、代码实现与理论证明。我们从实验性能、理论贡献以及算法、代码与证明之间的耦合关系三个方面综合评价模型的研究成果。</p>

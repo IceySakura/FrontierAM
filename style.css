@@ -403,3 +403,26 @@ article p.gate-diagram{display:flex;align-items:center;justify-content:center;ga
 }
 
 .kit{display:flex;align-items:center;flex-wrap:wrap;gap:12px 23px;padding:18px 0;border-bottom:1px solid #d5e2de}.kit a{font-size:14px;color:var(--accent);font-weight:600}.kit a:first-child{background:#07635b;color:white;border-radius:6px;padding:8px 14px}.kit a:hover{text-decoration:underline}
+
+.lc-lab{font:15px/1.65 var(--sans);border-block:1px solid #cadcd5;margin:22px 0 24px;padding:20px 0 14px;scroll-margin-top:130px}
+.lc-heading,.lc-grid,.lc-result,.lc-tail,.lc-choices>div,.lc-pair>div{display:flex;align-items:center;gap:10px}
+.lc-heading,.lc-grid{justify-content:space-between;flex-wrap:wrap}
+.lc-heading strong{font-size:clamp(17px,2vw,21px);color:var(--ink)}
+.lc-heading span,.lc-tail,.lc-pair small{font-size:13px;color:var(--muted)}
+.lc-grid{gap:16px;margin:18px 0}
+.lc-pair>div{font:17px/1.3 Georgia,serif;color:var(--muted);margin-bottom:6px}
+.lc-pair b,.lc-pair i{font:500 17px/32px var(--sans);text-align:center;width:38px;border-radius:5px;background:#ddf1ea;color:#075d51}
+.lc-pair i{background:#eff1ef;color:#697772}
+.lc-choices{flex:1;max-width:368px;min-width:min(100%,300px)}
+.lc-choices>div{font-size:14px;gap:4px;margin:6px 0}
+.lc-choices span{width:6em}
+.lc-choices button{flex:1;padding:7px 0;border-radius:5px;background:#eff3f1;white-space:nowrap}
+.lc-choices button:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.lc-choices button[aria-pressed=true]{background:var(--accent);color:#fff}
+.lc-result{padding:13px 15px;background:#fbf2e8;border-left:3px solid #ae652b;gap:15px}
+.lc-result strong{color:#8c4b16;white-space:nowrap}
+.lc-result.matched{background:var(--soft);border-color:var(--accent)}
+.lc-result.matched strong,.lc-tail a{color:var(--accent)}
+.lc-tail{flex-wrap:wrap;margin-top:12px;gap:8px 16px}
+.lc-tail span{margin-right:auto}
+@media(max-width:630px){.lc-result{align-items:flex-start;flex-direction:column;gap:3px}.lc-grid{display:grid;grid-template-columns:1fr;gap:6px}.lc-choices{max-width:none}.lc-choices>div{font-size:13px}.lc-heading{gap:2px}.lc-tail span{width:100%}}
