@@ -2,12 +2,12 @@
 <html lang="zh-CN"><head><meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="noindex,nofollow" name="robots"/>
 <title>Demo · LCIS · FrontierAM</title><link href="mark.svg?v=fa1349b2d0" rel="icon" type="image/svg+xml"/>
-<link href="style.css?v=d2275d536e" rel="stylesheet"/><script defer="" src="index-search.js?v=demo1"></script><script defer="" src="reader.js?v=f02f7fc029"></script>
+<link href="style.css?v=d2275d536e" rel="stylesheet"/><script defer="" src="index-search.js?v=1f8bac5224"></script><script defer="" src="reader.js?v=f02f7fc029"></script>
 <link rel="stylesheet" href="demo.css?v=d1"><script defer src="lcis-data.js?v=d1"></script><script defer src="demo.js?v=d1"></script></head><body class="demo"><header><div class="top"><a class="brand" href="index.html"><img alt="腾讯混元" height="30" src="hunyuan.svg" title="Tencent Hunyuan" width="31"/><span>FrontierAM</span></a>
 <nav aria-label="主要页面" class="tabs"><a class="" href="index.html">中文稿件</a><a class="" href="english.html">英文 ACL 稿</a><a class="current" aria-current="page" href="demo.html">Demo</a></nav><div class="actions">
 <button aria-haspopup="dialog" aria-label="搜索论文与图表" id="search-button" title="搜索论文与图表" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 20l-4.6-4.6 M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0"></path></svg></button>
 <div class="downloads"><button aria-controls="files" aria-expanded="false" class="primary" id="download" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 15v5h16v-5 M12 3v12 M7 10l5 5 5-5"></path></svg>下载<svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button>
-<div hidden="" id="files"><a class="file" download="" href="files/FrontierAM-CN-v09-draft.pdf?v=dc7f6fd452"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z M9 7h6 M9 11h6 M9 15h3"></path></svg><span>中文稿件</span><small>PDF</small></a><a class="file" download="" href="files/FrontierAM-ACL.pdf?v=d7b5a8971b"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z M9 7h6 M9 11h6 M9 15h3"></path></svg><span>英文 ACL 稿</span><small>PDF</small></a></div></div></div></div><div id="progress"></div></header><main class="lab">
+<div hidden="" id="files"><a class="file" download="" href="files/FrontierAM-CN-v09-draft.pdf?v=4fe51dace1"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z M9 7h6 M9 11h6 M9 15h3"></path></svg><span>中文稿件</span><small>PDF</small></a><a class="file" download="" href="files/FrontierAM-ACL.pdf?v=4ad3f11d17"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z M9 7h6 M9 11h6 M9 15h3"></path></svg><span>英文 ACL 稿</span><small>PDF</small></a></div></div></div></div><div id="progress"></div></header><main class="lab">
 <div class="labtop"><span>FRONTIERAM　 /　 DEMO　 /　 A1</span><a href="files/lcis.zip" download>下载题目与示例程序 ↓</a></div>
 <h1>最长公共严格递增子序列 <em>LCIS</em></h1>
 <nav class="way" aria-label="案例章节"><a href="#problem">01　题目</a><a href="#run">02　作答轨迹</a><a href="#grade">03　终稿评测</a><a href="#scores">04　模型对比</a><a href="#beyond">05　后续研究</a></nav>
@@ -44,11 +44,32 @@
 <section id="scores"><div class="eyebrow">04　/　12 个模型</div><h2>同一道题，两份答卷超过 50 分</h2>
 <p>GPT-6 Astra 和 Claude Opus 5.5 的理论分都是 60，耦合都通过。此时实验分要超过 2500 / 60 ≈ 41.67 才能胜出。两者分别得到 42.25 和 39.70，恰好落在门槛两侧。</p>
 <div class="scroller" id="board"></div><small>点模型名回放它的作答。AUARC 是四小时内综合分的时间平均值，交卷后沿用终稿分数。</small></section>
-<section id="beyond"><div class="eyebrow">05　/　从答卷到研究</div><h2>第 38 分钟交卷之后</h2>
-<div class="split"><div><h3>GPT-6.2 Sol　压缩一个块的边界</h3><p>在动态规划中，走过 b 行，长度最多增加 b。两个长度的差一旦超过 b，较小的值在这个块里就追不上了。模型把相邻差距截到 b + 1，保留比较顺序，再记录输出来自哪个输入，以恢复真实长度。</p><div class="bound">O(n² log log n / log n)</div></div>
-<div><h3>专家跟进　让多个块共用一次压缩</h3><p>领域专家在 GPT-6.3 Astra 协助下，把小方块组合成大方块，只在大方块外沿做压缩和解码。内部直接传递打包后的分数。一次查表就能处理一个小方块里的 b² 个位置。</p><div class="bound">O(n² (log log n / log n)²)</div></div></div>
-<p>两种算法都只需线性额外空间。后续研究还可以恢复两个序列中的匹配位置。榜单计入的是模型在限时内交出的版本。</p>
-<div class="end"><a href="files/lcis.zip" download>下载 LCIS 实验包 ↓</a><a href="https://github.com/IceySakura/FrontierAM/tree/main/examples/lcis">查看示例源码 ↗</a><a href="english.html#page-10">阅读论文推导 →</a></div>
+<section id="beyond"><div class="eyebrow">05　/　从答卷到研究</div>
+<h2>两道题，模型都推进了人类已知的时间上界</h2>
+<p>我们把比较点固定在 2026 年 12 月 18 日前能核实的公开结果。GPT-6.2 Sol 在两道题上都用不到一小时给出了更快的最坏情况算法。专家沿着答卷里的思路，在 GPT-6.3 Astra 协助下又各推进了一步。</p>
+<h3>LCIS　一次查表能算多少格？</h3>
+<p>把长度为 n 的两串写成 n × n 的网格。令 L = log n，ℓ = log log n。下表列出严格递增、允许重复键时的最坏时间上界。</p>
+<div class="scroller"><table><thead><tr><th>研究阶段</th><th>时间上界</th><th>额外空间</th></tr></thead><tbody>
+<tr><td><a href="https://doi.org/10.1016/j.ipl.2006.05.005">Sakai · 2006 ↗</a></td><td>O(n²)</td><td>线性</td></tr>
+<tr><td><a href="https://ii.uni.wroc.pl/media/uploads/2021/12/06/praca-agrawal.pdf">Agrawal · 2021 §5.4 ↗</a></td><td>O(n² ℓ² / L<sup>2/3</sup>)</td><td>不设空间上限</td></tr>
+<tr><td>GPT-6.2 Sol · 38 分钟</td><td><strong class="win">O(n² ℓ / L)</strong></td><td>线性</td></tr>
+<tr><td>专家跟进</td><td><strong>O(n² ℓ² / L²)</strong></td><td>线性，可恢复匹配位置</td></tr>
+</tbody></table></div>
+<p>即使与不限空间的人类基线相比，答卷的时间上界之比也只有 1 / (L<sup>1/3</sup> ℓ)，随 n 增大趋于零。后续研究又把这个上界缩小了一个 L / ℓ 因子。</p>
+<div class="split"><div><h3>模型把分数压到一个字里</h3><p>在边长为 4 的小块里，每条路径最多加 4 分。把入口分数 3、5、100 换成 0、2、7，任何一条路径都无法跨越最后那道差距。模型利用这种保序性查表，同时返回分数的来源和顺序。每个边长 b 的小块要处理约 b 个边界值，整张表耗时 O(n²/b)。</p></div>
+<div><h3>专家让相邻小块直接交接</h3><p>只在更大的方块外沿压缩和解码，内部的小块传递打包好的边界。一次常数时间的查表就处理 b² 格，整张表耗时 O(n²/b²)。取 b 与 L / ℓ 同阶，就得到上表最后一行。</p></div></div>
+<div class="end"><a href="english.html#page-11">附录 A.2 · 推导 ↗</a><a href="https://github.com/IceySakura/six-cycle-3-2/blob/main/lcis/paper.pdf">LCIS 完整证明 ↗</a><a href="https://github.com/IceySakura/six-cycle-3-2/tree/main/lcis/formal">Lean 核验范围 ↗</a></div>
+<h3>六环枚举　同一行邻接表到底扫了几次？</h3>
+<p>给定 m 条边，列出全部 t 个简单六环。顶点初始化后，若省略前两行的多对数因子，三步进展如下。</p>
+<div class="scroller"><table><thead><tr><th>研究阶段</th><th>时间上界</th><th>边数项指数</th></tr></thead><tbody>
+<tr><td><a href="https://doi.org/10.4230/LIPIcs.ITCS.2025.92">Vassilevska Williams 与 Westover ↗</a><br><a href="https://arxiv.org/abs/2605.30564v2">Nakos 等 ↗</a></td><td>Õ(m<sup>8/5</sup> + t)</td><td>1.600</td></tr>
+<tr><td>GPT-6.2 Sol · 56 分钟</td><td><strong class="win">Õ(m<sup>11/7</sup> + t)</strong></td><td>约 1.571</td></tr>
+<tr><td>专家跟进</td><td><strong>O(m<sup>3/2</sup> + t)</strong></td><td>1.500</td></tr>
+</tbody></table></div>
+<p>一百条两步路径从同一起点到达同一顶点，第三步能去的地方完全相同。模型让程序共用一次扫描。专家进一步让证明也只为这一对端点付费，借延伸路径相遇时形成的六环控制总扫描量，得到 O(m<sup>3/2</sup> + mt<sup>1/3</sup>)。由于 3mt<sup>1/3</sup> ≤ 2m<sup>3/2</sup> + t，列出所有结果仍然只需线性的输出开销。</p>
+<div class="end"><a href="english.html#page-10">附录 A.1 · 推导 ↗</a><a href="https://github.com/IceySakura/six-cycle-3-2/blob/main/paper.pdf">六环完整证明 ↗</a><a href="https://github.com/IceySakura/six-cycle-3-2/tree/main/formal">Lean 核验范围 ↗</a></div>
+<h3>回到榜单</h3><p>在有限规模的测试上，两份限时程序都略慢于人类强参照。LCIS 的实验分为 44.46，六环为 49.64。两份答卷的理论贡献档均为 75，且通过了耦合核查，综合分分别为 57.74 和 54.58。后续研究的改进没有计入模型成绩。</p>
+<div class="end"><a href="files/lcis.zip" download>下载 LCIS 实验包 ↓</a><a href="https://github.com/IceySakura/FrontierAM/tree/main/examples/lcis">查看示例源码 ↗</a></div>
 <small>实验包提供两种教学实现、证明、公开测试和十二个模型的终稿成绩。模型原始答卷、内部参照程序和隐藏测试集未公开。</small></section>
 </main>
 <dialog id="search"><form method="dialog"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 20l-4.6-4.6 M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0"></path></svg><input aria-label="搜索关键词" autocomplete="off" placeholder="搜索中英文稿和图表" type="search"/><button aria-label="关闭搜索" value="close"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12 M18 6 6 18"></path></svg></button></form><div id="hits"></div></dialog>
