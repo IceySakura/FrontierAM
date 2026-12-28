@@ -1,0 +1,53 @@
+.lab{max-width:1180px;margin:auto;padding:0 5vw 80px;font-variant-numeric:tabular-nums}
+.labtop,.line,.mini,.way,.legend,.controls,.end{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.labtop{padding:42px 0 14px;font-size:14px}
+.labtop span,.eyebrow{color:var(--accent);font:600 12px/1.6 var(--sans);letter-spacing:.1em}
+.lab h1{font:650 clamp(28px,4vw,46px)/1.35 var(--sans);letter-spacing:-.03em}
+.lab em{font:italic 1.04em var(--serif);color:var(--accent)}
+.way{justify-content:flex-start;gap:12px 32px;padding:20px 0 24px;font-size:14px}
+.lab section{border-top:1px solid #cadbd6;padding:38px 0}
+.lab h2{font:650 clamp(22px,2.2vw,28px)/1.45 var(--sans);letter-spacing:-.015em;margin:10px 0;border:0;padding:0}
+.lab h3{margin-top:12px}
+.lab p{line-height:1.9;margin:12px 0;color:#354d4c}
+.lab small{font:14px/1.75 var(--sans);color:#526c68}
+.split,.stage{display:grid;grid-template-columns:1.12fr 1fr;gap:5%}
+.sample{background:linear-gradient(115deg,#e5f3ed,#f3f7f4);padding:24px 8%;border-radius:12px;align-self:start}
+.mini,.sub,.lab summary,.lab button,.line label,.line a{color:var(--accent);font:550 14px/1.65 var(--sans)}
+.lab button:hover,.lab a:hover{text-decoration:underline}
+#sequence{margin:22px auto;width:100%;font:18px/1.5 var(--serif)}
+#sequence div{display:grid;grid-template-columns:28px repeat(4,1fr);align-items:center}
+#sequence svg{width:calc(100% - 28px);margin-left:28px;display:block;height:38px}
+#sequence b{justify-self:center;width:min(82%,54px);text-align:center;border:1px solid #d1e0dc;background:#fff;border-radius:7px;padding:6px 0;color:#607773}
+#sequence .lit{background:#106657;color:white;border-color:#106657}
+#answer{font-size:19px;font-weight:600;color:var(--accent);margin:4px 0}
+.lab details{margin:18px 0 0}
+.lab summary{cursor:pointer}
+.lab select,.controls button{color:var(--ink);font:500 14px var(--sans);padding:9px;border:1px solid #c7dcd6;border-radius:6px;background:#fff}
+.stage{grid-template-columns:minmax(0,2.2fr) minmax(248px,1fr);gap:0;border:1px solid #d4e1dd;border-radius:12px;overflow:hidden;margin:16px 0}
+.plot{padding:24px 20px}
+.legend{font:500 13px var(--sans);color:#007766}
+.legend b:before{content:"";display:inline-block;width:14px;height:3px;background:currentColor;vertical-align:middle;margin-right:5px}
+.legend b:nth-child(2){color:#446cb0}.legend b:nth-child(3){color:#a76419}
+#trace{cursor:crosshair;margin:14px 0}
+#trace svg{display:block;width:100%;font:12px var(--sans);fill:#546e69;overflow:visible}
+.controls{flex-wrap:nowrap;gap:7px}
+.controls button{height:34px;min-width:33px;font-size:22px}
+.controls #play{font-size:14px;min-width:76px}
+.controls input{width:0;flex:1;accent-color:var(--accent)}
+.reading{background:#103e39;padding:26px 24px;color:#fff}
+#stamp{font-size:14px;color:#a9ddce}
+#point>div{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:6px 0}
+#point small,.reading p{color:#dcefe9}
+#point strong{font:42px var(--serif)}
+.reading p{font-size:14px;border-top:1px solid #437068;padding-top:14px;margin:10px 0 0}
+#equation{display:grid;grid-template-columns:repeat(4,1fr);background:#eef5f1;margin:15px 0 18px;border-radius:10px}
+#equation div{padding:20px;font-size:14px}
+#equation strong{display:block;color:#075e50;font-size:20px}
+.scroller{overflow:auto;margin:16px 0 12px;max-height:625px}
+.lab td,.lab th{text-align:right;vertical-align:middle;white-space:nowrap}
+.lab td:first-child,.lab th:first-child{text-align:left}
+.lab tr:hover{background:#f0f7f4}
+.lab .win{background:#106657;color:white;border-radius:4px;padding:4px 7px}
+.bound{font:italic 23px var(--serif);color:var(--accent);margin:20px 0}
+.end{justify-content:flex-start;gap:12px 26px;border-top:1px solid var(--line);padding:20px 0 12px;margin-top:28px;font-size:15px}
+@media(max-width:810px){.split,.stage{grid-template-columns:100%;gap:16px}.stage{gap:0}.sample{padding:18px 7%}.plot{padding:15px 12px}.lab section{padding:24px 0}.labtop{padding-top:20px}.way{gap:8px 16px}.reading{padding:18px}#equation{grid-template-columns:1fr 1fr}#equation div{padding:14px}#equation strong{font-size:17px}.lab p{font-size:15px}.lab th,.lab td{padding:8px}.labtop span{font-size:11px}.labtop a{font-size:12px}.lab h1{font-size:25px}.sub{gap:6px}}

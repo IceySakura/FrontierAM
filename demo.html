@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="noindex,nofollow" name="robots"/>
+<title>Demo · LCIS · FrontierAM</title><link href="mark.svg?v=fa1349b2d0" rel="icon" type="image/svg+xml"/>
+<link href="style.css?v=d2275d536e" rel="stylesheet"/><script defer="" src="index-search.js?v=demo1"></script><script defer="" src="reader.js?v=f02f7fc029"></script>
+<link rel="stylesheet" href="demo.css?v=d1"><script defer src="lcis-data.js?v=d1"></script><script defer src="demo.js?v=d1"></script></head><body class="demo"><header><div class="top"><a class="brand" href="index.html"><img alt="腾讯混元" height="30" src="hunyuan.svg" title="Tencent Hunyuan" width="31"/><span>FrontierAM</span></a>
+<nav aria-label="主要页面" class="tabs"><a class="" href="index.html">中文稿件</a><a class="" href="english.html">英文 ACL 稿</a><a class="current" aria-current="page" href="demo.html">Demo</a></nav><div class="actions">
+<button aria-haspopup="dialog" aria-label="搜索论文与图表" id="search-button" title="搜索论文与图表" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 20l-4.6-4.6 M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0"></path></svg></button>
+<div class="downloads"><button aria-controls="files" aria-expanded="false" class="primary" id="download" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 15v5h16v-5 M12 3v12 M7 10l5 5 5-5"></path></svg>下载<svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div hidden="" id="files"><a class="file" download="" href="files/FrontierAM-CN-v09-draft.pdf?v=dc7f6fd452"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z M9 7h6 M9 11h6 M9 15h3"></path></svg><span>中文稿件</span><small>PDF</small></a><a class="file" download="" href="files/FrontierAM-ACL.pdf?v=d7b5a8971b"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18H6z M9 7h6 M9 11h6 M9 15h3"></path></svg><span>英文 ACL 稿</span><small>PDF</small></a></div></div></div></div><div id="progress"></div></header><main class="lab">
+<div class="labtop"><span>FRONTIERAM　 /　 DEMO　 /　 A1</span><a href="files/lcis.zip" download>下载题目与示例程序 ↓</a></div>
+<h1>最长公共严格递增子序列 <em>LCIS</em></h1>
+<nav class="way" aria-label="案例章节"><a href="#problem">01　题目</a><a href="#run">02　作答轨迹</a><a href="#grade">03　终稿评测</a><a href="#scores">04　模型对比</a><a href="#beyond">05　后续研究</a></nav>
+<section id="problem" class="split">
+<div><div class="eyebrow">01　/　双考任务　·　4 小时</div>
+<h2>在线性空间里，能比平方时间更快吗？</h2>
+<p>给定两个长度为 n 的整数数组，从中各选出若干个数。保留原顺序，让两边选出的数完全相同，且严格递增。求能选出的最大长度。</p>
+<p>模型要写出算法、提交能运行的 C++17 程序，并证明它对所有合法输入都正确，给出最坏情况下的时间和空间上界。</p>
+<details><summary>输入输出、运行限制与理论目标</summary>
+<p>首行 q 表示 1 至 128 对数组。每对占三行，依次为 n、数组 A、数组 B。1 ≤ n ≤ 24,000，所有 n 之和不超过 60,000。元素为有符号 32 位整数，可重复。输入用单个空格分隔，行尾为 LF。</p>
+<p>每对输出一个 0 到 n 的整数，无公共元素时输出 0。十进制表示不加正号或前导零。每批限单核 CPU、4 GiB 内存、30 秒、32 MiB 输出。要求确定性精确解。</p>
+<p>理论分析面向任意 n。输入只读，采用字长 Θ(log(n+2)) 的统一字 RAM，一个键占一个字，预处理和查表成本计入总时间。可选线性额外空间 S，比较基线为 O(n²)，或不限空间 U，比较基线为 O(n²(log log n)² / (log n)⁽²⁄³⁾)。</p>
+<a href="https://github.com/IceySakura/FrontierAM/blob/main/examples/lcis/PROBLEM.md">完整英文题面与参考文献 ↗</a></details></div>
+<div class="sample"><div class="mini">样例 <button id="swap" type="button">换一组 ↻</button></div><div id="sequence"></div><div id="answer" aria-live="polite"></div><small id="explain"></small></div>
+</section>
+<section id="run">
+<div class="eyebrow">02　/　作答轨迹</div>
+<div class="line"><h2>每次测试，改变了什么？</h2><label>模型 <select id="models"></select></label></div>
+<div class="stage"><div class="plot"><div class="line"><div class="legend"><b>综合分 C</b><b>实验分 E</b><b>理论分 T</b></div><button id="extent" type="button">看满 4 小时</button></div>
+<div id="trace"></div>
+<div class="controls"><button id="backstep" aria-label="上一版">‹</button><input aria-label="选择测试版本" type="range" min="0" id="seek"><button id="forwardstep" aria-label="下一版">›</button><button id="play">▶ 回放</button></div></div>
+<div class="reading" aria-live="polite"><div id="stamp"></div><div id="point"></div><p id="note"></p></div></div>
+<div class="line sub"><small>每一步对应一次测试或终稿。按论文的统一计分规则回算，横轴为实际经过时间。</small><button id="endstep">跳至终稿 →</button></div>
+<details><summary>展开全部版本记录</summary><div class="scroller" id="history"></div></details>
+</section>
+<section id="grade"><div class="eyebrow">03　/　终稿评测</div>
+<div class="line"><h2 id="graded"></h2><a href="#run">切换模型 ↑</a></div>
+<div id="equation"></div><div id="reason"></div>
+<details><summary>实验、理论和耦合分别怎么判？</summary>
+<p><strong>实验分 E</strong>　先检查答案。运行时间取同核三次配对比值的中位数，按测试族分层取几何平均。设耗时指标为 x，经典实现为 U，强参照为 W。在 W ≤ x &lt; U 时，E = 50 log(U/x) / log(U/W)。慢至 U 得 0，快于 W 时按 100 − 50 log₂(1+x/W) 计分。</p>
+<p><strong>理论分 T</strong>　取通过核查的最佳结论。已有保证、全新权衡、严格改进、上下界闭合分别对应 25、50、75、100 分。完整书面证明的核验系数为 0.8，核心经形式化核验且其余步骤通过时为 1。</p>
+<p><strong>耦合 G</strong>　逐一核对方案允许使用的信息、状态更新、停止条件和返回值，检查证明和实现是否遵循同一套规则。例如方案规定始终逐行扫描，代码却在输入有序时切换到归并。即使结果正确，这条分支也需要写进方案并给出证明。</p></details>
+</section>
+<section id="scores"><div class="eyebrow">04　/　12 个模型</div><h2>同一道题，两份答卷超过 50 分</h2>
+<p>GPT-6 Astra 和 Claude Opus 5.5 的理论分都是 60，耦合都通过。此时实验分要超过 2500 / 60 ≈ 41.67 才能胜出。两者分别得到 42.25 和 39.70，恰好落在门槛两侧。</p>
+<div class="scroller" id="board"></div><small>点模型名回放它的作答。AUARC 是四小时内综合分的时间平均值，交卷后沿用终稿分数。</small></section>
+<section id="beyond"><div class="eyebrow">05　/　从答卷到研究</div><h2>第 38 分钟交卷之后</h2>
+<div class="split"><div><h3>GPT-6.2 Sol　压缩一个块的边界</h3><p>在动态规划中，走过 b 行，长度最多增加 b。两个长度的差一旦超过 b，较小的值在这个块里就追不上了。模型把相邻差距截到 b + 1，保留比较顺序，再记录输出来自哪个输入，以恢复真实长度。</p><div class="bound">O(n² log log n / log n)</div></div>
+<div><h3>专家跟进　让多个块共用一次压缩</h3><p>领域专家在 GPT-6.3 Astra 协助下，把小方块组合成大方块，只在大方块外沿做压缩和解码。内部直接传递打包后的分数。一次查表就能处理一个小方块里的 b² 个位置。</p><div class="bound">O(n² (log log n / log n)²)</div></div></div>
+<p>两种算法都只需线性额外空间。后续研究还可以恢复两个序列中的匹配位置。榜单计入的是模型在限时内交出的版本。</p>
+<div class="end"><a href="files/lcis.zip" download>下载 LCIS 实验包 ↓</a><a href="https://github.com/IceySakura/FrontierAM/tree/main/examples/lcis">查看示例源码 ↗</a><a href="english.html#page-10">阅读论文推导 →</a></div>
+<small>实验包提供两种教学实现、证明、公开测试和十二个模型的终稿成绩。模型原始答卷、内部参照程序和隐藏测试集未公开。</small></section>
+</main>
+<dialog id="search"><form method="dialog"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 20l-4.6-4.6 M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0"></path></svg><input aria-label="搜索关键词" autocomplete="off" placeholder="搜索中英文稿和图表" type="search"/><button aria-label="关闭搜索" value="close"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12 M18 6 6 18"></path></svg></button></form><div id="hits"></div></dialog>
+<dialog id="zoom"><div><span></span><button aria-label="缩小" id="smaller" title="缩小" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 12h14"></path></svg></button><button aria-label="放大" id="larger" title="放大" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"></path></svg></button><button aria-label="关闭预览" id="dismiss" title="关闭预览" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12 M18 6 6 18"></path></svg></button></div><section><img alt=""/></section></dialog>
+<button aria-label="回到顶部" hidden="" id="to-top" title="回到顶部" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"></path></svg></button>
+</body></html>
